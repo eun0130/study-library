@@ -1,0 +1,265 @@
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 12</span></div>
+  <h2>납기 지연과 일정 예측</h2>
+  <p class="hook">"3일이면 됩니다"라고 말한 일이 정말 3일에 끝난 적이 몇 번인가요? 심리학 실험에서 학생들은 졸업 논문 기간을 평균 33.9일로 예상했지만 실제로는 55.5일이 걸렸다고 전해집니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>납기 예측은 "얼마나 걸리나"(숫자)와 "늦을까"(예/아니오) 두 질문으로 나뉩니다. 그리고 아직 끝나지 않은 일은 걸린 시간을 모릅니다. 이 "아직 모름" 데이터를 버리면 평균이 실제보다 짧게 나옵니다. 이 레슨은 두 질문의 차이, 끝나지 않은 일을 다루는 생존 분석, 사람의 낙관 편향을 숫자로 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>마라톤 기록 통계를 상상해 보세요. 결승선을 통과한 사람의 기록만 평균 내면 "평균 4시간"이 나옵니다. 하지만 아직 달리는 사람들은 4시간을 이미 넘겼을 수 있습니다. 완주자만 보면 느린 사람이 빠지는 셈입니다. 비유의 한계: 업무는 포기(취소)하는 사람도 있어 더 복잡합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">리드타임 회귀 vs 지연 분류</span>: "며칠 걸리나"는 회귀, "계획보다 늦나"는 분류입니다. 같은 데이터로 둘 다 만들 수 있고, 결정에 쓰이는 쪽은 보통 약속 날짜를 정하는 회귀(또는 분위수)입니다.</li>
+      <li><span class="term">중도절단(censoring)</span>: 관찰이 끝난 시점에 아직 일이 안 끝나서 "최소 이만큼은 걸림"만 아는 데이터입니다. 버리거나 완료로 취급하면 편향이 생깁니다.</li>
+      <li><span class="term">카플란-마이어 곡선(Kaplan-Meier)</span>: 중도절단을 올바르게 반영해 "t일이 지나도 아직 안 끝났을 확률" S(t)를 구하는 방법입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 주문 8건을 지켜봤습니다. 걸린 일수는 3, 5, 5, 8+, 10, 12+, 14, 15+ 입니다. +는 관찰이 끝날 때까지 아직 진행 중(중도절단)이라는 표시입니다.</p>
+    <p>3일째: 8건 중 1건 끝남, 남은 비율 7/8 = 0.875. 5일째: 위험집단(아직 안 끝난 7건) 중 2건 끝남, 0.875 × 5/7 = 0.625. 8일의 +는 사건이 아니라 위험집단에서 빠질 뿐입니다. 10일째: 위험집단 4건 중 1건, 0.625 × 3/4 = 0.469. 14일째: 위험집단 2건 중 1건, 0.469 × 1/2 = 0.234. 이것이 곧 <b>카플란-마이어 추정</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1958 · Kaplan과 Meier</b>환자 추적처럼 관찰이 중간에 끊긴 자료로 생존율을 구하는 방법을 발표했습니다(Journal of the American Statistical Association 53권, 457~481쪽). <em>그런데</em> 일을 맡은 사람이 자기 일정을 어떻게 가늠하는지는 다른 문제입니다.</li>
+      <li><b>1979 · Kahneman과 Tversky</b>사람은 자기 계획이 걸릴 시간을 줄여 보는 경향이 있다며 계획 오류(planning fallacy)라는 말을 만들었습니다. <em>그런데</em> 소프트웨어 일정을 수치 모델로 미리 잴 수는 없을까요?</li>
+      <li><b>1981 · Barry Boehm, COCOMO</b>책 『Software Engineering Economics』에서 코드 규모(KLOC, 천 줄)로 공수(인월)와 기간을 계산하는 모델을 내놨습니다. <em>그런데</em> 규모를 처음에 정확히 알기 어렵고, 사람의 낙관이 입력에 스며듭니다.</li>
+      <li><b>1994 · Buehler, Griffin, Ross</b>학생들이 자기 과제를 평균적으로 예상보다 늦게 끝낸다는 것을 실험으로 보였습니다(Journal of Personality and Social Psychology 67권). <em>그런데</em> 사람 말 대신 과거 기록을 보면 어떨까요? 이 레슨의 실습이 그 방법입니다.</li>
+      <li><b>다음 레슨 · 가격과 프로모션</b>일정에서 "결과의 원인"을 따지는 질문은 가격 효과에서 더 중요해집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">회귀와 분류, 무엇을 고를까</div>
+    <div class="tbl"><table>
+      <tr><th>질문</th><th>유형과 쓰임</th></tr>
+      <tr><td class="id">며칠 걸리나</td><td>회귀. 약속 날짜, 인력 배치</td></tr>
+      <tr><td class="id">늦을까</td><td>분류. 위험 건 먼저 챙기기</td></tr>
+      <tr><td class="id">언제까지 안 끝났나</td><td>생존 분석. 진행 중 건 포함</td></tr>
+    </table></div>
+    <div class="formula">S(t) = Π (1 − dᵢ / nᵢ)  (tᵢ ≤ t)<small>dᵢ는 그 시점에 끝난 건수, nᵢ는 그 시점 직전까지 아직 안 끝난 건수(위험집단). 중도절단은 nᵢ에는 들어가고 dᵢ에는 안 들어갑니다.</small></div>
+    <div class="trap"><b>자주 틀리는 함정</b>끝난 건만 모아 평균을 내면 느린 건이 빠집니다(생존자 편향 비슷한 문제). 그리고 중도절단을 "사건이 일어남"으로 세어도, 아예 버려도 틀립니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">소프트웨어 공수 추정: COCOMO 한 줄</div>
+    <div class="formula">공수(인월) = 2.4 × (KLOC)^1.05, 기간(월) = 2.5 × (공수)^0.38<small>기본 COCOMO 의 organic(작고 익숙한 프로젝트) 모드 계수입니다. 모드는 organic, semi-detached, embedded 세 가지입니다.</small></div>
+    <p>가상 예시: 32 KLOC 이면 2.4 × 32^1.05 = 약 91.3 인월, 기간은 2.5 × 91.3^0.38 = 약 13.9개월입니다(직접 계산). 이 모델은 규모를 입력으로 하는 틀의 출발점이고, 규모 추정 자체가 틀리면 결과도 틀립니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>학생 논문 기간 예측</b>1994년 연구에서 심리학 학생 37명에게 졸업 논문이 얼마나 걸릴지 물었더니 평균 예상은 33.9일, 실제는 평균 55.5일이었고 예상 안에 끝낸 학생은 약 30%였다고 보고됩니다. 교훈은 사람의 "이번엔 다르다"는 느낌보다 과거 비슷한 일의 실제 기록이 낫다는 것입니다. 확인 필요: 이 수치는 요약 자료(위키백과 인용) 기준으로 확인했고 원문 대조는 못 했습니다.<small class="src">출처: Buehler, Griffin, Ross, Exploring the Planning Fallacy, Journal of Personality and Social Psychology 67(3), 366-381, 1994.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">납기 약속을 데이터로 다시 정하기</p>
+      <p class="pm">준비물: Google Colab 또는 <code>pip install numpy pandas scikit-learn</code> · 약 15분 · 데이터는 <b>가상 예시 데이터</b>(난수 시드 7로 만든 주문 600건)</p>
+      <ol class="steps">
+        <li>데이터를 만들고 계획과 실제를 비교합니다. 이 계획은 실제보다 평균 25% 낙관적이도록 설계된 가상 값입니다.
+<pre class="code">import numpy as np
+import pandas as pd
+
+def make_orders(n=600, seed=7):
+    """가상 예시: 주문 건별 계획 납기일과 실제 소요일."""
+    rng = np.random.default_rng(seed)
+    qty = np.round(rng.lognormal(3.0, 0.7, n)).astype(int) + 1
+    custom = rng.integers(0, 2, n)
+    load = rng.uniform(0.5, 1.0, n)
+    plan = np.round(5 + qty / 10 + 3 * custom).astype(int)
+    true = np.exp(np.log(plan) + 0.25 + 0.5 * (load - 0.75)
+                  + rng.normal(0, 0.3, n))
+    return pd.DataFrame({"qty": qty, "custom": custom,
+                         "load": load.round(2), "plan": plan,
+                         "actual": true.round(1)})
+
+df = make_orders()
+print(df.shape)
+df["late"] = (df["actual"] &gt; df["plan"]).astype(int)
+print("지연 비율:", round(df["late"].mean(), 3))
+print("평균 계획", round(df["plan"].mean(), 2),
+      "평균 실제", round(df["actual"].mean(), 2))
+print("실제/계획 중앙값", round((df["actual"] / df["plan"]).median(), 3))</pre>
+        <span class="out">예상 결과: (600, 5) / 지연 비율: 0.787 / 평균 계획 8.83 평균 실제 11.87 / 실제/계획 중앙값 1.273</span></li>
+        <li>시간 순서로 나눠(앞 450건 학습, 뒤 150건 시험) 기준선과 모델을 비교합니다. 로그 비율 log(실제/계획)을 회귀합니다. 분할 원칙은 <a href="ml.html#l9">ml.html#l9</a>와 같습니다.
+<pre class="code">from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.metrics import mean_absolute_error, roc_auc_score
+
+feat = ["qty", "custom", "load", "plan"]
+tr, te = df.iloc[:450], df.iloc[450:]
+print("기준선(실제=계획) MAE:",
+      round(mean_absolute_error(te["actual"], te["plan"]), 2))
+yr = np.log(tr["actual"] / tr["plan"])
+reg = LinearRegression().fit(tr[feat], yr)
+pred = te["plan"] * np.exp(reg.predict(te[feat]))
+print("모델 MAE:", round(mean_absolute_error(te["actual"], pred), 2))
+clf = LogisticRegression(max_iter=1000).fit(tr[feat], tr["late"])
+p = clf.predict_proba(te[feat])[:, 1]
+print("지연 분류 AUC:", round(roc_auc_score(te["late"], p), 3))
+print("항상 '지연' 정확도:", round(te["late"].mean(), 3))</pre>
+        <span class="out">예상 결과: 기준선 MAE 3.43 / 모델 MAE 2.84 / 지연 분류 AUC 0.669 / 항상 '지연' 정확도 0.747</span></li>
+        <li>가상의 "오늘"(40일째)에 끝난 주문과 진행 중 주문을 나누고, 카플란-마이어를 직접 계산합니다.
+<pre class="code">rng = np.random.default_rng(1)
+start = rng.uniform(0, 40, len(df))
+end = start + df["actual"].to_numpy()
+t = np.where(end &lt;= 40, df["actual"].to_numpy(), 40 - start)
+event = (end &lt;= 40).astype(int)
+print("끝난 주문:", event.sum(), "진행 중:", (1 - event).sum())
+
+def km(t, e):
+    out, s = [], 1.0
+    for u in np.unique(t[e == 1]):
+        n_risk = (t &gt;= u).sum()
+        d = ((t == u) &amp; (e == 1)).sum()
+        s *= 1 - d / n_risk
+        out.append((u, s))
+    return out
+
+curve = km(t, event)
+med = next(u for u, s in curve if s &lt;= 0.5)
+print("KM 중앙값(일):", round(med, 1))
+print("끝난 것만 평균:", round(t[event == 1].mean(), 2),
+      "/ 전체 실제 평균:", round(df["actual"].mean(), 2))
+print("실제 중앙값:", round(df["actual"].median(), 1))</pre>
+        <span class="out">예상 결과: 끝난 주문: 430 진행 중: 170 / KM 중앙값(일): 10.8 / 끝난 것만 평균: 11.03 / 전체 실제 평균: 11.87 / 실제 중앙값: 11.0</span></li>
+        <li>비용으로 평가합니다. 약속보다 하루 늦으면 3만 원(위약금), 하루 일찍 끝나면 5천 원(대기 비용)이라고 가정합니다(가상 값). 학습 구간의 실제/예측 비율 분포에서 80% 분위수를 약속에 곱합니다.
+<pre class="code">ratio = np.exp(yr - reg.predict(tr[feat]))
+q80 = np.quantile(ratio, 0.8)
+
+def cost(quote, actual):
+    late = np.maximum(actual - quote, 0) * 30000
+    idle = np.maximum(quote - actual, 0) * 5000
+    return (late + idle).sum()
+
+act = te["actual"].to_numpy()
+print("약속=계획:", int(cost(te["plan"].to_numpy(), act)))
+print("약속=모델 중앙:", int(cost(pred.to_numpy(), act)))
+print("약속=모델x80분위:", int(cost((pred * q80).to_numpy(), act)))</pre>
+        <span class="out">예상 결과: 약속=계획 14367000 / 약속=모델 중앙 7814237 / 약속=모델x80분위 5165047 (시험 150건 합계, 원)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>np.quantile(ratio, 0.8)</code>의 0.8을 0.5, 0.9, 0.95로 바꿔 보세요. 위약금과 대기 비용 비율(30000 대 5000)을 같게 바꾸면 최적 분위수는 어떻게 될까요?</p>
+      <details><summary>결과 확인</summary><p>0.5는 약 804만 원, 0.8은 약 517만 원, 0.9는 약 518만 원, 0.95는 약 607만 원으로, 중간쯤에 바닥이 있는 U자 모양입니다. 위약금과 대기 비용이 같으면 최적은 0.5(중앙값)입니다. 계획을 그대로 약속하면 1,437만 원이라, 모델과 분위수만으로 약 920만 원(약 64%)을 줄입니다(가상 비용 가정).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">카플란-마이어를 휴대폰으로 읽기</p>
+      <p class="pm">코드 실행은 PC가 편하므로 결과만 읽습니다. 직접 해 보려면 Colab에 붙여 넣으세요.</p>
+      <pre class="code">import numpy as np
+t = np.array([3, 5, 5, 8, 10, 12, 14, 15])
+e = np.array([1, 1, 1, 0, 1, 0, 1, 0])  # 0 은 진행 중
+s = 1.0
+for u in np.unique(t[e == 1]):
+    n = (t &gt;= u).sum()
+    d = ((t == u) &amp; (e == 1)).sum()
+    s *= 1 - d / n
+    print(u, n, d, round(s, 4))</pre>
+      <ol class="walk">
+        <li><code>e == 1</code> 끝난 건의 시점만 골라 하나씩 봅니다. 진행 중 건은 시점 목록에 안 들어갑니다.</li>
+        <li><code>n</code> 그 시점에 아직 안 끝난 건수(위험집단). 진행 중 건도 포함됩니다.</li>
+        <li><code>s *= 1 - d / n</code> 남은 비율에 "이번에 안 끝날 비율"을 곱합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 10일 줄의 n 은 얼마일까요? 8일의 진행 중 건은 이미 빠졌을까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">3 8 1 0.875
+5 7 2 0.625
+10 4 1 0.4688
+14 2 1 0.2344</pre></div><p>해설: 10일 이상 남은 건은 10, 12, 14, 15 네 건이라 n 은 4입니다. 8일에 진행 중으로 끝난 건은 사건이 아니어서 곡선이 내려가지 않지만, 8일까지는 위험집단에 있었습니다. 그래서 8일 줄이 따로 없어도 10일의 n 은 4로 줄어 있습니다.</p></details>
+      <pre class="code">for k in (1.0, 1.2, 1.4):
+    print("k", k, int(cost(te["plan"].to_numpy() * k, act)))</pre>
+      <ol class="walk">
+        <li><code>k</code> 계획 날짜에 곱하는 여유 배수입니다.</li>
+        <li><code>cost(...)</code> 위약금 30000과 대기 비용 5000 을 합친 합계입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> k 를 키우면 비용은 계속 줄까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">k 1.0 14367000
+k 1.2 9835500
+k 1.4 6942000</pre></div><p>해설: 이 범위에서는 계속 줄지만 어느 지점을 넘으면 대기 비용이 위약금 감소분보다 커져 다시 오릅니다. 실습 4단계의 0.95 분위수가 0.8보다 비싸진 것과 같은 이유입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>끝난 건만 보면 빠른 사람만 본다</b> 완주자만 평균 내는 마라톤입니다. 진행 중 건은 위험집단에 남겨 둡니다.</p><p><b>사건은 d, 위험은 n</b> 중도절단은 n 에만 있고 d 에는 없습니다.</p><p><b>최적 분위수 = 위약금 ÷ (위약금 + 대기비용)</b> 예: 30000 ÷ 35000 = 0.857.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">손으로 카플란-마이어 (내기)</p>
+      <p>작업 5건의 일수가 2, 3+, 4, 6, 8+ 입니다(+는 진행 중). S(6) 은 얼마일까요? 계산 전에 0.3보다 클지 작을지 내기를 하세요.</p>
+      <details><summary>힌트 1</summary><p>2일: 위험집단 5건 중 1건 끝남. 3일의 +는 곱하지 않고 위험집단에서만 빠집니다.</p></details>
+      <details><summary>힌트 2</summary><p>4일의 위험집단은 4, 6, 8 세 건입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>S(2) = 4/5 = 0.8. S(4) = 0.8 × 2/3 = 0.533. 6일의 위험집단은 6, 8 두 건이니 S(6) = 0.533 × 1/2 = 0.267. 0.3보다 작습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">범인 찾기 (게임)</p>
+      <p>팀장이 "최근 끝난 프로젝트들 평균이 40일이니 진행 중인 것도 40일 안에 끝납니다"라고 합니다. 이 추정이 낙관적인 이유 두 가지를 찾으세요.</p>
+      <details><summary>힌트 1</summary><p>끝난 프로젝트만 모았다는 점을 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>계획을 세우는 사람 자신의 예상은 어떤 경향이 있었죠?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>첫째, 끝난 건만 평균 내서 오래 걸리는 진행 중 건이 빠졌습니다(중도절단 무시). 둘째, 계획 오류 때문에 새 계획도 과거 기록보다 짧게 잡히기 쉽습니다. 카플란-마이어 중앙값과 과거 실제/계획 비율을 써야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 3</div>
+    <div class="mission">
+      <p class="mt">최적 분위수 적용</p>
+      <p>실습 4단계에서 위약금 30000, 대기 5000 일 때 이론상 최적 분위수는? 코드의 0.8을 그 값으로 바꾸면 비용이 어떻게 변할까요?</p>
+      <details><summary>힌트 1</summary><p>위약금 ÷ (위약금 + 대기 비용)</p></details>
+      <details><summary>힌트 2</summary><p><code>np.quantile(ratio, 30/35)</code> 로 바꿔 실행하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>30000 ÷ 35000 = 0.857. 실행하면 비율 1.367, 비용 약 5,096,531 원으로 0.8일 때(5,165,047)보다 조금 낮습니다. 시험 150건이라 차이가 작아 우연도 섞입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>생존 분석에서 중도절단(censoring)이란?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="완전히 지워진 결측치와 다릅니다. 중도절단은 최소 이만큼은 걸렸다는 정보가 남아 있는 자료입니다.">값이 아예 없어서 지운 자료</button>
+        <button class="opt" type="button" data-ok>관찰이 끝날 때까지 아직 사건이 안 일어나 시점만 아는 자료</button>
+        <button class="opt" type="button" data-why="이상치는 비정상적으로 큰 값입니다. 진행 중이라 끝나지 않은 자료와는 다른 개념입니다.">너무 커서 제외한 이상치</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 진행 중 건은 걸린 시간이 이 값 이상이라는 정보를 줍니다. 버리지 말고 위험집단에 남겨 두세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>일수가 2, 3+, 4, 6, 8+ (+는 진행 중)일 때 4일의 생존확률 S(4) 는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>약 0.53</button>
+        <button class="opt" type="button" data-why="0.60 은 2건이 끝났으니 1 − 2/5 로 센 값입니다. 3일 진행 중 건이 위험집단에서 빠지는 것을 놓쳤습니다.">0.60</button>
+        <button class="opt" type="button" data-why="0.40 은 진행 중 3일 건까지 끝난 것으로 세어 1 − 3/5 로 구한 값입니다. 중도절단은 사건이 아닙니다.">0.40</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>S(2)=4/5=0.8, 4일 위험집단은 3건이라 0.8 × 2/3 = 0.533 입니다. 기억법: 사건은 d, 위험은 n.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>납기 약속이 늦으면 하루 3만 원, 일찍 끝나면 하루 5천 원 손해입니다. 비용 최소화 약속은 완료일 분포의 몇 분위수일까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="중앙값은 두 비용이 같을 때의 답입니다. 늦음이 6배 비싸면 더 높은 분위수로 약속해야 합니다.">50% 분위수(중앙값)</button>
+        <button class="opt" type="button" data-why="5000 ÷ 35000 = 0.143 은 비율을 뒤집은 값입니다. 비싼 쪽이 늦음이므로 약속은 더 늦게 잡아야 합니다.">약 14% 분위수</button>
+        <button class="opt" type="button" data-ok>약 86% 분위수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>30000 ÷ (30000 + 5000) = 0.857. 늦음이 비쌀수록 약속은 여유 있게 잡습니다. 이 구조는 레슨 4의 뉴스벤더와 같습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>COCOMO 에 관한 설명으로 옳지 않은 것은? (정보처리기사 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="사실입니다. 1981년 Boehm 의 책 Software Engineering Economics 에 소개되었고, 그래서 옳지 않은 보기가 아닙니다.">Boehm 이 1981년에 발표한 소프트웨어 비용 추정 모델이다</button>
+        <button class="opt" type="button" data-why="사실입니다. 기본 모델은 코드 규모(KLOC)로 공수를 계산하므로 옳은 설명이며 정답이 아닙니다.">기본 모델은 코드 규모(KLOC)를 입력으로 공수를 구한다</button>
+        <button class="opt" type="button" data-why="사실입니다. organic, semi-detached, embedded 세 모드가 있어 옳은 설명입니다. 틀린 보기를 찾는 문제입니다.">organic, semi-detached, embedded 모드로 나뉜다</button>
+        <button class="opt" type="button" data-ok>기능점수(FP)만을 유일한 입력으로 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>COCOMO 는 코드 규모 기반입니다. 기능점수 기반 추정은 별개 기법입니다. 기억법: COCOMO = COnstructive COst MOdel(구성적 비용 모델), 입력은 KLOC.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">정보처리기사</span><span class="chip">빅데이터분석기사</span><span class="chip">ADP</span></div><p>정보처리기사 필기에서 COCOMO 모델과 비용 산정(공수, 기간)이 묻습니다. 빅데이터분석기사·ADP 에서는 회귀 평가와 생존 분석(카플란-마이어, 중도절단) 개념이 나올 수 있습니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>Cox 비례위험 모형</b> 생존 곡선에 공변량(주문 크기, 부하)의 영향을 넣는 표준 방법입니다. 생존 분석 입문서에서 찾아보세요.</li>
+    <li><b>몬테카를로 일정 시뮬레이션</b> 작업별 소요 시간 분포를 뽑아 프로젝트 완료일 분포를 구하는 방법입니다.</li>
+    <li><b>참조 클래스 예측</b> 내 계획 대신 비슷한 과거 프로젝트의 분포로 보정하는 방법으로 계획 오류에 대한 대표 처방입니다.</li>
+    <li><b>기능점수(FP)</b> 코드 줄 대신 기능 수로 규모를 재는 방법입니다. COCOMO 와 어떻게 다른지 비교해 보세요.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>일정은 "얼마나 걸리나"를 맞히는 문제였습니다. 다음 <a href="forecast.html#l8">레슨 8</a>에서는 가격을 바꾸면 매출이 얼마나 변하는지, 그 원인을 따지는 문제로 넘어갑니다. 분할과 시계열 검증은 <a href="ml.html#l9">ml.html#l9</a>.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

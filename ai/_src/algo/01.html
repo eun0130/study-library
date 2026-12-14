@@ -1,0 +1,211 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>알고리즘과 빅오</h2>
+  <p class="hook">컴퓨터가 1초에 10억 번 계산해도 O(2ⁿ) 알고리즘에 n=1000을 넣으면 사실상 끝나지 않습니다. 2¹⁰⁰⁰ 은 약 10³⁰¹ 이니까요.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>데이터가 100개일 때는 어떤 방법을 써도 빠릅니다. 하지만 1억 개가 되면 어떤 방법은 1초, 어떤 방법은 며칠이 걸립니다. 같은 문제를 푸는 여러 방법 중 <b>어느 쪽이 데이터가 커져도 잘 버틸지</b> 미리 알아보는 도구가 빅오(Big-O)입니다. AI에서도 학습 데이터, 벡터(숫자 묶음) 검색, 토큰(글을 자른 조각) 길이가 커질 때마다 이 질문이 나옵니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>전화번호부에서 이름을 찾는 두 가지 방법을 생각해 보세요. 첫 쪽부터 한 줄씩 읽는 방법과, 가운데를 펼쳐 앞뒤를 가르는 방법입니다. 책이 두 배로 두꺼워지면 앞의 방법은 두 배 오래 걸리지만 뒤의 방법은 한 번만 더 펼치면 됩니다. 빅오는 "두꺼워질 때 얼마나 느려지나"를 숫자 대신 모양으로 적는 방법입니다. 다만 실제로 몇 초 걸리는지는 알려 주지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">알고리즘(algorithm)</span>은 문제를 푸는 <b>유한한 단계의 절차</b>입니다. 입력, 출력, 명확성(뜻이 분명함), 유한성(반드시 끝남), 효과성(실제로 할 수 있는 단계일 것)을 갖춰야 합니다.</li>
+      <li><span class="term">시간 복잡도(time complexity)</span>는 입력 크기 n이 커질 때 계산 횟수가 얼마나 늘어나는지 나타냅니다. <span class="term">공간 복잡도(space complexity)</span>는 추가로 쓰는 메모리가 얼마나 늘어나는지 나타냅니다.</li>
+      <li><span class="term">빅오(O)</span>는 n이 아주 클 때 <b>가장 빨리 커지는 항만 남기고 앞에 붙은 상수(고정된 수)를 버린</b> 상한(이보다 나빠지지 않는다는 한계) 표기입니다. 3n²+5n+7 은 O(n²) 입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 학급 학생이 30명입니다. 선생님이 한 명씩 이름을 부르며 프린트를 나눠 주면 30번 움직입니다. 이번에는 모든 학생이 서로 한 번씩 악수를 한다고 해 봅시다. 30 × 29 ÷ 2 = 435번입니다.</p><p>학생이 60명으로 두 배가 되면 나눠 주기는 60번(2배)이지만 악수는 60 × 59 ÷ 2 = 1,770번으로 약 4배 늘어납니다. 이것이 곧 <b>O(n)과 O(n²)의 차이</b>입니다. 데이터가 늘 때 일이 얼마나 빨리 불어나는지를 말하는 것이 빅오입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>9세기경 · 알콰리즈미</b>페르시아 수학자 알콰리즈미의 이름이 라틴어로 옮겨져 algorithm 이라는 말이 되었다고 알려져 있습니다. 계산을 단계별 절차로 적는 전통이 이때 시작되었습니다. <em>그런데</em> 절차가 얼마나 빠른지 말하는 방법이 없었습니다.</li>
+      <li><b>1965 · 하트마니스와 스턴스</b>논문 「On the Computational Complexity of Algorithms」에서 계산 시간을 입력 크기의 함수로 분류하는 틀을 세웠습니다. <em>그런데</em> 증가하는 모양을 간단히 적는 표기가 필요했습니다.</li>
+      <li><b>1976 · 크누스</b>수학의 O 표기를 알고리즘 분석에 맞게 Ω, Θ 와 함께 정리해 널리 퍼뜨렸습니다. 지금 쓰는 빅오입니다. <em>그런데</em> 같은 알고리즘도 데이터를 어떤 모양으로 담느냐에 따라 연산 비용이 달라집니다. 그래서 다음 레슨은 자료구조입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">알고리즘의 조건과 복잡도 비교</div>
+    <ul class="plain">
+      <li><b>입력</b>은 0개 이상, <b>출력</b>은 1개 이상이어야 합니다. <b>명확성</b>은 각 단계가 분명해야 한다는 뜻이고, <b>유한성</b>은 반드시 끝나야 한다는 뜻입니다. <b>효과성</b>은 모든 단계가 실제로 할 수 있는 연산이어야 한다는 뜻입니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>빅오</th><th>이름</th><th>n=1000일 때</th></tr>
+      <tr><td class="id">O(1)</td><td>상수</td><td>1번</td></tr>
+      <tr><td class="id">O(log n)</td><td>로그</td><td>약 10번</td></tr>
+      <tr><td class="id">O(n)</td><td>선형</td><td>1,000번</td></tr>
+      <tr><td class="id">O(n log n)</td><td>선형 로그</td><td>약 9,966번</td></tr>
+      <tr><td class="id">O(n²)</td><td>제곱</td><td>1,000,000번</td></tr>
+      <tr><td class="id">O(2ⁿ)</td><td>지수</td><td>약 10³⁰¹번 (사실상 불가능)</td></tr>
+    </table></div>
+    <div class="formula">log₂ 1000 ≈ 9.97 → O(log n) ≈ 10<small>2를 10번 곱하면 1024. 1000개를 반씩 10번만 줄이면 1개가 남습니다.</small></div>
+    <p>커지는 속도 순서는 <b>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ)</b> 입니다. 이 순서는 시험에 그대로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">최선·평균·최악</div>
+    <p>같은 알고리즘도 입력이 어떤 모양이냐에 따라 걸리는 시간이 다릅니다. 숫자 하나를 리스트(여러 값을 순서대로 담은 것)에서 앞에서부터 찾는 선형 탐색(linear search)을 보세요.</p>
+    <div class="tbl"><table>
+      <tr><th>경우</th><th>상황</th><th>비교 횟수</th></tr>
+      <tr><td class="id">최선</td><td>첫 칸에 있음</td><td>1, 즉 O(1)</td></tr>
+      <tr><td class="id">평균</td><td>중간쯤에 있음</td><td>약 n/2, 즉 O(n)</td></tr>
+      <tr><td class="id">최악</td><td>맨 끝이거나 없음</td><td>n, 즉 O(n)</td></tr>
+    </table></div>
+    <p>복잡도를 말할 때는 보통 <b>최악의 경우</b>를 기준으로 삼습니다. 최악이 "이보다 나쁠 수 없다"는 약속이기 때문입니다. 기호의 뜻은 따로 있습니다. O는 상한, Ω(오메가)는 하한(이보다 좋아지지 않는다는 한계)입니다. Θ(세타)는 상한과 하한이 같아서 딱 맞는 증가 속도를 뜻합니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: O는 최악, Ω는 최선, Θ는 평균이 아니다</b>세 기호는 "어느 경우인가"가 아니라 "증가 속도의 위·아래 한계"를 말합니다. 그래서 한 경우에 세 기호를 모두 쓸 수 있습니다. 선형 탐색의 최악은 딱 n 에 비례하므로 Θ(n)이고, 최선은 Θ(1)입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 코드 보고 복잡도 세기</div>
+    <p>규칙은 세 가지입니다. 반복문 안의 반복문은 <b>곱하고</b>, 순서대로 나란히 있는 블록은 <b>더하고</b>, 마지막에 가장 큰 항만 남깁니다.</p>
+<pre class="code"><code>def f(a):            # n = len(a)
+    s = 0            # 1번
+    for x in a:      # n번 반복
+        s += x       #   각 1번
+    for x in a:      # n번 반복
+        for y in a:  #   n번 반복
+            s += x*y #     각 1번
+    return s</code></pre>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">연산 횟수 세기</span></summary><div class="pbody"><ol>
+      <li>첫 줄 s = 0 은 1번 실행합니다.</li>
+      <li>첫 for 는 n번 돌고 안에서 1번씩 하므로 n번입니다.</li>
+      <li>이중 for 는 n × n = n²번입니다.</li>
+      <li>합계는 1 + n + n² 이고 가장 큰 항만 남기면 <b>O(n²)</b>입니다.</li>
+      <li>n=10 이면 1 + 10 + 100 = 111번. n=1000 이면 1,001,001번으로 n² 항이 거의 전부입니다.</li>
+    </ol></div></details>
+    <p>반복할 때마다 변수가 두 배가 되거나 절반이 되면 로그(몇 번 곱하거나 나눠야 하는지 세는 수)입니다.</p>
+<pre class="code"><code>i = 1
+while i &lt; n:
+    i *= 2          # 1,2,4,8,... 몇 번 만에 n을 넘나?</code></pre>
+    <p>n=16 이면 i가 1, 2, 4, 8, 16 으로 4번 곱한 뒤 멈춥니다. 반복 횟수는 log₂ n 이므로 O(log n) 입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 상수와 낮은 차수는 버린다</b>O(2n) 도 O(n), O(n² + n) 도 O(n²) 입니다. 하지만 <b>반복문이 두 개여도 안에 들어 있지 않으면 더합니다</b>. for 2개가 나란히 있으면 O(n+n)=O(n)이고, 안에 들어 있으면 O(n²) 입니다.</div>
+    <div class="trap"><b>자주 틀리는 함정: 빅오가 작다고 항상 빠른 것은 아니다</b>n이 작으면 앞의 상수가 큰 O(n)이 상수가 작은 O(n²)보다 느릴 수 있습니다. 빅오는 n이 충분히 클 때의 경향을 말합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">공간 복잡도와 시간·공간 맞바꿈</div>
+    <ul class="plain">
+      <li>입력 자체는 빼고 <b>추가로 쓰는 메모리</b>만 셉니다. 리스트를 그 자리에서 뒤집으면 O(1), 새 리스트에 복사해서 뒤집으면 O(n)입니다.</li>
+      <li>재귀(함수가 자기 자신을 부르는 방식) 호출은 호출 스택(부른 순서를 쌓아 두는 곳)의 깊이만큼 공간을 씁니다. 깊이가 n 이면 O(n)입니다.</li>
+      <li><b>맞바꿈(trade-off)</b>은 메모리를 더 써서 시간을 줄이는 일입니다. 흔한 방법입니다. 이미 계산한 값을 저장해 두는 캐시(자주 쓰는 값을 가까이 두는 곳), 해시 테이블(키로 값을 바로 찾는 표)이 그 예입니다.</li>
+    </ul>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>복잡도 이론의 출발</b>하트마니스와 스턴스는 1965년 논문에서 계산 시간을 입력 크기의 함수로 다루는 틀을 제시했습니다. 두 사람은 1993년 튜링상을 공동 수상했습니다. 여기서 배울 점은, 빠르다 느리다를 숫자 하나로 말하지 않고 입력이 커질 때 늘어나는 모양으로 말한다는 것입니다.<small class="src">출처: ACM A.M. Turing Award 수상자 소개 / Hartmanis·Stearns, Trans. AMS 117권, 1965</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">연산 횟수를 직접 세어 보기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 10분</p>
+      <ol class="steps">
+        <li>두 함수를 만들고 n 이 10배씩 커질 때 연산 횟수를 비교합니다.<pre class="code"><code>def lin(n):
+    c = 0
+    for i in range(n):
+        c += 1
+    return c
+
+def quad(n):
+    c = 0
+    for i in range(n):
+        for j in range(n):
+            c += 1
+    return c
+
+for n in (10, 100, 1000):
+    print(n, lin(n), quad(n))</code></pre><span class="out">예상 결과: 10 10 100 / 100 100 10000 / 1000 1000 1000000</span></li>
+        <li>같은 quad 함수의 실제 걸린 시간을 잽니다.<pre class="code"><code>import time
+
+for n in (500, 1000, 2000):
+    t = time.perf_counter()
+    quad(n)
+    print(n, round(time.perf_counter() - t, 3), &quot;초&quot;)</code></pre><span class="out">관찰할 점: n 이 2배가 될 때마다 시간이 약 4배가 됩니다. 필자 PC 에서는 0.005, 0.025, 0.074초였고 값은 컴퓨터마다 다릅니다.</span></li>
+        <li>2로 계속 나누는 횟수가 로그임을 확인합니다.<pre class="code"><code>def halve(n):
+    c = 0
+    while n &gt; 1:
+        n //= 2
+        c += 1
+    return c
+
+print(halve(1000), halve(1000000))</code></pre><span class="out">예상 결과: 9 19</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> quad 의 안쪽 <code>range(n)</code> 을 <code>range(10)</code> 으로 바꿔 n=1000 일 때 횟수를 확인해 보세요. 그리고 halve 에 10억(1000000000)을 넣어 보세요.</p>
+      <details><summary>결과 확인</summary><p>안쪽 반복이 상수 10번이면 횟수가 n × 10 = 10,000번이라 O(n)이 됩니다. halve(1000000000)은 29가 나옵니다(2²⁹ &lt; 10억 &lt; 2³⁰). 10억 개를 반씩 줄여도 30번이 안 됩니다. n=1000에서 횟수가 1,000 대 1,000,000 으로 갈라지는 것이 O(n)과 O(n²)의 차이입니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>1 로 선 엔로 제곱 지수</b> 순서는 O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)입니다. 반씩 자르기 &lt; 한 번 훑기 &lt; 정렬 &lt; 이중 반복 &lt; 모든 조합 시도, 이렇게 그림으로 떠올리세요.</p><p><b>나란히는 더하고 중첩은 곱한다</b> 반복문이 나란히 있으면 O(n+n)=O(n)이고, 안에 들어 있으면 O(n×n)=O(n²)입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">복잡도 직접 구하기</p>
+      <p>아래 함수의 시간 복잡도를 구하고, n=100 일 때 대략 몇 번 실행되는지 쓰세요.</p>
+<pre class="code"><code>def g(n):
+    c = 0
+    for i in range(n):
+        for j in range(i):
+            c += 1
+    return c</code></pre>
+      <details><summary>힌트 1</summary><p>안쪽 for 는 i번 돕니다. i가 0부터 n-1까지 변하니 그 횟수를 모두 더해야 합니다.</p></details>
+      <details><summary>힌트 2</summary><p>0 + 1 + 2 + ... + (n-1) 은 n(n-1)/2 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>안쪽 반복 횟수의 합은 0+1+...+(n-1) = n(n-1)/2 입니다. 상수 1/2 와 낮은 차수를 버리면 <b>O(n²)</b>입니다. n=100 이면 100×99/2 = <b>4,950번</b>입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>n=1000 일 때 연산 수가 가장 적은 복잡도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="O(n)은 약 1,000번으로 로그보다 훨씬 많습니다. 선형은 모든 원소를 한 번씩 본다는 뜻입니다.">O(n)</button>
+        <button class="opt" type="button" data-why="O(n²)은 약 100만 번입니다. 중첩 반복문에서 나오는 제곱 복잡도로 큰 n에서 급격히 느려집니다.">O(n²)</button>
+        <button class="opt" type="button" data-ok>O(log n)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>log₂ 1000 은 약 10 으로 세 보기 중 가장 작습니다. 기억법: 로그는 반으로 자르는 횟수입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>3n² + 5n + 7 의 빅오 표기는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>O(n²)</button>
+        <button class="opt" type="button" data-why="상수 계수 3 은 빅오에서 버립니다. O(3n²)이라고 쓰지 않고 가장 큰 항의 모양만 O(n²)로 씁니다.">O(3n²)</button>
+        <button class="opt" type="button" data-why="O(n)은 가장 큰 항이 아니라 낮은 차수 항입니다. n이 커지면 n² 항이 지배합니다.">O(n)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>n이 커지면 n² 항이 전체를 지배하므로 나머지 항과 계수는 버립니다. 가장 큰 항만, 계수 없이.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>리스트에서 값 하나를 앞에서부터 찾을 때, 그 값이 맨 끝에 있거나 아예 없는 경우의 비교 횟수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="O(1)은 첫 칸에서 바로 찾는 최선의 경우입니다. 문제는 최악의 경우를 묻고 있습니다.">O(1)</button>
+        <button class="opt" type="button" data-why="O(log n)은 정렬된 배열에서 이진 탐색을 할 때의 복잡도입니다. 앞에서부터 하나씩 보는 선형 탐색과 다릅니다.">O(log n)</button>
+        <button class="opt" type="button" data-ok>O(n)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>끝까지 가야 하므로 n번 비교합니다. 최악의 경우가 빅오의 기본 기준입니다. 끝까지 가 봐야 아는 경우가 최악입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 코드의 시간 복잡도로 옳은 것은? (정보처리기사 유형)<br><code>for i in range(n): for j in range(n): for k in range(10): work()</code></p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="O(n³)은 세 번 모두 n번 돌 때입니다. 맨 안쪽은 상수 10번이라 n에 의존하지 않습니다.">O(n³)</button>
+        <button class="opt" type="button" data-why="O(10n)은 반복문 하나에 10이 곱해진 모양입니다. 이 코드는 n이 중첩 두 번이라 n²이 나옵니다.">O(10n)</button>
+        <button class="opt" type="button" data-why="O(n log n)은 병합 정렬처럼 반씩 나누는 구조에서 나옵니다. 여기에는 반으로 줄이는 부분이 없습니다.">O(n log n)</button>
+        <button class="opt" type="button" data-ok>O(n²)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>n × n × 10 = 10n² 이고 상수 10 은 버리므로 O(n²)입니다. 시험 팁: 반복 횟수가 n에 의존하는 중첩만 세세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">ADsP</span><span class="chip">AICE</span></div>
+    <p>정보처리기사에서는 코드나 복잡도 표를 주고 빅오를 고르게 합니다. 알고리즘의 조건이나 시간 복잡도의 크기 순서를 묻기도 합니다. ADsP·AICE는 개념 수준으로 가끔 언급됩니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>점근 표기 Ω·Θ</b> n이 아주 클 때를 말하는 표기입니다. 상한, 하한, 딱 맞는 증가 속도의 차이를 정의식(c·g(n) 이하)으로 확인해 보세요.</li>
+      <li><b>분할 상환 분석(amortized)</b> 가끔 비싼 연산을 여러 번에 나눠 평균을 내는 방법입니다. 크기가 늘어나는 배열에 append(끝에 붙이기)가 평균 O(1)인 이유를 이것으로 설명합니다.</li>
+      <li><b>마스터 정리</b> 재귀식의 복잡도를 바로 읽는 공식입니다. 레슨 5에서 다룹니다.</li>
+      <li><b>공간 복잡도 줄이기</b> 제자리(in-place, 추가 메모리 없이 그 자리에서 바꾸는 방식) 알고리즘은 무엇을 얻고 무엇을 포기하는지 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>복잡도를 읽을 수 있게 되었으니, 다음 레슨 2에서 배열·연결 리스트·스택·큐의 연산이 각각 O(1)인지 O(n)인지 표로 확인합니다. 파이썬 문법은 <a href="python.html#l2">python.html#l2</a>를 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

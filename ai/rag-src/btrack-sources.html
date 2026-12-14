@@ -1,0 +1,24 @@
+<section id="btrack-sources">
+<h2>B Track 자료 지도와 읽기 기준</h2>
+<p>2026-11-28에 사용자 제공 <code>D:/1.AI/AI_Agent_BTrack/ai-agent/</code>의 강의 자료·README·구현 소스를 읽어 적용편을 보완했습니다. 아래는 확인 범위이며 저장소 전체 실행이나 모든 PDF의 내용 검증을 뜻하지 않습니다. 원본 앱과 자료는 수정하지 않았습니다.</p>
+<div class="blk"><div class="lab">자료에서 레슨으로</div><ul class="plain">
+<li><b>강의 흐름</b> <code>B-Track-AI-Agent.html</code>, <code>html/index.html</code>, <code>study/261127_summary.md</code>: RAG 준비·검색·개선 → 도구 호출 → MCP → 조사 Agent → 캡스톤. 개발에 쓰는 AI와 완성한 앱이 호출하는 AI의 역할을 구분합니다.</li>
+<li><b><a href="#l13">레슨 13 · 비교 실험</a></b> <code>rag-sim/README.md</code>, <code>lab/config.py</code>, <code>parsing.py</code>, <code>chunking.py</code>, <code>retrieve.py</code>, <code>hyde.py</code>, <code>rerank.py</code>, <code>keysent.py</code>, <code>web.py</code>: 네 가지 청킹·HyDE·후보 재정렬·외부 호출 경계를 읽습니다.</li>
+<li><b><a href="#l14">레슨 14 · 연결과 역할</a></b> <code>rag-sim/mcp_server.py</code>, <code>agent-sim/README.md</code>와 실행 루프·도구·위임 소스, <code>line-sim/README.md</code>, <code>API_GUIDE.md</code>, <code>server.py</code>: 검색 도구 반환값·대화 문맥·연구/실험 역할과 생산라인 조사 설계를 연결합니다.</li>
+<li><b><a href="#l15">레슨 15 · 캡스톤</a></b> <code>capstone/README.md</code>와 <code>mmrag/</code>의 파싱·색인·검색·생성·평가 소스: 텍스트/이미지 두 저장소, 순위 결합, 중복 억제, 출처와 평가 한계를 확인합니다.</li>
+<li><b>문서 코퍼스</b> <code>PDFs/</code>의 품질·패키징·소프트 에러 문서와 캡스톤 샘플 PDF는 검색 재료의 예입니다. 이 학습서는 개별 반도체 주장이나 원문 전체의 정확성을 검증한 자료가 아닙니다.</li>
+</ul></div>
+<div class="blk"><div class="lab">설명·구현·결과를 구분하기</div><ol class="key">
+<li><b>강의 요약</b>은 학습 맥락과 제안입니다. Parent–Child 및 생산라인 감시·판정·조사 연결처럼 과제로 제시된 설계를 현재 앱의 완성 기능으로 쓰지 않습니다.</li>
+<li><b>코드 관찰</b>은 확인한 버전의 동작 경로입니다. 모델명·포트·기본값은 로컬 설정이며 현재 서비스 제공 여부나 실제 실행 성공을 인증하지 않습니다. 세부 파일·행 근거는 각 레슨 출처와 함께 보관한 evidence-13~15.txt에 있습니다.</li>
+<li><b>성능 결론</b>은 고정된 평가와 실행 결과가 있어야 합니다. 이번 작업에서는 앱·유료 API를 실행하지 않았습니다. 연습용 숫자는 가상 예시, README 수치는 기존 보고, 새 결과는 미측정으로 구분합니다.</li>
+</ol></div>
+<div class="blk"><div class="lab">강의 메모를 읽을 때 보완할 점</div><ul class="plain">
+<li><b>RAG의 역사:</b> 원논문은 지식 집약 과제에 검색 메모리와 생성을 결합합니다. 요약에 나온 ‘튜링 테스트에 2초 안에 답하기’를 원논문의 입증된 목표로 옮기지 않습니다. <a href="https://arxiv.org/abs/2005.11401">Lewis 등, 2020</a>.</li>
+<li><b>임베딩과 청크:</b> 벡터의 특정 차원을 존댓말·반어 같은 사람이 이름 붙인 항목과 일대일 대응시키지 않습니다. 차원 수와 청크 크기만으로 품질을 판정하지 않고 문맥·검색·평가 조건을 함께 봅니다.</li>
+<li><b>HyDE의 효과:</b> 2022년 논문에도 긍정적 실험 결과가 있습니다. 특정 시점 이후나 특정 모델 크기에만 효과가 있다고 일반화하지 않습니다. <a href="https://arxiv.org/abs/2212.10496">Gao 등, 2022</a>.</li>
+<li><b>GraphRAG와 Agentic RAG:</b> 질문 종류·그래프 구축 비용·반복 검색 비용에 따라 선택하거나 결합합니다. 모델의 추론 능력이 좋아졌다는 이유만으로 그래프 방식 전체가 대체됐다고 결론내리지 않습니다. <a href="#l10">레슨 10</a>과 <a href="#l11">레슨 11</a>에서 비교합니다.</li>
+<li><b>도구와 판정:</b> 모델의 요청과 앱의 실행을 구분합니다. 도구 설명 외에도 지시·대화·스키마가 선택에 영향을 줍니다. 점수 누락·통신 실패를 정상적인 ‘관련 없음’ 값으로 해석하지 않습니다.</li>
+</ul></div>
+<p>키 파일·DB·사용자 업로드·실행 상태는 열람하지 않았습니다. API 없이 본문과 종이 평가표로 학습할 수 있으며, 실제 앱을 실행하는 과정은 별도의 실험입니다.</p>
+</section>

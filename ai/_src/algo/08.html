@@ -1,0 +1,232 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>AI 탐색: A*·minimax·MCTS</h2>
+  <p class="hook">1997년 체스 챔피언 카스파로프가 컴퓨터에 졌습니다. 그 컴퓨터가 쓴 대표 기술이 이 레슨의 알파-베타 가지치기 계열입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>내비게이션의 경로 찾기, 게임 AI(체스·바둑), 로봇의 동작 계획, 퍼즐 풀이는 "가능한 상태가 너무 많아서 다 훑을 수 없는" 문제입니다. 고전 AI의 큰 줄기는 <b>상태 공간(state space, 문제가 가질 수 있는 모든 상태)을 영리하게 탐색</b>하는 것이었습니다. 이 생각은 AlphaGo의 MCTS와, 번역·음성 인식 모델이 문장을 만들 때 쓰는 빔 서치(좋은 후보 몇 개만 남기며 나아가는 탐색)로 이어집니다. 레슨 6의 그래프 탐색에 "휴리스틱(경험으로 하는 어림짐작)"을 얹는다고 생각하면 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>낯선 도시에서 목적지를 찾을 때, 맹목 탐색은 눈을 감고 골목을 하나씩 다 가 보는 것입니다. 휴리스틱 탐색은 "목적지가 저쪽 탑 방향이니 그쪽 길을 먼저"라며 방향 감각을 쓰는 것입니다. 다만 방향 감각이 실제보다 부풀려지면(실제보다 멀다고 믿으면) 더 좋은 길을 놓칩니다. 게임 AI의 minimax는 "상대도 최선을 둘 것"이라 믿고, 내가 겪을 최악의 경우를 가장 작게 만드는 신중한 사람입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">상태 공간 탐색</span>은 (처음 상태, 할 수 있는 행동, 행동 뒤 바뀐 상태, 목표인지 검사, 경로 비용)으로 문제를 정한 뒤, 처음 상태에서 목표 상태로 가는 경로를 찾는 일입니다.</li>
+      <li><span class="term">A*</span>는 비용 <b>f(n) = g(n) + h(n)</b>(지금까지 든 비용 + 앞으로 남은 비용의 추정)이 가장 작은 노드를 먼저 펼칩니다. h 가 허용 가능(실제보다 크게 어림하지 않음)하면 최적해가 보장됩니다.</li>
+      <li><span class="term">적대적 탐색</span>은 두 사람이 번갈아 두며 서로 겨루는 게임에서 씁니다. <b>minimax</b>가 기본이고, <b>알파-베타 가지치기</b>는 결과를 바꾸지 않고 탐색을 줄입니다. <b>MCTS</b>는 무작위로 끝까지 두어 보는 시뮬레이션으로 수를 평가합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 상자 세 개가 있고 각 상자에 카드가 두 장씩 있습니다. 상자 1은 [3, 9], 상자 2는 [5, 7], 상자 3은 [2, 8]입니다. 내가 상자를 고르면 상대가 그 상자에서 작은 카드를 나에게 줍니다. 나는 큰 숫자를 원합니다.</p><p>상대는 상자 1에서 3, 상자 2에서 5, 상자 3에서 2를 줄 것입니다. 이 중 가장 큰 5를 주는 상자 2를 고르는 것이 최선입니다. 나는 최댓값(MAX)을, 상대는 최솟값(MIN)을 고른다고 보고 선택하는 이 방식이 곧 <b>minimax</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1950 · 섀넌</b>체스를 두는 컴퓨터 프로그램 논문에서, 수를 미리 읽는 minimax 와 평가 함수(판의 좋고 나쁨을 점수로 매기는 식)의 틀을 내놓았습니다. <em>그런데</em> 가지가 너무 많아 끝까지 읽을 수 없습니다.</li>
+      <li><b>1950~60년대 · 알파-베타</b>결과를 바꾸지 않으면서 읽지 않아도 되는 가지를 잘라내는 방법이 정리되었습니다. <em>그런데</em> 길 찾기처럼 목표가 하나인 문제에는 다른 도구가 필요했습니다.</li>
+      <li><b>1968 · 하트·닐슨·라파엘</b>SRI 의 로봇 Shakey 를 위해, f = g + h 로 최적 경로를 찾는 A* 를 발표했습니다. <em>그런데</em> 바둑처럼 평가 함수를 만들기 어려운 게임에서는 이 방식이 막힙니다.</li>
+      <li><b>2006 · 쿨롱 등</b>무작위 시뮬레이션으로 수를 평가하는 MCTS 가 제안되었고, 코치스와 세페스바리의 UCT 가 선택 규칙을 정리했습니다. 2016년 알파고는 이를 신경망과 결합했습니다. <em>그런데</em> 이 모든 방법은 해 공간이 거대하면 결국 한계가 있습니다. 최적해를 포기하는 대신 빠르게 좋은 해를 찾는 메타휴리스틱이 다음 레슨입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">맹목 탐색 비교</div>
+    <p>맹목 탐색은 목표가 어디 있는지 모르는 채 찾아 나가는 방법입니다. b 는 가지 수(분기 계수), d 는 가장 얕은 곳에 있는 해의 깊이, m 은 최대 깊이입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>탐색</th><th>완전성</th><th>최적성</th></tr>
+      <tr><td class="id">BFS</td><td>예</td><td>간선 비용 동일할 때</td></tr>
+      <tr><td class="id">DFS</td><td>아니오 (무한 깊이·사이클)</td><td>아니오</td></tr>
+      <tr><td class="id">균일 비용</td><td>예 (비용 &gt; 0)</td><td>예</td></tr>
+      <tr><td class="id">반복 심화</td><td>예</td><td>간선 비용 동일할 때</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>완전성(completeness)</b>은 해가 있으면 반드시 찾는지, <b>최적성(optimality)</b>은 찾은 해가 비용이 가장 낮은지를 뜻합니다.</li>
+      <li>시간은 BFS·균일 비용이 O(b^d) 이상이고 DFS가 O(b^m)입니다. 공간은 BFS가 O(b^d)라서 메모리가 먼저 바닥나고, DFS는 O(b·m)으로 매우 작습니다.</li>
+      <li><b>균일 비용 탐색(UCS)</b>은 g(n)이 작은 순으로 펼치는 다익스트라와 같은 생각입니다. <b>반복 심화(IDS)</b>는 깊이 제한을 1, 2, 3 ... 으로 늘려 가며 DFS를 되풀이해서, BFS의 완전성과 DFS의 작은 메모리를 합친 방법입니다. 위쪽 층을 되풀이하는 낭비는 가장 아래층이 압도적으로 커서 무시해도 됩니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: 메모리 vs 시간</b>BFS는 간선 수가 가장 적은 경로를 보장하지만 메모리를 지수로(기하급수적으로) 씁니다. DFS는 메모리가 작지만 최단이 아니고, 끝없이 깊은 길에 빠질 수 있습니다. 이 둘의 균형을 맞춘 것이 반복 심화입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">휴리스틱과 A*</div>
+    <div class="formula">f(n) = g(n) + h(n)<small>g 는 시작에서 n 까지 실제로 든 비용, h 는 n 에서 목표까지 남은 비용의 추정, f 는 이 노드를 지나는 전체 경로의 추정 비용입니다. f 가 가장 작은 노드를 먼저 펼칩니다.</small></div>
+    <ul class="plain">
+      <li><b>허용 가능(admissible)</b>은 모든 n 에서 h(n) ≤ 실제 남은 비용이라는 뜻입니다. 즉 <b>실제보다 크게 어림하지 않는다</b>는 말입니다. 이 조건이면 A*(트리 탐색)는 최적해를 줍니다.</li>
+      <li><b>일관성(consistent, 단조)</b>은 모든 간선 n→n' 에서 h(n) ≤ c(n, n') + h(n') 이라는 뜻입니다. 삼각 부등식(돌아가는 길이 질러가는 길보다 짧을 수 없다는 규칙)과 같으며, 일관적이면 허용 가능합니다. 일관적이면 한 번 펼친 노드를 다시 열 일이 없습니다.</li>
+      <li>h=0 이면 균일 비용 탐색(다익스트라)이 되고, g=0 이면 탐욕 최선 우선 탐색(greedy best-first)이 됩니다. 후자는 빠르지만 최적이 아닙니다.</li>
+      <li>격자(바둑판 모양) 이동의 대표 휴리스틱은 <b>맨해튼 거리</b> |Δ행| + |Δ열|(가로와 세로로 움직여야 하는 칸 수)입니다. 상하좌우로만 이동할 때 허용 가능합니다.</li>
+    </ul>
+    <p>다음 격자에서 S(0,0)에서 G(1,3)까지 상하좌우로 한 칸씩(비용 1) 이동합니다. # 는 벽, 좌표는 (행, 열)이고 h 는 맨해튼 거리입니다.</p>
+<pre class="code"><code>S . # .     행0
+. . # G     행1
+. . . .     행2</code></pre>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">A* 펼치는 순서 (f 가 같으면 h 가 작은 쪽 먼저)</span></summary><div class="pbody"><ol>
+      <li>(0,0): g=0, h=4, <b>f=4</b>. 이웃 (0,1), (1,0) 의 f 는 둘 다 1+3 = 4 입니다.</li>
+      <li>(0,1): g=1, h=3, f=4. 오른쪽 (0,2)는 벽이고, 아래 (1,1)은 g=2, h=2, f=4 입니다.</li>
+      <li>(1,1): f=4 (h 가 더 작아서 먼저 펼칩니다). 오른쪽 (1,2)는 벽이고, 아래 (2,1)은 g=3, h=3, <b>f=6</b>으로 껑충 뜁니다.</li>
+      <li>(1,0): f=4. 아래 (2,0)은 g=2, h=4, f=6 입니다.</li>
+      <li>f=4 후보가 바닥나서 f=6 노드를 펼칩니다. (2,1) → (2,2)(g=4, h=2) → (2,3)(g=5, h=1) → (1,3)(g=6, h=0, f=6) 에 도착합니다.</li>
+      <li>최단 경로 비용은 <b>6</b>이고 경로는 (0,0)-(0,1)-(1,1)-(2,1)-(2,2)-(2,3)-(1,3) 입니다. 펼친 노드는 목표를 포함해 8개이고, 같은 격자를 BFS 로 풀면 9개입니다. 휴리스틱이 좋을수록 차이가 커집니다.</li>
+    </ol></div></details>
+    <p>f 가 4에서 6으로 뛴 것은 h 가 벽을 몰라서 낙관적으로 4라고 어림했기 때문입니다. 낙관적(실제보다 작게 어림함)이어서 최적이 보장되었습니다. 만약 h 가 실제보다 크게 부풀려졌다면(과대평가) 좋은 경로를 건너뛸 수 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">minimax와 알파-베타 가지치기</div>
+    <p>두 사람이 번갈아 두는 제로섬 게임(한쪽이 이득을 보면 다른 쪽이 손해를 보는 게임)에서 <b>MAX</b>(나)는 값을 키우려 하고 <b>MIN</b>(상대)은 줄이려 합니다. 맨 아래 잎의 평가값을 위로 올리면서, MAX 층은 최댓값을, MIN 층은 최솟값을 고릅니다. 루트가 MAX 이고 자식이 3개(MIN)이며, 각각 잎이 3개인 트리입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>MIN 노드</th><th>잎 값</th><th>MIN 이 고름</th></tr>
+      <tr><td>가</td><td>3, 12, 8</td><td>3</td></tr>
+      <tr><td>나</td><td>2, 4, 6</td><td>2</td></tr>
+      <tr><td>다</td><td>14, 5, 2</td><td>2</td></tr>
+    </table></div>
+    <p>MAX 는 3, 2, 2 중 최대인 <b>3</b>을 고르므로 노드 "가" 쪽으로 둡니다. 시간은 O(b^m)이라 깊이가 깊으면 불가능합니다. 그래서 깊이를 제한하고, 평가 함수로 잎의 값을 어림합니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">알파-베타: 잎 9개 중 7개만 본다</span></summary><div class="pbody"><ol>
+      <li>알파(α)는 MAX 가 확보한 최고 값, 베타(β)는 MIN 이 확보한 최저 값입니다. 처음에는 α=−∞, β=+∞ 입니다.</li>
+      <li>"가": 3, 12, 8 을 모두 보고 3 을 얻습니다. 루트의 <b>α = 3</b> 이 됩니다.</li>
+      <li>"나": 첫 잎 2 를 보는 순간 MIN 의 값은 2 이하로 정해집니다. 2 ≤ α(3) 라서 MAX 는 절대 이 쪽을 고르지 않습니다. 그래서 나머지 4, 6 은 <b>가지치기</b>합니다.</li>
+      <li>"다": 14, 5, 2 를 보면서 β 가 14 → 5 → 2 로 줄고, 2 ≤ α 가 되어 이 노드의 값은 2 입니다.</li>
+      <li>결과 루트 값은 3 으로 minimax 와 <b>같고</b>, 본 잎은 3, 12, 8, 2, 14, 5, 2 의 7개입니다. 가지치기는 답을 바꾸지 않습니다.</li>
+    </ol></div></details>
+    <p>좋은 수부터 보도록 수를 잘 정렬하면 가지치기가 많아집니다. 가장 좋은 경우 O(b^(m/2))이 되어, 같은 시간에 두 배 깊이까지 읽을 수 있습니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 알파-베타는 근사가 아니다</b>알파-베타는 minimax 와 항상 같은 값을 줍니다. 정확도를 포기하는 휴리스틱이 아니라, 필요 없는 계산을 건너뛰는 속도 개선입니다. 틀릴 수 있는 것은 깊이 제한과 평가 함수입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">MCTS(몬테카를로 트리 탐색)와 UCB</div>
+    <p>바둑처럼 가지가 너무 많고 평가 함수를 만들기 어려운 게임에서 씁니다. 무작위로 끝까지 두어 보기(rollout)를 많이 한 뒤, 승률이 높은 수를 고릅니다. 한 번의 반복은 네 단계입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>단계</th><th>하는 일</th></tr>
+      <tr><td class="id">1 선택</td><td>루트에서 UCB 값이 큰 자식을 따라 내려감</td></tr>
+      <tr><td class="id">2 확장</td><td>아직 안 가 본 수를 트리에 새 노드로 추가</td></tr>
+      <tr><td class="id">3 시뮬레이션</td><td>새 노드에서 끝까지 무작위(또는 정책)로 둠</td></tr>
+      <tr><td class="id">4 역전파</td><td>결과(승·패)를 경로의 노드들에 반영</td></tr>
+    </table></div>
+    <div class="formula">UCB = w/n + c · √( ln N / n )<small>w 는 이 자식의 승수, n 은 이 자식의 방문 수, N 은 부모의 방문 수, c ≈ √2 입니다. 앞 항은 활용(exploitation, 잘된 수를 더 해 보기), 뒤 항은 탐험(exploration, 덜 해 본 수를 해 보기)입니다.</small></div>
+    <p>부모 N=10 일 때 자식 A(w=6, n=8)는 0.75 + 1.414 × √(ln10 / 8) ≈ 0.75 + 0.76 = <b>1.51</b>, 자식 B(w=1, n=2)는 0.5 + 1.414 × √(ln10 / 2) ≈ 0.5 + 1.52 = <b>2.02</b>입니다. 승률은 A 가 높지만 B 는 덜 가 봐서 탐험 항이 크므로 <b>B 를 먼저 선택</b>합니다. 이렇게 자주 가 본 좋은 수와 덜 가 본 후보 사이의 균형을 잡습니다.</p>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>알파고와 이세돌</b>2016년 3월 알파고는 이세돌 9단과의 다섯 번 대국에서 4승 1패를 거뒀습니다. 알파고는 MCTS 에 정책·가치 신경망(둘 만한 수와 판세를 알려 주는 신경망)을 결합해 살펴볼 수를 줄였습니다. 고전 탐색과 학습을 합치면 더 강해진다는 것을 보여 준 사례입니다.<small class="src">출처: 방식은 Silver 등, Mastering the game of Go with deep neural networks and tree search, Nature, 2016년 1월(대국 전 발표) / 대국 결과는 Google DeepMind Challenge Match, 2016년 3월</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">A*, 알파-베타, UCB 를 코드로 확인</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>격자와 맨해튼 거리 h 를 만듭니다.<pre class="code"><code>import heapq
+
+grid = [&quot;S.#.&quot;, &quot;..#G&quot;, &quot;....&quot;]
+S, G = (0, 0), (1, 3)
+free = {(r, c) for r in range(3) for c in range(4)
+        if grid[r][c] != &quot;#&quot;}
+
+def h(p):
+    return abs(p[0] - G[0]) + abs(p[1] - G[1])
+
+print(h(S), h((2, 2)))</code></pre><span class="out">예상 결과: 4 2</span></li>
+        <li>A* 를 돌려 최단 비용과 펼친 순서를 봅니다.<pre class="code"><code>def astar():
+    pq, g, done = [(h(S), h(S), S)], {S: 0}, []
+    while pq:
+        f, _, u = heapq.heappop(pq)
+        if u in done:
+            continue
+        done.append(u)
+        if u == G:
+            return g[u], done
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            v = (u[0] + dr, u[1] + dc)
+            if v not in free or g[u] + 1 &gt;= g.get(v, 99):
+                continue
+            g[v] = g[u] + 1
+            heapq.heappush(pq, (g[v] + h(v), h(v), v))
+
+print(astar())</code></pre><span class="out">예상 결과: (6, [(0, 0), (0, 1), (1, 1), (1, 0), (2, 1), (2, 2), (2, 3), (1, 3)])</span></li>
+        <li>알파-베타로 평가한 잎과 루트 값을 봅니다.<pre class="code"><code>tree = [[3, 12, 8], [2, 4, 6], [14, 5, 2]]
+seen = []
+alpha = -99
+for leaves in tree:
+    beta = 99
+    for x in leaves:
+        seen.append(x)
+        beta = min(beta, x)
+        if beta &lt;= alpha:
+            break
+    alpha = max(alpha, beta)
+print(alpha, seen)</code></pre><span class="out">예상 결과: 3 [3, 12, 8, 2, 14, 5, 2]</span></li>
+        <li>MCTS 의 UCB 값을 계산합니다.<pre class="code"><code>import math
+
+for w, n in ((6, 8), (1, 2)):
+    ucb = w / n + math.sqrt(2 * math.log(10) / n)
+    print(w, n, round(ucb, 2))</code></pre><span class="out">예상 결과: 6 8 1.51 / 1 2 2.02</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계의 h 를 <code>h = lambda p: 0</code> 으로 바꾸고 2단계의 print(astar()) 를 다시 실행해 보세요(다익스트라와 같아집니다).</p>
+      <details><summary>결과 확인</summary><p>h 가 0이면 최단 비용은 똑같이 6이지만 펼친 노드가 8개에서 9개로 늘어납니다. 이 작은 격자에서는 차이가 작지만, 휴리스틱이 좋을수록 펼치는 노드가 줄어듭니다. 알파-베타는 잎 9개 중 4, 6 을 건너뛰고도 루트 값 3 을 그대로 얻었습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>f = g + h</b> 온 길 더하기 갈 길 추정입니다. g 만 쓰면 균일 비용, h 만 쓰면 탐욕 탐색입니다.</p><p><b>선확시역</b> MCTS 4단계는 선택, 확장, 시뮬레이션, 역전파입니다.</p><p><b>허용 가능은 과대평가 금지</b> h 는 실제보다 작거나 같아야 A* 가 최적입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">minimax와 알파-베타 직접 해 보기</p>
+      <p>루트(MAX)에 자식이 두 개 있고, 둘 다 MIN 노드 P, Q 입니다. P 의 잎은 4, 9 이고 Q 의 잎은 3, 8 입니다. (1) minimax 값을 구하세요. (2) 알파-베타로 평가하면 건너뛰는 잎이 있나요?</p>
+      <details><summary>힌트 1</summary><p>P 의 값 = min(4, 9), Q 의 값 = min(3, 8). 루트 = 둘 중 큰 값입니다.</p></details>
+      <details><summary>힌트 2</summary><p>P 를 본 뒤 루트의 α = 4. Q 의 첫 잎이 3 이면 3 ≤ 4 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) P = 4, Q = 3, 루트 = max(4, 3) = <b>4</b> 입니다. (2) P 를 모두 보고 α = 4 가 됩니다. Q 의 첫 잎 3 을 보면 MIN 의 값이 3 이하로 정해져서 MAX 에게 4 보다 못합니다. 그래서 두 번째 잎 8 은 <b>건너뜁니다</b>. 결과는 같은 4 입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>A* 알고리즘이 노드를 평가하는 식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="f = g − h 가 아니라 g + h 입니다. 지금까지의 비용에 앞으로 남은 비용 추정을 더해 전체 경로 비용을 어림합니다.">f(n) = g(n) − h(n)</button>
+        <button class="opt" type="button" data-why="g(n) × h(n) 같은 곱은 쓰지 않습니다. 비용이므로 합산해야 전체 경로 비용 추정이 됩니다.">f(n) = g(n) × h(n)</button>
+        <button class="opt" type="button" data-ok>f(n) = g(n) + h(n)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>g 는 온 길, h 는 갈 길의 추정입니다. 합이 가장 작은 노드부터 펼칩니다. g만 쓰면 균일 비용, h만 쓰면 탐욕 탐색입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>A*가 최적해를 보장하기 위한 휴리스틱의 조건은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>실제 남은 비용을 과대평가하지 않는다</button>
+        <button class="opt" type="button" data-why="항상 0 일 필요는 없습니다. h=0 은 다익스트라가 되어 최적이지만 느려질 뿐이고 최적의 조건은 과대평가 금지입니다.">값이 항상 0 이어야 한다</button>
+        <button class="opt" type="button" data-why="실제 비용보다 크게 부풀리면 좋은 경로를 건너뛰어 최적이 깨집니다. 부풀리는 쪽이 아니라 작게 어림해야 합니다.">실제 남은 비용보다 항상 크다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>h(n) ≤ h*(n) 이 허용 가능성입니다(h* 는 실제 남은 비용). 낙관적일수록 안전하지만 너무 작으면 탐색이 늘어납니다. 허용 가능 = 과대평가 금지입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>알파-베타 가지치기에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="결과가 달라지지 않습니다. 알파-베타는 minimax 와 같은 값을 보장하고 필요 없는 가지의 계산만 생략합니다.">minimax 보다 근사적인 값을 준다</button>
+        <button class="opt" type="button" data-ok>minimax 와 같은 값을 더 적은 노드 평가로 얻는다</button>
+        <button class="opt" type="button" data-why="적대적 탐색용이므로 협력 게임과 단일 에이전트 경로 찾기에는 맞지 않습니다. 경로 탐색은 A* 의 영역입니다.">길 찾기 문제에서 A* 대신 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>더 볼 필요가 없는 가지를 잘라서 같은 답을 빨리 얻습니다. 수 정렬이 좋을수록 절약이 큽니다. 같은 답, 더 적은 계산입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>모든 간선 비용이 같은 그래프에서 해를 가장 적은 간선 수로 찾는 것이 보장되고 완전한 탐색은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="깊이 우선 탐색은 먼저 발견한 깊은 해를 낼 수 있어 최단이 보장되지 않고, 무한 깊이에서는 완전하지도 않습니다.">깊이 우선 탐색</button>
+        <button class="opt" type="button" data-ok>너비 우선 탐색</button>
+        <button class="opt" type="button" data-why="깊이 제한 탐색은 제한보다 깊은 곳의 해를 놓치므로 완전하지 않습니다. 제한을 늘려 가며 반복하는 것이 반복 심화입니다.">깊이 제한 탐색</button>
+        <button class="opt" type="button" data-why="언덕 오르기는 지역 최적에 갇힐 수 있는 국소 탐색이라 완전성도 최적성도 보장하지 않습니다.">언덕 오르기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>BFS는 가까운 층부터 훑어서 비용이 같으면 최단 경로를 줍니다. 단점은 메모리 O(b^d)입니다. 완전하면서 최적인 것은 BFS, 균일 비용, 반복 심화(비용이 같을 때)입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADP</span><span class="chip">Azure AI-901</span></div>
+    <p>국내 시험은 BFS·DFS의 특징, 휴리스틱 탐색(A*)의 f = g + h, 허용 가능성을 개념 문제로 묻습니다. 알파-베타 가지치기 결과(어느 잎을 건너뛰는지)도 문제로 나올 수 있습니다. 국외 시험은 탐색보다 ML(머신러닝)이 중심이라 가볍게 다룹니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>IDA*</b> A*와 반복 심화를 합쳐서 메모리를 줄인 탐색입니다.</li>
+      <li><b>휴리스틱 설계</b> 8퍼즐에서 맨해튼 거리와 잘못 놓인 타일 수를 비교해 보고, 어느 휴리스틱이 더 나은지 따지는 휴리스틱 지배(dominance)도 찾아보세요.</li>
+      <li><b>AlphaGo·AlphaZero</b> MCTS에 신경망(정책·가치)을 결합해 바둑을 푼 방식입니다.</li>
+      <li><b>기댓값 minimax(expectimax)</b> 주사위처럼 우연이 끼어드는 게임에서 쓰는 탐색입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>여기까지는 "정확한 최적해"를 찾는 탐색이었습니다. 다음 레슨 9에서는 해 공간이 너무 커서 "충분히 좋은 해"로 만족하는 메타휴리스틱을 배웁니다. 또 지식을 규칙·논리·그래프로 나타내는 방법도 봅니다. 강화학습의 탐색은 <a href="apps.html#l4">apps.html#l4</a>에서 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

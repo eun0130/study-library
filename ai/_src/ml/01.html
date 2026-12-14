@@ -1,0 +1,174 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>머신러닝 개요</h2>
+  <p class="hook">1959년 IBM의 아서 새뮤얼은 체커 두는 프로그램을 연구하며 논문 제목에 "머신러닝"이라는 말을 올렸습니다. 규칙을 일일이 가르치지 않았는데 어떻게 실력이 늘었을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>스팸 메일을 걸러내는 규칙을 사람이 직접 쓴다고 해 봅시다. "무료"가 들어가면 스팸, "회의"가 들어가면 정상... 규칙은 끝없이 늘어나고 스팸 제작자는 금방 피해 갑니다. 그래서 <b>예시를 많이 보여 주고 규칙은 컴퓨터가 찾게 하는</b> 방식이 필요해졌습니다. 이것이 머신러닝(Machine Learning, 기계학습)입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>아이에게 "고양이"를 가르칠 때 귀의 길이나 수염의 규칙을 설명하지 않고 고양이 사진을 여러 장 보여 줍니다. 아이는 스스로 고양이다움을 익힙니다. 머신러닝도 설명서 대신 <b>예시</b>로 배웁니다. 다만 아이와 달리 모델은 예시에 없던 상황에서 쉽게 틀립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">머신러닝</span>은 규칙을 하나하나 프로그래밍하지 않고 <b>데이터로부터 패턴(규칙)을 학습</b>해 예측하고 판단하는 기술입니다. 셋의 포함 관계는 인공지능(AI, 사람처럼 판단하는 기술) ⊃ 머신러닝(ML) ⊃ 딥러닝(DL, 여러 층의 신경망으로 배우는 기술)입니다.</li>
+      <li><span class="term">학습 방식</span>은 정답(라벨)이 있는지, 보상이 있는지로 나뉩니다. 지도, 비지도, 준지도, 자기지도, 강화 학습이 있습니다.</li>
+      <li><span class="term">파라미터 vs 하이퍼파라미터</span>. 파라미터는 학습으로 <b>모델이 찾는 값</b>(회귀 계수, 가중치: 입력이 결과에 미치는 영향의 크기), 하이퍼파라미터는 학습 전에 <b>사람이 정하는 값</b>(k, 학습률, 트리 깊이)입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 과일 가게에서 사과와 배를 구분하는 법을 아이에게 가르칩니다. "둥글고 빨가면 사과"라고 규칙을 말해 주는 대신, 사과와 배 사진 20장을 보여 주고 이름을 알려 줍니다.</p><p>그 뒤 새 과일을 보여 주면 아이는 "이건 사과 사진들과 더 닮았네"라고 답합니다. 사진이 <b>특성</b>(색, 모양)이고 이름이 <b>라벨</b>입니다. 사진을 많이 볼수록 정확해지는 과정이 <b>학습</b>, 새 과일을 맞히는 일이 <b>예측</b>입니다. 이것이 곧 <b>지도학습</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1950 · 앨런 튜링</b>논문 「Computing Machinery and Intelligence」에서 "기계가 생각할 수 있는가"를 물었습니다. <em>그런데</em> 기계를 어떻게 똑똑하게 만드는지는 열려 있었습니다.</li>
+      <li><b>1957 · 프랭크 로젠블랫의 퍼셉트론</b>데이터로 가중치를 조정해 분류하는 학습 기계(퍼셉트론)를 만들었습니다. <em>그런데</em> 1969년 민스키와 페퍼트가 한 층짜리는 XOR(둘 중 하나만 참일 때 참이 되는 논리) 같은 문제를 못 푼다고 지적했습니다.</li>
+      <li><b>1959 · 아서 새뮤얼의 체커 프로그램</b>스스로 대국하며 평가 방식을 고쳐 나가는 프로그램을 발표했습니다. <em>그런데</em> 몇몇 사례를 넘어 "새 데이터에서도 잘 맞는가"를 따지는 통계(데이터로 규칙을 찾는 수학)의 틀이 필요했습니다.</li>
+      <li><b>1990년대 이후 · 통계적 학습</b>SVM, 앙상블(여러 모델을 합치는 방법) 같은 방법과 평가 이론이 자리 잡았습니다. 데이터도 쌓이면서 머신러닝이 실제 업무로 퍼졌습니다. <em>그런데</em> 학습 데이터에만 잘 맞는 모델이 문제였습니다. 다음 레슨 과적합으로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">규칙 기반 vs 머신러닝</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>입력 → 출력</th></tr>
+      <tr><td class="id">규칙 기반</td><td>데이터 + <b>규칙</b> → 답. 규칙은 사람이 씀</td></tr>
+      <tr><td class="id">머신러닝</td><td>데이터 + <b>답</b> → 규칙(모델). 규칙은 학습으로 얻음</td></tr>
+    </table></div>
+    <div class="formula">AI ⊃ ML ⊃ DL<small>AI는 지능적 행동 전반, ML은 데이터로 학습하는 AI, DL은 여러 층의 신경망을 쓰는 ML</small></div>
+    <div class="note"><b>용어 정리</b> 특성(feature, 독립변수, 입력)은 모델이 보는 열이고, 라벨(label, 타깃, 종속변수, 정답)은 맞히려는 값입니다. 한 행은 샘플(sample, 관측치)입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">학습 방식 5가지</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>특징과 예</th></tr>
+      <tr><td class="id">지도학습</td><td>입력과 정답 쌍으로 배움. 회귀, 분류. 예: 집값 예측, 스팸 분류</td></tr>
+      <tr><td class="id">비지도학습</td><td>정답 없이 구조를 찾음. 군집(비슷한 것끼리 묶기), 차원 축소(특성 수 줄이기), 연관 규칙. 예: 고객 세분화</td></tr>
+      <tr><td class="id">준지도학습</td><td>정답 있는 데이터 조금 + 정답 없는 데이터 많이. 정답 달기가 비쌀 때</td></tr>
+      <tr><td class="id">자기지도학습</td><td>데이터에서 정답을 직접 만들어 배움(문장의 빈칸 맞히기). 대형 언어 모델의 사전학습(본격 학습 전의 기초 학습)에 씀</td></tr>
+      <tr><td class="id">강화학습</td><td>에이전트(행동하는 프로그램)가 행동하고 보상을 받으며, 보상 합계를 최대로 만듦. 예: 게임, 로봇</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>지도학습 종류</th><th>출력</th></tr>
+      <tr><td class="id">회귀(regression)</td><td>연속적인 숫자. 예: 집값 3억 2천만 원, 기온 21.5도</td></tr>
+      <tr><td class="id">분류(classification)</td><td>범주(클래스). 예: 스팸/정상, 고양이/개/새</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>로지스틱 회귀는 이름에 "회귀"가 있지만 <b>분류</b> 알고리즘입니다(확률을 회귀로 구한 뒤 임계값, 즉 가르는 기준선으로 나눕니다). 반대로 "군집"은 정답이 없으므로 분류가 아니라 비지도입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">학습 흐름과 데이터 용어</div>
+    <div class="chips"><span class="chip">1 수집</span><span class="chip">2 전처리</span><span class="chip">3 학습</span><span class="chip">4 평가</span><span class="chip">5 배포·모니터링</span></div>
+    <ul class="plain">
+      <li><b>수집</b> 풀 문제를 정하고 데이터를 모읍니다. 어떤 값을 맞힐지부터 정합니다.</li>
+      <li><b>전처리</b> 결측치(빠진 값) 처리, 이상치(유난히 튀는 값) 처리, 인코딩(글자를 숫자로 바꾸기), 스케일링(값의 크기 맞추기). 실무에서는 흔히 가장 많은 시간이 드는 단계입니다(정확한 비율은 조사마다 다릅니다).</li>
+      <li><b>학습</b> 손실(loss, 오차를 숫자로 나타낸 값)을 줄이도록 파라미터를 조정합니다.</li>
+      <li><b>평가</b> 학습에 쓰지 않은 데이터로 성능을 잽니다(다음 레슨).</li>
+      <li><b>배포</b> 완성한 모델을 서비스에 올리고, 성능이 떨어지지 않는지 계속 지켜봅니다(<a href="mlops.html#l7">mlops.html#l7</a>).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>파라미터와 하이퍼파라미터를 헷갈리기 쉽습니다. 선형 회귀의 기울기 계수와 신경망의 가중치는 <b>파라미터</b>, k-NN의 k와 랜덤 포레스트의 트리 개수는 <b>하이퍼파라미터</b>입니다. "누가 정하나?"로 구분하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>체커를 스스로 배운 프로그램</b>아서 새뮤얼은 IBM에서 체커 프로그램을 만들었습니다. 이 프로그램은 자기 자신과 대국하며 수의 가치를 평가하는 방식을 스스로 고쳐 나갔고, 1959년 논문에 실렸습니다. 사람이 모든 규칙을 쓰지 않아도 경험으로 실력이 는다는 점 때문에 머신러닝의 출발점으로 자주 언급됩니다.<small class="src">출처: A. L. Samuel, "Some Studies in Machine Learning Using the Game of Checkers", IBM Journal of Research and Development, 1959</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">붓꽃 데이터로 분류기 첫 학습</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>붓꽃(iris) 데이터를 불러오고 모양을 봅니다. 150송이, 특성 4개입니다.
+<pre class="code"><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+X, y = load_iris(return_X_y=True)
+print(X.shape, y.shape)</code></pre><span class="out">예상 결과: (150, 4) (150,)</span></li>
+        <li>학습용 70%와 시험용 30%로 나눕니다.
+<pre class="code"><code>Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, random_state=0)</code></pre></li>
+        <li>k-NN 분류기(이웃 3개)를 학습하고 시험 점수를 봅니다.
+<pre class="code"><code>from sklearn.neighbors import KNeighborsClassifier
+m = KNeighborsClassifier(n_neighbors=3)
+m.fit(Xtr, ytr)
+print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 0.978</span></li>
+        <li>하이퍼파라미터 k만 바꿔 점수를 비교합니다.
+<pre class="code"><code>for k in (1, 15, 100):
+    mk = KNeighborsClassifier(n_neighbors=k)
+    mk.fit(Xtr, ytr)
+    print(k, round(mk.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 1 0.978 / 15 0.978 / 100 0.6 (한 줄씩 출력)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> k = 100 은 학습 표본(105개)과 비슷합니다. 점수가 왜 급락했는지 생각해 보세요. random_state 를 1 로 바꾸면 점수가 조금 달라집니다.</p>
+      <details><summary>결과 확인</summary><p>k 가 너무 크면 거의 모든 점이 가장 많은 클래스(분류 결과의 종류)로 분류되어 과소적합(너무 단순해서 못 맞힘)이 됩니다. k 는 사람이 정하는 하이퍼파라미터입니다. 또 나누는 방식에 따라 점수가 흔들린다는 것도 확인할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>지도 · 비지도 · 강화</b> 정답을 주면 지도, 정답이 없으면 비지도, 점수(보상)만 주면 강화입니다.</p><p><b>마트료시카</b> AI 인형 안에 ML 인형, 그 안에 DL 인형이 들어 있습니다(AI ⊃ ML ⊃ DL).</p><p><b>하이퍼는 사람이</b> 학습 전에 사람이 위에서 정하면 하이퍼파라미터, 학습하며 모델이 구하면 파라미터입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">문제 유형 분류하기</p>
+      <p>다음 네 가지가 지도 회귀, 지도 분류, 비지도, 강화 중 무엇인지 각각 답하세요. (가) 내일 최고기온 예측 (나) 신용카드 거래의 사기 여부 판별 (다) 라벨 없는 고객 구매 기록을 비슷한 그룹으로 묶기 (라) 로봇이 걸음마를 시도하며 넘어지지 않으면 점수를 받는 학습</p>
+      <details><summary>힌트 1</summary><p>출력이 숫자인지, 범주인지 먼저 보세요. 정답 라벨이 없다는 말이 있는 것은?</p></details>
+      <details><summary>힌트 2</summary><p>"점수(보상)를 받는다"는 표현은 어느 학습의 핵심 단어일까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 지도 <b>회귀</b>(연속 숫자 출력). (나) 지도 <b>분류</b>(사기/정상 두 범주). (다) <b>비지도</b>(군집, 정답 없음). (라) <b>강화학습</b>(행동과 보상). 이 네 가지만 구분해도 필기시험의 첫 유형은 대부분 풀립니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>입력 데이터와 정답(라벨) 쌍으로 모델을 학습시키는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="비지도학습은 정답 라벨 없이 데이터의 구조(군집 등)만 찾습니다. 정답 쌍이 주어지는 방식이 아닙니다.">비지도학습</button>
+        <button class="opt" type="button" data-ok>지도학습</button>
+        <button class="opt" type="button" data-why="강화학습은 정답 대신 행동에 대한 보상을 받아 학습합니다. 입력과 정답 쌍을 쓰는 방식이 아닙니다.">강화학습</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 선생님(정답)이 감독한다고 해서 지도(supervised)입니다. 정답 유무 하나로 지도와 비지도를 가릅니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>다음 중 회귀 문제에 해당하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>아파트의 면적과 위치로 매매가격 예측</button>
+        <button class="opt" type="button" data-why="양성/음성처럼 범주를 맞히는 문제는 분류입니다. 출력이 연속 숫자가 아닙니다.">종양 사진이 양성인지 음성인지 판별</button>
+        <button class="opt" type="button" data-why="비슷한 고객끼리 묶는 일은 정답 없는 군집(비지도)이며 숫자를 예측하는 회귀가 아닙니다.">고객을 구매 패턴이 비슷한 그룹으로 묶기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 회귀는 연속된 숫자(가격, 온도, 매출)를 맞히는 문제입니다. 출력이 범주면 분류, 정답이 없으면 비지도입니다. 기억 한 줄: 숫자면 회귀, 이름표면 분류.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>다음 중 하이퍼파라미터에 해당하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="회귀 계수는 학습 과정에서 데이터로부터 모델이 찾아내는 파라미터입니다. 사람이 미리 정하는 값이 아닙니다.">선형 회귀의 기울기 계수</button>
+        <button class="opt" type="button" data-why="신경망의 가중치도 학습으로 갱신되는 파라미터입니다. 하이퍼파라미터는 학습 시작 전에 사람이 정하는 값입니다.">신경망의 가중치</button>
+        <button class="opt" type="button" data-ok>k-NN에서 이웃의 수 k</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. k는 학습 전에 사람이 정하고 튜닝하는 값입니다. 기억법: 학습으로 변하면 파라미터, 사람이 고르면 하이퍼파라미터.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 머신러닝 학습 방식에 대한 설명 중 옳지 않은 것은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 준지도학습은 라벨이 있는 소량 데이터와 라벨 없는 대량 데이터를 함께 사용합니다.">준지도학습은 소량의 라벨 데이터와 다량의 비라벨 데이터를 함께 사용한다</button>
+        <button class="opt" type="button" data-ok>비지도학습은 정답 라벨과 입력의 대응 관계를 학습하여 새 입력의 정답을 예측한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 강화학습은 에이전트가 환경과 상호작용하며 받는 보상의 누적을 최대화하도록 학습합니다.">강화학습은 보상을 최대화하는 행동 정책을 학습한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 자기지도학습은 데이터 일부를 가리고 맞히는 식으로 데이터 자체에서 정답을 만들어 냅니다.">자기지도학습은 데이터 자체에서 학습용 정답을 만들어 낸다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 입력-정답 대응을 학습하는 것은 지도학습입니다. 비지도는 정답 없이 구조를 찾습니다. 시험에서는 학습 방식 이름과 정의를 바꿔치기하는 보기가 단골입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">AWS AI Practitioner</span></div>
+    <p>학습 방식 분류, 회귀와 분류의 구분, AI·ML·DL 포함 관계, 파라미터와 하이퍼파라미터의 구분이 뜻을 묻는 문제로 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>No Free Lunch 정리</b> 모든 문제에서 가장 좋은 알고리즘은 없다는 원리입니다. 그래서 알고리즘을 여러 개 비교해 봐야 합니다.</li>
+      <li><b>머신러닝을 쓰지 않아도 되는 경우</b> 규칙 몇 줄로 풀리거나, 데이터가 거의 없거나, 틀렸을 때 이유를 반드시 설명해야 하는 문제는 규칙이나 단순한 통계가 더 낫습니다. 실무에서는 "평균으로 찍기" 같은 기준선(baseline)을 먼저 만들고, 모델이 그것을 이기는지부터 봅니다.</li>
+      <li><b>손실 함수</b> 학습의 목표를 숫자로 정한 것입니다. 회귀는 MSE(오차를 제곱해 평균한 값), 분류는 교차 엔트로피(확률이 정답과 얼마나 다른지 재는 값)를 많이 씁니다.</li>
+      <li><b>온라인 학습 vs 배치 학습</b> 데이터가 들어올 때마다 모델을 고치느냐, 모아 두었다가 한 번에 학습하느냐의 차이입니다.</li>
+      <li><b>인스턴스 기반 vs 모델 기반</b> 사례를 기억해 두고 비교하는 방식(k-NN)과 사례에서 규칙을 뽑아내는 방식(회귀)의 구분입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>배우는 방식을 알았으니, 다음 레슨 <a href="#l2">과적합과 편향-분산</a>에서 "잘 배웠는지"를 어떻게 믿을 수 있게 재는지 봅니다. 필요한 수학은 <a href="math.html#l6">math.html#l6</a>(확률)입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

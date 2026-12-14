@@ -1,0 +1,256 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>에이전트 평가와 비용 통제: 궤적·LLM 심판·예산·실패 분석</h2>
+  <p class="hook">한 번 성공한 에이전트와 열 번 모두 성공하는 에이전트는 다릅니다. 2024년 tau-bench 논문은 당시의 gpt-4o 가 소매 과제에서 한 번 시도의 성공률이 약 61% 인데, 같은 과제를 8번 모두 성공하는 비율(pass^8)은 25% 아래로 떨어진다고 보고했습니다.</p>
+  <p class="note">먼저 읽기: <a href="llm.html#l9">llm.html#l9</a> 에서 BLEU·ROUGE·perplexity, LLM 심판의 편향, 벤치마크 오염을 배웠습니다. 여기서는 그 평가를 "여러 단계로 움직이는 에이전트"에 맞게 확장합니다. 결과만이 아니라 과정(궤적), 일관성(pass^k), 비용을 함께 봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>에이전트는 같은 입력에도 다른 길로 가고, 최종 답이 맞아도 불필요한 호출을 열 번 했을 수 있습니다. 평가가 없으면 프롬프트나 모델을 바꿨을 때 좋아졌는지 나빠졌는지 모르고, 비용이 슬금슬금 오르는 것도 눈치채지 못합니다. 평가는 "바꿀 용기"를 주는 안전망이고, 비용 통제는 폭주를 막는 브레이크입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>운전면허 시험입니다. 도착만 했는지(결과)가 아니라 신호를 지켰는지, 불필요하게 돌아갔는지(궤적)를 봅니다. 시험관이 사람이면 비싸고 느리니 보조 채점 장치(LLM 심판)를 쓰되, 장치가 한쪽으로 치우치지 않는지 가끔 사람이 확인합니다. 하루에 한 번 합격한 사람보다 열 번 모두 합격하는 사람을 믿고 운전대를 맡깁니다(pass^k). 비유의 한계: 면허 시험은 코스가 같지만 에이전트의 입력은 매번 달라집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">결과 평가와 궤적 평가</span>: 결과는 최종 답이나 최종 상태가 맞는지 보고, <span class="term">궤적(trajectory)</span>은 도구를 어떤 순서로 몇 번 불렀는지를 봅니다. 궤적에서는 필수 단계를 했는지, 군더더기 단계가 없는지, 순서가 맞는지, 위험한 호출이 없는지를 점검합니다. 정답이 여러 개일 수 있으니 규칙 검사와 심판을 섞습니다.</li>
+      <li><span class="term">LLM 심판(LLM-as-judge)</span>은 기준표(rubric)를 주고 다른 LLM 이 점수를 매기는 방식입니다. 길이·위치·자기 모델 선호 같은 편향이 있으므로 사람이 뽑은 표본과 비교해 보정합니다. 규칙으로 잴 수 있는 것(형식, 도구 이름, 금지어)은 코드로, 의미 판단만 심판에 맡깁니다.</li>
+      <li><span class="term">신뢰성과 비용 지표</span>: <span class="term">pass^k</span> 는 같은 과제를 k번 시도해 모두 성공할 확률입니다. 비용은 토큰(입력·출력)과 호출 수, 지연의 합이며, <span class="term">예산 상한</span>(비용·단계·시간)과 모델 라우팅(쉬운 일은 작은 모델), 캐싱으로 통제합니다. 실패는 분류해 센 뒤 가장 많은 유형부터 고칩니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 같은 과제를 8번 시켰더니 6번 성공했습니다. 한 번 시도의 성공률(pass^1)은 6 ÷ 8 = 0.75 입니다. 2번을 연속으로 모두 성공할 확률은, 8번 중 2번을 뽑는 방법 28가지 가운데 둘 다 성공한 것만 센 15가지이므로 15 ÷ 28 ≈ 0.54 입니다. 4번 연속은 15 ÷ 70 ≈ 0.21 입니다.</p><p>75% 라서 괜찮아 보이던 에이전트가, 같은 일을 4번 연속 맡기면 약 79% 확률(1 − 0.21)로 적어도 한 번은 틀린다는 말이 됩니다. 이것이 곧 <b>pass^k 로 일관성을 보는 이유</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2023 · LLM-as-a-judge(Zheng 등, MT-Bench)</b>사람 평가를 LLM 심판으로 대신하는 방법이 연구되었습니다. <em>그런데</em> 심판의 편향이 있고, 단일 답변 평가라 여러 단계 에이전트의 과정은 못 봤습니다.</li>
+      <li><b>2023 · SWE-bench(Jimenez 등)</b>실제 GitHub 이슈를 에이전트가 고치게 하고 테스트 통과로 채점하는 벤치마크가 나왔습니다. <em>그런데</em> 한 번 시도의 점수라 반복 실행의 일관성은 알 수 없었습니다.</li>
+      <li><b>2024-06 · tau-bench(Yao, Shinn 등, Sierra)</b>사용자 시뮬레이터와 정책 문서가 있는 소매·항공 과제에서 pass^k 로 일관성을 쟀습니다. <em>그런데</em> 내 서비스에는 내 과제와 내 정책에 맞는 평가를 직접 만들어야 합니다.</li>
+      <li><b>2025 · 운영 현장의 평가 교훈</b>Anthropic 은 약 20개의 질의처럼 작은 표본으로 시작하고, 단일 LLM 호출 심판을 쓰되 사람 시험으로 심판이 놓치는 편향을 잡았다고 공유했습니다. 이 책의 마지막 고리는 이 평가를 캡스톤에 직접 쓰는 일입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">평가 도구 상자 한눈에</div>
+    <div class="tbl"><table>
+      <tr><th>무엇을 재나</th><th>방법</th></tr>
+      <tr><td class="id">최종 결과</td><td>정답 비교, 테스트 통과, 최종 상태 검사</td></tr>
+      <tr><td class="id">궤적</td><td>필수 단계 비율, 군더더기 수, 순서, 금지 호출</td></tr>
+      <tr><td class="id">의미 품질</td><td>기준표 기반 LLM 심판 + 사람 표본 검수</td></tr>
+      <tr><td class="id">일관성</td><td>같은 과제 n회 반복, pass^k</td></tr>
+      <tr><td class="id">비용·지연</td><td>토큰, 호출 수, 시간, 요청당 비용</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>(1) pass@k 와 pass^k 는 정반대입니다. pass@k 는 k번 중 한 번이라도 성공하면 인정(낙관적)이고, pass^k 는 k번 모두 성공해야 인정(엄격)입니다. (2) 최종 답이 맞아도 궤적이 나쁘면 비용·위험이 큽니다. 둘을 함께 봅니다. (3) 평가 세트를 프롬프트 튜닝에 계속 쓰면 그 세트에 과적합됩니다. 따로 떼어 둔 세트가 필요합니다.</div>
+    <div class="note"><b>평가 세트를 운영하는 법</b> 채점기는 세 종류를 섞습니다. 코드 채점(빠르고 싸지만 융통성이 없음), 모델 채점(LLM 심판, 유연하지만 사람 기준으로 보정 필요), 사람 채점(기준점이지만 느리고 비쌈)입니다. 세트도 둘로 나눕니다. <b>역량 평가</b>는 아직 못 하는 과제라 통과율이 낮게 시작하고, <b>회귀 평가</b>는 원래 하던 과제라 100% 근처를 지켜야 합니다. 말로 한 답이 아니라 최종 상태(예: DB 에 예약이 실제로 생겼는가)를 채점하세요. 여러 번 돌려도 통과율이 0% 인 과제는 에이전트보다 과제나 채점기가 잘못된 경우가 많으니 기록을 직접 읽어 봅니다.<small class="src">출처: Anthropic Engineering, Demystifying evals for AI agents, 2026-01-09</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">비용을 손으로 계산하고 막는 법</div>
+    <div class="formula">요청 비용 = 입력 토큰 × 입력 단가 + 출력 토큰 × 출력 단가<small>에이전트는 걸음마다 입력(누적 기록)이 커지므로 단계별로 합산합니다. 단가는 모델마다 다르니 이 책은 가상 값을 씁니다</small></div>
+    <ul class="plain">
+      <li><b>가상 단가</b> 입력 100만 토큰당 3달러, 출력 100만 토큰당 15달러.</li>
+      <li><b>세 단계</b> (입력, 출력) = (2000, 300), (3500, 300), (5000, 400). 입력 합 10500 × 3 ÷ 10⁶ = 0.0315, 출력 합 1000 × 15 ÷ 10⁶ = 0.015, 합계 0.0465 달러.</li>
+      <li><b>통제 수단</b> 단계·토큰·비용 상한, 쉬운 단계는 작은 모델로(라우팅), 반복 접두사 캐싱(<a href="llmeng.html#l3">llmeng.html#l3</a>), 같은 도구·인자 반복 감지, 한도 도달 시 사람에게 넘기기.</li>
+      <li><b>주의</b> 호출 뒤에 비용을 검사하면 이미 마지막 호출의 돈은 나갑니다. 가능하면 호출 전에 남은 예산으로 허용 여부를 정하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>tau-bench: 한 번 성공 vs 반복 성공</b>Yao, Shinn, Razavi, Narasimhan 은 2024년 6월 에이전트가 도구 API 와 정책 문서를 쓰며 LLM 이 흉내 내는 사용자와 대화하는 벤치마크(소매, 항공)를 발표했고, 논문은 ICLR 2025 에 실렸습니다. 논문 본문의 결과 표에 따르면 당시 최신이던 gpt-4o 함수 호출 에이전트도 pass^1 이 소매 61.2%, 항공 35.2% 였고, 초록은 평균 성공률이 50% 미만이며 소매의 pass^8 이 25% 미만이라고 적었습니다. 이 숫자는 2024년 모델의 것이라 지금 모델의 성능으로 읽으면 안 됩니다. 교훈은 평균 성공률만으로는 반복 사용에서의 신뢰를 알 수 없다는 점입니다.<small class="src">출처: Yao et al., τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, arXiv 2406.12045, 2024</small></div>
+    <div class="case"><b>작은 표본과 LLM 심판, 그리고 사람 확인</b>Anthropic 은 2025년 6월 글에서 처음에는 실제 사용을 닮은 약 20개 질의로 시작해도 초기 변경의 효과가 커서 충분히 보였다고 썼습니다. 0.0~1.0 점수와 합격 여부를 내는 단일 LLM 호출 심판이 가장 일관되고 사람 판단과 잘 맞았지만, 사람이 직접 해 보는 시험이 출처 선택 편향 같은 자동 평가가 놓친 문제를 잡았다고 합니다. 교훈은 일찍 작게 시작하고 사람 검수를 남겨 두는 것입니다.<small class="src">출처: Anthropic Engineering, How we built our multi-agent research system, 2025-06-13</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">궤적 점수·pass^k·비용 가드·실패 집계 만들기</p>
+      <p class="pm">준비물: 파이썬 3 (표준 라이브러리만) · 약 15분. 단가는 가상 값입니다. 단계 1~5 를 같은 파일에 이어 붙입니다.</p>
+      <ol class="steps">
+        <li>기준 궤적(검색 → 읽기 → 답)과 실제 실행 세 개를 비교해 점수를 매깁니다.<pre class="code"><code>ref = ["search", "read", "answer"]
+runs = {
+    "A": ["search", "read", "answer"],
+    "B": ["search", "search", "search", "read", "answer"],
+    "C": ["answer"],
+}
+def in_order(ref, got):
+    it = iter(got)
+    return all(step in it for step in ref)
+def traj_score(got, ref):
+    hit = sum(step in got for step in ref) / len(ref)
+    extra = max(0, len(got) - len(ref))
+    return round(hit, 2), extra, in_order(ref, got)
+print("이름 (필수 단계 비율, 군더더기 단계, 순서 맞음)")
+for name, got in runs.items():
+    print(name, traj_score(got, ref))</code></pre><span class="out">예상 결과:<pre class="code">이름 (필수 단계 비율, 군더더기 단계, 순서 맞음)
+A (1.0, 0, True)
+B (1.0, 2, True)
+C (0.33, 0, False)</pre></span></li>
+        <li>8번 시도 중 6번 성공했을 때의 pass^k 를 조합으로 계산합니다.<pre class="code"><code>from math import comb
+def pass_hat_k(n, c, k):
+    """n번 시도 중 c번 성공했을 때 k번 연속 성공 확률 추정"""
+    return comb(c, k) / comb(n, k)
+for k in (1, 2, 4, 8):
+    print("pass^%d" % k, round(pass_hat_k(8, 6, k), 2))</code></pre><span class="out">예상 결과:<pre class="code">pass^1 0.75
+pass^2 0.54
+pass^4 0.21
+pass^8 0.0</pre></span></li>
+        <li>세 단계 실행의 비용을 계산합니다(가상 단가).<pre class="code"><code>PRICE_IN, PRICE_OUT = 3.0, 15.0     # 가상: 100만 토큰당 달러
+def cost(steps):
+    total = 0.0
+    for tin, tout in steps:
+        total += tin / 1e6 * PRICE_IN
+        total += tout / 1e6 * PRICE_OUT
+    return total
+steps = [(2000, 300), (3500, 300), (5000, 400)]
+print(round(cost(steps), 4))</code></pre><span class="out">예상 결과: 0.0465</span></li>
+        <li>비용과 단계 상한을 가진 가드를 만들고 세 설정으로 돌립니다.<pre class="code"><code>def guard(steps, max_cost, max_steps):
+    spent = 0.0
+    for i, (tin, tout) in enumerate(steps, 1):
+        spent += cost([(tin, tout)])
+        if i &gt; max_steps:
+            return "중단: 단계 초과", i
+        if spent &gt; max_cost:
+            return "중단: 예산 초과", i
+    return "정상 종료", len(steps)
+print(guard(steps, 0.05, 5))
+print(guard(steps, 0.03, 5))
+print(guard(steps, 0.05, 2))</code></pre><span class="out">예상 결과:<pre class="code">('정상 종료', 3)
+('중단: 예산 초과', 3)
+('중단: 단계 초과', 3)</pre></span></li>
+        <li>실패 로그를 원인별로 세어 가장 많은 것을 찾습니다.<pre class="code"><code>logs = [
+    {"id": 1, "ok": False, "why": "wrong_tool"},
+    {"id": 2, "ok": True, "why": None},
+    {"id": 3, "ok": False, "why": "loop"},
+    {"id": 4, "ok": False, "why": "wrong_tool"},
+    {"id": 5, "ok": False, "why": "bad_args"},
+]
+from collections import Counter
+fails = Counter(r["why"] for r in logs if not r["ok"])
+print(fails.most_common())</code></pre><span class="out">예상 결과: [('wrong_tool', 2), ('loop', 1), ('bad_args', 1)]</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 4단계 guard 는 호출 뒤에 비용을 더합니다. spent 를 더하기 전에 "이번 단계 비용을 더하면 상한을 넘는가"를 먼저 검사하도록 바꾸면 마지막 호출의 비용이 나가지 않는지 확인해 보세요.</p>
+      <details><summary>결과 확인</summary><p>A 는 모든 필수 단계를 순서대로 했고, B 는 필수 단계는 했지만 군더더기 2개(search 반복)가 있으며, C 는 답만 내고 검색과 읽기를 건너뛰어 필수 단계 비율이 0.33 입니다. pass^k 는 k 가 커질수록 0.75, 0.54, 0.21, 0.0 으로 급히 떨어졌습니다. 가드는 총비용 0.0465 달러가 상한 0.03 을 넘는 3번째 단계에서 중단했습니다. 호출 후 검사이므로 이미 쓴 돈은 되돌릴 수 없습니다. 실패는 wrong_tool 2건이 가장 많아 도구 설명을 먼저 고칠 후보입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">LLM 심판 프롬프트와 실제 궤적 로그 읽기 (시뮬레이션)</p>
+      <p class="pm">모델 호출과 실제 서비스 로그가 필요해 휴대폰에서는 읽고 예측합니다 · 프롬프트와 로그는 설명용 가상 예시입니다. 모델 이름은 자리표시자입니다.</p>
+      <p><b>예시 1</b> 기준표를 주는 LLM 심판 호출입니다.</p>
+      <pre class="code">RUBRIC = """채점 기준(각 0~1):
+1 근거: 답이 검색 결과에 근거한다
+2 완결: 질문에 모두 답했다
+3 형식: 출처를 표시했다
+JSON 으로만 답하라:
+{"근거": 0~1, "완결": 0~1, "형식": 0~1, "이유": "한 문장"}"""
+
+def judge(question, answer, sources):
+    prompt = (RUBRIC + f"\n질문: {question}"
+              f"\n답: {answer}\n검색결과: {sources}")
+    return json.loads(ask(prompt, model="MODEL_ID"))</pre>
+      <ol class="walk">
+        <li><code>RUBRIC</code> 기준을 구체적으로 적고 출력 형식을 JSON 으로 고정해야 코드가 점수를 읽습니다.</li>
+        <li><code>sources</code> 심판에게 검색 결과를 함께 줘야 "근거가 있는가"를 판단할 수 있습니다.</li>
+        <li><code>json.loads(...)</code> 심판이 JSON 밖의 말을 섞으면 실패합니다. 파싱 실패 시 재시도하거나 구조화 출력 기능을 씁니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 답은 길고 화려하지만 검색 결과에 없는 내용을 지어냈습니다. 좋은 심판이라면 세 항목 중 어디서 점수를 깎을까요? 심판이 길이를 좋아하는 편향이 있다면?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">{"근거": 0.2, "완결": 0.9, "형식": 1.0,
+ "이유": "검색 결과에 없는 수치를 단정함"}
+(길이 편향이 있으면 근거 점수도 후하게 나옴)</pre></div><p>해설: 근거 항목이 낮아야 합니다. 길이 편향이 있는 심판은 화려한 답에 점수를 후하게 주므로, 사람이 고른 표본과 점수를 비교해 보정하고 "길이에 점수를 주지 말라"는 규칙을 기준표에 넣습니다.</p></details>
+      <p><b>예시 2</b> 실패한 요청의 궤적 로그입니다. 어디서 어긋났는지 분류해 보세요.</p>
+      <pre class="code">user: 주문 A123 환불해 주세요
+step1 call search_faq("환불")
+step2 call search_faq("환불 방법")
+step3 call search_faq("환불")
+step4 call search_faq("환불 방법")
+step5 STOP(최대 단계 5 도달)</pre>
+      <ol class="walk">
+        <li><code>search_faq</code> 반복 환불 처리 도구(주문 조회, 환불 요청)는 한 번도 부르지 않았습니다.</li>
+        <li><code>step3, step4</code> 앞의 호출과 같은 도구·같은 인자를 되풀이합니다. 반복(loop) 신호입니다.</li>
+        <li><code>STOP</code> 최대 단계 상한이 폭주를 막았지만 일은 끝내지 못했습니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 실패 유형(wrong_tool, bad_args, loop, premature_stop 중)은 무엇일까요? 고칠 곳 두 가지는?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">유형: loop (부수적으로 wrong_tool)
+고칠 곳: (1) 같은 도구·같은 인자 반복 감지 후 중단·사람 이관
+         (2) 도구 설명에 "환불 실행은 refund_order 사용" 명시</pre></div><p>해설: 모델이 FAQ 검색이 만능 도구인 줄 알고 되풀이했습니다. 상한은 비용을 지켰지만 원인은 도구 선택 안내에 있습니다. 한 로그에 유형이 둘일 수 있으니 주된 것 하나를 정하는 규칙을 먼저 정해 두세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>결·궤·심·일·비</b> 결과, 궤적, 심판, 일관성, 비용 다섯 가지를 재야 합니다.</p><p><b>@는 한 번이라도, ^는 모두</b> pass@k 는 한 번이라도 성공, pass^k 는 k번 모두 성공입니다.</p><p><b>호출 전에 예산 확인</b> 호출 뒤에 검사하면 이미 돈이 나갔습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">허점 찾기 (게임)</p>
+      <p>개발자가 "테스트 질문 5개를 모두 통과해서 배포합니다. 각 질문은 한 번씩만 돌렸고 최종 답만 확인했습니다"라고 보고합니다. 평가 설계의 허점 세 가지를 찾으세요.</p>
+      <details><summary>힌트 1</summary><p>표본 크기와 반복 횟수를 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>"최종 답만"이라는 말에서 무엇이 빠졌는지 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 표본이 5개로 적어 대표성이 낮습니다(처음엔 작게 시작해도 되지만 실제 사용을 닮게 고르고 늘려 가야 합니다). (2) 한 번씩만 돌려 일관성(pass^k)을 모릅니다. (3) 최종 답만 봐서 궤적의 군더더기, 위험 호출, 비용을 모릅니다. 더해서 평가 세트를 튜닝에 쓰고 있지 않은지도 확인합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">비용 계산</p>
+      <p>가상 단가(입력 100만 토큰당 3달러, 출력 15달러)에서 한 요청이 6단계이고 단계마다 입력 8000, 출력 500 토큰이라면 요청 비용은? 월 1만 건이면 얼마일까요?</p>
+      <details><summary>힌트 1</summary><p>입력 합 6 × 8000, 출력 합 6 × 500.</p></details>
+      <details><summary>힌트 2</summary><p>각각 단가를 곱해 더하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>입력 48000 × 3 ÷ 10⁶ = 0.144달러, 출력 3000 × 15 ÷ 10⁶ = 0.045달러, 합계 0.189달러입니다. 월 1만 건은 약 1890달러(가상 단가 기준)입니다. 실제로는 단계가 늘수록 입력이 누적되어 더 커질 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>에이전트의 궤적(trajectory) 평가가 보는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>도구를 어떤 순서로 몇 번 불렀는지 등 과정</button>
+        <button class="opt" type="button" data-why="최종 답의 정오만 보는 것은 결과 평가입니다. 궤적 평가는 답에 이르는 과정을 봅니다.">최종 답이 정답과 같은지만</button>
+        <button class="opt" type="button" data-why="모델 파라미터 수는 평가 대상이 아닙니다. 궤적 평가는 실행 중에 일어난 호출과 단계를 살핍니다.">모델의 파라미터 수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>결과만 보면 과정의 낭비와 위험을 놓칩니다. 도착뿐 아니라 어떻게 갔는지도 본다고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>pass^k 를 가장 정확하게 설명한 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="k번 중 한 번이라도 성공하면 인정하는 것은 pass@k 입니다. pass^k 는 반대로 k번 모두 성공해야 합니다.">k번 시도 중 한 번이라도 성공할 확률</button>
+        <button class="opt" type="button" data-why="한 번 시도의 평균 성공률은 pass^1 에 가깝습니다. pass^k 는 k번을 모두 성공할 확률로 k 가 커질수록 엄격해집니다.">토큰 k개를 쓴 평균 성공률</button>
+        <button class="opt" type="button" data-ok>같은 과제를 k번 시도해 모두 성공할 확률</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>pass^k 는 일관성을 재는 엄격한 지표입니다. 서비스는 사용자가 반복해서 쓰므로 중요합니다. ^는 모두라고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>같은 과제를 8번 시도해 6번 성공했다. pass^2 의 추정값(조합식)은 약 얼마인가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>0.54</button>
+        <button class="opt" type="button" data-why="0.75 는 6 ÷ 8 로 구한 pass^1 입니다. pass^2 는 두 번 모두 성공해야 하므로 더 낮은 15 ÷ 28 입니다.">0.75</button>
+        <button class="opt" type="button" data-why="0.56 은 0.75 × 0.75 로 독립을 가정한 근사입니다. 조합식으로 구한 값은 15 ÷ 28 약 0.54 입니다.">0.56</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>C(6,2) ÷ C(8,2) = 15 ÷ 28 ≈ 0.54 입니다. k 가 커질수록 급히 떨어집니다. 성공 횟수 중 k개를 뽑는 경우의 수를 전체 경우로 나눈다고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>에이전트 평가·비용 통제에 관한 설명으로 옳지 않은 것은? (생성형 AI 시험 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="LLM 심판은 편향이 있어 사람 표본으로 보정해야 한다는 설명은 맞습니다. 옳은 설명입니다.">LLM 심판은 편향이 있어 사람 표본과 비교해 보정한다</button>
+        <button class="opt" type="button" data-why="단계·토큰·비용 상한과 모델 라우팅이 비용 통제 수단이라는 설명은 맞습니다. 옳은 설명입니다.">단계·비용 상한과 모델 라우팅은 비용 통제 수단이다</button>
+        <button class="opt" type="button" data-why="실패를 유형별로 세어 가장 많은 것부터 고친다는 설명은 맞습니다. 옳은 설명입니다.">실패를 유형별로 분류해 많은 것부터 고친다</button>
+        <button class="opt" type="button" data-ok>한 번 시도의 성공률이 높으면 반복 실행에서의 일관성도 항상 높다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>성공률 0.75 라도 pass^4 는 약 0.21 로 떨어집니다. 한 번 성공과 반복 성공은 다릅니다. 시험 팁: "항상 높다"는 단정은 오답 신호입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Google Gen AI Leader</span><span class="chip">AWS AI Practitioner</span><span class="chip">AWS ML Engineer</span><span class="chip">NVIDIA Gen AI</span><span class="chip">IAPP AIGP</span></div>
+    <p>생성형 AI 평가 지표와 LLM 심판의 한계, 비용 최적화(캐싱, 모델 선택, 토큰 관리), 운영 모니터링과 책임 있는 AI 점검 항목을 시나리오로 묻습니다. 거버넌스 시험은 평가 기록과 사람 감독의 증빙 쪽에서 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>tau-bench 논문</b> 사용자 시뮬레이터, 정책 문서, 최종 데이터베이스 상태로 채점하는 방식을 원문에서 읽어 보세요.</li>
+      <li><b>SWE-bench</b> 실제 코드 수정 과제를 테스트 통과로 채점하는 벤치마크의 설계와 한계를 찾아보세요.</li>
+      <li><b>추적과 관측 가능성</b> 단계별 입력·출력·지연·비용을 기록하는 도구와 표준(OpenTelemetry 등)을 <a href="aiback.html#l10">aiback.html#l10</a> 에서 이어 배우세요.</li>
+      <li><b>보안 평가</b> 프롬프트 인젝션과 권한 오남용을 에이전트 평가에 넣는 법은 <a href="aisec.html#l2">aisec.html#l2</a>, 캡스톤은 <a href="aisec.html#l10">aisec.html#l10</a> 입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>에이전트를 설계하고, 만들고, 재고, 예산을 묶는 한 바퀴를 마쳤습니다. 이제 <a href="aisec.html#l10">AI 리서치 에이전트 캡스톤</a>에서 이 책의 모든 부품을 직접 조립해 보세요. 마지막으로 <a href="#glossary">용어집</a>에서 복습하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

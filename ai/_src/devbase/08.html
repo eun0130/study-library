@@ -1,0 +1,242 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>이산수학 2: 경우의 수·조합·비둘기집·그래프·관계</h2>
+  <p class="hook">13명이 모이면 그중 두 명 이상은 반드시 같은 달에 태어났습니다. 누구의 생일도 모르는데 어떻게 단정할 수 있을까요? 이 한 줄이 해시 충돌이 피할 수 없는 이유와 같은 원리입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI 실험은 "경우가 몇 가지인가"와 부딪힙니다. 하이퍼파라미터를 몇 개 고르면 학습을 몇 번 돌려야 하는지, 데이터에서 3개를 뽑는 방법이 몇 가지인지, 해시가 왜 겹치는지. 세는 법(조합론)을 알면 계산 비용을 미리 어림할 수 있습니다.</p><p>또 소셜 네트워크, 지식 그래프, 신경망의 연결, 도로 지도는 모두 <b>그래프</b>이고, "A 는 B 의 친구" 같은 성질은 <b>관계</b>입니다. 그래프 탐색 알고리즘(BFS·DFS·다익스트라)은 <a href="algo.html#l6">algo.html 레슨 6</a>에서 다뤘으니, 여기서는 그 바탕이 되는 개념과 정리만 정리합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>옷장 앞에서 코디를 고르는 상황입니다. 윗옷 3벌, 바지 4벌이면 짝 맞추는 방법은 3 × 4 = 12 가지(곱의 법칙)이고, 윗옷 하나 아니면 아우터 하나를 고르는 것이면 더하기(합의 법칙)입니다. 그래프는 <b>지하철 노선도</b>입니다. 역이 정점, 선로가 간선입니다. 한계: 노선도는 거리를 무시하지만 그래프는 간선에 가중치(거리·비용)를 줄 수도 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">순열과 조합</span>: 순서가 있으면 순열 <span class="mono">P(n, r) = n!/(n−r)!</span>, 순서가 없으면 조합 <span class="mono">C(n, r) = n!/(r!(n−r)!)</span>. 서로 다른 n 개 중 r 개를 뽑습니다.</li>
+      <li><span class="term">비둘기집 원리(pigeonhole principle)</span>: n 개를 m 칸에 넣을 때 n &gt; m 이면 어떤 칸에는 2 개 이상이 들어갑니다. 더 정확히는 어떤 칸에는 적어도 ⌈n/m⌉ 개가 있습니다.</li>
+      <li><span class="term">그래프(graph)와 관계(relation)</span>: 정점(vertex)과 간선(edge)의 모임이 그래프이고, 정점 사이의 짝(a, b) 의 모임이 관계입니다. 그래프는 관계를 그림으로 그린 것이라고 볼 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 반장 1명과 부반장 1명을 5명 후보 A, B, C, D, E 에서 뽑습니다. 반장을 먼저 고르면 5 가지, 부반장은 남은 4명 중 4 가지라 5 × 4 = 20 가지입니다(순서가 중요: A 반장·B 부반장과 B 반장·A 부반장은 다름).</p><p>이번에는 "청소 당번 2명"을 뽑습니다. 같은 두 사람 (A, B) 과 (B, A) 는 같은 팀이니 20 을 2 로 나눠 10 가지입니다. 순서를 무시하면 2! 로 나눕니다. 이것이 곧 순열 P(5,2) = 20, 조합 C(5,2) = 10 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1654년 · 파스칼과 페르마의 편지</b>도박 점수 나누기 문제를 놓고 두 사람이 편지를 주고받으며 "경우의 수를 세는" 방법으로 확률의 기초를 놓았습니다. <em>그런데</em> 세는 문제는 점점 복잡해졌습니다.</li>
+      <li><b>1736년 · 레온하르트 오일러와 쾨니히스베르크의 다리</b>도시의 일곱 다리를 한 번씩만 건너 돌아올 수 있는지에 대해 오일러는 땅을 점, 다리를 선으로 단순화해 불가능함을 보였고, 이것이 그래프 이론의 시작으로 흔히 꼽힙니다. <em>그런데</em> 그래프가 커지면 직접 세기 어려워졌습니다.</li>
+      <li><b>1834년 · 디리클레의 서랍 원리</b>페터 구스타프 디리클레가 "서랍에 물건을 나눠 넣으면"이라는 표현으로 정리한 원리가 독일어로 Schubfachprinzip, 우리말로 비둘기집 원리입니다. 존재함을 보이되 누구인지는 모르는 증명이 가능해졌습니다. <em>그런데</em> 그것이 실제 시스템에서 문제가 될 줄은 몰랐습니다.</li>
+      <li><b>20세기 후반 · 컴퓨터와 네트워크</b>통신망, 데이터베이스 인덱스, 해시 함수가 이 이론 위에서 만들어졌고, 비둘기집 원리는 "해시 충돌은 반드시 존재한다"는 사실로 나타났습니다. <em>그런데</em> 객체와 관계가 많아진 큰 프로그램을 어떻게 정리해 짤지가 새 숙제가 됩니다.</li>
+      <li><b>다음 레슨</b>복잡한 구조를 부품(객체)으로 나눠 짜는 객체지향 설계입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">세기의 공식과 표</div>
+    <div class="tbl"><table>
+      <tr><th>상황</th><th>공식 / 예</th></tr>
+      <tr><td class="id">합의 법칙</td><td>동시에 못 하는 일 m 가지와 n 가지 → m + n</td></tr>
+      <tr><td class="id">곱의 법칙</td><td>이어서 하는 일 m 가지, n 가지 → m × n</td></tr>
+      <tr><td class="id">순열 P(n, r)</td><td>n!/(n−r)!. P(5,2) = 20</td></tr>
+      <tr><td class="id">조합 C(n, r)</td><td>n!/(r!(n−r)!). C(5,2) = 10, C(10,3) = 120</td></tr>
+      <tr><td class="id">중복 순열</td><td>nʳ. 서로 다른 3 글자로 4 자리 비밀번호 3⁴ = 81</td></tr>
+      <tr><td class="id">중복 조합</td><td>C(n+r−1, r). 4 종류에서 3 개 고르기(같은 것 허용) C(6,3) = 20</td></tr>
+    </table></div>
+    <div class="formula">C(n, r) = C(n, n−r)  ·  C(n, r) = C(n−1, r−1) + C(n−1, r)<small>대칭성(뽑는 것과 남기는 것은 같은 일), 파스칼의 삼각형 규칙(어떤 한 원소를 뽑았을 때와 안 뽑았을 때로 나눔).</small></div>
+    <p>손으로 따라가기: C(10, 3) = 10·9·8 / (3·2·1) = 720 / 6 = 120. 로또 6/45 의 경우의 수 C(45, 6) = 8,145,060 입니다(직접 계산해 확인). 하이퍼파라미터 격자: 학습률 3 값 × 배치 4 값 × 드롭아웃 3 값 = 36 번 학습, 5겹 교차 검증이면 36 × 5 = 180 번입니다. 곱의 법칙이 비용을 순식간에 키웁니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>(1) 순열과 조합: "뽑아서 줄 세운다"는 순열, "뽑기만 한다"는 조합입니다. 대표 2명(순서 무관) 대 반장·부반장(순서 있음)이 짝입니다. (2) 합의 법칙과 곱의 법칙: "그리고, 이어서"는 곱, "또는, 둘 중 하나"는 합. (3) 비둘기집 원리는 "있다"만 보장하며 "어느 칸인지"나 "정확히 몇 개"는 말해 주지 않습니다. (4) 비둘기집은 "반드시" 겹치는 기준일 뿐, 실제 겹침은 훨씬 일찍 옵니다. 생일은 366명이 모여야 반드시 겹치지만 23명만 모여도 겹칠 확률이 50%를 넘습니다(생일 역설). 칸이 N 개면 약 √N 개쯤에서 충돌을 예상해야 하므로, n 비트 해시의 충돌 안전성은 2ⁿ 이 아니라 약 2^(n/2) 로 봅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">그래프의 기본 용어와 정리</div>
+    <ul class="plain">
+      <li><b>차수(degree)</b>: 정점에 붙은 간선의 수. 방향 그래프는 들어오는 차수(in)와 나가는 차수(out)를 구분합니다.</li>
+      <li><b>악수 정리</b>: 모든 정점의 차수 합 = 간선 수 × 2. 따라서 홀수 차수인 정점의 수는 항상 짝수입니다.</li>
+      <li><b>경로·사이클·연결</b>: 정점을 잇는 간선의 열이 경로, 출발점으로 돌아오면 사이클, 어떤 두 정점도 경로로 이어지면 연결 그래프.</li>
+      <li><b>트리</b>: 사이클이 없는 연결 그래프. n 개 정점이면 간선은 정확히 n−1 개입니다.</li>
+      <li><b>완전 그래프 Kₙ</b>: 모든 정점 쌍이 이어짐. 간선은 C(n, 2) = n(n−1)/2 개. 5 개 정점이면 10 개.</li>
+      <li><b>표현</b>: 인접 리스트(정점마다 이웃 목록)와 인접 행렬(n×n 표에 이어짐을 1 로 표시)이 있습니다. 간선이 적으면 리스트, 많으면 행렬이 유리합니다.</li>
+      <li><b>오일러 경로</b>: 모든 간선을 정확히 한 번씩 지나는 경로. 연결 그래프에서 차수가 홀수인 정점이 0 개 또는 2 개일 때만 존재합니다.</li>
+    </ul>
+    <div class="note"><b>쾨니히스베르크 검산</b> 땅 네 곳의 차수가 3, 3, 3, 5 로 모두 홀수(4 개)라서 오일러 경로가 없습니다. 오일러가 1736년에 보인 결론과 일치합니다.</div>
+    <p><b>관계(relation)</b>는 집합 S 위의 순서쌍 모임입니다. 세 가지 성질이 중요합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>성질</th><th>뜻</th></tr>
+      <tr><td class="id">반사적</td><td>모든 x 에 대해 (x, x) 가 있음</td></tr>
+      <tr><td class="id">대칭적</td><td>(a, b) 가 있으면 (b, a) 도 있음</td></tr>
+      <tr><td class="id">추이적</td><td>(a, b), (b, c) 가 있으면 (a, c) 도 있음</td></tr>
+    </table></div>
+    <p>세 가지를 모두 만족하면 <b>동치 관계</b>이고, 집합을 겹치지 않는 묶음(<b>동치류</b>)으로 나눕니다. 예: "같은 나머지를 가진다". 반사·반대칭·추이를 만족하면 <b>부분 순서</b>(예: 부분집합 ⊆, 작업 선후 관계)입니다. 함수는 "한 입력에 출력이 하나뿐인" 관계입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>SHAttered: SHA-1 충돌 실제로 만들기, 2017</b>해시 함수는 어떤 길이의 입력이든 고정 길이(SHA-1 은 160비트)로 줄이므로, 입력이 무한한 반면 출력은 유한해서 비둘기집 원리로 충돌이 존재할 수밖에 없습니다. 문제는 "찾을 수 있느냐"였는데, 2017년 2월 구글과 CWI(네덜란드 수학·정보과학 연구소) 연구진이 서로 다른 PDF 두 개가 같은 SHA-1 값을 갖는 첫 실제 충돌을 공개했습니다. 약 9×10¹⁸ 번의 SHA-1 계산이 들었고, 대략 6,500 CPU 년과 100~110 GPU 년 규모로 발표되었습니다. Git 은 객체 이름에 SHA-1 을 쓰기 때문에 SHA-256 지원 등 대응이 논의되었습니다(Git 공식 문서 BreakingChanges 는 Git 3.0 에서 새 저장소의 기본 해시를 SHA-256 으로 바꿀 계획이라고 적습니다. 2026-12 기준 Git 3.0 은 아직 나오지 않았고, 2027년 봄 출시가 목표라고 보도되었습니다. 기존 SHA-1 저장소를 없앤다는 계획은 없습니다). 교훈: 충돌이 존재한다는 증명(비둘기집)과 찾을 수 있다는 현실(계산 비용)은 다른 문제입니다.<small class="src">출처: Google Security Blog 2017-02-23, CWI 보도자료, EFF 2017. Git 3.0 일정은 git-scm.com BreakingChanges, Phoronix 2026-11-30, GitLab 블로그 2026-09-28</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">세기, 악수 정리, 비둘기집, 관계 성질을 코드로 확인</p>
+      <p class="pm">준비물: 파이썬 3(Colab 가능), 설치 불필요 · 약 15분</p>
+      <ol class="steps">
+        <li>순열·조합·팩토리얼과 실제로 나열한 개수를 비교합니다.
+          <pre class="code"><code>from math import comb, perm, factorial
+from itertools import permutations, combinations
+print(perm(5, 2), comb(5, 2), factorial(4))
+print(len(list(permutations("ABC", 2))),
+      len(list(combinations("ABC", 2))))
+print(list(combinations("ABCD", 2)))</code></pre><span class="out">예상 결과: 20 10 24 / 6 3 / [('A', 'B'), ('A', 'C'), ('A', 'D'), ('B', 'C'), ('B', 'D'), ('C', 'D')]</span></li>
+        <li>악수 정리를 확인합니다. 간선 4 개짜리 작은 그래프입니다.
+          <pre class="code"><code>edges = [(1, 2), (1, 3), (2, 3), (3, 4)]
+deg = {}
+for a, b in edges:
+    deg[a] = deg.get(a, 0) + 1
+    deg[b] = deg.get(b, 0) + 1
+print(deg, sum(deg.values()), 2 * len(edges))</code></pre><span class="out">예상 결과: {1: 2, 2: 2, 3: 3, 4: 1} 8 8</span></li>
+        <li>비둘기집: 서로 다른 수 11 개를 10 칸(10 으로 나눈 나머지)에 넣습니다.
+          <pre class="code"><code>import random
+random.seed(7)
+nums = random.sample(range(100), 11)
+buckets = {}
+for x in nums:
+    buckets.setdefault(x % 10, []).append(x)
+print(len(buckets) &lt;= 10)
+print(max(len(v) for v in buckets.values()) &gt;= 2)</code></pre><span class="out">예상 결과: True 와 True (시드를 바꿔도 항상 둘 다 True)</span></li>
+        <li>관계의 반사·대칭·추이를 확인합니다.
+          <pre class="code"><code>R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)}
+S = {1, 2, 3}
+refl = all((x, x) in R for x in S)
+sym = all((b, a) in R for a, b in R)
+trans = all((a, d) in R for a, b in R
+            for c, d in R if b == c)
+print(refl, sym, trans)</code></pre><span class="out">예상 결과: True True True (동치 관계. 묶음은 {1, 2} 와 {3})</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 4단계에서 R 에서 (3, 3) 을 빼면 어느 성질이 깨질까요? 3단계에서 11 대신 10 개를 뽑으면 두 번째 출력이 항상 True 일까요?</p>
+      <details><summary>결과 확인</summary><p>실제로 실행해 확인했습니다. (3, 3) 을 빼면 반사성이 False 가 됩니다. 10 개를 뽑으면 우연히 칸이 모두 한 개씩일 수도 있어 항상 True 라고 말할 수 없고, 비둘기집 원리는 개수가 칸 수보다 클 때만 보장합니다(11 &gt; 10).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">연결 요소 찾기와 경우의 수 폭발 보기</p>
+      <p class="pm">코드를 돌릴 파이썬 환경이 필요합니다 · Colab 이나 PC 에서 새 셀에 붙여 넣어 실행</p>
+      <p><b>예시 1</b> 그래프를 딕셔너리로 적고 1 번에서 갈 수 있는 정점을 BFS 로 찾습니다.</p>
+      <pre class="code"><code>from collections import deque
+g = {1: [2, 3], 2: [1, 4], 3: [1, 4],
+     4: [2, 3], 5: []}
+seen, q = {1}, deque([1])
+while q:
+    v = q.popleft()
+    for w in g[v]:
+        if w not in seen:
+            seen.add(w)
+            q.append(w)
+print(sorted(seen), len(g) - len(seen))
+print(sum(len(v) for v in g.values()) // 2)</code></pre>
+      <ol class="walk">
+        <li><code>g = {1: [2, 3], ...}</code> 인접 리스트입니다. 5 번 정점은 이웃이 없습니다.</li>
+        <li><code>seen, q = {1}, deque([1])</code> 방문한 정점과 대기열을 1 번으로 시작합니다.</li>
+        <li><code>print(sorted(seen), len(g) - len(seen))</code> 도달한 정점들과 도달 못 한 정점 수입니다.</li>
+        <li><code>sum(...) // 2</code> 차수 합을 2 로 나눠 간선 수를 구합니다(악수 정리).</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 두 줄 출력은 무엇일까요? (그래프는 연결되어 있나요?)</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">[1, 2, 3, 4] 1
+4</pre></div><p>해설: 1, 2, 3, 4 는 서로 이어져 있고 5 는 외톨이라 도달 못 한 정점이 1 개, 따라서 연결 그래프가 아닙니다. 차수 합이 2+2+2+2+0 = 8, 8 // 2 = 4 개의 간선입니다.</p></details>
+      <p><b>예시 2</b> 하이퍼파라미터 조합의 수와 로또의 경우의 수를 셉니다.</p>
+      <pre class="code"><code>from itertools import product
+from math import comb
+grid = {"lr": [0.1, 0.01, 0.001],
+        "batch": [16, 32, 64, 128],
+        "drop": [0.0, 0.2, 0.5]}
+runs = list(product(*grid.values()))
+print(len(runs), runs[0], len(runs) * 5)
+print(comb(45, 6))</code></pre>
+      <ol class="walk">
+        <li><code>product(*grid.values())</code> 세 목록의 모든 짝짓기(곱집합)를 만듭니다.</li>
+        <li><code>runs[0]</code> 첫 조합입니다.</li>
+        <li><code>len(runs) * 5</code> 5겹 교차 검증이면 학습 횟수가 5 배입니다.</li>
+        <li><code>comb(45, 6)</code> 45 개 중 6 개를 고르는 조합 수입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 조합 수와 첫 조합, 학습 횟수, 로또 경우의 수는?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">36 (0.1, 16, 0.0) 180
+8145060</pre></div><p>해설: 3 × 4 × 3 = 36 이고 5겹이면 180 번입니다. 한 번에 1 시간 걸리는 학습이면 180 시간이니, 곱의 법칙으로 비용을 미리 어림하는 습관이 필요합니다. 값 하나를 더 추가하면 36 이 아니라 곱으로 늘어납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>순열은 줄서기, 조합은 뽑기</b> P 는 Permutation(순열), C 는 Combination(조합)의 첫 글자입니다. P 는 자리(Position)를 따지고 C 는 고르기(Choose)만 한다고 연상하세요. 순서 있으면 P, 없으면 C.</p><p><b>C(n, r) = P(n, r) ÷ r!</b> 줄 세운 경우를 같은 팀끼리 r! 번 중복한 만큼 나눕니다.</p><p><b>악수는 짝</b> 악수 한 번이 차수 2 를 만드니 차수 합은 늘 간선 수의 두 배, 그래서 홀수 차수 정점은 짝수 개.</p><p><b>트리는 n 에서 하나 모자란 선</b> 정점 n, 간선 n−1.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">경우의 수 세기</p>
+      <p>(가) 학생 6 명 중 팀 대표 2 명(순서 없음)을 뽑는 방법 수. (나) 5 명 중 3 명을 뽑아 1등, 2등, 3등을 정하는 방법 수. (다) 5 명 완전 그래프의 간선 수.</p>
+      <details><summary>힌트 1</summary><p>순서가 있는지부터 구별하세요. (다)는 모든 두 명 쌍입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(가) C(6,2), (나) P(5,3) = 5·4·3, (다) C(5,2).</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 6·5 / 2 = <b>15</b>. (나) 5 × 4 × 3 = <b>60</b>. (다) 5·4 / 2 = <b>10</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (게임)</p>
+      <p>어느 파티에서 손님 5 명이 "저는 오늘 정확히 3 명과 악수했어요"라고 모두 말했습니다. 이 말은 모두 참일 수 있을까요? 근거를 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>손님은 정점, 악수는 간선입니다. 모든 정점의 차수가 3 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>차수의 합은 몇이며, 그것이 간선 수의 두 배가 될 수 있나요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>차수 합은 5 × 3 = 15 로 홀수입니다. 악수 정리에 따라 합은 간선 수 × 2 로 짝수여야 하므로 <b>불가능</b>합니다. 누군가 거짓말을 했습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>5 명 중에서 청소 당번 2 명(순서 무관)을 뽑는 방법의 수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>10 가지</button>
+        <button class="opt" type="button" data-why="20 은 순서를 구별하는 순열 P(5, 2) 의 값입니다. 청소 당번은 순서가 없어 같은 팀이 두 번 세어졌습니다.">20 가지</button>
+        <button class="opt" type="button" data-why="25 는 5 × 5 입니다. 같은 사람을 두 번 뽑을 수 없으므로 두 번째 선택은 4 가지뿐이고, 순서도 무시해야 합니다.">25 가지</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>C(5, 2) = 5·4 / 2 = 10 입니다. 순서가 중요하면 P, 아니면 C 를 쓰고, C 는 P 를 r! 로 나눈 값입니다. 뽑기만 하면 조합.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>학생 25 명이 12 개 달에 태어났습니다. 학생이 가장 많이 모인 달의 인원 수가 가질 수 있는 가장 작은 값(비둘기집 원리로 보장되는 값)은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="2 명은 13 명부터 보장되는 값입니다. 25 명이면 12 달에 두 명씩 24 명을 넣고도 한 명이 남아 세 번째 학생이 어딘가에 들어갑니다.">2 명</button>
+        <button class="opt" type="button" data-ok>3 명</button>
+        <button class="opt" type="button" data-why="4 명은 이 인원수만으로는 보장되지 않습니다. 달마다 최대 3 명씩으로 25 명을 나눠 넣는 배치(예: 한 달 1 명, 나머지 달에 2~3 명)가 가능하기 때문입니다.">4 명</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>⌈25 / 12⌉ = ⌈2.08⌉ = 3 입니다. 12 칸에 2 명씩 넣으면 24 명이라 25 번째가 어느 칸에 들어가도 3 명이 됩니다. 올림을 잊지 마세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>학습률 3 값, 배치 4 값, 드롭아웃 3 값의 모든 조합을 5겹 교차 검증으로 시험하면 학습은 총 몇 번인가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="36 은 조합의 수일 뿐입니다. 5겹이면 조합마다 5 번 학습하므로 곱해야 합니다.">36 번</button>
+        <button class="opt" type="button" data-why="10 은 3 + 4 + 3 으로 더한 값입니다. 서로 독립으로 고르는 선택은 합이 아니라 곱의 법칙을 씁니다.">10 번</button>
+        <button class="opt" type="button" data-ok>180 번</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>3 × 4 × 3 = 36 조합에 교차 검증 5 번이면 36 × 5 = 180 입니다. 곱의 법칙으로 비용이 급격히 커지는 것이 격자 탐색의 단점입니다(그래서 무작위 탐색을 씁니다).</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>그래프 이론에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>정점이 n 개인 트리의 간선 수는 n 개이다</button>
+        <button class="opt" type="button" data-why="모든 정점의 차수 합은 간선 수의 두 배가 맞습니다(악수 정리). 옳은 설명이라 정답이 아닙니다.">모든 정점의 차수 합은 간선 수의 2 배이다</button>
+        <button class="opt" type="button" data-why="완전 그래프 K5 의 간선은 C(5,2) = 10 개가 맞습니다. 옳은 설명입니다.">정점 5 개인 완전 그래프의 간선은 10 개이다</button>
+        <button class="opt" type="button" data-why="사이클이 없는 연결 그래프를 트리라고 정의하는 것이 맞습니다. 옳은 설명입니다.">트리는 사이클이 없는 연결 그래프이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정점 n 개인 트리의 간선은 n개가 아니라 n−1 개입니다(예: 정점 2 개면 간선 1 개). n 에서 하나 모자란 선이라고 외우세요. 숫자 하나만 바꾼 보기가 단골입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span></div>
+    <p>정보처리기사는 그래프(트리·차수·경로)와 경우의 수를 자료구조와 알고리즘 문제 속에서 묻습니다. ADP·빅데이터분석기사는 조합·확률 계산과 네트워크(관계) 분석의 기초 개념으로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>이항 정리와 파스칼의 삼각형</b> (a+b)ⁿ 의 계수가 C(n, r) 입니다. 확률의 이항분포와 연결됩니다.</li>
+      <li><b>점화식·귀납법</b> 수열을 앞 항으로 정의하고 모든 n 에 성립함을 보이는 증명법입니다. 재귀 알고리즘과 짝입니다.</li>
+      <li><b>이분 그래프·그래프 색칠</b> 추천 시스템(사용자-상품)과 일정 짜기에 쓰입니다.</li>
+      <li><b>PageRank</b> 웹을 방향 그래프로 보고 중요도를 계산한 알고리즘입니다.</li>
+      <li><b>지식 그래프</b> (주어, 관계, 목적어) 삼중 구조로 지식을 적는 방식입니다(ontology 책).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>세고 연결하는 법을 익혔으니, 다음 레슨 <a href="#l9">객체지향 설계</a>에서는 이런 구조와 데이터를 코드의 부품(클래스)으로 나눠 짜는 법을 배웁니다. 그래프 탐색 알고리즘은 <a href="algo.html#l6">algo.html 레슨 6</a>.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

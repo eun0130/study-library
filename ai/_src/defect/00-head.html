@@ -1,0 +1,45 @@
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html" aria-label="학습서 목록">←</a>
+    <span class="name">결함 예측 실전</span>
+    <span class="prog"><span class="bar"><i id="prog-bar"></i></span><span id="prog-n">0/13</span></span>
+    <button class="btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  </div>
+  <nav id="toc" hidden>
+    <div class="wrap">
+      <ol>
+        <li><a href="#l1"><span class="lvd">L1</span>결함 예측이란</a></li>
+        <li><a href="#l2"><span class="lvd">L1</span>데이터와 지표</a></li>
+        <li><a href="#l3"><span class="lvd">L2</span>첫 모델</a></li>
+        <li><a href="#l4"><span class="lvd">L2</span>평가 지표</a></li>
+        <li><a href="#l5"><span class="lvd">L3</span>불균형 처리</a></li>
+        <li><a href="#l6"><span class="lvd">L3</span>알고리즘 비교</a></li>
+        <li><a href="#l7"><span class="lvd">L4</span>하이퍼파라미터 튜닝</a></li>
+        <li><a href="#l8"><span class="lvd">L4</span>해석과 보고</a></li>
+        <li><a href="#l9"><span class="lvd">L5</span>LLM 학습 1: 데이터 준비</a></li>
+        <li><a href="#l10"><span class="lvd">L5</span>LLM 학습 2: LoRA·QLoRA</a></li>
+        <li><a href="#l11"><span class="lvd">L5</span>텍스트로 결함 찾기</a></li>
+        <li><a href="#l12"><span class="lvd">L6</span>실전 배포와 캡스톤</a></li>
+        <li><a href="#glossary"><span class="lvd">+</span>용어집 · 한 장 요약</a></li>
+      </ol>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero" id="top">
+  <div class="eyebrow">Software Defect Prediction · LLM Fine-tuning</div>
+  <h1>결함 예측 실전</h1>
+  <p class="lede">어느 파일, 어느 커밋에 버그가 숨어 있을지 미리 맞히는 모델을 처음부터 만듭니다. 데이터 지표 → 첫 모델 → 평가 → 불균형 처리 → 알고리즘 비교 → 튜닝 → 해석으로 올라간 뒤, 작은 LLM을 LoRA·QLoRA로 직접 학습시키고, 코드 지표와 텍스트를 합친 모델을 실제 개발 흐름에 배포하는 데까지 12개 레슨으로 갑니다.</p>
+  <div class="how">
+    <div><b>공부 방법</b> 레슨 하나 = 약 40분. 이 책은 실습이 중심입니다. 코드를 직접 돌리고, "바꿔 보기"로 값을 바꿔 결과가 어떻게 달라지는지 꼭 확인하세요.</div>
+    <div><b>실습 환경</b> 브라우저의 Google Colab 이나 내 PC 파이썬. 설치: <code>pip install numpy pandas scikit-learn</code>. 레슨 10의 QLoRA 코드만 GPU(Colab 무료 GPU 등)가 필요합니다.</div>
+    <div><b>데이터</b> 실습은 코드 안에서 만드는 <b>가상 예시 데이터</b>를 씁니다(시드 고정, 외부 파일 불필요). 회사의 Git·Jira·테스트 결과로 학습표를 만드는 법과 누수 함정은 레슨 2와 7, 현장 적용과 운영은 레슨 12에 있습니다.</div>
+    <div><b>미션</b> 정답을 바로 열지 말고 힌트 1, 힌트 2 순서로 열어 보세요.</div>
+    <div><b>진도</b> 레슨 끝의 "완료 표시"를 누르면 이 기기 브라우저에 저장됩니다.</div>
+  </div>
+  <div class="ladder" aria-hidden="true"><span class="lv1">L1</span><span class="lv2">L2</span><span class="lv3">L3</span><span class="lv4">L4</span><span class="lv5">L5</span><span class="lv6">L6</span></div>
+  <div class="ladder-cap"><span>입문</span><span>기초</span><span>중급</span><span>실전</span><span>고급</span><span>전문가</span></div>
+  <p class="lede"><b>이 책을 읽기 전에</b> <a href="ml.html">머신러닝</a> 책(분류 평가, 불균형, 앙상블, 튜닝)과 <a href="llm.html#l7">LLM 7강(파인튜닝과 PEFT)</a>을 먼저 보세요. <b>읽은 뒤에</b> <a href="mlops.html">MLOps·책임 AI</a>로 배포한 모델을 운영하는 법을 이어 가고, 결과를 보고서로 만드는 법은 <a href="report.html#l9">데이터 보고서 실전 9강</a>에서 봅니다.</p>
+</section>

@@ -1,0 +1,277 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>LLM 시대 데이터 파이프라인과 캡스톤: 수집→정제→청킹, 품질 대시보드</h2>
+  <p class="hook">GPT-3 논문에 따르면 필터링 전 약 45TB(압축 텍스트)였던 Common Crawl 이 걸러진 뒤 약 570GB 가 되었습니다. 버려진 쪽이 훨씬 많았다는 뜻입니다. 무엇을 버렸을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>LLM 과 RAG 의 품질은 모델만큼이나 문서 파이프라인이 좌우합니다. 웹과 사내 문서는 메뉴·광고·중복·개인정보투성이이고, 그대로 넣으면 검색 결과가 어지럽고 모델이 같은 문장을 외워 내뱉습니다. 지금까지 배운 수집·정제·전처리·멱등성·검증을 문서에 적용해 한 줄기로 조립하는 것이 이 레슨의 캡스톤(종합 실습)입니다.</p>
+    <p class="note">먼저 읽기: 청킹과 검색의 원리는 <a href="rag.html#l3">rag.html#l3</a> 에서 다룹니다. 여기서는 그 앞단, 문서를 청킹하기 좋게 준비하는 데이터 엔지니어링 쪽을 맡습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>도서관에 헌책 수천 권이 기증되었다고 해 봅시다. 사서는 표지와 광고 전단을 떼고(구조 제거), 같은 책이 여러 권이면 한 권만 남기고(중복 제거), 외국어 책은 다른 서가로 보내고(언어 선별), 빌린 사람 명단이 끼어 있으면 가린 뒤(개인정보), 책을 장 단위로 나누어 청구기호를 붙입니다(청킹과 메타데이터). 다만 사서의 판단 기준이 서가마다 다르면 품질도 달라지므로 기준을 숫자로 적어 둬야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">문서 파이프라인</span>. 수집 → 구조 제거 → 개인정보 가리기 → 언어·길이 선별 → 중복 제거 → 청킹 → 메타데이터 부여 순서로 흐릅니다. 단계마다 건수를 남기면 어디서 얼마나 버려지는지 보입니다.</li>
+      <li><span class="term">중복 제거(deduplication)</span>. 완전 중복은 해시(지문)로, 유사 중복은 조각(shingle)의 겹침 정도(자카드 유사도)나 MinHash 로 찾습니다. LLM 학습 데이터에서 중복은 암기와 평가 오염의 원인입니다.</li>
+      <li><span class="term">청킹(chunking)</span>. 문서를 검색·입력에 알맞은 크기로 자르되 앞뒤를 조금 겹치고(overlap) 출처 정보(문서 id, 위치)를 붙이는 일입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 수집한 문서 6건이 있습니다. 메뉴가 붙은 문서 a, 같은 본문의 b, 두 글자뿐인 c, 영어 d, 이메일이 든 e, e 에 "감사합니다."만 덧붙은 f. 규칙은 길이 10 미만 버림, 한글 비율 30% 미만 버림, 같은 내용 버림, 거의 같으면(자카드 0.8 이상) 버림입니다.</p>
+    <p>결과: a 통과, b 중복, c 너무 짧음, d 언어 불일치, e 통과(이메일은 자리표시자로 변경), f 유사 중복. 통과 2건(33%)입니다. 이 33% 가 곧 파이프라인의 <b>통과율</b>이고 대시보드의 핵심 숫자입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2000년대 후반 · Common Crawl</b>비영리 Common Crawl 이 웹 크롤 데이터를 공개해 누구나 큰 말뭉치를 쓸 수 있게 했습니다. <em>그런데</em> 원본은 광고·중복·저품질 글이 많았습니다.</li>
+      <li><b>2020 · GPT-3 논문(Brown 등)</b>Common Crawl 을 품질 분류기로 걸러 내고 MinHash 기반의 퍼지 중복 제거를 적용했다고 밝혔습니다. <em>그런데</em> 중복이 실제로 얼마나 해로운지는 따로 검증이 필요했습니다.</li>
+      <li><b>2021 · Lee 등의 중복 제거 연구</b>학습 데이터의 중복을 줄이면 모델이 학습 문장을 그대로 내놓는 일이 줄어든다는 결과를 보였습니다(ACL 2022 게재). <em>그런데</em> 정제된 문서를 모델에 어떻게 넣을지가 남았습니다.</li>
+      <li><b>2023 · RAG 의 확산</b>정제한 문서를 청킹해 벡터 검색에 쓰는 구조가 보편화되었고, 크롤러 이름을 밝히는 사이트의 접근 규칙도 중요해졌습니다. <em>그런데</em> 파이프라인이 늘수록 "지금 데이터가 괜찮은가"를 숫자로 보는 장치가 필요해졌습니다.</li>
+      <li><b>지금 · 데이터 품질 관측</b>단계별 건수, 통과율, 신선도를 대시보드로 보며 이상이 있으면 알립니다. 이 책의 모든 레슨이 이 한 장면으로 모입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">문서 파이프라인 단계별 규칙</div>
+    <div class="tbl"><table>
+      <tr><th>단계</th><th>규칙 예</th></tr>
+      <tr><td>구조 제거</td><td>script·style·nav 태그 안의 글 제외</td></tr>
+      <tr><td>개인정보</td><td>이메일·전화번호 정규식으로 가림, 한계 인정</td></tr>
+      <tr><td>선별</td><td>너무 짧음, 언어 불일치(한글 비율)</td></tr>
+      <tr><td>중복</td><td>해시로 완전 중복, 자카드·MinHash 로 유사 중복</td></tr>
+      <tr><td>청킹</td><td>크기·겹침 설정, 문서 id·위치 메타데이터</td></tr>
+      <tr><td>권한</td><td>원문의 열람 권한(누가 볼 수 있나)을 청크 메타데이터에 함께 저장</td></tr>
+    </table></div>
+    <p class="note">사내 문서는 두 가지가 더 필요합니다. 첫째, <b>파일 형식 변환</b>입니다. PDF·Word·Excel 은 먼저 글로 바꿔야 하는데 표, 병합 셀, 2단 편집에서 순서가 뒤섞이기 쉽습니다. 변환 결과를 몇 건 눈으로 대조하고 "빈 본문 비율"을 지표에 넣습니다. 둘째, <b>권한</b>입니다. 수집할 때 권한 정보를 버리면 검색 단계에서 인사·계약 문서가 아무에게나 나옵니다. 권한은 파이프라인이 실어 보내고 검색이 항상 거릅니다(<a href="rag.html#l9">rag.html#l9</a>).</p>
+    <div class="formula">자카드 유사도 = |A ∩ B| ÷ |A ∪ B|<small>두 문서를 조각(예: 연속 3글자)의 집합으로 보고 겹침 정도를 0~1 로 잰 값입니다. 0.8 이상이면 거의 같은 글로 봅니다.</small></div>
+    <p>MinHash 는 모든 쌍을 비교하는 대신 조각 집합의 작은 지문(서명)을 만들어 자카드 유사도를 근사하고, LSH(지역성 민감 해싱)로 비슷한 후보만 빠르게 찾습니다. 문서가 수억 개일 때 필요한 기법입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>순서입니다. 개인정보 가리기를 중복 제거 뒤에 하면 이메일만 다른 같은 문서를 다른 문서로 볼 수 있고, 반대로 너무 일찍 자르면 구조 제거 전 태그가 해시에 섞입니다. 구조 제거 → 가리기 → 선별 → 중복 순서를 고정하고 문서로 남깁니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>청크를 겹치지 않고 자르면 문장 중간에서 끊겨 의미가 둘로 갈라집니다. 겹침을 두면 경계 근처의 정보가 양쪽 청크에 남지만, 겹침이 너무 크면 중복이 늘어 저장과 검색 비용이 커집니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">데이터 품질 대시보드 설계</div>
+    <ul class="plain">
+      <li><b>볼륨</b> 오늘 수집 건수, 어제 대비 증감. 급감이나 급증은 원천 장애의 신호입니다.</li>
+      <li><b>통과율과 사유별 비율</b> 짧음·언어·중복·유사 중복 비율. 어느 한 사유가 갑자기 커지면 원천 형식이 바뀐 것입니다.</li>
+      <li><b>신선도</b> 가장 최근 문서의 수집 시각과 지연. 기준(SLA)을 넘으면 알립니다.</li>
+      <li><b>청크 분포</b> 청크 수, 평균 길이, 토큰 수 분포. 한도를 넘는 청크가 없는지 봅니다.</li>
+      <li><b>알림 기준</b> 숫자 하나로 정합니다(예: 통과율이 최근 7일 평균보다 15%p 이상 낮으면 경고). 임계값은 처음 1~2주 데이터를 보고 조정합니다.</li>
+    </ul>
+    <p>대시보드는 새 도구가 아니라 앞서 만든 보고표(건수 표)를 날짜별로 쌓은 테이블을 그리면 됩니다. 이 테이블을 레슨 8 의 웨어하우스에 적재하고, 레슨 7 의 오케스트레이터가 매일 갱신합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>GPT-3 의 학습 데이터 정제</b>2020년 OpenAI 의 Brown 등은 GPT-3 논문에서 Common Crawl 을 필터링 전 약 45TB(압축 텍스트)에서 필터링 후 약 570GB 로 줄였다고 설명하며, 품질 분류기와 문서 단위의 퍼지 중복 제거(MinHash LSH)를 사용했다고 밝혔습니다. 교훈은 "큰 모델의 성능은 큰 데이터만이 아니라 걸러 낸 데이터에서 나온다"입니다. 수치와 방법은 원문 기준입니다.<small class="src">출처: Brown et al., Language Models are Few-Shot Learners, NeurIPS 2020 (부록의 데이터셋 설명)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">캡스톤: 문서 6건을 정제·중복 제거·청킹하고 품질 보고서 만들기</p>
+      <p class="pm">준비물: 파이썬, pandas · 약 20분(코드는 앞 블록을 이어서 실행)</p>
+      <ol class="steps">
+        <li>구조 제거와 개인정보 가리기 함수를 만듭니다.
+<pre class="code"><code>import hashlib, re
+from html.parser import HTMLParser
+class T(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.t, self.skip = [], 0
+    def handle_starttag(self, tag, a):
+        if tag in ("script", "style", "nav"):
+            self.skip += 1
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "nav"):
+            self.skip -= 1
+    def handle_data(self, d):
+        if not self.skip and d.strip():
+            self.t.append(d.strip())
+def clean(html):
+    p = T(); p.feed(html)
+    return re.sub(r"\s+", " ", " ".join(p.t))</code></pre></li>
+        <li>가리기 함수와 문서 6건을 만듭니다.
+<pre class="code"><code>def mask(t):
+    t = re.sub(r"[\w.]+@[\w.]+", "[EMAIL]", t)
+    return re.sub(r"01\d-\d{3,4}-\d{4}", "[PHONE]", t)
+P1 = "데이터 파이프라인은 수집과 정제를 거쳐 적재됩니다."
+P2 = "문의는 kim@example.com 으로 주세요. 파이프라인은 멱등해야 합니다."
+P3 = P2 + " 감사합니다."
+docs = {
+ "a": f"&lt;nav&gt;메뉴 홈&lt;/nav&gt;&lt;p&gt;{P1}&lt;/p&gt;",
+ "b": f"&lt;p&gt;{P1}&lt;/p&gt;",
+ "c": "&lt;script&gt;x=1&lt;/script&gt;&lt;p&gt;ok&lt;/p&gt;",
+ "d": "&lt;p&gt;Pipelines move data from sources to sinks.&lt;/p&gt;",
+ "e": f"&lt;p&gt;{P2}&lt;/p&gt;",
+ "f": f"&lt;p&gt;{P3}&lt;/p&gt;",
+}</code></pre></li>
+        <li>유사도와 한글 비율 함수를 만듭니다.
+<pre class="code"><code>def shingles(t, n=3):
+    t = re.sub(r"\s+", "", t)
+    return {t[i:i + n] for i in range(len(t) - n + 1)}
+def jaccard(a, b):
+    A, B = shingles(a), shingles(b)
+    return len(A &amp; B) / len(A | B)
+def hangul_ratio(t):
+    letters = re.findall(r"[A-Za-z가-힣]", t)
+    ko = re.findall(r"[가-힣]", t)
+    return len(ko) / max(len(letters), 1)</code></pre></li>
+        <li>문서마다 판정 상태를 붙입니다(순서: 짧음 → 언어 → 완전 중복 → 유사 중복).
+<pre class="code"><code>seen, kept, rows = set(), [], []
+for k, h in docs.items():
+    t = mask(clean(h))
+    sig = hashlib.sha256(t.encode()).hexdigest()
+    if len(t) &lt; 10:
+        st = "short"
+    elif hangul_ratio(t) &lt; 0.3:
+        st = "lang"
+    elif sig in seen:
+        st = "dup"
+    elif any(jaccard(t, u) &gt;= 0.8 for _, u in kept):
+        st = "near"
+    else:
+        st = "ok"; kept.append((k, t))
+    seen.add(sig); rows.append((k, st, len(t)))
+print(rows)</code></pre><span class="out">예상 결과: [('a','ok',28), ('b','dup',28), ('c','short',2), ('d','lang',42), ('e','ok',36), ('f','near',43)]</span></li>
+        <li>통과한 문서를 겹치게 자르고(청킹) 보고표를 만듭니다.
+<pre class="code"><code>import pandas as pd
+def chunk(text, size=20, overlap=5):
+    out, i = [], 0
+    while i &lt; len(text):
+        out.append(text[i:i + size])
+        if i + size &gt;= len(text):
+            break
+        i += size - overlap
+    return out
+chunks = [{"doc": k, "i": i, "text": c}
+          for k, t in kept for i, c in enumerate(chunk(t))]
+print(len(chunks), [(c["doc"], c["i"]) for c in chunks])
+df = pd.DataFrame(rows, columns=["doc", "status", "chars"])
+rep = df.groupby("status").size().rename("n").to_frame()
+rep["pct"] = (rep["n"] / rep["n"].sum() * 100).round(1)
+print(rep)
+rate = (df.status == "ok").mean() * 100
+print("통과율", round(rate, 1), "%")</code></pre><span class="out">예상 결과: 5 [('a', 0), ('a', 1), ('e', 0), ('e', 1), ('e', 2)] / 상태별 표: dup 1(16.7), lang 1(16.7), near 1(16.7), ok 2(33.3), short 1(16.7) / 통과율 33.3 %</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 4번의 유사 중복 기준 0.8 을 0.95 로 올리면 문서 f 의 상태는 어떻게 바뀔까요? (e 와 f 의 자카드는 약 0.88)</p>
+      <details><summary>결과 확인</summary><p>0.88 은 0.95 미만이라 f 는 "near"가 아니라 "ok"가 되어 통과하고 청크도 늘어납니다. 임계값이 높을수록 덜 걸러냅니다. 너무 낮으면 서로 다른 글까지 버립니다. 이 변형도 실제로 실행해 f 가 ok 가 되는 것을 확인했습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">청크 토큰 수와 MinHash 유사 중복</p>
+      <p class="pm">설치(pip install tiktoken datasketch)와 첫 실행의 인터넷이 필요해 휴대폰에서는 못 합니다 · 위 실습 뒤에 이어서 PC 에서 실행</p>
+      <p><b>예시 1</b> 청크가 모델의 입력 한도를 넘지 않는지 토큰 수로 확인합니다.</p>
+<pre class="code">import tiktoken
+enc = tiktoken.get_encoding("cl100k_base")
+print([len(enc.encode(c["text"])) for c in chunks])</pre>
+      <ol class="walk">
+        <li><code>get_encoding("cl100k_base")</code> 토큰 사전을 불러옵니다.</li>
+        <li><code>enc.encode(text)</code> 글을 토큰 번호 목록으로 바꾸며 그 길이가 토큰 수입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 글자 수가 20 인 청크와 6 인 청크 중 어느 쪽 토큰이 많을까요? 글자 수와 토큰 수는 같을까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">[18, 14, 13, 17, 4]</pre></div><p>해설: 20자 청크는 13~18 토큰, 6자 청크는 4 토큰입니다. 글자 수와 토큰 수는 일치하지 않고 한글은 글자 하나가 한 토큰 가까이 됩니다. 입력 한도는 글자가 아니라 토큰 기준입니다. 버전 확인(tiktoken 0.12 에서 실행).</p></details>
+      <p><b>예시 2</b> MinHash 로 문서 e 와 f 의 유사도를 근사하고 LSH 로 후보를 찾습니다.</p>
+<pre class="code">from datasketch import MinHash, MinHashLSH
+def mh(t):
+    m = MinHash(num_perm=64)
+    for s in shingles(t):
+        m.update(s.encode())
+    return m
+a, b = mh(kept[1][1]), mh(mask(clean(docs["f"])))
+print(round(a.jaccard(b), 2))
+lsh = MinHashLSH(threshold=0.8, num_perm=64)
+lsh.insert("e", a)
+print(lsh.query(b))</pre>
+      <ol class="walk">
+        <li><code>num_perm=64</code> 서명 길이입니다. 길수록 정확하지만 느립니다.</li>
+        <li><code>a.jaccard(b)</code> 두 서명이 일치하는 비율로 자카드를 근사합니다.</li>
+        <li><code>lsh.query(b)</code> f 와 비슷한 문서의 이름을 모든 쌍 비교 없이 꺼냅니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 근사값은 정확한 자카드 0.88 과 얼마나 다를까요? query 는 무엇을 돌려줄까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">0.89
+['e']</pre></div><p>해설: 근사값 0.89 는 정확한 값 0.88 에 가깝습니다. 서명이 길수록 오차가 줄고 값은 난수 설정에 따라 조금 달라집니다. 임계값 0.8 이상인 후보 e 가 나옵니다. 버전 확인(datasketch 2.0.0 에서 실행).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>떼·가·거·합·자</b> 문서 파이프라인 순서를 구조 제거(떼기), 가리기, 거르기(선별), 합치기(중복 제거), 자르기(청킹) 한 글자씩으로 외웁니다. 다섯 단계입니다.</p><p><b>통과율 하나로 시작</b> 대시보드는 건수와 통과율, 사유별 비율 세 가지부터 만듭니다.</p><p><b>겹침은 이음새 보강</b> 청크 사이 overlap 은 이음새 테이프와 같아 너무 두꺼우면 중복이 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">우리 문서 파이프라인 대시보드 설계</p>
+      <p>사내 위키 문서를 매일 수집해 RAG 에 넣습니다. 대시보드에 올릴 지표 네 개와 각 경고 조건 한 줄씩을 적어 보세요. 그리고 어느 지표가 "원천 형식이 바뀜"을 가장 먼저 알려 줄지 고르세요.</p>
+      <details><summary>힌트 1</summary><p>볼륨, 통과율, 사유별 비율, 신선도를 떠올려 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>형식이 바뀌면 구조 제거가 실패해 한 사유(짧음이나 언어)가 갑자기 커집니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>예: (1) 일일 수집 건수: 전주 평균의 50% 미만이면 경고. (2) 통과율: 7일 평균보다 15%p 이상 낮으면 경고. (3) 사유별 비율: 한 사유가 전일 대비 2배 이상이면 경고. (4) 신선도: 마지막 수집 후 26시간 넘으면 경고. 원천 형식 변화는 (3) 사유별 비율이 가장 먼저 보여 줍니다(예: 본문이 비어 "짧음" 급증).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 청킹 보고서</p>
+      <p>동료가 "청크 크기 1000자, 겹침 1000자로 설정했더니 검색이 잘 된다"고 합니다. 무엇이 이상하고 무슨 일이 벌어지는지 말해 보세요.</p>
+      <details><summary>힌트 1</summary><p>앞 청크의 시작 위치에서 다음 청크 시작까지 얼마나 전진하는지 계산해 보세요(전진 = 크기 − 겹침).</p></details>
+      <details><summary>힌트 2</summary><p>전진이 0 이면 어떻게 될까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>전진 = 1000 − 1000 = 0 이므로 같은 위치를 계속 자르게 되어 무한 반복하거나(앞의 chunk 함수는 i 가 늘지 않아 끝나지 않습니다) 라이브러리가 오류를 냅니다. 설령 설정이 통과해도 겹침이 크기와 같으면 의미 없는 중복입니다. 보통 겹침은 크기의 10~20% 정도로 두고(값은 예시이며 데이터에 맞춰 실험), 검색 평가로 검증합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>같은 문서가 여러 번 들어 있을 때 먼저 쓰는 가장 간단한 중복 제거 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>내용의 해시(지문)가 같은 문서를 하나만 남긴다</button>
+        <button class="opt" type="button" data-why="무작위로 지우면 서로 다른 문서까지 잃을 수 있고 재현도 안 됩니다. 같은 내용을 찾는 기준이 먼저 필요합니다.">무작위로 절반을 지운다</button>
+        <button class="opt" type="button" data-why="정렬만으로는 같은 문서가 사라지지 않습니다. 같은 내용을 찾아 하나로 줄이는 기준이 필요합니다.">제목순으로 정렬만 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>글 내용을 해시(지문)로 바꿔 같은 값을 하나로 줄이는 것이 완전 중복 제거의 기본입니다. 한 글자만 달라도 지문이 달라지므로 유사 중복은 자카드·MinHash 로 따로 잡습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>자카드 유사도 0.88 의 뜻으로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="글자의 88% 가 같다는 뜻이 아닙니다. 자카드는 글자가 아니라 조각 집합의 교집합 대비 합집합 비율입니다.">글자의 88% 가 위치까지 같다</button>
+        <button class="opt" type="button" data-ok>조각 집합의 합집합 중 교집합이 차지하는 비율이 0.88 이다</button>
+        <button class="opt" type="button" data-why="자카드 값은 0~1 사이이며 0.88 은 매우 비슷하다는 뜻이지 12% 만 비슷하다는 뜻이 아닙니다.">두 문서가 12% 만 비슷하다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>자카드 = 교집합 ÷ 합집합 입니다. 0 이면 겹침 없음, 1 이면 완전히 같은 조각 집합입니다. 0.8 이상을 거의 같은 글로 보는 기준은 예시이며 데이터에 맞게 조정합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>크기 100자, 겹침 20자로 청킹합니다. 다음 청크는 이전 시작에서 몇 자 뒤에서 시작하는가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="100자는 겹침 없이 자르는 경우의 전진 길이입니다. 겹침 20자를 반영하지 않았습니다.">100자</button>
+        <button class="opt" type="button" data-why="120자는 크기에 겹침을 더한 값입니다. 겹침은 뒤로 되돌아가므로 더하지 않고 뺍니다.">120자</button>
+        <button class="opt" type="button" data-ok>80자</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>전진 = 크기 − 겹침 = 100 − 20 = 80 입니다. 앞 청크의 끝 20자가 다음 청크의 첫 20자와 겹칩니다. 겹침은 되돌아가므로 빼는 값입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>LLM 학습·RAG 용 문서 데이터 정제에 대한 설명으로 옳지 않은 것은? (생성형 AI 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="중복 제거가 모델이 학습 문장을 그대로 외워 내놓는 일을 줄이는 데 도움이 된다는 설명은 옳습니다.">중복 제거는 학습 문장을 그대로 외워 내놓는 위험을 줄인다</button>
+        <button class="opt" type="button" data-why="청크에 문서 id 와 위치 같은 메타데이터를 붙이는 것은 출처 표시와 삭제 대응에 필요한 옳은 설명입니다.">청크에 출처 메타데이터를 붙여 둔다</button>
+        <button class="opt" type="button" data-why="단계별 건수와 통과율을 기록하면 어느 단계에서 얼마나 버려지는지 보인다는 설명은 옳습니다.">단계별 건수와 통과율을 기록해 품질을 추적한다</button>
+        <button class="opt" type="button" data-ok>웹에서 수집한 문서는 개인정보 가리기 없이 공개되었으므로 그대로 써도 된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>공개된 문서에도 개인정보와 저작권, 약관 문제가 있으므로 그대로 써도 된다는 단정은 틀립니다. 수집 단계의 법적 기준(레슨 3)과 가리기 단계가 함께 필요합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">NVIDIA Gen AI</span><span class="chip">Google ML Engineer</span><span class="chip">AWS ML Engineer</span><span class="chip">IAPP AIGP</span><span class="chip">ISO/IEC 42001</span></div>
+    <p>생성형 AI 계열 시험은 학습 데이터 품질(중복, 개인정보, 출처)과 RAG 데이터 준비 단계를 시나리오로 묻습니다. AIGP 와 ISO/IEC 42001 은 데이터 거버넌스와 출처 관리를 관리 체계 관점에서 다룹니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>의미 단위 청킹</b> 문단·제목 기준으로 자르는 방법과 고정 크기 청킹의 장단점을 <a href="rag.html#l3">rag.html#l3</a> 에서 비교하세요.</li>
+      <li><b>평가 오염(contamination)</b> 시험 문제가 학습 데이터에 섞였는지 확인하는 방법을 찾아보세요.</li>
+      <li><b>문서 갱신과 삭제 전파</b> 원문이 바뀌거나 삭제될 때 청크와 벡터를 어떻게 함께 갱신할지 설계해 보세요.</li>
+      <li><b>대규모 처리</b> 수억 문서는 Spark 같은 분산 엔진으로 MinHash 를 돌립니다. 개념을 찾아보세요.</li>
+      <li><b>작업 큐와 서버</b> 이 파이프라인을 서비스로 올릴 때의 큐·재시도는 <a href="aiback.html#l5">aiback.html#l5</a> 로 이어집니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이 책의 수집, 정제, 적재, 스케줄, 저장, 피처, 문서 파이프라인이 한 줄기로 이어졌습니다. 이제 정제한 청크를 임베딩해 검색하는 <a href="rag.html#l3">rag.html#l3</a> 으로, 그리고 이 파이프라인을 서비스로 올리는 <a href="aiback.html#l5">aiback.html#l5</a> 로 나아가세요. 다음은 용어집과 한 장 요약입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

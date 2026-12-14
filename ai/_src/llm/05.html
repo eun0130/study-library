@@ -1,0 +1,165 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>BERT·GPT와 사전학습</h2>
+  <p class="hook">BPE는 원래 데이터 압축 기술이었습니다. 1994년의 압축 아이디어가 어떻게 오늘의 LLM이 글을 읽는 방식이 되었을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>같은 Transformer(문장을 처리하는 신경망 구조)라도, 어떤 문제를 풀게 학습시켰는지에 따라 모델의 성격이 갈립니다. 문장을 <b>이해하는</b> 모델(BERT)과 <b>이어 쓰는</b> 모델(GPT)이 대표입니다. 어떤 일에 어떤 계열이 맞는지 아는 것이 모델 선택의 첫걸음입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>빈칸 채우기 시험을 푸는 학생(BERT)은 문장 앞뒤를 다 보고 가운데 빈칸을 맞힙니다. 이야기 이어 쓰기를 하는 학생(GPT)은 앞부분만 보고 다음 말을 씁니다. 그래서 앞의 학생은 독해에, 뒤의 학생은 글쓰기에 강합니다. 다만 지금은 이어 쓰기 모델도 이해 과제를 잘 풀 만큼 커져서, 그 경계가 흐려졌습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">서브워드 토크나이저</span>: 단어를 자주 쓰는 조각으로 쪼갭니다. 그러면 어휘(모델이 아는 단어 목록)를 작게 유지하면서 처음 보는 단어도 처리할 수 있습니다. (BPE, WordPiece, SentencePiece)</li>
+      <li><span class="term">MLM과 인과 언어 모델(CLM)</span>: MLM은 가려진 토큰을 맞히는 방식(양방향)입니다. CLM은 왼쪽에서 오른쪽으로 가며 다음 토큰을 맞히는 방식(단방향)입니다.</li>
+      <li><span class="term">지시 튜닝(instruction tuning)</span>: 지시와 응답을 짝지은 자료로 추가 학습해서, 사용자 지시를 따르는 모델로 만드는 단계입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 글을 줄여 쓰는 속기를 떠올려 보세요. 아이디어는 자주 쓰는 글자 쌍에 새 기호를 주는 것입니다. 낱말 hug가 10번, pug가 5번 나오면 u와 g가 붙은 쌍이 아주 흔하니 ug 라는 한 칸으로 합칩니다. 흔한 쌍부터 합치면 짧은 기호열로 글을 나타낼 수 있습니다.</p><p>처음 보는 단어 bug도 b와 ug로 읽을 수 있습니다. 이것이 곧 <b>BPE 서브워드</b>로, 모르는 단어를 아는 조각으로 쪼개 읽는 방법입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>1994 · 필립 게이지</b>자주 나오는 바이트(컴퓨터 저장 단위) 쌍을 새 기호로 바꾸는 압축 방법 BPE를 소개했습니다. <em>그런데</em> 이때는 언어 모델의 어휘 문제와 아직 관계가 없었습니다.</li>
+      <li><b>2012 · 슈스터와 나카지마</b>일본어·한국어 음성 검색을 위한 논문에서, WordPiece의 바탕이 된 방법을 제시했습니다. <em>그런데</em> 단어 단위 어휘는 처음 보는 단어에 약했습니다.</li>
+      <li><b>2016 · Sennrich 등</b>BPE를 신경망 기계 번역에서 단어를 조각으로 나누는 데 적용했습니다. 그 결과 드문 단어 문제가 줄었습니다. <em>그런데</em> 번역 같은 개별 작업 중심이었습니다.</li>
+      <li><b>2018 · BERT와 GPT</b>서브워드 토크나이저를 바탕으로, 양방향 MLM(BERT)과 단방향 생성(GPT) 사전학습이 자리 잡았습니다. <em>그런데</em> 모델을 키우면 얼마나 좋아지는지 알 수 없었습니다.</li>
+      <li><b>2020~2022 · 스케일링과 지시 튜닝</b>Kaplan 등이 스케일링 법칙을 보였습니다. 모델 크기, 데이터, 계산량을 늘리면 손실(틀린 정도)이 예측 가능하게 줄어든다는 법칙입니다. 이후 지시 튜닝이 질문에 답하는 능력을 끌어올렸습니다. <em>그런데</em> 모델은 학습 이후의 사실을 모르므로 외부 지식을 붙여야 했습니다. 다음 레슨 RAG가 그 답입니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">서브워드: BPE 병합 손추적</div>
+    <p>BPE(Byte Pair Encoding)는 가장 자주 붙어 나오는 쌍을 반복해서 합칩니다. 단어가 나온 횟수(빈도)가 hug 10, pug 5, pun 12, bun 4, hugs 5 라고 합시다. 글자 하나씩 나눈 상태에서 시작합니다.</p>
+    <details class="proc"><summary><span class="pid">1회</span><span class="pn">가장 흔한 쌍 찾기</span></summary><div class="pbody">(h,u)=10+5=15, (u,g)=10+5+5=20, (p,u)=5+12=17, (u,n)=12+4=16, (g,s)=5. 최대는 (u,g)=20 이라 ug로 병합.</div></details>
+    <details class="proc"><summary><span class="pid">2회</span><span class="pn">병합 후 다시 세기</span></summary><div class="pbody">h ug:10, p ug:5, p u n:12, b u n:4, h ug s:5. 쌍 (u,n)=16, (h,ug)=15, (p,u)=12. 최대 (u,n) 이라 un으로 병합.</div></details>
+    <details class="proc"><summary><span class="pid">3회</span><span class="pn">다음 병합</span></summary><div class="pbody">h ug:10, p ug:5, p un:12, b un:4, h ug s:5. (h,ug)=15 가 최대라 hug로 병합. 병합 규칙 순서는 ug, un, hug.</div></details>
+    <pre class="code"><code>새 단어 bug 분할: b u g
+  규칙1 ug 적용 → b ug
+  규칙2 un, 규칙3 hug 해당 없음
+결과: [b, ug]</code></pre>
+    <ul class="plain">
+      <li><b>WordPiece</b>: BERT가 사용합니다. 단순한 빈도 대신, 학습 데이터가 나올 가능성을 높여 주는 쌍을 병합합니다. 조각 앞에 ## 를 붙여 앞 조각에 이어진다는 것을 표시합니다.</li>
+      <li><b>SentencePiece</b>: 공백도 일반 기호로 취급하고 원문에서 바로 학습합니다. 그래서 띄어쓰기가 없는 언어에도 좋고, 한국어·일본어에 널리 씁니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">세 가지 구조와 학습 목표</div>
+    <div class="tbl"><table>
+      <tr><th>구조</th><th>대표 / 용도</th></tr>
+      <tr><td class="id">인코더형</td><td>BERT. 문장 이해(분류, 개체명 찾기, 임베딩, 검색)</td></tr>
+      <tr><td class="id">디코더형</td><td>GPT. 글 만들기(대화, 코드, 요약)</td></tr>
+      <tr><td class="id">인코더-디코더</td><td>T5. 입력을 출력으로 바꾸기(번역, 요약)</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>MLM</b>(Masked Language Modeling): 입력의 약 15%를 가리고 맞히게 합니다. 앞뒤 문맥을 모두 봅니다.</li>
+      <li><b>NSP</b>(Next Sentence Prediction): 두 문장이 이어지는지 맞히는 보조 과제입니다. 효과가 작다고 보고되어, 후속 모델에서는 빠지기도 했습니다.</li>
+      <li><b>CLM</b>: 앞 토큰들만 보고 다음 토큰을 예측합니다. 뒤에 올 토큰은 마스크(가리개)로 가립니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>BERT는 양방향이라 이어 쓰기 생성에 부적합하고, GPT는 단방향이라 생성에 적합합니다. 현재 대화형 LLM 대부분이 디코더형인 이유입니다. BERT를 챗봇의 엔진으로 보는 것은 오답이 되기 쉽습니다.</div>
+    <div class="note"><b>지금의 경계</b> 시험의 기본 짝은 이해는 인코더, 생성은 디코더입니다. 실무에서는 경계가 흐려졌습니다. 디코더형 LLM을 바탕으로 만든 임베딩 모델이 널리 쓰이고, 인코더형도 계속 새로 나옵니다(예: 2024년 12월 공개된 ModernBERT는 입력 길이를 8,192 토큰으로 늘렸습니다). 분류·검색처럼 양이 많고 빨라야 하는 일에는 작은 인코더가 여전히 싸고 빠릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">미세조정 방식, 스케일링, 지시 튜닝</div>
+    <ul class="plain">
+      <li><b>특성 추출</b>: 모델 본체는 얼려 두고(학습으로 바꾸지 않고), 위에 붙인 작은 분류기만 학습합니다.</li>
+      <li><b>전체 미세조정</b>: 모든 가중치(학습으로 얻은 숫자들)를 새로 고칩니다. 성능은 높지만 메모리와 저장 공간이 많이 듭니다(7강 PEFT가 해법).</li>
+      <li><b>스케일링 법칙</b>: 모델 크기, 데이터 양, 계산량을 함께 늘리면 손실이 예측 가능하게 줄어듭니다. 한쪽만 키우면 효율이 떨어집니다. 구체적 비율은 연구마다 다릅니다. Kaplan 등(2020)은 계산량이 정해지면 모델을 크게 키우는 쪽이 효율적이라고 보았습니다. Hoffmann 등(2022, Chinchilla)은 모델 크기와 학습 토큰 수를 같은 비율로 늘려야 한다고 보았습니다.</li>
+      <li><b>지시 튜닝</b>: 사전학습 모델은 이어 쓰기만 잘합니다. 그래서 질문에 답하는 형식으로 다시 학습합니다. 이 뒤에는 사람이 좋아하는 답에 맞추는 선호 정렬(RLHF, DPO)이 이어집니다.</li>
+    </ul>
+    <div class="note"><b>세 단계 흐름</b> 사전학습(언어 지식) → 지시 튜닝(지시 따르는 법) → 선호 정렬(사람이 좋아하는 답). 앞 단계일수록 데이터가 많고 비용이 큽니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>작은 모델이 큰 모델을 이긴 평가</b>2022년 OpenAI의 InstructGPT 논문은 사람이 평가해 보니, 13억 파라미터 모델의 출력이 1,750억 파라미터 GPT-3의 출력보다 더 선호되었다고 보고했습니다. 이 작은 모델은 지시 튜닝과 사람 피드백으로 다듬은 것이었습니다. 교훈은 크기만이 아니라 학습 방식이 쓸모를 좌우한다는 점입니다.<small class="src">출처: Ouyang 등, Training language models to follow instructions with human feedback, NeurIPS 2022</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">BPE 병합을 코드로 따라가기</p><p class="pm">준비물: 파이썬(표준 라이브러리만) · 약 12분</p><ol class="steps">
+        <li>본문의 단어와 빈도를 글자 단위로 놓고, 최빈 쌍을 찾는 함수를 만듭니다.<pre class="code"><code>from collections import Counter
+words = {("h","u","g"): 10, ("p","u","g"): 5,
+         ("p","u","n"): 12, ("b","u","n"): 4,
+         ("h","u","g","s"): 5}
+def best(words):
+    c = Counter()
+    for w, f in words.items():
+        for p in zip(w, w[1:]):
+            c[p] += f
+    return c.most_common(1)[0]</code></pre></li>
+        <li>쌍을 하나로 합치는 함수를 만듭니다.<pre class="code"><code>def merge(words, pair):
+    new = {}
+    for w, f in words.items():
+        out, i = [], 0
+        while i &lt; len(w):
+            if tuple(w[i:i+2]) == pair:
+                out.append(w[i] + w[i+1]); i += 2
+            else:
+                out.append(w[i]); i += 1
+        new[tuple(out)] = f
+    return new</code></pre></li>
+        <li>세 번 병합하며 어떤 쌍이 뽑히는지 출력합니다.<pre class="code"><code>for _ in range(3):
+    pair, f = best(words)
+    print(pair, f)
+    words = merge(words, pair)
+print(list(words))</code></pre><span class="out">예상 결과: ('u', 'g') 20 → ('u', 'n') 16 → ('h', 'ug') 15, 마지막 [('hug',), ('p', 'ug'), ('p', 'un'), ('b', 'un'), ('hug', 's')]</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> range(3)을 range(5)로 바꿔 더 합쳐 보세요. 어떤 쌍이 이어서 병합되는지 손으로 먼저 예측한 뒤 확인하세요.</p><details><summary>결과 확인</summary><p>세 번의 병합 결과가 본문 손추적(ug, un, hug)과 같아야 합니다. 이후에는 남은 쌍의 빈도를 보고 같은 방식으로 계속 합쳐집니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>BERT는 빈칸, GPT는 이어 쓰기</b> BERT는 양방향(Bidirectional)으로 빈칸을, GPT는 Generative로 다음 토큰을 만듭니다.</p><p><b>T5는 텍스트에서 텍스트로</b> Text-to-Text Transfer Transformer. 모든 작업을 글 입력, 글 출력으로 바꿉니다.</p><p><b>병합은 최빈 쌍부터</b> BPE는 항상 가장 많이 나온 쌍을 먼저 합칩니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">BPE 한 번 더</p>
+      <p>단어 빈도가 ab 6, abc 3, bc 4 입니다. 글자에서 시작해 첫 병합할 쌍과 그 빈도를 구하세요.</p>
+      <details><summary>힌트 1</summary><p>단어별로 이웃한 글자 쌍을 나열하고 빈도를 곱해 더하세요.</p></details>
+      <details><summary>힌트 2</summary><p>(a,b)와 (b,c) 두 후보를 비교합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>ab 6회에서 (a,b)=6. abc 3회에서 (a,b)=3, (b,c)=3. bc 4회에서 (b,c)=4. 합계 (a,b)=6+3=9, (b,c)=3+4=7. 첫 병합은 (a,b)=9 로 ab 가 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>BERT의 대표 사전학습 과제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이어 쓰기 방식의 다음 토큰 예측은 GPT 계열의 인과 언어 모델입니다. BERT의 대표 과제와는 구분됩니다.">다음 토큰 예측</button>
+        <button class="opt" type="button" data-ok>가려진 토큰 맞히기(MLM)</button>
+        <button class="opt" type="button" data-why="이미지 분류는 비전 모델의 과제입니다. BERT의 사전학습은 텍스트 대상이라 해당하지 않습니다.">이미지 분류</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>양방향 문맥으로 빈칸을 맞히는 것이 MLM입니다. 기억법: BERT는 빈칸, GPT는 이어 쓰기.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>처음 보는 단어를 [UNK] 대신 조각으로 처리할 수 있는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모든 단어를 어휘에 넣을 수는 없습니다. 어휘가 폭발하지 않도록 조각을 쓰는 것이 서브워드의 목적입니다.">어휘에 세상 모든 단어를 미리 넣어서</button>
+        <button class="opt" type="button" data-why="조각 분할은 뜻 번역과 무관합니다. 단어를 자주 쓰는 문자열 조각으로 자르는 방법일 뿐입니다.">단어를 영어로 번역해서</button>
+        <button class="opt" type="button" data-ok>단어를 자주 쓰는 서브워드 조각들의 조합으로 쪼개서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>극단적으로는 글자나 바이트 단위까지 쪼갤 수 있어서, 어휘에 없는 단어 문제가 거의 없습니다. 대신 토큰 수가 늘 수 있습니다. 한 줄 정리: 조각으로 읽으면 모르는 단어가 없다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>리뷰 10만 건의 감성 분류와 임베딩 검색용 모델이 필요합니다. 가장 자연스러운 계열은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>인코더형(BERT 계열)</button>
+        <button class="opt" type="button" data-why="디코더형도 가능하지만 이해 중심의 분류와 임베딩에는 인코더형이 작고 효율적입니다. 가장 자연스러운 선택은 아닙니다.">디코더형(GPT 계열) 만 가능</button>
+        <button class="opt" type="button" data-why="이미지 생성 모델은 텍스트 분류에 쓰이지 않습니다. 입출력 모달리티가 다릅니다.">확산 모델</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>이해 과제는 인코더형, 생성 과제는 디코더형, 변환 과제는 인코더-디코더형이 기본 매칭입니다. 한 줄 정리: 이해는 인코더, 생성은 디코더, 변환은 둘 다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>지시 튜닝에 대한 설명으로 옳은 것은? (NVIDIA Gen AI 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이것은 사전학습의 설명입니다. 지시 튜닝은 이미 사전학습된 모델에 추가로 적용합니다.">라벨 없는 대규모 텍스트로 처음부터 언어를 배우는 단계다</button>
+        <button class="opt" type="button" data-why="추론 시 가중치가 바뀐다는 설명은 틀립니다. 지시 튜닝은 학습 단계이며 가중치를 갱신합니다.">추론 중에 사용자 대화로 가중치를 실시간 갱신한다</button>
+        <button class="opt" type="button" data-why="토크나이저를 만드는 과정은 데이터 전처리 쪽입니다. 지시 튜닝은 모델이 지시를 따르게 하는 학습입니다.">서브워드 어휘 사전을 새로 만드는 과정이다</button>
+        <button class="opt" type="button" data-ok>지시와 응답 쌍으로 추가 학습해 지시를 따르게 하는 단계다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>사전학습 모델은 이어 쓰기만 하므로 지시-응답 데이터로 형식을 가르칩니다. 키워드는 instruction-response 쌍입니다. 한 줄 정리: 지시와 응답을 짝지어 가르친다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">NVIDIA Gen AI</span><span class="chip">AWS AI Practitioner</span><span class="chip">Google ML Engineer</span><span class="chip">Azure AI-103</span></div>
+    <p>인코더와 디코더의 쓰임새 짝짓기, 사전학습과 미세조정 구분, 토큰화 개념이 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>어텐션과 마스크</b> 디코더가 미래를 못 보게 하는 원리는 <a href="dl.html#l8">dl.html#l8</a> 에 있습니다.</li>
+      <li><b>바이트 수준 BPE</b> 어떤 문자든 처리할 수 있는 방식을 찾아보세요.</li>
+      <li><b>RLHF·DPO</b> 사람 선호를 반영하는 정렬 방법은 7강에서 소개합니다.</li>
+      <li><b>스케일링 법칙 논문</b> 모델 크기와 데이터의 최적 균형을 다룹니다.</li>
+      <li><b>GPT 내부 구조</b> 디코더 한 층이 실제로 어떻게 계산하는지는 <a href="llmeng.html#l2">llmeng.html#l2</a> 에서 이어 봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>모델은 학습 시점까지의 지식만 압니다. 다음 레슨 RAG는 외부 문서를 붙여 이 한계를 넘는 방법입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

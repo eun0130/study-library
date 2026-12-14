@@ -1,0 +1,191 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>kNN · 나이브 베이즈 · SVM</h2>
+  <p class="hook">스팸 메일 필터의 뿌리 중 하나가 18세기 목사 토머스 베이즈가 남긴 정리라면 믿기시나요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>로지스틱 회귀는 직선(평면)으로만 경계를 긋습니다. 데이터가 복잡하게 얽혀 있으면 다른 생각이 필요합니다. "가까운 이웃을 따라가자"(kNN), "확률로 따져 보자"(나이브 베이즈), "두 집단 사이를 가장 넓게 벌리자"(SVM)는 서로 아주 다른 생각에서 나온 대표 분류기들입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>새 동네로 이사 와서 어느 마트가 좋은지 모를 때 kNN은 가장 가까운 이웃 k명에게 물어 다수결을 따릅니다. 나이브 베이즈는 "비싼 집, 큰 차, 큰 개"가 각각 부자일 확률을 따로 계산해 곱합니다. SVM은 부자 동네와 서민 동네 사이에 가장 넓은 완충 도로를 냅니다. 다만 어느 방식이든 데이터를 나타내는 방법이 나쁘면 소용없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">k-NN(k-Nearest Neighbors)</span>. 학습 단계가 없는 <b>게으른 학습(lazy learning)</b>입니다. 예측할 때 가장 가까운 k개를 찾아, 분류는 다수결로, 회귀는 평균으로 답합니다.</li>
+      <li><span class="term">나이브 베이즈(Naive Bayes)</span>. 베이즈 정리(새 증거를 보고 확률을 고치는 공식)에 "클래스가 정해지면 특성들은 서로 영향을 주지 않는다(조건부 독립)"는 순진한(naive) 가정을 더한 확률 분류기입니다.</li>
+      <li><span class="term">SVM(Support Vector Machine)</span>. 두 클래스 사이 <b>마진(margin, 경계와 가장 가까운 점 사이의 간격)</b>을 최대로 만드는 결정 경계를 찾습니다. 커널 트릭(곧 설명합니다)으로 곡선 모양의 경계도 만들 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 새 동네에서 맛집을 고르는데 키(cm)와 월급(만 원)이 다른 두 사람을 비교하려 합니다. 키 차이 10cm와 월급 차이 100만 원을 그대로 더하면 월급 차이가 훨씬 커서 거리가 월급에 지배됩니다.</p><p>그래서 모든 특성을 같은 눈금(표준화)으로 맞춘 뒤 이웃을 찾습니다. 거리를 쓰는 <b>k-NN</b>과 <b>SVM</b>에 스케일링이 필수인 이유입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1763 · 베이즈 정리</b>토머스 베이즈의 유고를 리처드 프라이스가 발표했습니다. 증거를 보고 믿음을 고치는 공식입니다. <em>그런데</em> 특성이 많으면 결합확률(여러 일이 한꺼번에 일어날 확률)을 구하기 어렵습니다. 그래서 조건부 독립이라는 순진한 가정을 씁니다.</li>
+      <li><b>1967 · 코버와 하트의 최근접 이웃</b>"가까운 사례를 따르라"는 단순한 규칙이 어떤 성질을 가지는지 분석했습니다. <em>그런데</em> 특성(차원)이 많아지면 거리가 의미를 잃고 예측도 느립니다.</li>
+      <li><b>1992~1995 · 보저·기옹·바프닉, 코르테스·바프닉</b>커널 SVM(1992)과 소프트 마진 SVM(1995)이 마진을 최대로 만드는 생각을 직선으로 못 나누는(비선형) 문제까지 넓혔습니다. <em>그런데</em> 데이터가 아주 크면 느리고 설정값(하이퍼파라미터)을 맞추기도 까다롭습니다. 다음 레슨에서 트리와 앙상블이 이를 잇습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">k-NN</div>
+    <div class="tbl"><table>
+      <tr><th>거리 척도</th><th>공식 · 특징</th></tr>
+      <tr><td class="id">유클리드</td><td>√Σ(xᵢ−yᵢ)². 직선거리. (0,0)에서 (3,4)까지 5</td></tr>
+      <tr><td class="id">맨해튼</td><td>Σ|xᵢ−yᵢ|. 격자 길을 따른 거리. 같은 두 점에서 7</td></tr>
+      <tr><td class="id">마할라노비스</td><td>공분산(두 변수가 함께 움직이는 정도)을 반영해 변수 크기와 상관을 맞춘 거리. 변수끼리 닮아 있을 때 유용</td></tr>
+    </table></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">k에 따라 결과가 바뀐다</span></summary>
+      <div class="pbody"><p>빨강(R): A(1,1), B(2,1). 파랑(B): C(4,4), D(5,4), E(4,5). 새 점 Q(3,2)의 거리는 B = √2 ≈ 1.41, A = √5 ≈ 2.24, C = √5 ≈ 2.24, D = √8 ≈ 2.83, E = √10 ≈ 3.16입니다.</p>
+      <p>k = 1: B → <b>빨강</b>. k = 3: B, A, C → 빨강 2 : 파랑 1 → <b>빨강</b>. k = 5: 빨강 2 : 파랑 3 → <b>파랑</b>. k가 바뀌면 결과가 뒤집힙니다.</p></div>
+    </details>
+    <ul class="plain">
+      <li><b>k 고르기</b>: k가 작으면 잡음(쓸모없는 우연한 값)에 민감해져 과적합이 되고 경계가 복잡해집니다. k가 크면 경계가 뭉개져 과소적합이 됩니다. 두 갈래 분류에서는 동률을 막으려고 홀수 k를 씁니다. k는 교차검증으로 고릅니다.</li>
+      <li><b>스케일링 필수</b>: 나이(20~60)와 연봉(3000만~1억)을 그대로 쓰면 연봉 차이가 거리를 좌우합니다. 그래서 표준화나 정규화(값의 크기를 맞추는 일)를 먼저 합니다.</li>
+      <li><b>차원의 저주</b>는 특성이 많아지면 모든 점이 비슷하게 멀어져서 "가까운 이웃"이라는 개념이 무너지는 일입니다. 모든 데이터와 거리를 계산해야 해서 예측이 느린 것도 약점입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>k-NN의 k와 k-평균(k-means)의 k는 전혀 다릅니다. 앞은 이웃 수(정답이 있는 지도학습, 분류)이고, 뒤는 군집 수(정답이 없는 비지도학습)입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">나이브 베이즈</div>
+    <div class="formula">P(C|x₁,x₂) ∝ P(C) × P(x₁|C) × P(x₂|C)<small>사후확률(증거를 본 뒤의 확률) ∝ 사전확률(증거 보기 전의 확률) × 각 특성의 우도(그 클래스에서 그 특성이 나올 가능성). 분모 P(x)는 클래스와 무관하므로 비교할 때 생략</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">스팸 필터</span></summary>
+      <div class="pbody"><p>메일 10통 중 스팸 4, 정상 6. 단어 "무료"는 스팸 4통 중 3통, 정상 6통 중 1통에 있고, "회의"는 스팸 1통, 정상 4통에 있습니다. 두 단어가 모두 든 새 메일은?</p>
+      <p>스팸 ∝ 0.4 × (3/4) × (1/4) = <b>0.075</b>. 정상 ∝ 0.6 × (1/6) × (4/6) = <b>0.0667</b>. 합 0.1417로 나누면 스팸 확률 = 0.075 ÷ 0.1417 ≈ <b>0.529</b>이므로 근소하게 스팸입니다.</p></div>
+    </details>
+    <ul class="plain">
+      <li><b>라플라스 스무딩</b>은 확률이 0이 되는 것을 막는 방법입니다. 학습에서 한 번도 못 본 단어의 확률이 0이면 곱 전체가 0이 됩니다(제로 확률 문제). 그래서 모든 횟수에 1을 더합니다. 예: "당첨"이 정상 6통에 0번이면 (0+1) ÷ (6+2) = <b>0.125</b>(단어 있음/없음 두 경우 기준).</li>
+      <li><b>종류</b>는 세 가지입니다. 가우시안은 연속된 숫자 값에, 베르누이는 단어가 있는지 없는지에, 다항은 단어가 나온 횟수에 씁니다.</li>
+      <li>가정이 현실과 달라도 텍스트 분류에서 의외로 잘 맞고 매우 빠릅니다. 다만 확률값 자체는 믿기 어렵습니다. 닮은 단어들의 증거를 겹쳐 세기 때문에 확률이 0이나 1 쪽으로 치우칩니다. 순위는 쓸 만하므로, 확률이 필요하면 보정합니다(<a href="#l10">레슨 10</a>).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>"조건부 독립"은 특성들이 클래스가 주어졌을 때 서로 독립이라는 뜻입니다. 특성끼리 아예 무관하다는 뜻(주변 독립)이 아닙니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">SVM</div>
+    <div class="formula">결정 경계 w·x + b = 0     마진 폭 = 2 ÷ ‖w‖<small>‖w‖를 작게 하면 마진이 넓어짐. 목적은 마진 최대화 = ‖w‖ 최소화</small></div>
+    <ul class="plain">
+      <li><b>서포트 벡터</b>는 경계에서 가장 가까워 마진 경계 위에 놓인 샘플입니다. 경계는 이 샘플들만으로 정해지므로 나머지를 빼도 바뀌지 않습니다. 오분류를 허용하는 소프트 마진에서는 마진 안쪽에 들어온 샘플과 잘못 분류된 샘플도 서포트 벡터에 들어갑니다. 그래서 C 가 작을수록 서포트 벡터가 많아집니다.</li>
+      <li>손계산: w = (3, 4), b = −2이면 ‖w‖ = 5, 마진 폭 = 2/5 = <b>0.4</b>. 점 (1, 1)의 경계까지 거리 = |3 + 4 − 2| ÷ 5 = <b>1</b>.</li>
+      <li><b>소프트 마진과 C</b>: 완벽하게 나눌 수 없을 때 일부 오분류(잘못 나눔)를 허용합니다. <b>C가 크면</b> 오분류를 엄격히 막아서 마진이 좁아지고 과적합 위험이 있습니다. <b>C가 작으면</b> 마진이 넓고 단순해져서 과소적합 위험이 있습니다.</li>
+      <li><b>커널 트릭</b>: 데이터를 높은 차원으로 직접 옮기지 않고, 내적(두 점이 얼마나 비슷한지 나타내는 값)만 커널 함수로 계산해 비선형 경계를 만듭니다. 커널은 선형, 다항, <b>RBF(가우시안)</b>, 시그모이드가 있습니다.</li>
+      <li><b>RBF 커널</b> K(x, x′) = exp(−γ‖x−x′‖²). 거리 제곱 4, γ = 0.5이면 e⁻² ≈ <b>0.135</b>. γ가 크면 영향 범위가 좁아서 경계가 복잡해지고(과적합), 작으면 단순해집니다(과소적합).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>C는 "오분류에 주는 벌점의 세기"이므로 클수록 규제(제한)가 약합니다(Ridge의 λ와 방향이 반대). SVM도 스케일링이 필수입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">세 알고리즘 비교</div>
+    <div class="tbl"><table>
+      <tr><th>알고리즘</th><th>장점 / 단점</th></tr>
+      <tr><td class="id">k-NN</td><td>단순, 학습 없음 / 예측 느림, 값의 크기·특성 수에 민감</td></tr>
+      <tr><td class="id">나이브 베이즈</td><td>빠르고 적은 데이터에도 잘 맞음 / 독립 가정이 현실과 다름</td></tr>
+      <tr><td class="id">SVM</td><td>특성이 많아도 잘 맞고 마진을 활용 / 큰 데이터에 느림, 확률이 바로 안 나옴, 설정값 조정 필요</td></tr>
+    </table></div>
+    <div class="note"><b>지금 실무에서의 자리(2026-12 기준)</b> 표 데이터의 첫 후보는 보통 트리 앙상블입니다(<a href="#l6">레슨 6</a>). 그래도 셋은 살아 있습니다. k-NN 의 "가까운 것 찾기"는 임베딩 검색과 추천의 바탕입니다(<a href="llm.html#l3">llm.html#l3</a>). 나이브 베이즈는 몇 초 만에 만드는 텍스트 분류 기준선으로 씁니다. 커널 SVM 은 표본 수만 건 이하의 중소 데이터에서 여전히 강하지만, 학습 시간이 표본 수의 제곱 이상으로 늘어 큰 데이터에는 선형 모델(LinearSVC)을 씁니다. SVM 에서 확률이 필요하면 CalibratedClassifierCV 로 감쌉니다. SVC(probability=True) 는 scikit-learn 1.9 에서 없어질 예정(deprecated)으로 바뀌었습니다(1.9.1 에서 확인).</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>베이지안 스팸 필터</b>프로그래머 폴 그레이엄은 2002년 글 「A Plan for Spam」에서 단어별 스팸 확률을 베이즈 방식으로 합쳐 메일을 거르는 방법을 제안했습니다. 이후 많은 스팸 필터가 비슷한 생각을 썼습니다. 독립 가정은 거칠지만 빠르고 잘 작동한다는 대표적인 예입니다.<small class="src">출처: P. Graham, "A Plan for Spam", 2002</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">스케일링 유무와 SVM의 C 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>와인 데이터를 층화 분할(클래스 비율을 맞춰 나누기)합니다. 특성 13개의 단위가 서로 많이 다릅니다.
+<pre class="code"><code>from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+X, y = load_wine(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, random_state=0, stratify=y)</code></pre></li>
+        <li>스케일링 없이 k-NN, 스케일링 후 k-NN의 점수를 비교합니다.
+<pre class="code"><code>from sklearn.neighbors import KNeighborsClassifier as KNN
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+raw = KNN(5).fit(Xtr, ytr)
+print(round(raw.score(Xte, yte), 3))
+sc = make_pipeline(StandardScaler(), KNN(5))
+print(round(sc.fit(Xtr, ytr).score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 0.722 / 0.963</span></li>
+        <li>SVM의 C 를 바꿔 점수와 서포트 벡터 개수를 봅니다.
+<pre class="code"><code>from sklearn.svm import SVC
+for C in (0.01, 1, 100):
+    s = make_pipeline(StandardScaler(), SVC(C=C))
+    s.fit(Xtr, ytr)
+    print(C, round(s.score(Xte, yte), 3),
+          s[-1].n_support_.sum())</code></pre><span class="out">예상 결과: 0.01 0.389 119 / 1 1.0 59 / 100 1.0 50</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> SVC(kernel="linear") 로 바꾸거나 gamma 를 0.001, 1 로 바꿔 점수 변화를 확인해 보세요.</p>
+      <details><summary>결과 확인</summary><p>스케일링만으로 점수가 약 0.72 에서 약 0.96 으로 올랐습니다. C 가 아주 작으면(0.01) 마진이 너무 넓어 과소적합이 되고 서포트 벡터가 119개로 많아집니다. C 가 커질수록 서포트 벡터가 59개, 50개로 줄어드는데, 이는 마진이 좁아진다는 신호입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>k-NN은 물어보기</b> 이웃 k명에게 묻고 다수결입니다. 단위가 다르면 먼저 스케일링합니다.</p><p><b>큰 C는 빡빡</b> C가 크면 오분류를 못 참아서 마진이 좁아지고 과적합이 되며, 작으면 느슨해서 마진이 넓습니다.</p><p><b>나이브 = 순진</b> "특성들은 클래스가 주어지면 서로 독립"이라고 순진하게 믿는 모델입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">나이브 베이즈 한 번 더</p>
+      <p>스팸 4통·정상 6통은 같습니다. 이번에는 단어 "당첨"만 든 메일입니다. "당첨"은 스팸 4통 중 2통, 정상 6통 중 0통에 있습니다. (1) 스무딩 없이 정상 확률은? (2) (횟수+1) ÷ (통수+2)의 라플라스 스무딩을 쓰고 단어 하나만 보면 스팸 확률은?</p>
+      <details><summary>힌트 1</summary><p>스무딩 없이는 P(당첨|정상) = 0/6 = 0이므로 곱이 어떻게 되는지 생각하세요.</p></details>
+      <details><summary>힌트 2</summary><p>스무딩 후 P(당첨|스팸) = (2+1)/(4+2) = 0.5, P(당첨|정상) = (0+1)/(6+2) = 0.125.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 정상 ∝ 0.6 × 0 = <b>0</b>이므로 스팸 확률이 100%가 됩니다(극단적). (2) 스팸 ∝ 0.4 × 0.5 = 0.2, 정상 ∝ 0.6 × 0.125 = 0.075. 스팸 확률 = 0.2 ÷ 0.275 ≈ <b>0.727</b>. 스무딩 덕분에 한 번도 본 적 없는 단어가 확률을 완전히 좌우하지 않습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>k-NN이 새 데이터를 분류하는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="경계선을 긋는 방식은 SVM이나 로지스틱 회귀가 쓰는 방법입니다. k-NN은 경계를 학습하지 않고 이웃을 직접 찾아봅니다.">마진을 최대화하는 직선을 학습해 나눈다</button>
+        <button class="opt" type="button" data-ok>가장 가까운 k개 이웃의 다수결로 정한다</button>
+        <button class="opt" type="button" data-why="클래스별 확률을 곱하는 방식은 나이브 베이즈입니다. k-NN은 확률 모델이 아니라 거리 기반 방법입니다.">클래스별 확률을 곱해 가장 큰 클래스를 고른다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 가까운 k개를 뽑아 다수결을 하고, 학습 단계에서는 데이터를 저장만 합니다. 그래서 게으른 학습이라고 부릅니다. 기억 한 줄: k-NN은 외워 두었다가 물어본다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>k-NN에서 k를 매우 크게 하면 나타나는 현상은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="잡음과 이상치에 민감해지는 것은 k가 너무 작을 때입니다. k가 크면 오히려 여러 이웃이 잡음을 서로 지워 줍니다.">이상치에 민감해져 과적합된다</button>
+        <button class="opt" type="button" data-why="경계가 복잡해지는 것은 k가 작을 때의 현상입니다. k가 크면 다수 클래스에 끌려 경계가 단순해집니다.">결정 경계가 매우 복잡해진다</button>
+        <button class="opt" type="button" data-ok>경계가 지나치게 단순해져 과소적합 위험이 커진다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. k = n이면 항상 다수 클래스로만 예측합니다. k가 작으면 과적합, 크면 과소적합이 되므로 교차검증으로 알맞은 균형점을 찾습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>사전확률 P(스팸) = 0.4, P(무료|스팸) = 0.75, P(회의|스팸) = 0.25, P(정상) = 0.6, P(무료|정상) = 1/6, P(회의|정상) = 4/6일 때 두 단어가 모두 든 메일의 스팸 사후확률은? (나이브 베이즈)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>약 0.53</button>
+        <button class="opt" type="button" data-why="0.075는 스팸 쪽의 값을 아직 합 1로 맞추기 전(0.4 × 0.75 × 0.25)의 수입니다. 정상 쪽 0.0667과 더한 합으로 나눠야 확률이 됩니다.">0.075</button>
+        <button class="opt" type="button" data-why="0.75는 스팸 안에서 무료가 나올 확률 P(무료|스팸)일 뿐 스팸 사후확률이 아닙니다. 사전확률과 다른 단어도 반영해야 합니다.">0.75</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 스팸 0.075, 정상 0.0667이므로 0.075 ÷ 0.1417 ≈ 0.529. 곱을 구한 뒤 합으로 나누는 단계(정규화)를 잊지 마세요. 기억 한 줄: 곱한 뒤 합으로 나눈다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>SVM에 대한 설명으로 옳지 않은 것은? (ADP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 서포트 벡터는 결정 경계에 가장 가까운 샘플이고, 경계는 이들만으로 정해집니다.">서포트 벡터는 마진 경계에 가장 가까운 샘플이다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 커널 트릭은 고차원 변환 없이 내적만 커널 함수로 계산해 비선형 분류를 가능하게 합니다.">커널 트릭으로 비선형 경계를 만들 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. RBF 커널에서 gamma가 크면 개별 샘플의 영향 범위가 좁아져 경계가 복잡해지고 과적합되기 쉽습니다.">RBF 커널에서 gamma가 클수록 과적합 위험이 커진다</button>
+        <button class="opt" type="button" data-ok>C가 클수록 오분류를 더 허용하여 마진이 넓어진다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). C가 크면 오분류를 엄격히 막아 마진이 좁아집니다. 오분류를 허용하고 마진이 넓어지는 쪽은 C가 작을 때입니다. 큰 C = 빡빡함으로 기억하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span></div>
+    <p>k-NN의 k 영향과 스케일링, 나이브 베이즈의 독립 가정과 계산, SVM의 서포트 벡터·마진·커널·C 설명이 개념 문제로 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>가중 k-NN</b> 가까운 이웃일수록 더 큰 표를 주는 변형입니다. 동률과 경계 문제를 줄여 줍니다.</li>
+      <li><b>KD-트리·Ball-트리</b> 이웃을 빨리 찾게 해 주는 자료구조(데이터를 담는 방식)입니다.<a href="algo.html#l10">algo.html#l10</a>의 근사 최근접과 이어집니다.</li>
+      <li><b>쌍대 문제와 KKT</b> SVM을 라그랑주 승수법(조건이 있는 최솟값 문제를 푸는 방법)으로 푸는 수학의 바탕입니다. <a href="math.html#l10">math.html#l10</a>을 참고하세요.</li>
+      <li><b>SVR</b> 마진 개념을 회귀로 확장한 서포트 벡터 회귀입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>다음 <a href="#l6">결정 트리와 앙상블</a>에서는 값의 크기를 맞출 필요가 없고 결과를 설명하기 쉬운 트리와, 이를 여러 개 묶어 성능을 끌어올리는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

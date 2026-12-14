@@ -1,0 +1,168 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>공정성·설명가능성·프라이버시</h2>
+  <p class="hook">같은 위험 예측 도구를 두고 한쪽은 편향됐다고, 다른 쪽은 공정하다고 주장했고, 두 주장 모두 수학적으로 틀리지 않았습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>채용, 대출, 의료처럼 사람의 삶을 가르는 결정에 AI를 쓰면, 평균 정확도가 높아도 특정 집단에게만 불리할 수 있습니다. 또 &quot;AI가 그렇게 판단했다&quot;만으로는 거절당한 사람에게 이유를 설명할 수 없습니다. 학습 데이터에서 개인정보가 새어 나올 수도 있습니다.</p><p>그래서 책임 있는 AI는 공정성, 설명가능성, 프라이버시를 재고 관리할 수 있는 항목으로 만듭니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>시험 채점의 공정성 점검과 같습니다. 전체 평균 점수가 좋아도 특정 학교 학생만 불리하지 않은지(공정성), 채점 기준표를 공개할 수 있는지(설명가능성), 답안지에 적힌 이름을 가려 두는지(프라이버시)를 따로 살핍니다. 다만 공정하다는 말의 뜻이 하나가 아닙니다. 그래서 어느 기준으로 공정하다고 할지부터 사회적 합의가 필요합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">책임 있는 AI 원칙</span>. 공정성, 투명성·설명가능성, 안전성·견고성(잘못된 입력에도 잘 버팀), 프라이버시, 책임성(그리고 인간 중심)이 공통 주제입니다. 기관마다 표현은 다릅니다.</li>
+      <li><span class="term">공정성 지표는 여럿이고 서로 충돌</span>. 어느 것을 쓸지는 상황과 생길 수 있는 피해의 종류를 보고 정합니다.</li>
+      <li><span class="term">설명가능성과 프라이버시 기술</span>. SHAP, LIME(둘 다 예측 이유를 알려 주는 기법), 모델 카드, 차등 프라이버시, 연합 학습이 도구입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 장학금 AI가 A반 20명 중 10명(50%), B반 20명 중 6명(30%)을 뽑았습니다. 비율은 6 ÷ 10 = 0.6으로 0.8 아래입니다. 숫자만 보면 B반이 불리합니다.</p><p>그런데 &quot;정말 자격 있는 학생 중 뽑힌 비율&quot;이 두 반에서 같다면 어떨까요? 반별로 자격 있는 학생 수가 다르면, 이 두 기준은 서로 어긋날 수 있습니다. 앞의 기준이 <b>인구통계적 동등성</b>, 뒤의 기준이 <b>기회 균등</b>입니다. 어느 쪽을 공정이라 할지는 상황에 맞춰 정하고, 그 기준을 밝혀야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2006 · 차등 프라이버시</b>Dwork 등이 한 사람의 데이터가 있든 없든 결과가 거의 달라지지 않도록 노이즈를 더하는 방법을 수학으로 정의했습니다. <em>그런데</em> 프라이버시를 지켜도 결과가 공정한지는 별개였습니다.</li>
+      <li><b>2016~2017 · 공정성 논쟁</b>범죄 재범 위험 점수 COMPAS를 두고 ProPublica는 오류율의 집단 차이를 근거로 들었습니다. 제작사는 예측의 보정(calibration, 예측 점수가 실제 비율과 맞는 정도)을 근거로 맞섰습니다. Kleinberg 등(2016)과 Chouldechova(2017)는 집단별 기저율(원래 그 일이 일어나는 비율)이 다르면 여러 공정성 조건을 동시에 만족하기 어렵다고 보였습니다. <em>그런데</em> 문제는 대중 서비스 모델에서도 드러났습니다.</li>
+      <li><b>2018 · Gender Shades</b>Buolamwini와 Gebru는 상용 성별 분류기의 오류율이 피부색과 성별 집단에 따라 크게 다르다는 것을 보였습니다. 공정성은 선택이 아니라 반드시 측정해야 하는 것이 되었습니다. 이제 모델을 공격하는 위협으로 넘어갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">편향의 원천과 공정성 지표 손계산</div>
+    <ul class="plain">
+      <li><b>역사적 편향</b>: 과거의 차별이 데이터에 그대로 담깁니다. <b>표집 편향</b>: 특정 집단의 데이터가 적게 모입니다. <b>측정·라벨 편향</b>: 대리 변수나 주관적 라벨을 씁니다(예: 체포 기록을 범죄의 대리로 사용). <b>집계 편향</b>: 서로 다른 집단에 하나의 모델을 똑같이 적용합니다. <b>피드백 루프</b>: 모델의 결정이 다음 데이터를 만듭니다.</li>
+      <li>민감 속성(성별, 인종 등)을 빼도 <b>대리 변수</b>(우편번호 등)가 같은 정보를 대신 전해서 편향이 남습니다.</li>
+    </ul>
+    <p>대출 승인 모델을 봅시다. 집단 A, B는 각 100명입니다. A는 실제 상환 가능자가 40명, B는 20명입니다. TP는 상환 가능자를 맞게 승인한 수이고, FP는 상환 불가자를 잘못 승인한 수입니다. 모델 결과는 다음과 같습니다.</p>
+    <div class="tbl"><table>
+      <tr><th>집단</th><th>TP</th><th>FP</th></tr>
+      <tr><td class="id">A (가능 40, 불가 60)</td><td>30</td><td>12</td></tr>
+      <tr><td class="id">B (가능 20, 불가 80)</td><td>15</td><td>16</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>인구통계적 동등성(Demographic Parity)</b>: 승인율이 같아야 합니다. A = 42/100 = 0.42, B = 31/100 = 0.31. 차이 0.11, 비율 0.31/0.42 = 0.74. 이 비율이 0.8 미만이면 흔히 쓰는 80% 규칙(four-fifths rule)에 걸립니다. <b>불충족</b>.</li>
+      <li><b>기회 균등(Equal Opportunity)</b>: 진짜 양성(실제 상환 가능자)의 TPR(진짜 양성 중 맞게 승인한 비율)이 같아야 합니다. A = 30/40 = 0.75, B = 15/20 = 0.75. <b>충족</b>.</li>
+      <li><b>균등화 오즈(Equalized Odds)</b>: TPR과 FPR(진짜 음성 중 잘못 승인한 비율)이 모두 같아야 합니다. FPR A = 12/60 = 0.20, B = 16/80 = 0.20. <b>충족</b>.</li>
+      <li><b>예측 일치성(정밀도 동등)</b>: 승인된 사람 중 실제 상환 가능자의 비율이 같아야 합니다. A = 30/42 = 0.71, B = 15/31 = 0.48. <b>불충족</b>.</li>
+    </ul>
+    <div class="note"><b>서로 충돌합니다</b> 이 모델은 균등화 오즈를 만족하지만 인구통계적 동등성과 예측 일치성은 어깁니다. 집단별 기저율(40% 대 20%)이 다르면 이 지표들을 동시에 만족하기는 일반적으로 불가능합니다(불가능성 정리). 그래서 &quot;공정하다&quot;고 말하려면 어떤 정의를 쓰는지 밝혀야 합니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>인구통계적 동등성은 정답(라벨)을 보지 않고 결과 비율만 비교합니다. 기회 균등과 균등화 오즈는 정답을 조건으로 합니다(TPR, FPR). 또 기회 균등은 TPR만, 균등화 오즈는 TPR과 FPR 둘 다입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">설명가능성, 문서화, 프라이버시 기술, HITL</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>설명</th></tr>
+      <tr><td class="id">전역 설명</td><td>모델 전체가 어떤 변수를 중요하게 보는지 (특성 중요도, 부분 의존 그래프)</td></tr>
+      <tr><td class="id">국소 설명</td><td>한 건의 예측 이유 (LIME, SHAP 값). 거절 사유를 안내할 때 씀</td></tr>
+      <tr><td class="id">본질적 해석</td><td>선형 모델, 얕은 트리처럼 구조 자체를 이해할 수 있음</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>모델 카드</b>: 모델의 용도, 한계, 평가 결과(집단별 성능), 윤리적 고려를 정리한 문서입니다. <b>데이터시트</b>: 데이터셋의 출처, 수집 방법, 구성, 써도 되는 용도와 쓰면 안 되는 용도를 정리한 문서입니다. 모델 카드는 모델, 데이터시트는 데이터에 대한 문서입니다.</li>
+      <li><b>차등 프라이버시(Differential Privacy)</b>: 한 사람의 데이터가 있든 없든 결과가 거의 같도록 노이즈를 더합니다. 개인을 얼마나 보호하는지가 수학으로 정의됩니다. 프라이버시 예산 ε이 작을수록 보호가 강하고 정확도는 떨어집니다.</li>
+      <li><b>연합 학습(Federated Learning)</b>: 데이터를 한곳에 모으지 않습니다. 각 기기나 기관에서 학습한 결과(모델 업데이트)만 서버로 보내 합칩니다. 원본이 새어 나갈 위험은 줄지만, 업데이트에서 정보를 빼내는 공격이 가능합니다. 그래서 차등 프라이버시와 함께 쓰기도 합니다.</li>
+      <li><b>사람 개입(HITL)</b>: 위험이 큰 결정에서 사람이 검토하고 뒤집을 수 있게 하는 설계입니다. 다만 사람이 AI 결정을 그냥 승인만 하는 형식적 개입은 효과가 없습니다(자동화 편향, 곧 기계 판단을 그대로 믿는 경향).</li>
+      <li><b>설명과 사람 검토는 법적 권리이기도 합니다</b>: 한국 개인정보 보호법 제37조의2(2024년 3월 15일 시행)는 사람이 끼지 않은 완전 자동화 결정에 대해 정보주체가 설명과 검토를 요구할 수 있게 하고, 권리나 의무에 중대한 영향을 주면 거부할 수 있게 합니다. EU의 GDPR 제22조도 비슷한 취지입니다. 그래서 국소 설명과 사람 개입 절차는 선택 기능이 아니라 준비해 둘 대응 수단입니다(<a href="forecast.html#l12">forecast.html#l12</a>).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>연합 학습은 프라이버시를 <b>완전히 보장하지 않습니다</b>. 차등 프라이버시의 ε은 클수록 프라이버시가 약합니다. SHAP과 LIME은 모두 모델을 만든 뒤에 붙이는 사후(post-hoc) 설명입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Gender Shades: 집단별 오류율 격차</b>Buolamwini와 Gebru는 2018년 상용 얼굴 성별 분류기 3종을 평가했습니다. 어두운 피부의 여성은 오류율이 최대 34.7%인 반면, 밝은 피부의 남성은 최대 0.8%라고 보고했습니다. 기존 벤치마크(성능 비교용) 데이터는 밝은 피부 비율이 79.6%(IJB-A), 86.2%(Adience)로 한쪽에 치우쳐 있었습니다. 교훈은 전체 평균 정확도가 아니라 집단별 성능을 따로 측정해야 한다는 점입니다.<small class="src">출처: J. Buolamwini, T. Gebru, Gender Shades, PMLR 81 (FAT* 2018); MIT News (2018.2)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">집단별 선택률, TPR, FPR 계산</p>
+      <p class="pm">준비물: 파이썬, numpy · 약 12분</p>
+      <ol class="steps">
+        <li>레슨 8의 표(A 집단 TP 30, FP 12 / B 집단 TP 15, FP 16)를 배열로 만듭니다. <pre class="code"><code>import numpy as np
+y = np.array([1]*40 + [0]*60 + [1]*20 + [0]*80)
+g = np.array([0]*100 + [1]*100)
+p = np.zeros(200, int)
+p[:30] = 1; p[40:52] = 1
+p[100:115] = 1; p[120:136] = 1
+</code></pre></li>
+        <li>집단별 지표를 출력합니다. <pre class="code"><code>for k, name in ((0, "A"), (1, "B")):
+    m = g == k
+    sel = p[m].mean()
+    tpr = p[m &amp; (y == 1)].mean()
+    fpr = p[m &amp; (y == 0)].mean()
+    print(name, round(sel, 2), round(tpr, 2), round(fpr, 2))
+</code></pre><span class="out">예상 결과: A 0.42 0.75 0.2 / B 0.31 0.75 0.2 (선택률, TPR, FPR 순)</span></li>
+        <li>출력을 보고 어떤 공정성 정의가 충족되는지 판단합니다.<span class="out">관찰할 점: TPR과 FPR은 같고 선택률만 다릅니다</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> B 집단의 <code>p[100:115] = 1</code> 을 <code>p[100:110] = 1</code> 로 바꿔 실행해 보세요.</p>
+      <details><summary>결과 확인</summary><p>처음 결과는 TPR과 FPR이 같아 균등화 오즈를 만족하지만, 선택률은 0.42 대 0.31로 달라 인구통계적 동등성은 어긋납니다. 바꿔 보면 B의 선택률이 0.26, TPR이 0.5로 바뀌어 기회 균등도 깨집니다. 지표 하나만 보면 놓치는 것이 있다는 것을 숫자로 확인한 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>동등성은 결과, 기회 균등은 TPR, 오즈는 둘 다</b> 인구통계적 동등성은 승인율, 기회 균등은 TPR, 균등화 오즈는 TPR과 FPR 모두 같아야 합니다.</p><p><b>모델 카드는 모델, 데이터시트는 데이터</b> 문서의 대상으로 구분합니다.</p><p><b>ε는 작을수록 안전</b> 차등 프라이버시 예산 ε이 작을수록 보호가 강하고 정확도는 떨어집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">공정성 지표 계산</p>
+      <p>집단 X(100명, 실제 양성 50)에서 모델이 TP 40, FP 10을 냈고, 집단 Y(100명, 실제 양성 25)에서는 TP 15, FP 15를 냈습니다. X, Y의 승인율과 TPR을 구하고, 어떤 지표가 충족되는지 말하세요.</p>
+      <details><summary>힌트 1</summary><p>승인율 = (TP+FP)/전체. TPR = TP/실제 양성.</p></details>
+      <details><summary>힌트 2</summary><p>X: 승인 50, Y: 승인 30 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>승인율 X = 50/100 = 0.50, Y = 30/100 = 0.30 → 인구통계적 동등성 불충족(비율 0.6). TPR X = 40/50 = 0.80, Y = 15/25 = 0.60 → 기회 균등도 <b>불충족</b>(차이 0.2). FPR은 X = 10/50 = 0.20, Y = 15/75 = 0.20으로 같지만 TPR이 달라 균등화 오즈도 충족하지 않습니다. 즉 Y의 진짜 상환 가능자가 상대적으로 덜 승인되는 모델입니다. 기준을 정해 개선해야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>한 건의 예측에 대해 이유를 설명하는 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="전역 설명은 모델 전체의 경향을 보여 줍니다. 특정 한 사람의 거절 이유를 설명하는 데는 국소 설명이 필요합니다.">전역 특성 중요도만 보여 준다</button>
+        <button class="opt" type="button" data-why="정확도 보고서는 성능을 요약할 뿐 한 건의 예측 근거를 알려 주지 않습니다. 설명가능성과는 다른 정보입니다.">정확도를 보고한다</button>
+        <button class="opt" type="button" data-ok>SHAP이나 LIME 같은 국소 설명 기법을 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>국소 설명은 개별 예측의 근거를 보여 줍니다. 전역은 모델 전체, 국소는 한 건이라고 외우세요. 한 건이면 국소 설명.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>집단별 진짜 양성에 대한 TPR(재현율)이 같아야 한다고 요구하는 공정성 정의는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="인구통계적 동등성은 승인율을 비교하며 정답을 보지 않습니다. TPR을 조건으로 하는 정의가 아닙니다.">인구통계적 동등성</button>
+        <button class="opt" type="button" data-ok>기회 균등</button>
+        <button class="opt" type="button" data-why="모든 집단을 동일 규칙으로 대하는 것은 형식적 평등입니다. TPR 동등이라는 구체적 지표 정의와는 다릅니다.">모든 집단에 같은 임계값을 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>기회 균등은 자격 있는 사람이 집단과 무관하게 같은 비율로 선택되는 것입니다. TPR과 FPR 둘 다 같아야 하면 균등화 오즈입니다. TPR만 같으면 기회 균등.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>A 집단 승인은 40/100, B 집단 승인은 24/100입니다. 80% 규칙에 따른 결과는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="24/40 = 0.6으로 0.8보다 작습니다. 차이가 16%p라는 절대 차이만 보고 통과로 판단하면 안 됩니다.">차이가 16%p뿐이므로 통과</button>
+        <button class="opt" type="button" data-why="비율 0.6은 4분의 3(0.75)도 안 됩니다. 1.0이 되어야 한다는 완전 동등은 80% 규칙의 요건이 아닙니다.">비율이 1.0이어야 통과</button>
+        <button class="opt" type="button" data-ok>비율 0.6으로 0.8 미만이라 불리한 영향의 징후</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>낮은 승인율 ÷ 높은 승인율 = 24/40 = 0.6이므로 0.8 미만입니다. 80% 규칙은 법적 판단이 아닌 스크리닝 기준입니다. 24 ÷ 40 = 0.6.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>책임 있는 AI 기술에 대한 설명으로 옳지 않은 것은? (IAPP AIGP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 모델 카드는 용도, 한계, 집단별 성능을 문서화해 투명성을 높입니다.">모델 카드는 모델의 용도와 한계를 문서화한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 차등 프라이버시는 노이즈로 개인 한 명의 영향을 가립니다.">차등 프라이버시는 노이즈를 추가해 개인 정보 노출을 제한한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 우편번호 같은 대리 변수가 민감 속성을 간접적으로 전달할 수 있습니다.">민감 속성을 삭제해도 대리 변수로 편향이 남을 수 있다</button>
+        <button class="opt" type="button" data-ok>연합 학습은 원본 데이터를 모으지 않으므로 프라이버시 공격이 불가능하다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>연합 학습은 원본 이동을 줄일 뿐 공유된 업데이트에서 정보가 추론될 수 있습니다. 차등 프라이버시나 보안 집계와 함께 쓰는 이유입니다. 원본이 안 움직여도 업데이트는 샌다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">IAPP AIGP</span><span class="chip">AWS AI Practitioner</span><span class="chip">Azure AI-901</span><span class="chip">Google Gen AI Leader</span><span class="chip">ISO/IEC 42001</span></div>
+    <p>책임 있는 AI 원칙 나열, 편향 원천과 완화, 설명가능성 도구, 모델 카드 용도가 입문 시험의 핵심이고, AIGP는 거버넌스 맥락에서 묻습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>편향 완화 3시점</b> 전처리(재가중), 학습 중(제약), 후처리(임계값 조정)의 세 접근을 비교해 보세요.</li>
+      <li><b>반사실 설명</b> &quot;소득이 얼마 더 높았다면 승인&quot; 같은 설명 방식을 찾아보세요.</li>
+      <li><b>데이터 최소화와 동의</b> 수집 목적을 제한하는 것이 공정성과 프라이버시에 주는 영향을 찾아보세요.</li>
+      <li><b>Fairlearn, AIF360</b> 공정성 측정 도구를 실습하며 지표 충돌을 직접 확인하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>모델 자체가 공격당할 수도 있습니다. 다음 레슨은 AI 보안입니다. 해석 기법은 <a href="ml.html#l10">ml.html#l10</a>, LLM 안전은 <a href="llm.html#l9">llm.html#l9</a>를 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

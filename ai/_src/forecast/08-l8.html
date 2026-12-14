@@ -1,0 +1,222 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 12</span></div>
+  <h2>가격과 프로모션 효과</h2>
+  <p class="hook">성수기에는 가격이 올라도 판매량이 같이 오릅니다. 그러면 "가격을 올리면 더 팔린다"가 맞을까요? 이 레슨의 가상 데이터에서는 단순 계산이 정말 그렇게 말합니다. 어디서 틀렸는지 직접 찾아봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>가격과 프로모션은 회사가 직접 바꿀 수 있는 몇 안 되는 손잡이입니다. 이때 필요한 질문은 "내일 얼마나 팔릴까"(예측)가 아니라 "가격을 10% 내리면 얼마나 더 팔릴까"(효과)입니다. 둘은 다릅니다. 예측은 상관만으로 되지만 효과는 원인을 가려내야 하고, 그러지 않으면 할인해서 오히려 손해를 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>우산 판매량과 비의 양을 생각해 보세요. 비가 올수록 우산이 많이 팔리지만, 우산 가격을 올려서 비가 오는 것은 아닙니다. 그리고 비 오는 날 가게가 우산 가격을 올려도 판매가 늘 수 있습니다. 날씨(교란 변수)를 같이 보지 않으면 가격 효과가 엉뚱하게 읽힙니다. 한계: 현실의 교란 변수는 날씨처럼 눈에 보이는 것만 있지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">가격 탄력성(price elasticity)</span>: 가격이 1% 오를 때 판매량이 몇 % 변하는가입니다. 로그-로그 회귀 ln(판매량) = a + b·ln(가격)에서 기울기 b 가 곧 탄력성입니다. b = −2 면 가격 +1%에 판매량 약 −2%입니다.</li>
+      <li><span class="term">교란 변수(confounder)</span>: 가격과 판매량 둘 다에 영향을 주는 제3의 요인(계절, 경쟁사 행사)입니다. 빼고 분석하면 계수가 편향됩니다.</li>
+      <li><span class="term">프로모션 상승분(lift)</span>: 프로모션을 했을 때 판매량이 기준(프로모션을 안 했을 때의 예상)보다 얼마나 늘었는가입니다. 단순히 "프로모션 주 vs 아닌 주 평균"을 비교하면 계절이 섞입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 커피 한 잔 4,000원일 때 하루 100잔, 3,600원(10% 인하)으로 내렸더니 120잔 팔렸다고 합시다. 가격이 10% 내릴 때 판매량이 20% 늘었으니 탄력성은 +20% ÷ (−10%) = −2 입니다.</p>
+    <p>이익을 보면: 원가 2,000원일 때 전에는 (4,000−2,000)×100 = 20만 원, 이후에는 (3,600−2,000)×120 = 19만 2천 원입니다. 판매는 늘었는데 이익은 줄었습니다. 이것이 곧 <b>탄력성이 크지 않으면 할인이 이익을 깎는다</b>는 뜻입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1890 · Alfred Marshall</b>저서 『Principles of Economics』에서 수요의 탄력성을 정의해 "가격이 변하면 수요가 얼마나 민감하게 변하나"를 숫자로 말하게 했습니다(수요 곡선의 개념은 Cournot 등 앞선 연구 위에 서 있습니다). <em>그런데</em> 실제 데이터에서 이 숫자를 구하면 다른 요인이 섞입니다.</li>
+      <li><b>1925~1935 · Ronald Fisher</b>『Statistical Methods for Research Workers』(1925)와 『The Design of Experiments』(1935)에서 무작위 배정을 실험 설계의 원칙으로 세웠습니다. <em>그런데</em> 기업은 가격을 마음대로 무작위로 바꾸기 어렵습니다.</li>
+      <li><b>2000년대 · 온라인 A/B 테스트</b>웹에서는 방문자를 무작위로 나눠 가격·화면을 비교하기 쉬워졌습니다. <em>그런데</em> 오프라인 매장이나 B2B 에서는 아직 어렵고 관찰 데이터로 해야 합니다.</li>
+      <li><b>이 레슨 · 통제 회귀</b>교란 변수를 넣어 탄력성을 보정하고 무작위 실험과 견줍니다. 다음 레슨에서는 시간대별 수요(콜량)로 인력을 계산하는 문제로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">로그-로그 해석과 손익분기</div>
+    <div class="tbl"><table>
+      <tr><th>탄력성 b</th><th>의미</th></tr>
+      <tr><td class="id">−0.5</td><td>비탄력. 가격 인하는 매출 감소</td></tr>
+      <tr><td class="id">−1</td><td>매출이 변하지 않는 경계</td></tr>
+      <tr><td class="id">−2</td><td>탄력적. 인하 시 매출 증가</td></tr>
+    </table></div>
+    <div class="formula">수요 q(p) = q₀ × (p / p₀)ᵇ,  이익 = (p − 원가) × q<small>p₀ 는 현재 가격, q₀ 는 현재 판매량. 할인율 d 이면 p = p₀(1−d).</small></div>
+    <div class="formula">필요한 판매 증가율 = (p₀ − c) / (p − c) − 1<small>가격 1,000, 원가 600, 10% 할인(900)이면 400/300 − 1 = 33.3%. 탄력성이 이만큼 안 되면 이익이 줄어듭니다.</small></div>
+    <div class="trap"><b>자주 틀리는 함정</b>매출이 늘었다고 이익이 는 것이 아닙니다. 마진이 작은 상품일수록 할인에 필요한 판매 증가율이 크게 올라갑니다. 또 "상관 0.48 이니 가격을 올리면 판매가 는다"는 인과 해석이 아닙니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">상관과 인과, 확인하는 법</div>
+    <ul class="plain">
+      <li><b>통제 회귀</b>교란 변수를 설명 변수로 넣어 영향을 분리합니다. 쓰는 변수가 맞고 빠진 것이 없을 때만 믿을 수 있습니다.</li>
+      <li><b>A/B 테스트</b>가격을 무작위로 나눠 보면 교란 변수가 평균적으로 고르게 퍼집니다. 설계와 판정은 <a href="ml.html#l10">ml.html#l10</a>에서 다룹니다.</li>
+      <li><b>이전/이후 비교의 한계</b>프로모션 전후 비교는 계절, 광고, 경쟁사 변화가 같이 섞입니다.</li>
+      <li><b>상승분에서 뺄 것</b>행사 때 미리 사 두어 행사 뒤 판매가 꺼지는 선구매(pull-forward)와, 같은 회사의 옆 상품 판매를 빼앗는 자기잠식(cannibalization)을 빼야 순 효과입니다. 행사 주만 보지 말고 앞뒤 몇 주와 카테고리 합계를 같이 봅니다.</li>
+      <li><b>예측 모델로 효과를 읽지 않기</b>가격을 특성으로 넣은 수요 예측 모델이 잘 맞아도, 그 모델의 특성 중요도나 SHAP 값은 "가격을 바꾸면 생길 변화"가 아닙니다. 이 레슨의 단순 회귀(+1.44)처럼 교란이 섞인 상관을 그대로 배웠을 수 있습니다. 가격 결정용 숫자는 실험이나 통제 분석에서 따로 구합니다.</li>
+    </ul>
+    <div class="note"><b>외삽 주의</b> 관찰한 가격 범위(약 ±15%) 밖으로 탄력성을 그대로 늘려 쓰면 위험합니다. 시뮬레이터는 감을 잡는 도구입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>J.C. Penney 의 할인 폐지</b>미국 백화점 J.C. Penney 는 2012년 쿠폰과 잦은 세일을 줄이고 상시 저가 방식으로 바꿨습니다. 그 해 동일점포 매출이 25% 줄었다고 보도되었고, CEO 는 이 가격 정책이 실수였다고 인정했으며 이후 세일과 쿠폰이 되돌아왔습니다. 교훈은 "고객이 할인에 반응한다"는 관찰이 어떻게 가격 구조 전체에 얽혀 있는지 미리 실험으로 확인해야 한다는 것입니다. 원인이 가격 하나만은 아니었을 수 있습니다.<small class="src">출처: CNN Money, 2013-02-27 보도(동일점포 매출 -25%); Harvard Business School Working Knowledge, What Went Wrong at J.C. Penney.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">가격 탄력성 구하기와 할인 시뮬레이터</p>
+      <p class="pm">준비물: Google Colab 또는 <code>pip install numpy pandas scikit-learn</code> · 약 15분 · 데이터는 <b>가상 예시 데이터</b>(주별 156건, 참 탄력성 −1.8로 설계)</p>
+      <ol class="steps">
+        <li>데이터를 만들고 단순 로그-로그 회귀를 돌립니다. 이 가상 데이터는 성수기에 가격이 올라가고 판매도 올라가게 만들었습니다.
+<pre class="code">import numpy as np
+import pandas as pd
+
+def make_sales(n=156, seed=11, randomize=False):
+    """가상 예시: 한 상품의 주별 가격과 판매량."""
+    rng = np.random.default_rng(seed)
+    season = np.sin(2 * np.pi * np.arange(n) / 52)
+    if randomize:
+        price = rng.choice([900, 1000, 1100], n)
+    else:
+        price = 1000 * (1 + 0.12 * season + rng.normal(0, 0.06, n))
+    promo = (rng.random(n) &lt; 0.15).astype(int)
+    lnq = (6.0 - 1.8 * np.log(price / 1000) + 0.6 * season
+           + 0.25 * promo + rng.normal(0, 0.08, n))
+    return pd.DataFrame({"season": season.round(3),
+                         "price": price.round(0), "promo": promo,
+                         "qty": np.exp(lnq).round(0)})
+
+df = make_sales()
+print(df.shape, "프로모션 주:", df["promo"].sum())
+print("가격-판매 상관:", round(df["price"].corr(df["qty"]), 3))
+from sklearn.linear_model import LinearRegression
+lq = np.log(df["qty"])
+m1 = LinearRegression().fit(np.log(df[["price"]]), lq)
+print("단순 로그-로그 계수:", round(m1.coef_[0], 2))</pre>
+        <span class="out">예상 결과: (156, 4) 프로모션 주: 23 / 가격-판매 상관: 0.476 / 단순 로그-로그 계수: 1.44</span></li>
+        <li>계수가 +1.44, 즉 "가격이 오르면 더 팔린다"로 나왔습니다. 이것은 성수기라는 교란 변수 때문입니다. 계절과 프로모션을 넣어 다시 구합니다.
+<pre class="code">X = np.column_stack([np.log(df["price"]), df["season"],
+                     df["promo"]])
+m2 = LinearRegression().fit(X, lq)
+print("통제 계수(가격, 계절, 프로모션):", m2.coef_.round(2))
+print("프로모션 상승분:", round(np.exp(m2.coef_[2]) - 1, 3))</pre>
+        <span class="out">예상 결과: 통제 계수 [-1.92 0.61 0.25] / 프로모션 상승분: 0.279 (참값은 탄력성 −1.8, 상승분 약 28%)</span></li>
+        <li>가격을 900, 1000, 1100원 중 무작위로 바꾼 가상 실험(A/B)에서는 교란 변수를 넣지 않아도 되는지 봅니다.
+<pre class="code">ab = make_sales(seed=12, randomize=True)
+m3 = LinearRegression().fit(np.log(ab[["price"]]),
+                            np.log(ab["qty"]))
+print("무작위 가격 실험 계수:", round(m3.coef_[0], 2))</pre>
+        <span class="out">예상 결과: 무작위 가격 실험 계수: -2.0</span></li>
+        <li>구한 탄력성으로 할인 시뮬레이터를 돌립니다. 원가 600원, 현재 가격 1,000원, 현재 판매 450개로 가정합니다.
+<pre class="code">e, cost, p0, q0 = m2.coef_[0], 600, 1000, 450
+for d in (0, 0.05, 0.10, 0.20):
+    p = p0 * (1 - d)
+    q = q0 * (p / p0) ** e
+    print("할인", d, "판매량", round(q),
+          "이익", round((p - cost) * q))</pre>
+        <span class="out">예상 결과: 할인 0 판매량 450 이익 180000 / 할인 0.05 판매량 497 이익 173795 / 할인 0.1 판매량 551 이익 165257 / 할인 0.2 판매량 691 이익 138117</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>e</code> 를 −3.0 으로 직접 바꿔 넣고 같은 표를 봅니다. 또 <code>p0 * (1 + d)</code> 로 가격 인상을 시험해 보세요.</p>
+      <details><summary>결과 확인</summary><p>e = −3.0 이면 10% 할인에서 이익이 약 18만 5천 원으로 현재(18만 원)보다 커집니다. 탄력성이 큰 상품은 할인이 이익이 되고, −1.92 에서는 할인할수록 이익이 줄어듭니다. 이 모형(상수 탄력성, 원가 600)에서 −1.92 는 가격 인상이 이익에 유리하다는 뜻이기도 하지만, 관찰 범위 밖 외삽이므로 조심하세요. 할인 10% 시 비용 관점에서 18만 원 − 16만 5천 원 = 약 1만 5천 원이 주당 손해입니다(가상 값).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">두 점으로 탄력성 읽기, 마진별 할인 이익</p>
+      <p class="pm">코드 실행은 PC 가 편해서 결과를 예측하며 읽습니다. 직접 하려면 Colab 에 붙여 넣으세요.</p>
+      <pre class="code">import numpy as np
+e = np.log(551 / 450) / np.log(900 / 1000)
+print(round(e, 2))</pre>
+      <ol class="walk">
+        <li><code>np.log(551 / 450)</code> 판매량이 450에서 551로 변한 비율의 로그입니다.</li>
+        <li><code>np.log(900 / 1000)</code> 가격이 1000에서 900으로 변한 비율의 로그입니다. 둘을 나누면 탄력성입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 부호는 양일까요 음일까요? 크기는 1보다 클까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">-1.92</pre></div><p>해설: 분자는 양(판매 증가), 분모는 음(가격 인하)이라 음수입니다. 1보다 커서 탄력적이고, 10% 인하에 판매가 약 22% 늘어난 값입니다.</p></details>
+      <pre class="code">for e in (-1.2, -1.92, -3.0):
+    q = 450 * 0.9 ** e
+    print(e, round(q), round((900 - 600) * q))
+print("할인 안 할 때", (1000 - 600) * 450)</pre>
+      <ol class="walk">
+        <li><code>0.9 ** e</code> 가격이 0.9배가 될 때 판매량이 곱해지는 배수입니다.</li>
+        <li><code>(900 - 600) * q</code> 할인가에서 원가를 뺀 마진에 판매량을 곱한 이익입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 어느 탄력성에서 할인 이익이 18만 원을 넘을까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">-1.2 511 153194
+-1.92 551 165268
+-3.0 617 185185
+할인 안 할 때 180000</pre></div><p>해설: 마진이 40%일 때 10% 할인은 판매를 33.3% 늘려야 본전입니다. −3.0 만 0.9⁻³ = 1.37배로 넘습니다. 마진이 더 크거나 탄력성이 더 큰 상품일수록 할인이 유리합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>로그-로그 기울기는 퍼센트 대 퍼센트</b> 가격 1% 에 판매 b%. 로그를 씌우면 단위가 사라집니다.</p><p><b>본전 판매 증가율 = 마진 ÷ 새 마진 − 1</b> 40 ÷ 30 − 1 = 33%. 마진이 얇을수록 크게 필요합니다.</p><p><b>교란은 두 길로 들어온다</b> 가격에도, 판매에도 영향을 주면 교란 변수입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">본전 판매 증가율 (내기)</p>
+      <p>가격 2,000원, 원가 1,500원인 상품을 10% 할인하면 판매가 몇 % 늘어야 본전일까요? 계산 전에 "30%보다 클까 작을까" 내기를 하세요.</p>
+      <details><summary>힌트 1</summary><p>할인가는 1,800원이고 마진은 500원에서 300원이 됩니다.</p></details>
+      <details><summary>힌트 2</summary><p>(기존 마진 ÷ 새 마진) − 1</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>500 ÷ 300 − 1 = 0.667, 약 66.7%. 30%보다 훨씬 큽니다. 마진이 25%로 얇아서 본전에 큰 증가가 필요합니다. 탄력성으로 하면 0.9ᵇ = 1.667 에서 b ≈ −4.85 정도가 되어야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">범인 찾기 (게임)</p>
+      <p>분석가가 "프로모션 주 평균 540개, 비프로모션 주 428개이니 프로모션 효과는 26%"라고 보고했습니다. 통제 회귀 결과는 28%입니다. 이 가상 데이터에서 두 값이 가까운 이유와, 둘이 크게 달라질 상황 하나를 설명하세요.</p>
+      <details><summary>힌트 1</summary><p>프로모션이 계절과 무관하게 무작위(15%)로 일어나도록 만든 데이터입니다.</p></details>
+      <details><summary>힌트 2</summary><p>프로모션을 주로 성수기에만 한다면?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>프로모션 시점이 계절과 독립이라 계절이 양쪽에 평균적으로 섞여 단순 평균 비교도 비슷하게 나옵니다. 프로모션을 성수기에만 하면 계절 효과까지 프로모션 효과로 읽혀 과대 추정됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>로그-로그 회귀에서 가격의 계수가 −2.0 일 때 해석은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="가격이 2원 오르면 판매가 1개 준다는 해석은 선형 모형의 읽는 법입니다. 로그-로그에서는 단위가 아니라 퍼센트 변화로 읽습니다.">가격이 1원 오를 때 판매가 2개 줄어든다</button>
+        <button class="opt" type="button" data-why="계수의 부호가 음이므로 가격과 판매는 반대 방향입니다. 가격이 오르면 판매는 줄어드는 쪽입니다.">가격이 1% 오르면 판매가 약 2% 늘어난다</button>
+        <button class="opt" type="button" data-ok>가격이 1% 오르면 판매가 약 2% 줄어든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>로그-로그 기울기는 퍼센트 대 퍼센트의 비율, 즉 탄력성입니다. 기억법: 로그를 씌우면 단위가 사라지고 퍼센트만 남습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>가상 데이터에서 단순 회귀가 가격 계수 +1.44 를 줬습니다. 가장 가능성 높은 원인은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>성수기가 가격과 판매량을 함께 올리는 교란 변수</button>
+        <button class="opt" type="button" data-why="표본 수 156건은 부호가 뒤집힐 만큼 작지 않습니다. 계절을 통제하면 같은 데이터에서 음수가 나온다는 것이 원인을 보여 줍니다.">표본 수가 너무 많아서</button>
+        <button class="opt" type="button" data-why="로그를 씌우는 것은 퍼센트 관계를 읽기 위함이고 부호를 뒤집지 않습니다. 부호 문제는 빠진 변수에서 옵니다.">로그 변환을 해서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>성수기에 가격도 오르고 수요도 늘어 단순 상관이 양이 됩니다. 계절을 넣으니 −1.92 로 바뀌었습니다. 교란을 의심하면 통제 변수나 실험을 찾으세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>마진 40%(가격 1,000, 원가 600) 상품을 10% 할인합니다. 본전에 필요한 판매 증가율은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="10%는 할인율과 같은 값일 뿐입니다. 마진이 400원에서 300원으로 줄어드는 효과를 계산에 넣지 않았습니다.">약 10%</button>
+        <button class="opt" type="button" data-ok>약 33%</button>
+        <button class="opt" type="button" data-why="25%는 마진이 400원에서 300원으로 줄어드는 비율(100÷400)입니다. 필요한 판매 증가율은 줄어든 마진 300 기준의 400÷300−1 입니다.">약 25%</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>400 ÷ 300 − 1 = 0.333. 할인 후 마진이 분모입니다. 마진이 얇을수록 필요한 증가율이 급격히 커집니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>교란 변수와 인과 추론에 대한 설명으로 옳지 않은 것은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 원인과 결과 양쪽에 영향을 주는 요인이 교란 변수이므로 정답이 아닙니다. 옳지 않은 것을 찾는 문제입니다.">교란 변수는 설명 변수와 결과 변수 모두에 영향을 줄 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 무작위 배정은 교란 변수를 평균적으로 고르게 나누어 줍니다. 그래서 이 보기는 정답이 아닙니다.">무작위 배정 실험은 교란 변수의 영향을 줄이는 방법이다</button>
+        <button class="opt" type="button" data-ok>상관계수가 높으면 인과관계가 있다고 확정할 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 회귀에서 교란 변수를 통제하면 가격 효과를 분리하는 데 도움이 됩니다. 단, 모든 변수를 다 넣을 수 있을 때만 완전합니다.">교란 변수를 회귀에 포함하면 효과 추정의 편향을 줄일 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>상관이 높아도 제3의 요인이나 우연으로 생길 수 있습니다. 이 레슨에서 상관 0.48 이 가격 상승의 효과처럼 보였지만 계절 때문이었습니다. 기억법: 상관은 단서, 인과는 증명.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">ADP</span><span class="chip">AICE</span></div><p>ADsP 와 빅데이터분석기사에서 상관과 인과의 구분, 회귀 계수 해석, 가설검정과 실험 설계가 묻습니다. ADP 실기에서는 회귀 모형을 세우고 계수를 해석하는 문제가 나옵니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>도구 변수(IV)</b> 교란 변수를 다 측정하지 못할 때 쓰는 인과 추정 방법입니다. 계량경제학 입문서에서 찾아보세요.</li>
+    <li><b>이중차분법(DID)</b> 프로모션 한 지역과 안 한 지역의 전후 차이를 비교해 효과를 구합니다.</li>
+    <li><b>업리프트 모델링</b> 쿠폰이 효과 있는 사람만 골라 주는 방법입니다. 레슨 5 의 이탈 쿠폰과 이어집니다.</li>
+    <li><b>가격 최적화와 재고</b> 판매 가능량 제약과 경쟁사 가격 반응을 넣으면 문제가 어떻게 달라지는지 찾아보세요.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>가격을 바꾸면 수요가 변한다는 것을 숫자로 봤습니다. 다음 레슨 9 에서는 수요(콜량)를 시간대별로 예측해 필요한 상담원 수를 계산합니다. 실험 설계는 <a href="ml.html#l10">ml.html#l10</a>.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

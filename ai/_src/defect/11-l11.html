@@ -1,0 +1,222 @@
+<section class="lesson" id="l11">
+  <div class="lhead"><span class="lv lv5">L5 고급</span><span class="lnum">레슨 11 / 12</span></div>
+  <h2>텍스트로 결함 찾기: 커밋 메시지 분류</h2>
+  <p class="hook">"fix" 라는 단어 하나가 들어 있다고 그 커밋이 버그 수정일까요? 그리고 "update" 라고만 적은 커밋에는 단서가 정말 없을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>지금까지는 파일의 숫자 지표(줄 수, 복잡도)로 결함을 예측했습니다. 그런데 결함 예측의 정답 라벨 자체를 만들 때도(레슨 2의 SZZ) "이 커밋이 버그 수정인가"를 먼저 알아야 합니다. 개발자가 쓴 <b>커밋 메시지와 버그 리포트는 글</b>이어서, 글을 읽어 분류하는 모델이 필요합니다. 또 글에는 숫자 지표에 없는 단서가 있어서, 둘을 합치면 더 좋아질 수 있습니다. 선수 지식은 <a href="ml.html">ml.html</a> 의 분류 모델과 <a href="llm.html">llm.html</a> 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>병원 접수 창구를 떠올려 보세요. 환자가 "배가 아파요"라고 말하면(글) 접수원은 단어만 듣고도 대충 내과로 보냅니다. 그런데 열과 혈압 같은 측정값(숫자)을 함께 보면 더 정확합니다. 글만 보는 모델, 숫자만 보는 모델, 둘을 함께 보는 모델을 같은 환자 명단으로 비교하는 것이 이번 레슨입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">TF-IDF</span>. 글을 숫자로 바꾸는 오래된 방법입니다. 단어가 한 글에 많이 나올수록(TF), 전체 글에서 드물수록(IDF) 점수가 큽니다. "fix" 같은 특징 단어는 높고 모든 글에 나오는 단어는 낮아집니다.</li>
+      <li><span class="term">기준선(baseline)</span>. 복잡한 모델과 비교할 가장 단순한 모델입니다. TF-IDF + 로지스틱 회귀가 텍스트 분류의 표준 기준선입니다. 비싼 LLM이 이 기준선을 못 이기면 쓸 이유가 없습니다.</li>
+      <li><span class="term">결합</span>. 두 방법이 있습니다. (1) 텍스트 숫자와 지표 숫자를 이어 붙여 한 모델에 넣기(특징 합치기). (2) 각 모델의 예측 확률을 다시 입력으로 받는 2단계 모델 만들기(스태킹).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 커밋 메시지가 세 개 있습니다. (a) "fix null pointer in parser", (b) "add parser export feature", (c) "update parser".</p><p>학습 데이터에서 "fix" 는 버그 수정에 자주, "add" 는 아닌 쪽에 자주 나왔다고 합시다. 그러면 (a)는 버그 수정으로, (b)는 아닌 쪽으로 점수가 갑니다. (c)의 "update" 는 양쪽에 다 나와서 점수가 애매합니다. 이때 (c)가 코드를 3줄 고치고 파일 1개만 건드렸다면 "작은 수정"이라 버그 수정일 가능성이 올라갑니다. 글이 모호할 때 숫자가 거드는 것, 이것이 곧 결합의 이유입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2000 · Mockus와 Votta (ICSM 2000)</b>벨 연구소의 대형 실시간 소프트웨어 이력에서 변경 기록의 글 설명(변경 설명 텍스트)을 보고 변경이 수정, 기능 추가, 구조 개선 중 무엇인지 분류하는 알고리즘을 제안했습니다. <em>그런데</em> 단어 규칙을 사람이 일일이 정해야 했습니다.</li>
+      <li><b>2005 · Śliwerski, Zimmermann, Zeller (SZZ)</b>커밋 메시지의 버그 번호와 "fix" 같은 단서로 버그 수정 커밋을 찾아 결함이 들어온 시점을 거슬러 올라갑니다(레슨 2). <em>그런데</em> 메시지가 부실하면 놓치고, "fix typo" 처럼 버그가 아닌 수정도 섞입니다.</li>
+      <li><b>기계학습 분류기</b>단어를 TF-IDF로 숫자로 바꿔 로지스틱 회귀 같은 모델이 규칙을 대신 학습합니다. <em>그런데</em> 단어 순서와 문맥을 이해하지 못합니다.</li>
+      <li><b>임베딩과 파인튜닝 LLM</b>문장을 의미 벡터로 바꾸거나 LLM을 직접 학습(레슨 10)해 문맥을 읽게 합니다. <em>그런데</em> 비싸고 느리니 기준선보다 얼마나 나은지 따져야 합니다. 마지막 레슨에서는 이 모든 것을 실전에 올리는 방법을 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 세 가지 텍스트 표현</div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>장점</th><th>약점</th></tr>
+      <tr><td class="id">TF-IDF</td><td>빠르고 가볍고 계수로 해석 가능. CPU만으로 충분</td><td>동의어, 문맥을 모름</td></tr>
+      <tr><td class="id">임베딩</td><td>의미가 비슷한 문장이 가까워짐. 분류기는 작은 모델 그대로</td><td>임베딩 모델이 필요하고 해석이 어려움</td></tr>
+      <tr><td class="id">LLM에 그냥 묻기</td><td>학습 없이 지시문과 예시 몇 개로 분류. 라벨이 거의 없을 때 출발점</td><td>호출 비용, 사내 데이터 반출 규정, 답이 흔들림. 사람이 라벨링한 시험 세트로 채점해야 함</td></tr>
+      <tr><td class="id">파인튜닝 LLM</td><td>문맥과 긴 글(버그 리포트)에 강함</td><td>GPU, 시간, 비용. 라벨 품질에 민감</td></tr>
+    </table></div>
+    <div class="note"><b>비교 관점</b> 세 방법을 같은 시험 세트, 같은 지표(ROC-AUC, F1)로 비교하세요. 이 책에서는 CPU로 돌아가는 TF-IDF만 실행해 확인했습니다. 임베딩과 LLM의 성능 수치는 직접 재 보기 전에는 쓰지 않습니다. 임베딩을 쓰고 싶다면 문장 임베딩 모델의 출력(숫자 벡터)을 TF-IDF 자리에 그대로 넣으면 됩니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 회사에서는 글보다 연결이 먼저</div>
+    <div class="note"><b>이슈 키가 있으면 그것이 라벨입니다</b> 커밋 메시지에 Jira 이슈 키를 적는 규칙이 있는 회사라면, "이 커밋이 버그 수정인가"는 글을 분류할 필요 없이 <b>연결된 이슈의 유형이 Bug인가</b>로 정합니다(<a href="#l2">레슨 2</a>의 절차). 텍스트 분류기는 (1) 키가 빠진 커밋을 메우고 (2) Bug로 등록됐지만 실제로는 기능 요청·문서 수정인 이슈를 걸러 내는 보조 역할로 씁니다. 한 커밋에 버그 수정과 리팩터링이 섞여 있으면(tangled) 어느 줄이 수정인지 흐려지므로, 변경 파일이 많은 수정 커밋은 따로 표시해 두세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 스태킹의 누수 조심</div>
+    <div class="note"><b>1단계 예측을 그대로 쓰면 누수</b> 모델이 자기가 학습한 데이터에 낸 예측은 지나치게 좋아서, 2단계 모델이 1단계를 과신합니다. 학습 데이터에는 교차 검증(<code>cross_val_predict</code>)으로 "못 본 데이터에 대한 예측"을 만들어 2단계에 넘기세요. 아래 실습 코드가 그렇게 합니다. 시험 세트는 마지막에 한 번만 씁니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>변경 이력의 글로 변경 종류를 분류한 초기 연구</b>Audris Mockus와 Lawrence Votta는 2000년 ICSM(소프트웨어 유지보수 국제 학회)에서 10년 넘게 개발된 수백만 줄 규모의 실시간 소프트웨어의 버전 관리와 유지보수 기록을 사용했습니다. 변경에 붙은 글 설명으로 변경을 기능 추가, 결함 수정, 구조 개선으로 분류하는 알고리즘을 만들었고, 코드 검사 지적을 반영한 변경이 따로 많다는 점도 발견했습니다. 또 두 번째 제품에 적용해 변경의 크기와 간격이 제품 사이보다 변경 종류 사이에서 더 크게 다르다는 결과를 보고했습니다. 교훈은 변경 설명 글만으로도 쓸 만한 분류가 가능하고, 변경 크기 같은 숫자가 종류와 관련 있다는 점입니다. 이 레슨의 결합 아이디어와 맞닿아 있습니다.<small class="src">출처: Mockus, Votta, Identifying Reasons for Software Changes Using Historic Databases, ICSM 2000, pp. 120-130</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">TF-IDF 기준선과 지표 결합 비교</p>
+      <p class="pm">준비물: python, numpy, pandas, scikit-learn(scipy 포함) · 약 15분 · 시드 고정, 실행 확인함</p>
+      <ol class="steps">
+        <li>아래 코드를 실행합니다. 템플릿과 고정 시드로 만든 <b>가상 예시</b> 커밋 1200개(메시지, 추가 줄 수, 변경 파일 수, 버그 수정 여부)입니다. 25%는 "update parser" 처럼 모호한 메시지로 일부러 만들었고, "fix typo" 처럼 fix가 들어 있어도 버그 수정이 아닌 메시지도 섞었습니다.
+<pre class="code">import numpy as np, pandas as pd
+from scipy.sparse import hstack, csr_matrix
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split, cross_val_predict, StratifiedKFold
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import roc_auc_score, f1_score, precision_score, recall_score
+
+def make_commits(n=1200, seed=7):
+    """가상 예시: 템플릿으로 만든 커밋 메시지 + 변경 규모. is_fix=1 이면 버그 수정 커밋."""
+    rng = np.random.default_rng(seed)
+    mods = ["parser", "login", "cache", "payment", "report", "scheduler", "uploader"]
+    fix_t = ["fix null pointer in {m}", "resolve crash when {m} gets empty input",
+             "bug: wrong result in {m} on edge case", "fix off-by-one error in {m}",
+             "hotfix {m} timeout", "patch {m} memory leak"]
+    new_t = ["add {m} retry option", "refactor {m} module", "update docs for {m}",
+             "bump version of {m}", "implement {m} export feature", "rename {m} helpers",
+             "fix typo in {m} comment", "add tests for {m}"]
+    vague = ["update {m}", "wip {m}", "changes to {m}", "minor tweaks {m}"]
+    rows = []
+    for _ in range(n):
+        m = rng.choice(mods)
+        is_fix = int(rng.random() &lt; 0.3)
+        r = rng.random()
+        if r &lt; 0.25:
+            msg = rng.choice(vague).format(m=m)          # 메시지만으론 구분 불가
+        else:
+            msg = rng.choice(fix_t if is_fix else new_t).format(m=m)
+        added = int(rng.lognormal(3.0 if is_fix else 3.6, 0.8)) + 1
+        files = int(rng.poisson(1.5 if is_fix else 3.0)) + 1
+        rows.append((msg, added, files, is_fix))
+    return pd.DataFrame(rows, columns=["msg", "added", "files", "is_fix"])
+
+df = make_commits()
+print(df.shape, "fix 비율", round(df.is_fix.mean(), 3))
+print(df.head(4).to_string())
+tr, te = train_test_split(df, test_size=0.3, random_state=0, stratify=df.is_fix)
+
+def report(name, p):
+    pred = (p &gt;= 0.5).astype(int)
+    print(f"{name:10s} AUC {roc_auc_score(te.is_fix, p):.3f}  P {precision_score(te.is_fix, pred):.3f}  R {recall_score(te.is_fix, pred):.3f}  F1 {f1_score(te.is_fix, pred):.3f}")
+
+# 1) 텍스트만: TF-IDF + 로지스틱
+tf = TfidfVectorizer(ngram_range=(1, 2), min_df=2)
+Xt_tr, Xt_te = tf.fit_transform(tr.msg), tf.transform(te.msg)
+clf_t = LogisticRegression(max_iter=1000, class_weight="balanced").fit(Xt_tr, tr.is_fix)
+p_text = clf_t.predict_proba(Xt_te)[:, 1]
+report("text", p_text)
+names = np.array(tf.get_feature_names_out()); co = clf_t.coef_[0]
+print("fix 쪽 단어:", list(names[np.argsort(co)[-5:][::-1]]))
+print("not-fix 쪽 단어:", list(names[np.argsort(co)[:5]]))
+
+# 2) 지표만
+num = ["added", "files"]
+sc = StandardScaler().fit(np.log1p(tr[num]))
+Xn_tr, Xn_te = sc.transform(np.log1p(tr[num])), sc.transform(np.log1p(te[num]))
+clf_n = LogisticRegression(class_weight="balanced").fit(Xn_tr, tr.is_fix)
+p_num = clf_n.predict_proba(Xn_te)[:, 1]
+report("metrics", p_num)
+
+# 3) 특징 합치기
+Xc_tr, Xc_te = hstack([Xt_tr, csr_matrix(Xn_tr)]).tocsr(), hstack([Xt_te, csr_matrix(Xn_te)]).tocsr()
+clf_c = LogisticRegression(max_iter=1000, class_weight="balanced").fit(Xc_tr, tr.is_fix)
+report("concat", clf_c.predict_proba(Xc_te)[:, 1])
+
+# 4) 스태킹: 학습 데이터에서 교차 예측(누수 방지) -&gt; 2단계 로지스틱
+skf = StratifiedKFold(5, shuffle=True, random_state=0)
+oof_t = cross_val_predict(LogisticRegression(max_iter=1000, class_weight="balanced"), Xt_tr, tr.is_fix, cv=skf, method="predict_proba")[:, 1]
+oof_n = cross_val_predict(LogisticRegression(class_weight="balanced"), Xn_tr, tr.is_fix, cv=skf, method="predict_proba")[:, 1]
+meta = LogisticRegression(class_weight="balanced").fit(np.c_[oof_t, oof_n], tr.is_fix)
+report("stacking", meta.predict_proba(np.c_[p_text, p_num])[:, 1])
+print("메타 계수(text, metrics):", meta.coef_.round(2))</pre>
+<span class="out">예상 결과(scikit-learn 버전에 따라 끝자리가 다를 수 있음):</span>
+<pre class="code">(1200, 4) fix 비율 0.303
+                                msg  added  files  is_fix
+0           rename uploader helpers     18      3       0
+1       fix typo in payment comment     55      3       0
+2  implement payment export feature     26      4       0
+3               changes to uploader     18      4       1
+text       AUC 0.963  P 0.779  R 0.807  F1 0.793
+fix 쪽 단어: ['timeout', 'hotfix', 'leak', 'patch', 'memory leak']
+not-fix 쪽 단어: ['helpers', 'rename', 'refactor', 'module', 'for']
+metrics    AUC 0.802  P 0.541  R 0.725  F1 0.620
+concat     AUC 0.975  P 0.818  R 0.908  F1 0.861
+stacking   AUC 0.978  P 0.821  R 0.927  F1 0.871
+메타 계수(text, metrics): [[7.29 3.78]]</pre></li>
+        <li>읽는 법. 주의: 가상 커밋 메시지는 템플릿으로 만들어 "fix", "bug" 같은 단서가 뚜렷하므로 텍스트 점수가 실제보다 훨씬 높게 나옵니다. 실제 저장소에서는 메시지가 짧고 애매해 점수가 크게 낮아지는 것이 보통입니다. 숫자보다 순서(결합이 단독보다 낫다)를 보세요. 텍스트만(text)도 AUC 0.963으로 강하고, 지표만(metrics)은 0.802입니다. 두 방법을 합치면(concat, stacking) 둘 다 개선됩니다. 특히 recall(실제 버그 수정 중 찾은 비율)이 0.807에서 0.9 이상으로 오릅니다. 이 데이터는 일부러 이렇게 설계한 가상 예시이므로, 개선 폭이 실제 저장소에서도 같다는 뜻은 아닙니다.</li>
+        <li>계수를 봅니다. fix 쪽 단어에 timeout, hotfix, leak, patch 가 오르고, 아닌 쪽에 refactor, rename 이 오릅니다. TF-IDF + 로지스틱의 장점인 해석 가능성입니다. 메타 계수는 텍스트 모델 쪽이 더 큽니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>vague</code> 비율을 0.25에서 0.6으로 올려 보세요(<code>r &lt; 0.25</code>). 텍스트만의 성능은 떨어지고 결합의 이득은 커지나요?</p>
+      <p class="try"><b>바꿔 보기</b> <code>TfidfVectorizer(ngram_range=(1, 2))</code> 를 <code>(1, 1)</code> 로 바꿔 "memory leak" 같은 두 단어 묶음이 없을 때 지표가 어떻게 변하는지 보세요.</p>
+      <details><summary>결과 확인</summary><p>텍스트 기준선이 이미 강하면 LLM이 더 낫다는 근거가 약해집니다. 결합 모델은 모호한 메시지에서 숫자 지표의 도움을 받습니다. 한 가지 주의: 이 데이터는 가상이고 같은 템플릿으로 만들었으므로 TF-IDF에 유리합니다. 실제 커밋은 훨씬 지저분하니 직접 라벨링한 소량의 시험 세트로 반드시 다시 재세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>글은 TF-IDF, 합치려면 교차예측</b> 스태킹은 반드시 cross_val_predict 로 만든 예측을 2단계에 넣습니다.</p><p><b>기준선부터</b> 비싼 모델을 쓰기 전에 TF-IDF + 로지스틱을 먼저 이겨야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기 (게임)</p>
+      <p>"fix typo in README" 라는 커밋을 TF-IDF 모델이 버그 수정으로 분류했습니다. 모델이 왜 그랬고, 라벨을 어떻게 다루면 좋을까요?</p>
+      <details><summary>힌트 1</summary><p>모델은 "fix" 단어에 높은 계수를 줬을 가능성이 큽니다.</p></details>
+      <details><summary>힌트 2</summary><p>"typo" 나 "docs" 같은 단어와의 조합, 변경된 파일 종류를 생각해 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>"fix" 라는 단어가 버그 수정과 자주 함께 나와서 점수가 높았을 뿐 의미를 이해한 것이 아닙니다. 라벨을 정할 때 "typo", "docs", "comment" 가 들어간 변경은 버그 수정에서 제외하는 규칙을 두거나, 변경된 파일이 코드가 아니면 제외하고 소량을 사람이 검수합니다.</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">설계해 보기</p>
+      <p>우리 팀 커밋의 절반이 "update", "wip", "수정" 같은 모호한 메시지입니다. 이때 어떤 모델 구성을 먼저 시도하고, 무엇으로 성공을 판단하겠습니까?</p>
+      <details><summary>힌트 1</summary><p>글이 부실하면 글 말고 무엇이 있나요?</p></details>
+      <details><summary>힌트 2</summary><p>같은 시험 세트와 같은 지표로 텍스트만, 지표만, 결합을 비교합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>TF-IDF + 로지스틱(텍스트), 지표만, 그리고 합친 모델 세 가지를 같은 시험 세트에서 ROC-AUC와 recall, F1으로 비교합니다. 모호한 메시지가 많으니 결합 모델이 유리할 가능성이 큽니다. 성공 기준은 결합이 기준선보다 시험 세트에서 의미 있게 낫고, 사람이 라벨링한 소량 샘플에서도 유지되는 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>TF-IDF가 하는 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>글을 단어 중요도 숫자로 바꾼다</button>
+        <button class="opt" type="button" data-why="글을 번역하는 것은 번역 모델의 일이며 TF-IDF는 단어 점수만 계산합니다.">글을 영어로 번역한다</button>
+        <button class="opt" type="button" data-why="모델이 얼마나 정확한지는 지표가 재며 TF-IDF는 입력 표현을 만드는 도구입니다.">모델의 정확도를 계산한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 자주 나오고 흔하지 않은 단어일수록 점수가 큽니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>스태킹에서 1단계 예측을 학습 데이터에 그대로 만들어 2단계에 넘기면 어떤 문제가 생기나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="속도 문제가 아니라 예측이 지나치게 좋아 보이는 정확도 문제입니다.">학습이 너무 느려진다</button>
+        <button class="opt" type="button" data-ok>1단계 예측이 과하게 좋아 2단계가 과신하는 누수가 생긴다</button>
+        <button class="opt" type="button" data-why="클래스 균형과는 관련이 없고 이미 본 데이터를 다시 쓰는 것이 문제입니다.">클래스 불균형이 사라진다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. cross_val_predict 로 못 본 데이터에 대한 예측을 만들어 넘기세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실습에서 텍스트만 AUC 0.963, 결합 0.975 입니다. 가장 알맞은 해석은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="가상 데이터의 한 번 분할 결과라 모든 저장소에 그대로 적용된다고 말할 수 없습니다.">결합은 항상 1%포인트 좋아진다</button>
+        <button class="opt" type="button" data-ok>이 가상 데이터에서는 결합이 개선됐고, 실제 효과는 자기 데이터로 재 봐야 한다</button>
+        <button class="opt" type="button" data-why="결합이 오히려 더 높으니 텍스트만 쓰는 것이 낫다는 해석은 숫자와 반대입니다.">텍스트만 쓰는 것이 더 낫다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 숫자는 한 번의 분할 결과입니다. 교차 검증으로 변동도 확인하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 함정</small>임베딩 + LLM 이 TF-IDF 기준선보다 훨씬 좋다는 주장을 믿으려면 무엇을 확인해야 하나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모델이 최신이라는 사실은 우리 데이터에서의 성능을 보장하지 않습니다.">모델이 최신이고 크다는 점</button>
+        <button class="opt" type="button" data-why="학습 데이터에서의 점수는 외운 결과일 수 있어 비교 근거가 되지 못합니다.">학습 데이터에서의 정확도</button>
+        <button class="opt" type="button" data-ok>같은 시험 세트와 지표로 기준선과 비교한 결과와 비용 대비 개선 폭</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 기준선을 못 이기거나 개선이 미미하면 비싼 모델을 쓸 이유가 없습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">빅데이터분석기사</span><span class="chip">ADsP</span><span class="chip">AWS Certified Machine Learning Engineer - Associate</span></div><p>분류 모델 성능 비교, 특징 변환, 교차 검증, 데이터 누수 판단이 실기와 필기에서 자주 다뤄집니다. 텍스트 마이닝 문항은 시험 회차마다 범위가 달라 최신 출제 범위는 확인 필요.</p></div>
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more"><li><b>텍스트 전처리</b> 토큰화, 불용어, n-gram 이 TF-IDF 성능에 주는 영향을 실험해 보세요.</li><li><b>임베딩 분류</b> 문장 임베딩 모델의 벡터를 로지스틱 회귀에 넣어 TF-IDF와 비교해 보세요.</li><li><b>교차 검증</b> 한 번의 분할 대신 <a href="ml.html">ml.html</a> 에서 배운 StratifiedKFold로 변동을 재 보세요.</li></ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 지표 모델, 텍스트 모델, LLM 학습을 다 갖췄습니다. 마지막 레슨에서는 이것들을 하나의 파이프라인으로 묶어 배포하고, 운영하며 감시하고, 내 저장소에 적용하는 캡스톤을 설계합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

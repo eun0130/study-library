@@ -1,0 +1,197 @@
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>시계열 · 추천 · 이상 탐지</h2>
+  <p class="hook">2006년 한 회사가 추천 정확도를 10% 높이면 100만 달러를 주겠다며 공개 대회를 열었고, 우승팀은 2009년에야 나왔습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>지금까지 배운 모델은 표의 각 행이 서로 독립이라고 가정했습니다. 그러나 매출, 기온, 주가는 어제가 오늘에 영향을 주는 시간 순서 데이터입니다. 넷플릭스는 사용자와 영상의 관계를 다루고, 카드사는 수억 건 중 드문 사기를 찾아야 합니다. 이 세 가지는 각각 특별한 도구가 필요한, 실무에서 자주 만나는 과제입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>시계열(시간 순서대로 모은 데이터)은 일기 예보와 같습니다. 어제와 그제 날씨가 내일을 알려 주고, 계절 흐름과 오랜 기간의 추세가 겹쳐 있습니다. 추천은 취향이 비슷한 친구에게 "이거 봤어?"라고 묻는 일이고, 이상 탐지는 군중 속에서 혼자 튀는 사람을 찾는 일입니다. 다만 과거 패턴이 미래에도 이어진다는 보장은 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">정상성(stationarity)</span>. 평균과 분산(퍼진 정도)이 시간이 지나도 일정한 성질입니다. 자기상관(자기 자신의 과거 값과의 상관)도 시차(몇 칸 떨어졌는지)에 따라서만 달라집니다. ARIMA(시계열 예측 모형)는 정상 시계열을 가정합니다. 정상이 아니면 <b>차분(differencing, 이웃한 값끼리 빼기)</b>으로 맞춥니다.</li>
+      <li><span class="term">협업 필터링(collaborative filtering)</span>. 비슷한 사용자나 아이템의 행동 패턴을 보고 추천합니다. 콜드 스타트(새 사용자나 새 아이템은 기록이 없어 추천하기 어려운 문제)가 약점입니다.</li>
+      <li><span class="term">이상 탐지(anomaly detection)</span>. 보통(정상)과 다른 드문 샘플을 찾는 일입니다. Isolation Forest, One-Class SVM, LOF가 대표 방법입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 한 주 동안 아침 기온이 10, 12, 15, 19, 24도로 매일 오릅니다. 이대로는 평균이 계속 변하는 "정상이 아닌" 자료입니다. 하루씩 차이(오늘 − 어제)를 구하면 2, 3, 4, 5로 변화 폭만 남습니다.</p><p>그 폭의 차이를 한 번 더 구하면 1, 1, 1로 일정해집니다. 이렇게 차이를 구하는 것이 <b>차분</b>이고, 추세를 없애 <b>정상성</b>을 만드는 방법입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1957~1960 · 홀트와 윈터스의 지수평활</b>최근 값에 더 큰 비중을 주는 단순하고 빠른 예측법을 만들었습니다. <em>그런데</em> 통계적인 근거가 약했고, 값끼리의 자기상관 구조도 다루지 못했습니다.</li>
+      <li><b>1970 · 박스와 젠킨스의 ARIMA</b>자기회귀(과거 값으로 예측), 차분, 이동평균(과거 오차로 예측)을 합친 체계적인 방법을 책으로 정리했습니다. <em>그런데</em> 시간이 아니라 사용자와 아이템의 관계를 다루는 문제에는 다른 도구가 필요했습니다.</li>
+      <li><b>1992 · 골드버그 등의 협업 필터링</b>비슷한 사용자의 평가로 추천하는 아이디어를 "Tapestry" 시스템으로 소개했습니다. <em>그런데</em> 신규 사용자와 희소한 평점이 약점이었습니다.</li>
+      <li><b>2006~2009 · 넷플릭스 프라이즈</b>행렬 분해(큰 표를 작은 두 표의 곱으로 나누는 방법) 계열이 큰 성과를 냈습니다. <em>그런데</em> 보통 패턴이 아닌 드문 이상을 찾는 문제는 따로 풀어야 했습니다.</li>
+      <li><b>2000 · LOF, 2008 · Isolation Forest</b>이웃과 빽빽한 정도를 비교하는 LOF와, 무작위로 쪼개 혼자 떨어지는 점을 찾는 Isolation Forest라는 이상 탐지법이 나왔습니다. 이제 이런 모델이 왜 그렇게 판단했는지 묻는 다음 레슨으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">시계열: 정상성, 차분, ACF·PACF</div>
+    <ul class="plain">
+      <li><b>구성 요소</b>는 추세(trend, 길게 오르내리는 흐름), 계절성(seasonality, 일정 주기로 반복), 순환, 불규칙(잡음)으로 나눕니다. 가법 모형은 y = T + S + R이고, 승법 모형은 y = T × S × R입니다(계절의 오르내림 폭이 수준에 비례할 때).</li>
+      <li><b>정상성 검정</b>에서 ADF 검정의 귀무가설(일단 맞다고 두고 반박해 보는 가설)은 "단위근 존재(비정상)"입니다. 그래서 p &lt; 0.05이면 정상으로 봅니다. KPSS는 반대로 귀무가설이 정상입니다.</li>
+      <li><b>차분</b>에서 1차 차분 yₜ − yₜ₋₁은 추세를, 계절 차분 yₜ − yₜ₋ₘ은 계절성을 없앱니다. 예: 10, 12, 15, 19, 24 → 1차 차분 <b>2, 3, 4, 5</b> → 2차 차분 <b>1, 1, 1</b>.</li>
+      <li><b>ACF</b>(자기상관)는 시차 k만큼 떨어진 값끼리의 상관입니다. <b>PACF</b>(편자기상관)는 중간 시차의 영향을 뺀 직접 상관입니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>모형</th><th>ACF / PACF 모양</th></tr>
+      <tr><td class="id">AR(p)</td><td>ACF는 서서히 감소, <b>PACF는 p 시차 뒤 뚝 끊김(절단)</b></td></tr>
+      <tr><td class="id">MA(q)</td><td><b>ACF는 q 시차 뒤 뚝 끊김(절단)</b>, PACF는 서서히 감소</td></tr>
+      <tr><td class="id">ARMA(p,q)</td><td>둘 다 서서히 감소</td></tr>
+    </table></div>
+    <div class="formula">AR(1): yₜ = c + φyₜ₋₁ + εₜ     MA(1): yₜ = μ + εₜ + θεₜ₋₁     ARIMA(p, d, q)<small>p: 과거 값을 쓰는 개수(AR), d: 차분 횟수, q: 과거 오차를 쓰는 개수(MA). 계절 모형은 SARIMA</small></div>
+    <div class="trap"><b>자주 틀리는 함정</b>AR은 PACF로 차수를, MA는 ACF로 차수를 읽습니다. 절단(cut-off)과 서서히 감소(tail-off)를 서로 바꿔 묻는 문제가 자주 나옵니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">지수평활과 시계열 교차검증</div>
+    <div class="formula">sₜ = αyₜ + (1 − α)sₜ₋₁     0 &lt; α ≤ 1<small>α가 크면 최근 값에 민감하고, 작으면 부드러움. 평활은 들쭉날쭉한 값을 매끄럽게 만드는 일. 다음 시점 예측은 마지막 평활값 sₜ</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">α = 0.5, y = 10, 12, 15</span></summary>
+      <div class="pbody"><p>s₁ = y₁ = 10. s₂ = 0.5 × 12 + 0.5 × 10 = <b>11</b>. s₃ = 0.5 × 15 + 0.5 × 11 = <b>13</b>. 다음 값의 예측은 <b>13</b>입니다.</p></div>
+    </details>
+    <ul class="plain">
+      <li>지수평활에는 세 가지가 있습니다. 단순 지수평활은 수준(평균 높이)만 보고, Holt는 수준과 추세를, Holt-Winters는 수준과 추세와 계절성을 봅니다.</li>
+      <li><b>시계열 교차검증</b>은 무작위로 섞으면 안 됩니다. 미래 데이터로 과거를 맞히는 누수가 생기기 때문입니다. 확장 창(학습 구간을 점점 늘림) 또는 이동 창(같은 길이의 구간을 옮김)으로 항상 <b>과거로 학습, 미래로 검증</b>합니다. 예: [1~3 → 4], [1~4 → 5], [1~5 → 6]. 7일 뒤를 맞히는 모델이라면 학습 끝과 검증 시작 사이도 그만큼 띄웁니다(TimeSeriesSplit 의 gap). 어제 값 같은 지연(lag) 특성과 이동 평균은 예측 시점에 이미 아는 값으로만 만듭니다. 실습은 <a href="forecast.html#l3">forecast.html#l3</a>, 시간 누수 점검은 <a href="dataeng.html#l9">dataeng.html#l9</a>에 있습니다.</li>
+      <li>비교 기준으로, 직전 값을 그대로 예측값으로 쓰는 단순 예측(naive)을 먼저 둡니다. 복잡한 모델이 이것을 못 이기면 쓸 이유가 없습니다.</li>
+    </ul>
+    <div class="note"><b>요즘 실무의 선택지(2026-12 기준)</b> 시계열이 몇 개뿐이면 지수평활·ARIMA 가 여전히 좋은 출발점입니다. 상품 수천 개처럼 시계열이 많으면 지연 특성과 달력 특성을 만들어 부스팅 트리 하나로 한꺼번에 학습하는 방식이 표준입니다(M5 대회 사례는 <a href="forecast.html#l3">forecast.html#l3</a>). 2024년부터는 여러 시계열로 미리 학습해 두어 추가 학습 없이 예측하는 시계열 기초 모델(아마존 Chronos, 구글 TimesFM 등)도 나왔습니다. 어느 쪽이든 내 데이터의 백테스트(과거 시점으로 돌아가 예측해 보기)에서 단순 예측을 이기는지로 고릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">추천 시스템</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>원리 · 약점</th></tr>
+      <tr><td class="id">협업 필터링</td><td>사용자 기반(비슷한 사용자가 좋아한 것) 또는 아이템 기반. 아이템 정보가 필요 없음 / 콜드 스타트, 희소성(평점이 거의 비어 있음)</td></tr>
+      <tr><td class="id">콘텐츠 기반</td><td>아이템 속성(장르, 텍스트)이 내가 좋아한 것과 비슷한지 봄. 새 아이템에 강함 / 다양성 부족(비슷한 것만 보게 되는 필터 버블)</td></tr>
+      <tr><td class="id">행렬 분해</td><td>평점 행렬 R ≈ P·Qᵀ. 사용자와 아이템을 눈에 안 보이는 특징(잠재 요인) 묶음으로 줄여 나타냄</td></tr>
+      <tr><td class="id">하이브리드</td><td>위 방식들을 섞어 씀</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>유사도</b>는 얼마나 비슷한지 나타내는 값이며, 코사인 유사도(두 벡터의 방향이 비슷한 정도)를 씁니다. 사용자 u = (1, 0, 1), v = (1, 1, 0)이면 내적 1 ÷ (√2 × √2) = <b>0.5</b>. <a href="math.html#l3">math.html#l3</a> 참고.</li>
+      <li><b>행렬 분해 예측</b>은 두 벡터를 곱해 점수를 냅니다. 사용자 벡터 (1, 2), 아이템 벡터 (3, 0.5)이면 예측 점수 = 1 × 3 + 2 × 0.5 = <b>4</b>.</li>
+      <li><b>콜드 스타트</b>는 신규 사용자나 아이템이 이력이 없어 협업 필터링이 어려운 문제입니다. 콘텐츠 정보, 인기 순위, 처음 받는 설문으로 줄입니다.</li>
+      <li><b>평가</b>는 이렇게 합니다. 평점 예측은 RMSE(오차의 크기)로 재고, 상위 N개 추천은 Precision@K, Recall@K, NDCG처럼 순서까지 반영하는 지표로 잽니다. 학습과 시험은 시간 기준으로 나눕니다(무작위로 나누면 미래 행동으로 과거를 맞히는 누수). 기록만으로 재는 오프라인 점수는 인기 상품 쪽으로 쏠리기 쉬워서, 최종 판단은 A/B 테스트로 합니다(<a href="#l10">레슨 10</a>).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">이상 탐지</div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>원리</th></tr>
+      <tr><td class="id">Isolation Forest</td><td>무작위로 특성과 나눌 값을 골라 계속 쪼갬. 이상치는 <b>적은 횟수로 혼자 남음</b>(짧은 경로). 빠르고 특성이 많은 데이터에 알맞음</td></tr>
+      <tr><td class="id">One-Class SVM</td><td>정상 데이터만으로 정상 영역의 경계를 학습하고, 벗어나면 이상. ν는 이상 비율의 상한(넘을 수 없는 한도)</td></tr>
+      <tr><td class="id">LOF</td><td>이웃과 비교한 <b>지역 밀도</b>(주변이 빽빽한 정도)의 비율. 값이 1 근처면 정상, 1보다 훨씬 크면 이상. 밀도가 다른 군집이 섞여 있어도 잘 동작</td></tr>
+    </table></div>
+    <div class="formula">Isolation Forest 점수 s = 2^(−E(h)/c(n))<small>E(h)는 평균 경로 길이, c(n)은 값을 맞추는 정규화 상수. 경로가 평균과 같으면 0.5, 짧으면 1에 가까워 이상, 0.5보다 작으면 정상</small></div>
+    <p>E(h) ÷ c(n) = 1이면 s = 2⁻¹ = <b>0.5</b>(애매), 0.25이면 s = 2^(−0.25) ≈ <b>0.84</b>(이상 의심)입니다. scikit-learn 의 score_samples 는 이 점수의 부호를 뒤집어 돌려주므로 <b>낮을수록 이상</b>입니다. 논문 식과 방향이 반대라는 점에 주의하세요.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>이상 탐지는 정답 라벨이 거의 없는 비지도·준지도 방식으로 하는 경우가 많고, 정확도는 의미가 없습니다. 이상 비율(contamination)이 점수 기준을 좌우합니다. Isolation Forest의 핵심은 군집화나 거리 계산이 아닙니다. 라벨이 조금이라도 있으면 그것으로 PR-AUC 나 "점수 상위 100건 중 진짜 이상 수"를 재어 방법을 고릅니다. 라벨이 충분하면 불균형 분류(<a href="#l8">레슨 8</a>)로 푸는 쪽이 대개 더 정확합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>넷플릭스 프라이즈</b>넷플릭스는 2006년 자사 추천 알고리즘 Cinematch보다 예측 오차를 10% 줄이는 팀에 100만 달러를 걸었습니다. 2009년 BellKor's Pragmatic Chaos 팀이 이를 달성했습니다. 이후 넷플릭스는 우승 방식 전체가 아니라 일부 알고리즘만 서비스에 썼다고 밝혔습니다. 시험용 데이터에서 점수가 좋아지는 것과 실제 서비스에서 가치가 있는 것은 다르다는 교훈입니다.<small class="src">출처: Netflix Tech Blog, "Netflix Recommendations: Beyond the 5 stars", 2012</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">차분, 지수평활, 시계열 분할, 이상치 탐지</p>
+      <p class="pm">준비물: 파이썬 + numpy + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>기온 자료를 1차, 2차 차분합니다.
+<pre class="code"><code>import numpy as np
+y = np.array([10, 12, 15, 19, 24])
+print(np.diff(y), np.diff(y, n=2))</code></pre><span class="out">예상 결과: [2 3 4 5] [1 1 1]</span></li>
+        <li>지수평활(α = 0.5)로 마지막 평활값을 구합니다.
+<pre class="code"><code>s = y[0]
+for v in y[1:]:
+    s = 0.5 * v + 0.5 * s
+print(s)</code></pre><span class="out">예상 결과: 20.0 (손계산 10 → 11 → 13 → 16 → 20)</span></li>
+        <li>시계열 교차검증은 항상 과거로 학습하고 미래로 검증합니다.
+<pre class="code"><code>from sklearn.model_selection import TimeSeriesSplit
+tss = TimeSeriesSplit(n_splits=3)
+for tr, te in tss.split(np.arange(8)):
+    print(tr, te)</code></pre><span class="out">예상 결과: [0 1] [2 3] / [0 1 2 3] [4 5] / [0 1 2 3 4 5] [6 7]</span></li>
+        <li>정상 점 200개에 일부러 이상한 점 2개를 섞고, 이상 탐지법인 Isolation Forest 로 찾습니다.
+<pre class="code"><code>from sklearn.ensemble import IsolationForest
+rng = np.random.RandomState(0)
+Xn = np.r_[rng.normal(0, 1, (200, 2)),
+           [[6, 6], [-7, 5]]]
+iso = IsolationForest(random_state=0,
+                      contamination=0.01).fit(Xn)
+print(np.where(iso.predict(Xn) == -1)[0])</code></pre><span class="out">예상 결과: [135 200 201] (200, 201 이 섞은 이상 점입니다)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> contamination 을 0.05 로 바꾸면 더 많은 점이 이상으로 판정됩니다. 정상 구석 점이 같이 잡히는 이유를 생각해 보세요.</p>
+      <details><summary>결과 확인</summary><p>1차 차분 2 3 4 5, 2차 차분 1 1 1 은 레슨의 손계산과 같습니다. TimeSeriesSplit 은 학습 구간이 점점 늘고 검증 구간은 항상 그 뒤에 있습니다. Isolation Forest 는 섞은 이상 점(200, 201)을 잡아내지만, 정상 분포 가장자리의 135번 점도 함께 이상으로 판정했습니다. 이상 비율(contamination) 설정이 판정 기준을 좌우합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>p는 PACF, q는 ACF</b> AR의 차수 p는 PACF가 끊기는 곳에서, MA의 차수 q는 ACF가 끊기는 곳에서 읽습니다.</p><p><b>ARIMA = AR, I, MA</b> (p, d, q)는 자기회귀, 차분, 이동평균의 순서입니다.</p><p><b>시계열은 섞지 않는다</b> 검증은 항상 과거로 학습하고 미래로 확인합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">차분과 평활 직접 계산</p>
+      <p>시계열 y = 20, 23, 27, 32, 38에서 (1) 1차 차분과 2차 차분을 구하고, (2) α = 0.6인 단순 지수평활로 s₃까지 구하세요. (3) 이 시계열은 어떤 추세를 가졌다고 말할 수 있나요?</p>
+      <details><summary>힌트 1</summary><p>1차 차분은 인접한 두 값의 차이, 2차 차분은 그 차분들의 차이입니다.</p></details>
+      <details><summary>힌트 2</summary><p>s₁ = 20. s₂ = 0.6 × 23 + 0.4 × s₁입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 1차 차분 = 3, 4, 5, 6. 2차 차분 = <b>1, 1, 1</b>. (2) s₂ = 0.6 × 23 + 0.4 × 20 = 21.8, s₃ = 0.6 × 27 + 0.4 × 21.8 = 16.2 + 8.72 = <b>24.92</b>. (3) 1차 차분이 계속 커지고 2차 차분이 일정하므로, 직선이 아니라 점점 빨라지는(2차) 추세입니다. 2번 차분해야 정상이 되므로 ARIMA에서는 d = 2를 의심합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>정상 시계열(stationary)의 성질로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="평균이 계속 커지는 것은 추세가 있는 비정상 시계열의 특징입니다. 정상 시계열은 평균이 일정합니다.">평균이 시간에 따라 꾸준히 증가한다</button>
+        <button class="opt" type="button" data-why="분산이 점점 커지는 것도 비정상의 징후입니다. 정상 시계열은 분산이 시간에 따라 변하지 않습니다.">분산이 시간이 갈수록 커진다</button>
+        <button class="opt" type="button" data-ok>평균과 분산이 시간에 따라 일정하다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 평균, 분산이 일정하고 자기공분산(과거 값과 함께 움직이는 정도)이 시차에만 달라지면 정상입니다. 추세나 계절성이 있으면 차분으로 정상으로 만듭니다. 기억 한 줄: 정상은 평균과 분산이 가만히 있는 것.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>ARIMA(p, d, q)에서 d의 의미는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="과거 값을 몇 개 쓰는지는 AR의 차수인 p입니다. d는 정상으로 만들려고 차분을 몇 번 했는지를 뜻합니다.">자기회귀(AR) 항의 개수</button>
+        <button class="opt" type="button" data-ok>정상성을 얻기 위한 차분 횟수</button>
+        <button class="opt" type="button" data-why="과거 예측 오차를 몇 개 쓰는지는 MA 차수인 q입니다. d는 오차 항과 무관한 차분 횟수입니다.">이동평균(MA) 항의 개수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. ARIMA(1,1,0)은 1번 차분한 뒤 AR(1)을 쓴다는 뜻입니다. p는 AR, d는 차분(Integrated), q는 MA로 순서대로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>단순 지수평활에서 α = 0.5, y = 10, 12, 15이고 s₁ = 10일 때 s₃(다음 시점 예측값)은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>13</button>
+        <button class="opt" type="button" data-why="15는 마지막으로 관찰한 값 그대로입니다. 지수평활은 과거 평활값을 (1−α)만큼 섞으므로 마지막 값보다 작아집니다.">15</button>
+        <button class="opt" type="button" data-why="12.33은 세 값의 단순 평균입니다. 지수평활은 최근 값에 더 큰 비중을 두는 방식이라 평균과 다릅니다.">12.33</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. s₂ = 0.5 × 12 + 0.5 × 10 = 11, s₃ = 0.5 × 15 + 0.5 × 11 = 13. 한 단계씩 순서대로 계산합니다. 기억 한 줄: 새 값 절반, 옛 평활값 절반.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>시계열 분석에 대한 설명으로 옳지 않은 것은? (ADP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. AR(p) 모형의 PACF는 p 시차 이후에 절단되고 ACF는 서서히 감소합니다.">AR(p) 모형의 PACF는 p 시차 이후 절단된다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 1차 차분은 추세를 없애 정상으로 만드는 가장 기본적인 방법입니다.">1차 차분은 추세를 제거하는 데 쓰인다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 지수평활은 최근 관측값에 더 큰 가중치를 주고, 과거로 갈수록 가중치를 급격히(지수적으로) 줄입니다.">지수평활은 최근 관측치에 더 큰 가중치를 준다</button>
+        <button class="opt" type="button" data-ok>시계열 교차검증은 데이터를 무작위로 섞어 k-겹으로 나눈다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 무작위로 섞으면 미래 데이터로 과거를 예측하는 누수가 생깁니다. 시계열은 항상 시간 순서를 지켜서 과거로 학습하고 미래로 검증합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AWS ML Engineer</span></div>
+    <p>정상성과 차분, ACF·PACF 읽는 법, ARIMA 차수의 뜻, 지수평활 계산, 협업 필터링과 콜드 스타트, 이상 탐지 알고리즘 구분이 시험에 나옵니다. ADP는 글로 풀어 쓰는 서술형으로도 묻습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Prophet·STL 분해</b> 추세, 계절, 휴일 효과를 자동으로 나누어 주는 실무 도구입니다.</li>
+      <li><b>잔차 진단</b> 모형을 맞춘 뒤 남은 오차(잔차)가 백색잡음(규칙 없는 순수한 잡음)인지 Ljung-Box 검정으로 확인합니다.</li>
+      <li><b>암시적 피드백과 ALS</b> 별점이 아니라 클릭·구매 기록(로그)으로 행렬 분해를 하는 방식입니다. <a href="apps.html#l7">apps.html#l7</a>의 딥러닝 추천과 이어집니다.</li>
+      <li><b>자기부호기 이상 탐지</b> 신경망이 입력을 다시 만들어 낼 때 차이(복원 오차)가 큰 샘플을 이상으로 보는 방식입니다. <a href="dl.html#l9">dl.html#l9</a>를 참고하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>마지막 <a href="#l10">해석가능성과 실험 설계</a>에서는 모델이 왜 그렇게 예측했는지 설명하고, 어떤 일이 원인이 되어 효과가 났는지(인과) 확인하는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

@@ -1,0 +1,145 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>NumPy</h2>
+  <p class="hook">길이 3인 배열 두 개를 더했는데 결과가 9칸이 될 수 있습니다. 더하는데 왜 칸이 늘어날까요? 열쇠는 shape(배열의 모양) 맞추기 규칙입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>이미지, 문장 임베딩(문장을 숫자 묶음으로 바꾼 것), 표 데이터, 신경망의 가중치(학습으로 정해지는 값)는 모두 <b>숫자 배열</b>입니다. 파이썬 리스트로 100만 개 숫자를 for 문으로 더하면 느립니다. 반면 <b>NumPy(넘파이)</b>는 C 언어로 만든 배열 연산을 써서 수십~수백 배 빠르게 처리합니다.</p><p>Pandas 도 PyTorch 도 NumPy 의 사고방식(shape, axis, 브로드캐스팅)을 그대로 씁니다. 여기서 막히면 뒤 레슨이 전부 막힙니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>NumPy 배열은 <b>달걀판</b>입니다. 칸 크기와 모양이 똑같고(같은 dtype, 자료형), 한 번에 한 판을 들어 옮길 수 있습니다(벡터화, 배열 전체를 한꺼번에 계산함). 파이썬 리스트는 서로 다른 물건이 든 <b>잡동사니 서랍</b>이라 하나씩 꺼내 확인해야 합니다. 한계: 달걀판은 모양을 바꿔 끼우기(reshape)가 어렵지만, 배열은 같은 데이터를 다른 모양으로 보는 것이 공짜입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key"><li><span class="term">ndarray</span>: 같은 자료형(<span class="term">dtype</span>)의 값을 격자로 담은 다차원 배열입니다. <code>shape</code> 는 각 축의 길이를 담은 튜플(예: (2, 3) = 2행 3열)이고, <code>ndim</code> 은 차원 수입니다.</li><li><span class="term">벡터화(vectorization)</span>와 <span class="term">브로드캐스팅(broadcasting)</span>: for 문 없이 배열 전체에 연산을 적용하는 것이 벡터화입니다. shape 가 달라도 규칙에 맞으면 자동으로 늘려서 계산하는 것이 브로드캐스팅입니다.</li><li><span class="term">axis</span>: 연산이 <b>사라지게 만드는 축</b>(방향)입니다. 2차원에서 <code>axis=0</code> 은 행 방향으로 접어 열별 결과(열 개수만큼), <code>axis=1</code> 은 열 방향으로 접어 행별 결과가 나옵니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 3명이 국어·수학 두 과목을 본 성적표가 있습니다. 한 줄에 한 학생, 한 칸에 한 과목, 이것이 3행 2열의 표, 즉 shape (3, 2) 입니다.</p><p>모든 점수에 5점을 더해 주는 일은 표 전체에 "+5" 를 한 번 쓰면 됩니다(벡터화). 과목별 평균은 위에서 아래로 접어서 구하니 0번 축(행)이 사라지고 (2,) 가 남습니다. 학생별 평균은 옆으로 접으니 1번 축이 사라져 (3,) 입니다. 이것이 곧 <b>shape, axis, 브로드캐스팅</b>입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain"><li><b>1990년대 중반 · Numeric</b>파이썬에 숫자 배열이 필요하다는 요구로 짐 후긴이 Numeric 패키지의 초기 형태를 만들었습니다. <em>그런데</em> 큰 배열에 더 강한 대안 numarray 가 2000년대 초에 나오면서 커뮤니티가 둘로 갈라졌습니다.</li><li><b>2005~2006년 · NumPy</b>트래비스 올리펀트가 두 흐름을 합쳐 NumPy 를 만들었고 1.0 은 2006년에 나왔습니다. <em>그런데</em> 이제 숫자 배열은 해결됐지만 열 이름과 결측치(비어 있는 값)가 있는 표 데이터에는 불편합니다.</li><li><b>2020년 · 과학의 표준 도구</b>2020년 Nature 논문은 NumPy 를 천체 이미징(우주 천체 사진 만들기)과 중력파(시공간의 떨림) 검출 같은 연구의 바탕으로 소개했습니다. <em>그런데</em> 다음 레슨에서는 NumPy 위에 이름 붙은 표를 얹은 Pandas 를 봅니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">ndarray, 인덱싱, 마스크</div>
+    <pre class="code"><code>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.shape, a.dtype, a.ndim, a.size)
+# (2, 3) int64 2 6
+print(a[1, 2], a[:, 1], a[0, :2])
+# 6 [2 5] [1 2]
+print(a[a &gt; 3])            # 불리언 마스크
+# [4 5 6]
+a[a &gt; 4] = 0               # 조건에 맞는 칸만 수정
+print(a)
+# [[1 2 3]
+#  [4 0 0]]
+print(np.array([1, 2.5]).dtype)
+# float64   (정수와 섞이면 실수로 통일)</code></pre><ul class="plain"><li><b>인덱싱</b>: <code>a[행, 열]</code> 처럼 쉼표 하나로 위치를 줍니다. 리스트의 <code>a[0][1]</code> 과 달리 <code>a[0, 1]</code> 로 씁니다.</li><li><b>불리언 마스크</b>: <code>a &gt; 3</code> 은 같은 shape 의 True/False 배열입니다. 이것으로 인덱싱하면 True 칸만 1차원으로 뽑힙니다. 여러 조건은 <code>(a &gt; 1) &amp; (a &lt; 5)</code> 처럼 괄호와 <code>&amp;</code>, <code>|</code> 를 씁니다(<code>and</code>, <code>or</code> 아님).</li><li><b>dtype</b>: <code>float32</code>(딥러닝 기본), <code>float64</code>(넘파이 기본), <code>int64</code>, <code>bool</code>. 정수 기본 크기는 NumPy 2.0 부터 64비트 시스템에서 모두 int64 입니다. NumPy 1.x 의 윈도우에서는 int32 였습니다. 그러니 오래된 코드나 환경에서는 <code>a.dtype</code> 으로 직접 확인하세요(NumPy 2.0 릴리스 노트, 2026-11 기준).</li><li><b>NumPy 2 에서 달라진 것</b>: 노트북 셀 끝에 <code>a.mean()</code> 처럼 값만 쓰면 <code>3.5</code> 가 아니라 <code>np.float64(3.5)</code> 로 형 이름이 함께 보입니다. 값은 같고, <code>print()</code> 하면 3.5 만 나옵니다. 또 옛 이름 <code>np.NaN</code>, <code>np.float_</code> 는 없어져 오류가 납니다. <code>np.nan</code>, <code>np.float64</code> 로 쓰세요(NumPy 2.4 에서 확인).</li></ul><div class="trap"><b>자주 틀리는 함정</b><code>a[a &gt; 3 and a &lt; 6]</code> 는 오류(ValueError)입니다. 배열 전체가 참인지 거짓인지 정할 수 없기 때문입니다. 원소별 논리 연산은 <code>&amp;</code>, <code>|</code>, <code>~</code> 이고 괄호가 꼭 필요합니다.</div>
+  </div>
+  <div class="blk"><div class="lab">브로드캐스팅 손으로 맞추기</div>
+    <div class="formula">브로드캐스팅 규칙: 두 shape 를 오른쪽 끝부터 맞춰 비교<small>각 축에서 두 길이가 같거나, 둘 중 하나가 1 이면 통과. 모자란 앞쪽 축은 1 로 채워서 봅니다. 하나라도 어긋나면 ValueError</small></div><div class="tbl"><table><tr><th>A shape</th><th>B shape</th><th>결과</th></tr><tr><td>(2, 3)</td><td>(3,)</td><td>(2, 3) 통과. B 를 (1, 3) 으로 보고 행마다 더함</td></tr><tr><td>(3, 1)</td><td>(1, 4)</td><td>(3, 4) 통과. 둘 다 늘어남</td></tr><tr><td>(3, 2)</td><td>(3,)</td><td><b>오류</b>. 오른쪽 끝 2 대 3 이 다르고 둘 다 1 이 아님</td></tr><tr><td>(3, 2)</td><td>(3, 1)</td><td>(3, 2) 통과. 열 방향으로 늘림</td></tr></table></div><pre class="code"><code>col = np.array([[10], [20], [30]])   # shape (3, 1)
+row = np.array([1, 2, 3])            # shape (3,)
+print(col + row)
+# [[11 12 13]
+#  [21 22 23]
+#  [31 32 33]]
+print((col + row).shape)
+# (3, 3)</code></pre><details class="proc"><summary><span class="pid">손으로 따라가기</span><span class="pn">(3, 1) + (3,) 의 shape 맞추기</span></summary><div class="pbody"><ol><li>두 shape 를 오른쪽에 맞춰 씁니다. A = (3, 1), B = (3,)</li><li>B 는 축이 모자라므로 앞에 1 을 채웁니다. B = (1, 3)</li><li>오른쪽 축: 1 대 3. 하나가 1 이므로 통과, 결과 3</li><li>왼쪽 축: 3 대 1. 하나가 1 이므로 통과, 결과 3</li><li>결과 shape = (3, 3). A 는 열 방향으로 3번 복사되고 B 는 행 방향으로 3번 복사된 것처럼 계산됩니다.</li></ol></div></details><div class="trap"><b>자주 틀리는 함정</b><code>(4, 3)</code> 배열에 <code>(4,)</code> 배열을 더하면 "행마다 더해지겠지"라고 착각하기 쉽지만 <b>오류</b>입니다. 오른쪽 끝 3 대 4 가 어긋납니다. 행별로 더하려면 <code>b.reshape(4, 1)</code> 또는 <code>b[:, None]</code> 으로 (4, 1) 로 만드세요.</div>
+  </div>
+  <div class="blk"><div class="lab">reshape, 전치, axis</div>
+    <pre class="code"><code>x = np.arange(6)                  # [0 1 2 3 4 5]
+print(x.reshape(2, 3))
+# [[0 1 2]
+#  [3 4 5]]
+print(x.reshape(3, -1).shape)     # -1 은 자동 계산
+# (3, 2)
+A = x.reshape(2, 3)
+print(A.T.shape, A.sum(axis=0), A.sum(axis=1))
+# (3, 2) [3 5 7] [ 3 12]
+print(A.mean(axis=0))
+# [1.5 2.5 3.5]</code></pre><ul class="plain"><li><b>axis 외우기</b>: <code>sum(axis=0)</code> 은 0번 축(행 개수)이 사라져서 shape (2, 3) → (3,) 입니다. 열마다 위에서 아래로 더한 결과입니다.</li><li><b>keepdims=True</b>: 줄어든 축을 길이 1 로 남깁니다. <code>A - A.mean(axis=1, keepdims=True)</code> 는 shape (2, 3) - (2, 1) 이라 브로드캐스팅이 됩니다.</li><li><b>reshape</b>: 원소 수가 같아야 합니다. <b>전치 <code>.T</code></b> 는 행과 열을 맞바꿉니다(shape (2, 3) → (3, 2)).</li><li><b>3차원</b>: shape (2, 3, 4) 에서 <code>axis=1</code> 로 합하면 가운데 축이 사라져 (2, 4) 가 됩니다.</li></ul><div class="trap"><b>자주 틀리는 함정</b><code>axis=0</code> 이 "행 방향 계산"인지 "열별 결과"인지 헷갈립니다. 기억법은 <b>그 축이 사라진다</b>입니다. 2차원에서 axis=0 이면 행 축이 사라져 열 개수만큼 값이 남습니다.</div>
+  </div>
+  <div class="blk"><div class="lab">행렬곱, 난수, 뷰와 복사</div>
+    <pre class="code"><code>M = np.array([[1, 2], [3, 4]])
+v = np.array([5, 6])
+print(M * M)            # 원소별 곱
+# [[ 1  4]
+#  [ 9 16]]
+print(M @ M)            # 행렬곱
+# [[ 7 10]
+#  [15 22]]
+print(M @ v, v @ v)
+# [17 39] 61</code></pre><pre class="code"><code>b = np.arange(5)
+s = b[1:4]; s[0] = 99   # 슬라이스는 뷰
+print(b)
+# [ 0 99  2  3  4]
+f = b[[1, 2]]; f[0] = -1  # 팬시 인덱싱은 복사
+print(b)
+# [ 0 99  2  3  4]</code></pre><div class="tbl"><table><tr><th>주제</th><th>핵심</th></tr><tr><td>벡터화</td><td><code>a + b</code>, <code>a * 2</code>, <code>np.sqrt(a)</code> 는 for 문 없이 전체 적용. 큰 배열에서 파이썬 루프보다 크게 빠름</td></tr><tr><td><code>*</code> vs <code>@</code></td><td><code>*</code> 는 원소별, <code>@</code>(= <code>np.matmul</code>)는 행렬곱. (m, n) @ (n, k) → (m, k), 안쪽 n 이 같아야 함</td></tr><tr><td>난수와 시드</td><td><code>rng = np.random.default_rng(42)</code> 로 생성기를 만들고 <code>rng.random()</code>. 같은 시드면 같은 수열</td></tr><tr><td>뷰 vs 복사</td><td>기본 슬라이싱은 <b>뷰(view, 같은 데이터를 보는 창)</b>라 원본과 메모리 공유. 불리언·팬시(번호 목록) 인덱싱과 <code>.copy()</code> 는 복사</td></tr></table></div>
+  </div>
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>블랙홀 사진과 NumPy</b>NumPy 개발자들이 2020년 Nature 에 발표한 논문은 NumPy 가 사건 지평선 망원경(EHT)의 블랙홀 이미징과 LIGO 의 중력파 검출 같은 연구에 쓰였다고 소개합니다. 이런 연구도 결국 큰 배열을 빠르게 계산하는 일이라는 뜻입니다. 교훈: 지금 배우는 shape·axis 감각이 최첨단 연구와 같은 기반입니다.<small class="src">출처: Harris et al., Array programming with NumPy, Nature 585, 2020</small></div>
+  </div>
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice"><p class="pt">성적표 배열로 shape 와 axis 감 잡기</p><p class="pm">준비물: 파이썬 + NumPy · 약 10분</p><ol class="steps"><li>3명의 두 과목 점수를 (3, 2) 배열로 만듭니다.<pre class="code"><code>import numpy as np
+sc = np.array([[80, 90], [70, 60], [90, 100]])
+print(sc.shape, round(sc.mean(), 2))</code></pre><span class="out">예상 결과: (3, 2) 81.67</span></li><li>과목별(열별) 평균을 구합니다. 사라지는 축은 0번 축입니다.<pre class="code"><code>print(sc.mean(axis=0).round(2))</code></pre><span class="out">예상 결과: [80.   83.33]</span></li><li>모든 점수에 5점을 더하고, 과목 평균을 뺍니다. 두 번째는 (3, 2) - (2,) 브로드캐스팅입니다.<pre class="code"><code>print(sc + 5)
+print((sc - sc.mean(axis=0)).round(1))</code></pre><span class="out">예상 결과: [[ 85  95]<br> [ 75  65]<br> [ 95 105]]<br>[[  0.    6.7]<br> [-10.  -23.3]<br> [ 10.   16.7]]</span></li><li>90점 이상만 마스크로 뽑습니다.<pre class="code"><code>print(sc[sc &gt;= 90])</code></pre><span class="out">예상 결과: [ 90  90 100]</span></li><li>사람별(행별) 평균은 axis=1 입니다. 결과 shape 를 확인합니다.<pre class="code"><code>print(sc.mean(axis=1), sc.mean(axis=1).shape)</code></pre><span class="out">예상 결과: [85. 65. 95.] (3,)</span></li></ol><p class="try"><b>바꿔 보기</b> <code>sc - sc.mean(axis=1)</code> 을 실행하면 어떻게 되나요? 오류 메시지의 shape 두 개를 읽고, 오른쪽 끝부터 맞춰 보세요. 고치려면 <code>keepdims=True</code> 를 붙입니다.</p><details><summary>결과 확인</summary><p>(3, 2) - (3,) 는 오른쪽 끝이 2 대 3 이라 ValueError 가 납니다. <code>sc.mean(axis=1, keepdims=True)</code> 로 (3, 1) 을 만들면 (3, 2) - (3, 1) 이 되어 사람별 평균을 뺄 수 있습니다.</p></details></div>
+  </div>
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>axis=N 은 N 번 축이 사라진다</b> shape (2, 3) 에서 axis=0 으로 합하면 (3,), axis=1 이면 (2,). 사라지는 축을 먼저 지우면 결과 shape 가 나옵니다.</p><p><b>오른쪽 정렬, 같거나 1</b> 브로드캐스팅은 shape 를 오른쪽에 맞추고, 각 칸이 같거나 둘 중 하나가 1 이면 통과합니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 열별 표준화</p>
+      <p>[틀린 곳 찾기] 후배가 <code>(A - A.mean(axis=1)) / A.std(axis=1)</code> 로 열별 표준화(평균을 빼고 퍼진 정도로 나누는 일)를 했다며 가져왔습니다. 오류가 나는 이유를 shape 로 설명하고, 올바른 코드를 쓰세요. 행렬 <code>A = np.array([[1, 2], [3, 4], [5, 6]], dtype=float)</code> 의 각 <b>열</b>에서 평균을 빼고 표준편차(모집단, <code>np.std</code> 기본값)로 나누는 코드를 for 문 없이 쓰세요. 결과 shape 와 첫 열의 값도 적으세요.</p>
+      <details><summary>힌트 1</summary><p>열별 평균은 어느 axis 로 구하면 될까요? 결과 shape 는 (2,) 인가요, (3,) 인가요?</p></details>
+      <details><summary>힌트 2</summary><p>(3, 2) - (2,) 를 브로드캐스팅 규칙으로 따져 보세요. 오른쪽 끝이 2 대 2 라 통과합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><pre class="code"><code>Z = (A - A.mean(axis=0)) / A.std(axis=0)
+print(Z.shape)   # (3, 2)
+print(Z[:, 0])   # [-1.22474487  0.  1.22474487]</code></pre><p>풀이: 열별 평균은 [3, 4] 이고 열별 표준편차는 √(8/3) ≈ 1.633 입니다(제곱 편차 4, 0, 4 의 평균 8/3). 첫 열 (1-3)/1.633 = -1.2247, (3-3)/1.633 = 0, (5-3)/1.633 = 1.2247 이므로 shape (3, 2) 가 그대로 유지됩니다.</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small><code>a.shape</code> 가 <code>(3, 4)</code> 인 배열의 의미는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="행과 열의 순서를 반대로 읽었습니다. shape 의 첫 번째 값이 행(0번 축)의 길이, 두 번째 값이 열(1번 축)의 길이입니다.">4행 3열의 2차원 배열</button>
+        <button class="opt" type="button" data-ok>3행 4열의 2차원 배열</button>
+        <button class="opt" type="button" data-why="shape 의 길이(원소 개수 2개)가 차원 수를 뜻합니다. (3, 4) 는 1차원 두 개가 아니라 하나의 2차원 격자입니다.">원소가 3개와 4개인 1차원 배열 두 개</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>shape 는 (0번 축 길이, 1번 축 길이, ...) 입니다. (3, 4) 는 3행 4열이고 원소는 총 12개, ndim 은 2 입니다. 행 먼저, 열 나중: (3, 4) 는 3행 4열.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small><code>a = np.array([[1, 2, 3], [4, 5, 6]])</code> 일 때 <code>a.sum(axis=0)</code> 의 결과는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok><code>[5 7 9]</code></button>
+        <button class="opt" type="button" data-why="axis 를 지정하지 않았을 때(전체 합)의 값입니다. axis=0 을 주면 한 숫자가 아니라 열 개수만큼의 배열이 나옵니다."><code>21</code></button>
+        <button class="opt" type="button" data-why="행별 합계로 계산한 값으로 axis=1 의 결과입니다. axis=0 은 행 축이 사라지게 하여 열별로 더합니다."><code>[6 15]</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>열별로 위에서 아래로 더합니다. 1+4=5, 2+5=7, 3+6=9 입니다. 결과 shape 는 (3,) 로 0번 축이 사라졌습니다. axis=0 은 위에서 아래로 접는 방향.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small><code>A</code> 의 shape 가 <code>(4, 3)</code>, <code>b</code> 의 shape 가 <code>(4,)</code> 일 때 <code>A + b</code> 는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="행별 덧셈이 될 것 같지만 브로드캐스팅은 오른쪽 끝 축부터 비교합니다. 3 대 4 가 어긋나 계산이 되지 않습니다.">shape <code>(4, 3)</code> 결과, 행마다 b 가 더해진다</button>
+        <button class="opt" type="button" data-why="(4,) 와 (4, 3) 에서 새 축 4가 생기는 규칙은 없습니다. 오른쪽 끝 축 3 과 4 가 달라 오류가 납니다.">shape <code>(4, 4)</code> 결과</button>
+        <button class="opt" type="button" data-ok>ValueError 가 발생한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>오른쪽 끝 축이 3 대 4 로 다르고 둘 다 1 이 아니라서 브로드캐스팅이 안 됩니다. 행별로 더하려면 <code>b[:, None]</code> 으로 (4, 1) 을 만드세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>NumPy 에 대한 설명으로 <b>옳지 않은 것</b>은? (AICE 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 같은 자료형이라 메모리에 촘촘히 담겨 빠릅니다. 옳지 않은 보기를 찾아야 합니다.">ndarray 의 모든 원소는 같은 dtype 을 가진다</button>
+        <button class="opt" type="button" data-why="이 보기도 옳은 설명입니다. 원소 수를 맞추도록 해당 축 길이가 자동 결정됩니다. 옳지 않은 보기가 아닙니다."><code>reshape(2, -1)</code> 의 -1 은 남은 크기를 자동으로 계산한다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. @ 연산자는 np.matmul 과 같습니다. 원소별 곱은 * 입니다. 정답 후보가 아닙니다."><code>a @ b</code> 는 행렬곱을 계산한다</button>
+        <button class="opt" type="button" data-ok>기본 슬라이싱으로 만든 부분 배열을 수정해도 원본은 바뀌지 않는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>기본 슬라이싱은 <b>뷰</b>라서 원본과 메모리를 공유하므로 수정하면 원본도 바뀝니다. 독립된 복사본이 필요하면 <code>.copy()</code> 를 쓰세요. 팬시 인덱싱·불리언 인덱싱은 복사입니다. 슬라이스는 창문(뷰), 복사본은 사진.</p></div>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AICE</span><span class="chip">빅데이터분석기사</span><span class="chip">ADP</span><span class="chip">Databricks ML</span></div>
+    <p>AICE 와 빅데이터분석기사 실기는 배열 연산·통계 계산을 코드로 묻고, ADP 와 Databricks ML 은 벡터화·브로드캐스팅 이해를 전제로 합니다. shape 계산 문제가 단골입니다.</p>
+  </div>
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more"><li><b>np.einsum</b> 아인슈타인 표기(첨자로 계산을 적는 방법)로 내적, 행렬곱, 전치를 한 줄에 씁니다. 어텐션(중요한 부분에 집중하는 계산) 코드를 읽을 때 만납니다.</li><li><b>메모리 레이아웃</b> 배열이 메모리에 놓이는 순서(C 순서와 F 순서)와 stride(칸 건너뛰는 폭)를 알면 뷰와 전치가 왜 공짜인지 이해됩니다.</li><li><b>np.linalg</b> 역행렬, 고유값, SVD 같은 선형대수 계산을 제공합니다. math.html 레슨 8 과 이어집니다.</li><li><b>구조화 배열</b> 열마다 dtype 이 다른 배열입니다. 보통은 Pandas 가 대신합니다.</li></ul>
+  </div>
+  <div class="blk"><div class="link"><b>연결 고리</b><span>NumPy 의 shape 와 axis 감각은 Pandas, PyTorch 모두의 기본입니다. 다음 레슨은 이름 붙은 표 데이터를 다루는 <b>Pandas</b> 입니다. 내적·행렬곱의 수학은 <a href="math.html#l2">math.html 레슨 2</a> 를 보세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

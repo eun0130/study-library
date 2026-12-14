@@ -1,0 +1,114 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>임원의 세 질문: 그래서 무엇인가, 얼마나 큰가, 무엇을 결정해야 하나. 보고서는 결론부터 씁니다(BLUF, 민토 피라미드).</li>
+    <li>데이터 → 정보 → 통찰 → 행동. 숫자 나열에서 멈추지 말고 행동(요청)까지 갑니다.</li>
+    <li>원천마다 성격이 다릅니다: Excel 수기 집계, Jira 이슈, Splunk 로그, 시험 결과. component·week·issue key 같은 키로 잇습니다.</li>
+    <li>Excel 은 한 행 = 한 건, 표(Ctrl+T)·피벗·XLOOKUP·파워 쿼리로 반복을 줄이고 병합 셀과 수기 색칠을 피합니다.</li>
+    <li>Jira 는 JQL 필터로, Splunk 는 stats·timechart 로 보고용 숫자를 뽑고 CSV 로 내보냅니다. 로그 숫자는 수집 누락·중복·시간대를 의심합니다.</li>
+    <li>합칠 때는 이름·주 단위를 통일하고(매핑표, ISO 주) 합친 뒤 행 수를 검산합니다. 기준 숫자는 한 곳(SSOT)에서 나오게 합니다.</li>
+    <li>평균보다 중앙값·P90, 비율에는 분모, 작은 표본은 흔들림을 의심, 상관은 인과가 아니며, 관리도로 "평소와 다른가"를 판정합니다.</li>
+    <li>품질 지표: 유입·해결·잔량, 재오픈율, 결함 밀도, 탈출률, MTTR, 에이징. 지표를 목표로 삼으면 굿하트의 법칙이 작동합니다.</li>
+    <li>예측은 목록 + 근거 + 불확실성으로. 정밀도·재현율은 "10곳 짚으면 몇 곳", 완료 시점은 낙관·보통·비관 범위로 말합니다.</li>
+    <li>차트는 질문으로 고릅니다(추세 선, 비교 막대, 구성 누적, 분포 상자). 제목은 결론 문장, 막대는 0부터, 강조색은 하나.</li>
+    <li>한 장 요약 = 상태(기준 포함) · 결론 · 근거 3(서로 다른 원천) · 리스크 · 요청(누가·언제).</li>
+    <li>LLM 은 문장만, 숫자는 코드로 계산하고 대조합니다. 사내 데이터는 허용되지 않은 외부 도구에 넣지 않습니다.</li>
+    <li>주간 보고는 스크립트 하나로: 읽기 → 합치기 → 지표 → 차트 → 문장 → 검산. 같은 입력이면 같은 숫자(재현), NG 면 배포 중지.</li>
+  </ul>
+
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>이름</th><th>계산</th><th>주의</th></tr>
+    <tr><td class="id">잔량(이번 주)</td><td>지난 잔량 + 유입 − 해결</td><td>유입 합 − 해결 합 = 미해결 수로 검산</td></tr>
+    <tr><td class="id">전주 대비</td><td>(이번 주 − 지난주) ÷ 지난주</td><td>지난주가 작으면 퍼센트가 크게 튐</td></tr>
+    <tr><td class="id">재오픈율</td><td>다시 열린 결함 ÷ 닫힌 결함</td><td>분모(건수)를 함께 적기</td></tr>
+    <tr><td class="id">시험 실패율</td><td>실패 ÷ 수행</td><td>수행 수가 주마다 다르면 건수 비교 금지</td></tr>
+    <tr><td class="id">결함 탈출률</td><td>출시 후 발견 ÷ 전체 발견</td><td>집계 기간을 출시 후 일정 기간으로 고정</td></tr>
+    <tr><td class="id">정밀도 / 재현율</td><td>맞게 짚음 ÷ 짚음 / 맞게 짚음 ÷ 실제 문제</td><td>둘을 함께, 짚은 수도 함께</td></tr>
+    <tr><td class="id">남은 주</td><td>잔량 ÷ (주당 해결 − 주당 유입)</td><td>분모가 0 이하면 "끝나지 않음"</td></tr>
+    <tr><td class="id">관리 한계</td><td>평균 ± 3 × 표준편차</td><td>밖이면 평소와 다른 신호, 원인 조사</td></tr>
+    <tr><td class="id">거짓말 지수</td><td>그림 속 변화율 ÷ 데이터 속 변화율</td><td>1에서 멀수록 왜곡. 막대는 0부터</td></tr>
+  </table></div>
+
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">BLUF</span> 결론 먼저</dt><dd>Bottom Line Up Front. 결론과 요청을 맨 앞에 두는 쓰기 원칙</dd>
+    <dt>민토 피라미드</dt><dd>결론을 꼭대기에, 그 아래에 근거를 묶어 쌓는 문서 구조(바바라 민토)</dd>
+    <dt><span class="mono">So what</span> 시험</dt><dd>문장마다 "그래서요?"를 물어 행동에 닿는지 확인하는 방법</dd>
+    <dt>데이터 → 정보 → 통찰 → 행동</dt><dd>숫자를 정리하고(정보) 뜻을 찾아(통찰) 결정으로 잇는(행동) 단계</dd>
+    <dt>사실표 / 기준표</dt><dd>건마다 쌓이는 기록(이슈, 시험 결과) / 이름·분류처럼 자주 안 바뀌는 참조 정보(컴포넌트 목록)</dd>
+    <dt>키 <span class="mono">key</span></dt><dd>두 표를 잇는 공통 열. 이 책에서는 component, week, issue key</dd>
+    <dt>데이터 사전</dt><dd>열 이름, 뜻, 단위, 허용 값, 출처를 적은 표</dd>
+    <dt>정돈된 표 <span class="mono">tidy data</span></dt><dd>한 행 = 한 건, 한 열 = 한 변수, 한 칸 = 한 값인 표</dd>
+    <dt>피벗 테이블</dt><dd>Excel 에서 행·열·값을 끌어 놓아 그룹별 합계·개수를 만드는 기능</dd>
+    <dt><span class="mono">XLOOKUP</span></dt><dd>키로 다른 표의 값을 찾아오는 Excel 함수</dd>
+    <dt><span class="mono">COUNTIFS / SUMIFS</span></dt><dd>여러 조건을 만족하는 행의 개수 / 합계를 구하는 Excel 함수</dd>
+    <dt>파워 쿼리 <span class="mono">Power Query</span></dt><dd>가져오기·정리 단계를 기록해 두고 매주 새로고침으로 반복하는 Excel 기능</dd>
+    <dt><span class="mono">JQL</span></dt><dd>Jira Query Language. 프로젝트·유형·상태·날짜 조건으로 이슈를 거르는 질의 언어</dd>
+    <dt>변경 이력 <span class="mono">changelog</span></dt><dd>이슈 상태가 언제 무엇에서 무엇으로 바뀌었는지의 기록. 리드 타임 계산에 씁니다</dd>
+    <dt>리드 타임</dt><dd>일이 시작(또는 등록)되어 끝날 때까지 걸린 시간</dd>
+    <dt><span class="mono">REST API</span></dt><dd>웹 주소로 요청을 보내 데이터를 받는 방식. Jira 이슈를 코드로 내보낼 때 씁니다</dd>
+    <dt><span class="mono">SPL</span></dt><dd>Splunk Search Processing Language. 로그를 검색·집계하는 언어</dd>
+    <dt><span class="mono">stats / timechart</span></dt><dd>SPL 에서 그룹별 집계 / 시간 구간별 집계를 하는 명령</dd>
+    <dt>예약 보고서</dt><dd>정해진 시각에 검색을 자동 실행해 결과를 보내거나 저장하는 Splunk 기능</dd>
+    <dt>매핑표</dt><dd>원천마다 다른 이름("ftl", "FTL모듈")을 하나의 표준 이름으로 바꾸는 대응표</dd>
+    <dt><span class="mono">ISO</span> 주</dt><dd>월요일에 시작하고 그해 첫 목요일이 든 주를 1주차로 세는 국제 표준 주 번호(2026-W50)</dd>
+    <dt><span class="mono">merge (left / inner)</span></dt><dd>왼쪽 표의 행을 모두 남기며 잇기 / 양쪽에 다 있는 행만 남기며 잇기</dd>
+    <dt><span class="mono">SSOT</span> 한 진실 원본</dt><dd>Single Source of Truth. 같은 숫자는 한 곳에서만 계산·관리한다는 원칙</dd>
+    <dt>중앙값 / <span class="mono">P90</span></dt><dd>가운데 값 / 작은 쪽부터 90% 지점의 값. 긴 꼬리가 있을 때 평균보다 정직합니다</dd>
+    <dt>이동평균</dt><dd>최근 몇 기간 값의 평균을 한 칸씩 옮기며 구해 출렁임을 줄인 선</dd>
+    <dt>신뢰구간</dt><dd>표본에서 추정한 값이 어느 범위에 있을지 나타낸 구간. 표본이 작을수록 넓습니다</dd>
+    <dt>심슨의 역설</dt><dd>그룹별로 본 경향과 합쳐서 본 경향이 반대로 나오는 현상</dd>
+    <dt>관리도 <span class="mono">control chart</span></dt><dd>평균과 관리 한계(보통 ±3시그마)를 그어 평소와 다른 점을 찾는 그림</dd>
+    <dt>유입 · 해결 · 잔량</dt><dd>기간 중 새로 등록된 결함 · 닫힌 결함 · 아직 열린 결함</dd>
+    <dt>결함 밀도</dt><dd>코드 크기(KLOC, 기능점수)당 결함 수. 크기 측정 방식에 따라 비교가 어렵습니다</dd>
+    <dt>결함 탈출률</dt><dd>출시 후 고객·현장에서 발견된 결함의 비율</dd>
+    <dt><span class="mono">MTTR</span></dt><dd>평균 복구(또는 수리) 시간. 문제 발생부터 정상화까지 걸린 시간의 평균</dd>
+    <dt>재오픈율</dt><dd>닫았던 결함이 다시 열린 비율. 수정 품질의 신호</dd>
+    <dt>에이징 <span class="mono">aging</span></dt><dd>열린 결함이 며칠째 열려 있는지. 오래된 결함 목록으로 관리합니다</dd>
+    <dt><span class="mono">DORA</span> 지표</dt><dd>소프트웨어 전달 성과 지표 다섯 개(2026-12 dora.dev 기준). 처리량: 변경 리드 타임, 배포 빈도, 실패한 배포 복구 시간. 불안정성: 변경 실패율, 배포 재작업률. 옛 이름은 "4대 지표"</dd>
+    <dt>굿하트의 법칙</dt><dd>지표가 목표가 되면 좋은 지표 구실을 못 하게 된다는 관찰</dd>
+    <dt>정밀도 / 재현율</dt><dd>짚은 것 중 맞은 비율 / 실제 문제 중 짚은 비율</dd>
+    <dt>위험 목록</dt><dd>위험 상위 대상 + 근거 지표 + 불확실성을 묶은 보고용 표</dd>
+    <dt>결론 제목 <span class="mono">action title</span></dt><dd>차트나 슬라이드의 제목을 결론 문장으로 쓰는 것</dd>
+    <dt>거짓말 지수 <span class="mono">Lie Factor</span></dt><dd>그림에 보이는 변화율 ÷ 데이터의 실제 변화율(터프티). 변화율 = (둘째 − 첫째) ÷ 첫째</dd>
+    <dt>이중 축</dt><dd>세로축이 왼쪽·오른쪽 두 개인 차트. 눈금 조작으로 관계를 꾸며 내기 쉽습니다</dd>
+    <dt>한 장 요약 <span class="mono">one-pager</span></dt><dd>상태·결론·근거 3·리스크·요청을 한 쪽에 담은 보고 형식</dd>
+    <dt>신호등 기준</dt><dd>빨강·노랑·초록을 가르는 미리 합의한 수치 규칙</dd>
+    <dt>검산 <span class="mono">sanity check</span></dt><dd>서로 다른 길로 구한 숫자가 같은지 확인하는 일</dd>
+    <dt>재현 <span class="mono">reproducibility</span></dt><dd>같은 입력이면 누가 언제 돌려도 같은 결과가 나오는 성질</dd>
+  </dl>
+
+  <h3>보고서 체크리스트 (내보내기 전 1분)</h3>
+  <ul class="plain">
+    <li>첫 줄에 결론이 있고, 숫자 하나와 행동 하나가 들어 있나?</li>
+    <li>상태 색 옆에 판정 기준이 적혀 있나?</li>
+    <li>근거 3개가 서로 다른 원천(Jira·시험·Splunk 등)에서 왔나?</li>
+    <li>모든 숫자에 비교 기준(평소·전주·목표)이, 비율에는 분모가 있나?</li>
+    <li>"다소", "전반적으로", "가능성 있음" 대신 숫자나 범위를 썼나?</li>
+    <li>예측·완료 시점을 범위로 말하고 가정을 적었나?</li>
+    <li>차트 제목이 결론 문장이고, 막대는 0에서 시작하나? 이중 축·3D·파이 남용은 없나?</li>
+    <li>요청에 누가·무엇을·언제까지가 있나?</li>
+    <li>검산이 모두 OK 이고, 같은 입력으로 다시 돌려 같은 숫자가 나오나?</li>
+    <li>출처·기간·기준 시각을 적었고, 지표 정의를 바꿨다면 그 사실을 적었나?</li>
+    <li>개인정보·고객 정보가 없고, 허용되지 않은 외부 도구에 데이터를 넣지 않았나?</li>
+    <li>데이터를 모르는 동료가 1분 안에 "무엇을 결정해야 하나"를 말할 수 있나?</li>
+  </ul>
+
+  <h3>다음에 공부할 것</h3>
+  <ul class="plain">
+    <li><a href="defect.html">결함 예측 실전</a>: 보고서의 위험 목록을 학습한 모델로 만들기</li>
+    <li><a href="forecast.html">업무 예측 실전</a>: 납기·수요 예측과 비용 기반 결정</li>
+    <li><a href="dataeng.html">데이터 엔지니어링</a>: 원천 수집·정제·파이프라인 자동화</li>
+    <li>Splunk 완전 정복(별도 학습서): SPL 문법과 대시보드</li>
+  </ul>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 자료입니다. 작성일 2026-12-13. 가온전자 펌웨어팀과 모든 실습 데이터·보고서 예시는 설명용으로 만든 가상 예시입니다. 실제 사례의 수치와 인용은 각 출처의 값입니다. Excel·Jira·Splunk 메뉴 이름과 API, 라이브러리 함수는 버전에 따라 바뀔 수 있으니 공식 문서를 확인하세요. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
+</footer>

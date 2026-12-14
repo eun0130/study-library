@@ -1,0 +1,204 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>객체 검출: IoU·mAP·NMS</h2>
+  <p class="hook">IoU 0.5 는 「절반 겹친다」가 아닙니다. 교집합(겹친 부분)이 합집합(두 상자를 합친 전체)의 절반이라는 뜻입니다. 두 상자가 얼마나 겹쳐야 맞은 걸까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>자동 긴급제동(AEB)은 "앞에 사람이 있다"만으로는 부족합니다. "사람이 <b>어디에</b> 있고 얼마나 떨어져 있나"를 알아야 합니다. 검출은 물체마다 위치(상자)와 클래스(종류)를 줍니다. 그런데 모델은 같은 물체에 상자를 여러 개 그리기 마련입니다. 좋은 모델인지 재는 기준도 필요합니다. 그래서 IoU, mAP, NMS 가 검출의 3대 계산 도구입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>사진 속 사람에게 형광펜으로 네모를 치는 일을 생각하세요. 정답 네모와 내 네모가 <b>얼마나 겹치는지</b>가 IoU 입니다. 여러 사람이 같은 사람에게 네모를 쳤다면 가장 자신 있는 네모 하나만 남기고 나머지를 지우는 것이 NMS 입니다. 한계: 사람이 겹쳐 서 있으면 진짜 다른 사람의 네모까지 지워질 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">IoU (Intersection over Union)</span>는 두 상자의 교집합 넓이 ÷ 합집합 넓이입니다. 0 이면 안 겹치고 1 이면 완전히 같습니다.</li>
+      <li><span class="term">AP·mAP</span>는 검출을 점수 순으로 세워 그린 정밀도-재현율 곡선 아래 넓이입니다. mAP 는 클래스별 AP 의 평균입니다.</li>
+      <li><span class="term">NMS (Non-Maximum Suppression, 비최대 억제)</span>는 겹치는 상자 중 점수가 가장 높은 것만 남기는 후처리입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 주차장 사진에서 친구와 제가 같은 자동차에 네모를 쳤습니다. 제 네모는 4칸×4칸 = 16칸, 친구 네모도 16칸이고 겹친 부분은 2칸×2칸 = 4칸입니다.</p><p>두 네모를 합친 전체 넓이는 16 + 16 − 4 = 28칸입니다. 겹친 4칸을 전체 28칸으로 나누면 4/28 ≈ 0.14 입니다. 이것이 곧 <b>IoU</b>입니다. 이 값이 0.5 를 넘어야 보통 「맞게 쳤다」고 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2014 · R-CNN(Girshick 등)</b>후보 영역을 약 2천 개 뽑아 영역마다 CNN(합성곱 신경망)으로 분류했습니다. <em>그런데</em> 후보마다 따로 계산해서 너무 느렸습니다.</li>
+      <li><b>2015 · Fast R-CNN · Faster R-CNN(Ren 등)</b>계산을 공유하고 후보 영역(RPN)도 신경망이 만들게 했습니다. <em>그런데</em> 여전히 2단계(후보 뽑기, 분류)라 실시간에는 무겁습니다.</li>
+      <li><b>2015 · YOLO(Redmon 등)</b>한 번의 신경망 통과로 상자와 클래스를 동시에 냅니다. <em>그런데</em> 겹친 중복 상자를 NMS 로 따로 정리해야 합니다. 앵커(기준 상자) 설계도 번거롭습니다.</li>
+      <li><b>2020 · DETR(Carion 등)</b>Transformer(주의 집중 방식의 신경망)와 이분 매칭(정답과 일대일로 짝짓기)으로 NMS 없이 상자를 냅니다. <em>그런데</em> 학습이 정답에 다가가는 속도가 느려서 후속 개선이 이어졌습니다. 다음 레슨에서는 상자를 넘어 픽셀 단위와 Transformer 를 본격적으로 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">상자 표현과 IoU 손계산</div>
+    <ul class="plain">
+      <li>상자 표기는 두 가지입니다. (x1, y1, x2, y2) 는 좌상단·우하단 모서리이고, (cx, cy, w, h) 는 중심과 크기입니다. 둘 사이를 바꿀 때 실수하기 쉽습니다.</li>
+      <li>이미지 좌표는 y 가 아래로 커집니다.</li>
+    </ul>
+    <div class="formula">IoU = 교집합 / (A + B − 교집합)<small>합집합은 두 넓이를 더하고 겹친 부분을 한 번 뺍니다</small></div>
+    <div class="note"><b>숫자 예제</b> 상자 A = (0,0,4,4), 상자 B = (2,2,6,6). 넓이는 둘 다 4×4 = 16. 교집합은 x 가 2~4, y 가 2~4 이므로 2×2 = 4. 합집합 = 16 + 16 − 4 = 28. IoU = 4/28 ≈ 0.143. 보통 IoU ≥ 0.5 이면 맞힌 것(TP)으로 칩니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">정밀도·재현율과 AP 손계산</div>
+    <div class="formula">정밀도 = TP/(TP+FP), 재현율 = TP/(TP+FN)<small>정밀도는 낸 것 중 맞은 비율, 재현율은 있는 것 중 찾은 비율</small></div>
+    <p>정답 물체 3개가 있고, 점수 순 검출 5개의 결과가 TP(맞힘), FP(헛짚음), TP, FP, TP 라고 합시다. 위에서부터 차례로 쌓아 계산합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>순위</th><th>정밀도</th><th>재현율</th></tr>
+      <tr><td class="id">1 (TP)</td><td>1/1 = 1.00</td><td>1/3</td></tr>
+      <tr><td class="id">2 (FP)</td><td>1/2 = 0.50</td><td>1/3</td></tr>
+      <tr><td class="id">3 (TP)</td><td>2/3 = 0.67</td><td>2/3</td></tr>
+      <tr><td class="id">4 (FP)</td><td>2/4 = 0.50</td><td>2/3</td></tr>
+      <tr><td class="id">5 (TP)</td><td>3/5 = 0.60</td><td>3/3</td></tr>
+    </table></div>
+    <p>각 재현율 구간에는 "그 재현율 이상일 때의 최대 정밀도"를 씁니다. 그러면 구간 1/3 은 1.00, 다음 1/3 은 0.67, 마지막 1/3 은 0.60 입니다. AP = (1.00 + 0.667 + 0.60)/3 ≈ 0.756.</p>
+    <ul class="plain">
+      <li><b>AP</b>는 한 클래스의 PR(정밀도-재현율) 곡선 아래 넓이, <b>mAP</b>는 클래스 AP 의 평균입니다. AP 0.8, 0.6, 0.4 이면 mAP = 0.6.</li>
+      <li><b>mAP@0.5</b>는 IoU 0.5 기준이고, COCO(대표적인 검출 데이터셋) 방식 <b>mAP@[0.5:0.95]</b>는 IoU 0.50 부터 0.95 까지 0.05 간격 10 개 기준의 평균입니다. 그래서 위치 정확도에 훨씬 엄격합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b> 정밀도는 「내가 낸 검출 중 정답 비율」(분모 TP+FP), 재현율은 「실제 물체 중 찾은 비율」(분모 TP+FN)입니다. 신뢰도 임계값(검출을 인정하는 점수 기준)을 올리면 정밀도는 보통 오르고 재현율은 내립니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">NMS 절차 손추적</div>
+    <p>같은 보행자에 대한 상자 4개: A(0.9), B(0.8), C(0.7), D(0.6). IoU 는 A-B 0.7, A-C 0.1, A-D 0.05, C-D 0.6 이라 하고 임계값은 0.5 입니다.</p>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">점수 내림차순 정렬하고 최고점 선택</span></summary><div class="pbody"><p>A 를 결과에 넣고 목록에서 뺍니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">A 와 IoU 가 임계값 이상이면 제거</span></summary><div class="pbody"><p>B(0.7)는 제거, C(0.1)와 D(0.05)는 남습니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">남은 것 중 최고점을 선택하고 반복</span></summary><div class="pbody"><p>C 를 결과에 넣고 D 와 비교합니다. IoU 0.6 이상이므로 D 제거. 최종 결과는 A, C 입니다.</p></div></details>
+    <p>임계값이 낮으면 겹친 진짜 물체도 지워집니다(재현율 손실). 높으면 중복 상자가 남습니다(FP 증가). 이것은 보행자가 붐비는 장면의 대표 약점입니다. Soft-NMS 는 상자를 지우는 대신 점수를 깎아 이를 줄입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">앵커, 2단계 vs 1단계, 앵커 프리, DETR</div>
+    <p><span class="term">앵커(anchor)</span>는 미리 정해 둔 여러 크기·비율의 기준 상자입니다. 모델은 앵커를 얼마나 옮기고 늘릴지(오프셋)를 예측합니다. 예: 13×13 격자에 앵커 3개이면 한 규모에서 507 개 후보입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>2단계 (R-CNN 계열)</th><th>1단계 (YOLO·SSD)</th></tr>
+      <tr><td class="id">방식</td><td>후보 영역 제안 후 분류·보정</td><td>한 번에 상자와 클래스</td></tr>
+      <tr><td class="id">속도</td><td>상대적으로 느림</td><td>빠름, 실시간용</td></tr>
+      <tr><td class="id">정확도</td><td>작은 물체에 강한 경향</td><td>개선되어 격차 감소</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>R-CNN → Fast → Faster R-CNN</b>: Faster 는 RPN(Region Proposal Network)이 후보를 신경망으로 만듭니다.</li>
+      <li><b>YOLOv1 예</b>: 7×7 격자, 격자당 상자 2개, 클래스 20개이면 출력 7×7×(2×5+20) = 1470 개 값입니다.</li>
+      <li><b>앵커 프리</b>(앵커가 없는 방식. FCOS, CenterNet 등)는 중심점이나 경계까지의 거리를 직접 예측합니다. 그래서 앵커를 설계하는 부담이 줄어듭니다.</li>
+      <li><b>DETR</b>은 Transformer 의 물체 질의(object query, 물체를 찾는 슬롯) 여러 개가 직접 상자를 내놓습니다. 그리고 헝가리안 매칭(짝짓기 알고리즘)으로 정답과 짝을 짓습니다. NMS 가 필요 없는 것이 특징입니다.</li>
+      <li><b>YOLO 도 NMS 를 떼는 중</b>: YOLOv10(2024)부터 학습 때 정답과 일대일로 짝짓는 방법을 함께 써서 NMS 없이 상자를 냅니다. Ultralytics 의 YOLO26(2025년 9월 공개 발표)도 NMS 없는 출력을 기본으로 내세웁니다(2026-12 기준). 그래도 이 레슨의 NMS 손추적은 예전 모델과 다른 후처리를 이해하는 바탕입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>YOLO 의 실시간 검출</b>YOLO 논문은 기본 모델이 초당 45 프레임으로 실시간 검출을 한다고 보고했습니다. 핵심은 검출을 영역 제안과 분류 두 단계가 아닌 하나의 회귀 문제(숫자를 바로 예측하는 문제)로 바꾼 것입니다. 교훈: 정확도뿐 아니라 속도가 쓰임새를 정합니다. 차량처럼 응답 시간 한도가 있는 곳에서는 더 그렇습니다.<small class="src">출처: Redmon 등, You Only Look Once: Unified, Real-Time Object Detection, CVPR 2016</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">IoU, NMS, AP 를 함수로 직접 만들기</p>
+      <p class="pm">준비물: Python, NumPy · 약 15분</p>
+      <ol class="steps">
+        <li>IoU 함수를 만들어 레슨의 두 예제를 확인합니다.<pre class="code"><code>def iou(a, b):
+    x1, y1 = max(a[0], b[0]), max(a[1], b[1])
+    x2, y2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0, x2 - x1) * max(0, y2 - y1)
+    area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+    return inter / (area(a) + area(b) - inter)
+print(round(iou((0, 0, 4, 4), (2, 2, 6, 6)), 3))
+print(round(iou((0, 0, 10, 10), (5, 0, 15, 10)), 3))</code></pre><span class="out">예상 결과: 0.143<br>0.333</span></li>
+        <li>NMS 함수를 만들어 중복 상자 4개를 정리합니다.<pre class="code"><code>def nms(boxes, scores, thr):
+    order = sorted(range(len(boxes)),
+                   key=lambda i: -scores[i])
+    keep = []
+    while order:
+        i = order.pop(0)
+        keep.append(i)
+        order = [j for j in order
+                 if iou(boxes[i], boxes[j]) &lt; thr]
+    return keep
+boxes = [(0, 0, 10, 10), (1, 0, 11, 10),
+         (30, 30, 40, 40), (31, 30, 41, 40)]
+scores = [0.9, 0.8, 0.7, 0.6]
+print(nms(boxes, scores, 0.5))</code></pre><span class="out">예상 결과: [0, 2]</span></li>
+        <li>임계값을 0.9 로 올려 결과를 비교합니다.<pre class="code"><code>print(nms(boxes, scores, 0.9))</code></pre><span class="out">예상 결과: [0, 1, 2, 3]</span></li>
+        <li>TP, FP, TP, FP, TP 순서의 검출로 AP 를 계산합니다(정답 3개).<pre class="code"><code>import numpy as np
+hits = np.array([1, 0, 1, 0, 1])
+prec = np.cumsum(hits) / np.arange(1, 6)
+rec = np.cumsum(hits) / 3
+env = np.maximum.accumulate(prec[::-1])[::-1]
+ap, prev = 0.0, 0.0
+for r, p in zip(rec, env):
+    ap += (r - prev) * p
+    prev = r
+print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: [1.   0.5  0.67 0.5  0.6 ] 0.756</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> NMS 임계값을 0.5 에서 0.1 로 낮추고, 두 번째 쌍의 상자 위치를 서로 더 겹치게 바꿔 보세요. 남는 상자 수가 어떻게 바뀔까요?</p>
+      <details><summary>결과 확인</summary><p>두 쌍의 IoU 는 약 0.82 라서 임계값 0.5 에서는 쌍마다 하나만 남고, 0.9 에서는 4개 모두 남습니다. AP 는 레슨 손계산 0.756 과 같습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>P 는 Prediction, R 은 Real</b> 정밀도는 내가 낸 예측 중 맞은 비율, 재현율은 실제 정답 중 찾은 비율입니다.</p><p><b>NMS 는 뽑고, 지우고, 반복</b> 최고점 상자를 뽑고 IoU 가 임계값 이상인 상자를 지우는 일을 반복합니다.</p><p><b>낮은 임계값은 놓침, 높은 임계값은 중복</b> NMS 임계값 방향을 헷갈릴 때 씁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 이 NMS 결과가 맞을까?</p>
+      <p>동료가 내기를 겁니다. 「A(0,0,10,10)와 B(5,0,15,10)는 절반 넘게 겹치니까 NMS 임계값 0.5 에서 점수가 낮은 B 는 지워진다.」 점수는 A 0.9, B 0.8 입니다. 이 내기를 IoU 로 판정하고, 임계값이 0.3 이면 결과가 어떻게 바뀌는지 답하세요.</p>
+      <details><summary>힌트 1</summary><p>두 상자 모두 높이 0~10 으로 같습니다. x 가 겹치는 구간만 구하세요.</p></details>
+      <details><summary>힌트 2</summary><p>교집합 5×10, 각 넓이 100. 합집합 = 100+100−교집합.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>교집합 = 5×10 = 50, 합집합 = 100+100−50 = 150, IoU = 1/3 ≈ 0.333. 0.333 &lt; 0.5 이므로 임계값 0.5 에서 B 는 지워지지 않고 A, B 둘 다 남습니다. 동료가 내기에서 졌습니다. 임계값 0.3 이면 0.333 &gt; 0.3 이므로 B 가 지워져 A 만 남습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>IoU 의 정의로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="교집합을 두 넓이의 합으로 나누면 겹침이 아무리 커도 0.5 를 넘지 못합니다. 분모는 합집합이어야 합니다.">교집합 / (A 넓이 + B 넓이)</button>
+        <button class="opt" type="button" data-why="합집합 / 교집합 은 1 이상의 값이 나오는 거꾸로 된 식입니다. IoU 는 교집합이 분자입니다.">합집합 / 교집합</button>
+        <button class="opt" type="button" data-ok>교집합 / 합집합</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>이름 그대로 Intersection over Union 입니다. 완전히 겹치면 1, 안 겹치면 0. 기억 한 줄: 겹친 부분을 합친 전체로 나눈 것이 IoU 입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>정답 물체가 4개이고 검출 5개 중 TP 가 3개일 때 정밀도와 재현율은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>정밀도 0.6, 재현율 0.75</button>
+        <button class="opt" type="button" data-why="정밀도와 재현율을 서로 바꾼 답입니다. 정밀도는 TP/검출수 = 3/5, 재현율은 TP/정답수 = 3/4 입니다.">정밀도 0.75, 재현율 0.6</button>
+        <button class="opt" type="button" data-why="재현율 3/5 는 분모를 검출 수로 쓴 오류입니다. 재현율의 분모는 실제 정답 물체 수(TP+FN = 4)입니다.">정밀도 0.6, 재현율 0.6</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정밀도 = 3/5 = 0.6, 재현율 = 3/4 = 0.75. 정밀도 분모는 내가 낸 수, 재현율 분모는 정답 수라고 기억하세요. 기억 한 줄: 정밀도는 내가 낸 것 중, 재현율은 있는 것 중입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>보행자가 빽빽이 붙은 장면에서 NMS 임계값을 매우 낮게(0.1) 설정하면 생길 가능성이 큰 문제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="중복 상자가 늘어나는 것은 임계값이 높을 때의 문제입니다. 임계값이 낮으면 오히려 더 많이 지워집니다.">같은 사람에게 상자가 여러 개 남는다</button>
+        <button class="opt" type="button" data-ok>겹쳐 있는 서로 다른 사람의 상자까지 지워져 재현율이 떨어진다</button>
+        <button class="opt" type="button" data-why="NMS 는 학습이 아니라 추론 후처리입니다. 임계값을 바꿔도 학습 손실이 폭발하지 않습니다.">학습 손실이 발산한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>임계값이 낮을수록 조금만 겹쳐도 제거되므로, 붙어 선 진짜 다른 물체가 사라집니다. 낮으면 놓침, 높으면 중복이라고 기억하세요. 기억 한 줄: 임계값이 낮으면 놓치고 높으면 중복이 남습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>객체 검출 모델 설명으로 옳지 않은 것은? (AI 자격 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="Faster R-CNN 의 RPN 은 후보 영역을 제안하는 구조가 맞는 설명입니다. 옳은 보기라서 정답이 아닙니다.">Faster R-CNN 은 영역 제안 네트워크(RPN)를 사용하는 2단계 검출기이다</button>
+        <button class="opt" type="button" data-ok>YOLO 는 영역 제안 후 각 영역을 따로 분류하는 2단계 방식이다</button>
+        <button class="opt" type="button" data-why="mAP 는 클래스별 AP 를 평균한 값이 맞습니다. 옳은 설명이라 정답이 아닙니다.">mAP 는 클래스별 AP 의 평균이다</button>
+        <button class="opt" type="button" data-why="DETR 이 Transformer 와 이분 매칭으로 NMS 없이 상자를 내는 것은 맞는 설명입니다. 옳은 보기입니다.">DETR 은 이분 매칭을 사용해 NMS 없이 검출할 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>YOLO 는 한 번의 신경망 통과로 상자와 클래스를 모두 예측하는 1단계 검출기입니다. 영역 제안 후 분류하는 쪽은 R-CNN 계열입니다. 기억 한 줄: YOLO 는 한 번에, R-CNN 은 두 번에 찾습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AICE</span><span class="chip">Azure AI-901</span><span class="chip">Azure AI-103</span><span class="chip">Google ML Engineer</span></div>
+    <p>IoU 계산, 정밀도·재현율의 정의, mAP 의 뜻, 1단계와 2단계의 구분을 묻습니다. 개념 고르기나 간단한 계산 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>GIoU·DIoU·CIoU</b> 상자가 안 겹칠 때도 학습 신호(기울기)가 생기도록 IoU 손실을 바꾼 방법입니다.</li>
+      <li><b>FPN (Feature Pyramid Network)</b> 여러 해상도의 특징을 합쳐 작은 물체를 잘 찾는 구조입니다.</li>
+      <li><b>Focal Loss</b> 맞히기 쉬운 배경 샘플의 비중을 줄여서 클래스 불균형(한쪽 데이터만 많은 문제)을 다룹니다.</li>
+      <li><b>RT-DETR·열린 어휘 검출</b> RT-DETR 은 DETR 방식을 실시간 속도로 만든 모델입니다. Grounding DINO 같은 열린 어휘(open-vocabulary) 검출은 글로 쓴 이름만으로 처음 보는 물체를 찾습니다.</li>
+      <li><b>모델 라이선스</b> 공개 검출 모델도 사용 조건이 다릅니다. 제품에 넣기 전에 코드와 가중치의 라이선스(상업 이용, 소스 공개 의무)를 공식 저장소에서 확인하세요.</li>
+      <li><b>3D 검출</b> 자율주행에서는 상자에 깊이와 방향도 필요합니다. 레슨 8 에서 이어집니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>검출 다음에는 픽셀 단위 분할, Transformer 기반 ViT, 이미지와 글을 함께 다루는 CLIP 을 배웁니다. 다음은 레슨 3 입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

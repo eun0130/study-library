@@ -1,0 +1,261 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>HTTP 와 REST API 설계</h2>
+  <p class="hook">AI 모델을 부르는 일은 마법이 아니라 글자 몇 줄을 주고받는 일입니다. 그 글자의 모양을 알면 어떤 AI 서비스의 API 문서도 읽힙니다.</p>
+  <p class="note">먼저 읽기: <a href="devbase.html#l6">devbase.html#l6</a> 에서 파이썬으로 웹 API 를 부르는 쪽(클라이언트)을 배웠습니다. 여기서는 그 요청을 받아 주는 쪽(서버)이 어떤 약속을 지켜야 하는지 봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>모델을 노트북 안에서만 돌리면 나 혼자만 씁니다. 웹 앱, 모바일 앱, 다른 팀의 서버가 모델을 쓰려면 모두가 이해하는 <b>통신 약속</b>이 필요합니다. 그 약속이 HTTP(HyperText Transfer Protocol, 하이퍼텍스트 전송 규약)입니다.</p><p>약속을 대충 만들면 재시도할 때 같은 결제가 두 번 되거나, 오류가 났는데 "성공(200)"이라고 응답해 호출한 쪽이 영영 모르는 사고가 납니다. 이 레슨은 그 약속의 어휘를 정확히 익힙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>식당 주문서를 떠올려 보세요. 주문서에는 <b>무엇을 할지</b>(주문, 취소, 메뉴 보기), <b>대상</b>(어느 테이블, 어느 메뉴), <b>세부 요청</b>(맵기 조절)이 적힙니다. 주방은 결과와 함께 <b>처리 결과 코드</b>(조리 완료, 재료 없음, 주방 마비)를 돌려줍니다. HTTP 요청은 주문서, 응답은 영수증입니다. 비유의 한계: 식당은 대화가 이어지지만 HTTP 는 요청마다 새 주문서를 쓰는 것이 기본이라 서버가 지난 주문을 기억해 주지 않습니다(무상태).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">요청과 응답</span>. 요청은 <b>메서드(method)·경로(path)·헤더(header)·본문(body)</b>, 응답은 <b>상태 코드(status code)·헤더·본문</b>으로 이루어집니다.</li>
+      <li><span class="term">REST</span>(Representational State Transfer). 세상의 것을 <b>자원(resource)</b>으로 보고, 주소(URL)는 명사, 동작은 HTTP 메서드로 표현하는 설계 스타일입니다. 서버는 요청 사이의 상태를 기억하지 않습니다(stateless).</li>
+      <li><span class="term">멱등성(idempotent)</span>. 같은 요청을 여러 번 보내도 서버 상태가 한 번 보낸 것과 같은 성질입니다. 네트워크는 끊기므로 재시도가 안전한지가 설계의 핵심입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 학원 출석부가 있습니다. 철수가 3시에 "출석 체크"를 눌렀는데 화면이 멈춰 응답을 못 받았습니다. 그래서 한 번 더 누릅니다.</p>
+    <p>출석부가 "철수의 3시 출석 = 체크"라고 <b>칸을 정해 덮어쓰는</b> 방식이면 두 번 눌러도 칸은 1개, 값은 그대로입니다. 반대로 "출석 기록을 한 줄 <b>추가</b>"하는 방식이면 두 번 누르면 2줄이 됩니다. 앞의 것이 PUT 의 성질(멱등), 뒤의 것이 POST 의 성질(멱등 아님)입니다. 이것이 곧 <b>재시도 안전성</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1991 · HTTP/0.9</b>팀 버너스리가 문서 한 줄(GET) 요청만 있는 단순한 규약으로 웹을 시작했습니다. <em>그런데</em> 이미지를 보내거나 오류를 구분할 수 없었습니다.</li>
+      <li><b>1996~1999 · HTTP/1.0, 1.1</b>헤더, 상태 코드, 여러 메서드, 연결 재사용이 들어왔습니다(RFC 1945, RFC 2068, RFC 2616). <em>그런데</em> "이 규칙으로 앞으로의 웹 서비스를 어떻게 설계하나"라는 지침은 없었습니다.</li>
+      <li><b>2000 · 로이 필딩의 박사 논문</b>HTTP 설계에 참여한 필딩이 웹이 잘 퍼진 이유를 설명하며 REST 라는 아키텍처 스타일을 제안했습니다. <em>그런데</em> 요청마다 글자를 보내는 방식은 느렸습니다.</li>
+      <li><b>2015 · HTTP/2, 2022 · HTTP/3</b>한 연결에서 여러 요청을 동시에 보내고(RFC 7540, 뒤에 RFC 9113), HTTP/3(RFC 9114)는 TCP 대신 QUIC 위에서 돌아갑니다. 같은 2022년에 버전과 무관한 공통 의미 규칙이 RFC 9110 으로 정리되었습니다. <em>그런데</em> 규약을 아는 것과 이를 지키는 서버를 만드는 것은 다른 일입니다.</li>
+      <li><b>다음 레슨</b>파이썬으로 이 약속을 지키는 서버를 가장 빨리 만드는 도구, FastAPI 로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">요청과 응답 해부</div>
+    <pre class="code"><code>POST /v1/classify HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+Authorization: Bearer sk_demo_123
+Content-Length: 32
+
+{"text": "good day", "top_k": 3}</code></pre>
+    <ul class="plain">
+      <li><b>첫 줄</b> 메서드 + 경로 + 프로토콜 버전. <b>Host</b> 는 어느 서버인지, <b>Content-Type</b> 은 본문의 형식, <b>Authorization</b> 은 신원 증명입니다(레슨 4).</li>
+      <li><b>빈 줄</b> 이 헤더와 본문의 경계입니다. <b>Content-Length</b> 는 본문의 바이트 수입니다(글자 수가 아닙니다. 한글은 3바이트).</li>
+    </ul>
+    <pre class="code"><code>HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 30
+
+{"label": "pos", "score": 0.9}</code></pre>
+    <div class="note">위의 키 <b>sk_demo_123</b> 은 모양만 보여 주는 가짜 값입니다. 실제 키는 코드나 URL 에 적지 않습니다(레슨 4).</div>
+  </div>
+
+  <div class="blk"><div class="lab">메서드: 안전한가, 멱등한가</div>
+    <div class="tbl"><table>
+      <tr><th>메서드</th><th>안전 · 멱등</th><th>쓰임</th></tr>
+      <tr><td class="id">GET</td><td>안전 · 멱등</td><td>읽기. 상태를 바꾸면 안 됨</td></tr>
+      <tr><td class="id">POST</td><td>둘 다 아님</td><td>새로 만들기, 추론 실행</td></tr>
+      <tr><td class="id">PUT</td><td>멱등</td><td>통째로 교체(없으면 생성)</td></tr>
+      <tr><td class="id">PATCH</td><td>보장 없음</td><td>일부만 수정</td></tr>
+      <tr><td class="id">DELETE</td><td>멱등</td><td>삭제(두 번째는 404 일 수 있음)</td></tr>
+    </table></div>
+    <p>안전(safe)은 "서버 상태를 바꾸지 않는다", 멱등은 "여러 번 해도 결과 상태가 같다"입니다. 안전하면 항상 멱등이지만 반대는 아닙니다(DELETE). HEAD 와 OPTIONS 도 안전한 메서드로 분류됩니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>멱등성은 <b>응답</b>이 같다는 뜻이 아니라 <b>서버의 상태</b>가 같다는 뜻입니다. DELETE 를 두 번 보내면 첫 응답은 200 이고 둘째는 404 여도 멱등입니다. 또 AI 추론용 POST 는 상태를 바꾸지 않아도 관습적으로 POST 를 씁니다(본문이 크기 때문). 이때는 "논리적으로 안전하지만 프로토콜상 멱등 아님"이라 재시도 전략을 따로 정해야 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">상태 코드와 오류 응답</div>
+    <div class="tbl"><table>
+      <tr><th>코드</th><th>뜻과 쓰임</th></tr>
+      <tr><td class="id">200 / 201</td><td>성공 / 새 자원 생성됨(Location 헤더에 주소)</td></tr>
+      <tr><td class="id">202</td><td>접수만 함. 긴 추론 작업의 비동기 응답(레슨 5)</td></tr>
+      <tr><td class="id">204</td><td>성공, 본문 없음</td></tr>
+      <tr><td class="id">400 / 422</td><td>형식이 틀린 요청 / 형식은 맞지만 값이 규칙에 어긋남</td></tr>
+      <tr><td class="id">401 / 403</td><td>누구인지 모름(인증) / 누구인지 알지만 권한 없음(인가)</td></tr>
+      <tr><td class="id">404 / 409</td><td>자원 없음 / 현재 상태와 충돌(중복 등)</td></tr>
+      <tr><td class="id">429</td><td>요청이 너무 많음. Retry-After 로 대기 시간 안내(레슨 4)</td></tr>
+      <tr><td class="id">500 / 502 / 503 / 504</td><td>서버 내부 오류 / 잘못된 상류 응답 / 일시 과부하 / 상류 시간 초과</td></tr>
+    </table></div>
+    <p>앞자리가 그룹입니다. 2xx 성공, 4xx <b>호출한 쪽</b> 잘못, 5xx <b>서버</b> 잘못. 4xx 는 같은 요청을 다시 보내도 소용없고(408 시간 초과와 429 제외), 5xx 와 429 는 기다린 뒤 재시도 대상입니다. 단, 멱등이 아닌 POST 는 5xx 나 시간 초과 뒤에 "서버가 이미 처리했을 수도 있다"는 점이 문제입니다. 멱등 키 없이 자동 재시도하면 같은 작업이 두 번 실행될 수 있습니다.</p>
+    <p>오류 본문의 모양은 RFC 9457(Problem Details)이 표준 형식을 제안합니다. <span class="mono">type, title, status, detail</span> 같은 필드를 담은 JSON 입니다(media type 은 application/problem+json).</p>
+  </div>
+
+  <div class="blk"><div class="lab">REST 설계 규칙 6가지</div>
+    <ul class="plain">
+      <li><b>명사 복수형 경로</b> /v1/notes, /v1/notes/7. 동사는 메서드가 맡습니다(/getNote 같은 이름은 피함).</li>
+      <li><b>버전을 경로나 헤더에</b> /v1/ 처럼 두면 나중에 호환이 깨지는 변경을 /v2/ 로 낼 수 있습니다.</li>
+      <li><b>목록은 페이지로</b> ?limit=20&amp;cursor=abc. 한 번에 수만 건을 주지 않습니다.</li>
+      <li><b>오류에 상태 코드를 정직하게</b> 실패했는데 200 + {"ok": false} 로 감추면 모니터링과 재시도 로직이 모두 속습니다.</li>
+      <li><b>재시도 안전 장치</b> 생성 요청에 Idempotency-Key 헤더를 받는 방식이 널리 쓰입니다. IETF 에서는 아직 초안(draft-ietf-httpapi-idempotency-key-header) 단계입니다. 2026-12 확인 기준 최신은 09 판(2026-11-21)이며 RFC 가 아닙니다.</li>
+      <li><b>AI 특수 사정</b> 추론은 오래 걸립니다. 짧으면 동기 200, 길면 202 + 작업 주소(레슨 5), 토큰을 흘려 보낼 땐 스트리밍(레슨 3).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>401 과 403 을 바꿔 쓰기 쉽습니다. 이름은 401 Unauthorized 지만 뜻은 "인증이 안 됨(누군지 모름)"입니다. 로그인했는데 이 자원은 못 본다면 403 입니다. 또 400 과 422 는 FastAPI 에서 본문 검증 실패에 422 를 씁니다(레슨 2).</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>HTTP 의미 규칙이 한 문서로 합쳐진 2022년</b>IETF 는 2022년 6월 HTTP 의 공통 의미(메서드, 상태 코드, 헤더 등)를 RFC 9110 으로 정리하고, 캐시(RFC 9111)와 HTTP/1.1 메시지 형식(RFC 9112)을 분리해 발행했습니다. 이전의 RFC 7230~7235 시리즈와 RFC 2616 계열을 대체합니다. 교훈: 오래된 블로그가 인용하는 RFC 7231 같은 번호는 지금은 9110 으로 보는 것이 맞습니다.<small class="src">출처: IETF, RFC 9110 HTTP Semantics, 2022</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">표준 라이브러리만으로 REST 서버 만들고 멱등성 확인하기</p>
+      <p class="pm">준비물: 파이썬 3 (설치 불필요, 외부 라이브러리 없음) · 약 15분</p>
+      <ol class="steps">
+        <li>서버 뼈대와 응답 도우미를 씁니다. 응답은 항상 JSON 이고 Content-Length 를 붙입니다.
+<pre class="code"><code>import json, threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+NOTES = {}
+
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def reply(self, code, obj):
+        body = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+    def body(self):
+        n = int(self.headers.get("Content-Length", 0))
+        return json.loads(self.rfile.read(n))</code></pre></li>
+        <li>같은 클래스 안에 GET, POST, PUT 처리를 이어 붙입니다. POST 는 번호를 서버가 정하고, PUT 은 번호를 클라이언트가 정합니다.
+<pre class="code"><code>    def do_GET(self):
+        k = self.path.rsplit("/", 1)[-1]
+        if k in NOTES: self.reply(200, NOTES[k])
+        else: self.reply(404, {"error": "not found"})
+    def do_POST(self):
+        k = str(len(NOTES) + 1)
+        NOTES[k] = self.body()
+        self.reply(201, {"id": k})
+    def do_PUT(self):
+        k = self.path.rsplit("/", 1)[-1]
+        NOTES[k] = self.body()
+        self.reply(200, {"id": k})</code></pre></li>
+        <li>서버를 스레드로 띄우고, 상태 코드만 돌려주는 호출 도우미를 만듭니다. 포트 0 은 "비어 있는 포트를 알아서"라는 뜻입니다.
+<pre class="code"><code>srv = HTTPServer(("127.0.0.1", 0), H)
+t = threading.Thread(target=srv.serve_forever, daemon=True)
+t.start()
+base = f"http://127.0.0.1:{srv.server_port}"
+
+from urllib import request, error
+def call(method, path, obj=None):
+    data = json.dumps(obj).encode() if obj else None
+    req = request.Request(base + path, data, method=method)
+    try:
+        with request.urlopen(req) as r: return r.status
+    except error.HTTPError as e: return e.code</code></pre></li>
+        <li>같은 요청을 두 번씩 보내 봅니다.
+<pre class="code"><code>a = call("POST", "/notes", {"t": "a"})
+b = call("POST", "/notes", {"t": "a"})
+print(a, b, len(NOTES))
+c = call("PUT", "/notes/9", {"t": "b"})
+d = call("PUT", "/notes/9", {"t": "b"})
+print(c, d, len(NOTES))
+print(call("GET", "/notes/7"), call("DELETE", "/notes/1"))
+srv.shutdown()</code></pre>
+        <span class="out">예상 결과(실제 실행): 첫 줄 <code>201 201 2</code>, 둘째 줄 <code>200 200 3</code>, 셋째 줄 <code>404 501</code></span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 4단계의 POST 를 세 번으로 늘리면 <code>len(NOTES)</code> 는 얼마가 될까요? PUT 을 세 번으로 늘리면 달라질까요?</p>
+      <details><summary>결과 확인</summary><p>POST 는 한 번 보낼 때마다 새 번호가 생겨 첫 줄 끝 숫자가 3 이 됩니다. PUT /notes/9 는 몇 번을 보내도 9번 칸 하나만 덮어쓰므로 개수는 그대로입니다. 서버가 DELETE 를 만들지 않았으므로 501(구현 안 됨)이 나옵니다. 405(허용 안 되는 메서드)와 구분하세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">curl 로 응답 머리말(헤더) 읽기</p>
+      <p class="pm">휴대폰에는 터미널과 서버가 없어서 읽고 예측합니다 · PC 터미널에서 서버를 띄우고 curl 로 실행</p>
+      <p><b>예시 1</b> 없는 자원을 조회합니다. <code>-i</code> 는 응답 헤더까지 보여 달라는 옵션입니다.</p>
+      <pre class="code">curl -i http://localhost:8000/notes/7</pre>
+      <ol class="walk">
+        <li><code>curl</code> 터미널용 HTTP 클라이언트입니다. 메서드를 안 주면 GET 입니다.</li>
+        <li><code>-i</code> 본문만이 아니라 상태줄과 헤더도 함께 출력합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 첫 줄과 본문은 어떻게 나올까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">HTTP/1.1 404 Not Found
+content-type: application/json
+content-length: 22
+
+{"error": "not found"}</pre></div><p>해설: 첫 줄의 404 가 핵심입니다. 호출한 쪽은 본문을 해석하기 전에 상태 코드로 분기합니다. 헤더 이름 대소문자는 서버마다 다르지만 HTTP 에서는 구분하지 않습니다.</p></details>
+      <p><b>예시 2</b> 같은 자원에 POST 를 보냈는데 서버가 405 를 돌려주는 경우를 봅니다.</p>
+      <pre class="code">curl -i -X POST http://localhost:8000/health</pre>
+      <ol class="walk">
+        <li><code>-X POST</code> 메서드를 지정합니다.</li>
+        <li><code>/health</code> GET 만 만든 상태 확인 주소라고 가정합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 상태 코드와, 서버가 "대신 이 메서드는 된다"고 알려 주는 헤더는 무엇일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">HTTP/1.1 405 Method Not Allowed
+allow: GET</pre></div><p>해설: 405 는 경로는 있는데 그 메서드를 허용하지 않는다는 뜻이고 Allow 헤더로 가능한 메서드를 알려 줍니다. 경로 자체가 없을 때의 404 와 구분합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>안전 GET, 멱등 PUT/DELETE, 나머지는 조심</b> 두 번 눌러도 괜찮은 버튼과 아닌 버튼을 구분하는 습관입니다.</p><p><b>2 잘했다, 4 네가, 5 내가</b> 2xx 성공, 4xx 호출한 쪽 잘못, 5xx 서버 잘못. 401 은 신분증이 없는 것, 403 은 신분증은 있는데 출입 불가라고 그림으로 기억합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 수상한 API 설계</p>
+      <p>다음 설계에서 규칙에 어긋난 곳을 3개 찾으세요. (1) <span class="mono">GET /deleteNote?id=7</span> 로 삭제한다. (2) 이미지 생성이 실패했는데 <span class="mono">200 {"ok": false}</span> 로 응답한다. (3) 로그인은 했지만 남의 노트를 요청한 사용자에게 <span class="mono">401</span> 을 돌려준다.</p>
+      <details><summary>힌트 1</summary><p>GET 은 안전해야 합니다. 검색 엔진 크롤러가 링크를 따라가 GET 을 호출하면 어떻게 될까요?</p></details>
+      <details><summary>힌트 2</summary><p>(2)는 모니터링이 무엇을 보고 오류율을 계산하는지, (3)은 신원은 확인된 상태라는 점을 생각해 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 삭제는 상태를 바꾸므로 GET 이 아니라 <b>DELETE /notes/7</b> 이어야 합니다. 링크만 따라가도 데이터가 지워지는 사고가 납니다. (2) 실패는 상태 코드로 드러내야 합니다(입력 문제면 4xx, 서버 문제면 5xx). 200 으로 감추면 오류율 지표와 재시도 로직이 모두 정상으로 오인합니다. (3) 신원은 확인됐고 권한이 없는 것이므로 <b>403</b>(자원 존재를 숨기려면 404)이 맞습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>HTTP 상태 코드 404 가 뜻하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="서버 내부 오류는 500 번대입니다. 404 는 서버가 멀쩡히 응답했지만 그 주소의 자원이 없다는 뜻입니다.">서버 내부에서 오류가 났다</button>
+        <button class="opt" type="button" data-why="로그인 필요나 권한 문제는 401 과 403 입니다. 404 는 자원 자체가 없을 때 씁니다.">로그인이 필요하다</button>
+        <button class="opt" type="button" data-ok>요청한 자원을 찾을 수 없다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 4xx 는 호출한 쪽 문제이고 404 는 주소에 자원이 없다는 뜻입니다. 기억: 404 = 길을 잃음.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>같은 요청을 여러 번 보내도 서버 상태가 한 번 보낸 것과 같은 메서드로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>PUT</button>
+        <button class="opt" type="button" data-why="POST 는 보낼 때마다 새 자원이 생길 수 있어 멱등이 아닙니다. 그래서 재시도에 Idempotency-Key 같은 장치를 씁니다.">POST</button>
+        <button class="opt" type="button" data-why="PATCH 는 일부 수정이라 '숫자에 1 더하기' 같은 동작이면 반복할 때마다 결과가 달라져 멱등이 보장되지 않습니다.">PATCH</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>PUT 은 통째로 교체하므로 몇 번 해도 같은 상태가 됩니다. DELETE 와 GET 도 멱등입니다. 외우기: 덮어쓰기는 멱등, 추가하기는 멱등 아님.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>모델 추론이 평균 40초 걸립니다. 클라이언트가 연결을 오래 붙잡게 하고 싶지 않을 때 요청 접수에 적합한 응답은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="200 은 처리가 끝났다는 뜻입니다. 아직 끝나지 않았는데 200 을 주면 빈 결과를 성공으로 오해합니다.">200 OK 로 빈 본문을 즉시 응답</button>
+        <button class="opt" type="button" data-why="504 는 상류 서버가 제때 응답하지 못했다는 오류입니다. 정상 접수를 오류로 알리면 클라이언트가 불필요하게 재시도합니다.">504 Gateway Timeout 으로 응답</button>
+        <button class="opt" type="button" data-ok>202 Accepted 와 작업 조회 주소를 응답</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>202 는 접수했지만 처리는 아직이라는 뜻이라 긴 작업에 맞습니다. 응답에 작업 조회 주소를 담아 클라이언트가 나중에 결과를 가져가게 합니다(레슨 5).</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>REST API 설계 원칙에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>동작을 URL 에 동사로 적는 것이 권장된다(예: /getUser)</button>
+        <button class="opt" type="button" data-why="자원을 URL 로 식별하는 것이 REST 의 기본이라 이 설명은 옳습니다.">자원은 URL 로 식별하고 동작은 HTTP 메서드로 표현한다</button>
+        <button class="opt" type="button" data-why="REST 에서 서버는 요청 사이의 클라이언트 상태를 저장하지 않는 무상태가 원칙이라 이 설명은 옳습니다.">서버는 요청 사이의 클라이언트 상태를 저장하지 않는 무상태로 설계한다</button>
+        <button class="opt" type="button" data-why="오류를 상태 코드로 구분하는 것은 REST 의 권장 사항이라 이 설명은 옳습니다.">성공과 실패를 HTTP 상태 코드로 구분한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>REST 에서는 URL 이 명사(자원)이고 동사는 메서드가 맡으므로 /getUser 대신 GET /users/1 처럼 씁니다. 시험에서는 "무상태, 자원 중심 URL, 메서드로 동작 표현" 세 키워드를 기억하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span></div>
+    <p>정보처리기사는 REST 의 특징과 HTTP 메서드의 역할을 묻는 형태가 많습니다. 클라우드 ML 시험은 엔드포인트를 호출하는 흐름이나 오류 코드 해석 문제에서 이 어휘가 쓰입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>OpenAPI</b> API 를 기계가 읽는 명세로 적는 표준입니다. 다음 레슨에서 FastAPI 가 자동으로 만들어 줍니다.</li>
+      <li><b>캐싱과 ETag</b> GET 응답을 재사용하는 규칙(RFC 9111)입니다. 임베딩 API 처럼 같은 입력이 반복되면 큰 절약입니다.</li>
+      <li><b>CORS</b> 브라우저가 다른 도메인의 API 를 부를 때 서버가 허용 여부를 알려 주는 규칙입니다.</li>
+      <li><b>gRPC</b> 이진 형식과 HTTP/2 를 쓰는 호출 방식입니다. 모델 서버 사이의 내부 통신에 자주 보입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이 약속을 지키는 서버를 직접 만들 차례입니다. <a href="#l2">레슨 2 FastAPI 첫 서버</a>에서 요청 검증과 자동 문서까지 한 번에 얻습니다. 이후 책 전체의 로드맵은 <a href="roadmap.html">roadmap.html</a> 에서 볼 수 있습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

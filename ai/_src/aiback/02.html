@@ -1,0 +1,232 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>FastAPI 첫 서버와 Pydantic 검증</h2>
+  <p class="hook">변수에 <span class="mono">int</span> 라고 적었을 뿐인데 검증도, 오류 메시지도, 설명서 웹페이지도 저절로 생깁니다. 그래서 오늘날 AI 서비스 서버의 기본 선택지가 되었습니다.</p>
+  <p class="note">먼저 읽기: <a href="python.html#l3">python.html#l3</a> 에서 클래스와 예외를, <a href="#l1">레슨 1</a> 에서 메서드와 상태 코드를 배웠습니다. 여기서는 그 약속을 코드 몇 줄로 지키는 방법입니다. 버전 확인: 이 레슨의 코드는 FastAPI 0.135.3 + Pydantic 2.12.5 와, 2026-12 최신인 FastAPI 0.168.0 + Pydantic 2.14.4 두 조합에서 돌려 같은 출력을 확인했습니다. 최신 조합에서는 TestClient 를 쓸 때 httpx 대신 httpx2 설치를 권하는 경고가 한 줄 뜨지만 결과는 같습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>모델 서버에는 이상한 입력이 끊임없이 들어옵니다. 빈 문자열, 너무 긴 글, 숫자 자리에 들어온 "abc". 이를 모델에 그대로 넣으면 서버가 죽거나 엉뚱한 결과를 냅니다. 입력을 <b>문 앞에서 검사</b>하고, 결과의 모양도 <b>약속된 틀</b>로만 내보내야 합니다.</p><p>레슨 1 의 서버는 이 모든 것을 손으로 짰습니다. FastAPI 는 타입 힌트(변수가 어떤 종류인지 적는 표기)를 읽어 이를 자동화합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>우체국 접수 창구입니다. 창구 직원은 소포 상자(요청)가 규격 안에 들어오는지 보고, 규격 밖이면 "무엇이 왜 안 되는지" 적어서 돌려보냅니다. 통과한 소포만 안쪽 작업자(모델)에게 가고, 나갈 때는 송장(응답 모델)에 적힌 항목만 내보냅니다. 비유의 한계: 실제 창구는 사람이 판단하지만 Pydantic 은 규칙으로만 검사하므로 "내용이 말이 되는가"는 못 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">경로 연산(path operation)</span>. <span class="mono">@app.post("/classify")</span> 처럼 "이 메서드와 이 주소로 오면 이 함수를 실행"을 연결하는 데코레이터(함수 위에 붙이는 표시)입니다.</li>
+      <li><span class="term">Pydantic 모델</span>. <span class="mono">BaseModel</span> 을 상속한 클래스에 필드와 제약을 적으면 들어오는 JSON 의 검증과 타입 변환, 나가는 JSON 의 직렬화(파이썬 값을 JSON 으로 바꾸기)가 자동입니다.</li>
+      <li><span class="term">자동 문서(OpenAPI)</span>. FastAPI 는 코드에서 OpenAPI 명세(/openapi.json)를 만들고, 그 위에 <span class="mono">/docs</span>(Swagger UI)와 <span class="mono">/redoc</span> 페이지를 제공합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 감정 분류 API 가 <span class="mono">text</span>(1~20자)와 <span class="mono">top_k</span>(1~10, 기본 3)를 받습니다. 세 사람이 요청을 보냅니다.</p>
+    <p>철수는 <span class="mono">{"text": "good day"}</span> 를 보냈습니다. 통과하고 top_k 는 기본값 3 이 채워집니다. 영희는 <span class="mono">{"text": ""}</span> 를 보냈습니다. 1자 미만이라 입구에서 막힙니다. 민수는 <span class="mono">{"text": "a", "top_k": "abc"}</span> 를 보냈습니다. "abc" 는 정수가 아니라 막힙니다.</p>
+    <p>막힌 두 사람에게는 "어느 필드가 왜"가 담긴 422 응답이 갑니다. 이것이 곧 <b>입력 검증</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2010 · Flask</b>아르민 로나허가 작은 핵심에 필요한 것만 붙이는 웹 프레임워크를 냈습니다. <em>그런데</em> 입력 검증과 문서는 개발자가 직접 붙여야 했습니다.</li>
+      <li><b>2017 · Pydantic</b>사무엘 콜빈이 타입 힌트로 데이터를 검증하는 라이브러리를 만들었습니다. <em>그런데</em> 이를 웹 서버와 이어 주는 틀이 따로 필요했습니다.</li>
+      <li><b>2018 · FastAPI</b>세바스티안 라미레스가 Starlette(비동기 웹 도구)와 Pydantic 을 엮어 발표했습니다. 타입 힌트 하나로 검증과 문서가 함께 나옵니다. <em>그런데</em> Pydantic 의 속도가 병목이 되는 곳이 있었습니다.</li>
+      <li><b>2023 · Pydantic v2</b>핵심을 러스트(Rust, 빠른 시스템 언어)로 다시 써서 검증이 훨씬 빨라졌고 API 도 일부 바뀌었습니다. <em>그런데</em> LLM 은 답을 한 번에 주지 않고 조금씩 흘립니다.</li>
+      <li><b>다음 레슨</b>그 흘리는 응답, 스트리밍을 FastAPI 로 구현합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">FastAPI 와 Flask 비교</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>Flask</th><th>FastAPI</th></tr>
+      <tr><td class="id">입력 검증</td><td>직접 작성</td><td>Pydantic 자동</td></tr>
+      <tr><td class="id">API 문서</td><td>확장으로 추가</td><td>기본 제공</td></tr>
+      <tr><td class="id">서버 규격</td><td>WSGI</td><td>ASGI</td></tr>
+      <tr><td class="id">비동기</td><td>제한적 지원</td><td>기본 지원</td></tr>
+      <tr><td class="id">잘 맞는 곳</td><td>HTML 화면, 작은 도구</td><td>JSON API, 모델 서버</td></tr>
+    </table></div>
+    <p>WSGI(Web Server Gateway Interface)는 요청 하나에 스레드 하나가 매달리는 전통 규격이고, ASGI(Asynchronous Server Gateway Interface)는 비동기와 WebSocket, 스트리밍까지 다루는 후속 규격입니다. 같은 일을 하는 Flask 코드는 이렇게 생깁니다.</p>
+    <pre class="code"><code>@app.post("/classify")
+def classify():
+    data = request.get_json()
+    if not data or not data.get("text"):
+        return jsonify(error="text required"), 400
+    return jsonify(label="pos")</code></pre>
+    <p>검증이 <span class="mono">if</span> 문으로 들어가 있습니다. 필드가 20개가 되면 이 검사가 20줄이 됩니다. 반대로 Flask 가 더 나은 때도 있습니다. 서버에서 HTML 화면을 그리거나, 아주 작은 도구를 한 파일로 끝낼 때입니다. 둘 다 JSON API 를 만들 수 있고 선택은 취향이 아니라 검증·문서·비동기 요구에 달려 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">Pydantic 검증 읽기</div>
+    <ul class="plain">
+      <li><b>타입 변환</b> 기본 모드에서는 <span class="mono">"3"</span> 같은 문자열이 정수 필드에 들어오면 3 으로 바꿔 줍니다(엄격 모드를 켜면 거부). 모델에 "abc" 가 오면 변환 실패로 422.</li>
+      <li><b>Field 제약</b> <span class="mono">min_length, max_length, ge(이상), le(이하), gt, lt, pattern</span>.</li>
+      <li><b>422 응답 구조</b> <span class="mono">{"detail": [{"loc": ["body","text"], "msg": "...", "type": "string_too_short"}]}</span>. <span class="mono">loc</span> 이 위치(본문, 쿼리, 경로, 헤더), <span class="mono">type</span> 이 기계가 읽는 오류 이름입니다. 메시지 문구는 버전에 따라 다를 수 있어 <span class="mono">type</span> 으로 분기하는 편이 안전합니다.</li>
+      <li><b>response_model</b> 응답을 이 모델의 필드로만 걸러서 내보냅니다. 함수가 실수로 <span class="mono">password</span> 를 담아 돌려줘도 모델에 없으면 나가지 않습니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>필수 헤더(예: API 키)가 아예 없으면 FastAPI 는 401 이 아니라 <b>422</b> 를 돌려줍니다(헤더 누락도 입력 검증 실패이기 때문). 401 로 응답하고 싶다면 헤더를 선택값으로 받고 직접 확인해 예외를 던지는 식으로 만듭니다. 또 FastAPI 는 JSON 문법이 깨진 본문(type 이 json_invalid)도 422 로 응답합니다. 레슨 1 의 일반 규칙(400)과 달리 이 프레임워크의 관례를 따로 외워 두세요. 하나 더, 본문은 멀쩡한 JSON 인데 <span class="mono">Content-Type: application/json</span> 헤더를 빼먹거나 text/plain 으로 보내도 422 입니다(type 이 model_attributes_type, 0.135 와 0.168 에서 실행 확인). curl 로 시험할 때 가장 자주 만나는 422 가 이것입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">def 와 async def, 모델은 한 번만 로드</div>
+    <p>모델 서버에서 가장 흔한 실수는 <b>async def 안에서 오래 걸리는 동기 함수</b>(모델 추론 등)를 부르는 것입니다. async def 는 서버의 이벤트 루프(일을 번갈아 처리하는 한 줄기)에서 직접 돌므로, 안에서 막히면 서버 전체가 멈춥니다. 일반 <span class="mono">def</span> 로 쓰면 FastAPI 가 스레드 풀(기본 40개)에 넘겨 다른 요청을 계속 받습니다. 이미 async def 로 짠 함수 안에서 막는 호출을 써야 한다면 <span class="mono">await run_in_threadpool(함수, 인자)</span> 로 감싸 스레드로 보냅니다.</p>
+    <div class="formula">async def + 막히는 호출 0.2초 × 요청 10개 = 순서대로 2.0초<small>def 로 쓰고 스레드 4개가 나눠 받으면 약 3묶음, 0.6초 안팎(단순 계산, 모델이 CPU/GPU 를 나눠 쓰면 더 걸림)</small></div>
+    <p>모델은 요청마다 읽지 말고 서버가 켜질 때 한 번 올립니다. FastAPI 의 <span class="mono">lifespan</span> 이 그 자리입니다(예전에는 on_startup 이벤트).</p>
+    <pre class="code"><code>@asynccontextmanager
+async def lifespan(app):
+    MODEL["w"] = 2.0       # 시작 때 한 번 로드
+    yield
+    MODEL.clear()          # 종료 때 정리
+
+app = FastAPI(lifespan=lifespan)
+
+@app.get("/predict")
+def predict(x: float):
+    return {"y": MODEL["w"] * x}</code></pre>
+    <p>인증 같은 공통 검사는 <span class="mono">Depends</span>(의존성 주입)로 함수 밖에 두고 여러 경로에 붙입니다. <span class="mono">TestClient(app)</span> 를 <span class="mono">with</span> 로 쓰면 lifespan 도 함께 실행됩니다(실제로 돌려 <span class="mono">{'y': 6.0}</span> 확인).</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Swagger 에서 OpenAPI 로</b>API 를 기계가 읽는 형식으로 적는 Swagger 명세는 2015년 SmartBear 가 리눅스 재단 산하 OpenAPI Initiative 에 기증하면서 OpenAPI 라는 이름의 개방 표준이 되었습니다. 이후 3.0 이 2017년에 나왔고, 그 덕분에 FastAPI 처럼 코드에서 명세를 만들고 그 명세로 문서 화면과 클라이언트 코드를 자동 생성하는 도구들이 같은 형식을 공유합니다. 교훈: 문서가 코드와 따로 놀지 않게 하는 가장 쉬운 방법은 문서를 코드에서 만드는 것입니다.<small class="src">출처: OpenAPI Initiative(openapis.org), 연혁 문서, 2015~2017</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">분류 API 만들고 검증 오류 읽기</p>
+      <p class="pm">준비물: <code>pip install fastapi httpx</code> (서버 실행기는 필요 없음, TestClient 로 서버 안에서 직접 호출) · 약 15분</p>
+      <ol class="steps">
+        <li>요청과 응답 모델, 경로 하나를 만듭니다. 함수는 일부러 응답 모델에 없는 <code>secret</code> 도 돌려줍니다.
+<pre class="code"><code>from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+
+class Req(BaseModel):
+    text: str = Field(min_length=1, max_length=20)
+    top_k: int = Field(default=3, ge=1, le=10)
+
+class Res(BaseModel):
+    label: str
+    score: float
+
+@app.post("/classify", response_model=Res)
+def classify(req: Req):
+    label = "pos" if "good" in req.text else "neg"
+    return {"label": label, "score": 0.9, "secret": "x"}</code></pre></li>
+        <li>정상 요청을 보냅니다.
+<pre class="code"><code>c = TestClient(app)
+r = c.post("/classify", json={"text": "good day"})
+print(r.status_code, r.json())</code></pre>
+        <span class="out">예상 결과(실제 실행): <code>200 {'label': 'pos', 'score': 0.9}</code>. secret 이 걸러졌습니다.</span></li>
+        <li>규칙에 어긋난 요청을 보내고 오류 위치와 종류를 읽습니다.
+<pre class="code"><code>r = c.post("/classify", json={"text": "", "top_k": 99})
+print(r.status_code)
+for e in r.json()["detail"]:
+    print(e["loc"], e["type"])</code></pre>
+        <span class="out">예상 결과(실제 실행): <code>422</code> 다음 줄에 <code>['body', 'text'] string_too_short</code>, <code>['body', 'top_k'] less_than_equal</code></span></li>
+        <li>타입이 틀린 요청과, 자동 생성된 문서 주소를 확인합니다.
+<pre class="code"><code>r = c.post("/classify", json={"text": "a", "top_k": "abc"})
+print(r.json()["detail"][0]["msg"])
+print(sorted(c.get("/openapi.json").json()["paths"]))
+print(c.get("/docs").status_code)</code></pre>
+        <span class="out">예상 결과(실제 실행, Pydantic 2.12): <code>Input should be a valid integer, unable to parse string as an integer</code> 다음 <code>['/classify']</code>, <code>200</code>. 메시지 문구는 버전에 따라 다를 수 있습니다.</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>Res</code> 에 <code>secret: str</code> 필드를 추가하고 2단계를 다시 실행하면 출력이 어떻게 바뀔까요? 또 <code>top_k</code> 를 문자열 <code>"5"</code> 로 보내면?</p>
+      <details><summary>결과 확인</summary><p>Res 에 secret 을 넣으면 응답에 <code>'secret': 'x'</code> 가 포함됩니다. response_model 이 허용한 필드만 내보내기 때문입니다. "5" 는 기본 모드에서 정수 5 로 변환되어 통과합니다. 변환을 막으려면 Pydantic 의 strict 설정을 씁니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">uvicorn 로 서버를 띄우고 /docs 열어 보기, 막힌 서버 읽기</p>
+      <p class="pm">휴대폰에서는 서버 프로세스를 띄울 수 없어 읽고 예측합니다 · PC 에서 <code>pip install fastapi uvicorn</code> 후 <code>uvicorn main:app --reload</code></p>
+      <p><b>예시 1</b> 위 코드를 main.py 로 저장해 uvicorn 으로 띄운 뒤 요청 두 개를 보냅니다.</p>
+      <pre class="code">uvicorn main:app --port 8000
+# 브라우저로 /docs 열기, 정상 1회, text 비움 1회</pre>
+      <ol class="walk">
+        <li><code>main:app</code> main.py 파일 안의 app 객체를 서버에 올립니다.</li>
+        <li><code>--reload</code> 파일을 저장하면 자동 재시작합니다(개발용, 운영에서는 끕니다).</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 서버 로그의 마지막 두 줄에는 어떤 상태 코드가 찍힐까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">127.0.0.1 - "POST /classify HTTP/1.1" 200 OK
+127.0.0.1 - "POST /classify HTTP/1.1" 422 Unprocessable Entity</pre></div><p>해설: 접속 로그가 곧 상태 코드 기록입니다. 422 가 갑자기 늘면 클라이언트가 규칙을 어기기 시작한 것이고, 500 이 늘면 서버 쪽 문제입니다.</p></details>
+      <p><b>예시 2</b> 아래 함수를 서버에 올리고 터미널 3개에서 동시에 호출합니다. 막는 호출 <code>time.sleep(1)</code> 이 모델 추론을 흉내 냅니다.</p>
+      <pre class="code">@app.get("/slow")
+async def slow():
+    time.sleep(1)
+    return {"ok": True}</pre>
+      <ol class="walk">
+        <li><code>async def</code> 이벤트 루프 위에서 직접 실행됩니다.</li>
+        <li><code>time.sleep(1)</code> 기다리는 동안 루프 전체가 멈추는 막는 호출입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 3개 요청이 모두 끝나기까지 약 몇 초일까요? <code>async def</code> 를 <code>def</code> 로 바꾸면 어떻게 될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">async def: 약 3초 (1초, 2초, 3초에 차례로 응답)
+def      : 약 1초 (스레드 풀에서 동시에 처리)</pre></div><p>해설: async def 안의 막는 호출은 루프를 점유하므로 요청이 줄을 섭니다. def 는 스레드 풀로 가서 병렬입니다. 대신 async def 안에서 <code>await asyncio.sleep(1)</code> 처럼 양보하는 호출을 쓰면 역시 약 1초입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>타입 한 줄이 세 가지</b> 타입 힌트 한 줄이 검증, 변환, 문서를 한꺼번에 만듭니다.</p><p><b>막으면 def, 양보하면 async</b> 모델 추론처럼 막는 일은 def 로, await 로 양보할 수 있는 입출력은 async def 로.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 이 요청은 몇 번 코드가 나올까?</p>
+      <p>레슨의 <span class="mono">/classify</span> 에 다음 요청을 보냅니다. 상태 코드를 먼저 내기해 보세요. (가) <span class="mono">{"text": "x", "top_k": 10}</span> (나) <span class="mono">{"top_k": 3}</span> (다) 본문 없이 보냄 (라) <span class="mono">{"text": "x", "extra": 1}</span></p>
+      <details><summary>힌트 1</summary><p>필수 필드는 text 하나입니다. top_k 는 1 이상 10 이하입니다.</p></details>
+      <details><summary>힌트 2</summary><p>Pydantic 은 기본적으로 모르는 필드(extra)를 무시합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) <b>200</b>: top_k 10 은 le=10 이라 경계값 허용. (나) <b>422</b>: 필수 필드 text 누락. (다) <b>422</b>: 본문 자체가 없어 text 누락(위치는 body). (라) <b>200</b>: 기본 설정에서 모르는 필드는 버려지고 통과. 엄격하게 막으려면 모델에 <code>extra="forbid"</code> 를 설정해 422 로 바꿀 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>FastAPI 가 /docs 에서 보여 주는 자동 문서의 바탕이 되는 명세 형식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>OpenAPI</button>
+        <button class="opt" type="button" data-why="Dockerfile 은 컨테이너 이미지를 만드는 설명서입니다(레슨 6). API 문서 형식이 아닙니다.">Dockerfile</button>
+        <button class="opt" type="button" data-why="JWT 는 인증 토큰 형식입니다(레슨 4). API 의 구조를 적는 명세와는 다릅니다.">JWT</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>FastAPI 는 코드에서 OpenAPI 명세(/openapi.json)를 만들고 Swagger UI 와 ReDoc 이 그것을 그려 줍니다. 기억: 문서는 코드가 만든다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>요청 본문의 text 필드가 필수인데 빠졌을 때 FastAPI 의 기본 응답 코드는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="404 는 주소의 자원이 없을 때입니다. 주소는 맞고 본문 내용이 규칙에 어긋난 경우입니다.">404 Not Found</button>
+        <button class="opt" type="button" data-why="500 은 서버 코드가 예외로 죽었을 때입니다. 검증 실패는 함수가 실행되기 전에 걸러져 호출한 쪽 잘못으로 처리됩니다.">500 Internal Server Error</button>
+        <button class="opt" type="button" data-ok>422 Unprocessable Entity</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>Pydantic 검증 실패는 422 이고 detail 에 위치(loc)와 종류(type)가 담깁니다. 함수 본문은 실행되지도 않습니다. 기억: 형식은 맞는데 값이 안 맞으면 422.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>모델 추론(동기 함수, 0.5초)을 호출하는 엔드포인트를 만들었더니 동시 요청이 줄을 섭니다. 가장 적절한 수정은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="요청 수를 줄이는 것은 해결이 아닙니다. 막는 호출이 이벤트 루프를 점유하는 구조 자체가 문제입니다.">클라이언트에게 요청을 천천히 보내라고 안내한다</button>
+        <button class="opt" type="button" data-ok>async def 를 def 로 바꿔 스레드 풀에서 돌게 한다</button>
+        <button class="opt" type="button" data-why="response_model 은 응답 필드를 거르는 기능입니다. 처리 방식이나 속도와는 관계가 없습니다.">response_model 을 추가한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>async def 안의 막는 호출은 이벤트 루프를 멈추지만 def 는 스레드 풀에서 실행되어 다른 요청을 받습니다. 모델 자체가 GPU 를 독점하는 한계는 남으므로 큰 부하는 레슨 5 의 큐와 레슨 7 의 복제로 풉니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 FastAPI 와 Pydantic 에 대한 설명으로 옳지 않은 것은? (AWS ML Engineer 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="타입 힌트로 검증과 문서를 만드는 것이 FastAPI 의 핵심이라 옳은 설명입니다.">타입 힌트로 요청을 검증하고 문서를 자동 생성한다</button>
+        <button class="opt" type="button" data-why="Field 의 ge, le, min_length 로 값의 범위를 선언하는 것은 Pydantic 의 기본 기능이라 옳은 설명입니다.">필드 제약(ge, le, min_length)으로 값의 범위를 선언할 수 있다</button>
+        <button class="opt" type="button" data-why="ASGI 서버에서 동작해 비동기와 스트리밍을 지원하는 것은 맞는 설명입니다.">ASGI 규격 위에서 비동기 처리를 지원한다</button>
+        <button class="opt" type="button" data-ok>response_model 을 지정하면 함수가 돌려준 모든 필드가 그대로 응답에 포함된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>response_model 은 응답을 그 모델의 필드로만 걸러서 내보냅니다. 그래서 실수로 비밀 필드를 돌려줘도 나가지 않습니다. 시험에서는 이 걸러 주는 성질과 422 검증 오류를 짝으로 기억하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS ML Engineer</span><span class="chip">Azure AI Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">정보처리기사</span></div>
+    <p>클라우드 시험은 모델 엔드포인트의 입력·출력 형식과 상태 코드를 묻는 식으로 나옵니다. 정보처리기사는 REST 와 JSON, 인터페이스 설계 문항과 닿아 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>APIRouter</b> 경로를 파일별로 나누어 큰 서버를 구성하는 방법입니다.</li>
+      <li><b>pydantic-settings</b> 환경 변수에서 설정과 비밀을 읽는 표준 방식입니다(레슨 4 와 연결).</li>
+      <li><b>미들웨어와 예외 처리기</b> 모든 요청의 로그, 시간 측정, 오류 형식 통일에 쓰입니다.</li>
+      <li><b>테스트 작성</b> TestClient 와 pytest 로 API 를 자동 검증합니다(레슨 10).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>서버가 한 번에 답하는 방법을 익혔습니다. LLM 은 글자를 조금씩 흘리므로 <a href="#l3">레슨 3 스트리밍 응답</a>에서 연결을 열어 둔 채 보내는 방법을 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

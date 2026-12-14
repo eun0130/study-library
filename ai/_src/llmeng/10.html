@@ -1,0 +1,234 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>생성형 미디어 엔지니어링</h2>
+  <p class="hook">그림을 그리는 AI 는 빈 화면에 붓질을 더하는 것이 아니라, 모래알 같은 노이즈에서 노이즈를 조금씩 걷어내며 그림을 꺼내 옵니다. 그러려면 먼저 그림에 노이즈를 입히는 법을 정확히 알아야 합니다.</p>
+
+  <p class="note">먼저 읽기: <a href="dl.html#l9">dl.html#l9</a> 에서 GAN, VAE, 확산 모델의 기본 아이디어를, <a href="apps.html#l3">apps.html#l3</a> 에서 CLIP 이 글과 이미지를 같은 공간에 놓는다는 것을 배웠습니다. 여기서는 확산의 식을 손으로 계산하고, 오디오와 비디오와 비전 언어 모델(VLM)의 엔지니어링 포인트(토큰 수, 비용, 평가)를 다룹니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>이미지, 음성, 영상 생성 모델은 텍스트 LLM 과 다른 비용 구조를 가집니다. 한 장을 만드는 데 수십 번 모델을 반복 호출하고, 영상은 토큰 수가 폭발합니다. 원리를 알아야 단계 수, 해상도, 길이 같은 설정이 비용과 품질을 어떻게 바꾸는지 판단할 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>흐려진 사진을 복원하는 연습을 떠올리세요. 먼저 사진에 안개를 조금씩 덮어 완전히 하얗게 만드는 과정을 많이 보여 주고(순방향), 각 단계에서 「어떤 안개가 끼었는지」를 맞히는 법을 익힙니다. 생성할 때는 순수한 안개에서 시작해 안개를 한 겹씩 걷어 냅니다(역방향). 한계: 실제 모델은 안개의 종류를 알아맞히는 신경망이고, 한 번에 다 걷지 않고 여러 단계로 나눠 걷습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">확산(diffusion)</span>. 순방향은 x_t = √ᾱ_t · x_0 + √(1−ᾱ_t) · ε 로 노이즈를 섞고, 학습은 섞인 ε 를 맞히는 문제로 만듭니다. 생성은 노이즈에서 시작해 ε 예측을 이용해 노이즈를 반복해 제거합니다.</li>
+      <li><span class="term">잠재 확산(latent diffusion)</span> 과 <span class="term">가이던스(guidance)</span>. 이미지를 작은 잠재 공간으로 압축한 뒤 거기서 확산하면 계산이 크게 줄고, 텍스트 조건은 어텐션으로 넣고 가이던스 스케일로 조건 충실도를 조절합니다.</li>
+      <li><span class="term">멀티모달 토큰 비용</span>. 이미지, 소리, 영상은 모두 토큰이나 패치로 바뀌어 모델에 들어가고, 그 수가 곧 계산량과 컨텍스트 사용량입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 값이 [1, −1, 0.5] 인 아주 작은 「그림」에 섞을 노이즈가 [ε1, ε2, ε3] 라고 합시다. ᾱ = 0.5 이면 노이즈 낀 그림은 √0.5 × 원본 + √0.5 × 노이즈, 곧 원본과 노이즈가 반반 섞인 값입니다.</p><p>이때 모델이 ε 를 정확히 맞히면 원본은 (섞인 값 − √0.5 × ε) ÷ √0.5 로 정확히 복원됩니다. 이것이 곧 <b>ε 예측이 곧 원본 복원이 되는 이유</b> 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2015 · Sohl-Dickstein 등</b>열역학에서 영감을 얻어 노이즈를 넣고 거꾸로 걷는 생성 모델을 제안했습니다. <em>그런데</em> 당시에는 이미지 품질이 GAN 에 못 미쳤습니다.</li>
+      <li><b>2020 · Ho 등, DDPM</b>노이즈 예측으로 학습을 단순화하자 고품질 이미지가 나왔습니다. <em>그런데</em> 1,000 단계를 반복해 매우 느렸고 이미지 공간에서 계산이 컸습니다.</li>
+      <li><b>2021~2022 · Rombach 등, 잠재 확산과 Stable Diffusion 계열</b>압축한 잠재 공간에서 확산해 비용을 크게 줄이고 텍스트 조건을 넣었습니다. <em>그런데</em> U-Net 구조의 확장에 한계가 보였습니다.</li>
+      <li><b>2022 · Peebles, Xie 의 DiT, Radford 등의 Whisper</b>확산에 트랜스포머를 쓰는 길이 열렸고, 음성은 68만 시간 규모의 약지도 학습으로 인식 모델이 강해졌습니다. <em>그런데</em> 영상은 시간 축 때문에 토큰이 훨씬 많았습니다.</li>
+      <li><b>2023~2024 · LLaVA, 비디오 생성(시공간 패치)</b>이미지 인코더와 LLM 을 이어 붙인 VLM 이 나왔고, 영상은 시공간 패치 토큰으로 다루는 접근이 보고되었습니다. <em>그런데</em> 만들고 이해하는 모델을 스스로 판단하고 행동하게 하려면 에이전트가 필요합니다. 이어지는 책은 <a href="agenteng.html">agenteng.html</a> 입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">확산 식 손으로 따라가기</div>
+    <div class="formula">x_t = √ᾱ_t · x_0 + √(1 − ᾱ_t) · ε,  ε ~ N(0, I)<small>ᾱ_t 는 단계 t 까지 (1 − β)를 곱한 값. t 가 커질수록 ᾱ_t 가 0 에 가까워져 신호는 사라지고 노이즈만 남습니다.</small></div>
+    <div class="formula">학습 손실 = ‖ε − ε_θ(x_t, t)‖²<small>신경망 ε_θ 가 섞인 노이즈를 맞히도록 평균 제곱 오차로 학습합니다.</small></div>
+    <p>DDPM 논문의 선형 일정(β 를 0.0001 에서 0.02 로, T = 1000)으로 계산하면 단계별 신호와 노이즈 비율은 다음과 같습니다.</p>
+    <div class="tbl"><table>
+      <tr><th>단계 t</th><th>ᾱ_t · 신호 √ᾱ · 노이즈 √(1−ᾱ)</th></tr>
+      <tr><td class="id">1</td><td>약 0.9999 · 1.0 · 0.01</td></tr>
+      <tr><td class="id">100</td><td>약 0.897 · 0.947 · 0.321</td></tr>
+      <tr><td class="id">500</td><td>약 0.079 · 0.28 · 0.96</td></tr>
+      <tr><td class="id">1000</td><td>거의 0 · 0.006 · 1.0</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>가이던스(CFG)</b> ε̃ = ε_무조건 + w × (ε_조건 − ε_무조건). w 를 키우면 프롬프트에 충실해지지만 다양성이 줄고 이미지가 과포화될 수 있습니다.</li>
+      <li><b>샘플링 단계 수</b> 단계를 줄이면 빠르지만 품질이 달라질 수 있습니다. DDIM 같은 결정적 샘플러와 증류로 수 단계까지 줄이는 연구가 있습니다.</li>
+      <li><b>평가</b> FID(생성과 실제 이미지 분포의 거리, 낮을수록 좋음), CLIP 점수(글과 이미지 일치)로 보되 사람이 직접 보는 평가가 병행됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">오디오: 음성 인식과 합성</div>
+    <ul class="plain">
+      <li><b>표현</b> 소리는 초당 16,000개 안팎의 숫자(샘플링 주파수)이고, 25밀리초 창을 10밀리초씩 밀며 주파수 성분을 뽑아 (멜) 스펙트로그램이라는 그림으로 바꿔 모델에 넣습니다.</li>
+      <li><b>음성 인식(ASR)</b> Whisper 는 30초 단위 조각을 로그 멜 스펙트로그램으로 바꾸고 인코더-디코더 트랜스포머가 글로 바꿉니다.</li>
+      <li><b>음성 합성(TTS)</b> 글에서 멜 스펙트로그램을 만들고 보코더가 파형으로 바꾸는 구조가 전통적이며, 신경 오디오 코덱 토큰을 언어 모델처럼 생성하는 방식도 있습니다.</li>
+    </ul>
+    <div class="formula">WER = (대체 S + 삭제 D + 삽입 I) ÷ 기준 문장 단어 수 N<small>단어 오류율. 낮을수록 좋고 삽입이 많으면 1 을 넘을 수 있습니다.</small></div>
+    <p>기준 「오늘 날씨가 정말 좋네요」(4단어)를 「오늘 날씨 정말 좋네요 네」로 인식했다면 대체 1(날씨가→날씨), 삽입 1(네)이라 WER = 2 ÷ 4 = 0.5 입니다. 한국어는 띄어쓰기 때문에 글자 단위 오류율(CER)도 함께 봅니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">비디오와 VLM: 토큰이 곧 비용</div>
+    <p>이미지를 8배 줄이는 VAE 와 2×2 패치를 쓴다고 가정하면(가상 설정) 512×512 이미지는 64×64 잠재 공간을 거쳐 32 × 32 = 1,024 토큰이 됩니다. 5초 영상(24fps, 120프레임)을 시간으로 4배 압축하면 30 잠재 프레임 × 1,024 = 30,720 토큰입니다.</p>
+    <p>어텐션 비용은 토큰 수의 제곱에 비례하므로 이미지 한 장(1,024)보다 30배 많은 토큰이면 어텐션 비용은 약 30² = 900배입니다. 그래서 영상 모델은 시공간 패치, 압축, 어텐션 효율화가 핵심입니다.</p>
+    <ul class="plain">
+      <li><b>VLM 구조</b> 이미지 인코더(예: CLIP 계열 ViT) → 프로젝터(이미지 벡터를 텍스트 토큰 공간으로) → LLM. LLaVA 는 이 연결을 단순한 층으로 했고, 336×336 이미지를 14×14 패치로 자르면 24 × 24 = 576 개 이미지 토큰이 됩니다(해당 모델 구성 기준).</li>
+      <li><b>컨텍스트 연결</b> 이미지 한 장이 수백 토큰을 차지하므로 레슨 3 의 토큰 예산에 포함해 계산합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>가이던스 스케일이 높을수록 좋은 이미지가 나오는 것은 아닙니다. 프롬프트 충실도는 오르지만 다양성이 줄고 색이 과하게 진해질 수 있습니다. 또 확산은 한 번에 그림을 그리는 모델이 아니라 노이즈 제거를 여러 단계 반복하는 모델이라 단계 수가 곧 비용입니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>WER 이 낮다고 항상 좋은 인식은 아닙니다. 평가 문장의 도메인(전화 상담, 회의 등)과 잡음 환경이 다르면 수치가 달라지므로 내 도메인 음성으로 평가해야 합니다. 합성 음성은 WER 대신 사람 평가(MOS)를 씁니다.</div>
+    <div class="note"><b>책임 있는 사용</b> 합성 이미지와 음성은 딥페이크와 저작권 문제와 연결됩니다. 콘텐츠 출처 표기, 워터마크, 규제의 투명성 의무는 <a href="mlops.html#l10">mlops.html#l10</a> 과 <a href="aisec.html">aisec.html</a> 에서 이어서 봅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>68만 시간 음성으로 학습한 Whisper</b>Radford 등(OpenAI, 2022)은 인터넷에서 모은 약한 감독(사람이 검수하지 않은 자막 등)의 음성 데이터 68만 시간으로 Whisper 를 학습했다고 보고했습니다. 그중 11만 7천 시간은 영어 외 96개 언어이고 12만 5천 시간은 영어로의 번역 자료입니다. 30초 조각을 로그 멜 스펙트로그램으로 바꿔 인코더-디코더 트랜스포머에 넣고, 데이터셋별 미세조정 없이도 여러 벤치마크에서 기존 지도 학습 결과와 견줄 만하다고 밝혔습니다. 교훈: 데이터 규모와 다양성이 한 모델이 여러 언어와 환경을 견디게 합니다.<small class="src">출처: Radford 등, Robust Speech Recognition via Large-Scale Weak Supervision, 2022(ICML 2023)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">노이즈 일정, 복원, 스펙트로그램, WER 손으로 확인하기</p>
+      <p class="pm">준비물: 파이썬, numpy · 약 15분</p>
+      <ol class="steps">
+        <li>DDPM 선형 일정의 ᾱ 를 계산합니다.
+<pre class="code"><code>import numpy as np
+T = 1000
+beta = np.linspace(1e-4, 0.02, T)
+abar = np.cumprod(1 - beta)
+for t in (0, 99, 499, 999):
+    print(t + 1, round(float(abar[t]), 4),
+          round(float(np.sqrt(abar[t])), 3),
+          round(float(np.sqrt(1 - abar[t])), 3))</code></pre><span class="out">예상 결과: 1 0.9999 1.0 0.01 / 100 0.897 0.947 0.321 / 500 0.0786 0.28 0.96 / 1000 0.0 0.006 1.0</span></li>
+        <li>노이즈를 섞고, ε 를 알면 원본이 복원되는지 봅니다.
+<pre class="code"><code>rng = np.random.default_rng(0)
+x0 = np.array([1.0, -1.0, 0.5])
+ab = 0.5
+eps = rng.normal(size=3)
+xt = np.sqrt(ab) * x0 + np.sqrt(1 - ab) * eps
+x0_hat = (xt - np.sqrt(1 - ab) * eps) / np.sqrt(ab)
+print(np.round(xt, 2), np.round(x0_hat, 2))</code></pre><span class="out">예상 결과: [ 0.8 -0.8 0.81] [ 1. -1. 0.5]</span></li>
+        <li>2초 길이 소리의 프레임 수를 계산하고 주파수 피크를 확인합니다.
+<pre class="code"><code>sr, sec = 16000, 2.0
+n = int(sr * sec)
+t = np.arange(n) / sr
+wave = np.sin(2 * np.pi * 440 * t)
+win, hop = 400, 160
+frames = 1 + (n - win) // hop
+spec = np.abs(np.fft.rfft(np.stack([wave[i*hop:i*hop+win]
+        * np.hanning(win) for i in range(frames)]), axis=1))
+print(n, frames, spec.shape, int(spec[10].argmax() * sr / win))</code></pre><span class="out">예상 결과: 32000 198 (198, 201) 440</span></li>
+        <li>WER 을 계산하는 함수를 만들어 봅니다.
+<pre class="code"><code>def wer(ref, hyp):
+    r, h = ref.split(), hyp.split()
+    d = list(range(len(h) + 1))
+    for i, rw in enumerate(r, 1):
+        prev, d[0] = d[0], i
+        for j, hw in enumerate(h, 1):
+            cur = min(d[j] + 1, d[j - 1] + 1, prev + (rw != hw))
+            prev, d[j] = d[j], cur
+    return d[-1] / len(r)
+print(wer("오늘 날씨가 정말 좋네요", "오늘 날씨 정말 좋네요 네"))</code></pre><span class="out">예상 결과: 0.5</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 ab 를 0.9 로 바꾸면 xt 가 x0 에 더 가까워지고, 0.1 로 바꾸면 노이즈에 가까워집니다.</p>
+      <p class="try"><b>바꿔 보기</b> 3단계에서 sr 을 8000 으로 바꾸고 win 을 200, hop 을 80 으로 바꾸면 프레임 수와 피크 주파수가 어떻게 되는지 보세요.</p>
+      <details><summary>결과 확인</summary><p>1단계에서 신호 비율이 0.947 → 0.28 → 0.006 으로 줄어드는 것이 확산이 이미지를 노이즈로 바꾸는 속도입니다. 2단계는 ε 를 정확히 알 때의 복원이라 완벽하고, 실제 모델은 ε 를 근사로만 맞히므로 여러 단계로 나눠 걷습니다. 3단계의 프레임 수는 1 + (32000 − 400) ÷ 160 = 198 이고 피크 440 은 만든 소리의 주파수와 같습니다(FFT 의 주파수 간격 40Hz 라 정확히 맞음). (실행 확인: numpy 2.x)</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">이미지 생성과 음성 인식 파이프라인 읽기</p>
+      <p class="pm">GPU 와 수 GB 모델이 필요해 휴대폰에서 어렵습니다. PC 에서는 <code>pip install diffusers transformers torch</code> 후 실행합니다(버전 확인). 아래 결과는 가상입니다.</p>
+
+      <p><b>예시 1. diffusers 로 텍스트에서 이미지</b></p>
+<pre class="code"><code>from diffusers import AutoPipelineForText2Image
+pipe = AutoPipelineForText2Image.from_pretrained(name)
+img = pipe("눈 덮인 산과 호수", num_inference_steps=30,
+           guidance_scale=7.5).images[0]
+img.save("out.png")</code></pre>
+      <ol class="walk">
+        <li><code>from_pretrained(name)</code> 텍스트 인코더, 잠재 모델, 이미지 복원기를 한꺼번에 불러옵니다.</li>
+        <li><code>num_inference_steps=30</code> 노이즈 제거 반복 횟수입니다. 클수록 느립니다.</li>
+        <li><code>guidance_scale=7.5</code> 프롬프트 충실도를 조절하는 가이던스 스케일입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 단계 수를 30 에서 60 으로 늘리면 걸리는 시간은 대략 어떻게 될까요? 가이던스를 15 로 올리면 이미지는 어떻게 달라질까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">시간: 약 2배 (단계 수에 거의 비례)
+가이던스 15: 프롬프트에 더 충실하나 다양성 감소, 색이 과해질 수 있음</pre></div><p>해설: 매 단계마다 모델을 한 번(가이던스 사용 시 보통 조건과 무조건 두 번분) 부르므로 시간은 단계 수에 비례합니다. 품질 향상은 어느 지점부터 완만해집니다.</p></details>
+
+      <p><b>예시 2. Whisper 로 음성 인식</b></p>
+<pre class="code"><code>asr = pipeline("automatic-speech-recognition",
+               model="openai/whisper-small")
+out = asr("meeting.wav", return_timestamps=True)
+print(out["text"])</code></pre>
+      <ol class="walk">
+        <li><code>"automatic-speech-recognition"</code> 음성 인식 과제입니다.</li>
+        <li><code>return_timestamps=True</code> 글과 함께 구간 시각을 돌려줍니다.</li>
+        <li>입력은 오디오 파일이고 모델이 알아서 16kHz 로 맞춥니다(버전 확인).</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 10분 회의 녹음을 넣으면 모델은 오디오를 어떻게 나눠 처리할까요? 한국어 고유명사는 잘 맞을까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">처리: 약 30초 단위 조각으로 나눠 순서대로 변환
+고유명사: 일부 틀릴 수 있음 (후처리 사전이나 교정 필요)</pre></div><p>해설: Whisper 는 30초 입력 길이를 쓰므로 긴 녹음은 조각 처리합니다. 사람 이름과 전문 용어는 틀리기 쉬워 내 도메인 음성으로 WER 을 재고 교정 단계를 둡니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>섞고, 맞히고, 걷는다</b> 확산은 노이즈를 섞고(순방향), ε 를 맞히도록 학습하고, 생성 때는 노이즈를 걷어 냅니다.</p><p><b>토큰 수의 제곱이 비용</b> 영상은 토큰이 많아 어텐션 비용이 제곱으로 늘어납니다.</p><p><b>WER 은 틀린 단어 ÷ 기준 단어</b> 대체, 삭제, 삽입을 모두 센 뒤 기준 단어 수로 나눕니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 10</div>
+    <div class="mission">
+      <p class="mt">내기: 영상 모델 비용 어림하기</p>
+      <p>이미지 한 장이 1,024 토큰인 모델로 10초 영상을 만든다고 합시다(24fps, 시간 압축 4배, 가상 설정). 토큰 수와 어텐션 비용이 이미지 한 장의 몇 배인지 어림하세요. 친구는 「토큰이 60배이니 비용도 60배」라고 합니다.</p>
+      <details><summary>힌트 1</summary><p>프레임 수는 10 × 24 = 240 이고 시간 압축 4배를 적용하세요.</p></details>
+      <details><summary>힌트 2</summary><p>어텐션 비용은 토큰 수의 제곱에 비례합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>240 ÷ 4 = 60 잠재 프레임, 토큰은 60 × 1,024 = 61,440 으로 이미지 한 장의 60배입니다. 하지만 어텐션 비용은 제곱에 비례하므로 60² = 3,600배입니다. 친구의 60배는 토큰 수의 배율이고, 어텐션 비용의 배율은 아닙니다. 그래서 영상 모델은 시간과 공간을 나눠 어텐션을 하거나 토큰을 압축합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>확산 모델의 학습에서 신경망이 맞히려는 것은 보통 무엇인가요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>입력 이미지에 섞인 노이즈 ε</button>
+        <button class="opt" type="button" data-why="다음 단어 예측은 언어 모델의 목표입니다. 확산 모델은 노이즈가 섞인 입력에서 섞인 노이즈를 맞히도록 학습합니다.">다음에 올 단어</button>
+        <button class="opt" type="button" data-why="진짜와 가짜를 구분하는 것은 GAN 의 판별자가 하는 일입니다. 확산 모델은 판별자 없이 노이즈 예측 손실로 학습합니다.">이미지가 진짜인지 가짜인지</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 섞은 노이즈를 맞히는 평균 제곱 오차로 학습합니다. 「섞고, 맞히고, 걷는다」로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>기준 문장이 10단어일 때 인식 결과에 대체 1, 삭제 1, 삽입 1 이 있었습니다. WER 은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.1 은 오류가 한 가지뿐일 때의 값입니다. 대체, 삭제, 삽입을 모두 더해 3 이므로 3 ÷ 10 으로 계산해야 합니다.">0.1</button>
+        <button class="opt" type="button" data-ok>0.3</button>
+        <button class="opt" type="button" data-why="0.7 은 맞은 단어 비율에 가깝습니다. WER 은 틀린 단어(대체, 삭제, 삽입)를 기준 단어 수로 나눈 값입니다.">0.7</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. (1 + 1 + 1) ÷ 10 = 0.3 입니다. 삽입은 기준 단어가 아니라 오류로 세고, 분모는 항상 기준 문장의 단어 수입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>이미지 생성 서비스의 응답이 느리고 비용이 높습니다. 화질 저하를 감수할 수 있을 때 가장 먼저 줄여 볼 설정은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="가이던스 스케일은 프롬프트 충실도를 조절하는 값입니다. 숫자를 올려도 단계마다 모델을 부르는 횟수는 그대로라 시간과 비용이 줄지 않습니다.">가이던스 스케일을 15 로 올린다</button>
+        <button class="opt" type="button" data-why="해상도를 키우면 토큰과 계산이 늘어 오히려 비용이 올라갑니다. 비용을 줄이려면 해상도나 단계를 낮추는 쪽입니다.">해상도를 크게 올린다</button>
+        <button class="opt" type="button" data-ok>샘플링 단계 수를 줄이고 필요하면 해상도를 낮춘다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 비용은 단계 수와 해상도에 크게 비례합니다. 줄인 뒤 FID 나 사람 평가로 품질 하락을 확인하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>생성형 미디어 모델에 대한 설명으로 옳지 않은 것은? (Google Gen AI Leader 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 잠재 확산은 압축한 공간에서 계산해 이미지 공간 확산보다 비용이 훨씬 적습니다.">잠재 확산은 압축한 잠재 공간에서 노이즈 제거를 해 계산을 줄인다</button>
+        <button class="opt" type="button" data-ok>비디오 생성은 프레임이 늘어도 토큰 수와 어텐션 비용이 거의 늘지 않는다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. VLM 은 이미지 인코더 출력을 프로젝터로 바꿔 LLM 에 이미지 토큰으로 넣습니다.">VLM 은 이미지 인코더 출력을 LLM 이 이해하는 토큰 공간으로 연결한다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. 음성 인식 품질은 단어 오류율(WER)로 흔히 평가합니다.">음성 인식의 품질은 WER 로 흔히 평가한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>프레임이 늘면 토큰이 늘고 어텐션 비용은 토큰 수의 제곱으로 커집니다. 「거의 늘지 않는다」 같은 반대로 단정한 보기를 먼저 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Google Gen AI Leader</span><span class="chip">NVIDIA Gen AI</span><span class="chip">AWS AI Practitioner</span><span class="chip">Azure AI Engineer</span></div>
+    <p>확산 모델의 개념과 GAN 과의 차이, 멀티모달 서비스 선택, 음성 인식·합성의 지표, 생성 콘텐츠의 책임과 저작권 쟁점을 묻는 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>플로 매칭과 정류 흐름</b> 확산 대신 직선에 가까운 경로로 노이즈를 데이터로 옮기는 방식입니다. Stable Diffusion 3(Esser 등, 2024)처럼 2024년 이후 나온 이미지·영상 모델은 이 방식에 트랜스포머(DiT)를 짝지은 경우가 많습니다. 「노이즈에서 출발해 여러 단계로 걷는다, 단계 수가 비용이다」는 이 레슨의 원리는 그대로입니다.</li>
+      <li><b>ControlNet 과 LoRA</b> 이미지 생성 모델에 조건이나 스타일을 더하는 가벼운 미세조정입니다.</li>
+      <li><b>신경 오디오 코덱</b> 소리를 이산 토큰으로 바꿔 언어 모델처럼 생성하는 흐름입니다.</li>
+      <li><b>콘텐츠 출처 표기(C2PA)와 워터마크</b> 생성물을 구분하는 기술과 규제 동향을 공식 자료에서 확인하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이 책은 모델 안쪽과 실행 환경까지였습니다. 이 모델들을 도구와 연결해 스스로 일하게 만드는 법은 <a href="agenteng.html">agenteng.html</a>, 서버와 배포는 <a href="aiback.html">aiback.html</a>, 안전은 <a href="aisec.html">aisec.html</a> 에서 이어집니다. 마지막으로 <a href="#glossary">용어집</a> 을 확인하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

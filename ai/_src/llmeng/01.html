@@ -1,0 +1,224 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>딥러닝 프레임워크 지도</h2>
+  <p class="hook">y = 2x + 1 이라는 직선 하나를 배우는 코드가 프레임워크마다 완전히 다르게 생겼습니다. 그런데 계산 결과는 소수 둘째 자리까지 같습니다. 무엇이 달랐던 걸까요?</p>
+
+  <p class="note">먼저 읽기: <a href="python.html#l9">python.html#l9</a> 에서 PyTorch 의 텐서, autograd, nn.Module, 학습 루프를 배웠습니다. 여기서는 그것을 다시 풀지 않고, TensorFlow/Keras 와 JAX 를 나란히 놓고 고르는 기준을 봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>LLM 엔지니어는 남이 만든 코드와 모델을 읽어야 합니다. 논문 코드는 PyTorch, 구글 계열 코드는 JAX, 오래된 회사 코드는 TensorFlow 인 경우가 흔합니다. 문법이 낯설다고 포기하지 않으려면 「세 가지가 같은 일을 다른 포장으로 한다」는 지도가 필요합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>같은 요리를 가스레인지, 전기 인덕션, 숯불로 해 보는 것과 같습니다. 불이 달라도 재료(데이터)와 레시피(수식)가 같으면 맛(결과)은 비슷합니다. 다만 숯불은 손이 많이 가고, 인덕션은 편하고, 가스는 둘 사이입니다. 한계: 요리는 불 조절이 맛을 바꾸지만, 프레임워크는 같은 수식이면 같은 값이 나와야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">자동 미분(automatic differentiation)</span> 과 <span class="term">계산 그래프(computation graph)</span>. 프레임워크의 핵심 일은 곱하기·더하기 기록을 남겨 두었다가 기울기를 자동으로 구하는 것입니다.</li>
+      <li>세 가지 스타일. PyTorch 는 파이썬 코드를 그대로 실행하며 기록하는 <span class="term">즉시 실행(eager)</span>, Keras 는 <span class="term">고수준 API(compile, fit)</span>, JAX 는 순수 함수를 변환하는 <span class="term">함수형 변환(grad, jit, vmap)</span> 입니다.</li>
+      <li><span class="term">JIT 컴파일(just-in-time compile)</span>. 한 번 모양을 보고 빠른 기계어로 바꿔 두는 방법으로, <code>torch.compile</code>, <code>jax.jit</code>, <code>tf.function</code> 이 같은 역할입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 세 친구에게 「 3 곱하기 4 에 5 를 더한 값이, 3 이 1 커질 때 얼마나 변하는지 구해 줘」라고 합니다. 한 명은 계산 과정을 공책에 적어 두었다가 거꾸로 따라가고(PyTorch), 한 명은 「변화량 구하는 함수」 자체를 만들어 달라고 하고(JAX), 한 명은 계산기에 버튼 한 번으로 시킵니다(Keras fit).</p><p>답은 모두 4 입니다(f = 3×4 + 5 에서 3 이 변할 때 4 가 곱해지므로). 방식만 다릅니다. 이것이 곧 <b>같은 자동 미분을 다른 인터페이스로 쓴다</b> 는 뜻입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2007년경 · Theano (몬트리올 대학)</b>수식을 적으면 기울기를 자동으로 구하고 GPU 로 돌려 주었습니다. <em>그런데</em> 오류 메시지가 어렵고 2017년 개발 중단이 발표됐습니다.</li>
+      <li><b>2015 · Keras 와 TensorFlow</b>Keras 는 쉬운 층 쌓기를, TensorFlow(구글) 는 대규모 배포를 맡았습니다. <em>그런데</em> 초기 TensorFlow 는 그래프를 먼저 짜고 나중에 실행해 디버깅이 불편했습니다.</li>
+      <li><b>2016~2017 · PyTorch (Facebook AI)</b>코드를 한 줄씩 실행하며 그래프를 기록하는 방식이라 연구자들이 빠르게 옮겨 왔습니다. <em>그런데</em> 구글 TPU 와 대규모 병렬 연산에는 함수형 방식이 더 어울렸습니다.</li>
+      <li><b>2018 · JAX (구글)</b>넘파이 문법에 grad, jit, vmap 변환을 더했습니다. <em>그런데</em> 쓰기 쉬운 고수준 도구는 따로 필요했습니다.</li>
+      <li><b>2023 · PyTorch 2.0 과 Keras 3</b>PyTorch 는 <code>torch.compile</code> 로 속도를, Keras 3 는 JAX·TensorFlow·PyTorch 를 바꿔 끼우는 다중 백엔드를 내놓았습니다. <em>그런데</em> LLM 이 커지면서 이제 문제는 모델 안쪽의 구조입니다. 다음 레슨에서 GPT 안을 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">프레임워크 세 갈래 비교</div>
+    <div class="tbl"><table>
+      <tr><th>이름</th><th>특징과 쓰임</th></tr>
+      <tr><td class="id">PyTorch</td><td>즉시 실행, 학습 루프를 직접 작성. 연구와 오픈 LLM 생태계의 기본 선택</td></tr>
+      <tr><td class="id">TensorFlow / Keras</td><td>Keras 는 compile·fit 중심 고수준 API. TensorFlow 는 TF Serving, TFLite(2024년 9월 LiteRT 로 이름이 바뀜) 같은 배포 도구가 강점</td></tr>
+      <tr><td class="id">JAX</td><td>순수 함수 + grad/jit/vmap 변환. 구글 TPU 와 대규모 병렬 학습에서 많이 쓰임</td></tr>
+    </table></div>
+    <p>Keras 3 는 TensorFlow 전용이 아닙니다. 백엔드로 JAX, TensorFlow, PyTorch 를 고를 수 있습니다(2026-11 기준, 버전 확인).</p>
+    <div class="tbl"><table>
+      <tr><th>저장 형식</th><th>담는 것</th></tr>
+      <tr><td class="id">state_dict (.pt)</td><td>PyTorch 가중치 딕셔너리. pickle 기반이라 믿는 파일만 불러옵니다</td></tr>
+      <tr><td class="id">safetensors</td><td>텐서만 담는 안전한 형식. Hugging Face 모델의 표준 저장 방식</td></tr>
+      <tr><td class="id">SavedModel / .keras</td><td>TensorFlow·Keras 모델 저장. 구조와 가중치를 함께 담음</td></tr>
+      <tr><td class="id">ONNX</td><td>프레임워크 사이 교환용 형식. 런타임에서 모델 실행</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">같은 모델을 세 번 쓰기</div>
+    <p>모델은 y = w·x + b 하나, 손실은 평균 제곱 오차, 최적화는 학습률 0.1 의 SGD 입니다. 아래 세 코드는 같은 일을 합니다.</p>
+<pre class="code"><code># PyTorch: 학습 루프를 직접 쓴다
+model = torch.nn.Linear(1, 1)
+opt = torch.optim.SGD(model.parameters(), lr=0.1)
+for _ in range(200):
+    loss = ((model(X) - Y) ** 2).mean()
+    opt.zero_grad(); loss.backward(); opt.step()</code></pre>
+<pre class="code"><code># Keras: compile 과 fit 이 루프를 대신한다
+m = keras.Sequential([keras.layers.Dense(1)])
+m.compile(optimizer=keras.optimizers.SGD(0.1), loss="mse")
+m.fit(X, Y, epochs=200, verbose=0)</code></pre>
+<pre class="code"><code># JAX: 손실 함수에 grad 변환을 씌운다
+def loss(p, x, y):
+    return ((p[0] * x + p[1] - y) ** 2).mean()
+g = jax.jit(jax.grad(loss))
+for _ in range(200):
+    p = p - 0.1 * g(p, x, y)</code></pre>
+    <ul class="plain">
+      <li>PyTorch 는 <code>opt.zero_grad()</code> 를 직접 부릅니다. 기울기가 누적되는 성질 때문입니다.</li>
+      <li>Keras 는 한 번에 배치를 나눠 돌립니다. <code>batch_size</code> 기본값이 있어 미니배치가 되므로 숫자가 약간 다를 수 있습니다.</li>
+      <li>JAX 는 상태를 숨기지 않습니다. 파라미터 <code>p</code> 를 함수에 넣고 새 값을 받아 직접 갱신합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>「Keras 는 TensorFlow 의 일부」라는 오래된 설명은 Keras 3 에는 맞지 않습니다. 또 「TensorFlow 와 PyTorch 중 하나만 배우면 된다」는 말도 위험합니다. 개념(자동 미분, 배치, 손실, 옵티마이저)은 같고 이름만 다르므로 한 곳에서 배운 것이 거의 그대로 옮겨집니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Transformers v5 가 PyTorch 중심으로</b>Hugging Face 는 2025년 12월 Transformers v5 를 발표하며(정식 5.0.0 은 2026년 1월) PyTorch 를 유일한 백엔드로 삼고 TensorFlow 와 Flax 지원을 끝낸다고 밝혔습니다. 오픈 LLM 도구 대부분이 PyTorch 가중치를 기준으로 움직이는 흐름이 공식화된 것입니다. 교훈: 프레임워크는 성능 못지않게 주변 생태계가 어디로 모이는지로 고르게 됩니다.<small class="src">출처: Hugging Face 블로그 Transformers v5 발표, InfoQ 보도, 2025-12</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">같은 직선을 넘파이와 PyTorch 로 배우기</p>
+      <p class="pm">준비물: 파이썬, numpy, torch(CPU) · 약 12분. torch 가 없으면 1단계만 해도 됩니다.</p>
+      <ol class="steps">
+        <li>넘파이로 기울기를 직접 계산해 w, b 를 학습합니다.
+<pre class="code"><code>import numpy as np
+rng = np.random.default_rng(0)
+x = rng.normal(size=100)
+y = 2 * x + 1 + rng.normal(scale=0.1, size=100)
+w = b = 0.0
+for _ in range(200):
+    e = w * x + b - y
+    w -= 0.1 * 2 * (e * x).mean()
+    b -= 0.1 * 2 * e.mean()
+print(round(w, 2), round(b, 2))</code></pre><span class="out">예상 결과: 2.01 0.99</span></li>
+        <li>같은 x, y 로 PyTorch 가 기울기를 대신 구하게 합니다(이어서 실행).
+<pre class="code"><code>import torch
+X = torch.tensor(x, dtype=torch.float32).reshape(-1, 1)
+Y = torch.tensor(y, dtype=torch.float32).reshape(-1, 1)
+model = torch.nn.Linear(1, 1)
+opt = torch.optim.SGD(model.parameters(), lr=0.1)
+for _ in range(200):
+    loss = ((model(X) - Y) ** 2).mean()
+    opt.zero_grad(); loss.backward(); opt.step()
+print(round(model.weight.item(), 2), round(model.bias.item(), 2))</code></pre><span class="out">예상 결과: 2.01 0.99</span></li>
+        <li>두 결과를 비교합니다. 손으로 쓴 기울기 계산(2·e·x 의 평균)과 <code>loss.backward()</code> 가 같은 값을 만들었다는 뜻입니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 두 코드의 학습률을 1.5 로 바꾸면 어떻게 되는지 보세요. 발산해서 숫자가 폭주하거나 nan 이 나올 수 있습니다.</p>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 <code>opt.zero_grad()</code> 를 지우고 다시 실행하면 결과가 달라집니다. 이유는 미션에서 풉니다.</p>
+      <details><summary>결과 확인</summary><p>직선 y = 2x + 1 에 잡음을 조금 섞은 데이터라서 w 와 b 가 2 와 1 근처에 모입니다. 두 방식의 값이 같은 것은 PyTorch 의 backward 가 우리가 손으로 쓴 평균 제곱 오차의 기울기와 같은 식을 계산하기 때문입니다. (실행 확인: numpy 2.x, torch 2.x CPU)</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">Keras 와 JAX 를 눈으로 읽고 예측하기</p>
+      <p class="pm">TensorFlow, JAX 는 설치가 크고 GPU 환경이 달라 휴대폰에서 어렵습니다. PC 에서는 <code>pip install jax keras</code> 후 백엔드를 골라 실행합니다(버전 확인).</p>
+
+      <p><b>예시 1. jax.grad 는 무엇을 돌려줄까</b></p>
+<pre class="code"><code>import jax, jax.numpy as jnp
+def f(a):
+    return (a ** 2).sum()
+g = jax.grad(f)
+print(g(jnp.array([1.0, 2.0])))</code></pre>
+      <ol class="walk">
+        <li><code>f(a)</code> 는 a 각 칸을 제곱해 더합니다. 숫자 하나를 돌려줍니다.</li>
+        <li><code>jax.grad(f)</code> 는 값이 아니라 「기울기를 구하는 새 함수」를 돌려줍니다.</li>
+        <li><code>g(...)</code> 를 부르면 각 칸의 미분 2a 가 나옵니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 출력은 무엇일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b> (JAX 는 실행 확인 못 함. 같은 계산을 PyTorch 로 돌린 결과는 [2.0, 4.0])<pre class="code">[2. 4.]</pre></div><p>해설: a² 의 미분은 2a 이므로 [1, 2] 에서 [2, 4] 입니다. PyTorch 에서 <code>loss.backward()</code> 후 <code>a.grad</code> 를 본 값과 같습니다.</p></details>
+
+      <p><b>예시 2. Keras fit 한 번이 하는 일</b></p>
+<pre class="code"><code>m = keras.Sequential([keras.layers.Dense(1)])
+m.compile(optimizer=keras.optimizers.SGD(0.1), loss="mse")
+h = m.fit(X, Y, epochs=3, batch_size=100, verbose=0)
+print(len(h.history["loss"]))</code></pre>
+      <ol class="walk">
+        <li><code>compile</code> 은 옵티마이저와 손실을 정해 둡니다. 아직 학습하지 않습니다.</li>
+        <li><code>batch_size=100</code> 이고 데이터가 100개이면 한 에폭에 업데이트가 1번입니다.</li>
+        <li><code>h.history["loss"]</code> 는 에폭마다 손실을 담은 리스트입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 출력되는 숫자와, 에폭이 지날수록 손실은 어떻게 될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">3
+손실 목록: 큰 값에서 시작해 점점 감소</pre></div><p>해설: 에폭 3번이므로 손실 3개입니다. 에폭당 업데이트가 한 번뿐이라 손실은 매번 약 36% 씩만 줄어(실습 데이터로 같은 식을 넘파이로 계산하면 약 5.07 → 3.22 → 2.05) 아직 직선에 닿지 못합니다. 에폭을 200 으로 늘리면 직선에 가까워집니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>파이 직접, 케라스 대신, 잭스 변환</b> PyTorch 는 루프를 직접 쓰고, Keras 는 fit 이 대신 하고, JAX 는 함수를 변환합니다.</p><p><b>zero_grad 는 칠판 지우개</b> PyTorch 는 기울기를 계속 더해 쌓으므로 매 배치 앞에 지웁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기</p>
+      <p>동료가 짠 PyTorch 학습 루프가 있습니다. 손실이 줄다가 다시 출렁이고 w, b 가 2 와 1 에 닿지 못합니다. 틀린 곳을 한 줄로 짚고 이유를 설명하세요.</p>
+<pre class="code"><code>for _ in range(200):
+    loss = ((model(X) - Y) ** 2).mean()
+    loss.backward()
+    opt.step()</code></pre>
+      <details><summary>힌트 1</summary><p>한 번 backward 를 부르면 기울기는 어디에 저장되나요?</p></details>
+      <details><summary>힌트 2</summary><p>다음 반복에서 backward 를 또 부르면 저장된 값은 덮어써질까요, 더해질까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p><code>opt.zero_grad()</code> 가 빠졌습니다. PyTorch 는 backward 를 부를 때 기울기를 기존 값에 <b>더합니다</b>. 지우지 않으면 반복할수록 이전 배치의 기울기까지 쌓여 한 번에 큰 걸음을 내딛게 되고, 학습이 불안정해지거나 발산합니다. <code>backward()</code> 를 부르기 전에(보통 반복의 맨 앞이나 backward 바로 앞) 지우면 됩니다. backward 와 <code>opt.step()</code> 사이에 지우면 방금 구한 기울기까지 사라져 학습이 멈추니 주의하세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>JAX 의 <code>jax.grad(f)</code> 가 돌려주는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="함수의 값 자체를 돌려주는 것은 그냥 f(x) 를 호출하는 일입니다. grad 는 값이 아니라 기울기를 구하는 새 함수를 만듭니다.">f 의 출력값</button>
+        <button class="opt" type="button" data-why="학습 루프를 대신 돌려 주는 것은 Keras 의 fit 입니다. JAX 의 grad 는 함수 하나를 변환할 뿐 루프는 직접 짭니다.">학습이 끝난 모델</button>
+        <button class="opt" type="button" data-ok>f 의 기울기를 계산하는 새 함수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. JAX 는 함수를 받아 함수를 돌려주는 변환 방식입니다. 「grad 는 함수에서 기울기 함수로」라고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>같은 데이터와 같은 학습률로 세 프레임워크가 거의 같은 w, b 를 얻는 가장 큰 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>모두 같은 손실의 기울기를 자동 미분으로 구해 같은 갱신 규칙을 쓰기 때문</button>
+        <button class="opt" type="button" data-why="프레임워크는 서로 다른 코드베이스이며 내부 구현은 다릅니다. 결과가 같은 것은 코드를 공유해서가 아니라 수식이 같기 때문입니다.">세 프레임워크가 같은 내부 코드를 공유해서</button>
+        <button class="opt" type="button" data-why="GPU 는 결과 일치와 직접 관련이 없습니다. CPU 에서도 같은 수식이면 같은 값이 나옵니다.">모두 GPU 를 쓰기 때문</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 프레임워크는 포장이고 수학이 같으면 결과가 같습니다. 다만 미니배치 크기나 난수 초기화가 다르면 끝자리가 달라질 수 있습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>팀이 Hugging Face 의 오픈 LLM 을 미세조정하고 최신 모델 지원을 가장 빨리 받고 싶습니다. 가장 무난한 선택은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="Keras 자체는 훌륭하지만 이 상황의 핵심은 모델 지원 속도입니다. Transformers v5 가 PyTorch 중심으로 정리되어 공식 지원 범위가 좁아졌습니다.">TensorFlow 의 Keras 2 로 새로 구현</button>
+        <button class="opt" type="button" data-ok>PyTorch 와 Hugging Face Transformers</button>
+        <button class="opt" type="button" data-why="JAX 는 TPU 와 대규모 병렬에서 강하지만 이 요구의 핵심인 허브 모델 최신 지원은 PyTorch 쪽이 더 넓습니다.">JAX 로 처음부터 직접 구현</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 프레임워크는 생태계가 모인 곳을 따라 고릅니다. 「모델은 PyTorch 로, 배포는 변환해서」가 흔한 조합입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>딥러닝 프레임워크에 대한 설명으로 옳지 않은 것은? (Google ML Engineer 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 즉시 실행은 파이썬 코드를 한 줄씩 실행하면서 계산 기록을 남기는 방식이라 디버깅이 쉽습니다.">PyTorch 는 즉시 실행 방식이라 파이썬 디버거로 중간값을 보기 쉽다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. jit 는 함수를 한 번 분석해 빠른 코드로 바꿔 두므로 같은 모양의 입력을 반복할 때 빠릅니다.">JIT 컴파일은 한 번 분석해 둔 뒤 반복 실행을 빠르게 한다</button>
+        <button class="opt" type="button" data-ok>Keras 3 는 TensorFlow 위에서만 동작한다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. ONNX 는 프레임워크 사이 모델 교환을 위한 형식이고 대상 런타임에서 실행합니다.">ONNX 는 프레임워크 간 모델 교환용 형식이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>Keras 3 는 JAX, TensorFlow, PyTorch 백엔드를 고를 수 있어 이 문장이 틀렸습니다. 「옳지 않은 것」 문제는 범위를 좁게 단정한 보기를 먼저 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Google ML Engineer</span><span class="chip">Databricks ML</span><span class="chip">Azure DP-100</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>프레임워크 이름과 역할을 짝짓는 문제, 즉시 실행과 그래프 실행의 차이, 모델 저장·내보내기 형식을 고르는 시나리오로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>torch.compile</b> PyTorch 코드를 그대로 두고 속도를 올리는 기능입니다. 공식 문서의 제약 사항을 찾아보세요.</li>
+      <li><b>vmap 과 pmap</b> JAX 에서 배치와 여러 장치 병렬을 함수 변환으로 처리하는 방법입니다.</li>
+      <li><b>ONNX Runtime</b> 학습한 모델을 다른 환경에서 빠르게 실행하는 길입니다.</li>
+      <li><b>혼합 정밀도</b> 학습에서 16비트와 32비트를 섞는 방법은 <a href="dl.html#l10">dl.html#l10</a> 에 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>프레임워크는 도구일 뿐이라는 걸 알았으니, 다음 레슨에서는 그 도구로 만든 GPT 의 안쪽을 한 바퀴 돕니다. <a href="#l2">레슨 2</a></span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

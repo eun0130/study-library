@@ -1,0 +1,164 @@
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>RAG: 검색으로 보강한 생성</h2>
+  <p class="hook">모델이 모르는 것을 물으면 지어내지만, 책을 펼쳐 주고 물으면 읽고 답합니다. 시험을 오픈북으로 바꾼 AI, 어떻게 만들까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>모델은 학습 이후의 소식도, 우리 회사 내부 규정도 모릅니다. 모르면서도 그럴듯하게 지어내기까지 합니다(환각). <b>질문과 관련된 문서를 먼저 찾아 모델에게 읽혀 주고 답하게</b> 하면 이 세 문제가 한꺼번에 줄어듭니다. 이것이 RAG(Retrieval-Augmented Generation, 검색 증강 생성)입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>오픈북 시험입니다. 학생(모델)이 모든 것을 외우는 대신, 시험장에서 교재(문서 저장소)를 펼쳐 관련 쪽을 찾아 읽고 답을 씁니다. 교재가 최신이면 답도 최신입니다. 다만 엉뚱한 쪽을 펼치면 오픈북이어도 틀립니다. 검색 품질이 곧 답변 품질입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">RAG</span>: 질문을 받으면 관련 문서를 검색하고, 그 문서를 프롬프트에 붙여 답을 만듭니다. 모델 가중치(학습으로 얻은 숫자들)는 바뀌지 않습니다.</li>
+      <li><span class="term">청킹(chunking)</span>: 문서를 검색하기 좋은 크기로 자르는 일입니다. 너무 크면 쓸데없는 내용(잡음)이 섞이고, 너무 작으면 맥락이 끊깁니다.</li>
+      <li><span class="term">벡터 DB와 ANN</span>: 임베딩을 저장해 두는 저장소입니다. 근사 최근접 탐색(Approximate Nearest Neighbor, 정확하진 않아도 가장 가까운 것을 빠르게 찾는 방법)으로 비슷한 벡터를 찾습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 오픈북 시험에서 책이 5쪽이라 합시다. 문제 환불은 며칠 이내인가요에 쪽 5개를 각각 읽고 가장 겹치는 단어가 많은 쪽을 펼칩니다. 환불 이라는 말이 든 쪽이 펼쳐지고, 그 쪽을 보고 답을 씁니다.</p><p>검색이 맞는 쪽을 골랐는지를 문제 20개 중 몇 개나 맞혔는지로 재면, 그것이 recall@k 입니다. 이것이 곧 <b>RAG의 검색 단계</b>와 평가입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>1994 · 로버트슨과 워커</b>Okapi 시스템 연구에서 BM25 계열의 순위 함수(문서에 점수를 매겨 줄 세우는 식)가 발전했습니다. <em>그런데</em> 단어가 달라지면 문서를 못 찾습니다.</li>
+      <li><b>2013~2019 · 임베딩과 문장 임베딩</b>단어 임베딩에 이어 문장과 문서를 벡터로 바꾸는 방법이 나왔습니다. 덕분에 뜻으로 찾는 검색이 가능해졌습니다. <em>그런데</em> 찾은 문서를 모델이 어떻게 활용할지가 남았습니다.</li>
+      <li><b>2020 · Lewis 등(페이스북 AI 연구)</b>검색기와 생성 모델을 합친 RAG를, 많은 지식이 필요한 과제에 적용해 보였습니다. <em>그런데</em> 검색이 틀리면 답도 틀립니다.</li>
+      <li><b>2020 · Karpukhin 등</b>DPR이라는 방법으로 검색 품질을 높였습니다. 문서를 밀집 벡터(촘촘하게 채워진 숫자 목록)로 바꿔서 찾는 방법입니다. <em>그런데</em> 고유명사와 코드명에는 키워드 검색이 여전히 낫습니다.</li>
+      <li><b>2020년대 · 하이브리드와 재순위</b>키워드 검색(희소)과 의미 검색(밀집)을 섞고, 재순위 모델로 다시 걸러 내는 구성이 실무에서 널리 쓰입니다. <em>그런데</em> 모델의 말투와 행동 자체를 바꿔야 하는 일은 RAG로 할 수 없습니다. 다음 레슨 파인튜닝이 그 영역입니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">파이프라인과 청킹</div>
+    <div class="chips"><span class="chip">수집</span><span class="chip">청킹</span><span class="chip">임베딩</span><span class="chip">색인</span><span class="chip">검색</span><span class="chip">재순위</span><span class="chip">생성</span></div>
+    <ul class="plain">
+      <li><b>수집~색인</b>(오프라인, 미리 해 두는 단계): 문서를 모아 정리하고, 자르고, 임베딩해서 벡터 DB에 넣습니다.</li>
+      <li><b>검색~생성</b>(온라인, 질문이 들어올 때 하는 단계): 질문을 임베딩해 상위 k개 청크(잘라 둔 문서 조각)를 찾습니다. 그다음 <b>재순위(rerank)</b> 모델로 더 정밀하게 다시 줄 세웁니다. 마지막으로 프롬프트에 넣어 답합니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>청킹 전략</th><th>특징</th></tr>
+      <tr><td class="id">고정 길이</td><td>단순하고 빠름. 문장 중간이 잘릴 수 있음</td></tr>
+      <tr><td class="id">문단·제목 기준</td><td>구조를 살려 의미가 온전함</td></tr>
+      <tr><td class="id">겹침(overlap)</td><td>경계 문장이 두 청크에 모두 들어가서 끊김이 줄어듦</td></tr>
+    </table></div>
+    <details class="proc"><summary><span class="pid">계산</span><span class="pn">청크 개수</span></summary><div class="pbody">문서 1,000 토큰, 청크 250, 겹침 50 이면 이동폭(stride)=250−50=200. 시작 위치 0, 200, 400, 600, 800 으로 5개. 마지막은 800~1,000 구간 200 토큰. 저장 토큰은 250×4+200=1,200 으로 원본의 1.2배입니다.</div></details>
+    <div class="formula">청크 수 ≈ ⌈(문서길이 − 겹침) ÷ (청크길이 − 겹침)⌉<small>예: (1000−50)÷200=4.75 → 5개</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">검색 방식과 평가</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>강점 / 약점</th></tr>
+      <tr><td class="id">희소(BM25)</td><td>정확한 키워드·코드명에 강함 / 동의어에 약함</td></tr>
+      <tr><td class="id">밀집(임베딩)</td><td>의미 유사에 강함 / 고유명사·숫자에 약함</td></tr>
+      <tr><td class="id">하이브리드</td><td>둘을 합쳐 서로의 약점을 보완</td></tr>
+    </table></div>
+    <p>두 검색 결과의 순위를 합치는 흔한 방법이 RRF(Reciprocal Rank Fusion)입니다.</p>
+    <div class="formula">RRF 점수 = Σ 1 ÷ (60 + 순위)<small>상수 60은 흔히 쓰는 값. 여러 검색기에서 두루 높은 문서가 이깁니다</small></div>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">문서 A, B</span></summary><div class="pbody">A: BM25 1위, 밀집 3위 → 1/61+1/63=0.01639+0.01587=0.03227. B: BM25 2위, 밀집 1위 → 1/62+1/61=0.01613+0.01639=0.03252. B가 근소하게 앞섭니다.</div></details>
+    <ul class="plain">
+      <li><b>재현율@k</b>(recall@k): 정답이 든 문서가 상위 k개 안에 있는 비율입니다. 10개 질문 중 7개가 상위 5개 안에 정답을 포함하면 recall@5=0.7.</li>
+      <li><b>충실도</b>(faithfulness): 답에 담긴 주장이 제공된 문서로 뒷받침되는 비율입니다. 주장 4개 중 3개가 근거 있으면 0.75.</li>
+      <li><b>답변 관련성</b>(answer relevance): 답이 질문에 실제로 맞게 답하고 있는지 봅니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>RAG는 환각을 줄일 뿐 없애지는 못합니다. 검색이 틀리거나 모델이 문서를 무시하면 여전히 틀립니다. 충실도는 문서와 답의 관계를 보는 것입니다. 문서가 사실인지는 따로 확인해야 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실패 유형과 처방</div>
+    <div class="tbl"><table>
+      <tr><th>증상</th><th>처방</th></tr>
+      <tr><td class="id">정답 문서를 못 찾음</td><td>청킹 조정, 하이브리드 검색, 질문 다시 쓰기</td></tr>
+      <tr><td class="id">찾았지만 순위가 낮음</td><td>재순위 모델 추가</td></tr>
+      <tr><td class="id">문서를 무시하고 지어냄</td><td>근거 인용 요구, 문서 없으면 모른다고 답하게</td></tr>
+      <tr><td class="id">낡은 문서 인용</td><td>갱신 주기를 정하고, 메타데이터(날짜 같은 부가 정보)로 거르기</td></tr>
+      <tr><td class="id">권한 없는 문서 노출</td><td>검색 단계에서 접근 권한으로 거르기</td></tr>
+    </table></div>
+    <div class="note"><b>순서</b> 먼저 검색 품질(recall@k)을 재고, 그다음 생성 품질을 봅니다. 검색이 나쁜데 프롬프트만 고치면 소용이 없습니다.</div>
+    <div class="note"><b>RAG가 꼭 필요한가부터</b> 문서가 적어서 컨텍스트 윈도에 다 들어가면, 검색 없이 전부 넣고 프롬프트 캐싱(10강)으로 비용을 낮추는 쪽이 더 단순하고 검색 실패도 없습니다. 문서가 많거나, 자주 바뀌거나, 사람마다 볼 수 있는 문서가 다르면 RAG가 맞습니다. 또 요즘은 모델이 검색 도구를 스스로 여러 번 부르는 방식(에이전트형 RAG)도 흔합니다. 선택 기준은 <a href="rag.html#l11">rag.html#l11</a> 에 있습니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>검색해 온 문서도 공격 통로입니다. 문서 안에 숨은 지시를 모델이 따를 수 있습니다(간접 프롬프트 인젝션, 9강). 검색 결과는 지시가 아니라 자료로 다루고, 권한은 검색 단계에서 거릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>챗봇이 한 말을 회사가 책임지다</b>2024년 2월 캐나다 브리티시컬럼비아 시민분쟁해결재판소는 승객의 청구를 받아들였습니다. 에어캐나다 웹사이트 챗봇이 알려 준 상조 운임 환급 안내가 틀렸다는 청구였습니다. 항공사는 챗봇의 답에 책임이 없다고 주장했지만, 재판소는 받아들이지 않았습니다. 교훈은 챗봇의 답을 근거 문서와 대조하는 장치가 서비스 책임의 일부라는 점입니다.<small class="src">출처: Moffatt v. Air Canada, 2024 BCCRT 149 (BC Civil Resolution Tribunal)</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">작은 검색기를 만들고 recall@2 재기</p><p class="pm">준비물: 파이썬과 scikit-learn(pip install scikit-learn) · 약 12분</p><ol class="steps">
+        <li>문서 5개와 질문 2개(정답 문서 번호 포함)를 만듭니다.<pre class="code"><code>from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+docs = ["refund within 7 days of purchase",
+        "shipping takes 3 days by courier",
+        "password reset link is sent by email",
+        "contact support by phone or email",
+        "refund is paid to the original card"]
+qs = {"how do i get a refund": 0, "reset my password": 2}</code></pre></li>
+        <li>TF-IDF 검색으로 상위 2개를 찾고 recall@2 를 계산합니다.<pre class="code"><code>v = TfidfVectorizer()
+D = v.fit_transform(docs)
+hit = 0
+for q, ans in qs.items():
+    s = cosine_similarity(v.transform([q]), D)[0]
+    top = s.argsort()[::-1][:2]
+    print(q, "-&gt;", [int(i) for i in top],
+          s[top].round(2))
+    hit += ans in top
+print("recall@2 =", hit / len(qs))</code></pre><span class="out">예상 결과: [0, 4] [0.39 0.32], [2, 4] [0.59 0. ], recall@2 = 1.0</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> 질문에 how can i return my money 를 추가하고 정답을 0으로 두세요. 단어가 겹치지 않을 때 검색이 어떻게 되는지 보세요. 그리고 이것이 의미 검색이 필요한 이유인지 생각해 보세요.</p><details><summary>결과 확인</summary><p>return과 money는 문서에 없어 키워드 방식은 정답 문서를 상위에 올리지 못합니다(점수가 거의 0). 동의어를 이해하는 임베딩 검색이나 하이브리드가 필요한 장면입니다. 위 코드는 실행 확인 완료, 확장 질문의 결과는 직접 확인하세요.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>수청임색검재생</b> 수집, 청킹, 임베딩, 색인, 검색, 재순위, 생성입니다. 일곱 글자로 파이프라인(작업이 이어지는 순서)을 외웁니다.</p><p><b>넓게 찾고 좁게 고른다</b> 1차 검색은 넓게, 재순위는 정밀하게.</p><p><b>BM25는 철자, 밀집은 뜻</b> 정확한 철자가 중요하면 BM25, 비슷한 뜻이 중요하면 임베딩 검색입니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 신입의 RAG 보고서</p>
+      <p>신입이 쓴 보고서 5줄 중 3줄이 틀렸습니다. (1) 질문할 때마다 RAG가 모델 가중치를 갱신한다. (2) 청크 500, 겹침 100 이면 이동폭은 400이다. (3) recall@k는 상위 k개 안에 정답 문서가 있는 비율이다. (4) BM25는 뜻이 같고 단어가 다른 문서에 특히 강하다. (5) 재순위는 최종 답변 문장을 생성한다. 틀린 줄을 고르고 고치세요.</p>
+      <details><summary>힌트 1</summary><p>가중치를 바꾸는 것은 RAG인가요, 파인튜닝인가요? (1)부터 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>BM25는 철자, 밀집은 뜻입니다. 그리고 재순위 모델이 내놓는 것은 문장이 아니라 점수입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>틀린 줄은 (1), (4), (5). (1) RAG는 가중치를 바꾸지 않고 입력에 문서를 붙입니다. (4) 동의어에 강한 것은 밀집 검색이고 BM25는 정확한 키워드에 강합니다. (5) 답변은 생성 모델이 쓰고 재순위는 후보 문서의 순서만 다시 매깁니다. (2)는 500−100=400 으로 맞고 (3)도 올바른 정의입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>RAG를 쓰는 가장 큰 이유가 아닌 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="최신 정보 반영은 RAG의 대표 이유입니다. 문서 저장소만 갱신하면 모델을 다시 학습할 필요가 없습니다.">최신 정보를 모델 재학습 없이 반영한다</button>
+        <button class="opt" type="button" data-why="사내 지식 활용은 RAG의 대표 이유입니다. 모델이 모르는 내부 문서를 컨텍스트로 제공합니다.">모델이 모르는 사내 문서를 활용한다</button>
+        <button class="opt" type="button" data-ok>모델의 가중치를 직접 갱신해 영구 학습시킨다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>RAG는 가중치를 바꾸지 않고 입력에 문서를 붙입니다. 가중치를 바꾸는 것은 파인튜닝입니다. 한 줄 정리: RAG는 책을 펴 주는 것, 파인튜닝은 머리를 고치는 것.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>청크를 너무 작게 자르면 생기는 문제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>문맥이 끊겨 의미가 부족한 조각이 검색된다</button>
+        <button class="opt" type="button" data-why="너무 크게 자를 때의 문제입니다. 작게 자르면 오히려 한 청크에 담긴 정보가 적어집니다.">한 청크에 관련 없는 내용이 많이 섞인다</button>
+        <button class="opt" type="button" data-why="청크 크기는 임베딩 모델 차원과 무관합니다. 차원은 임베딩 모델이 정하는 고정값입니다.">임베딩 차원이 자동으로 줄어든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>작으면 정밀하지만 맥락이 모자라고, 크면 풍부하지만 잡음이 섞입니다. 겹침과 구조 기준 청킹으로 균형을 맞춥니다. 한 줄 정리: 작으면 쪽지, 크면 두꺼운 책 한 권.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>제품 코드 AX-7731 을 묻는데 의미 검색이 엉뚱한 문서를 가져옵니다. 가장 적절한 개선은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="temperature는 생성 단계의 값이고 검색 실패 원인이 아닙니다. 엉뚱한 문서를 가져오는 문제는 검색 단계에서 풀어야 합니다.">생성 temperature를 높인다</button>
+        <button class="opt" type="button" data-ok>BM25를 섞은 하이브리드 검색을 적용한다</button>
+        <button class="opt" type="button" data-why="모델을 키워도 검색 결과가 바뀌지 않습니다. 정확한 코드 일치는 키워드 검색이 더 잘하는 영역입니다.">더 큰 생성 모델로 교체한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>고유 코드는 키워드 일치가 강력합니다. 밀집 검색의 약점을 BM25가 메웁니다. 한 줄 정리: 코드는 철자로 찾는다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>RAG 파이프라인에서 재순위(reranking)의 역할은? (AWS AI Practitioner 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="문서를 자르는 일은 청킹 단계의 역할입니다. 재순위는 이미 찾은 후보들을 대상으로 합니다.">문서를 적절한 크기로 분할한다</button>
+        <button class="opt" type="button" data-why="벡터화는 임베딩 단계입니다. 재순위는 벡터를 만들지 않고 후보의 관련도를 다시 매깁니다.">문서를 벡터로 변환한다</button>
+        <button class="opt" type="button" data-ok>1차 검색 후보를 더 정밀한 모델로 다시 평가해 순서를 바꾼다</button>
+        <button class="opt" type="button" data-why="최종 답 생성은 생성 모델의 일입니다. 재순위 모델은 점수를 내는 것이지 답을 쓰지 않습니다.">최종 답변 문장을 생성한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>빠른 1차 검색으로 후보를 넓게 뽑고, 느리지만 정밀한 재순위로 상위만 추립니다. 넓게 찾고 좁게 고른다고 기억하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS AI Practitioner</span><span class="chip">Google Gen AI Leader</span><span class="chip">NVIDIA Gen AI</span><span class="chip">Azure AI-103</span><span class="chip">AWS ML Engineer</span></div>
+    <p>RAG가 해결하는 문제, 파이프라인 단계의 순서, 벡터 DB의 역할을 고르는 상황 문제가 반복해서 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>HNSW·IVF</b> ANN 색인(빨리 찾기 위한 목차 만들기) 알고리즘입니다. <a href="algo.html#l10">algo.html#l10</a> 에서 원리를 봅니다.</li>
+      <li><b>질의 재작성</b> 사용자 질문을 검색에 맞게 바꿔 써서 recall을 높입니다.</li>
+      <li><b>그래프 RAG</b> 문서 간 관계를 그래프로 엮는 확장 방식입니다. <a href="rag.html#l10">rag.html#l10</a> 에서 다룹니다.</li>
+      <li><b>RAG 책</b> 이 레슨은 맛보기입니다. 청킹, 하이브리드, 재순위, 평가, 운영을 하나씩 실습하려면 <a href="rag.html">rag.html</a> 로 가세요.</li>
+      <li><b>평가 도구</b> 충실도와 관련성을 자동으로 채점하는 방법은 9강의 LLM 심판과 이어집니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>RAG는 지식을 넣는 방법이었습니다. 다음 레슨은 모델의 행동과 말투 자체를 바꾸는 파인튜닝입니다. 둘 중 무엇을 고를지 기준을 표로 비교합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

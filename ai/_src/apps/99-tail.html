@@ -1,0 +1,119 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>이미지는 H×W×C 텐서입니다. 과제는 출력 모양으로 구분합니다. 분류(라벨 1), 검출(상자), 분할(픽셀), 추적(ID 유지)입니다.</li>
+    <li>IoU = 교집합/합집합. 정밀도 = TP/(TP+FP), 재현율 = TP/(TP+FN). AP 는 PR 곡선 아래 넓이이고, mAP 는 클래스별 AP 의 평균입니다.</li>
+    <li>NMS 는 점수 높은 상자를 남기고 IoU 가 임계값 이상인 상자를 지웁니다. 1단계(YOLO·SSD)는 빠르고, 2단계(R-CNN)는 정교합니다. DETR 은 NMS 가 필요 없습니다.</li>
+    <li>U-Net 은 스킵 연결을 씁니다. Dice = 2|A∩B|/(|A|+|B|), ViT 패치 수 = (H/P)×(W/P) 입니다. CLIP 은 이미지와 글을 대조 학습합니다.</li>
+    <li>RL 에서 에이전트는 환경에서 행동하고 보상을 받습니다. 반환값은 G = r + γ·G(다음)입니다. V 는 상태의 가치이고, Q 는 상태와 행동의 가치입니다.</li>
+    <li>MDP = (S, A, P, R, γ) 입니다. 마르코프 성질은 미래가 현재 상태에만 달려 있다는 가정입니다.</li>
+    <li>벨만 최적 방정식은 Q* = r + γ·max Q* 입니다. Q-learning 은 max 를 쓰고(off-policy), SARSA 는 실제로 고른 a' 를 씁니다(on-policy).</li>
+    <li>DQN 은 재현 버퍼와 타깃 네트워크를 씁니다(이산 행동용). Double DQN 은 과대추정을 줄입니다. 정책 경사에는 기준선과 어드밴티지를 씁니다.</li>
+    <li>PPO 는 비율 클리핑을 쓰고, SAC 는 엔트로피 보너스를 씁니다. DDPG 와 SAC 는 연속 행동을 다룹니다.</li>
+    <li>음성에서는 스펙트로그램, MFCC, CTC 를 배웠습니다. 추천에서는 두 타워와 NDCG·MAP·Hit@k 를 배웠습니다. 밴딧에서는 ε-탐욕, UCB, 톰슨 샘플링을 배웠습니다.</li>
+    <li>자율주행에서는 센서 융합(초기·후기), BEV, 지연 예산(합계와 한도 비교)을 배웠습니다. 양자화(FP32→INT8)로 메모리가 1/4 로 줄어듭니다.</li>
+    <li>sim2real 은 도메인 무작위화와 도메인 적응으로 줄입니다. 모방 학습에서 BC 는 복합 오류가 있고 DAgger 가 이를 보완합니다. 오프라인 RL 은 분포 이동을 조심해야 합니다.</li>
+    <li>안전 분야에서는 적대적 예제, OOD 탐지, 불확실성(우연적·인식적), ECE, CMDP, ODD 를 배웠습니다. 고장은 ISO 26262 가, 성능 한계는 SOTIF 가 다룹니다.</li>
+  </ul>
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>이름</th><th>식</th></tr>
+    <tr><td class="id">IoU</td><td>교집합 / (A + B − 교집합)</td></tr>
+    <tr><td class="id">정밀도 · 재현율</td><td>TP/(TP+FP) · TP/(TP+FN)</td></tr>
+    <tr><td class="id">Dice</td><td>2|A∩B| / (|A| + |B|)</td></tr>
+    <tr><td class="id">반환값</td><td>G = r₁ + γr₂ + γ²r₃ + …</td></tr>
+    <tr><td class="id">Q-learning</td><td>Q ← Q + α[r + γ max Q' − Q]</td></tr>
+    <tr><td class="id">SARSA</td><td>Q ← Q + α[r + γ Q(s',a') − Q]</td></tr>
+    <tr><td class="id">DQN 목표</td><td>y = r + γ max Q_target(s',a')</td></tr>
+    <tr><td class="id">PPO 목적</td><td>min(rA, clip(r, 1−ε, 1+ε)A)</td></tr>
+    <tr><td class="id">NDCG</td><td>DCG/IDCG, DCG = Σ rel / log₂(i+1)</td></tr>
+    <tr><td class="id">UCB</td><td>평균 + c√(ln t / N)</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>비교</th><th>핵심 차이</th></tr>
+    <tr><td class="id">MC vs TD</td><td>에피소드 끝 실제 G vs 한 걸음 부트스트랩</td></tr>
+    <tr><td class="id">on vs off-policy</td><td>행동 정책 = 학습 정책 인가</td></tr>
+    <tr><td class="id">초기 vs 후기 융합</td><td>원시 데이터 합침 vs 검출 결과 합침</td></tr>
+    <tr><td class="id">BC vs IRL</td><td>행동 따라 하기 vs 보상 찾기</td></tr>
+    <tr><td class="id">26262 vs 21448</td><td>고장 위험 vs 성능 한계 위험</td></tr>
+  </table></div>
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">Pixel / Channel</span> 픽셀 / 채널</dt><dd>이미지의 한 칸 / 색 성분 수(RGB 는 3)</dd>
+    <dt><span class="mono">Tensor</span> 텐서</dt><dd>여러 방향으로 늘어놓은 숫자 배열. 이미지는 H×W×C</dd>
+    <dt><span class="mono">Augmentation</span> 증강</dt><dd>라벨의 뜻이 안 바뀌는 변형으로 학습 데이터를 늘리는 방법</dd>
+    <dt><span class="mono">Semantic / Instance / Panoptic</span></dt><dd>클래스만 / 개체까지 / 둘 다 구분하는 분할</dd>
+    <dt><span class="mono">IoU</span></dt><dd>두 영역의 교집합 / 합집합</dd>
+    <dt><span class="mono">AP / mAP</span></dt><dd>PR 곡선 아래 넓이 / 클래스 평균</dd>
+    <dt><span class="mono">NMS</span> 비최대 억제</dt><dd>겹치는 상자 중 점수가 가장 높은 것만 남기는 후처리</dd>
+    <dt><span class="mono">Anchor</span> 앵커</dt><dd>미리 정해 둔 기준 상자. 얼마나 옮길지(오프셋)를 예측</dd>
+    <dt><span class="mono">RPN</span></dt><dd>Faster R-CNN 의 후보 영역 제안 네트워크</dd>
+    <dt><span class="mono">DETR</span></dt><dd>Transformer 와 이분 매칭으로 NMS 없이 검출하는 모델</dd>
+    <dt><span class="mono">Skip connection</span> 스킵 연결</dt><dd>인코더 특징을 디코더에 직접 연결(U-Net)</dd>
+    <dt><span class="mono">Transposed convolution</span> 전치 합성곱</dt><dd>값을 배우면서 이미지를 키우는 연산</dd>
+    <dt><span class="mono">Dice / mIoU</span></dt><dd>분할 중첩 지표 / 클래스별 IoU 의 평균</dd>
+    <dt><span class="mono">ViT</span></dt><dd>이미지를 패치 토큰으로 바꿔 Transformer 에 넣는 모델</dd>
+    <dt><span class="mono">Inductive bias</span> 귀납 편향</dt><dd>구조가 미리 가진 가정. CNN 은 가까운 픽셀을 중요하게 봄</dd>
+    <dt><span class="mono">CLIP</span></dt><dd>이미지와 글을 대조 학습한 모델. 제로샷(따로 배우지 않은 분류)에 사용</dd>
+    <dt><span class="mono">SAM</span></dt><dd>점·상자 같은 힌트(프롬프트)로 마스크를 내는 범용 분할 모델. 후속판은 영상(SAM 2)과 글 프롬프트(SAM 3)로 넓어짐</dd>
+    <dt><span class="mono">Agent / Environment</span></dt><dd>행동하는 주체 / 상호작용 대상</dd>
+    <dt><span class="mono">Return</span> 반환값</dt><dd>할인한 보상을 모두 더한 값 G</dd>
+    <dt><span class="mono">Discount factor γ</span> 할인율</dt><dd>먼 미래 보상을 얼마나 줄여 볼지 정하는 값(0~1)</dd>
+    <dt><span class="mono">Policy</span> 정책</dt><dd>상태에서 행동을 고르는 규칙 π(a|s)</dd>
+    <dt><span class="mono">Value function</span> 가치 함수</dt><dd>V(s), Q(s,a). 기대 반환값</dd>
+    <dt><span class="mono">MDP</span></dt><dd>상태·행동·전이·보상·할인율로 쓴 순차 결정 문제</dd>
+    <dt><span class="mono">Markov property</span> 마르코프 성질</dt><dd>미래는 현재 상태에만 달려 있음</dd>
+    <dt><span class="mono">Bellman equation</span> 벨만 방정식</dt><dd>가치를 즉시 보상과 다음 상태 가치로 쓴 재귀식(같은 모양이 되풀이되는 식)</dd>
+    <dt><span class="mono">TD error</span></dt><dd>목표 − 현재 추정. 값을 얼마나 고칠지 정함</dd>
+    <dt><span class="mono">On-policy / Off-policy</span></dt><dd>행동하는 정책을 그대로 학습 / 다른 정책이 모은 데이터로 학습</dd>
+    <dt><span class="mono">ε-greedy</span> ε-탐욕</dt><dd>확률 ε 로 무작위 행동을 해 탐험</dd>
+    <dt><span class="mono">Model-based / Model-free</span></dt><dd>환경 모델을 사용 / 경험만으로 학습</dd>
+    <dt><span class="mono">Experience replay</span> 경험 재현</dt><dd>버퍼에서 무작위로 뽑아 학습(DQN)</dd>
+    <dt><span class="mono">Target network</span> 타깃 네트워크</dt><dd>목표값 계산용으로 가끔만 고치는 복사본 신경망</dd>
+    <dt><span class="mono">Advantage</span> 어드밴티지</dt><dd>A = Q − V. 평균보다 좋은 정도</dd>
+    <dt><span class="mono">Actor-Critic</span></dt><dd>정책(actor)과 가치(critic)를 함께 학습</dd>
+    <dt><span class="mono">PPO / SAC</span></dt><dd>비율을 잘라 정책을 안정적으로 고치는 방법 / 엔트로피(무작위성)를 쓰는 off-policy</dd>
+    <dt><span class="mono">Reward hacking</span> 보상 해킹</dt><dd>설계 의도와 다르게 보상 점수만 올리는 편법</dd>
+    <dt><span class="mono">MFCC</span></dt><dd>멜 스펙트로그램에서 뽑은 음성 특징 숫자</dd>
+    <dt><span class="mono">CTC</span></dt><dd>어느 조각이 어느 글자인지 몰라도 학습하는 손실(blank 사용)</dd>
+    <dt><span class="mono">Two-tower</span> 두 타워</dt><dd>사용자와 아이템을 따로 임베딩해 내적으로 점수를 냄</dd>
+    <dt><span class="mono">NDCG / MAP / Hit@k</span></dt><dd>순위에 따라 점수를 주는 지표 / 평균 정밀도의 평균 / 상위 k 안에 정답이 있는지</dd>
+    <dt><span class="mono">Multi-armed bandit</span> 멀티 암드 밴딧</dt><dd>상태가 없는 탐험-활용 문제</dd>
+    <dt><span class="mono">Sensor fusion</span> 센서 융합</dt><dd>여러 센서 정보를 합쳐 인식을 개선하는 기술</dd>
+    <dt><span class="mono">BEV</span></dt><dd>위에서 내려다본 격자 표현. 여러 카메라를 합칠 때 사용</dd>
+    <dt><span class="mono">Quantization</span> 양자화</dt><dd>숫자 정밀도를 낮춰(예: INT8) 메모리와 연산을 줄이는 방법</dd>
+    <dt><span class="mono">Domain randomization</span> 도메인 무작위화</dt><dd>시뮬레이션의 설정 값을 무작위로 바꿔 가며 학습</dd>
+    <dt><span class="mono">Behavioral cloning / DAgger</span></dt><dd>전문가 행동 따라 하기 / 정책이 간 상태에 전문가 라벨 추가</dd>
+    <dt><span class="mono">Offline RL</span> 오프라인 RL</dt><dd>미리 모은 로그로만 학습. 분포 이동이 핵심 문제</dd>
+    <dt><span class="mono">IRL</span> 역강화학습</dt><dd>시연을 보고 보상 함수를 추정</dd>
+    <dt><span class="mono">Adversarial example</span> 적대적 예제</dt><dd>작은 변화로 모델을 속이는 입력</dd>
+    <dt><span class="mono">OOD</span> 분포 밖</dt><dd>학습 때 본 데이터 범위 밖의 입력. 알아채는 탐지가 필요</dd>
+    <dt><span class="mono">ECE</span></dt><dd>확신과 정확도의 차이를 비율로 가중해 평균한 보정 오차</dd>
+    <dt><span class="mono">ODD</span> 운행 설계 영역</dt><dd>시스템이 안전하게 동작하도록 설계된 조건 범위</dd>
+    <dt><span class="mono">SOTIF</span> ISO 21448</dt><dd>의도한 기능의 성능 한계로 생기는 위험을 다루는 표준</dd>
+    <dt><span class="mono">VLA</span></dt><dd>영상과 언어를 받아 로봇 행동을 내는 모델</dd>
+    <dt><span class="mono">WER</span> 단어 오류율</dt><dd>(대체 + 삭제 + 삽입) ÷ 기준 단어 수. 음성 인식 품질 지표</dd>
+    <dt><span class="mono">SAE Level</span> 자동화 단계</dt><dd>L0~L2 는 사람이 책임지는 운전자 지원, L3~L5 는 시스템이 주행을 맡는 단계</dd>
+    <dt><span class="mono">UN R157 / R185</span></dt><dd>유엔의 레벨 3 차로 유지 기준 / 자율주행 시스템 전반 기준(2026-06 채택)</dd>
+    <dt><span class="mono">Safety case</span> 안전 논거</dt><dd>시스템이 안전하다는 주장과 그 증거를 묶은 문서</dd>
+  </dl>
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>IoU, 정밀도·재현율, AP 를 종이에 손으로 계산할 수 있다</li>
+    <li>NMS 를 점수가 다른 상자 4개로 손추적할 수 있다</li>
+    <li>반환값과 Q-learning, SARSA 갱신을 숫자로 계산할 수 있다</li>
+    <li>DQN 목표, Double DQN 목표, PPO 클리핑 값을 계산할 수 있다</li>
+    <li>NDCG, AP, ECE 를 손으로 구할 수 있다</li>
+    <li>지연 예산표를 만들고 이동 거리로 환산할 수 있다</li>
+    <li>이 책 뒤에 공부할 것: <a href="llm.html#l10">LLM 서빙·멀티모달</a>, <a href="mlops.html#l9">AI 보안</a>, ISO 26262·SOTIF·ISO/PAS 8800 공식 문서(iso.org), 시뮬레이터 실습(CARLA 등)</li>
+  </ul>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 역사와 사례는 공개된 논문·보고서를 바탕으로 했으며, 표준(ISO 26262, ISO 21448, ISO/PAS 8800)의 세부 요구와 발행 연도는 공식 문서에서 확인해야 합니다. 작성일 2026-11-24, 검수 2026-12-14. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
+</footer>

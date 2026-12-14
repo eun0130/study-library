@@ -1,0 +1,239 @@
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>이산수학 1: 집합·명제 논리·진리표·불리언</h2>
+  <p class="hook">"가정이 거짓이면 그 약속은 무조건 참이다." 논리학에서 "비가 오면 땅이 젖는다"는 약속은 비가 안 와도 깨지지 않습니다. 이 이상한 규칙을 모르면 if 문과 데이터 필터에서 계속 틀립니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI 코드의 조건 대부분은 논리입니다. <span class="mono">if age &gt;= 18 and member</span>, 데이터 필터 <span class="mono">(a | b) &amp; ~c</span>, 결정 트리의 분기 규칙, 검색 엔진의 AND/OR 질의, 비트 마스크. 집합은 "이 사용자 그룹과 저 그룹의 겹침", 데이터 중복 제거, 자카드 유사도 같은 곳에 쓰입니다.</p><p>수학이 "연속적인 값"을 다룬다면 <b>이산수학(discrete mathematics)</b>은 "하나, 둘 셀 수 있는 것"(참/거짓, 원소, 경우)을 다룹니다. 컴퓨터가 바로 그런 세계입니다. 이 레슨은 논리와 집합, 다음 레슨은 세기와 그래프입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>집합은 <b>동아리 명단</b>, 명제는 <b>예/아니오로 답할 수 있는 문장</b>입니다. "철수는 축구부 소속이다"는 참 또는 거짓이 분명하니 명제이고, "축구는 재미있다"는 사람마다 달라 명제가 아닙니다. 그리고 두 동아리의 명단을 겹쳐 보면 "둘 다 가입한 사람"(교집합)이 나옵니다. 한계: 현실의 "비슷하다·조금 맞다"는 불리언(참/거짓 둘만)으로 표현하기 어렵습니다. 그것을 다루는 것이 확률과 퍼지 논리입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">집합(set)</span>: 서로 다른 것들의 모임입니다. 합집합 <span class="mono">A ∪ B</span>, 교집합 <span class="mono">A ∩ B</span>, 차집합 <span class="mono">A − B</span>, 여집합 <span class="mono">Aᶜ</span>, 부분집합 <span class="mono">A ⊆ B</span>. 원소가 n 개면 부분집합은 2ⁿ 개입니다.</li>
+      <li><span class="term">명제 논리(propositional logic)</span>: 명제를 ¬(아니다), ∧(그리고), ∨(또는), →(이면), ↔(일 때만)으로 엮고, 진리표(truth table)로 참·거짓을 모든 경우에 대해 따집니다.</li>
+      <li><span class="term">불리언 대수(Boolean algebra)</span>: 0 과 1 만 쓰는 계산입니다. 논리 연산 AND·OR·NOT 이 곧 전자회로의 논리 게이트이고, 컴퓨터의 모든 판단이 이것으로 이루어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 학생 30명이 있습니다. 18명은 수학을 좋아하고, 15명은 과학을 좋아하며, 7명은 둘 다 좋아합니다. 둘 중 하나라도 좋아하는 학생은 몇 명일까요?</p><p>18 + 15 = 33 이지만 둘 다 좋아하는 7명을 두 번 셌으니 한 번 빼 줍니다. 33 − 7 = 26 명입니다. 그러면 둘 다 안 좋아하는 학생은 30 − 26 = 4 명입니다. 이것이 곧 <b>포함-배제 원리</b> <span class="mono">|A ∪ B| = |A| + |B| − |A ∩ B|</span> 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>기원전 4세기 · 아리스토텔레스의 삼단논법</b>"모든 사람은 죽는다, 소크라테스는 사람이다, 따라서…" 같은 추론의 형식을 정리했습니다. <em>그런데</em> 말로 하는 논리라 계산하듯 따지기 어려웠습니다.</li>
+      <li><b>1854년 · 조지 불, 『사고의 법칙』</b>불은 논리를 0 과 1 의 대수로 바꾸었습니다(불리언 대수). <em>그런데</em> 당시에는 이것을 기계에 올릴 방법이 없었습니다.</li>
+      <li><b>1870년대 · 게오르크 칸토어의 집합론</b>무한까지 포함해 "모임"을 엄밀히 다루는 집합 이론이 세워졌고, 수학 전체의 바탕 언어가 되었습니다. <em>그런데</em> 논리와 회로가 연결되는 일은 아직이었습니다.</li>
+      <li><b>1937년 · 클로드 섀넌의 석사 논문</b>섀넌은 릴레이(전기 스위치) 회로를 불리언 대수로 설계·단순화할 수 있음을 보였습니다(논문 공개는 1938년). 스위치의 켜짐/꺼짐이 곧 참/거짓이 된 것입니다. <em>그런데</em> 이렇게 만든 컴퓨터가 풀 문제가 얼마나 많은 경우를 따져야 하는지가 새 문제가 되었습니다.</li>
+      <li><b>다음 레슨</b>경우의 수, 비둘기집, 그래프로 "얼마나 많은 경우인가"를 세어 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">집합 연산과 포함-배제</div>
+    <p><span class="mono">A = {1, 2, 3, 4}</span>, <span class="mono">B = {3, 4, 5}</span>, 전체집합 <span class="mono">U = {1, …, 6}</span> 일 때를 손으로 풀어 봅니다.</p>
+    <div class="tbl"><table>
+      <tr><th>연산</th><th>결과</th></tr>
+      <tr><td class="id">A ∪ B</td><td>{1, 2, 3, 4, 5}</td></tr>
+      <tr><td class="id">A ∩ B</td><td>{3, 4}</td></tr>
+      <tr><td class="id">A − B</td><td>{1, 2}</td></tr>
+      <tr><td class="id">대칭차 A △ B</td><td>{1, 2, 5} (한쪽에만 있는 것)</td></tr>
+      <tr><td class="id">Aᶜ = U − A</td><td>{5, 6}</td></tr>
+      <tr><td class="id">A × B (곱집합)</td><td>(1,3), (1,4), … 모두 4 × 3 = 12 개의 순서쌍</td></tr>
+    </table></div>
+    <div class="formula">|A ∪ B| = |A| + |B| − |A ∩ B|  ·  |P(A)| = 2ⁿ  ·  |A × B| = |A|·|B|<small>합집합 크기(겹침을 한 번 뺌), 원소 n 개 집합의 부분집합 수, 곱집합의 크기. 예: {3, 4, 5} 의 부분집합은 2³ = 8 개.</small></div>
+    <div class="note"><b>드모르간(집합 판)</b> (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ, (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ. "A 또는 B 가 아니다"는 "A 도 아니고 B 도 아니다"입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">진리표와 논리 법칙</div>
+    <div class="tbl"><table>
+      <tr><th>p</th><th>q</th><th>p∧q</th><th>p∨q</th><th>p→q</th></tr>
+      <tr><td>참</td><td>참</td><td>참</td><td>참</td><td>참</td></tr>
+      <tr><td>참</td><td>거짓</td><td>거짓</td><td>참</td><td>거짓</td></tr>
+      <tr><td>거짓</td><td>참</td><td>거짓</td><td>참</td><td>참</td></tr>
+      <tr><td>거짓</td><td>거짓</td><td>거짓</td><td>거짓</td><td>참</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>p → q 는 p 가 참이고 q 가 거짓일 때만 거짓</b>입니다. "약속을 어긴 경우"만 거짓이라고 읽습니다. p 가 거짓이면 약속이 시작도 안 했으니 참입니다. 같은 값: <span class="mono">p → q ≡ ¬p ∨ q</span>.</li>
+      <li><b>대우(contrapositive)</b> <span class="mono">¬q → ¬p</span> 는 원래 명제와 항상 같은 값입니다. <b>역</b> <span class="mono">q → p</span> 와 <b>이</b> <span class="mono">¬p → ¬q</span> 는 같지 않습니다.</li>
+      <li><b>드모르간</b>: <span class="mono">¬(p ∧ q) ≡ ¬p ∨ ¬q</span>, <span class="mono">¬(p ∨ q) ≡ ¬p ∧ ¬q</span>. 부정이 괄호를 깨면 and 와 or 가 뒤집힙니다.</li>
+      <li><b>항진명제(tautology)</b>는 언제나 참(예: <span class="mono">p ∨ ¬p</span>), <b>모순(contradiction)</b>은 언제나 거짓(<span class="mono">p ∧ ¬p</span>)입니다.</li>
+      <li><b>한정 기호</b>: ∀(모든), ∃(어떤). 부정은 짝이 바뀝니다. ¬(∀x P(x)) ≡ ∃x ¬P(x). "모든 학생이 합격"의 부정은 "합격하지 못한 학생이 적어도 한 명 있다"입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>(1) 역과 대우: "비가 오면 땅이 젖는다"의 대우 "땅이 안 젖었으면 비가 안 왔다"는 참, 역 "땅이 젖었으면 비가 왔다"는 거짓일 수 있습니다(스프링클러). 시험에서 가장 자주 바꿔 놓는 쌍입니다. (2) "또는(∨)"은 둘 다 참일 때도 참(포함적 or)입니다. 배타적 or(XOR, ⊕)는 둘이 달라야 참입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">불리언 대수와 논리 게이트</div>
+    <div class="tbl"><table>
+      <tr><th>게이트</th><th>식 / 출력이 1 인 때</th></tr>
+      <tr><td class="id">AND</td><td>A·B / 둘 다 1</td></tr>
+      <tr><td class="id">OR</td><td>A+B / 하나라도 1</td></tr>
+      <tr><td class="id">NOT</td><td>A′ / 입력의 반대</td></tr>
+      <tr><td class="id">NAND</td><td>(A·B)′ / AND 의 반대. 둘 다 1 일 때만 0</td></tr>
+      <tr><td class="id">NOR</td><td>(A+B)′ / 둘 다 0 일 때만 1</td></tr>
+      <tr><td class="id">XOR</td><td>A⊕B / 두 입력이 서로 다를 때</td></tr>
+    </table></div>
+    <p>NAND 만으로 NOT, AND, OR 를 모두 만들 수 있어서 <b>범용 게이트</b>라고 합니다(NOR 도 같습니다). 변수가 n 개면 진리표의 행은 2ⁿ 개이므로, 변수가 많아지면 모든 경우를 따지는 일이 금방 어려워집니다. 이 "만족하는 값 조합이 있는가"를 묻는 것이 <b>SAT 문제</b>입니다. 컴퓨터에서 코드로는 <span class="mono">and or not</span>(파이썬 논리), <span class="mono">&amp; | ^ ~</span>(비트 연산, 판다스의 불리언 마스크)를 구별해서 씁니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>불리언 피타고라스 세 쌍 문제의 SAT 증명, 2016</b>"자연수를 빨강·파랑 두 색으로 칠할 때, 한 색 안에서 a² + b² = c² 를 만족하는 세 수가 없도록 칠할 수 있는가?"라는 문제입니다. Marijn Heule, Oliver Kullmann, Victor Marek 연구진은 이를 불리언 식(SAT)으로 바꿔 7824 까지는 가능하지만 7825 까지 칠하는 것은 불가능함을 보였습니다. 약 800 코어로 이틀가량 계산했고, 증명 파일은 약 200TB(압축 인증서는 68GB)였습니다. 교훈: 논리식의 모든 경우를 따지는 일은 컴퓨터가 수학의 증명을 대신하는 단계까지 왔고, 증명이 너무 커서 사람이 읽을 수 없다는 새 논쟁도 낳았습니다.<small class="src">출처: M. Heule, O. Kullmann, V. Marek, Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer, SAT 2016 (arXiv:1605.00723)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">진리표를 코드로 만들고 법칙 확인하기</p>
+      <p class="pm">준비물: 파이썬 3(Colab 가능), 설치 불필요 · 약 10분</p>
+      <ol class="steps">
+        <li>p → q 의 진리표를 만들고 (¬p) ∨ q 와 같은지 봅니다.
+          <pre class="code"><code>from itertools import product
+
+def imp(p, q):               # p -&gt; q : p 이면 q
+    return (not p) or q
+
+print("p     q     p-&gt;q   (not p) or q")
+for p, q in product([True, False], repeat=2):
+    print(f"{p!s:5} {q!s:5} {imp(p, q)!s:6} {(not p) or q}")</code></pre><span class="out">예상 결과: 헤더 한 줄 + 네 줄. 둘째 줄(True False)만 False False</span></li>
+        <li>드모르간 법칙이 네 경우 모두에서 맞는지 확인합니다. (1단계 코드 아래에 이어서)
+          <pre class="code"><code>ok = all((not (p and q)) == ((not p) or (not q))
+         for p, q in product([True, False], repeat=2))
+print("De Morgan holds:", ok)</code></pre><span class="out">예상 결과: De Morgan holds: True</span></li>
+        <li>대우와 역이 원래 명제와 같은지 비교합니다.
+          <pre class="code"><code>rows = list(product([True, False], repeat=2))
+print(all(imp(p, q) == imp(not q, not p) for p, q in rows))
+print(all(imp(p, q) == imp(q, p) for p, q in rows))</code></pre><span class="out">예상 결과: True 그리고 False (대우는 항상 같고 역은 다름)</span></li>
+        <li>집합 연산을 파이썬 집합으로 확인합니다.
+          <pre class="code"><code>A = {1, 2, 3, 4}
+B = {3, 4, 5}
+print(A | B, A &amp; B, A - B, A ^ B)
+print(len(A | B) == len(A) + len(B) - len(A &amp; B))
+print(2 ** len(B))</code></pre><span class="out">예상 결과: {1, 2, 3, 4, 5} {3, 4} {1, 2} {1, 2, 5}, 그다음 True, 8</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 변수를 세 개로 늘려 <span class="mono">product([True, False], repeat=3)</span> 로 (p or q) and (not r) 가 참이 되는 행을 모두 출력해 보세요. 몇 줄이 나올까요?</p>
+      <details><summary>결과 확인</summary><p>실제로 실행해 확인했습니다. 1단계 둘째 줄은 <span class="mono">True  False False False</span>(약속 깨짐), 나머지는 참입니다. 바꿔 보기는 8행 중 3행(True True False, True False False, False True False)이 참입니다. r 이 거짓이어야 하고 p, q 중 하나 이상이 참이어야 하므로 2×2 중 3 가지입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">데이터 필터와 진리표를 눈으로 따라가기</p>
+      <p class="pm">pandas 설치와 데이터 표가 필요한 PC·Colab 작업입니다 · Colab 에서 <span class="mono">import pandas as pd</span> 로 바로 실행 가능</p>
+      <p><b>예시 1</b> 판다스 불리언 마스크입니다.</p>
+      <pre class="code"><code>import pandas as pd
+df = pd.DataFrame({"age": [15, 25, 40, 70],
+                   "member": [True, False, True, True]})
+mask = (df["age"] &gt;= 18) &amp; df["member"]
+print(mask.tolist())
+print(df[mask]["age"].tolist())
+print((~mask).sum())</code></pre>
+      <ol class="walk">
+        <li><code>(df["age"] &gt;= 18)</code> 나이가 18 이상이면 True 인 열을 만듭니다.</li>
+        <li><code>&amp; df["member"]</code> 행마다 AND. 파이썬 <span class="mono">and</span> 가 아니라 비트 연산자 <span class="mono">&amp;</span> 를 씁니다.</li>
+        <li><code>~mask</code> 마스크를 뒤집습니다(NOT). 그 합은 False 였던 행의 수입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 세 줄 출력은 각각 무엇일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">[False, False, True, True]
+[40, 70]
+2</pre></div><p>해설: 15세는 미성년이라 False, 25세는 성인이지만 회원이 아니라 False 입니다. 40, 70 만 두 조건을 모두 만족합니다. 괄호를 빼면 <span class="mono">&amp;</span> 가 <span class="mono">&gt;=</span> 보다 먼저 계산됩니다. 이 예에서는 오류도 없이 [True, True, True, True] 라는 틀린 결과가 나오고(실행 확인), 조건이 둘 이상 이어지면 ValueError 가 납니다. 조용히 틀리는 쪽이 더 위험하니 각 조건을 반드시 괄호로 묶습니다.</p></details>
+      <p><b>예시 2</b> 세 변수 모든 경우를 따지는 전수 검사입니다.</p>
+      <pre class="code"><code>from itertools import product
+n = 0
+for p, q, r in product([True, False], repeat=3):
+    if (p or q) and not r:
+        n += 1
+        print(p, q, r)
+print(n)</code></pre>
+      <ol class="walk">
+        <li><code>product(..., repeat=3)</code> 2³ = 8 가지 조합을 만듭니다.</li>
+        <li><code>(p or q) and not r</code> 확인할 논리식입니다.</li>
+        <li><code>n += 1</code> 조건을 만족하는 조합의 수를 셉니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 마지막에 출력되는 n 은? 그리고 어떤 조합들이 출력될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">True True False
+True False False
+False True False
+3</pre></div><p>해설: r 은 반드시 거짓이고 (p, q) 는 둘 다 거짓인 한 가지만 빼면 됩니다. 2×2 − 1 = 3 입니다. 변수가 20 개면 이런 전수 검사는 2²⁰ ≈ 100만 번, 변수가 100 개면 사실상 불가능해 SAT 풀이기를 씁니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>약속을 어겨야만 거짓</b> p → q 는 (p 참, q 거짓)일 때만 거짓입니다. 나머지 세 줄은 모두 참.</p><p><b>대우는 쌍둥이, 역은 사촌</b> 대우는 원래와 항상 같고, 역·이는 같다고 보장 못 합니다.</p><p><b>드모르간: 부정이 들어가면 그리고 ↔ 또는</b> 괄호 앞 NOT 이 안으로 들어가며 ∧ 와 ∨ 가 서로 바뀝니다.</p><p><b>부분집합 2ⁿ</b> 원소마다 넣을까 뺄까 두 가지, n 번 곱해 2ⁿ.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">설문 겹침 세기</p>
+      <p>학생 40명 중 영어를 쓰는 학생이 25명, 중국어를 쓰는 학생이 18명, 둘 다 쓰는 학생이 9명입니다. (가) 둘 중 하나라도 쓰는 학생은? (나) 둘 다 못 쓰는 학생은?</p>
+      <details><summary>힌트 1</summary><p>25 + 18 은 둘 다 쓰는 9명을 두 번 센 값입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(나)는 전체에서 (가)를 뺍니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 25 + 18 − 9 = <b>34 명</b>. (나) 40 − 34 = <b>6 명</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">범인 찾기 (게임)</p>
+      <p>세 명 A, B, C 중 한 명이 범인이고, 세 사람의 말 중 <b>정확히 하나만 진실</b>입니다. A "나는 범인이 아니다", B "C 가 범인이다", C "B 의 말은 거짓이다". 범인은 누구일까요?</p>
+      <details><summary>힌트 1</summary><p>A, B, C 가 각각 범인인 경우를 가정하고, 그때 세 말의 참·거짓을 표로 적어 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>진실이 정확히 1 개가 아니면 그 가정은 버립니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인이 A 이면: A 의 말 거짓, B 의 말(C 가 범인) 거짓, C 의 말(B 의 말은 거짓)은 진실, 진실 1 개로 조건에 맞습니다. 범인이 B 이면: A 진실, B 거짓, C 진실로 진실이 2 개. 범인이 C 이면: A 진실, B 진실로 최소 2 개. 따라서 <b>범인은 A</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>명제 p → q 가 거짓이 되는 경우는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="p 가 거짓이면 약속이 시작도 하지 않았으므로 p → q 는 q 와 관계없이 참입니다. 거짓이 되지 않습니다.">p 가 거짓이고 q 가 참일 때</button>
+        <button class="opt" type="button" data-ok>p 가 참이고 q 가 거짓일 때</button>
+        <button class="opt" type="button" data-why="둘 다 참이면 약속이 지켜진 것이므로 p → q 는 참입니다. 거짓이 되는 경우가 아닙니다.">p 와 q 가 모두 참일 때</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>p → q 는 p 가 참인데 q 가 거짓일 때 하나만 거짓입니다. 약속을 어겨야만 거짓이라고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>¬(p ∧ q) 와 논리적으로 같은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>¬p ∨ ¬q</button>
+        <button class="opt" type="button" data-why="¬p ∧ ¬q 는 ¬(p ∨ q) 와 같은 식입니다. 괄호 앞 부정이 안으로 들어가면 ∧ 가 ∨ 로 바뀌어야 하는데 바꾸지 않은 오답입니다.">¬p ∧ ¬q</button>
+        <button class="opt" type="button" data-why="p ∨ q 는 원래 식과 무관합니다. 부정을 통째로 없앤 뒤 ∧ 만 ∨ 로 바꾼 것이라 두 번째 부정이 빠졌습니다.">p ∨ q</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>드모르간 법칙입니다. 부정이 괄호 안으로 들어가면 ∧ 는 ∨ 로, 각 항에는 ¬ 이 붙습니다. 부정이 들어가면 그리고 ↔ 또는.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>"모든 고객이 이탈하지 않았다"(∀x ¬이탈(x))의 부정으로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모든 고객이 이탈했다는 것은 ∀x 이탈(x) 로, 원래 명제의 부정이 아니라 또 다른 극단입니다. 부정은 하나라도 있으면 성립하는 형태가 됩니다.">모든 고객이 이탈했다</button>
+        <button class="opt" type="button" data-why="아무도 이탈하지 않았다는 말은 원래 명제와 같은 말입니다. 부정이 아니라 동치입니다.">이탈한 고객은 한 명도 없다</button>
+        <button class="opt" type="button" data-ok>이탈한 고객이 적어도 한 명 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>¬(∀x P) ≡ ∃x ¬P 이므로 ¬(∀x ¬이탈) ≡ ∃x 이탈 입니다. 모두 아니다의 부정은 하나라도 맞다. 한정 기호는 부정하면 짝이 바뀝니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>논리 게이트에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="AND 는 모든 입력이 1 일 때만 1 을 출력하는 게이트가 맞습니다. 옳은 설명이라 정답이 아닙니다.">AND 는 모든 입력이 1 일 때만 1 을 출력한다</button>
+        <button class="opt" type="button" data-why="NAND 는 AND 의 반대로 모든 입력이 1 일 때만 0 이 되고 범용 게이트이기도 합니다. 옳은 설명입니다.">NAND 만으로 다른 게이트를 모두 구성할 수 있다</button>
+        <button class="opt" type="button" data-why="OR 는 입력 중 하나라도 1 이면 1 을 출력합니다. 옳은 설명이라 정답이 아닙니다.">OR 는 입력 중 하나라도 1 이면 1 을 출력한다</button>
+        <button class="opt" type="button" data-ok>XOR 는 두 입력이 같을 때 1 을 출력한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>XOR(배타적 논리합)는 두 입력이 서로 <b>다를</b> 때 1 입니다. 같을 때 1 을 내는 것은 XNOR 입니다. 옳지 않은 것 고르기에서는 한 단어(같다·다르다)만 바꾼 보기가 단골입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">빅데이터분석기사</span><span class="chip">ADsP</span><span class="chip">SQLD</span></div>
+    <p>정보처리기사는 논리 게이트·불리언 식 간소화·진리표를 직접 묻습니다. SQLD 와 ADsP 의 WHERE·조건 필터는 AND·OR·NOT 의 우선순위와 집합 연산(UNION, INTERSECT)을 풀이하는 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>카르노 맵</b> 불리언 식을 그림으로 간단히 줄이는 방법입니다. 논리회로 설계에서 쓰입니다.</li>
+      <li><b>CNF·DNF</b> 식을 "OR 들의 AND" 혹은 "AND 들의 OR" 꼴로 바꾸는 표준형입니다. SAT 풀이기의 입력 형식입니다.</li>
+      <li><b>자카드 유사도</b> |A∩B| / |A∪B| 로 두 집합의 닮은 정도를 잽니다. 문서·사용자 유사도에 쓰입니다.</li>
+      <li><b>조건부 확률과의 연결</b> 이벤트를 집합으로 보면 확률의 덧셈 법칙이 포함-배제와 같은 모양입니다(<a href="math.html#l6">math.html 레슨 6</a>).</li>
+      <li><b>술어 논리와 SQL</b> ∀, ∃ 는 SQL 의 NOT EXISTS 같은 질의로 이어집니다. 단, SQL 의 NULL 은 참·거짓이 아닌 "알 수 없음"이라 이 레슨의 2값 진리표가 그대로 맞지 않습니다(<a href="python.html#l8">python.html 레슨 8</a>).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>참·거짓과 집합으로 "무엇이 가능한가"를 말하는 법을 배웠습니다. 다음 레슨 <a href="#l8">이산수학 2</a>에서는 경우가 몇 가지인지 세고(조합), 점과 선으로 관계를 그리는(그래프) 법을 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

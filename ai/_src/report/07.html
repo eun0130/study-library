@@ -1,0 +1,144 @@
+<section class="lesson" id="l7">
+<div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 7 / 12</span></div>
+<h2>보고서용 통계</h2>
+<p class="hook">"평균 해결 8.1일"이라고 보고하면 임원은 결함 대부분이 일주일쯤 걸린다고 상상합니다. 실제로는 절반이 6일 안에 닫혔고, 한 건은 35일이 걸렸습니다. 같은 데이터에서 나온 숫자입니다.</p>
+<p class="note">먼저 읽기: <a href="math.html#l7">AI 수학 7강</a>에서 표본·가설검정을, <a href="ml.html#l10">머신러닝 10강</a>에서 심슨의 역설을, <a href="forecast.html#l10">업무 예측 10강</a>에서 관리도의 원리를 배웠습니다. 여기서는 다시 풀지 않고 <b>이 도구들을 주간 보고서 문장으로 바꾸는 법</b>만 봅니다. 데이터는 가상 예시 "가온전자 펌웨어팀"의 2강 파일입니다.</p>
+<div class="blk"><div class="lab">왜 필요할까?</div>
+<div class="why-box"><p>보고서의 숫자는 하나만 남습니다. 그 하나가 평균이면 긴 꼬리에 끌려가고, 비율이면 분모가 가려지고, 전주 대비면 우연한 흔들림이 "악화"로 보입니다. 임원이 결정을 잘못하는 가장 흔한 이유는 계산 실수보다 <b>숫자를 고르는 실수</b>입니다.</p></div>
+</div>
+<div class="blk"><div class="lab">비유</div>
+<div class="analogy"><p>출근 시간을 떠올려 보세요. 평소 30분, 사고가 난 날 하루는 2시간. 한 달 평균은 34분쯤이지만 "보통 30분, 열흘에 하루는 40분 넘게"가 훨씬 쓸모 있는 설명입니다. 중앙값은 보통 날, P90 은 늦는 날을 말해 줍니다. 비유의 한계: 출근길은 내가 직접 겪어 흔들림을 알지만, 보고서 독자는 숫자 하나만 봅니다.</p></div>
+</div>
+<div class="blk"><div class="lab">핵심 개념 3가지</div>
+<ol class="key">
+<li><span class="term">대표값 고르기</span>. 평균(mean)은 꼬리에 끌려갑니다. 치우친 분포에는 <span class="term">중앙값(median)</span>과 <span class="term">P90</span>(90번째 백분위, 10건 중 가장 느린 1건이 시작되는 값)을 함께 씁니다.</li>
+<li><span class="term">비교의 틀</span>. 비율에는 늘 분모를, 전주 대비에는 흔들림 폭을 함께 적습니다. <span class="term">이동평균</span>(최근 4주 평균 등)은 주마다 튀는 값을 눌러 추세를 보여 줍니다.</li>
+<li><span class="term">평소와 다른가</span>. 기준 기간의 평균 ± 3 × 표준편차(관리 한계) 밖이면 신호, 안이면 대개 소음으로 봅니다. 작은 표본은 크게 흔들리니 구간으로 말합니다.</li>
+</ol>
+</div>
+<div class="blk"><div class="lab">쉬운 예시</div>
+<div class="ex"><p><b>가상 예시</b> 결함 5건이 2, 3, 3, 4, 28일 만에 해결되었습니다.</p><p>평균 = (2 + 3 + 3 + 4 + 28) ÷ 5 = 40 ÷ 5 = 8일. 그런데 5건 중 4건은 4일 이하입니다. 작은 순으로 세웠을 때 가운데 값은 3일입니다. 28일짜리 한 건이 평균을 8일로 끌어올렸습니다. 이것이 곧 <b>평균의 함정과 중앙값</b>입니다. 보고서에는 "보통 3일, 1건은 28일(따로 원인 확인)"이라고 씁니다.</p></div>
+</div>
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+<ol class="chain"><li><b>1908 · 윌리엄 고셋('Student')</b>기네스 양조장에서 일하던 고셋이 표본이 적을 때 평균을 어떻게 믿을지 t 분포로 답했습니다. <em>그런데</em> 공정이 시간에 따라 변하는지 판정하는 문제는 남았습니다.</li><li><b>1924 · 월터 슈하트, 관리도</b>우연한 흔들림과 원인이 있는 변화를 평균 ± 3시그마 한계로 가르는 그림을 제안했습니다. <em>그런데</em> 집단을 합쳐 보면 방향이 뒤집히는 일이 있었습니다.</li><li><b>1951 · 에드워드 심슨</b>나눠 보면 모든 하위 집단에서 A 가 낫는데 합치면 B 가 나은 현상을 논문으로 정리했습니다. 오늘날 심슨의 역설이라 부릅니다. <em>그런데</em> 실제 사회 문제에서 이 함정은 계속 오해를 낳았습니다.</li><li><b>1975 · 비켈 등, 버클리 대학원 입학 자료</b>합친 합격률로는 성차별처럼 보였던 숫자를 학과별로 나눠 다시 읽었습니다(아래 실제 사례). <em>그런데</em> 아무리 바르게 계산해도 그 숫자가 목표가 되면 사람들이 숫자를 바꾸기 시작합니다. 다음 레슨의 굿하트의 법칙입니다.</li></ol>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 보고서 숫자 고르기 표</div>
+<div class="tbl"><table>
+<tr><th>보고 질문</th><th>쓸 숫자</th><th>피할 숫자</th></tr>
+<tr><td>보통 얼마나 걸리나</td><td>중앙값 + P90</td><td>평균 하나만</td></tr>
+<tr><td>얼마나 자주 실패하나</td><td>비율 + 분모(6/200)</td><td>건수만, 또는 비율만</td></tr>
+<tr><td>나빠지고 있나</td><td>4주 이동평균, 평소 대비</td><td>전주 대비 한 번</td></tr>
+<tr><td>이번 주가 특이한가</td><td>관리 한계 밖인지</td><td>"지난주보다 2건 많음"</td></tr>
+<tr><td>작년보다 나아졌나</td><td>전년 같은 기간 대비</td><td>계절이 다른 달끼리 비교</td></tr>
+</table></div>
+<div class="formula">관리 한계 = 기준 평균 ± 3 × 기준 표준편차<small>기준 기간은 "평소"여야 합니다. 이미 나빠진 주를 기준에 넣으면 한계가 넓어져 경보가 무뎌집니다.</small></div>
+<p>숫자로 넣어 보기: 실습 데이터의 FTL 주간 결함은 W39~W46 평균 3.375건, 표준편차 1.85 입니다. 상한 = 3.375 + 3 × 1.85 ≈ 8.92건. W48(12건)과 W50(10건)이 상한 밖입니다. 하한은 음수라 0 으로 봅니다.</p>
+<div class="note">엄밀한 개별값 관리도(I 차트)는 표준편차 대신 이웃한 두 값의 차이(이동범위)로 흔들림을 잽니다. 보고서용 첫 판정에는 위 식으로도 충분하고, 품질 부서와 맞출 때는 그쪽 규칙을 따릅니다. 같은 쪽에 8점 연속 같은 추가 규칙(웨스턴 일렉트릭 규칙)도 있습니다. 결함 수처럼 "건수"를 세는 값에는 c 관리도(상한 = 평균 + 3 × √평균)가 정석이고, 여기서는 3.375 + 3 × √3.375 ≈ 8.89 로 거의 같은 답이 나옵니다. 기준이 8주뿐이라 한계 자체도 흔들리니, "한계를 넘었다"는 조사를 시작하라는 신호이지 원인이 확정됐다는 뜻은 아닙니다.</div>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 작은 표본과 신뢰구간 직관</div>
+<div class="formula">비율의 대략 95% 구간 ≈ p ± 1.96 × √( p(1 − p) ÷ n )<small>p 는 실패율, n 은 시험 수. n 이 작으면 구간이 넓습니다.</small></div>
+<p>숫자로 넣어 보기: 테스트 200개 중 6개 실패, p = 0.03. √(0.03 × 0.97 ÷ 200) = √0.0001455 ≈ 0.0121. 1.96 × 0.0121 ≈ 0.024. 구간은 약 0.6% ~ 5.4%. 다음 주 10/200 = 5% 가 나와도 "악화"라고 단정하기 어렵습니다. 두 주를 직접 견주면 차이는 2%p 인데, 그 차이의 흔들림 폭이 약 ±3.8%p(1.96 × √(0.03 × 0.97 ÷ 200 + 0.05 × 0.95 ÷ 200))로 더 크기 때문입니다. 반대로 "변화 없음"이 증명된 것도 아닙니다. "이 표본으로는 구분할 수 없음"이 정확한 말입니다. 같은 3% 라도 n = 2000 이면 구간은 약 2.3% ~ 3.7% 로 좁아집니다.</p>
+<div class="tbl"><table>
+<tr><th>조건</th><th>합친 결과</th><th>나눠 본 결과</th></tr>
+<tr><td>리뷰 방식 X</td><td>100건 중 16건 결함 (16%)</td><td>쉬운 변경 8/80 (10%), 어려운 변경 8/20 (40%)</td></tr>
+<tr><td>리뷰 방식 Y</td><td>100건 중 25건 결함 (25%)</td><td>쉬운 변경 1/20 (5%), 어려운 변경 24/80 (30%)</td></tr>
+</table></div>
+<p>위 표는 <b>가상 예시</b>입니다. 합치면 X 가 낫지만, 쉬운 변경과 어려운 변경 모두에서 Y 가 낫습니다. Y 가 어려운 변경을 많이 맡았기 때문입니다(심슨의 역설).</p>
+<div class="trap"><b>자주 틀리는 함정</b> 상관과 인과. 이 책 데이터에서 FTL 오류 로그는 결함보다 1주 먼저 올랐습니다. "오류가 결함을 만들었다"가 아니라 "같은 원인을 먼저 보여 주는 신호일 수 있다"까지만 말합니다. 원인은 코드·변경 이력으로 확인합니다.</div>
+<div class="trap"><b>자주 틀리는 함정</b> 평균 vs 중앙값. 치우친 분포(해결 일수, 응답 시간)에서 평균은 중앙값보다 큽니다. 평균만 쓰면 "보통"을 과장하고, 중앙값만 쓰면 긴 꼬리를 숨깁니다. 둘 다, 또는 중앙값 + P90.</div>
+<div class="trap"><b>자주 틀리는 함정</b> 해결된 건만 센 해결 일수. 실습의 중앙값 6일은 이미 닫힌 131건만의 값이고, 아직 열린 19건(가장 오래된 것은 19일째)은 빠져 있습니다. 오래 걸리는 건일수록 아직 안 닫혀 있기 쉬워, 최근 기간만 보면 실제보다 빨라 보입니다. 보고서에는 "해결된 131건 기준"이라고 분모를 적고, 미해결 건의 에이징(<a href="#l8">8강</a>)을 함께 싣습니다.</div>
+</div>
+<div class="blk"><div class="lab">나쁜 예 → 고친 예</div>
+<div class="tbl"><table>
+<tr><th>나쁜 예 (가상 예시)</th><th>고친 예 (실습 숫자)</th></tr>
+<tr><td>결함 평균 해결 8.1일로 양호. FTL 결함은 지난주 6건에서 10건으로 악화.</td><td>결함은 보통 6일 안에 닫힙니다(중앙값, 12주간 해결된 131건 기준. 미해결 19건은 따로). 10건 중 1건은 16일 넘게 걸립니다(P90). FTL 주간 결함은 최근 3주 중 2주가 평소 범위(주 8.9건 이하)를 넘었고, 4주 이동평균도 2.5건에서 8.25건으로 올랐습니다.</td></tr>
+</table></div>
+</div>
+<div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>버클리 대학원 입학 자료와 심슨의 역설</b>1973년 가을 UC 버클리 대학원 지원자 전체로 보면 남성의 합격률(약 44%)이 여성(약 35%)보다 높았습니다. 비켈, 해멀, 오코넬이 학과별로 나눠 보니 여성에게 불리한 편향은 뚜렷하지 않았고, 여러 학과에서는 여성 합격률이 조금 더 높았습니다. 여성이 합격률이 낮은 학과에 더 많이 지원한 것이 합친 숫자를 뒤집었습니다. 교훈: 합친 비율 하나로 결론 내기 전에 주요 하위 집단으로 나눠 봅니다.<small class="src">출처: Bickel, Hammel, O'Connell, Sex Bias in Graduate Admissions: Data from Berkeley, Science, 1975</small></div>
+<div class="case"><b>작은 학교가 1등에도, 꼴찌에도 많은 이유</b>하워드 웨이너는 미국 학교 성적 자료에서 성적 상위 학교 목록에 작은 학교가 지나치게 많다는 점을 짚었습니다. 그런데 하위 목록에도 작은 학교가 많았습니다. 학생 수가 적으면 평균이 크게 흔들리기 때문이며, 그는 이를 표본 평균의 흔들림을 나타내는 드무아브르 식으로 설명하고 "가장 위험한 식"이라 불렀습니다. 작은 학교 지원에 큰돈이 들어간 정책 흐름도 함께 언급했습니다. 교훈: 작은 컴포넌트, 짧은 기간의 극단값은 먼저 표본 크기를 봅니다.<small class="src">출처: Howard Wainer, The Most Dangerous Equation, American Scientist, 2007</small></div>
+</div>
+<div class="blk"><div class="lab">따라 하는 실습</div>
+<div class="practice"><p class="pt">해결 일수의 대표값과 FTL 관리도 만들기</p><p class="pm">준비물: Python 3 + pandas, 2강에서 만든 <code>jira_issues.csv</code> (가상 데이터) · 약 15분</p><ol class="steps">
+<li>해결된 결함의 평균, 중앙값, P90 을 구합니다.<pre class="code">import pandas as pd
+j = pd.read_csv("jira_issues.csv",
+                parse_dates=["created", "resolved"])
+b = j[(j["type"] == "Bug") &amp; j["resolved"].notna()]
+days = (b["resolved"] - b["created"]).dt.days
+print("건수", len(days), "평균", round(days.mean(), 1),
+      "중앙값", days.median(),
+      "P90", days.quantile(0.9))
+print("가장 긴 5건", sorted(days)[-5:])</pre><span class="out">실행 결과 (pandas 3.0 기준): 건수 131 평균 8.1 중앙값 6.0 P90 16.0 / 가장 긴 5건 [20, 22, 22, 25, 35]</span></li>
+<li>FTL 주간 결함 수를 세고, 평소 8주(W39~W46)로 관리 상한을 구합니다.<pre class="code">bug = j[j["type"] == "Bug"].copy()
+bug["week"] = bug["created"].dt.isocalendar().week
+ftl = (bug[bug["component"] == "FTL"]
+       .groupby("week").size()
+       .reindex(range(39, 51), fill_value=0))
+base = ftl.loc[39:46]
+mu, sd = base.mean(), base.std()
+ucl = mu + 3 * sd
+print("평소 평균", mu, "표준편차", round(sd, 2),
+      "상한", round(ucl, 2))
+print(ftl[ftl &gt; ucl])</pre><span class="out">실행 결과: 평소 평균 3.375 표준편차 1.85 상한 8.92, 상한을 넘은 주는 48 (12건), 50 (10건)</span></li>
+<li>4주 이동평균으로 추세를 봅니다.<pre class="code">ma = ftl.rolling(4).mean()
+print(pd.DataFrame({"FTL": ftl, "4주평균": ma}).tail(5))</pre><span class="out">실행 결과</span><pre class="code">      FTL  4주평균
+week
+46      1  2.50
+47      5  3.25
+48     12  5.00
+49      6  6.00
+50     10  8.25</pre></li>
+</ol>
+<p class="try"><b>바꿔 보기</b> 2단계의 <code>ftl.loc[39:46]</code> 을 <code>ftl.loc[39:49]</code> 로 바꿔, 이미 나빠진 주를 "평소"에 넣어 보세요.</p>
+<p class="try"><b>바꿔 보기</b> 1단계의 <code>quantile(0.9)</code> 를 <code>0.5</code> 로 바꾸면 중앙값과 같은 값이 나오는지 확인하세요.</p>
+<details><summary>결과 확인</summary><p>평균 8.1일은 중앙값 6일보다 큽니다. 20~35일짜리 긴 꼬리 5건이 평균을 끌어올렸습니다. 보고서에는 "보통 6일, 10건 중 1건은 16일 넘게"라고 쓰고 긴 5건은 따로 원인을 붙입니다.</p><p>첫 번째 바꿔 보기를 하면 평균 약 4.55, 표준편차 3.05, 상한 13.68 이 되어 상한을 넘는 주가 하나도 없습니다. 나빠진 주가 기준을 오염시켜 경보가 사라진 것입니다. 두 번째 바꿔 보기는 6.0 이 나옵니다. 중앙값은 50번째 백분위입니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">외우는 법</div>
+<div class="memo"><p><b>평균은 꼬리에 끌려간다</b> 치우친 분포는 중앙값 + P90 두 숫자로.</p><p><b>비율 옆엔 늘 분모</b> 3% 가 아니라 6/200. 분모가 작으면 구간이 넓습니다.</p><p><b>기준은 평소로만</b> 관리 한계를 만들 때 이미 나빠진 기간을 넣지 않습니다.</p></div>
+</div>
+<div class="blk"><div class="lab">미션 1</div>
+<div class="mission"><p class="mt">내기 게임: 어느 리뷰 방식이 나은가</p><p>위 심화 블록의 가상 예시 표를 보고 동료가 "합친 결함률이 X 16%, Y 25% 니까 X 가 낫다"에 점심 내기를 걸었습니다. 내기를 받을지 정하고, 임원에게 할 한 문장 보고를 쓰세요.</p><details><summary>힌트 1</summary><p>쉬운 변경과 어려운 변경을 따로 비교해 보세요.</p></details><details><summary>힌트 2</summary><p>두 방식이 맡은 변경의 난이도 구성(80:20, 20:80)이 다릅니다.</p></details><details class="ans"><summary>모범 답안</summary><p>내기를 받습니다. 쉬운 변경 X 10% vs Y 5%, 어려운 변경 X 40% vs Y 30% 로 두 집단 모두 Y 가 낫습니다. 합치면 X 가 나아 보이는 이유는 Y 가 어려운 변경을 80건 맡았기 때문입니다. 보고 문장 예: "난이도별로 나눠 보면 Y 방식의 결함률이 두 집단 모두 낮습니다(쉬움 5% 대 10%, 어려움 30% 대 40%). 합친 수치는 Y 가 어려운 변경을 더 많이 맡아 생긴 착시입니다."</p></details></div>
+</div>
+<div class="blk"><div class="lab">미션 2</div>
+<div class="mission"><p class="mt">흔들림인가 악화인가</p><p>가상 예시: POWER 컴포넌트는 이번 주 테스트 50개 중 3개 실패(6%), 지난주 50개 중 1개 실패(2%)였습니다. "실패율 3배 악화"라고 보고해도 될까요? 이번 주 비율의 대략 95% 구간을 구해 판단하세요.</p><details><summary>힌트 1</summary><p>p = 0.06, n = 50 을 공식에 넣습니다.</p></details><details><summary>힌트 2</summary><p>√(0.06 × 0.94 ÷ 50) 을 먼저 구하세요. 0.06 × 0.94 = 0.0564.</p></details><details class="ans"><summary>모범 답안</summary><p>0.0564 ÷ 50 = 0.001128, √0.001128 ≈ 0.0336. 1.96 × 0.0336 ≈ 0.066. 구간은 6% ± 6.6%, 곧 약 0% ~ 12.6% 입니다(아래쪽은 0 에서 자름). 지난주 2% 도 이 구간 안이라 3배 악화라고 단정할 수 없습니다. 보고 예: "POWER 실패는 3건/50건으로 표본이 작아 흔들림 범위 안입니다. 2주 더 지켜보겠습니다." 표본이 이렇게 작으면 이 근사식 자체도 거칠다는 점을 덧붙이면 더 좋습니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>해결 일수 2, 3, 3, 4, 28 의 중앙값은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="8 은 평균입니다. 28 이라는 긴 꼬리 한 건에 끌려 올라간 값이라 보통의 경우를 대표하지 못합니다.">8</button>
+<button class="opt" type="button" data-why="4 는 작은 순으로 네 번째 값입니다. 다섯 개 가운데 한가운데는 세 번째 값입니다.">4</button>
+<button class="opt" type="button" data-ok>3</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 작은 순으로 세워 가운데 값입니다. 중앙값은 꼬리가 아무리 길어도 꿈쩍하지 않는 고집쟁이입니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>P90 해결 일수 16일의 뜻으로 옳은 것은?</p>
+<div class="opts">
+<button class="opt" type="button" data-ok>해결된 결함의 90% 는 16일 이하에 닫혔다</button>
+<button class="opt" type="button" data-why="90% 확률로 16일이 걸린다는 뜻이 아니라, 정렬했을 때 90% 지점의 값이라는 뜻입니다.">결함 하나가 16일 걸릴 확률이 90% 다</button>
+<button class="opt" type="button" data-why="90건이라는 건수와는 관계가 없습니다. 백분위는 전체를 100으로 본 위치입니다.">90건을 해결하는 데 16일이 걸렸다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. P90 은 10건 중 가장 느린 1건이 시작되는 선입니다. 약속(SLA)을 정할 때 평균보다 자주 쓰입니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q3 응용</small>관리 한계를 만들 때 이미 결함이 늘어난 주까지 기준 기간에 넣으면?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="기준 기간이 길어져도 나쁜 주가 섞이면 표준편차가 커져 오히려 판정이 무뎌집니다.">표본이 커져 판정이 더 정확해진다</button>
+<button class="opt" type="button" data-ok>한계가 넓어져 실제 이상 주도 경보가 울리지 않을 수 있다</button>
+<button class="opt" type="button" data-why="평균과 표준편차가 모두 커지므로 상한은 내려가지 않고 올라갑니다.">상한이 내려가 경보가 더 자주 울린다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 실습에서 상한이 8.92 에서 13.68 로 올라 경보가 모두 사라졌습니다. 도둑을 기준에 넣으면 도둑이 평범해 보입니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q4 함정</small>보고서 통계 해석으로 <b>옳지 않은</b> 것은? (ADsP 유형)</p>
+<div class="opts">
+<button class="opt" type="button" data-why="옳은 설명입니다. 오른쪽으로 긴 꼬리가 있는 분포에서는 평균이 중앙값보다 크게 나옵니다.">오른쪽 꼬리가 긴 분포에서는 평균이 중앙값보다 크다</button>
+<button class="opt" type="button" data-why="옳은 설명입니다. 하위 집단의 구성 비율이 다르면 합친 비교와 나눈 비교의 방향이 뒤집힐 수 있습니다.">합친 비율과 하위 집단 비율의 방향이 반대일 수 있다</button>
+<button class="opt" type="button" data-why="옳은 설명입니다. 같은 비율이라도 표본 수가 적으면 신뢰구간이 넓어져 판단이 불확실해집니다.">표본이 작을수록 비율의 신뢰구간이 넓다</button>
+<button class="opt" type="button" data-ok>두 지표가 함께 오르면 먼저 오른 쪽이 원인이다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 먼저 오른 것은 원인일 수도, 같은 원인을 먼저 드러낸 신호일 수도 있습니다. 시간 순서는 인과의 필요조건일 뿐 충분조건이 아닙니다.</p></div></div>
+</div>
+<div class="blk"><div class="lab">자격증 연결</div>
+<div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">ADP</span></div><p>대표값과 산포, 백분위수, 신뢰구간 해석, 심슨의 역설, 상관과 인과의 구분을 묻는 문제와 연결됩니다. 관리도는 품질 관련 문항에서 관리 한계 계산으로 나옵니다.</p>
+</div>
+<div class="blk"><div class="lab">더 공부할 것</div>
+<ul class="more"><li><b>개별값 관리도(I-MR)</b> 이동범위로 흔들림을 재는 정식 방법. 공정 관리 교재의 Shewhart 관리도 장을 찾아보세요.</li><li><b>윌슨 구간</b> 표본이 작거나 비율이 0 에 가까울 때 위 근사식보다 나은 비율 구간입니다.</li><li><b>계절성과 전년 대비</b> 휴가철·출시 주기를 고려한 비교. <a href="forecast.html">업무 예측 실전</a>의 시계열 레슨.</li><li><b>가설검정 복습</b> p 값과 효과 크기의 차이는 <a href="math.html#l7">AI 수학 7강</a>.</li></ul>
+</div>
+<div class="blk"><div class="link"><b>연결 고리</b><span>숫자를 바르게 읽는 법을 익혔습니다. 다음 레슨에서는 품질 보고서에 매주 올라가는 지표들, 곧 결함 유입·잔량·MTTR·재오픈율·DORA 지표를 정의하고, 지표가 목표가 될 때 생기는 일을 봅니다.</span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

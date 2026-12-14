@@ -1,0 +1,179 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>자율주행 인지와 엣지 AI</h2>
+  <p class="hook">2004년 DARPA 첫 자율주행 대회에서는 완주한 차가 한 대도 없었습니다. 1년 뒤 2005년 대회에서는 다섯 대가 완주했습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>도로에서는 모델이 아무리 정확해도 <b>제때</b> 답하지 못하면 소용없습니다. 또 카메라 하나는 어둠과 역광에 약하고, 레이더 하나는 모양을 못 봅니다. 그래서 여러 센서를 합쳐야 합니다. 또 차 안의 작은 칩(엣지)에서 정해진 시간과 전력 안에 모델을 돌려야 합니다. 임베디드 개발자에게 익숙한 지연·전력 예산이 AI 에도 그대로 적용됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>사람 운전자는 눈(카메라), 귀(소리), 몸의 가속도 감각을 합쳐 판단합니다. 센서 융합은 서로 다른 감각으로 서로의 약점을 덮는 일입니다. 엣지 AI 는 클라우드(먼 곳의 서버)에 물어볼 시간이 없어서 "운전자 머릿속"에서 바로 판단하는 것입니다. 한계: 사람은 한 번에 받아들이는 정보가 적지만, 차량은 센서가 수십 개라 데이터의 시간을 맞추는 일(동기화)이 큰 문제입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">센서 융합(sensor fusion)</span>은 카메라·레이더(전파로 재는 센서)·라이다(레이저로 재는 센서) 등 여러 센서의 정보를 합쳐 더 믿을 만한 인식을 만드는 기술입니다.</li>
+      <li><span class="term">BEV (Bird's Eye View, 조감도)</span> 인지는 여러 카메라 영상을 위에서 내려다본 하나의 격자 지도로 합쳐 물체와 차선을 알아봅니다.</li>
+      <li><span class="term">엣지 배포</span>는 모델을 차량용 NPU(신경망 전용 칩) 같은 작은 칩에서 돌리는 일입니다. 양자화(숫자를 작게 줄이기) 같은 경량화로 모델을 가볍게 만들어 지연·전력 예산 안에 맞춥니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 출근 시간 한도가 50분인데, 집에서 나가기 12분, 걷기 6분, 지하철 22분, 환승 6분, 도보 5분이 걸립니다. 합이 51분입니다. 한 구간(지하철 22분)만 보면 괜찮아 보여도 합계는 1분 넘습니다.</p><p>차 안의 AI 도 같습니다. 센서 입력부터 출력까지 단계별 시간을 모두 더해 한도와 비교하는 것이 곧 <b>지연 시간 예산</b>입니다. 시속 90 km(초속 25 m)로 달리면, 지연이 1 ms 늘 때마다 차는 2.5 cm 더 나아갑니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1980년대 후반 · ALVINN(Pomerleau, CMU)</b>카메라 영상으로 조향하는 초기 신경망 자율주행입니다. <em>그런데</em> 배운 도로 조건을 벗어나면 잘 맞히지 못했습니다(일반화가 어려움).</li>
+      <li><b>2004~2005 · DARPA Grand Challenge</b>여러 센서를 합친 로봇차가 사막 코스에 도전했고, 2005년 스탠퍼드의 Stanley 가 우승했습니다. <em>그런데</em> 실제로는 사막이 아니라 도시를 달려야 합니다.</li>
+      <li><b>2007 · DARPA Urban Challenge</b>도시 환경에서 교통 규칙을 지키고 다른 차를 피하는 것이 과제였습니다. <em>그런데</em> 규칙으로 짠 모듈이 점점 복잡해졌습니다.</li>
+      <li><b>2016 · NVIDIA 의 엔드투엔드 학습(Bojarski 등)</b>카메라 영상에서 조향을 바로 내는 CNN 을 사람이 운전한 데이터로 학습했습니다. <em>그런데</em> 왜 그렇게 판단했는지 확인하기 어렵습니다.</li>
+      <li><b>2020~2022 · BEV 인지(LSS, BEVFormer)</b>여러 카메라를 위에서 본 격자로 합쳐 인지와 예측을 잇습니다. <em>그런데</em> 차 안의 작은 칩에서 제한된 지연과 전력으로 돌려야 합니다. 또 현실에서 시험하기 전에 시뮬레이션이 필요합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">센서 비교와 융합</div>
+    <div class="tbl"><table>
+      <tr><th>센서</th><th>강점</th><th>약점</th></tr>
+      <tr><td class="id">카메라</td><td>색·질감·표지판, 저렴, 해상도 높음</td><td>직접 거리 불가, 어둠·역광·악천후에 약함</td></tr>
+      <tr><td class="id">레이더</td><td>거리·상대 속도 정확, 날씨에 강함</td><td>해상도 낮고 모양·분류 어려움</td></tr>
+      <tr><td class="id">라이다</td><td>3D 점구름, 정밀한 거리와 형상</td><td>비용, 비·안개·눈에 영향, 색 없음</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>초기 융합(early/raw)</b>은 원시 데이터나 가공이 덜 된 특징을 합쳐 한 모델에 넣습니다. 정보 손실이 적지만 시간을 맞추고 위치를 보정하기가 까다롭습니다. 또 센서 하나가 고장나면 영향이 큽니다.</li>
+      <li><b>후기 융합(late/object)</b>은 센서마다 따로 검출한 뒤 결과(물체 목록)를 합칩니다. 모듈로 나누고 이중으로 대비하기는 쉽습니다. 하지만 센서 하나가 놓친 것을 다른 센서 정보로 되살리기는 어렵습니다.</li>
+      <li><b>중간 융합(feature)</b>은 특징 수준에서 합칩니다. BEV 융합이 대표입니다.</li>
+    </ul>
+    <p>센서 융합의 전제는 <b>시간 동기화와 좌표 보정(extrinsic calibration, 센서끼리 위치 관계 맞추기)</b>입니다. 카메라와 라이다가 0.1초만 어긋나도 고속에서는 위치가 수 미터 틀어집니다. 임베디드 시스템 경험이 가장 잘 살아나는 영역입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b> 초기 융합은 원시 데이터 수준, 후기 융합은 각 센서의 결과(검출 목록) 수준에서 합칩니다. 「후기 융합이 정보를 더 많이 보존한다」는 틀린 말입니다. 정보를 보존하는 데는 초기 융합이 유리하고, 후기 융합은 구조가 단순합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">BEV 인지와 파이프라인 vs 엔드투엔드</div>
+    <ul class="plain">
+      <li><b>BEV 인지</b>는 카메라 영상 특징을 깊이 추정이나 어텐션으로 위에서 본 격자에 옮겨 놓습니다. 대표 계열로 LSS, BEVFormer 가 있습니다. 여러 카메라와 라이다를 같은 좌표에서 융합할 수 있고, 예측·계획과 연결하기 쉽습니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>모듈형 파이프라인</th><th>엔드투엔드</th></tr>
+      <tr><td class="id">구조</td><td>인지 → 예측 → 계획 → 제어</td><td>센서 입력에서 계획 또는 제어를 한 신경망</td></tr>
+      <tr><td class="id">장점</td><td>단계별 검증·디버깅, 안전 근거 확보 용이</td><td>단계 간 정보 손실 감소, 전체 최적화</td></tr>
+      <tr><td class="id">단점</td><td>오류 누적, 인터페이스 설계 부담</td><td>블랙박스, 검증과 설명이 어려움</td></tr>
+    </table></div>
+    <p>요즘은 둘 사이의 절충안도 연구됩니다. 모듈의 경계는 두고, 모듈들을 미분 가능하게(학습 신호가 통하게) 이어 주는 방식입니다. 안전 인증 관점에서는 모듈형이 근거를 대기 쉽다는 의견이 많습니다(레슨 10).</p>
+  </div>
+
+  <div class="blk"><div class="lab">엣지 배포와 지연 시간 예산</div>
+    <ul class="plain">
+      <li><b>양자화(quantization)</b>는 FP32 가중치를 INT8 같은 정수로 줄여 메모리와 연산량을 줄이는 방법입니다. 25M 파라미터 모델은 FP32 로 100 MB(25M×4 바이트), INT8 로 25 MB 입니다. 정확도가 조금 떨어질 수 있어서 보정 데이터로 확인합니다. 자세한 기법은 <a href="dl.html#l10">dl.html#l10</a>.</li>
+      <li><b>NPU</b>는 신경망의 곱셈·덧셈을 여러 개씩 한꺼번에(병렬) 빠르게 처리하는 전용 가속기입니다. 칩마다 쓸 수 있는 연산이 달라서 모델을 그 칩에 맞게 변환(컴파일)해야 합니다.</li>
+      <li><b>전력</b>은 성능 지표 TOPS(초당 조 단위 연산)와 효율 TOPS/W 로 따집니다. 예를 들어 10 TOPS, 5 TOPS/W 이면 약 2 W 를 씁니다.</li>
+    </ul>
+    <p><b>지연 시간 예산</b>은 단계별 시간을 모두 더해 한도와 비교하는 일입니다. 센서에서 출력까지 걸리는 전체 시간을 <span class="term">종단 지연(end-to-end latency)</span>이라 합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>단계</th><th>시간</th></tr>
+      <tr><td class="id">카메라 노출·전송</td><td>10 ms</td></tr>
+      <tr><td class="id">ISP·전처리</td><td>5 ms</td></tr>
+      <tr><td class="id">모델 추론</td><td>20 ms</td></tr>
+      <tr><td class="id">후처리 (NMS)</td><td>5 ms</td></tr>
+      <tr><td class="id">추적·융합</td><td>3 ms</td></tr>
+      <tr><td class="id"><b>합계</b></td><td><b>43 ms</b></td></tr>
+    </table></div>
+    <div class="note"><b>숫자 예제</b> 100 km/h = 27.78 m/s. 지연 43 ms 동안 차는 27.78×0.043 ≈ 1.19 m 달립니다. 지연이 100 ms 이면 약 2.78 m. 프레임 간격은 30 fps 에서 33.3 ms 입니다. 그래서 파이프라인을 겹쳐 돌리지 않으면 처리량(throughput) 한도도 같이 봐야 합니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b> 지연(latency)은 입력 하나를 처리하는 데 걸리는 시간이고, 처리량(throughput)은 단위 시간에 처리하는 건수입니다. 배치(한 번에 묶어 처리하는 양)를 키우면 처리량은 늘 수 있지만 지연은 커집니다. 실시간 제어에서는 평균이 아니라 <b>최악 지연(WCET)</b>이 중요합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>NVIDIA 의 엔드투엔드 조향</b>NVIDIA 연구진은 전방 카메라 영상에서 조향 명령을 바로 내는 CNN 을 사람이 운전한 데이터로 학습시키고, 도로 주행을 시연했습니다. 핵심은 별도의 차선 검출 모듈 없이 신경망이 필요한 특징을 스스로 배웠다는 점입니다. 교훈: 구조는 단순해지지만 검증과 설명의 부담이 커집니다.<small class="src">출처: Bojarski 등, End to End Learning for Self-Driving Cars, NVIDIA, 2016</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">지연 시간 예산표와 이동 거리, 양자화 메모리</p>
+      <p class="pm">준비물: Python · 약 10분</p>
+      <ol class="steps">
+        <li>단계별 지연을 표로 출력하고 한도(50 ms)와 비교합니다.<pre class="code"><code>stages = {&quot;camera&quot;: 12, &quot;isp&quot;: 6, &quot;infer&quot;: 22,
+          &quot;post&quot;: 6, &quot;fusion&quot;: 5}
+total = sum(stages.values())
+for k, v in stages.items():
+    print(f&quot;{k:7s}{v:3d} ms {v / total:5.1%}&quot;)
+print(&quot;total&quot;, total, &quot;slack&quot;, 50 - total)</code></pre><span class="out">예상 결과: camera  12 ms 23.5%<br>isp      6 ms 11.8%<br>infer   22 ms 43.1%<br>post     6 ms 11.8%<br>fusion   5 ms  9.8%<br>total 51 slack -1</span></li>
+        <li>속도별로 지연 시간 동안 차가 이동하는 거리를 구합니다.<pre class="code"><code>for kmh in (50, 90, 130):
+    m = kmh / 3.6 * total / 1000
+    print(kmh, &quot;km/h:&quot;, f&quot;{m:.3f}&quot;, &quot;m&quot;)</code></pre><span class="out">예상 결과: 50 km/h: 0.708 m<br>90 km/h: 1.275 m<br>130 km/h: 1.842 m</span></li>
+        <li>파라미터 25M 모델의 정밀도별 가중치 메모리를 계산합니다.<pre class="code"><code>params = 25_000_000
+for name, b in ((&quot;FP32&quot;, 4), (&quot;FP16&quot;, 2), (&quot;INT8&quot;, 1)):
+    print(name, params * b / 1e6, &quot;MB&quot;)</code></pre><span class="out">예상 결과: FP32 100.0 MB<br>FP16 50.0 MB<br>INT8 25.0 MB</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> infer 를 15 로 바꾸면 합계와 여유가 어떻게 될까요? 한도를 만족하는 최대 infer 값은 얼마일까요?</p>
+      <details><summary>결과 확인</summary><p>infer = 15 이면 합계 44 ms 로 여유 6 ms 입니다. 한도 50 ms 를 맞추는 infer 최대값은 21 ms 입니다. 첫 단계 결과의 slack -1 은 한도를 1 ms 넘었다는 뜻입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>카메라는 눈, 레이더는 속도, 라이다는 형상</b> 각각 모양·색, 거리와 상대 속도, 3D 점구름이 강점입니다.</p><p><b>초기는 재료째, 후기는 결과째</b> 초기 융합은 원시 데이터 수준, 후기 융합은 검출 결과 수준에서 합칩니다.</p><p><b>이동 거리 = 속도 × 지연</b> 100 km/h = 27.8 m/s. 지연은 평균이 아니라 최악(WCET)을 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 추론이 22 ms 니까 괜찮다?</p>
+      <p>종단 지연 한도가 50 ms 입니다. 동료가 「추론이 22 ms 밖에 안 되니 문제없다」고 내기를 겁니다. 단계별 시간은 카메라 12, ISP 6, 추론 22, 후처리 6, 융합 5 (ms) 입니다. 합계와 여유를 구해 내기를 판정하세요. 또 90 km/h 로 달리는 차가 그 합계 시간 동안 이동하는 거리를 구하세요(소수 둘째 자리 반올림).</p>
+      <details><summary>힌트 1</summary><p>합계는 12+6+22+6+5 입니다. 한도에서 빼면 여유.</p></details>
+      <details><summary>힌트 2</summary><p>90 km/h = 90/3.6 = 25 m/s. 이동 거리 = 속도 × 시간(초).</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>합계 = 12+6+22+6+5 = 51 ms 로 한도 50 ms 를 1 ms 초과합니다. 한 단계만 보고 판단한 동료가 내기에서 졌습니다. 25 m/s × 0.051 s = 1.275, 반올림하면 약 1.28 m 를 이동합니다. 추론을 최적화(양자화 등)해서 1 ms 이상 줄여야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>다음 중 거리와 상대 속도를 날씨에 강하게 측정하지만 물체의 모양을 구분하기는 어려운 센서는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="카메라는 색과 질감을 잘 보지만 거리를 직접 재지 못하고 악천후·역광에 약합니다. 설명하는 센서가 아닙니다.">카메라</button>
+        <button class="opt" type="button" data-ok>레이더</button>
+        <button class="opt" type="button" data-why="라이다는 정밀한 3D 점구름으로 형상을 비교적 잘 보지만 비·안개의 영향이 있고 비용이 높습니다. 모양 구분이 어렵다는 설명과 맞지 않습니다.">라이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>레이더는 전파 반사로 거리와 도플러 속도를 정확히 구하고 날씨에 강하지만 해상도가 낮습니다. 카메라는 모양, 레이더는 속도, 라이다는 3D 형상으로 기억하세요. 기억 한 줄: 레이더는 속도에 강합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>25 M 개 파라미터 모델을 FP32 에서 INT8 로 양자화할 때 가중치 메모리는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="100 MB 는 FP32(25M×4 바이트)일 때의 크기입니다. INT8 은 값당 1 바이트라서 4분의 1 이 됩니다.">100 MB</button>
+        <button class="opt" type="button" data-why="50 MB 는 FP16(2 바이트)일 때의 크기입니다. INT8 은 1 바이트이므로 25 MB 입니다.">50 MB</button>
+        <button class="opt" type="button" data-ok>25 MB</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>25M×1 바이트 = 25 MB. FP32 4 바이트 → FP16 2 바이트 → INT8 1 바이트이므로 메모리가 각각 1/2, 1/4 가 됩니다. 기억 한 줄: FP32 에서 INT8 로 가면 메모리는 4분의 1 입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>센서 융합에서 카메라와 라이다의 시간 동기화가 어긋났을 때 생기는 가장 큰 문제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="시간 어긋남은 색 보정과 무관합니다. 문제는 같은 물체가 센서마다 서로 다른 위치에 있는 것으로 합쳐지는 것입니다.">카메라의 색이 부정확해진다</button>
+        <button class="opt" type="button" data-why="추론 시간은 모델 크기와 하드웨어가 정합니다. 동기화 오차가 추론 시간을 직접 늘리지는 않습니다.">모델 추론 시간이 늘어난다</button>
+        <button class="opt" type="button" data-ok>이동 중인 물체의 위치가 센서 간에 어긋나 융합 결과가 틀어진다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>속도가 높을수록 같은 시간 오차가 큰 위치 오차가 됩니다. 시간 동기화(타임스탬프)와 좌표 보정이 융합의 선결 조건입니다. 기억 한 줄: 시간 어긋남은 위치 어긋남이 됩니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>자율주행 인지와 엣지 AI 설명으로 옳지 않은 것은? (AI 자격 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="후기 융합이 센서별 검출 결과를 합치는 방식인 것은 맞는 설명입니다. 옳은 보기라 정답이 아닙니다.">후기 융합은 센서별 검출 결과를 합치는 방식이다</button>
+        <button class="opt" type="button" data-ok>BEV 인지는 차량 전방 한 장의 영상 안에서만 물체를 인식하는 방법이다</button>
+        <button class="opt" type="button" data-why="모듈형이 단계별 검증에 유리한 것은 맞는 설명입니다. 옳은 보기이므로 정답이 아닙니다.">모듈형 파이프라인은 단계별 검증이 쉬운 장점이 있다</button>
+        <button class="opt" type="button" data-why="양자화가 정밀도를 낮춰 메모리와 연산을 줄이는 것은 맞는 설명입니다. 옳은 보기입니다.">양자화는 가중치 정밀도를 낮춰 메모리와 연산을 줄인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>BEV 인지는 여러 카메라(와 라이다)를 위에서 본 격자로 합쳐 인식합니다. 한 장의 전방 영상만 쓰는 방법이 아닙니다. 기억 한 줄: BEV 는 위에서 내려다본 지도입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">NVIDIA Gen AI</span><span class="chip">정보처리기사</span></div>
+    <p>엣지 배포 기법(양자화·지연·메모리 계산), 센서 특성 비교, 실시간 추론 구성을 묻습니다. 상황을 주고 알맞은 것을 고르는 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>점유 격자 (occupancy network)</b> 물체의 종류와 상관없이 공간이 차 있는지 비어 있는지(점유)를 예측하는 3D 인지 방식입니다.</li>
+      <li><b>TensorRT·ONNX</b> 모델을 엣지 칩용으로 바꾸고 빠르게 만드는 도구 모음입니다.</li>
+      <li><b>PTQ 와 QAT</b> 학습이 끝난 뒤에 양자화하는 방법(PTQ)과, 양자화를 감안하며 학습하는 방법(QAT)의 차이를 찾아보세요.</li>
+      <li><b>다중 객체 추적 (MOT)</b> 칼만 필터(움직임을 예측해 위치를 다듬는 방법)와 헝가리안 매칭(짝짓기 알고리즘)을 쓰는 추적 방법입니다.</li>
+      <li><b>자율주행 단계(SAE J3016, L0~L5)</b> L0~L2 는 운전자 지원입니다. 차가 조향과 가감속을 도와도 사람이 계속 앞을 보고 책임집니다. L3 부터는 켜져 있는 동안 시스템이 주행을 맡습니다. L3 는 시스템이 요청하면 사람이 넘겨받아야 하고, L4 는 정해진 운행 조건(ODD) 안에서 사람이 넘겨받지 않아도 되며, L5 는 조건 제한이 없습니다. 이 책이 확인한 기준 문서는 2021년 4월판(ISO/SAE PAS 22736 과 같은 내용)입니다. 그 뒤 개정판이 나왔는지는 sae.org 에서 확인 필요합니다. 상용화 현황은 레슨 10 에서 봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>실제 차로 데이터를 모으기는 위험하고 돈도 많이 듭니다. 다음은 시뮬레이션에서 학습하고 현실로 옮기는 방법입니다. 서빙과 비용은 <a href="llm.html#l10">llm.html#l10</a> 에도 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

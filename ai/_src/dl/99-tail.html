@@ -1,0 +1,111 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>뉴런 = f(w·x + b). 비선형 활성화가 없으면 층을 쌓아도 선형 하나와 같다</li>
+    <li>단층 퍼셉트론은 XOR을 못 푼다. 은닉층이 있는 MLP가 푼다</li>
+    <li>학습 = 순전파 → 손실 → 역전파(연쇄법칙) → 옵티마이저 갱신의 반복</li>
+    <li>출력층 짝: 회귀 선형+MSE, 이진 시그모이드+BCE, 다중 클래스 소프트맥스+CCE</li>
+    <li>시그모이드 미분 최대 0.25 라서 깊으면 기울기 소실. ReLU, 잔차, 정규화, He 초기화로 완화. 클리핑은 폭주용</li>
+    <li>Adam = 모멘텀 + RMSProp + 편향 보정. AdamW는 가중치 감쇠 분리. 워밍업과 코사인 감쇠</li>
+    <li>규제: L1(희소), L2(감쇠), 드롭아웃(추론 때 끔), 조기 종료, 증강, 라벨 스무딩</li>
+    <li>BN은 배치, LN은 샘플의 특성, GN은 채널 그룹 단위로 통계를 구한다</li>
+    <li>CNN 출력 크기 ⌊(N−F+2P)/S⌋+1, 파라미터 F²·Cin·Cout+Cout. 잔차 연결과 분리 합성곱</li>
+    <li>LSTM은 셀 상태와 세 게이트. RNN은 병렬이 어렵고 장기 의존성에 약하다</li>
+    <li>Transformer: softmax(QKᵀ/√d_k)V, 멀티 헤드, 위치 인코딩, 잔차+LN, 복잡도 O(n²). 요즘 LLM 은 Pre-LN, RMSNorm, RoPE, SwiGLU 에 디코더 전용</li>
+    <li>생성: VAE(ELBO, 재매개변수화), GAN(minimax, 모드 붕괴), 확산(노이즈 제거, CFG)과 그 후속인 플로 매칭(속도 예측). FID 낮을수록 좋음</li>
+    <li>전이 학습(동결, 미세조정), 증류·가지치기·양자화, 혼합 정밀도, 데이터 병렬, 기울기 누적</li>
+  </ul>
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>항목</th><th>식</th></tr>
+    <tr><td class="id">완전연결 파라미터</td><td>입력×출력 + 출력</td></tr>
+    <tr><td class="id">합성곱 출력 크기</td><td>⌊(N−F+2P)/S⌋ + 1</td></tr>
+    <tr><td class="id">합성곱 파라미터</td><td>F·F·Cin·Cout + Cout</td></tr>
+    <tr><td class="id">시그모이드 미분</td><td>σ(1−σ), 최대 0.25</td></tr>
+    <tr><td class="id">Xavier / He 분산</td><td>2/(n_in+n_out) / 2/n_in</td></tr>
+    <tr><td class="id">Adam 갱신</td><td>w − η·m̂/(√v̂+ε)</td></tr>
+    <tr><td class="id">코사인 감쇠</td><td>½η₀(1+cos(πt/T))</td></tr>
+    <tr><td class="id">어텐션</td><td>softmax(QKᵀ/√d_k)V</td></tr>
+    <tr><td class="id">LSTM 셀 상태</td><td>c = f⊙c₋₁ + i⊙c̃</td></tr>
+    <tr><td class="id">VAE ELBO</td><td>복원 − KL(q‖p)</td></tr>
+    <tr><td class="id">확산 순방향</td><td>√ᾱ·x₀ + √(1−ᾱ)·ε</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>비교</th><th>핵심 차이</th></tr>
+    <tr><td class="id">BN vs LN</td><td>배치 통계 vs 샘플 내 통계. LN은 배치 무관</td></tr>
+    <tr><td class="id">AdaGrad vs RMSProp</td><td>제곱 누적(소멸) vs 지수 이동 평균</td></tr>
+    <tr><td class="id">L1 vs L2</td><td>희소 vs 전반적 축소</td></tr>
+    <tr><td class="id">PTQ vs QAT</td><td>학습 후 변환 vs 학습 중 반영</td></tr>
+    <tr><td class="id">BERT vs GPT vs T5</td><td>인코더 vs 디코더 vs 인코더-디코더</td></tr>
+  </table></div>
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">Perceptron</span> 퍼셉트론</dt><dd>계단 활성화를 쓰는 가장 단순한 뉴런. 직선으로 두 부류를 나눕니다</dd>
+    <dt><span class="mono">MLP</span> 다층 퍼셉트론</dt><dd>은닉층을 가진 완전연결 신경망</dd>
+    <dt><span class="mono">Activation</span> 활성화 함수</dt><dd>가중합에 비선형성을 주는 함수(ReLU, 시그모이드 등)</dd>
+    <dt><span class="mono">Softmax</span> 소프트맥스</dt><dd>점수 벡터를 합이 1인 확률로 바꾸는 함수</dd>
+    <dt><span class="mono">Loss</span> 손실 함수</dt><dd>예측과 정답의 차이를 숫자로 나타내는 함수</dd>
+    <dt><span class="mono">Cross-Entropy</span> 교차 엔트로피</dt><dd>확률 예측용 분류 손실. 정답 확률의 −ln 값</dd>
+    <dt><span class="mono">Forward / Backward</span></dt><dd>예측 계산 방향 / 기울기 계산 방향</dd>
+    <dt><span class="mono">Epoch / Batch / Iteration</span></dt><dd>전체 한 바퀴 / 한 번 갱신에 쓰는 묶음 / 갱신 1회</dd>
+    <dt><span class="mono">Chain Rule</span> 연쇄법칙</dt><dd>겹친 함수의 미분을 한 단계씩의 미분(국소 미분)의 곱으로 구하는 규칙</dd>
+    <dt><span class="mono">Autograd</span> 자동 미분</dt><dd>계산 그래프를 따라 기울기를 자동으로 구하는 기능</dd>
+    <dt>기울기 소실 / 폭주</dt><dd>역전파 중 기울기가 층을 지날수록 급격히 작아지거나 커지는 현상</dd>
+    <dt><span class="mono">Gradient Clipping</span></dt><dd>기울기 크기를 임계값으로 제한해 폭주를 막는 기법</dd>
+    <dt><span class="mono">Xavier / He</span> 초기화</dt><dd>층을 지나도 값의 퍼진 정도(분산)가 유지되게 하는 가중치 초기화(시그모이드·tanh용 / ReLU용)</dd>
+    <dt><span class="mono">Momentum</span> 모멘텀</dt><dd>이전 이동 방향을 누적해 진동을 줄이는 기법</dd>
+    <dt><span class="mono">Adam / AdamW</span></dt><dd>적응형 옵티마이저 / 가중치 감쇠를 분리한 Adam</dd>
+    <dt><span class="mono">Warmup</span> 워밍업</dt><dd>학습 초기에 학습률을 서서히 올리는 방법</dd>
+    <dt><span class="mono">Weight Decay</span> 가중치 감쇠</dt><dd>가중치가 커지지 않게 벌점을 주는 규제(L2와 유사)</dd>
+    <dt><span class="mono">Dropout</span> 드롭아웃</dt><dd>학습 중 뉴런을 무작위로 끄는 규제. 추론에서는 끔</dd>
+    <dt><span class="mono">Batch / Layer / Group Norm</span></dt><dd>통계를 배치 / 샘플 / 채널 그룹 단위로 구하는 정규화</dd>
+    <dt><span class="mono">Early Stopping</span> 조기 종료</dt><dd>검증 성능이 더 오르지 않을 때 학습을 멈추는 방법</dd>
+    <dt><span class="mono">Label Smoothing</span></dt><dd>정답 확률을 1 대신 조금 낮춰 과신을 막는 기법</dd>
+    <dt><span class="mono">Convolution</span> 합성곱</dt><dd>필터를 이미지 위에서 밀며 곱하고 더하는 연산</dd>
+    <dt><span class="mono">Stride / Padding</span></dt><dd>필터 이동 간격 / 가장자리에 덧대는 값</dd>
+    <dt><span class="mono">Receptive Field</span> 수용 영역</dt><dd>출력 한 칸이 영향을 받는 입력 범위</dd>
+    <dt><span class="mono">Residual Connection</span> 잔차 연결</dt><dd>y = F(x) + x 로 입력을 건너뛰어 더하는 구조</dd>
+    <dt><span class="mono">Depthwise Separable Conv</span></dt><dd>채널별 합성곱과 1×1 합성곱으로 나눈 경량 합성곱</dd>
+    <dt><span class="mono">RNN / LSTM / GRU</span></dt><dd>순환 구조 / 게이트와 셀 상태를 가진 RNN / 게이트 두 개의 경량 RNN</dd>
+    <dt><span class="mono">BPTT</span></dt><dd>시간으로 펼친 RNN에 적용하는 역전파</dd>
+    <dt><span class="mono">Seq2Seq</span></dt><dd>인코더가 입력을 압축하고 디코더가 출력을 만드는 구조</dd>
+    <dt><span class="mono">Attention</span> 어텐션</dt><dd>입력의 각 위치에 가중치를 줘서 가중 평균을 만드는 방법</dd>
+    <dt><span class="mono">Teacher Forcing</span> 교사 강요</dt><dd>학습 때 디코더 입력으로 정답 이전 토큰을 쓰는 방식</dd>
+    <dt><span class="mono">Self-Attention / Multi-Head</span></dt><dd>같은 시퀀스 안 토큰끼리의 어텐션 / 여러 헤드로 나란히 수행</dd>
+    <dt><span class="mono">Positional Encoding</span> 위치 인코딩</dt><dd>순서 정보를 모델에 알려 주는 장치. 원 논문은 입력 임베딩에 더하고, RoPE 는 어텐션의 Q, K 를 위치만큼 회전시킴</dd>
+    <dt><span class="mono">RMSNorm / Pre-LN</span></dt><dd>평균 빼기를 없앤 가벼운 층 정규화 / 정규화를 서브층 앞에 두는 배치. 요즘 LLM 의 기본</dd>
+    <dt><span class="mono">Causal Mask</span> 인과적 마스크</dt><dd>미래 토큰을 못 보게 가리는 어텐션 마스크</dd>
+    <dt><span class="mono">VAE</span></dt><dd>잠재 분포를 학습하는 생성 모델. ELBO를 최대화</dd>
+    <dt><span class="mono">GAN</span></dt><dd>생성자와 판별자가 경쟁하는 생성 모델</dd>
+    <dt><span class="mono">Mode Collapse</span> 모드 붕괴</dt><dd>생성자가 소수의 결과만 반복 생성하는 현상</dd>
+    <dt><span class="mono">Diffusion</span> 확산 모델</dt><dd>노이즈를 더하는 과정을 거꾸로 돌려 생성하는 모델</dd>
+    <dt><span class="mono">Flow Matching</span> 플로 매칭</dt><dd>노이즈에서 데이터로 가는 곧은 길의 속도를 예측하도록 학습하는 생성 방식. 적은 단계로 생성</dd>
+    <dt><span class="mono">CFG</span> 분류기 없는 가이던스</dt><dd>조건을 준 예측과 주지 않은 예측의 차이를 키워 프롬프트(입력 설명)를 더 잘 따르게 하는 기법</dd>
+    <dt><span class="mono">FID / IS</span></dt><dd>생성 품질 지표. FID는 낮을수록, IS는 높을수록 좋음</dd>
+    <dt><span class="mono">Fine-tuning / Freeze</span></dt><dd>사전학습 모델을 추가 학습 / 일부 층을 갱신하지 않음</dd>
+    <dt><span class="mono">Knowledge Distillation</span> 지식 증류</dt><dd>큰 교사 모델의 출력을 작은 학생 모델이 따라 배움</dd>
+    <dt><span class="mono">Pruning</span> 가지치기</dt><dd>덜 중요한 가중치나 구조를 잘라 냄</dd>
+    <dt><span class="mono">Quantization</span> 양자화</dt><dd>가중치·활성값을 낮은 비트로 표현. PTQ, QAT</dd>
+    <dt><span class="mono">Mixed Precision</span> 혼합 정밀도</dt><dd>FP16/BF16 연산과 FP32 누적을 섞어 속도를 높이고 메모리를 줄임</dd>
+    <dt><span class="mono">Gradient Accumulation</span> 기울기 누적</dt><dd>여러 마이크로 배치의 기울기를 모아 한 번에 갱신</dd>
+    <dt><span class="mono">ONNX / TensorRT</span></dt><dd>모델 교환 표준 형식 / NVIDIA 추론 가속 엔진</dd>
+  </dl>
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>PyTorch로 MLP와 간단한 CNN을 직접 학습해 곡선을 그려 본다 (<a href="python.html#l9">파이썬 9</a>)</li>
+    <li>작은 신경망의 순전파와 역전파를 종이에 손으로 끝까지 계산해 본다</li>
+    <li>사전학습 모델 하나를 미세조정해 동결 여부에 따른 차이를 비교한다</li>
+    <li>LLM과 프롬프트, RAG는 <a href="llm.html">LLM 생성형AI</a>로 이어 간다</li>
+    <li>컴퓨터 비전과 강화학습 응용은 <a href="apps.html">비전 강화학습</a>으로 이어 간다</li>
+    <li>배포와 운영(MLOps)은 <a href="mlops.html">MLOps 책임AI</a>에서 학습한다</li>
+  </ul>
+  <button class="btn done-btn" type="button">용어집 확인 완료</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 작성일 2026-11-24, 검수 2026-12-13. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요. 모델 연도와 수치는 일반적으로 알려진 값이며 최신 버전은 각 모델의 원 논문(arXiv)과 공식 문서에서 직접 확인하세요.</p>
+</footer>

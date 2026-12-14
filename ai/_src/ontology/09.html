@@ -1,0 +1,223 @@
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>지식 그래프와 현장</h2>
+  <p class="hook">2012년 5월 구글은 공식 블로그에 "글자가 아니라 사물(things, not strings)"이라는 제목의 글을 올렸습니다. 검색창에 친 글자 대신, 그 글자가 가리키는 실제 대상을 찾겠다는 선언이었습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>지금까지 배운 RDF, RDFS, OWL, SHACL 은 부품입니다. 현장의 데이터는 엑셀, 관계형 DB, 웹 문서에 흩어져 있고, 같은 대상을 부르는 이름도 제각각입니다. 흩어진 데이터를 <b>같은 대상은 같은 노드로</b> 이어 붙이고, 이어 붙인 것에 뜻(온톨로지)을 붙여 질의하는 방식이 <b>지식 그래프(Knowledge Graph)</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>지도 앱을 떠올려 보세요. 범례와 도로 규칙(도로는 건물과 건물을 잇는다, 병원은 건물의 한 종류다)이 <b>온톨로지</b>이고, 실제 가게와 주소와 영업시간이 <b>사실 데이터</b>입니다. 둘이 합쳐져야 "근처 24시 동물병원"을 찾을 수 있습니다. 다만 지도와 달리 지식 그래프에는 정해진 한 가지 모양이 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">지식 그래프 = 온톨로지(스키마) + 사실(데이터)</span>. 클래스와 속성의 약속에 개체와 값을 채운 그래프입니다. 온톨로지만 있으면 빈 틀이고, 사실만 있으면 뜻 없는 연결입니다. 엄밀한 단일 정의가 있는 용어는 아니므로 글마다 범위가 조금씩 다릅니다.</li>
+      <li><span class="term">링크드 데이터(Linked Data)</span> 원칙은 Berners-Lee 가 2006년 정리한 네 가지입니다. 사물의 이름으로 URI 를 쓰고, HTTP URI 로 찾아볼 수 있게 하고, 찾으면 표준(RDF, SPARQL)으로 유용한 정보를 주고, 다른 URI 로 가는 링크를 넣습니다.</li>
+      <li><span class="term">RDF 그래프 vs 속성 그래프(property graph)</span>. RDF 는 모든 것이 트리플이고 IRI 로 전 세계 공유를 노립니다. 속성 그래프는 노드와 관계(간선)에 키-값 속성을 직접 붙이는 방식이며 Cypher, GQL 로 질의합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 병원 접수 표에 세 줄이 있습니다. 초코(개, 3살, 보호자 mina), 나비(고양이, 4살, 보호자 mina), 보리(개, 2살, 보호자 jun).</p>
+    <p>한 줄 = 개체 하나로 읽습니다. 초코 줄은 트리플 4개(종류, 이름, 나이, 보호자)가 됩니다. 세 줄이면 4 × 3 = 12개입니다. 보호자 칸의 mina 는 글자가 아니라 <b>노드(mina)</b>로 만들어야, 초코와 나비가 같은 보호자 노드에 모입니다. 이것이 곧 표를 <b>지식 그래프로 올리는 일</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2006 · 링크드 데이터 원칙</b>Berners-Lee 가 W3C 설계 노트에 네 가지 원칙을 적었습니다. <em>그런데</em> 실제로 연결해 쓸 큰 데이터 덩어리가 필요했습니다.</li>
+      <li><b>2007 · DBpedia</b>Auer 외 연구진이 위키백과의 정보를 뽑아 RDF 로 공개했고, 논문은 DBpedia 데이터셋이 약 1억 300만 트리플이라고 보고했습니다. <em>그런데</em> 웹사이트 운영자가 자기 페이지의 뜻을 검색엔진에게 알릴 공통 어휘가 없었습니다.</li>
+      <li><b>2011-06 · schema.org</b>구글, 빙, 야후가 웹 페이지에 구조화 데이터를 붙이는 공통 어휘를 함께 발표했습니다. <em>그런데</em> 검색 결과에서 대상끼리 이어 보여 주는 거대한 그래프는 별개 문제였습니다.</li>
+      <li><b>2012 · 구글 지식 그래프, 위키데이터</b>2012년 5월 구글이 지식 그래프를 공개했고, 같은 해 10월 말 Wikimedia Deutschland 가 개발을 이끈 위키데이터 사이트가 열렸습니다. 위키데이터는 편집자들이 직접 입력하고 관리하는 공개 데이터입니다. <em>그런데</em> 그래프를 질의하는 방식이 RDF 와 속성 그래프로 갈라졌습니다.</li>
+      <li><b>2024-04 · GQL</b>속성 그래프 질의 언어가 ISO/IEC 39075:2024 로 2024년 4월 12일 국제 표준이 되었습니다. <em>그런데</em> 이렇게 모은 지식을 사람이 아니라 LLM 이 읽고 쓰기 시작했습니다. 마지막 레슨으로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">대표 지식 그래프 한눈에</div>
+    <div class="tbl"><table>
+      <tr><th>이름</th><th>특징</th></tr>
+      <tr><td class="id">DBpedia</td><td>위키백과 정보를 추출해 RDF 로 공개(2007 논문)</td></tr>
+      <tr><td class="id">Wikidata</td><td>편집자가 직접 입력하는 공개 지식 베이스. 항목 번호 Q, 속성 번호 P</td></tr>
+      <tr><td class="id">Google KG</td><td>검색 결과의 정보 상자 등에 쓰는 구글의 상용 그래프</td></tr>
+      <tr><td class="id">schema.org</td><td>웹 페이지에 붙이는 공통 어휘. JSON-LD 로 많이 씀</td></tr>
+    </table></div>
+    <div class="note"><b>숫자는 시점과 함께</b>구글은 2012-05-16 공식 블로그에서 5억 개 넘는 대상과 35억 개 넘는 사실·관계라고 밝혔습니다. 위키데이터 항목 수는 계속 늘어서 2026-12 확인 기준 Wikidata:Statistics 쪽에 약 1억 2,400만 항목으로 적혀 있습니다. 지금 값은 그 쪽에서 다시 확인해야 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">RDF 그래프와 속성 그래프, 그리고 표준 현황</div>
+    <div class="tbl"><table>
+      <tr><th>비교</th><th>RDF 그래프 / 속성 그래프</th></tr>
+      <tr><td class="id">기본 단위</td><td>트리플 / 노드와 간선</td></tr>
+      <tr><td class="id">관계에 정보 붙이기</td><td>중간 노드나 triple term / 간선에 속성</td></tr>
+      <tr><td class="id">이름의 범위</td><td>IRI 로 전 세계 공유 / 보통 한 DB 안</td></tr>
+      <tr><td class="id">질의 언어</td><td>SPARQL / Cypher, GQL</td></tr>
+      <tr><td class="id">뜻과 추론</td><td>RDFS, OWL 표준이 있음 / 표준 온톨로지 층은 없음</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정 (RDF 그래프 vs 속성 그래프)</b>"그래프니까 같은 것"이 아닙니다. 치료 날짜처럼 <b>관계 자체에 정보</b>를 붙일 때 속성 그래프는 간선에 속성을 달면 되지만, RDF 1.1 은 치료 사건을 별도 노드로 만들어야 합니다. 반대로 데이터를 서로 다른 기관이 공유하고 뜻을 표준으로 맞추려면 RDF 가 유리합니다.</div>
+    <ul class="plain">
+      <li><b>RDF 1.2</b>: 2026-11-16 판은 W3C 후보 권고안 초안(Candidate Recommendation Draft)입니다. 트리플을 다른 트리플의 목적어로 쓰는 <b>triple term</b>(이전에 RDF-star 로 불린 기능)이 들어 있습니다. triple term 은 목적어 자리에만 올 수 있고, 보통 <code>rdf:reifies</code> 로 "이 진술을 가리키는 노드"를 만들어 거기에 출처나 날짜를 붙입니다. 아직 권고안이 아니므로 확정되기 전까지 바뀔 수 있습니다. W3C 표준은 작업 초안, 후보 권고안, 제안 권고안, 권고안(Recommendation, 확정된 표준) 순으로 나아갑니다. 2026-12 확인 기준 최신 권고안은 RDF 1.1 입니다. 상태는 바뀌므로 w3.org 에서 날짜를 다시 확인하세요.</li>
+      <li><b>SPARQL 1.2</b>: 2026-12-11 판이 작업 초안(Working Draft)입니다(2026-12 확인). 최신 권고안은 2013년 3월의 SPARQL 1.1 입니다.</li>
+      <li><b>GQL</b>: ISO/IEC 39075:2024 로 2024년 4월 12일 첫 판이 나왔고, 핵심 문법은 Cypher 와 비슷하다고 알려져 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">관계형 DB 를 그래프로 보는 두 길</div>
+    <ul class="plain">
+      <li><b>R2RML</b>은 2012년 9월 27일 W3C 권고안이 된, 관계형 DB 데이터를 RDF 로 바꾸는 매핑 언어입니다. 테이블 한 줄을 개체로, 열을 속성으로 읽는 규칙을 RDF 로 적습니다.</li>
+      <li><b>복사해서 옮기기(ETL)</b>는 데이터를 트리플로 바꿔 그래프 저장소에 넣습니다. 빠르지만 원본이 바뀌면 다시 옮겨야 합니다.</li>
+      <li><b>가상 그래프(OBDA, Ontology-Based Data Access)</b>는 데이터를 옮기지 않고 매핑만 둡니다. SPARQL 질의를 SQL 로 바꿔 원본 DB 에 던집니다. 오래된 DB 를 그대로 쓰기 좋습니다.</li>
+    </ul>
+    <p>SQL 이 낯설다면 <a href="python.html#l8">python.html#l8</a> 을 먼저 보세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">분야 사례와 기업용 "온톨로지"</div>
+    <ul class="plain">
+      <li><b>Gene Ontology</b>: 유전자의 역할을 같은 말로 적자는 목적으로, 2000년 Nature Genetics 25호에 Ashburner 외 논문이 나왔습니다. 생물학적 과정, 분자 기능, 세포 구성요소 세 갈래로 나눕니다.</li>
+      <li><b>COVESA VSS</b>: COVESA 가 이끄는 차량 신호 명세로, 차량 신호의 문법과 목록을 정의합니다. 공식 저장소 기준 최신 릴리스는 6.1 입니다(2026-09 릴리스, 2026-12 확인). 자체 문법을 정의한 명세이므로, RDF 지식 그래프에 합치려면 매핑을 따로 정해야 합니다.</li>
+      <li><b>Palantir Foundry</b>: 공식 문서에서 Ontology 는 객체 유형(object type), 링크 유형(link type), 액션 유형(action type)으로 구성됩니다. 액션은 사용자 정의 로직에 따라 객체의 속성을 바꾸는 하나의 트랜잭션입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정 (온톨로지 vs 지식 그래프, W3C 식 vs 제품 식)</b>온톨로지는 클래스와 속성의 <b>약속(스키마)</b>이고 지식 그래프는 거기에 <b>사실까지 채운 것</b>입니다. 또 제품 문서에서 말하는 Ontology 는 같은 단어를 쓰지만 RDF/OWL 표준이 아니라 그 제품의 모델링 방식입니다. 이름이 같아도 형식과 추론 방식이 같다고 단정하지 말고 문서를 확인하세요.</div>
+    <div class="tbl"><table>
+      <tr><th>비교</th><th>W3C 식 온톨로지 / 제품 식(Foundry 등)</th></tr>
+      <tr><td class="id">목적</td><td>조직 밖과도 뜻을 맞추고 추론 / 한 플랫폼 안에서 업무 대상을 조회하고 조작</td></tr>
+      <tr><td class="id">이름과 형식</td><td>IRI, RDF·OWL 공개 표준 / 제품 고유의 유형 정의, 원본 데이터셋에 연결</td></tr>
+      <tr><td class="id">세계 가정</td><td>개방 세계, 논리 추론 / 적힌 데이터 기준(DB 식), OWL 추론 없음</td></tr>
+      <tr><td class="id">동작</td><td>없음(사실과 뜻만 기술) / 액션으로 데이터를 바꾸는 쓰기까지 모델링</td></tr>
+    </table></div>
+    <p>둘은 경쟁이라기보다 층이 다릅니다. 고를 때는 "다른 조직과 표준으로 뜻을 맞추고 추론해야 하는가"(W3C 식)와 "한 플랫폼 안에서 업무 화면과 권한, 쓰기 동작까지 묶어야 하는가"(제품 식)를 먼저 묻습니다. 제품 쪽 설명은 공식 문서를 요약한 것이므로 세부는 해당 문서에서 확인하세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>"사물이 먼저"로 바꾼 구글 검색</b>2012년 5월 16일 구글의 Amit Singhal 은 지식 그래프를 소개하면서 5억 개가 넘는 대상과 35억 개가 넘는 사실과 관계가 들어 있다고 밝혔습니다. 같은 이름의 다른 대상을 구분하고 대상 사이 연결로 검색을 돕겠다는 방향입니다. 규모 숫자는 발표 당시 값이므로 오늘 값으로 읽으면 안 됩니다.<small class="src">출처: Google 공식 블로그, Amit Singhal, 2012-05-16, Introducing the Knowledge Graph: things, not strings</small></div>
+    <div class="case"><b>연결해야 하는 생물학 용어</b>Gene Ontology 컨소시엄은 여러 모델 생물 데이터베이스가 같은 말로 유전자의 역할을 적을 수 있도록 통제 어휘를 만들자는 취지로 2000년 첫 논문을 냈습니다. 서로 다른 DB 를 이어 보기 위한 공통 어휘의 사례입니다.<small class="src">출처: Ashburner 외, Gene ontology: tool for the unification of biology, Nature Genetics 25, 2000</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">표를 트리플로 바꾸고 질의하기</p>
+      <p class="pm">준비물: 파이썬, pip install rdflib · 약 15분</p>
+      <ol class="steps">
+        <li>작은 표를 만들어 한 줄씩 트리플로 바꿉니다.
+<pre class="code"><code>import csv, io
+from rdflib import Graph, Literal, Namespace, RDF
+
+EX = Namespace("http://example.org/")
+table = """id,name,species,age,owner
+choco,Choco,Dog,3,mina
+nabi,Nabi,Cat,4,mina
+bori,Bori,Dog,2,jun
+"""
+g = Graph()
+g.bind("ex", EX)
+for row in csv.DictReader(io.StringIO(table)):
+    a = EX[row["id"]]
+    g.add((a, RDF.type, EX[row["species"]]))
+    g.add((a, EX.name, Literal(row["name"])))
+    g.add((a, EX.age, Literal(int(row["age"]))))
+    g.add((a, EX.hasOwner, EX[row["owner"]]))
+print(len(g))</code></pre><span class="out">예상 결과: 12</span></li>
+        <li>보호자별로 동물이 몇 마리인지 셉니다.
+<pre class="code"><code>q = """PREFIX ex: &lt;http://example.org/&gt;
+SELECT ?owner (COUNT(?a) AS ?n)
+WHERE { ?a ex:hasOwner ?owner }
+GROUP BY ?owner ORDER BY DESC(?n)"""
+for r in g.query(q):
+    print(r.owner.n3(g.namespace_manager), r.n)</code></pre><span class="out">예상 결과: ex:mina 2 / ex:jun 1 (두 줄)</span></li>
+        <li>3살 이상인 개의 이름만 뽑습니다.
+<pre class="code"><code>q2 = """PREFIX ex: &lt;http://example.org/&gt;
+SELECT ?name
+WHERE { ?a a ex:Dog ; ex:name ?name ; ex:age ?age
+        FILTER(?age &gt;= 3) }"""
+print([str(r.name) for r in g.query(q2)])</code></pre><span class="out">예상 결과: ['Choco']</span></li>
+        <li>사실 하나를 더하고, 초코에 대해 아는 것을 모두 봅니다.
+<pre class="code"><code>g.add((EX.mina, EX.name, Literal("Mina")))
+print(len(g))
+nm = g.namespace_manager
+for s, p, o in sorted(g.triples((EX.choco, None, None))):
+    print(p.n3(nm), o.n3(nm))</code></pre><span class="out">예상 결과: 13 다음에 4줄. ex:age "3"^^xsd:integer / ex:hasOwner ex:mina / ex:name "Choco" / rdf:type ex:Dog</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 표의 owner 칸에서 <code>EX[row["owner"]]</code> 를 <code>Literal(row["owner"])</code> 로 바꾸고 2단계를 다시 돌려 보세요. 또 브라우저에서 query.wikidata.org 를 열어 예제 질의 하나를 실행하며, 변수 앞의 ? 와 Q 번호, P 번호가 어떻게 보이는지 관찰해 보세요(결과는 매번 달라질 수 있습니다).</p>
+      <details><summary>결과 확인</summary><p>보호자가 글자(리터럴)가 되면 2단계는 노드 대신 "mina" 글자를 세므로 숫자는 같아 보여도 mina 는 더 이상 개체가 아닙니다. 노드로 만들어야 보호자 노드에 이름, 전화번호 같은 사실을 더 붙일 수 있습니다. 그것이 표와 그래프의 차이입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>KG = 틀 + 알맹이</b> 온톨로지는 틀(스키마), 사실은 알맹이입니다. 둘 다 있어야 지식 그래프입니다.</p>
+    <p><b>U-H-I-L</b> 링크드 데이터 4원칙 순서: URI 로 이름 짓고(Use), HTTP 로 찾게 하고(HTTP), 표준 정보를 주고(Information), 링크를 넣는다(Links).</p>
+    <p><b>RDF 는 공유, 속성 그래프는 간선 정보</b> 서로 다른 조직이 뜻을 맞추려면 RDF, 한 DB 안에서 관계에 정보를 달려면 속성 그래프를 떠올립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">변환 사고 범인 찾기</p>
+      <p>표에서 변환한 그래프를 보니 "mina"로 소개된 보호자 노드가 둘입니다. 하나는 <code>ex:mina</code>, 다른 하나는 <code>ex:Mina</code> 입니다. 범인은 어느 단계이며 어떻게 막을까요?</p>
+      <details><summary>힌트 1</summary><p>IRI 는 대소문자를 구분합니다.</p></details>
+      <details><summary>힌트 2</summary><p>표의 값을 노드 이름으로 바꾸는 단계에서 무엇을 먼저 맞춰야 할까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 <b>값을 IRI 로 바꾸는 단계</b>입니다. 한 표는 "mina", 다른 표는 "Mina" 로 적었는데 IRI 에 그대로 붙여서 서로 다른 개체가 되었습니다. 변환 전에 식별자 규칙(소문자, 공백 제거 등)을 정해 맞추거나, 같은 사람임을 확인해 <code>owl:sameAs</code> 로 잇습니다(단, sameAs 는 두 개체를 하나로 합쳐 추론하므로 확실할 때만 씁니다).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">어느 그래프로 만들까</p>
+      <p>"초코가 닥터 김에게 2026-11-03 에 치료받았다"는 사실을 RDF 1.1 트리플로 어떻게 쓸지, 그리고 속성 그래프라면 어떻게 쓸지 한 줄씩 설명하세요.</p>
+      <details><summary>힌트 1</summary><p>날짜는 초코에도, 닥터 김에게도 속하지 않고 치료라는 사건에 속합니다.</p></details>
+      <details><summary>힌트 2</summary><p>RDF 1.1 에서는 사건을 노드로 만듭니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>RDF 1.1: <code>ex:t1 a ex:Treatment ; ex:patient ex:choco ; ex:vet ex:drKim ; ex:date "2026-11-03"^^xsd:date .</code> 처럼 치료 사건 t1 을 노드로 만들어 세 정보를 붙입니다. 속성 그래프: 초코와 닥터 김 사이 간선 TREATED_BY 에 <code>date</code> 속성을 직접 답니다. RDF 1.2 에서는 triple term 으로 이 트리플을 직접 가리켜 정보를 붙이는 길도 열립니다(아직 확정 전).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>지식 그래프를 가장 알맞게 설명한 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="사실만 있고 클래스와 속성의 약속이 없으면 뜻 없는 연결입니다. 지식 그래프는 온톨로지가 함께 있는 것을 말합니다.">개체와 값만 모아 둔 데이터 더미</button>
+        <button class="opt" type="button" data-ok>온톨로지(스키마)와 사실(데이터)이 함께 연결된 그래프</button>
+        <button class="opt" type="button" data-why="그래프 그림을 그려 주는 시각화 도구는 표현 수단일 뿐이며 지식 그래프의 정의가 아닙니다.">노드와 선을 그려 주는 시각화 프로그램</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 틀(온톨로지)과 알맹이(사실)가 둘 다 있어야 합니다. KG = 틀 + 알맹이로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>링크드 데이터 원칙 중 첫 번째는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="링크를 넣으라는 것은 네 번째 원칙입니다. 다른 URI 로 가는 링크로 더 많은 것을 찾게 합니다.">다른 URI 로 가는 링크를 넣는다</button>
+        <button class="opt" type="button" data-why="표준으로 유용한 정보를 주라는 것은 세 번째 원칙입니다. 이름 짓기가 먼저입니다.">찾으면 RDF 와 SPARQL 로 정보를 준다</button>
+        <button class="opt" type="button" data-ok>사물의 이름으로 URI 를 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 이름(URI) 짓기, 찾기(HTTP), 정보 제공, 링크 순서입니다. 앞 글자를 따서 U-H-I-L 로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>CSV 의 owner 열 값 mina 를 그래프로 바꿀 때, 같은 보호자의 동물들이 한 노드로 모이게 하려면?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>값을 IRI 로 만든 노드(ex:mina)로 쓴다</button>
+        <button class="opt" type="button" data-why="리터럴 문자열은 노드가 아니라 값이라서 이름이나 전화번호 같은 사실을 더 붙일 수 없고 개체로 모이지 않습니다.">값을 문자열 리터럴 mina 로 넣는다</button>
+        <button class="opt" type="button" data-why="빈 노드는 이름이 없어 매번 다른 노드가 만들어질 수 있습니다. 같은 보호자로 묶으려면 IRI 가 필요합니다.">동물마다 빈 노드를 만든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 같은 대상은 같은 IRI 를 써야 하나로 모입니다. 글자로 두면 연결이 끊깁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 실전 유형</small>다음 중 옳지 않은 것은? (설계 리뷰 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. R2RML 은 2012년 W3C 권고안이며 관계형 DB 를 RDF 로 바꾸는 매핑을 적는 언어입니다.">R2RML 은 관계형 DB 데이터를 RDF 로 매핑하는 언어이다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 가상 그래프(OBDA)는 데이터를 옮기지 않고 질의를 바꿔 원본 DB 에 던집니다.">OBDA 는 질의를 SQL 로 바꿔 원본 DB 에서 답을 얻을 수 있다</button>
+        <button class="opt" type="button" data-ok>트리플을 다른 트리플의 목적어로 쓰는 triple term 은 2014년 권고된 RDF 1.1 에 이미 들어 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. GQL 은 ISO/IEC 39075:2024 로 2024년에 국제 표준이 된 속성 그래프 질의 언어입니다.">GQL 은 속성 그래프를 위한 ISO 표준 질의 언어이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>옳지 않은 것은 세 번째입니다. triple term 은 RDF 1.2 에서 새로 들어오는 기능이고, RDF 1.1 에서는 사건 노드를 따로 만들어야 합니다. RDF 1.2 는 2026-12 확인 기준 아직 후보 권고안 초안이니, 표준 상태는 w3.org 에서 날짜를 확인하는 습관이 필요합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">SQLD</span><span class="chip">빅데이터분석기사</span></div>
+    <p>직접 출제는 드뭅니다. 맞닿는 개념은 관계형 모델링(엔터티·속성·관계), 메타데이터, 데이터 연계입니다. 이 레슨의 표와 트리플 변환이 SQLD 의 모델링 감각과 이어집니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>JSON-LD</b> 웹 페이지에 schema.org 를 붙일 때 가장 흔한 형식입니다. 직접 한 문서에 넣어 보세요.</li>
+      <li><b>SPARQL 연합 질의(SERVICE)</b> 여러 그래프를 하나의 질의로 묶는 방법입니다.</li>
+      <li><b>Cypher 와 GQL 문법</b> MATCH 패턴이 SPARQL 의 트리플 패턴과 어떻게 대응하는지 비교해 보세요.</li>
+      <li><b>엔티티 링킹과 sameAs</b> 서로 다른 데이터의 같은 대상을 찾아 잇는 일입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>사람이 짠 지식 그래프에 LLM 이 들어오면 무엇이 달라질까요? <a href="#l10">다음 레슨</a>에서 만납니다. 관련 책: <a href="algo.html#l9">algo.html#l9</a> 지식 표현.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

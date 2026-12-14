@@ -1,0 +1,263 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv5">L5 고급</span><span class="lnum">레슨 10 / 12</span></div>
+  <h2>LLM 학습 2: LoRA와 QLoRA 직접 해 보기</h2>
+  <p class="hook">수십억 개짜리 모델의 숫자를 다 바꾸지 않고, 전체의 1%도 안 되는 숫자만 학습해도 새 일을 배울 수 있다면 믿으시겠어요? 이번 레슨에서 작은 모델로 직접 확인합니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>앞 레슨에서 버그 리포트와 커밋 메시지를 지시-응답 JSONL로 만들었습니다. 이제 이 데이터로 모델을 가르칠 차례입니다. 그런데 모델의 모든 가중치(weight, 모델이 배운 숫자)를 다시 학습하려면 GPU 메모리가 아주 많이 듭니다. 가중치 말고도 학습 중에는 기울기와 옵티마이저 상태까지 메모리에 올라가기 때문입니다. 개인 노트북이나 무료 Colab GPU로는 감당하기 어렵습니다. 그래서 <b>일부만 새로 학습하는 방법</b>이 필요합니다. 선수 지식은 <a href="llm.html">llm.html</a> 의 파인튜닝 레슨입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>두꺼운 요리책 한 권을 통째로 다시 인쇄하는 대신, 책은 그대로 두고 <b>메모지 몇 장</b>을 끼워 넣는다고 생각해 보세요. 원래 책(사전학습 가중치)은 얼린 채 두고, 메모지(작은 행렬 두 개)만 고쳐 씁니다. 메모지를 떼면 원래 책으로 돌아가고, 다른 메모지로 바꿔 끼우면 다른 용도의 책이 됩니다. QLoRA는 여기에 더해 원래 책을 <b>압축본</b>(4비트)으로 보관하는 방법입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">LoRA (Low-Rank Adaptation)</span>. 원래 가중치 W는 고정하고, 변화량을 작은 두 행렬의 곱 <b>BA</b>로 표현해 B와 A만 학습합니다. 최종 가중치는 <b>W + (alpha/r) x BA</b> 입니다.</li>
+      <li><span class="term">랭크 r과 alpha</span>. r은 두 행렬의 "좁은 쪽 크기"로, 클수록 표현력과 학습 파라미터 수가 늘어납니다. alpha는 변화량을 얼마나 세게 반영할지 정하는 배율이며, PEFT 문서 기준 배율은 <code>lora_alpha / r</code> 입니다. B는 0으로 시작해서 처음에는 원래 모델과 똑같이 동작합니다.</li>
+      <li><span class="term">QLoRA</span>. 고정된 원래 가중치를 4비트로 압축해 메모리에 올리고, 그 위에 LoRA를 학습합니다. 압축 방식(NF4)과 압축 상수를 다시 압축하는 이중 양자화(double quantization)를 씁니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 가중치 W가 4 x 4 표라서 숫자가 16개라고 합시다. 새 일에 필요한 변화를 전부 학습하려면 16개를 고쳐야 합니다.</p><p>LoRA는 변화를 B(4 x 1)와 A(1 x 4)의 곱으로 씁니다. 학습할 숫자는 4 + 4 = 8개입니다. d x d 크기 층에서 랭크 r이면 학습 숫자는 <b>2 x d x r</b> 개입니다. d가 4000쯤이고 r이 8이면 층 하나에서 1600만 개가 6만 4천 개로 줄어듭니다. 이것이 곧 LoRA가 파라미터를 아끼는 방법입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>LoRA 이전 · 전체 파인튜닝</b>사전학습 모델을 새 일에 맞추려면 전체 가중치를 다시 학습했습니다. <em>그런데</em> 모델이 커질수록 일마다 복사본을 저장하는 비용이 너무 커졌습니다.</li>
+      <li><b>2021 · Hu 등, LoRA (arXiv 2106.09685)</b>가중치는 얼리고 층마다 랭크 분해 행렬을 끼워 넣었습니다. 논문은 GPT-3 175B를 Adam으로 전체 파인튜닝하는 것과 비교해 학습 파라미터를 약 10,000배, GPU 메모리를 약 3배 줄일 수 있다고 보고했습니다. <em>그런데</em> 원래 모델 자체는 여전히 16비트로 메모리에 올려야 했습니다.</li>
+      <li><b>2023 · Dettmers 등, QLoRA (arXiv 2305.14314, NeurIPS 2023)</b>원래 모델을 4비트 NormalFloat로 압축하고 이중 양자화, 페이지드 옵티마이저를 더했습니다. 논문은 65B 모델을 GPU 한 장(48GB)에서 파인튜닝할 수 있다고 주장합니다. <em>그런데</em> 이런 도구를 하나로 묶어 쓰기가 번거로웠습니다.</li>
+      <li><b>현재 · Hugging Face peft, trl, bitsandbytes</b>LoRA는 peft, 학습 루프는 trl의 SFTTrainer, 4비트 로딩은 bitsandbytes가 맡아 몇십 줄로 합쳐집니다. <em>그런데</em> 학습했다고 좋아진 것은 아닙니다. 그것을 재는 일은 다음 레슨의 주제입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 하이퍼파라미터</div>
+    <div class="tbl"><table>
+      <tr><th>이름</th><th>뜻</th><th>시작 값 예</th></tr>
+      <tr><td class="id">r</td><td>랭크. 클수록 표현력과 메모리 증가. PEFT 기본값 8</td><td>8 또는 16</td></tr>
+      <tr><td class="id">lora_alpha</td><td>배율 alpha. 배율 = alpha / r. 기본값 8</td><td>r과 같거나 2배</td></tr>
+      <tr><td class="id">lora_dropout</td><td>LoRA 층 드롭아웃 확률. 기본값 0.0</td><td>0.05</td></tr>
+      <tr><td class="id">target_modules</td><td>LoRA를 끼울 층 이름. "all-linear" 로 모든 선형층을 고를 수 있음</td><td>"all-linear"</td></tr>
+      <tr><td class="id">learning_rate</td><td>학습률. TRL 문서는 어댑터 학습에 약 1e-4 처럼 더 높은 값을 쓴다고 안내</td><td>1e-4 ~ 2e-4</td></tr>
+      <tr><td class="id">epoch / batch</td><td>데이터를 몇 바퀴 / 한 번에 몇 개. 메모리가 모자라면 batch를 줄이고 gradient accumulation을 늘림</td><td>1~3 바퀴</td></tr>
+    </table></div>
+    <div class="note"><b>2026-12 기준으로 달라진 점</b> TRL 1.x에서는 모델을 미리 불러오지 않고 <code>SFTTrainer(model="모델 이름", quantization_config=bnb, peft_config=lora, ...)</code>처럼 이름만 넘겨도 QLoRA가 됩니다. 공식 문서의 예제 모델은 Qwen3-0.6B로 바뀌었습니다(아래 스크립트의 Qwen2.5-0.5B-Instruct도 문서 예제에 그대로 쓰입니다). <code>SFTConfig</code> 기본값은 learning_rate 2e-5, max_length 1024이고, 어댑터 학습에는 약 1e-4처럼 더 높은 학습률을 쓰라고 안내합니다. 대화형 데이터에서 <code>assistant_only_loss=True</code>를 주면 지시문은 빼고 답("bug"/"other") 부분만 손실로 계산합니다.</div>
+    <div class="note"><b>과적합 신호</b> 학습 손실(train loss)은 계속 내려가는데 검증 손실(eval loss)이 올라가기 시작하면 과적합입니다. 그 지점 근처에서 멈추거나 epoch, r을 줄이세요. 아래 실습 1번 끝에서 작은 데이터로 직접 봅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 무엇을 학습하나</div>
+    <figure><div class="svgbox"><svg viewBox="0 0 320 130" role="img" aria-label="전체 파인튜닝과 QLoRA의 학습 대상 비교">
+      <text x="80" y="16" text-anchor="middle" font-size="11" fill="currentColor">전체 파인튜닝</text>
+      <rect x="10" y="24" width="140" height="40" fill="var(--a1)" opacity="0.35" stroke="var(--a1)"/>
+      <text x="80" y="49" text-anchor="middle" font-size="11" fill="currentColor">모든 W 를 학습</text>
+      <text x="240" y="16" text-anchor="middle" font-size="11" fill="currentColor">QLoRA</text>
+      <rect x="170" y="24" width="140" height="40" fill="none" stroke="var(--a1)" stroke-dasharray="4 3"/>
+      <text x="215" y="49" text-anchor="middle" font-size="11" fill="currentColor">W 4비트(얼림)</text>
+      <rect x="262" y="30" width="42" height="28" fill="var(--a1)" opacity="0.6"/>
+      <text x="283" y="48" text-anchor="middle" font-size="11" fill="currentColor">BA</text>
+    </svg></div><figcaption class="cap">채워진 칸이 학습 대상입니다. 작을수록 기울기와 옵티마이저 상태 메모리도 줄어듭니다.</figcaption></figure>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>QLoRA 논문의 메모리 주장</b>Dettmers, Pagnoni, Holtzman, Zettlemoyer 는 2023년 5월 arXiv에 QLoRA를 공개했고 NeurIPS 2023에 실렸습니다. 논문에 따르면 LLaMA 65B를 16비트로 일반 파인튜닝하면 780GB가 넘는 GPU 메모리가 필요한데, QLoRA는 이를 48GB 한 장 수준으로 줄이면서 16비트 파인튜닝과 비슷한 성능을 유지한다고 합니다. 이중 양자화는 파라미터당 약 0.37비트를 아낀다고 보고했습니다. 교훈은 "메모리 때문에 못 한다"는 장벽이 크게 낮아졌다는 점입니다. 단, 이 숫자는 논문의 주장이며 우리가 쓸 0.5B급 모델에는 그대로 적용되지 않습니다.<small class="src">출처: Dettmers 등, QLoRA: Efficient Finetuning of Quantized LLMs, NeurIPS 2023 / arXiv 2305.14314. Hu 등, LoRA, arXiv 2106.09685, 2021</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">1) CPU에서 numpy로 아주 작은 LoRA 학습하기</p>
+      <p class="pm">준비물: python, numpy · 약 10분 · 시드 고정, 실행 확인함</p>
+      <ol class="steps">
+        <li>아래 코드를 <code>lora_demo.py</code> 로 저장해 실행합니다. 사전학습 가중치 W0(32 x 32)가 있고, 새 일에 필요한 변화는 사실 랭크 2짜리입니다. B와 A만 경사하강법으로 학습합니다.
+<pre class="code">import numpy as np
+
+rng = np.random.default_rng(0)
+d = 32                                   # 층 크기 (d x d)
+W0 = rng.normal(0, 1, (d, d))            # 사전학습된 가중치(고정)
+# 새 일에 필요한 변화: 사실은 랭크 2짜리
+true_delta = rng.normal(0, 1, (d, 2)) @ rng.normal(0, 1, (2, d)) * 0.5
+W_target = W0 + true_delta
+
+def make(n, noise):
+    X = rng.normal(0, 1, (n, d))
+    Y = X @ W_target.T + rng.normal(0, noise, (n, d))
+    return X, Y
+
+Xtr, Ytr = make(200, 0.5)
+Xva, Yva = make(200, 0.5)
+
+def mse(W, X, Y):
+    return float(np.mean((X @ W.T - Y) ** 2))
+
+def train_lora(r, alpha=None, lr=0.002, steps=1500):
+    alpha = alpha or r
+    scale = alpha / r
+    A = rng.normal(0, 0.1, (r, d))       # 작은 난수
+    B = np.zeros((d, r))                 # 0으로 시작 -&gt; 처음엔 W0 그대로
+    for t in range(steps):
+        W = W0 + scale * (B @ A)
+        E = Xtr @ W.T - Ytr              # (n, d)
+        G = 2 * E.T @ Xtr / E.size       # dL/dW
+        gB = scale * G @ A.T
+        gA = scale * B.T @ G
+        B -= lr * gB * d                 # d 곱: 평균(MSE) 규모 보정
+        A -= lr * gA * d
+    W = W0 + scale * (B @ A)
+    return W, r * d * 2
+
+print("W0 만 쓸 때  train", round(mse(W0, Xtr, Ytr), 3), " val", round(mse(W0, Xva, Yva), 3))
+print("전체 파라미터 d*d =", d * d)
+for r in (1, 2, 4, 8):
+    W, n = train_lora(r)
+    print(f"r={r} 학습 파라미터 {n:4d} ({n/(d*d):.0%})  train {mse(W, Xtr, Ytr):.3f}  val {mse(W, Xva, Yva):.3f}")
+print("노이즈 바닥(이론) 0.25")
+
+# 과적합 관찰: 데이터가 아주 적을 때
+Xtr, Ytr = make(12, 1.0)
+Xva, Yva = make(200, 1.0)
+print("--- 데이터 12개, 잡음 큼")
+for r in (2, 16):
+    W, n = train_lora(r, lr=0.01, steps=3000)
+    print(f"r={r:2d} train {mse(W, Xtr, Ytr):.3f}  val {mse(W, Xva, Yva):.3f}")</pre>
+<span class="out">예상 결과(numpy 버전에 따라 끝자리가 조금 다를 수 있음):</span>
+<pre class="code">W0 만 쓸 때  train 17.509  val 15.862
+전체 파라미터 d*d = 1024
+r=1 학습 파라미터   64 (6%)  train 7.712  val 7.326
+r=2 학습 파라미터  128 (12%)  train 0.244  val 0.254
+r=4 학습 파라미터  256 (25%)  train 0.241  val 0.256
+r=8 학습 파라미터  512 (50%)  train 0.233  val 0.260
+노이즈 바닥(이론) 0.25
+--- 데이터 12개, 잡음 큼
+r= 2 train 0.771  val 12.528
+r=16 train 0.000  val 13.649</pre></li>
+        <li>결과를 읽습니다. r=1은 변화가 랭크 2인데 표현력이 모자라 손실이 7점대에서 멈춥니다. r=2부터 잡음 바닥(약 0.25) 근처까지 내려갑니다. r을 4, 8로 키워도 거의 좋아지지 않고 학습 파라미터만 늘어납니다. 필요한 만큼의 랭크면 충분합니다.</li>
+        <li>마지막 두 줄은 데이터가 12개뿐일 때입니다. r=16은 학습 오차가 0.000까지 내려가지만 검증 오차는 r=2보다 나쁩니다. 외워 버린 것입니다(과적합). 이 장난감 문제는 데이터가 너무 적고 잡음이 큰 극단적 설정이라 두 경우 모두 검증 오차가 큽니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>true_delta</code> 의 랭크를 2에서 4로 바꿔 보세요(두 곳의 2를 4로). r=2 일 때 손실이 어떻게 되는지, 몇 부터 바닥에 닿는지 확인하세요.</p>
+      <p class="try"><b>바꿔 보기</b> <code>train_lora(2, alpha=8)</code> 로 alpha를 키우면 배율이 4배가 됩니다. 같은 학습률에서 수렴이 빨라지는지 불안정해지는지 보세요.</p>
+
+      <p class="pt">2) Colab GPU용 QLoRA 스크립트 (실행 확인 못 함)</p>
+      <p class="pm">준비물: Google Colab GPU 런타임 · <b>실행 확인 못 함(Colab GPU용)</b>. 인자 이름만 공식 문서로 확인했습니다.</p>
+      <ol class="steps">
+        <li>첫 셀에서 <code>pip install -U transformers peft trl bitsandbytes datasets accelerate</code> 를 실행합니다. 레슨 9 실습 마지막 단계에서 만든 <code>train.jsonl</code>, <code>val.jsonl</code> (각 줄에 <code>messages</code> 리스트. 가상 데이터)을 Colab에 올립니다. <b>회사의 실제 커밋·이슈 데이터는 승인 없이 Colab에 올리지 마세요.</b> 그 경우 같은 스크립트를 사내 GPU에서 돌립니다.</li>
+        <li>아래 스크립트를 실행합니다. 확인한 근거: BitsAndBytesConfig 는 transformers 문서, LoraConfig 는 PEFT 문서, SFTConfig 와 SFTTrainer 는 TRL 문서입니다(2026-12에 TRL v1.20.0, PEFT v0.22.0 문서로 인자 이름을 다시 확인. PEFT 0.22는 Python 3.11 이상 필요). 라이브러리는 빠르게 바뀌므로 설치된 버전 문서와 대조하세요.
+<pre class="code"># 실행 확인 못 함 (Colab GPU용). pip install -U transformers peft trl bitsandbytes datasets accelerate
+import torch
+from datasets import load_dataset
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from peft import LoraConfig
+from trl import SFTConfig, SFTTrainer
+
+model_id = "Qwen/Qwen2.5-0.5B-Instruct"        # 작은 공개 모델 예
+
+# 1) 4비트로 불러오기 (QLoRA)
+bnb = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="nf4",                  # 문서 기본값은 "fp4"
+    bnb_4bit_use_double_quant=True,             # 압축 상수를 한 번 더 압축
+    bnb_4bit_compute_dtype=torch.bfloat16,      # bf16 미지원 GPU 는 torch.float16
+)
+tok = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=bnb, device_map="auto")
+
+# 2) LoRA 설정
+lora = LoraConfig(
+    r=16, lora_alpha=32, lora_dropout=0.05,
+    target_modules="all-linear", bias="none", task_type="CAUSAL_LM",
+)
+
+# 3) 데이터: 레슨 9 의 JSONL (각 줄 {"messages": [{"role": ..., "content": ...}, ...]})
+data = load_dataset("json", data_files={"train": "train.jsonl", "validation": "val.jsonl"})
+
+# 4) 학습 설정
+args = SFTConfig(
+    output_dir="defect-qlora",
+    num_train_epochs=2,
+    per_device_train_batch_size=4,
+    gradient_accumulation_steps=4,              # 실질 배치 16
+    learning_rate=2e-4,
+    max_length=512,
+    logging_steps=10,
+    eval_strategy="steps", eval_steps=50,
+    save_strategy="steps", save_steps=50,
+    bf16=True,                                  # bf16 미지원 GPU 는 bf16=False, fp16=True
+)
+trainer = SFTTrainer(
+    model=model, args=args,
+    train_dataset=data["train"], eval_dataset=data["validation"],
+    processing_class=tok, peft_config=lora,
+)
+trainer.train()
+trainer.save_model("defect-qlora/final")        # LoRA 어댑터만 저장됨</pre>
+<span class="out">관찰할 점: 로그에 loss 와 eval_loss 가 찍힙니다. 시간과 GPU 메모리 사용량은 환경마다 다르니 직접 재서 기록하세요(이 책은 수치를 제시하지 않습니다).</span></li>
+        <li>학습이 끝나면 같은 검증 질문으로 학습 전 모델과 학습 후 모델의 답을 나란히 비교합니다. 진짜 평가는 다음 레슨의 지표와 시험 세트로 합니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> r을 16에서 64로 키우고 같은 데이터로 eval_loss 를 비교해 보세요.</p>
+      <details><summary>결과 확인</summary><p>numpy 실습은 "필요한 랭크보다 작으면 못 배우고, 충분하면 더 키워도 이득이 없으며, 데이터가 적으면 큰 r이 외워 버린다"를 보여 줍니다. 실제 LLM에서도 같은 구조지만 최적 r은 층과 일에 따라 달라서 실험으로 정합니다. 4비트 설정에서 <code>bnb_4bit_quant_type="nf4"</code> 와 <code>bnb_4bit_use_double_quant=True</code> 는 QLoRA 논문의 구성이고, 문서 기본값은 각각 "fp4", False 입니다. GPU가 bfloat16을 지원하지 않으면 compute dtype을 float16으로 바꾸고 SFTConfig에서 fp16=True 를 쓰세요(TRL 문서상 fp16을 지정하지 않으면 bf16이 기본으로 켜집니다).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>W는 얼리고 BA만 굽는다</b> 원래 책은 그대로, 메모지(B, A)만 학습합니다. 최종 = W + (alpha/r) x BA.</p><p><b>Q는 압축, LoRA는 메모지</b> QLoRA = 4비트로 압축한 책 + LoRA 메모지.</p><p><b>검증 손실이 U자로 꺾이면 멈춘다</b> 학습 손실만 보면 속습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">숫자로 설명하기</p>
+      <p>4096 x 4096 선형층에 r=16 LoRA를 붙이면 학습 파라미터는 몇 개이고, 그 층 전체 파라미터의 몇 퍼센트인가요?</p>
+      <details><summary>힌트 1</summary><p>B는 4096 x 16, A는 16 x 4096 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>2 x d x r 을 d x d 로 나눕니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>2 x 4096 x 16 = 131,072개. 전체는 4096 x 4096 = 16,777,216개이므로 약 0.78%입니다.</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (게임)</p>
+      <p>동료가 이렇게 말했습니다. "학습 손실이 0.02까지 떨어졌으니 성공이야. 검증 손실이 2배로 올랐지만 그건 무시해도 돼." 틀린 점을 두 가지 찾으세요.</p>
+      <details><summary>힌트 1</summary><p>검증 데이터는 학습에 쓰지 않은 데이터입니다.</p></details>
+      <details><summary>힌트 2</summary><p>실습 1번의 r=16, 데이터 12개 결과를 떠올려 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>첫째, 학습 손실이 낮은 것은 외웠다는 뜻일 수 있고 새 데이터에서의 성능은 검증 손실이 말해 줍니다. 둘째, 검증 손실이 오르는 것은 과적합의 대표 신호라서 무시하면 안 되고 epoch, r, 학습률을 줄이거나 일찍 멈추고 데이터를 늘려야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>LoRA에서 학습하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="전체 가중치를 학습하는 것은 전체 파인튜닝이고, LoRA는 이를 얼려 둡니다.">원래 가중치 W 전체</button>
+        <button class="opt" type="button" data-why="토크나이저는 글자를 숫자로 바꾸는 도구이며 LoRA가 학습하는 대상이 아닙니다.">토크나이저의 단어 목록</button>
+        <button class="opt" type="button" data-ok>W 옆에 붙인 작은 행렬 B와 A</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 책은 얼리고 메모지만 고쳐 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>PEFT 문서 기준 LoRA 변화량에 곱해지는 배율은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="r을 alpha로 나누면 거꾸로입니다. 배율은 alpha가 분자입니다.">r / lora_alpha</button>
+        <button class="opt" type="button" data-ok>lora_alpha / r</button>
+        <button class="opt" type="button" data-why="dropout 은 일부를 끄는 확률이고 배율 계산과는 무관합니다.">lora_dropout x r</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. r을 키워도 alpha를 같이 키우면 배율이 유지됩니다. (rsLoRA 옵션을 켜면 sqrt(r)을 씁니다.)</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>numpy 실습에서 r=1 은 손실이 높게 남았습니다. 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>필요한 변화의 랭크(2)보다 r이 작아 표현할 수 없어서</button>
+        <button class="opt" type="button" data-why="학습률이 문제였다면 r=2 도 같이 실패했을 것입니다. 같은 설정에서 r=2 는 성공했습니다.">학습률이 너무 낮아서</button>
+        <button class="opt" type="button" data-why="검증 데이터가 틀린 것이 아니라 학습 손실도 높았습니다. 표현력 부족입니다.">검증 데이터가 잘못 만들어져서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 랭크 2짜리 변화를 랭크 1 곱으로는 만들 수 없습니다. r이 곧 표현력의 상한입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 함정</small>QLoRA 스크립트에서 학습 손실은 계속 내려가는데 eval_loss 는 두 번째 epoch부터 올랐습니다. 가장 알맞은 조치는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="학습 손실만 보고 더 돌리면 외우기만 심해져 새 데이터 성능이 나빠집니다.">epoch을 늘려 더 학습한다</button>
+        <button class="opt" type="button" data-ok>epoch을 줄이거나 일찍 멈추고, r, 학습률, 데이터 양을 점검한다</button>
+        <button class="opt" type="button" data-why="검증 세트를 학습에 넣으면 평가가 무의미해지는 누수가 생깁니다.">검증 데이터를 학습 데이터에 합친다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 검증 손실이 꺾이는 지점이 멈출 곳입니다. 검증 세트는 절대 학습에 섞지 마세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">Google Professional ML Engineer</span><span class="chip">AWS Certified Machine Learning Engineer - Associate</span><span class="chip">빅데이터분석기사</span></div><p>모델 학습, 과적합 판단, 학습 손실과 검증 손실 해석은 ML 자격증의 단골 주제입니다. LoRA 자체가 시험에 나오는지는 시험 범위가 바뀌므로 최신 시험 안내에서 확인 필요.</p></div>
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more"><li><b>파인튜닝 전반</b> 전체 파인튜닝과 어댑터 방식의 차이는 <a href="llm.html">llm.html</a> 의 파인튜닝 레슨에서 복습하세요.</li><li><b>어댑터 불러오기와 병합</b> 저장한 어댑터는 <code>AutoPeftModelForCausalLM.from_pretrained("defect-qlora/final")</code>로 불러옵니다. 원래 모델에 합칠 때는 <code>model = model.merge_and_unload()</code>처럼 결과를 다시 받아야 합니다(제자리 변경이 아님). 4비트로 올린 모델에 합치면 정확히 되돌릴 수 없다는 주의가 PEFT 문서에 있습니다(실행 확인 못 함).</li><li><b>분류에 생성 모델이 꼭 필요한가</b> "bug/other" 두 값만 맞히는 일은 TF-IDF나 작은 분류 모델로 충분한 경우가 많습니다. 파인튜닝한 LLM은 다음 레슨의 기준선을 이길 때만 값어치가 있습니다.</li><li><b>모델 평가</b> 다음 레슨에서 텍스트 모델을 기준선과 같은 잣대로 비교합니다.</li></ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>학습 손실이 아니라 검증 지표로 모델을 판단하는 법을 배웠으니, 다음 레슨에서는 커밋 메시지만으로 버그 수정 여부를 가려내는 텍스트 모델을 기준선부터 만들어 평가합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

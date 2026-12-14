@@ -1,0 +1,244 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>셸 실전: 파이프·리다이렉션·권한·프로세스·환경 변수·ssh</h2>
+  <p class="hook">1986년, 유명한 컴퓨터 과학자 도널드 크누스가 "가장 많이 나온 단어 찾기" 프로그램을 책 10쪽 분량으로 썼습니다. 같은 일을 더글러스 매킬로이는 셸 한 줄로 했습니다. 이 레슨은 그 한 줄을 읽는 법입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI 작업은 로그 수만 줄에서 에러만 골라내기, 데이터 파일 줄 수 세기, 학습 스크립트를 백그라운드로 돌리기, 서버에 접속하기의 연속입니다. 작은 도구 여러 개를 <b>이어 붙여</b> 쓰는 법을 알면 새 프로그램을 짜지 않고도 대부분을 해결합니다.</p><p>또 API 키와 설정은 코드에 쓰지 않고 <b>환경 변수</b>로 넘깁니다(레슨 6). 서버는 <b>권한</b>과 <b>ssh 키</b>로 지킵니다. 모두 이 레슨의 주제입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>공장 조립 라인입니다. 각 작업자(명령)는 한 가지 일만 잘하고, 컨베이어 벨트(<b>파이프 |</b>)가 앞 사람의 결과를 다음 사람에게 넘깁니다. 마지막 상자에 담으면(<b>리다이렉션 &gt;</b>) 파일이 됩니다. 권한은 작업장 출입증(읽기·쓰기·실행), 환경 변수는 작업장 벽에 붙은 공지입니다. 한계: 벨트는 한 방향이라 앞 사람이 틀리면 뒤 사람이 고쳐 주지 못합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">표준 입출력(stdin·stdout·stderr)</span>: 모든 명령은 입력 통로 하나(0), 정상 출력 통로 하나(1), 오류 출력 통로 하나(2)를 가집니다. 파이프와 리다이렉션은 이 통로를 연결·바꿉니다.</li>
+      <li><span class="term">파이프(pipe) |</span>: 앞 명령의 출력(1번)을 뒤 명령의 입력(0번)에 꽂습니다. 리다이렉션 <span class="mono">&gt;</span> 는 출력을 파일로 보냅니다.</li>
+      <li><span class="term">권한(permission)과 환경 변수(environment variable)</span>: 파일마다 소유자·그룹·기타 사용자별로 r(읽기)·w(쓰기)·x(실행)가 있고, 환경 변수는 실행되는 프로그램에 이름=값을 전달하는 장치입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 로그 파일에 6줄이 있습니다: INFO 3줄, ERROR 3줄(그중 "disk full" 이 2번, "timeout" 이 1번). 에러가 어떤 종류가 몇 번씩 나왔는지 알고 싶습니다.</p><p>1단계 ERROR 가 든 줄만 거릅니다(grep, 3줄). 2단계 같은 줄끼리 모이게 정렬합니다(sort). 3단계 같은 줄을 세어 묶습니다(uniq -c: "2 disk full", "1 timeout"). 4단계 많은 순으로 정렬합니다(sort -rn). 이것이 곧 <b>파이프라인</b>입니다. 작은 도구 넷을 벨트로 이었을 뿐입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1964년 · 더글러스 매킬로이의 메모</b>프로그램을 "정원 호스처럼" 끼워 이어 붙이자는 생각을 적었습니다. <em>그런데</em> 당시 운영체제에는 이를 구현할 방법이 없었습니다.</li>
+      <li><b>1973년 · 켄 톰프슨, Unix 에 pipe 구현</b>Unix 에 파이프(|)가 들어갔다고 전해집니다. 작은 도구를 이어 붙이는 Unix 철학이 굳어졌습니다. <em>그런데</em> 파이프를 쓰려면 도구가 입출력을 글자로 주고받아야 했습니다.</li>
+      <li><b>1970년대 · 파일 권한 rwx</b>여러 사람이 한 컴퓨터를 쓰니 남이 내 파일을 고치지 못하게 소유자·그룹·기타 구분을 두었습니다. <em>그런데</em> 다른 컴퓨터에 들어갈 때는 비밀번호가 네트워크에 평문으로 떠다녔습니다.</li>
+      <li><b>1995년 · 타투 뤼뢰넨(Tatu Ylönen)의 ssh</b>핀란드 헬싱키 공과대학에서 비밀번호 도청 사건을 계기로 암호화된 원격 접속 프로그램을 만들었습니다. 지금은 OpenSSH 가 널리 쓰입니다. <em>그런데</em> 내 컴퓨터의 변경 이력을 안전하게 관리·공유할 방법은 따로 필요했습니다.</li>
+      <li><b>다음 레슨</b>Git 이 바로 그 변경 이력 도구입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">파이프와 리다이렉션</div>
+    <div class="tbl"><table>
+      <tr><th>기호</th><th>뜻</th></tr>
+      <tr><td class="id">a | b</td><td>a 의 출력을 b 의 입력으로</td></tr>
+      <tr><td class="id">&gt; 파일</td><td>출력을 파일로 (이미 있으면 덮어씀)</td></tr>
+      <tr><td class="id">&gt;&gt; 파일</td><td>출력을 파일 끝에 덧붙임</td></tr>
+      <tr><td class="id">&lt; 파일</td><td>파일을 입력으로</td></tr>
+      <tr><td class="id">2&gt; 파일</td><td>오류 출력(2번)만 파일로</td></tr>
+      <tr><td class="id">&amp;&gt; 파일</td><td>정상과 오류를 모두 파일로 (bash)</td></tr>
+      <tr><td class="id">a &amp;&amp; b / a ; b</td><td>a 가 성공해야 b 실행 / 성공 여부와 무관하게 순서대로</td></tr>
+    </table></div>
+    <p>파이프에 자주 끼우는 도구입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>도구</th><th>하는 일</th></tr>
+      <tr><td class="id">grep 패턴</td><td>패턴이 든 줄만 거름. <span class="mono">-i</span> 대소문자 무시, <span class="mono">-v</span> 반대로, <span class="mono">-c</span> 개수</td></tr>
+      <tr><td class="id">sort / uniq</td><td>정렬 / 이웃한 같은 줄 합치기(<span class="mono">-c</span> 횟수). uniq 는 정렬된 입력이 전제</td></tr>
+      <tr><td class="id">wc -l</td><td>줄 수 세기</td></tr>
+      <tr><td class="id">head / tail</td><td>앞 / 뒤 N 줄. <span class="mono">tail -f</span> 는 로그를 실시간으로 이어 봄</td></tr>
+      <tr><td class="id">cut / tr</td><td>열 뽑기 / 글자 바꾸기·지우기</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>(1) <span class="mono">&gt;</span> 와 <span class="mono">&gt;&gt;</span>: 하나는 덮어쓰고(기존 내용 사라짐) 하나는 덧붙입니다. 같은 파일을 입력으로 읽으면서 <span class="mono">&gt;</span> 로 쓰면 파일이 먼저 비워져 내용이 날아갑니다. (2) <span class="mono">uniq</span> 는 <b>이웃한</b> 같은 줄만 합치므로 <span class="mono">sort</span> 를 먼저 거쳐야 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">권한: rwx 와 숫자</div>
+    <p><span class="mono">ls -l</span> 의 첫 칸 <span class="mono">-rwxr-xr--</span> 는 10글자입니다. 맨 앞 1글자는 종류(<span class="mono">-</span> 파일, <span class="mono">d</span> 디렉터리), 나머지 9글자는 <b>소유자(user) 3, 그룹(group) 3, 기타(other) 3</b> 순서입니다.</p>
+    <div class="formula">r = 4, w = 2, x = 1<small>권한을 숫자로 더합니다. rwx = 4+2+1 = 7, r-x = 4+1 = 5, rw- = 4+2 = 6, r-- = 4.</small></div>
+    <div class="tbl"><table>
+      <tr><th>숫자</th><th>글자 / 쓰임</th></tr>
+      <tr><td class="id">755</td><td>rwxr-xr-x / 실행 파일, 공개 스크립트</td></tr>
+      <tr><td class="id">644</td><td>rw-r--r-- / 일반 문서</td></tr>
+      <tr><td class="id">600</td><td>rw------- / 나만 읽고 씀. ssh 비밀 키</td></tr>
+      <tr><td class="id">750</td><td>rwxr-x--- / 소유자 전부, 그룹 읽기·실행, 기타 없음</td></tr>
+    </table></div>
+    <p><span class="mono">chmod +x run.sh</span> 는 실행 권한을 켭니다. <span class="mono">chmod 600 key</span> 는 숫자로 한 번에 지정합니다. Windows 의 Git Bash 는 NTFS 파일이라 권한이 의미 있게 바뀌지 않으니, 권한 실습은 Linux·Mac·Colab 에서 하세요(아래 모바일 실습 노트).</p>
+  </div>
+
+  <div class="blk"><div class="lab">프로세스와 환경 변수</div>
+    <ul class="plain">
+      <li><b>프로세스(process)</b>: 실행 중인 프로그램입니다. 번호(PID)가 있습니다. <span class="mono">ps</span> 로 보고, <span class="mono">top</span> 이나 <span class="mono">htop</span> 으로 실시간 확인하며, <span class="mono">kill PID</span> 로 종료를 요청합니다.</li>
+      <li><b>Ctrl+C</b> 는 실행 중인 명령을 중단합니다. 명령 끝에 <span class="mono">&amp;</span> 를 붙이면 백그라운드에서 돌고, <span class="mono">jobs</span> 로 목록을 봅니다.</li>
+      <li><b>환경 변수</b>: <span class="mono">export NAME=값</span> 으로 만들면 이 셸과 <b>그 아래에서 실행하는 프로그램</b>이 읽습니다. <span class="mono">export</span> 없이 <span class="mono">NAME=값</span> 만 쓰면 이 셸 안에서만 보입니다. 값을 읽을 때는 <span class="mono">$NAME</span>. <span class="mono">export</span> 는 bash·zsh 문법입니다. PowerShell 에서는 <span class="mono">$env:NAME = "값"</span>, cmd 에서는 <span class="mono">set NAME=값</span> 이고, 둘 다 그 창과 거기서 실행한 프로그램에만 전달됩니다.</li>
+      <li><b>PATH</b>: 콜론(:)으로 이은 폴더 목록입니다. 명령 이름을 치면 셸이 앞에서부터 이 폴더들을 뒤져 실행 파일을 찾습니다. Windows 는 세미콜론(;)이지만 Git Bash 는 콜론으로 보여 줍니다.</li>
+      <li><b>영구 저장</b>: 터미널을 닫으면 사라지므로 <span class="mono">~/.bashrc</span>(또는 zsh 는 <span class="mono">~/.zshrc</span>)에 적어 두거나, 프로젝트의 <span class="mono">.env</span> 파일에 두고 불러옵니다. 비밀이 든 .env 는 Git 에 올리지 않습니다(레슨 3·6).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">ssh: 원격 서버에 안전하게 들어가기</div>
+    <ul class="plain">
+      <li><span class="mono">ssh 사용자@서버주소</span> 로 접속하면 내 터미널이 서버의 터미널이 됩니다. 이후 명령은 서버에서 실행됩니다. 파일 복사는 <span class="mono">scp</span>.</li>
+      <li><b>키 쌍</b>: <span class="mono">ssh-keygen -t ed25519</span> 가 <b>개인 키(id_ed25519)</b>와 <b>공개 키(id_ed25519.pub)</b>를 만듭니다. 공개 키만 서버(나중에는 GitHub)에 등록합니다. 개인 키는 절대 남에게 주거나 Git 에 올리지 않습니다.</li>
+      <li>처음 접속할 때 서버의 지문(fingerprint)을 확인하라는 질문이 나옵니다. 모르는 서버라면 yes 를 무심코 누르지 않습니다.</li>
+      <li>개인 키 파일 권한은 600 이어야 합니다. 너무 열려 있으면 ssh 가 사용을 거부합니다.</li>
+    </ul>
+    <div class="note"><b>손으로 계산</b> 권한 <span class="mono">640</span> = 6(rw-), 4(r--), 0(---) → <span class="mono">rw-r-----</span>. 소유자만 쓰고 그룹은 읽고 기타는 못 봅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>크누스 vs 매킬로이, 1986</b>잡지 Communications of the ACM 의 칼럼(Jon Bentley, Programming Pearls)에서 도널드 크누스는 "텍스트에서 가장 많이 나온 단어 k 개 출력"을 문학적 프로그래밍 방식으로 길게 구현했습니다. 이어서 더글러스 매킬로이가 같은 일을 <span class="mono">tr -cs A-Za-z '\n' | tr A-Z a-z | sort | uniq -c | sort -rn | sed ${1}q</span> 라는 파이프라인으로 보였습니다(6개 명령). 교훈: 검증된 작은 도구를 잇는 방식은 짧고 고치기 쉽습니다. 다만 두 방식은 목적이 달라 어느 쪽이 낫다고 단정할 일은 아닙니다.<small class="src">출처: J. Bentley, D. Knuth, D. McIlroy, Programming Pearls: A Literate Program, Communications of the ACM, 1986년 6월</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">로그에서 에러 종류별 횟수 세기</p>
+      <p class="pm">준비물: Git Bash 또는 Mac·Linux 터미널 · 약 15분</p>
+      <ol class="steps">
+        <li>6줄짜리 로그를 만듭니다.
+          <pre class="code"><code>cat &gt; app.log &lt;&lt;'EOF'
+INFO start
+ERROR disk full
+INFO save ok
+ERROR timeout
+WARN slow
+ERROR disk full
+EOF</code></pre><span class="out">예상 결과: 아무것도 출력되지 않습니다. cat app.log 로 6줄 확인</span></li>
+        <li>파이프라인으로 에러 종류별 횟수를 셉니다.
+          <pre class="code"><code>grep ERROR app.log | sort | uniq -c | sort -rn</code></pre><span class="out">예상 결과: 2 ERROR disk full 과 1 ERROR timeout (앞 공백은 셸마다 다를 수 있음)</span></li>
+        <li>결과를 파일로 저장하고 줄 수를 셉니다.
+          <pre class="code"><code>grep ERROR app.log &gt; errors.txt
+wc -l &lt; errors.txt
+echo "INFO again" &gt;&gt; app.log
+wc -l app.log</code></pre><span class="out">예상 결과: 3, 그다음 7 app.log</span></li>
+        <li>오류 출력(2번)만 따로 저장해 봅니다.
+          <pre class="code"><code>ls nofile 2&gt; err.txt
+cat err.txt</code></pre><span class="out">예상 결과: ls: cannot access 'nofile': No such file or directory (운영체제에 따라 문구가 조금 다름)</span></li>
+        <li>환경 변수가 자식 프로그램에 전달되는지 확인합니다.
+          <pre class="code"><code>export MYNAME=tk
+bash -c 'echo child=$MYNAME'
+MYX=1
+bash -c 'echo child2=[$MYX]'</code></pre><span class="out">예상 결과: child=tk, 그다음 child2=[] (export 하지 않아서 비어 있음)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 <span class="mono">sort</span> 를 빼면 결과가 어떻게 되는지 보세요(같은 줄이 이웃하지 않으면 합쳐지지 않습니다). 또 <span class="mono">grep -v ERROR app.log</span> 는 무엇을 보여 줄까요?</p>
+      <details><summary>결과 확인</summary><p>실제로 Git Bash 에서 실행해 확인했습니다. sort 를 빼면 "1 ERROR disk full, 1 ERROR timeout, 1 ERROR disk full" 처럼 이웃하지 않은 같은 줄이 합쳐지지 않아 세 줄이 나옵니다. <span class="mono">grep -v ERROR</span> 는 ERROR 가 없는 줄(INFO 와 WARN)만 보여 줍니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">권한과 ssh 키, 눈으로 예측하기</p>
+      <p class="pm">권한은 Git Bash(Windows)에서 의미 있게 바뀌지 않고, ssh 는 접속할 서버가 필요합니다 · Mac·Linux 터미널이나 Colab 의 <span class="mono">!</span> 셀에서 실행</p>
+      <p><b>예시 1</b> 실행 권한이 없는 스크립트를 돌려 봅니다.</p>
+      <pre class="code"><code>printf '#!/bin/bash\necho hi\n' &gt; run.sh
+ls -l run.sh
+./run.sh
+chmod +x run.sh
+./run.sh</code></pre>
+      <ol class="walk">
+        <li><code>printf ... &gt; run.sh</code> 두 줄짜리 스크립트 파일을 만듭니다. 새 파일은 보통 실행 권한이 없습니다.</li>
+        <li><code>ls -l run.sh</code> 첫 칸에 권한이 보입니다.</li>
+        <li><code>./run.sh</code> 지금 폴더의 파일을 프로그램으로 실행합니다.</li>
+        <li><code>chmod +x run.sh</code> 실행 권한을 켭니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 처음 <span class="mono">./run.sh</span> 와 chmod 뒤의 <span class="mono">./run.sh</span> 는 각각 무엇을 출력할까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">-rw-r--r-- 1 root root 20 ... run.sh
+bash: ./run.sh: Permission denied
+hi</pre></div><p>해설: 새 파일은 보통 rw-r--r-- (644)이고 x 가 없어 거부됩니다. <span class="mono">chmod +x</span> 후에는 실행되어 hi 가 나옵니다. 파일 크기와 날짜, 사용자 이름은 환경마다 다릅니다.</p></details>
+      <p><b>예시 2</b> ssh 키 쌍을 만들고, 어떤 파일을 서버에 등록할지 고릅니다.</p>
+      <pre class="code"><code>ssh-keygen -t ed25519 -f key1 -N "" -C demo
+ls key1*
+cat key1.pub
+ssh -i key1 me@203.0.113.10</code></pre>
+      <ol class="walk">
+        <li><code>ssh-keygen -t ed25519 -f key1 -N ""</code> 키 종류를 정하고 파일 이름을 key1, 암호 문구는 빈 값으로 만듭니다(연습용. 실제 키에는 암호 문구를 권장).</li>
+        <li><code>ls key1*</code> 만들어진 파일 두 개를 봅니다.</li>
+        <li><code>cat key1.pub</code> 서버에 등록할 공개 키 한 줄입니다.</li>
+        <li><code>ssh -i key1 me@...</code> 개인 키로 접속합니다. 203.0.113.10 은 문서용 예시 주소입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> <span class="mono">ls key1*</span> 는 어떤 두 파일을 보여 주고, 둘 중 서버에 올려도 되는 것은?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b> (ls 부분. Git Bash 에서 확인)<pre class="code">key1  key1.pub</pre></div><p>해설: 서버에 올려도 되는 것은 <b>key1.pub</b>(공개 키)뿐입니다. key1 은 개인 키라 내 컴퓨터를 떠나면 안 됩니다. 마지막 ssh 줄은 실제 서버가 있어야 하므로 실행하지 못했고, 처음에는 지문을 믿겠냐는 질문이 나오는 것이 정상입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>r4 w2 x1</b> 읽기는 네 발, 쓰기는 두 발, 실행은 한 발. 합이 7 이면 전부 허용입니다.</p><p><b>화살표는 입구가 접힌 쪽</b> <span class="mono">&gt;</span> 는 파일로 보내고(덮어쓰기), <span class="mono">&gt;&gt;</span> 는 두 번 눌러 "끝에 이어서"입니다.</p><p><b>export = 자식에게 유산 물려주기</b> export 한 변수만 자식 프로그램이 받습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">숫자를 글자로, 글자를 숫자로</p>
+      <p>(가) <span class="mono">chmod 750 run.sh</span> 의 권한 글자를 쓰세요. (나) <span class="mono">rw-r--r--</span> 를 숫자로 쓰세요. (다) 소유자만 읽고 쓸 수 있는 비밀 키 파일에 맞는 숫자는?</p>
+      <details><summary>힌트 1</summary><p>세 글자씩 끊어 r=4, w=2, x=1 을 더합니다.</p></details>
+      <details><summary>힌트 2</summary><p>(다)는 소유자 rw- = 6, 그룹과 기타는 아무 권한도 없습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 7=rwx, 5=r-x, 0=--- 이므로 <b>rwxr-x---</b>. (나) rw-=6, r--=4, r--=4 이므로 <b>644</b>. (다) rw-------, 즉 <b>600</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">범인 찾기 (게임)</p>
+      <p>동료가 쓴 명령 <span class="mono">sort results.txt &gt; results.txt</span> 를 실행했더니 results.txt 가 텅 비었습니다. 범인은 무엇이고 어떻게 고칠까요?</p>
+      <details><summary>힌트 1</summary><p>셸은 명령을 실행하기 <b>전에</b> &gt; 뒤의 파일을 먼저 엽니다. 연다는 것은 어떤 상태가 되는 일일까요?</p></details>
+      <details><summary>힌트 2</summary><p>입력과 출력이 같은 파일이면 안 됩니다. 다른 이름을 거치거나 sort 의 <span class="mono">-o</span> 옵션을 쓸 수 있습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 <b>리다이렉션 &gt;</b> 입니다. 셸이 sort 를 시작하기 전에 results.txt 를 비운 채로 열어 sort 가 읽을 내용이 없어졌습니다. 고치는 법: <span class="mono">sort results.txt &gt; sorted.txt</span> 로 다른 파일에 쓰거나 <span class="mono">sort -o results.txt results.txt</span> 처럼 sort 가 스스로 결과를 쓰게 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>파일 내용을 지우고 새로 쓰는 것이 아니라 <b>끝에 덧붙이는</b> 리다이렉션 기호는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="한 개짜리 &gt; 는 파일이 있으면 내용을 비우고 새로 씁니다. 덧붙이기가 아니라 덮어쓰기입니다.">&gt;</button>
+        <button class="opt" type="button" data-why="| 는 파이프로, 앞 명령의 출력을 뒤 명령의 입력에 연결합니다. 파일에 쓰는 기호가 아닙니다.">|</button>
+        <button class="opt" type="button" data-ok>&gt;&gt;</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>&gt;&gt; 는 append(덧붙이기)입니다. 한 번 누르면 덮어쓰기, 두 번 누르면 이어 쓰기라고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small><span class="mono">printf 'a\nb\na\n' | sort | uniq -c</span> 의 출력으로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>2 a 와 1 b (두 줄)</button>
+        <button class="opt" type="button" data-why="a 가 두 번 나오므로 a 의 횟수는 1 이 아니라 2 입니다. sort 가 같은 줄을 이웃하게 모아 주기 때문에 uniq -c 가 합쳐서 셉니다.">1 a, 1 b, 1 a (세 줄)</button>
+        <button class="opt" type="button" data-why="uniq -c 는 줄 수가 아니라 같은 줄이 몇 번 나왔는지를 줄마다 앞에 붙입니다. 전체 줄 수 3 하나만 나오는 것은 wc -l 의 결과입니다.">3 (숫자 하나)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>sort 로 a, a, b 가 되고 uniq -c 가 이웃한 같은 줄을 세어 2 a, 1 b 가 됩니다. sort 없이 uniq 만 쓰면 이웃하지 않은 a 가 합쳐지지 않는 것이 단골 함정입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>터미널에서 <span class="mono">API_KEY=abc123</span> 만 입력(export 없음)한 뒤 파이썬 스크립트를 실행했는데 <span class="mono">os.environ['API_KEY']</span> 가 KeyError 였습니다. 가장 알맞은 해결은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="파이썬을 다시 설치해도 환경 변수는 생기지 않습니다. 문제는 변수가 자식 프로세스에 전달되지 않은 것이라 설치와 무관합니다.">파이썬을 다시 설치한다</button>
+        <button class="opt" type="button" data-ok>export API_KEY=abc123 으로 환경 변수로 내보낸다</button>
+        <button class="opt" type="button" data-why="변수 값을 코드 안에 직접 쓰면 키가 Git 에 올라갈 위험이 있습니다. 환경 변수를 쓰는 목적 자체를 잃는 해결이라 바람직하지 않습니다.">키 값을 스크립트 코드에 직접 적는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>export 없이 만든 변수는 현재 셸 안에서만 보이고 자식 프로그램(파이썬)에는 전달되지 않습니다. 기억법: export = 자식에게 유산 물려주기.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>유닉스에서 파일 권한이 <span class="mono">chmod 750 data.sh</span> 일 때 옳은 설명은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="소유자(7)가 rwx 인 것은 맞지만 그룹(5)은 쓰기가 없는 r-x 입니다. 그룹이 rwx 라는 부분이 틀렸습니다.">소유자와 그룹 모두 읽기·쓰기·실행이 가능하다</button>
+        <button class="opt" type="button" data-why="기타 사용자 자리는 0 이라 어떤 권한도 없습니다. 기타 사용자가 읽을 수 있다는 설명은 틀립니다(읽기가 가능하려면 4 이상).">기타 사용자도 읽을 수 있다</button>
+        <button class="opt" type="button" data-why="소유자는 7 이라 읽기·쓰기·실행이 모두 가능합니다. 읽기 전용이라는 설명은 644 같은 권한에 해당합니다.">소유자는 읽기만 가능하다</button>
+        <button class="opt" type="button" data-ok>소유자는 rwx, 그룹은 r-x, 기타는 권한이 없다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>7 = rwx, 5 = r-x, 0 = --- 이므로 rwxr-x--- 입니다. 숫자 세 자리를 소유자·그룹·기타 순서로 끊어 4·2·1 을 더하면 됩니다. 시험에서는 순서를 뒤바꾼 보기가 단골 오답입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">AWS ML Engineer</span></div>
+    <p>정보처리기사는 chmod 숫자와 rwx 변환, 파이프·리다이렉션의 의미, 프로세스 관련 명령(ps, kill)을 짝짓는 식으로 묻습니다. AWS ML Engineer 같은 클라우드 시험은 시험 자체에는 셸 명령이 적지만 EC2 에 ssh 로 접속하는 실무 전제가 깔려 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>sed·awk</b> 줄 단위로 치환·열 계산을 하는 도구입니다. 데이터 파일을 빠르게 고칠 때 쓰입니다.</li>
+      <li><b>셸 스크립트</b> 명령을 파일에 적어 <span class="mono">bash 파일.sh</span> 로 실행하고 <span class="mono">if</span>·<span class="mono">for</span> 를 쓰는 법입니다. 반복 작업을 자동화합니다.</li>
+      <li><b>종료 코드($?)</b> 명령이 성공하면 0, 실패하면 0 이 아닌 값을 돌려줍니다. <span class="mono">&amp;&amp;</span> 가 이를 이용합니다.</li>
+      <li><b>tmux·screen</b> 접속이 끊겨도 서버에서 학습이 계속 돌게 해 주는 도구입니다.</li>
+      <li><b>ssh 설정 파일(~/.ssh/config)</b> 긴 접속 명령을 별명으로 줄입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>셸 도구로 파일을 다룰 줄 알게 되었으니, 다음 레슨 <a href="#l3">Git 기초</a>에서는 그 파일들의 변경 이력을 남기고 되돌리는 법을 배웁니다. 환경 변수와 API 키는 <a href="#l6">레슨 6</a>에서 다시 만납니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

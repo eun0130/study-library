@@ -1,0 +1,261 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 12</span></div>
+  <h2>고객 이탈 예측</h2>
+  <p class="hook">이탈할 고객을 AUC 0.82로 잘 맞히는 모델이 있습니다. 그런데 모든 고객에게 쿠폰을 보내면 돈을 잃고, 20%에게만 보내면 번다면 어떤 숫자를 믿어야 할까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>이탈 예측은 가장 흔한 업무 예측 중 하나입니다. 하지만 목적은 「누가 떠날까」를 맞히는 것이 아니라 <b>누구에게 돈을 쓸까</b>를 고르는 것입니다. 이 레슨은 모델 점수를 쿠폰 대상 선정이라는 결정으로 바꾸고, 그 결정이 왜 데이터를 바꿔 버리는지도 봅니다. 혼동 행렬과 불균형은 <a href="defect.html#l4">defect.html#l4</a>, 로지스틱과 부스팅 기본은 <a href="ml.html#l4">ml.html#l4</a>, <a href="ml.html#l6">ml.html#l6</a> 에서 복습하세요.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>소방관이 불이 날 집을 미리 점검한다고 합시다. 모든 집을 점검하면 인력이 모자라고, 아무 집이나 고르면 소용이 없습니다. 연기 냄새, 낡은 배선 같은 신호가 있는 집부터 순서대로 점검해야 합니다. 이탈 예측 점수는 이 우선순위 목록입니다. 비유의 한계: 점검은 불이 날 확률을 바꾸지 않지만, 쿠폰은 고객의 행동을 바꿉니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">이탈 정의(churn label)</span>: 「최근 60일 무구매」처럼 기간과 행동으로 정합니다. 정의에 따라 이탈률도 대상 고객도 달라지므로 가장 먼저 정합니다. 정의에 쓰는 기간 이후의 정보는 특성에 넣지 않습니다(미래 누수).</li>
+      <li><span class="term">RFM 특성</span>: Recency(최근성, 마지막 구매 후 일수), Frequency(빈도, 구매 횟수), Monetary(금액, 평균 주문액)입니다. 여기에 가입 기간과 불만 접수 같은 특성을 더합니다.</li>
+      <li><span class="term">리프트(lift)와 기대이익</span>: 리프트는 점수 상위 집단의 이탈률 ÷ 전체 이탈률입니다. 기대이익은 p · 효과 · 가치 − 비용으로, 이것이 0보다 큰 고객에게만 개입합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 고객이 100명이고 그중 20명이 떠납니다(이탈률 20%). 모델이 점수 상위 10명을 뽑았는데 6명이 실제로 떠났습니다. 상위 집단의 이탈률 60% ÷ 전체 20% = 리프트 3입니다.</p>
+    <p>쿠폰 1장은 3,000원, 쿠폰을 받은 이탈 예정 고객 중 40% 를 붙잡으며, 붙잡은 고객 1명의 가치는 30,000원이라 합시다. 상위 10명에게 보내면 비용 30,000원, 이탈자 6명 × 0.4 × 30,000 = 72,000원이 돌아와 이익은 42,000원입니다. 아무나 10명(이탈자 평균 2명)에게 보내면 24,000 − 30,000 = −6,000원입니다. 이것이 곧 <b>리프트가 돈이 되는 방식</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1958 · David Cox</b>결과가 0/1일 때 확률을 구하는 로지스틱 회귀가 통계학에서 체계화되었습니다. 이후 신용 평가와 마케팅 점수표의 기본 도구가 되었습니다. <em>그런데</em> 고객을 점수로 줄 세운다고 해서 그 고객을 붙잡는 일이 이익인지는 말해 주지 않았습니다.</li>
+      <li><b>1990 · Reichheld, Sasser</b>하버드 비즈니스 리뷰 논문 「Zero Defections: Quality Comes to Services」가 고객 이탈을 줄이는 것이 이익에 크게 영향을 준다고 주장해 유지 마케팅 붐을 일으켰습니다. <em>그런데</em> 이탈률을 줄이는 데 비용이 든다는 점이 가려졌다는 비판이 뒤따랐습니다.</li>
+      <li><b>1999 · Radcliffe, Surry</b>「Differential Response Analysis」가 「이탈할 사람」이 아니라 「개입했을 때 결과가 달라지는 사람」을 찾는 업리프트(uplift) 모델링을 처음 제안한 글로 꼽힙니다. <em>그런데</em> 이를 쓰려면 대조군이 있는 실험 데이터가 필요합니다.</li>
+      <li><b>이 레슨 이후</b>고객은 행동 기록이 풍부했습니다. 다음은 말을 못 하는 기계의 센서 기록으로 고장을 맞히는 문제입니다. <a href="forecast.html#l6">레슨 6</a> 설비 예지보전으로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">심화 1: 점수에서 결정까지</div>
+    <div class="formula">기대이익 = p · u · V − c<small>p 는 이탈 확률, u 는 쿠폰이 이탈을 막는 비율(효과), V 는 지킨 고객의 가치, c 는 쿠폰 비용입니다. 0 보다 크면 보냅니다.</small></div>
+    <p>기대이익이 0 이 되는 확률 기준선은 p* = c ÷ (u · V) 입니다. 이 레슨 실습에서는 3,000 ÷ (0.4 × 30,000) = 0.25 입니다. 즉 이탈 확률이 25% 를 넘는 고객만 대상입니다. 이탈이 정확히 예측되었는지보다 <b>비용 대비 기준선</b>이 결정을 정합니다. 임계값 고르기는 <a href="defect.html#l5">defect.html#l5</a> 에서도 다룹니다.</p>
+    <div class="note"><b>두 가지 전제</b> (1) p* 와 비교하는 p 는 실제 확률에 가깝게 보정(calibration)된 값이어야 합니다. 클래스 가중치나 오버샘플링으로 학습한 점수는 부풀어 있어 그대로 쓰면 대상이 너무 많아집니다(<a href="forecast.html#l10">레슨 10</a>). (2) 실무의 분할은 시점 기준입니다. 기준일까지의 행동으로 특성을 만들고 그 뒤 60일로 라벨을 붙이며, 시험은 더 나중 기준일로 합니다. 이 실습의 무작위 분할은 한 시점 스냅샷이라는 가정 아래의 단순화입니다.</div>
+    <div class="tbl"><table>
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="id">리프트 곡선</td><td>상위 k% 이탈률 ÷ 전체 이탈률</td></tr>
+      <tr><td class="id">누적 이익 곡선</td><td>점수 순으로 한 명씩 더할 때의 이익 합</td></tr>
+      <tr><td class="id">업리프트</td><td>개입 시 이탈률 − 비개입 시 이탈률</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">심화 2: 개입하면 데이터가 바뀝니다</div>
+    <p>쿠폰을 받은 고객은 이탈이 줄어듭니다. 다음 달 모델을 이 기록으로 다시 학습하면 「위험 신호가 있어도 안 떠난다」고 배워서 위험을 과소평가합니다. 그리고 쿠폰은 이미 점수가 높은 사람에게만 갔으므로, 효과를 재려 해도 비교할 대조군이 없습니다.</p>
+    <ul class="plain">
+      <li><b>무작위 대조군</b> 점수가 높은 고객 중 일부(예: 10%)는 일부러 쿠폰을 보내지 않고 효과를 비교합니다. 방법은 <a href="ml.html#l10">ml.html#l10</a> 의 A/B 테스트와 같습니다.</li>
+      <li><b>효과 u 는 가정</b> 이 레슨의 u = 0.4 는 설명용 가상 값입니다. 실제로는 실험으로 측정해야 합니다.</li>
+      <li><b>이미 떠날 사람과 안 떠날 사람</b> 어차피 안 떠날 사람이나 쿠폰이 소용없는 사람에게 쿠폰을 쓰면 낭비입니다. 업리프트 모델이 이를 가르려고 합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>(1) 이탈 확률이 높은 사람 = 쿠폰 효과가 큰 사람이 아닙니다. 확률은 「떠날 가능성」이고 효과는 「쿠폰이 바꾸는 정도」입니다. (2) AUC 가 높아도 대상 수를 잘못 정하면 손해입니다. 아래 실습에서 상위 50% 에게 보내면 이익이 크게 줄어듭니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>이탈률 5% 감소의 이익</b>Reichheld 와 Sasser 의 1990년 논문 초록은 이탈률을 5% 줄이면 한 은행 지점망에서 이익이 85%, 보험 중개업에서 50%, 자동차 서비스 체인에서 30% 늘어난다고 소개합니다. 다만 Byron Sharp 등은 이 주장이 이탈 감소 비용을 0 으로 가정한 사고 실험에 가깝다고 비판합니다. 교훈: 이탈 방지의 이익은 비용을 빼고 계산해야 합니다.<small class="src">출처: Reichheld, Sasser, Zero Defections: Quality Comes to Services, Harvard Business Review, 1990 (초록은 출판사 요약본 기준). 비판은 Byron Sharp(Ehrenberg-Bass 마케팅 과학 연구소)의 글, 원문 확인 필요.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">쿠폰을 누구에게 줄까: 이탈 모델에서 기대이익까지</p>
+      <p class="pm">준비물: Google Colab 또는 <code>pip install numpy pandas scikit-learn</code> · 약 20분 · 데이터는 <b>가상 예시 데이터</b>(난수로 만든 고객 6,000명)</p>
+      <ol class="steps">
+        <li>고객 데이터를 만들고 학습 60%, 시험 40% 로 나눕니다(이탈 비율 유지).
+<pre class="code">import numpy as np, pandas as pd
+
+def make_customers(n=6000, seed=3):
+    """가상 예시: 구독 쇼핑몰 고객. churn=1 이면 다음 60일 무구매."""
+    rng = np.random.default_rng(seed)
+    tenure = rng.integers(1, 49, n)                      # 가입 개월
+    recency = np.round(rng.gamma(2.0, 18, n)).astype(int)  # 마지막 구매 후 일수
+    freq = rng.poisson(np.clip(6 - recency / 15, 0.3, None))  # 최근 90일 구매 횟수
+    money = np.round(rng.lognormal(10.2, 0.5, n), -2)    # 평균 주문 금액(원)
+    tickets = rng.poisson(0.3 + 0.8 * (recency &gt; 60))    # 불만 접수
+    z = (-2.3 + 0.035 * recency - 0.25 * freq - 0.012 * tenure
+         + 0.35 * tickets - 0.00001 * (money - 27000)
+         + rng.normal(0, 0.5, n))
+    churn = (rng.random(n) &lt; 1 / (1 + np.exp(-z))).astype(int)
+    return pd.DataFrame({"recency": recency, "freq": freq, "money": money,
+                         "tenure": tenure, "tickets": tickets, "churn": churn})
+
+df = make_customers()
+print(df.shape, "이탈률", round(df["churn"].mean(), 3))
+print(df.groupby("churn")[["recency", "freq", "money", "tickets"]].mean().round(1))
+from sklearn.model_selection import train_test_split
+X, y = df.drop(columns="churn"), df["churn"]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.4,
+                                      random_state=0, stratify=y)
+print(len(Xtr), len(Xte))</pre>
+        <span class="out">예상 결과: (6000, 6) 이탈률 0.178 / 이탈 고객은 recency 63.3, freq 1.8, tickets 0.8, 유지 고객은 29.9, 4.1, 0.3 / 3600 2400</span></li>
+        <li>로지스틱과 부스팅을 비교하고 리프트를 계산합니다.
+<pre class="code">from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import roc_auc_score
+
+lr = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+gb = HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05,
+                                    max_iter=150, random_state=0)
+P = {}
+for name, m in (("로지스틱", lr), ("부스팅", gb)):
+    P[name] = m.fit(Xtr, ytr).predict_proba(Xte)[:, 1]
+    print(name, "AUC", round(roc_auc_score(yte, P[name]), 3))
+
+def lift_top(p, frac=0.1):
+    k = int(len(p) * frac)
+    top = np.argsort(-p)[:k]
+    return yte.to_numpy()[top].mean() / yte.mean()
+for name in P:
+    print(name, "상위 10% 리프트", round(lift_top(P[name]), 2),
+          "상위 30%", round(lift_top(P[name], 0.3), 2))</pre>
+        <span class="out">예상 결과: 로지스틱 AUC 0.823, 부스팅 AUC 0.818 / 상위 10% 리프트 3.96 대 3.84, 상위 30% 2.38 대 2.35 (sklearn 버전에 따라 끝자리가 조금 다를 수 있습니다)</span></li>
+        <li>쿠폰 이익을 계산합니다. 지킨 고객 가치 30,000원, 효과 0.4, 쿠폰 3,000원입니다. 앞 단계의 <code>P</code>, <code>yte</code> 를 이어 씁니다.
+<pre class="code">V, uplift, c = 30000, 0.4, 3000      # 지킨 고객 가치, 쿠폰 효과, 쿠폰 비용(원)
+p, yt = P["로지스틱"], yte.to_numpy()
+order = np.argsort(-p)
+gain = uplift * V * yt[order] - c    # 한 명에게 쿠폰을 줬을 때의 이익
+cum = np.cumsum(gain)
+k_best = int(np.argmax(cum)) + 1
+print("전원에게 쿠폰:", int(cum[-1]), "원")
+print("최고 이익 대상 수:", k_best, "명 (", round(k_best / len(p), 2), ")",
+      int(cum.max()), "원")
+thr = c / (uplift * V)               # 기대이익 &gt; 0 이 되는 확률 기준선
+sel = p &gt;= thr
+print("확률 기준선", thr, "대상", int(sel.sum()), "명 이익",
+      int((uplift * V * yt[sel] - c).sum()), "원")
+rng = np.random.default_rng(0)
+rnd = rng.permutation(len(p))[:k_best]
+print("무작위", k_best, "명 이익", int((uplift * V * yt[rnd] - c).sum()), "원")
+for frac in (0.1, 0.2, 0.3, 0.5):
+    k = int(len(p) * frac)
+    print(f"상위 {frac:.0%} 이익 {int(cum[k - 1]):&gt;9,}원")</pre>
+        <span class="out">예상 결과: 전원에게 쿠폰 −2,076,000원 / 최고 이익 대상 471명(0.2) 1,659,000원 / 확률 기준선 0.25 대상 515명 이익 1,623,000원 / 무작위 471명 −621,000원 / 상위 10% 1,308,000, 20% 1,632,000, 30% 1,500,000, 50% 768,000원</span></li>
+        <li>결과를 읽습니다. 시험 고객 2,400명 중 전원 발송은 2,076,000원 손해, 상위 20% 만 보내면 약 1.6백만 원 이익입니다. 확률 0.25 기준선만으로 고른 대상도 최고점의 약 98% (1,623,000 ÷ 1,659,000) 입니다.<span class="out">관찰할 점: 대상 수가 너무 많거나 적으면 이익이 줄고, 정점은 약 20% 근처입니다</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>V, uplift, c = 30000, 0.2, 3000</code> 으로 효과를 절반으로 줄이면 확률 기준선과 최고 이익 대상 수가 어떻게 바뀌나요? 모델을 <code>gb</code> 로 바꿔 <code>p = P["부스팅"]</code> 을 써 보세요.</p>
+      <details><summary>결과 확인</summary><p>효과가 0.2 이면 기준선은 3,000 ÷ (0.2 × 30,000) = 0.5 로 올라가 대상이 크게 줄고 이익도 작아집니다. 이 가상 데이터는 선형 관계로 만들어서 로지스틱이 부스팅과 거의 같거나 조금 낫습니다. 실제 데이터에서는 둘 다 시험해 보고, 설명이 쉬운 쪽을 고르는 경우가 많습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">휴대폰으로 읽는 이탈 결정 계산 2가지</p>
+      <p class="pm">전체 실습은 PC 가 편합니다. 아래 짧은 코드는 읽으면서 결과를 먼저 예측해 보세요.</p>
+
+      <p><b>예시 1. 이탈 확률별 쿠폰 기대이익</b></p>
+<pre class="code">V, uplift, c = 30000, 0.4, 3000
+for p in (0.1, 0.3, 0.5, 0.8):
+    print(p, round(p * uplift * V - c))</pre>
+      <ol class="walk">
+        <li><code>V, uplift, c</code> 지킨 고객 가치, 쿠폰 효과, 쿠폰 비용입니다.</li>
+        <li><code>p * uplift * V - c</code> 이탈 확률 p 인 고객 한 명에게 쿠폰을 줄 때의 기대이익입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 이탈 확률 0.3 인 고객에게 쿠폰을 보내면 이익일까요, 손해일까요? 기준선 확률은 얼마일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">0.1 -1800
+0.3 600
+0.5 3000
+0.8 6600</pre></div><p>해설: 기준선은 3,000 ÷ 12,000 = 0.25 라서 0.3 은 이익(+600원), 0.1 은 손해입니다. 확률이 높을수록 이익이 선형으로 커집니다.</p></details>
+
+      <p><b>예시 2. 리프트 손으로 계산</b> 점수 높은 순 10명의 실제 이탈입니다(1 = 이탈).</p>
+<pre class="code">y = [1, 1, 0, 1, 0, 0, 0, 0, 1, 0]    # 점수 높은 순 10명의 실제 이탈
+base = sum(y) / len(y)
+top = y[:3]
+rate = sum(top) / len(top)
+print(base, round(rate, 3), round(rate / base, 2))</pre>
+      <ol class="walk">
+        <li><code>base</code> 전체 이탈률입니다. 10명 중 4명이라 0.4.</li>
+        <li><code>top = y[:3]</code> 점수 상위 3명입니다. 이 중 2명이 이탈입니다.</li>
+        <li><code>rate / base</code> 상위 집단 이탈률 ÷ 전체 이탈률, 곧 리프트입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 상위 3명의 리프트는 1 보다 클까요? 약 얼마일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">0.4 0.667 1.67</pre></div><p>해설: 상위 3명 중 2명이 이탈이라 0.667, 전체 0.4 로 나누면 1.67 입니다. 리프트 1 은 무작위와 같다는 뜻입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>R-F-M 은 「최근에, 자주, 많이」</b> 이탈 예측에서는 최근성이 길수록(오래 안 옴) 위험이 올라가고, 빈도와 금액은 높을수록 안전한 편입니다.</p><p><b>확률이 아니라 기대이익으로 자른다</b> 기준선 p* = c ÷ (u · V). 비용을 효과 곱하기 가치로 나눕니다.</p><p><b>개입하면 데이터가 오염된다</b> 쿠폰을 준 사람의 기록으로 다시 배우면 위험을 얕봅니다. 일부는 일부러 안 줍니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">손계산: 기준선 확률</p>
+      <p>지킨 고객의 가치가 20,000원, 쿠폰이 이탈을 막는 비율이 0.3, 쿠폰 비용이 3,000원입니다. 이탈 확률이 몇 이상인 고객에게 보내야 이익일까요?</p>
+      <details><summary>힌트 1</summary><p>기대이익 = p × 0.3 × 20,000 − 3,000 이 0 이 되는 p 를 구합니다.</p></details>
+      <details><summary>힌트 2</summary><p>0.3 × 20,000 = 6,000 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>p* = 3,000 ÷ 6,000 = 0.5 입니다. 이탈 확률이 50% 를 넘는 고객에게만 보냅니다. 효과가 작거나 가치가 낮으면 대상이 줄어듭니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (게임)</p>
+      <p>마케팅 팀장이 말합니다. 「AUC 가 0.82 나 되니 점수 상위 50% 에게 쿠폰을 뿌리죠. 많이 줄수록 더 많이 붙잡으니까요.」 어디가 틀렸는지 실습 숫자로 반박해 보세요.</p>
+      <details><summary>힌트 1</summary><p>실습 3단계 마지막 표의 상위 20% 와 상위 50% 이익을 비교하세요.</p></details>
+      <details><summary>힌트 2</summary><p>한 명을 더 추가할 때 추가되는 이익이 음수가 되는 지점이 있습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>상위 50% 는 768,000원, 상위 20% 는 1,632,000원이라 20% 쪽이 두 배 이상 큽니다. 점수가 낮아질수록 이탈 확률이 기준선(0.25) 아래로 내려가 한 명을 더 추가할 때마다 이익이 줄기 때문입니다. AUC 는 순위 능력일 뿐 몇 명에게 보낼지는 비용이 정합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 3</div>
+    <div class="mission">
+      <p class="mt">범인 찾기 (게임)</p>
+      <p>이탈 모델의 AUC 가 0.99 로 나왔습니다. 특성 목록은 recency, freq, money, tenure, 해지 상담 접수 여부입니다. 범인(문제 있는 특성)은 누구이고, 왜 0.99 가 의심스러운가요?</p>
+      <details><summary>힌트 1</summary><p>해지 상담은 언제 일어나나요? 이탈을 예측하려는 시점보다 앞일까요, 뒤일까요?</p></details>
+      <details><summary>힌트 2</summary><p>레슨 1~3 에서 배운 미래 누수를 떠올려 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 「해지 상담 접수 여부」입니다. 이탈 직전이나 이탈과 함께 생기는 정보라 예측 시점에는 알 수 없는 값을 쓴 누수입니다. 실제 업무에서는 예측 시점에 존재하는 정보만 특성으로 써야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>전체 이탈률이 10%이고 점수 상위 10% 고객의 이탈률이 40%일 때 리프트는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.25 는 전체 이탈률을 상위 집단 이탈률로 나눈 값으로 분자와 분모가 거꾸로입니다.">0.25</button>
+        <button class="opt" type="button" data-why="0.4 는 상위 집단의 이탈률 자체이고 리프트가 아닙니다. 리프트는 전체와의 비율입니다.">0.4</button>
+        <button class="opt" type="button" data-ok>4</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>40% ÷ 10% = 4 입니다. 무작위로 뽑는 것보다 4배 많이 이탈 고객을 찾았다는 뜻입니다. 리프트 1 이 기준선입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>RFM 에서 R, F, M 이 각각 뜻하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="회귀(Regression)와 예측 정확도 같은 용어는 RFM 이 아닙니다. R 은 최근성을 뜻합니다.">Regression, Forecast, Model</button>
+        <button class="opt" type="button" data-ok>Recency(최근성), Frequency(빈도), Monetary(금액)</button>
+        <button class="opt" type="button" data-why="Retention 은 유지율, Fraud 는 사기입니다. RFM 은 구매 행동 세 가지 축을 말합니다.">Retention, Fraud, Margin</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>최근에 샀는지, 얼마나 자주 샀는지, 얼마를 썼는지가 고객 가치와 이탈 위험의 기본 신호입니다. 「최, 자, 많」으로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>쿠폰 효과 0.5, 지킨 고객 가치 20,000원, 쿠폰 비용 2,000원일 때 이탈 확률 0.15 인 고객에게 쿠폰을 보내야 할까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이탈 확률이 있다는 이유만으로 보내면 안 됩니다. 기대이익 0.15 × 0.5 × 20,000 − 2,000 = −500원이라 손해입니다.">보낸다. 이탈 가능성이 있으니까</button>
+        <button class="opt" type="button" data-ok>보내지 않는다. 기대이익이 약 −500원이다</button>
+        <button class="opt" type="button" data-why="기준선은 2,000 ÷ (0.5 × 20,000) = 0.2 입니다. 0.15 는 그보다 낮아 보낼 이유가 없습니다.">보낸다. 기준선 0.1 보다 높으니까</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>기준선 p* = 2,000 ÷ 10,000 = 0.2 이고 0.15 는 그 아래입니다. 기대이익 = 1,500 − 2,000 = −500원입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>이탈 예측 운영에 관한 설명으로 옳지 않은 것은? (ADsP·AWS ML Engineer 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="올바른 설명입니다. 개입 효과를 재려면 개입하지 않는 대조군이 있어야 합니다.">일부 고객을 대조군으로 남겨 두어야 쿠폰 효과를 잴 수 있다</button>
+        <button class="opt" type="button" data-why="올바른 설명입니다. 쿠폰으로 이탈이 줄어든 고객의 기록을 그대로 쓰면 위험을 과소평가하는 편향이 생깁니다.">개입 이후 데이터로 재학습하면 위험이 과소평가될 수 있다</button>
+        <button class="opt" type="button" data-why="올바른 설명입니다. 높은 이탈 확률과 큰 쿠폰 효과는 다른 개념이라 업리프트 모델링이 따로 있습니다.">이탈 확률이 높은 고객이 쿠폰 효과도 항상 가장 크다고 볼 수는 없다</button>
+        <button class="opt" type="button" data-ok>AUC 가 높으면 전체 고객에게 쿠폰을 보내도 이익이 보장된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>AUC 는 순위 능력일 뿐 비용 구조와 무관합니다. 이 레슨 실습에서 AUC 0.82 인데 전원 발송은 약 −2.08백만 원이었습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span></div><p>ADsP 와 빅데이터분석기사는 로지스틱 회귀, 향상도(리프트), 이익도표를 개념과 계산으로 묻습니다. AWS ML Engineer 와 Google ML Engineer 는 불균형 분류와 비즈니스 지표에 맞춘 임계값 선택을 시나리오로 묻는 편입니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>업리프트 모델링</b> 개입 효과를 직접 추정하는 방법입니다. 두 모델 방식과 T-learner 를 찾아보세요.</li>
+    <li><b>생존 분석</b> 「언제 떠나는가」를 다루는 기법입니다. <a href="forecast.html#l7">레슨 7</a> 에서 이어집니다.</li>
+    <li><b>고객 생애 가치(CLV)</b> V 를 한 번에 정하지 않고 고객별로 추정하는 방법입니다.</li>
+    <li><b>누적 이익 곡선 해석</b> 곡선의 정점과 확률 기준선이 왜 같은 곳을 가리키는지 직접 그려 보세요.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>사람의 행동 기록에서 결정까지 갔습니다. 다음 <a href="forecast.html#l6">레슨 6</a> 은 센서 시계열로 고장 시점을 예측하는 설비 예지보전입니다. 평가 개념 복습은 <a href="defect.html#l4">defect.html#l4</a> 에 있습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

@@ -1,0 +1,258 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 12</span></div>
+  <h2>평가 지표: 정확도의 함정</h2>
+  <p class="hook">결함을 단 하나도 못 찾는 모델이 정확도 85%를 받는다면, 그 모델을 믿어도 될까요? 이 레슨에서 그런 모델의 점수를 직접 계산해 봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>앞 레슨에서 만든 로지스틱 회귀 모델은 정확도가 86%쯤 나왔습니다. 좋아 보이지만, 이 데이터는 결함 파일이 약 15%뿐입니다. 그래서 "전부 정상"이라고만 답해도 85%가 나옵니다. 결함 예측의 목적은 <b>버그가 있는 파일을 골라내는 것</b>이므로, 정상 파일을 맞힌 개수가 아니라 결함 파일을 얼마나 잡았는지를 따로 재야 합니다. 이 레슨은 그 자(尺)들을 하나씩 익힙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>공항 보안 검색대를 떠올려 보세요. 승객 1000명 중 위험물을 가진 사람은 몇 명뿐입니다. 검색대가 "아무도 위험하지 않음"이라고만 해도 99%는 맞습니다. 하지만 그 검색대는 쓸모가 없습니다. 좋은 검색대는 <b>위험한 사람을 놓치지 않으면서(재현율)</b>, 멀쩡한 사람을 너무 많이 세우지 않는 것(정밀도)이 중요합니다. 둘은 서로 줄다리기를 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">정밀도(precision)와 재현율(recall)</span>. 정밀도는 "결함이라고 찍은 것 중 진짜 결함의 비율", 재현율은 "진짜 결함 중 찾아낸 비율"입니다. <span class="term">F1</span>은 둘의 조화평균입니다.</li>
+      <li><span class="term">임계값(threshold)</span>. 모델은 확률(predict_proba)을 내놓고, 그 확률이 몇 이상일 때 "결함"이라 부를지는 우리가 정합니다. 기본값 0.5는 결함이 드문 데이터에서 너무 높은 경우가 많습니다.</li>
+      <li><span class="term">순위 지표</span>. ROC-AUC와 PR-AUC는 임계값에 상관없이 "결함 파일에 높은 점수를 주었는가"를 봅니다. 노력 고려 지표(effort-aware)는 여기에 "검사하는 코드 양"까지 넣습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 파일 100개 중 결함 파일이 10개입니다. 모델이 파일 8개를 "결함"이라고 찍었고, 그중 4개가 진짜였습니다.</p>
+      <p>정밀도 = 4/8 = 0.5 (찍은 것의 절반이 맞음). 재현율 = 4/10 = 0.4 (진짜 10개 중 4개를 찾음). F1 = 2x0.5x0.4/(0.5+0.4) = 약 0.44. 찍지 않은 92개 중 6개 결함은 놓쳤습니다(FN). 정확도는 (4 + 86)/100 = 0.90인데, 놓친 결함이 6개나 됩니다. 이것이 곧 "정확도는 높은데 쓸모는 낮은" 상황입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>정확도의 한계</b>맞힌 비율 하나로 점수를 매기는 방식은 간단합니다. <em>그런데</em> 한쪽 클래스가 압도적으로 많으면 "다수 쪽만 찍기"가 높은 점수를 받습니다.</li>
+      <li><b>1975 · B. W. Matthews</b>단백질 2차 구조 예측을 실제 구조와 비교하는 논문(Biochimica et Biophysica Acta)에서 쓰인 상관계수가 훗날 MCC로 불립니다. 혼동 행렬 네 칸을 모두 쓰는 한 숫자입니다. <em>그런데</em> 소프트웨어 공학에서는 "검사할 코드 양"이라는 비용이 빠져 있었습니다.</li>
+      <li><b>2013 · Kamei 등</b>변경(커밋) 단위 JIT 결함 예측 연구에서 검사 노력의 20%로 얼마나 찾는지를 함께 보고했습니다. <em>그런데</em> 결함이 아주 드문 데이터에서는 ROC 곡선이 낙관적으로 보일 수 있다는 지적이 있었습니다.</li>
+      <li><b>2015 · Saito와 Rehmsmeier</b>PLOS ONE 논문이 불균형 데이터에서는 정밀도-재현율(PR) 그림이 ROC 그림보다 더 많은 정보를 준다고 시뮬레이션으로 보였습니다.</li>
+      <li><b>2020 · Chicco와 Jurman</b>BMC Genomics 논문이 이진 분류 평가에서 MCC가 정확도와 F1보다 믿을 만하다고 주장했습니다(F1은 진짜 정상을 맞힌 수를 보지 않습니다). <em>그런데</em> 지표를 잘 골라도 모델이 결함을 거의 못 찾는다면? 다음 레슨에서 불균형 자체를 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 지표 한눈에 보기</div>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>식</th><th>언제 보나</th></tr>
+      <tr><td class="id">정확도</td><td>(TP+TN)/전체</td><td>클래스가 비슷할 때만</td></tr>
+      <tr><td class="id">정밀도</td><td>TP/(TP+FP)</td><td>헛걸음 검사가 비쌀 때</td></tr>
+      <tr><td class="id">재현율</td><td>TP/(TP+FN)</td><td>결함을 놓치는 게 비쌀 때</td></tr>
+      <tr><td class="id">F1</td><td>2PR/(P+R)</td><td>둘을 한 숫자로</td></tr>
+      <tr><td class="id">MCC</td><td>네 칸 모두 사용, -1~1</td><td>불균형에서 한 숫자로</td></tr>
+      <tr><td class="id">ROC-AUC</td><td>곡선 아래 면적</td><td>임계값과 무관한 순위 품질</td></tr>
+      <tr><td class="id">PR-AUC</td><td>average_precision</td><td>결함이 드물 때 순위 품질</td></tr>
+      <tr><td class="id">20% 노력 재현율</td><td>코드 줄 20%를 검사해 찾은 결함 비율</td><td>검사 인력이 한정될 때</td></tr>
+      <tr><td class="id">Popt</td><td>노력-결함 누적 곡선 면적을 최선 1, 최악 0으로 맞춘 값</td><td>노력 고려 순위를 한 숫자로</td></tr>
+    </table></div>
+    <div class="note"><b>노력 고려 지표를 읽을 때</b> Popt는 x축에 "검사한 줄 비율", y축에 "찾은 결함 비율"을 그린 곡선의 면적입니다. 결함 파일을 작은 것부터 전부 먼저 보는 최선의 순서가 1, 그 반대가 0이 되게 맞춥니다(Kamei 등 2013이 쓴 정규화. 무작위는 0.5 근처). 함정이 둘 있습니다. 첫째, "위험도/줄 수"로 줄 세우면 작은 파일이 앞에 몰려 점수는 좋아도 검토자가 수십 개 파일을 옮겨 다녀야 합니다. 둘째, 파일 하나에 든 결함 수와 심각도는 보지 않습니다. 그래서 "상위 N개 파일 중 진짜 결함 비율"도 함께 적으세요.</div>
+    <div class="note"><b>임계값을 정하는 세 가지 길</b> (1) <b>비용</b>: 놓친 결함 1건과 헛걸음 검사 1건의 값을 정해 총비용이 가장 작은 곳. 확률이 잘 맞는(보정된) 모델이면 이론값은 헛걸음 비용 / (헛걸음 비용 + 놓침 비용)입니다. (2) <b>처리 능력</b>: 팀이 주에 30개만 볼 수 있으면 임계값 대신 상위 30개. 현장에서는 이것이 가장 흔합니다. (3) <b>목표 재현율</b>: 안전 관련 코드처럼 "결함의 80%는 잡아야 한다"가 먼저인 경우. 비용 계산을 더 자세히 보려면 <a href="forecast.html#l10">업무 예측 10강</a>을 보세요. scikit-learn 1.5부터는 <code>TunedThresholdClassifierCV</code>가 교차 검증으로 임계값을 골라 줍니다(이 책에서는 손으로 고릅니다).</div>
+    <div class="note"><b>PR-AUC의 기준선</b> 아무 능력 없는 모델의 PR-AUC는 결함 비율(여기서는 약 0.15)에 가깝습니다. ROC-AUC의 기준선은 0.5입니다. 같은 "0.4대"라도 PR-AUC 0.43은 기준선의 약 3배라는 뜻입니다.</div>
+    <div class="note"><b>임계값은 시험 데이터로 고르지 않습니다</b> 시험 데이터를 보고 임계값을 고르면 시험이 학습의 일부가 되어 점수가 부풀려집니다. 아래 실습은 학습 데이터의 교차 검증 예측으로 임계값을 고릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>검사 노력의 20%로 결함의 35%</b>Kamei 등은 오픈소스 6개와 상용 5개 프로젝트에서 "이 변경이 결함을 낳을 것인가"를 예측하는 JIT 모델을 평가했습니다. 평균 정확도는 약 68%, 평균 재현율은 약 64%였고, 모든 변경을 검사하는 데 드는 노력의 20%만 쓰면 결함을 낳은 변경의 35%를 찾을 수 있었다고 초록에서 보고합니다. 교훈: 정확도 하나 대신 재현율과 노력 대비 성과를 함께 보고해야 현업에서 쓸 수 있는 말이 됩니다.<small class="src">출처: Kamei et al., "A Large-Scale Empirical Study of Just-in-Time Quality Assurance," IEEE Transactions on Software Engineering 39(6), 2013, pp. 757-773. PofB20 식의 정확한 정의는 원문 확인 필요.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">"전부 정상" 모델부터 노력 고려 지표까지 재 보기</p>
+      <p class="pm">준비물: Colab 또는 <code>pip install numpy pandas scikit-learn</code> · 약 15분. 데이터는 가상 예시 데이터입니다.</p>
+      <ol class="steps">
+        <li>아래 코드를 통째로 복사해 실행합니다. 앞쪽 함수 <code>make_defect_data</code>는 가상 예시 데이터를 만듭니다(시드 고정).
+<pre class="code">import numpy as np
+import pandas as pd
+
+def make_defect_data(n=2000, seed=42):
+    """가상 예시: 파일 단위 코드 지표와 결함 여부(1=결함)."""
+    rng = np.random.default_rng(seed)
+    loc = np.round(rng.lognormal(5.0, 0.8, n)).astype(int) + 10      # 코드 줄 수
+    cc = np.round(loc / 25 + rng.poisson(2, n)).astype(int) + 1      # 순환 복잡도
+    churn = rng.poisson(loc * 0.08)                                  # 최근 3개월 바뀐 줄 수
+    devs = rng.integers(1, 9, n)                                     # 고친 개발자 수
+    age = rng.integers(1, 61, n)                                     # 파일 나이(개월)
+    past = rng.poisson(0.3 + churn / 150)                            # 과거 버그 수정 횟수
+    z = (-3.6 + 0.05 * cc + 0.006 * churn + 0.22 * devs + 0.7 * past
+         - 0.02 * age + 1.3 * ((churn &gt; 30) &amp; (devs &gt;= 6))      # 많이 바뀌고 여럿이 고친 파일
+         + rng.normal(0, 0.4, n))
+    defect = (rng.random(n) &lt; 1 / (1 + np.exp(-z))).astype(int)
+    return pd.DataFrame({"loc": loc, "cc": cc, "churn": churn, "devs": devs,
+                         "age": age, "past_bugs": past, "defect": defect})
+from sklearn.model_selection import train_test_split, cross_val_predict, StratifiedKFold
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score,
+    matthews_corrcoef, roc_auc_score, average_precision_score, confusion_matrix)
+
+df = make_defect_data()
+X = df.drop(columns="defect"); y = df["defect"]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+print("시험 결함:", yte.sum(), "/", len(yte), "=", round(yte.mean(), 3))
+print("항상 '정상'이라 답하면 정확도:", round(1 - yte.mean(), 3), "(recall 0)")
+
+model = LogisticRegression(max_iter=1000).fit(Xtr, ytr)
+proba = model.predict_proba(Xte)[:, 1]
+
+def report(t):
+    p = (proba &gt;= t).astype(int)
+    tn, fp, fn, tp = confusion_matrix(yte, p).ravel()
+    print(f"t={t:.2f} TP={tp:2d} FP={fp:3d} FN={fn:2d} acc={accuracy_score(yte, p):.3f} "
+          f"prec={precision_score(yte, p, zero_division=0):.3f} rec={recall_score(yte, p):.3f} "
+          f"f1={f1_score(yte, p):.3f} mcc={matthews_corrcoef(yte, p):.3f}")
+for t in (0.5, 0.3, 0.2, 0.1):
+    report(t)
+print("ROC-AUC", round(roc_auc_score(yte, proba), 3),
+      "PR-AUC", round(average_precision_score(yte, proba), 3))
+
+# 임계값은 시험 데이터가 아니라 학습 데이터의 교차 검증 예측으로 고른다
+cv = StratifiedKFold(5, shuffle=True, random_state=0)
+oof = cross_val_predict(LogisticRegression(max_iter=1000), Xtr, ytr, cv=cv,
+                        method="predict_proba")[:, 1]
+grid = np.linspace(0.02, 0.6, 59)
+best_t = max(grid, key=lambda t: f1_score(ytr, (oof &gt;= t).astype(int)))
+print("학습 CV로 고른 임계값:", round(best_t, 2))
+report(best_t)
+
+# 노력 고려 지표: 코드 줄 수 20%만 검사할 때 찾는 결함 비율
+def found_in_top20(loc, y, score):
+    order = np.argsort(-score, kind="stable")          # 점수 높은 순으로 검사
+    inside = np.cumsum(loc[order]) &lt;= 0.2 * loc.sum()  # 전체 줄의 20%까지만
+    return y[order][inside].sum() / y.sum()
+loc = Xte["loc"].to_numpy(); yy = yte.to_numpy()
+rng = np.random.default_rng(0)
+print("위험도 순  :", round(found_in_top20(loc, yy, proba), 3))
+print("위험도/줄수 순:", round(found_in_top20(loc, yy, proba / loc), 3))
+print("무작위 평균:", round(np.mean([found_in_top20(loc, yy, rng.random(len(yy)))
+                                    for _ in range(200)]), 3))</pre>
+          <span class="out">예상 결과(sklearn 버전에 따라 끝자리가 조금 다를 수 있습니다):</span>
+<pre class="code">시험 결함: 90 / 600 = 0.15
+항상 '정상'이라 답하면 정확도: 0.85 (recall 0)
+t=0.50 TP=10 FP=  3 FN=80 acc=0.862 prec=0.769 rec=0.111 f1=0.194 mcc=0.258
+t=0.30 TP=30 FP= 31 FN=60 acc=0.848 prec=0.492 rec=0.333 f1=0.397 mcc=0.322
+t=0.20 TP=52 FP= 89 FN=38 acc=0.788 prec=0.369 rec=0.578 f1=0.450 mcc=0.340
+t=0.10 TP=71 FP=246 FN=19 acc=0.558 prec=0.224 rec=0.789 f1=0.349 mcc=0.219
+ROC-AUC 0.747 PR-AUC 0.426
+학습 CV로 고른 임계값: 0.25
+t=0.25 TP=42 FP= 47 FN=48 acc=0.842 prec=0.472 rec=0.467 f1=0.469 mcc=0.376
+위험도 순  : 0.278
+위험도/줄수 순: 0.456
+무작위 평균: 0.197</pre></li>
+        <li>첫 두 줄을 봅니다. "전부 정상"이라고만 답해도 정확도 0.85이고 재현율은 0입니다.<span class="out">관찰할 점: 정확도 0.862인 로지스틱 모델이 이 기준선보다 겨우 0.012 높습니다.</span></li>
+        <li>임계값 0.5에서 재현율은 0.111, 즉 결함 90개 중 10개만 찾았습니다. 임계값을 0.2로 낮추면 재현율은 0.578로 오르지만 정밀도는 0.369로 떨어집니다.<span class="out">관찰할 점: 임계값을 낮추면 TP와 FP가 함께 늘어납니다. 줄다리기입니다.</span></li>
+        <li>마지막 세 줄이 노력 고려 지표입니다. 같은 모델이라도 "위험도/줄 수" 순서로 검사하면 코드 20%에서 결함의 0.456을 찾고, 위험도만으로 줄 세우면 0.278, 무작위는 0.197입니다.<span class="out">관찰할 점: 큰 파일은 검사 비용도 큽니다. 비용을 나눠 주면 순위가 달라집니다.</span></li>
+        <li>아래 코드를 <b>위 코드 맨 아래에 이어 붙여</b> 실행합니다. Popt를 구하고, 임계값을 비용으로 정합니다(비용 8 대 1은 가상 값입니다. 내 팀의 값으로 바꿔야 합니다).
+<pre class="code"># 5단계: 위 코드 맨 아래에 이어 붙여 실행
+def area(loc, y, order):          # x축: 검사한 줄 비율, y축: 찾은 결함 비율
+    x = np.r_[0, np.cumsum(loc[order]) / loc.sum()]
+    f = np.r_[0, np.cumsum(y[order]) / y.sum()]
+    return float(np.sum(np.diff(x) * (f[1:] + f[:-1]) / 2))
+def popt(loc, y, score):
+    m = area(loc, y, np.argsort(-score, kind="stable"))
+    best = area(loc, y, np.lexsort((loc, -y)))    # 결함 먼저, 작은 파일 먼저
+    worst = area(loc, y, np.lexsort((-loc, y)))   # 정상 먼저, 큰 파일 먼저
+    return 1 - (best - m) / (best - worst)
+print("Popt 위험도 순   :", round(popt(loc, yy, proba), 3))
+print("Popt 위험도/줄수 :", round(popt(loc, yy, proba / loc), 3))
+print("Popt 무작위 평균 :", round(np.mean([popt(loc, yy, rng.random(len(yy)))
+                                      for _ in range(200)]), 3))
+
+# 임계값을 비용으로 정하기 (가상 비용: 놓친 결함 1건 = 헛걸음 검사 8건)
+c_fn, c_fp = 8, 1
+def cost(y, p, t):
+    pred = p &gt;= t
+    return int(c_fn * ((y == 1) &amp; ~pred).sum() + c_fp * ((y == 0) &amp; pred).sum())
+t_cost = min(grid, key=lambda t: cost(ytr.to_numpy(), oof, t))
+print("학습 CV 비용 최소 임계값:", round(t_cost, 2),
+      "/ 이론값 c_fp/(c_fp+c_fn):", round(c_fp / (c_fp + c_fn), 3))
+for t in (0.5, best_t, t_cost):
+    print(f"t={t:.2f} 시험 비용 {cost(yy, proba, t)}")
+print("전부 정상이라 할 때 비용:", c_fn * int(yy.sum()))</pre>
+          <span class="out">예상 결과:</span>
+<pre class="code">Popt 위험도 순   : 0.615
+Popt 위험도/줄수 : 0.703
+Popt 무작위 평균 : 0.499
+학습 CV 비용 최소 임계값: 0.13 / 이론값 c_fp/(c_fp+c_fn): 0.111
+t=0.50 시험 비용 643
+t=0.25 시험 비용 431
+t=0.13 시험 비용 384
+전부 정상이라 할 때 비용: 720</pre>
+          <span class="out">관찰할 점: F1로 고른 0.25보다 비용으로 고른 0.13이 총비용이 낮습니다. 놓침이 8배 비싸면 더 많이 의심하는 쪽이 이득입니다. 기본값 0.5(643)는 아무것도 안 하는 것(720)과 큰 차이가 없습니다.</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>best_t</code> 대신 <code>for t in (0.5, 0.3, 0.2, 0.1)</code> 목록에 0.25를 넣어 보세요. 학습 CV로 고른 임계값 근처에서 MCC와 F1이 가장 좋은지 확인합니다.</p>
+      <p class="try"><b>바꿔 보기</b> <code>found_in_top20</code>의 0.2를 0.1이나 0.5로 바꿔 검사 예산에 따라 결과가 어떻게 달라지는지 봅니다.</p>
+      <details><summary>결과 확인</summary><p>PR-AUC 0.426은 기준선 0.15의 약 2.8배입니다. 학습 CV로 고른 임계값 0.25에서는 정밀도 0.472, 재현율 0.467, F1 0.469, MCC 0.376으로 균형이 잡힙니다. 시험 데이터로 임계값을 골랐다면 0.27 근처가 나왔겠지만, 그 숫자는 시험을 훔쳐본 것입니다. 이 값들은 가상 예시 데이터에서 나온 것이며 실제 프로젝트에서는 달라집니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>정밀은 찍은 것, 재현은 있는 것</b> 정밀도의 분모는 "내가 결함이라 찍은 수", 재현율의 분모는 "원래 있던 결함 수"입니다.</p><p><b>정확도는 다수결에 속는다</b> 한쪽이 85%면 "전부 그쪽"이 85점입니다. 기준선부터 구하세요.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 속임수 보고서</p>
+      <p>동료가 "우리 결함 예측 모델 정확도 95%입니다!"라고 보고합니다. 데이터의 결함 비율이 5%라면, 이 보고서에서 가장 먼저 확인할 것 두 가지를 적어 보세요.</p>
+      <details><summary>힌트 1</summary><p>"전부 정상"이라고 답하면 정확도는 몇 %일까요?</p></details>
+      <details><summary>힌트 2</summary><p>결함 파일을 몇 개 찾았는지(재현율), 찍은 것 중 몇 개가 맞았는지(정밀도)는 보고서에 있나요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 기준선: 결함 비율이 5%이므로 "전부 정상"만으로 정확도 95%입니다. 보고된 95%는 아무것도 하지 않은 모델과 같습니다. (2) 재현율, 정밀도, 혼동 행렬(또는 MCC, PR-AUC)을 요구해서 결함을 실제로 찾았는지 확인합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">내기: 임계값 맞히기</p>
+      <p>실습 결과에서 임계값 0.30과 0.20 중 MCC가 높은 쪽은 어디일까요? 실행하기 전에 먼저 예상을 적고, 그다음 결과와 맞춰 보세요. 그리고 재현율을 가장 중시하는 팀이라면 어느 임계값을 고를지, 그 대가는 무엇인지 한 문장으로 적어 보세요.</p>
+      <details><summary>힌트 1</summary><p>임계값이 낮을수록 TP와 FP는 어떻게 변하나요?</p></details>
+      <details><summary>힌트 2</summary><p>MCC는 네 칸 모두를 봅니다. FP가 너무 늘면 어떻게 될까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>0.20이 MCC 0.340으로 0.30의 0.322보다 약간 높습니다(이 실행 기준). 재현율을 중시하면 더 낮은 임계값(예: 0.10, 재현율 0.789)을 고르되, 정밀도가 0.224로 떨어져 헛걸음 검사가 늘어납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>결함 파일이 5%인 데이터에서 "전부 정상"이라고 답하는 모델의 정확도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0%가 아닙니다. 정상 파일은 95%이고 전부 정상이라 답하면 그 95%를 맞힙니다.">0%</button>
+        <button class="opt" type="button" data-why="50%는 클래스가 반반일 때의 기준선입니다. 이 데이터는 한쪽이 훨씬 많습니다.">50%</button>
+        <button class="opt" type="button" data-ok>95%</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 그래서 불균형 데이터에서는 정확도 앞에 "기준선이 몇 %인가"를 먼저 붙여 읽습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>"진짜 결함 파일 중 모델이 찾아낸 비율"에 해당하는 지표는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="정밀도는 모델이 결함이라고 찍은 것 중 진짜의 비율입니다. 분모가 다릅니다.">정밀도</button>
+        <button class="opt" type="button" data-ok>재현율</button>
+        <button class="opt" type="button" data-why="정확도는 정상과 결함을 모두 합쳐 맞힌 비율이라 질문과 다릅니다.">정확도</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. "있는 것(재현)을 얼마나 되찾았나"로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>결함이 드문 데이터에서 임계값을 0.5에서 0.2로 낮추면 일반적으로 일어나는 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>재현율이 오르고 정밀도는 보통 내려간다</button>
+        <button class="opt" type="button" data-why="임계값을 낮추면 결함이라 찍는 파일이 늘어 재현율은 보통 오릅니다. 반대로 생각하지 않았는지 확인하세요.">재현율이 내려가고 정밀도가 오른다</button>
+        <button class="opt" type="button" data-why="임계값은 예측 라벨만 바꾸고 모델의 확률 순서는 그대로여서 ROC-AUC는 변하지 않습니다.">ROC-AUC가 오른다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 실습에서 재현율 0.111에서 0.578로 올랐고 정밀도는 0.769에서 0.369로 내려갔습니다. ROC-AUC는 임계값과 무관하다는 점도 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 함정</small>시험 데이터에서 F1이 가장 높은 임계값을 찾아 그 F1을 "최종 성능"으로 보고했습니다. 무엇이 문제일까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="F1을 쓰는 것 자체는 문제가 아닙니다. 문제는 점수를 어떤 데이터로 골랐느냐입니다.">F1은 불균형에서 쓰면 안 되는 지표라서</button>
+        <button class="opt" type="button" data-ok>시험 데이터로 임계값을 골라서 점수가 낙관적이 된다</button>
+        <button class="opt" type="button" data-why="임계값은 몇 개를 시험해도 괜찮지만, 그 선택에 시험 데이터를 쓰는 순간 시험이 학습이 됩니다.">임계값은 하나만 시험해야 해서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 임계값은 학습 데이터의 교차 검증이나 따로 뗀 검증 데이터로 고르고, 시험 데이터는 마지막에 한 번만 씁니다. 시험지를 미리 본 학생의 점수와 같습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span></div><p>ADsP 데이터 마이닝 영역에서 혼동 행렬, 정밀도, 재현율, ROC 곡선을 계산하거나 해석하는 문제로 자주 나옵니다(커뮤니티 교본 기준, 공식 출제 범위는 확인 필요). 빅데이터분석기사 실기 작업형2에서는 F1과 ROC-AUC 같은 분류 지표를 구하라는 문제가 나온다는 수험생 전언이 있습니다(확인 필요).</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>보정(calibration)</b> predict_proba의 숫자가 실제 확률과 맞는지 보는 방법입니다. 확률을 그대로 화면에 보여 주거나 비용 이론값으로 임계값을 정할 때 중요합니다. 기본은 <a href="ml.html#l10">ml.html 10강</a>, 결함 예측에서 깨지는 경우는 <a href="#l5">레슨 5</a>의 주의를 보세요.</li>
+    <li><b>내 팀의 비용 정하기</b> 놓친 결함 1건의 값(재현, 수정, 재배포, 고객 영향)과 헛걸음 검사 1건의 값(검토 시간)을 품질 담당자와 함께 어림해 보세요. 정확한 돈이 아니라 "몇 대 1"이면 충분합니다.</li>
+    <li><b>기본 모델 복습</b> 로지스틱 회귀와 혼동 행렬은 <a href="ml.html">ml.html</a>에서 더 자세히 다룹니다.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>지표를 바꿔 보니 기본 모델은 결함을 10%쯤밖에 못 찾습니다. 다음 레슨에서는 결함이 드문 데이터 자체를 손보는 방법(가중치, 샘플링)과 그때 생기는 누수 함정을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

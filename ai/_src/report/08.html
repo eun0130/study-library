@@ -1,0 +1,158 @@
+<section class="lesson" id="l8">
+<div class="lhead"><span class="lv lv4">L4 실전</span><span class="lnum">레슨 8 / 12</span></div>
+<h2>품질·결함 지표</h2>
+<p class="hook">흔히 "DORA 4대 지표"라고 부르지만, DORA 공식 사이트(dora.dev)는 2026-12 현재 지표를 다섯 개로 설명합니다. MTTR 이라는 이름도 2023년에 바뀌었습니다. 지표도 버전이 있습니다.</p>
+<p class="note">먼저 읽기: <a href="defect.html#l2">결함 예측 2강 데이터와 지표</a>에서 결함 예측에 쓰는 코드 지표(코드 줄 수, 복잡도, 변경량)를 배웠습니다. 여기서는 그다음 단계로 <b>임원 보고서에 매주 올리는 품질 지표를 정의하고 계산하는 법</b>을 봅니다. 데이터는 가상 예시 "가온전자 펌웨어팀"의 2강 파일입니다.</p>
+<div class="blk"><div class="lab">왜 필요할까?</div>
+<div class="why-box"><p>"결함 19건 남음"만으로는 좋은지 나쁜지 알 수 없습니다. 늘고 있는지, 오래된 것이 쌓였는지, 고친 것이 다시 열리는지까지 봐야 합니다. 또 지표는 정의가 흔들리면 팀마다 다른 숫자가 나옵니다. 그래서 칭찬받는 보고서는 숫자 옆에 <b>지표 정의서</b>가 있습니다.</p></div>
+</div>
+<div class="blk"><div class="lab">비유</div>
+<div class="analogy"><p>욕조를 떠올려 보세요. 수도꼭지에서 들어오는 물이 <b>유입</b>(새 결함), 배수구로 나가는 물이 <b>해결</b>, 욕조에 남은 물이 <b>미해결 잔량</b>입니다. 들어오는 물이 나가는 물보다 많으면 욕조는 매주 조금씩 차오릅니다. 비유의 한계: 물은 한 번 나가면 끝이지만 결함은 다시 열려(재오픈) 욕조로 돌아오기도 합니다.</p></div>
+</div>
+<div class="blk"><div class="lab">핵심 개념 3가지</div>
+<ol class="key">
+<li><span class="term">흐름 지표</span>. 주간 유입·해결과 미해결 잔량(backlog), 그리고 남은 결함이 얼마나 오래됐는지 보는 <span class="term">에이징(aging)</span>.</li>
+<li><span class="term">비율 지표</span>. 결함 밀도(코드 1천 줄당 결함), 결함 탈출률(출시 뒤에 발견된 비율), 재오픈율(해결 뒤 다시 열린 비율). 늘 분자와 분모를 함께 적습니다.</li>
+<li><span class="term">속도·안정성 지표</span>. MTTR(평균 해결·복구 시간)과 <span class="term">DORA 소프트웨어 전달 지표</span> 다섯 개(처리량 3, 불안정성 2).</li>
+</ol>
+</div>
+<div class="blk"><div class="lab">쉬운 예시</div>
+<div class="ex"><p><b>가상 예시</b> 월요일 아침 미해결 결함이 10건입니다. 이번 주 새로 5건이 들어오고 4건을 고쳤습니다.</p><p>금요일 잔량 = 10 + 5 − 4 = 11건. 다음 주도 5건 들어오고 4건 고치면 12건. 해결 속도가 나쁘지 않아 보여도 유입이 더 많으면 잔량은 매주 1건씩 늘어납니다. 이것이 곧 <b>유입·해결·잔량의 관계</b>입니다.</p></div>
+</div>
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+<ol class="chain"><li><b>1975 · 찰스 굿하트</b>영국 중앙은행 경제학자 굿하트가 통화 지표를 관리 목표로 삼으면 그 지표가 예전처럼 움직이지 않게 된다고 지적했습니다. 흔히 "측정이 목표가 되면 좋은 측정이 아니게 된다"로 알려졌는데, 이 문장은 1997년 인류학자 메릴린 스트래선이 다듬은 표현입니다. <em>그런데</em> 경제만의 문제가 아니었습니다.</li><li><b>1970년대 · 도널드 캠벨</b>사회 정책에서 양적 지표를 결정에 많이 쓸수록 그 지표가 부패 압력을 받고 원래 보려던 과정을 왜곡한다고 썼습니다(캠벨의 법칙). <em>그런데</em> 그렇다고 지표 없이 일할 수도 없었습니다.</li><li><b>2014 · DORA 첫 연구</b>DORA(DevOps Research and Assessment) 연구 프로그램이 첫 조사를 내고, 소프트웨어 전달 성과를 몇 개의 지표로 잴 수 있음을 보였습니다. 2018년 포스그렌, 험블, 킴의 책 <i>Accelerate</i> 로 "4가지 핵심 지표"가 널리 퍼졌습니다. <em>그런데</em> 정의는 연구가 쌓이며 바뀌었습니다.</li><li><b>2023 · 2024 · DORA 지표 개정</b>2023년 MTTR 을 "실패한 배포 복구 시간"으로 이름과 정의를 바꾸고, 2024년 "배포 재작업률"을 더해 다섯 지표가 되었습니다. <em>그런데</em> 지표는 과거를 보여 줄 뿐, 다음에 어디서 결함이 날지는 말해 주지 않습니다. 다음 레슨의 결함 예측입니다.</li></ol>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 결함 지표 공식과 한계</div>
+<div class="formula">미해결(이번 주) = 미해결(지난주) + 유입 − 해결<small>재오픈이 있으면 유입에 더합니다. 이 책 실습 데이터: 11 + 11 − 8 = 14건 (W47 주끝 2026-11-22)</small></div>
+<div class="tbl"><table>
+<tr><th>지표</th><th>계산</th><th>한계·주의</th></tr>
+<tr><td class="id">결함 밀도</td><td>결함 수 ÷ KLOC(코드 1천 줄)</td><td>언어·주석·생성 코드에 따라 줄 수가 달라 팀 간 비교는 위험. 기능점수 기준은 세는 비용이 큼</td></tr>
+<tr><td class="id">결함 탈출률</td><td>출시 뒤 발견 ÷ (출시 전 + 출시 뒤)</td><td>출시 뒤 결함은 몇 달 뒤에야 다 모임. 집계 시점을 적음</td></tr>
+<tr><td class="id">재오픈율</td><td>재오픈된 해결 건 ÷ 해결 건</td><td>"다시 열기" 대신 새 이슈를 만들면 숫자가 숨음</td></tr>
+<tr><td class="id">MTTR</td><td>해결(복구) 시각 − 등록(장애) 시각의 평균</td><td>R 이 Repair, Recover, Resolve 중 무엇인지 정의서에 적음. 치우친 분포라 중앙값도 함께</td></tr>
+<tr><td class="id">에이징</td><td>오늘 − 등록일 (미해결 건)</td><td>오래된 순 상위 목록과 함께 보면 행동으로 이어짐</td></tr>
+</table></div>
+<p>숫자로 넣어 보기: 결함 24건, 코드 12 KLOC 이면 밀도 2.0건/KLOC. 출시 전 45건, 출시 뒤 5건이면 탈출률 5 ÷ 50 = 10%, 반대로 결함 제거 효율(DRE)은 90%.</p>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: DORA 다섯 지표 (2026-12 dora.dev 기준)</div>
+<div class="tbl"><table>
+<tr><th>묶음</th><th>지표</th><th>뜻</th></tr>
+<tr><td>처리량</td><td class="id">변경 리드 타임</td><td>변경이 커밋된 뒤 운영에 반영되기까지 걸린 시간</td></tr>
+<tr><td>처리량</td><td class="id">배포 빈도</td><td>얼마나 자주 배포하는가(배포 사이 간격)</td></tr>
+<tr><td>처리량</td><td class="id">실패한 배포 복구 시간</td><td>즉시 손써야 하는 실패 배포에서 회복하는 데 걸린 시간 (옛 MTTR)</td></tr>
+<tr><td>불안정성</td><td class="id">변경 실패율</td><td>롤백·핫픽스처럼 급한 후속 조치가 필요한 배포의 비율</td></tr>
+<tr><td>불안정성</td><td class="id">배포 재작업률</td><td>운영 장애 때문에 계획 없이 한 배포의 비율 (2024 추가)</td></tr>
+</table></div>
+<ul class="plain">
+<li><b>펌웨어 팀에 옮길 때</b>: "배포"를 펌웨어 릴리스나 고객사 전달로 바꿔 읽습니다. 웹 서비스처럼 하루 여러 번 배포하지 않으므로 다른 회사 숫자와 직접 비교하지 않습니다.</li>
+<li><b>짝 지표</b>: 처리량과 불안정성을 함께 보는 이유는 하나만 밀어붙이면 다른 하나가 나빠지기 쉽기 때문입니다. 결함 지표도 "해결 속도 + 재오픈율"처럼 짝을 둡니다.</li>
+</ul>
+<div class="trap"><b>자주 틀리는 함정</b> 결함 MTTR vs DORA 의 실패한 배포 복구 시간. 앞의 것은 결함 이슈가 등록부터 해결까지 걸린 시간, 뒤의 것은 실패한 배포로 생긴 문제에서 회복하는 시간입니다. 둘 다 "MTTR"로 부르면 보고서가 섞입니다.</div>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 굿하트의 법칙과 지표 정의서</div>
+<p><b>가상 예시</b>: "재오픈율 5% 이하"를 팀 목표로 걸자, 다시 열 일을 새 이슈로 만드는 일이 늘었습니다. 재오픈율은 좋아졌지만 결함은 그대로입니다. "결함 밀도 낮추기"를 걸면 결함을 묶어 한 건으로 등록하는 일이 생깁니다.</p>
+<details class="proc"><summary><span class="pid">양식</span><span class="pn">지표 정의서 한 장에 들어갈 것</span></summary><div class="pbody"><ul class="plain"><li><b>이름과 목적</b>: 어떤 결정을 돕는가 (예: 릴리스 연기 여부)</li><li><b>계산식</b>: 분자, 분모, 단위</li><li><b>원천과 필터</b>: Jira 프로젝트, JQL, type = Bug, 중복 처리 제외</li><li><b>시간 기준</b>: created 인지 resolved 인지, ISO 주, KST</li><li><b>임계값</b>: 신호등 기준(예: 평소 범위 밖이면 빨강)</li><li><b>짝 지표와 게이밍 위험</b>: 이 숫자를 좋게 만드는 나쁜 방법과 그걸 잡을 다른 지표</li><li><b>담당자와 개정 이력</b>: 정의를 바꾸면 날짜와 이유</li></ul></div></details>
+</div>
+<div class="blk"><div class="lab">나쁜 예 → 고친 예</div>
+<div class="tbl"><table>
+<tr><th>나쁜 예 (가상 예시)</th><th>고친 예 (실습 숫자)</th></tr>
+<tr><td>미해결 결함 19건. 재오픈 있음. MTTR 양호.</td><td>미해결 결함이 4주 전 11건에서 19건으로 늘었습니다(유입이 해결보다 많은 주가 3번). 19건 중 11건이 FTL 이고 12건은 7일 이내 신규입니다. 12주 누적 HOST 재오픈율이 32%(8/25)로 팀 전체 약 10.7%(14/131)의 약 3배라 HOST 수정 검증 강화를 제안합니다.</td></tr>
+</table></div>
+</div>
+<div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>판매 목표가 만든 200만 개의 계좌</b>2016년 9월 미국 소비자금융보호국(CFPB)은 웰스 파고 은행 직원들이 판매 목표와 보상을 채우려고 고객 동의 없이 예금·신용카드 계좌를 만든 관행에 1억 달러 벌금을 매겼습니다. 은행 자체 분석으로 동의 없이 열렸을 수 있는 계좌는 200만 개가 넘었고, 다른 기관 몫까지 합친 벌금은 1억 8,500만 달러였습니다. 교훈: 숫자 하나를 목표와 보상에 직접 묶으면 그 숫자를 만드는 가장 쉬운 방법이 동원됩니다. 짝 지표와 감사가 필요합니다.<small class="src">출처: CFPB 보도자료, Consumer Financial Protection Bureau Fines Wells Fargo $100 Million for Widespread Illegal Practice of Secretly Opening Unauthorized Accounts, 2016</small></div>
+<div class="case"><b>DORA 는 지표 정의를 스스로 고쳤다</b>DORA 는 2014년 첫 연구 이후 지표를 계속 다듬었습니다. 2021년에는 가용성을 신뢰성(reliability)으로 넓혔고, 2023년에는 MTTR 을 실패한 배포 복구 시간으로 이름과 정의를 바꿨으며, 2024년에는 배포 재작업률을 더했습니다. 교훈: 지표 정의서에도 개정 이력이 필요합니다. 작년 보고서와 비교할 때 정의가 같은지 먼저 확인합니다.<small class="src">출처: DORA, dora.dev 의 DORA metrics 안내와 지표 변천 글, 2026-12 확인</small></div>
+</div>
+<div class="blk"><div class="lab">따라 하는 실습</div>
+<div class="practice"><p class="pt">유입·해결·잔량, 재오픈율, 에이징 계산하기</p><p class="pm">준비물: Python 3 + pandas, 2강에서 만든 <code>jira_issues.csv</code> (가상 데이터, 마지막 날 2026-12-13) · 약 15분</p><ol class="steps">
+<li>주마다(일요일 주끝) 유입·해결·미해결 잔량을 셉니다.<pre class="code">import pandas as pd
+j = pd.read_csv("jira_issues.csv",
+                parse_dates=["created", "resolved"])
+b = j[j["type"] == "Bug"]
+END = pd.Timestamp("2026-12-13")
+rows = []
+for e in pd.date_range("2026-09-27", END, freq="7D"):
+    st = e - pd.Timedelta(days=6)
+    inflow = b["created"].between(st, e).sum()
+    outflow = b["resolved"].between(st, e).sum()
+    opened = (b["created"] &lt;= e).sum()
+    closed = (b["resolved"] &lt;= e).sum()
+    rows.append((e.date(), inflow, outflow,
+                 opened - closed))
+cols = ["주끝", "유입", "해결", "미해결"]
+t = pd.DataFrame(rows, columns=cols)
+print(t.tail(6).to_string(index=False))</pre><span class="out">실행 결과 (pandas 3.0 기준)</span><pre class="code">        주끝  유입  해결  미해결
+2026-11-08  14  16   11
+2026-11-15  10  10   11
+2026-11-22  11   8   14
+2026-11-29  20  15   19
+2026-12-06  14  15   18
+2026-12-13  17  16   19</pre></li>
+<li>평균 해결 일수와 컴포넌트별 재오픈율을 구합니다.<pre class="code">done = b[b["resolved"].notna()]
+ttr = (done["resolved"] - done["created"]).dt.days
+print("해결", len(done), "건, 평균 해결 일수",
+      round(ttr.mean(), 1))
+r = done.groupby("component")["reopened"].agg(
+    ["sum", "count"])
+r["재오픈율%"] = (r["sum"] / r["count"] * 100).round(1)
+print(r)</pre><span class="out">실행 결과: 해결 131 건, 평균 해결 일수 8.1 / 재오픈 sum·count·재오픈율%: BOOT 0·17·0.0, FTL 4·49·8.2, HOST 8·25·32.0, NAND 2·33·6.1, POWER 0·7·0.0</span></li>
+<li>미해결 결함의 에이징 구간과 컴포넌트별 수를 봅니다.<pre class="code">op = b[b["resolved"].isna()]
+age = (END - op["created"]).dt.days.rename("경과")
+band = pd.cut(age, [0, 7, 14, 30, 999],
+              labels=["~7일", "8~14일", "15~30일", "31일+"])
+print(band.value_counts().sort_index())
+print(op.groupby("component").size())</pre><span class="out">실행 결과: ~7일 12, 8~14일 3, 15~30일 4, 31일+ 0 / BOOT 1, FTL 11, HOST 3, NAND 3, POWER 1</span></li>
+</ol>
+<p class="try"><b>바꿔 보기</b> 1단계 결과의 각 줄이 "미해결 = 지난주 미해결 + 유입 − 해결"을 지키는지 손으로 확인해 보세요.</p>
+<p class="try"><b>바꿔 보기</b> 2단계에서 <code>ttr.mean()</code> 옆에 <code>ttr.median()</code> 을 함께 출력해 7강의 중앙값과 같은지 보세요.</p>
+<details><summary>결과 확인</summary><p>1단계: 11 + 10 − 10 = 11, 11 + 11 − 8 = 14, 14 + 20 − 15 = 19, 19 + 14 − 15 = 18, 18 + 17 − 16 = 19. 욕조 공식이 그대로 맞습니다. 6주 중 3주(11-22, 11-29, 12-13)에 유입이 해결보다 많아 잔량이 11건에서 19건으로 늘었습니다.</p><p>2단계: 평균 8.1일은 7강의 평균과 같은 숫자입니다. 바꿔 보기로 중앙값 6.0 도 확인됩니다. HOST 재오픈율 32.0% 는 팀 전체 14 ÷ 131 ≈ 10.7% 의 약 3배입니다. 다만 HOST 해결 건이 25건이라 7강의 작은 표본 주의도 함께 적습니다. 기간도 꼭 적습니다. 같은 재오픈율을 최근 4주 해결분으로만 세면 HOST 는 7건 중 3건(42.9%)이 됩니다(<a href="#l11">11강</a>·<a href="#l12">12강</a>에서 쓰는 값). 12주 누적 8/25건과 최근 4주 3/7건은 정의는 같고 기간만 다른 숫자입니다. 3단계: 미해결 19건 중 12건이 7일 이내 신규이고 31일 넘은 건은 없습니다. 잔량 증가는 오래 묵은 결함보다 최근 FTL 유입 때문입니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">외우는 법</div>
+<div class="memo"><p><b>욕조 공식</b> 남은 물 = 있던 물 + 들어온 물 − 나간 물. 미해결 잔량의 검산식입니다.</p><p><b>DORA 다섯: 빠르기 셋, 흔들림 둘</b> 리드 타임·배포 빈도·복구 시간은 처리량, 변경 실패율·재작업률은 불안정성.</p><p><b>목표가 되면 숫자가 휜다</b> 지표를 목표로 걸 때는 짝 지표를 같이 겁니다(굿하트).</p></div>
+</div>
+<div class="blk"><div class="lab">미션 1</div>
+<div class="mission"><p class="mt">역할극: 재오픈율 정의서 쓰기</p><p>팀장이 "다음 분기 재오픈율 5% 이하"를 목표로 걸려고 합니다. 품질 담당인 당신이 재오픈율 지표 정의서의 계산식, 원천·필터, 시간 기준, 게이밍 위험과 짝 지표를 한 줄씩 쓰세요.</p><details><summary>힌트 1</summary><p>분모는 "해결된 결함"입니다. 언제 해결된 것을 세는지 정하세요.</p></details><details><summary>힌트 2</summary><p>재오픈 대신 새 이슈를 만들면 숫자가 좋아집니다. 이것을 잡을 지표는 무엇일까요?</p></details><details class="ans"><summary>모범 답안</summary><p>계산식: 그 주에 해결된 Bug 중 해결 후 30일 안에 다시 열린 건 ÷ 그 주에 해결된 Bug. 원천·필터: Jira, type = Bug, 중복·무효 처리 제외. 시간 기준: resolved 날짜의 ISO 주, KST. 게이밍 위험: 다시 여는 대신 새 이슈 등록. 짝 지표: "해결 30일 안에 같은 컴포넌트·같은 증상으로 새로 등록된 결함 수"와 결함 탈출률. 목표는 숫자 하나보다 "평소 범위 안 유지 + 원인 회고"로 거는 편이 안전합니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">미션 2</div>
+<div class="mission"><p class="mt">숫자 세 개 계산</p><p>가상 예시: 펌웨어 v2.3 은 18 KLOC, 출시 전 테스트에서 결함 54건, 출시 뒤 3개월간 고객 보고 결함 6건이 나왔습니다. 결함 밀도(출시 전후 합계 기준), 결함 탈출률, 결함 제거 효율을 구하세요.</p><details><summary>힌트 1</summary><p>전체 결함 = 54 + 6 = 60건.</p></details><details><summary>힌트 2</summary><p>탈출률 = 출시 뒤 ÷ 전체, 제거 효율 = 출시 전 ÷ 전체.</p></details><details class="ans"><summary>모범 답안</summary><p>밀도 = 60 ÷ 18 ≈ 3.3건/KLOC. 탈출률 = 6 ÷ 60 = 10%. 제거 효율 = 54 ÷ 60 = 90%. 보고서에는 "출시 뒤 3개월 기준"이라는 집계 시점을 꼭 붙입니다. 6개월 뒤에는 출시 뒤 결함이 더 늘어 탈출률이 올라갈 수 있습니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>지난주 미해결 14건, 이번 주 유입 20건, 해결 15건이면 이번 주 미해결은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="9 는 14 − 20 + 15 처럼 유입과 해결의 부호를 바꿔 계산한 값입니다. 유입은 더하고 해결은 뺍니다.">9건</button>
+<button class="opt" type="button" data-why="20 은 이번 주 유입 건수만 본 값입니다. 지난주에 남아 있던 14건과 이번 주 해결을 반영해야 합니다.">20건</button>
+<button class="opt" type="button" data-ok>19건</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 14 + 20 − 15 = 19. 실습 데이터의 11-29 주와 같은 숫자입니다. 욕조 공식은 보고서 숫자의 검산식입니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>결함 탈출률의 정의로 옳은 것은?</p>
+<div class="opts">
+<button class="opt" type="button" data-ok>출시 뒤 발견 결함 ÷ (출시 전 + 출시 뒤 결함)</button>
+<button class="opt" type="button" data-why="이것은 결함 제거 효율(DRE)입니다. 출시 전에 잡은 비율이라 탈출률과는 서로 보완 관계입니다.">출시 전 발견 결함 ÷ 전체 결함</button>
+<button class="opt" type="button" data-why="코드 크기로 나눈 것은 결함 밀도입니다. 탈출률은 결함끼리의 비율이라 코드 줄 수가 들어가지 않습니다.">출시 뒤 결함 ÷ KLOC</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 탈출률 + 제거 효율 = 100% 입니다. 새어 나간 물과 막아 낸 물로 기억하세요.</p></div></div>
+<div class="quiz"><p class="q"><small>Q3 응용</small>"재오픈율 5% 이하"를 보상 목표로 걸자 재오픈율은 내려갔는데 고객 결함은 그대로입니다. 가장 그럴듯한 설명은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="품질이 정말 좋아졌다면 고객 결함도 줄어야 합니다. 한 지표만 좋아진 것은 측정 방식이 바뀌었다는 신호입니다.">수정 품질이 실제로 좋아졌다</button>
+<button class="opt" type="button" data-ok>다시 열 일을 새 이슈로 만드는 등 지표를 좋게 보이는 행동이 늘었다</button>
+<button class="opt" type="button" data-why="재오픈율의 분모는 해결 건수라 고객 수와 관계가 없습니다. 원인은 측정되는 행동 쪽에 있습니다.">고객 수가 줄어 분모가 바뀌었다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 굿하트의 법칙입니다. 짝 지표(같은 증상 신규 등록, 탈출률)를 함께 보면 이런 휨이 드러납니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q4 함정</small>2026-12 기준 dora.dev 가 설명하는 소프트웨어 전달 지표에 <b>포함되지 않는</b> 것은? (정보처리기사 유형)</p>
+<div class="opts">
+<button class="opt" type="button" data-why="포함됩니다. 변경이 커밋된 뒤 운영에 반영되기까지 걸린 시간으로, 처리량 묶음의 지표입니다.">변경 리드 타임</button>
+<button class="opt" type="button" data-why="포함됩니다. 2024년에 더해진 불안정성 지표로, 운영 장애 때문에 계획 없이 한 배포의 비율입니다.">배포 재작업률</button>
+<button class="opt" type="button" data-ok>코드 커버리지</button>
+<button class="opt" type="button" data-why="포함됩니다. 예전 MTTR 이 2023년에 이 이름과 정의로 바뀌어 처리량 묶음에 들어 있습니다.">실패한 배포 복구 시간</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 코드 커버리지는 테스트 지표이지 DORA 전달 지표가 아닙니다. "4대 지표"라는 옛 이름만 외웠다면 재작업률을 오답으로 고르기 쉬운 함정입니다.</p></div></div>
+</div>
+<div class="blk"><div class="lab">자격증 연결</div>
+<div class="chips"><span class="chip">정보처리기사</span><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span></div><p>소프트웨어 품질 측정과 결함 관리, 테스트 결과 지표 해석, 비율 지표의 분자·분모를 묻는 문제와 연결됩니다. DORA 지표는 시험보다 실무 면접과 보고서에서 자주 쓰입니다.</p>
+</div>
+<div class="blk"><div class="lab">더 공부할 것</div>
+<ul class="more"><li><b>DORA 연례 보고서</b> dora.dev 에서 최신 보고서와 지표 정의를 직접 읽어 보세요. 정의가 해마다 다듬어집니다.</li><li><b>누적 흐름도(CFD)</b> 상태별 이슈 수를 쌓아 그린 그림으로 병목을 봅니다. 차트는 <a href="#l10">10강</a>에서.</li><li><b>Jira 상태 변경 이력</b> 리드 타임과 재오픈을 정확히 세려면 changelog 가 필요합니다. <a href="#l4">4강</a>을 복습하세요.</li><li><b>결함 예측 복습</b> 지표 다음 단계인 위험 예측은 <a href="defect.html#l1">결함 예측 실전</a>.</li></ul>
+</div>
+<div class="blk"><div class="link"><b>연결 고리</b><span>지표는 지난 12주가 어땠는지 말해 줍니다. 다음 레슨에서는 결함 예측 모델의 결과를 "다음에 어디가 위험한가"라는 임원 문장으로 바꿔 보고서에 싣습니다.</span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

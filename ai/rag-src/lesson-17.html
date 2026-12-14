@@ -1,0 +1,240 @@
+<section class="lesson" id="l17">
+<div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 17 / 17</span></div>
+<h2>RAG 개선 실험실 ②: 고르기·압축·교정·실험 설계</h2>
+<p class="hook">좋다는 기법 다섯 개를 한꺼번에 넣었더니 점수가 올랐습니다. 그런데 그중 하나가 몰래 점수를 깎고 있었다면, 어떻게 범인을 찾을까요?</p>
+
+<div class="blk"><div class="lab">왜 필요할까?</div><div class="why-box"><p><a href="#l16">레슨 16</a>에서 후보를 잘 모으는 법을 봤습니다. 이제 남은 일은 셋입니다. 모은 후보 중 <b>무엇을 고를지</b>(리랭킹·late interaction), 고른 글을 <b>얼마나 줄이고 어떤 순서로 넣을지</b>(압축·중복 제거·배치), 검색이 빗나갔을 때 <b>어떻게 고칠지</b>(CRAG·RAPTOR·의미 캐시)입니다. 기법마다 지연·비용·위험이 붙으므로, 마지막으로 효과를 하나씩 재는 Ablation(하나씩 빼거나 더해 보는 실험) 설계를 배웁니다.</p></div></div>
+
+<div class="blk"><div class="lab">비유</div><div class="analogy"><p>요리 대회 준비를 떠올려 보세요. 장 본 재료(후보) 가운데 좋은 것을 고르고(리랭킹), 다듬어 양을 줄이고(압축), 접시에 놓는 순서를 정합니다(배치). 재료가 상했으면 다시 장을 봅니다(CRAG). 그리고 새 양념을 넣을 때는 <b>한 번에 하나씩</b> 넣고 맛을 봐야 어느 양념 덕분인지 압니다. 이것이 Ablation입니다.</p></div></div>
+
+<div class="blk"><div class="lab">핵심 개념 3가지</div><ol class="key">
+<li><span class="term">고르기</span>: 리랭커(<a href="#l6">레슨 6</a>)는 질문·후보를 함께 읽어 정밀하게 다시 매깁니다. Late interaction(늦은 상호작용, ColBERT)은 문서를 <b>토큰(단어 조각)마다 벡터 하나씩</b> 미리 저장해 두고, 질문도 토큰 벡터 여러 개로 바꿔 검색할 때 서로 비교합니다. 질문과 문서를 함께 읽는 리랭커보다 빠르고, 문서를 벡터 하나로 줄이는 검색보다 세밀합니다. 같은 원리를 PDF 쪽 이미지에 쓴 것이 ColPali입니다(<a href="#l10">레슨 10</a>).</li>
+<li><span class="term">줄이고 배치하기</span>: 문맥 압축은 질문과 관계없는 문장을 빼거나 요약합니다. 중복 제거는 거의 같은 문장을 하나만 남깁니다(결과 다양성 MMR은 <a href="#l15">레슨 15</a>). 남은 근거는 중요한 것을 앞·뒤에 둡니다(Lost in the Middle은 <a href="#l7">레슨 7</a>). 너무 줄이면 예외·조건이 사라지는 <b>과압축</b>이 생깁니다.</li>
+<li><span class="term">교정하고 재기</span>: CRAG는 검색 결과를 평가기로 채점해 맞음·틀림·애매함에 따라 그대로 쓰거나, 웹 검색으로 보충하거나, 둘을 섞습니다. RAPTOR는 조각을 묶어 요약하는 나무를 만들어 큰 질문에 답합니다. 의미 캐시는 비슷한 질문의 답을 재사용합니다. 어떤 기법이든 <b>측정 → 병목 찾기 → 한 번에 하나</b> 순서로 넣습니다.</li></ol></div>
+
+<div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 질문 ‘무료 보관 기간’을 단어 두 개 ‘무료’, ‘보관’으로 봅니다. 문서 X는 ‘무료·보관·7일’, 문서 Y는 ‘유료·보관·30일’ 단어를 갖습니다.</p><p>late interaction은 질문 단어마다 문서에서 <b>가장 닮은 단어 하나</b>를 찾아 그 닮음 점수를 더합니다. 닮음을 0~1로 매겨, X에서는 ‘무료↔무료’ 0.9, ‘보관↔보관’ 0.9로 합 1.8입니다. Y에서는 ‘무료↔유료’ 0.6, ‘보관↔보관’ 0.9로 합 1.5입니다. X가 이깁니다.</p><p>문서를 벡터 하나로 뭉개면 ‘보관’이 강한 두 문서가 비슷해 보일 수 있지만, 단어별 비교는 ‘무료’ 차이를 놓치지 않습니다. 이것이 곧 <b>MaxSim(단어별 최대 닮음의 합)</b>, ColBERT의 late interaction입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+<li><b>2020 · Khattab·Zaharia의 ColBERT</b>BERT 리랭커는 정확하지만 느렸습니다. 질문·문서를 따로 인코딩하고 단어 단위로 늦게 비교해, BERT 기반 모델과 비슷한 효과를 훨씬 적은 계산으로 냈다고 SIGIR 2020에 발표했습니다. <em>그런데</em> 잘 고른 근거도 길면 모델 입력을 채웁니다. <a href="https://arxiv.org/abs/2004.12832">원문</a></li>
+<li><b>2023 · Xu·Shi·Choi의 RECOMP</b>검색한 문서를 넣기 전에 추출형·요약형으로 압축하고, 쓸모없으면 빈 문자열을 내 아예 안 넣는 방법을 제안했습니다(ICLR 2024). <em>그런데</em> 검색 결과 자체가 틀렸다면 압축으로는 못 고칩니다. <a href="https://arxiv.org/abs/2310.04408">원문</a></li>
+<li><b>2024 · Yan 외의 CRAG</b>가벼운 평가기가 검색 결과를 채점하고, 틀리거나 애매하면 웹 검색으로 보충하는 교정 단계를 제안했습니다. <em>그런데</em> 조각 단위 검색은 ‘문서 전체 주제’ 같은 큰 질문에 약합니다. <a href="https://arxiv.org/abs/2401.15884">원문</a></li>
+<li><b>2024 · Sarthi 외의 RAPTOR</b>조각을 묶고 요약하기를 반복해 여러 층의 요약 나무를 만들고 그 나무에서 검색했습니다(ICLR 2024). <em>그런데</em> 기법이 늘수록 무엇이 효과였는지 재는 실험 설계가 중요해지고, 이런 기법을 도구로 연결하는 일이 남습니다. 다음 책 <a href="aitools.html">AI 도구·MCP 완전 정복</a>으로 이어집니다. <a href="https://arxiv.org/abs/2401.18059">원문</a></li></ol></div>
+
+<div class="blk"><div class="lab">조금 더 깊이: 기법별 득실</div>
+<div class="tbl"><table>
+<tr><th>기법</th><th>좋아지는 것</th><th>나빠질 수 있는 것</th></tr>
+<tr><td>리랭커</td><td>MRR, 상위 정답</td><td>지연(후보마다 계산)</td></tr>
+<tr><td>Late interaction</td><td>단어 단위 정밀도</td><td>색인 크기(단어마다 벡터)</td></tr>
+<tr><td>압축·중복 제거</td><td>토큰·비용</td><td>과압축 시 근거충실도</td></tr>
+<tr><td>순서 배치</td><td>긴 입력의 근거 활용</td><td>거의 없음(효과는 모델별)</td></tr>
+<tr><td>CRAG</td><td>빗나간 검색 교정</td><td>평가기 오판, 외부 전송</td></tr>
+<tr><td>RAPTOR</td><td>문서 전체 요약 질문</td><td>요약 비용, 요약 오류</td></tr>
+<tr><td>의미 캐시</td><td>지연·비용</td><td>잘못된 재사용</td></tr>
+</table></div>
+<div class="proc"><details><summary><span class="pid">P1</span><span class="pn">CRAG의 세 갈래</span></summary><div class="pbody"><p>평가기가 검색 문서를 질문과 비교해 점수를 매깁니다. <b>Correct</b>(맞음)이면 문서 안의 관계없는 부분을 걸러 내고 씁니다(분해 후 재조립). <b>Incorrect</b>(틀림)이면 문서를 버리고 웹 검색 결과로 대신합니다. <b>Ambiguous</b>(애매함)이면 둘을 함께 씁니다. 실무에서 웹 검색 대신 다른 색인·사내 검색을 쓸 수 있지만, 외부로 질문이 나가는지와 권한(<a href="#l9">레슨 9</a>)을 먼저 확인합니다. 반복 검색 중심의 Agentic RAG·Self-RAG는 <a href="#l11">레슨 11</a>에서 봤습니다.</p></div></details></div>
+<div class="proc"><details><summary><span class="pid">P2</span><span class="pn">RAPTOR와 GraphRAG의 차이</span></summary><div class="pbody"><p>둘 다 “조각보다 큰 단위”의 질문을 돕습니다. RAPTOR는 조각 임베딩을 묶고 요약하기를 반복해 <b>나무</b>를 만듭니다. GraphRAG(<a href="#l10">레슨 10</a>)는 개체와 관계로 <b>그래프</b>를 만듭니다. 요약 층은 원문이 아니므로 답의 근거로 쓸 때는 아래 층의 원문 조각까지 추적합니다.</p></div></details></div>
+<div class="proc"><details><summary><span class="pid">P3</span><span class="pn">의미 캐시의 안전 규칙</span></summary><div class="pbody"><p>정확히 같은 질문만 재사용하는 일반 캐시와 달리, 의미 캐시는 비슷한 질문에도 답을 재사용합니다. 위험은 “비슷하지만 다른” 질문입니다. 캐시 키에 사용자 권한·tenant·문서 버전을 넣는 규칙은 <a href="#l9">레슨 9</a>와 같고, 여기에 더해 플랜·제품·날짜 같은 <b>조건 슬롯</b>이 같은지 따로 확인합니다. 모바일 실습 노트 예시 3에서 실제로 잘못 적중하는 장면을 봅니다.</p></div></details></div>
+<div class="note"><b>어떤 순서로 개선할까: 결정 절차</b><ol>
+<li><b>측정</b>: 고정 평가 세트(<a href="#l8">레슨 8</a>)로 baseline의 Recall@5·MRR·근거충실도·지연·토큰을 잽니다.</li>
+<li><b>병목</b>: 틀린 질문을 “후보에 정답 없음(검색)”, “있지만 순위 낮음(고르기)”, “넣었지만 잘못 씀(생성)”으로 나눕니다. 가장 큰 칸이 병목입니다.</li>
+<li><b>한 번에 하나</b>: 병목에 맞는 기법 하나만 넣고 다시 잽니다. 검색 병목이면 레슨 16의 기법, 순위 병목이면 리랭커, 생성 병목이면 압축·배치·답변 규칙.</li>
+<li><b>득실 판정</b>: 품질 향상이 지연·비용 증가만큼 가치 있는지 미리 정한 기준(예: 지연 2초 이하)으로 판단합니다. 아니면 되돌립니다.</li>
+<li><b>보류 세트 확인</b>: 튜닝에 쓰지 않은 질문으로 마지막에 한 번 더 잽니다(<a href="#l15">레슨 15</a>의 held-out).</li></ol></div>
+</div>
+
+<div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>CRAG: 검색이 틀렸을 때를 위한 교정 단계</b>Yan 외는 2024년 1월 공개한 논문에서 가벼운 검색 평가기가 결과를 Correct·Incorrect·Ambiguous로 나누고, 뒤의 두 경우 웹 검색으로 보충하는 CRAG를 제안했습니다. 짧은 답·긴 글 생성을 포함한 4개 데이터셋에서 일반 RAG와 Self-RAG보다 좋아졌다고 보고했습니다. 교훈은 “검색은 언제나 맞다”는 가정을 버리고 검색 품질을 판정하는 단계를 따로 두었다는 점입니다.<small class="src">출처: Yan, Gu, Zhu, Ling, “Corrective Retrieval Augmented Generation”, arXiv 2401.15884, 2024</small></div>
+<div class="case"><b>RECOMP: 6%까지 줄여도 성능 손실이 적었던 압축</b>Xu·Shi·Choi는 검색 문서를 추출형·요약형 압축기로 줄이는 RECOMP를 제안하고, 언어 모델링과 개방형 질의응답에서 압축률을 6%까지 낮춰도 성능 손실이 적었다고 보고했습니다. 쓸모없는 문서에는 빈 요약을 내 모델을 방해하지 않게 했습니다. 압축기를 학습시킨 결과이므로 단순 규칙 압축이 같은 결과를 낸다는 뜻은 아닙니다.<small class="src">출처: Xu, Shi, Choi, “RECOMP”, arXiv 2310.04408, 2023 (ICLR 2024)</small></div>
+</div>
+
+<div class="blk"><div class="lab">따라 하는 실습</div><div class="practice">
+<p class="pt">종이로 Ablation 계획서와 근거 배치표 만들기</p><p class="pm">준비물: 종이·펜 또는 메모 앱 · 약 20분 · 설치·API 불필요</p>
+<ol class="steps">
+<li>표를 그립니다. 행: baseline, +하이브리드, +리랭커, +문맥 머리말, +압축. 열: Recall@5, MRR, 근거충실도, 지연, 토큰. 칸은 비워 둡니다.<span class="out">예상 결과: 5행 × 5열 빈 표</span></li>
+<li>각 행 옆에 “이번에 바꾼 것 하나”와 “그대로 둔 것(평가 질문·모델·top k)”을 적습니다.</li>
+<li>합격 기준을 미리 씁니다. 예: ‘근거충실도가 0.02 이상 떨어지면 되돌림’, ‘지연 2초 초과 금지’.</li>
+<li><b>가상 예시</b> 리랭커가 고른 근거 5개의 점수가 E1 0.9, E2 0.8, E3 0.5, E4 0.4, E5 0.3입니다. 긴 입력의 중간이 약하다는 점(레슨 7)을 생각해 넣을 순서를 정합니다.<span class="out">예상 결과: 예) E1, E3, E5, E4, E2 (가장 강한 둘을 처음과 끝에)</span></li></ol>
+<p class="try"><b>바꿔 보기</b> 2번에서 “+리랭커” 행에 리랭커와 top k 변경(5→10)을 함께 적었다면 무엇이 문제일까요?</p>
+<details><summary>결과 확인</summary><p>한 행에 한 가지 변경만 있어야 점수 변화의 원인을 말할 수 있습니다. 리랭커와 top k를 함께 바꾸면 MRR이 올라도 어느 쪽 덕분인지 알 수 없습니다. 합격 기준을 실험 전에 적어 두는 이유는 결과를 본 뒤 기준을 바꾸는 유혹을 막기 위해서입니다. 배치는 E1을 처음, E2를 끝에 두는 것이 핵심이며 중간 순서는 정답이 하나가 아닙니다. 실제 효과는 모델마다 다르므로 배치도 Ablation의 한 행으로 잴 수 있습니다.</p></details>
+</div></div>
+
+<div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
+<p class="pt">고르기·압축·캐시를 장난감으로 재 보고, Ablation 표 읽기</p>
+<p class="pm">휴대폰에서는 리랭커 모델·LLM·벡터 DB를 돌리기 어렵습니다 · PC에서 코드를 <code>x.py</code>로 저장해 <code>python x.py</code>로 실행합니다(표준 라이브러리만). 예시 1~3은 실제 실행 결과, 예시 4는 가상 대략값입니다.</p>
+
+<p><b>예시 1</b> 장난감 리랭커로 MRR 올리기</p>
+<pre class="code">docs = {
+    "A": "유료 플랜 로그 보관 30일 로그 내보내기",
+    "B": "무료 플랜 로그 보관 7일",
+    "C": "다른 제품 무료 로그 보관 14일 로그",
+    "D": "무료 플랜 로그 내보내기 불가",
+    "E": "로그 화면 글꼴 설정",
+}
+Q = [("P 무료 플랜 로그 보관", {"B"}),
+     ("무료 플랜 로그 내보내기", {"D"})]
+
+def first(q):  # 1차: 단어 겹침 횟수(중복 포함)
+    w = q.split()
+    sc = {d: sum(t.split().count(x) for x in w)
+          for d, t in docs.items()}
+    return sorted(sc, key=lambda d: (-sc[d], d))
+
+def rerank(q, cand):  # 장난감 재정렬: 조건어 일치
+    must = [x for x in q.split() if x in ("무료", "유료")]
+    def s(d):
+        t = docs[d].split()
+        hit = len(set(q.split()) &amp; set(t))
+        bad = "다른" in t
+        return (all(m in t for m in must), -bad, hit)
+    return sorted(cand, key=s, reverse=True)
+
+def report(name, f):
+    r3 = mrr = 0
+    for q, g in Q:
+        r = f(q)
+        r3 += len(g &amp; set(r[:3])) / len(g)
+        k = next(i for i, d in enumerate(r, 1) if d in g)
+        mrr += 1 / k
+        print(f"  {name} {q[:8]}..: {r[:3]}")
+    print(f"{name} Recall@3={r3/2:.2f} MRR={mrr/2:.2f}")
+
+report("1차", first)
+report("재정렬", lambda q: rerank(q, first(q)[:4]))</pre>
+<ol class="walk">
+<li><code>first(q)</code> 1차 검색: 단어가 겹친 <b>횟수</b>를 세므로 ‘로그’가 두 번 나온 A가 유리합니다.</li>
+<li><code>rerank(q, cand)</code> 장난감 재정렬: 질문의 ‘무료/유료’ 조건을 지키는지 먼저 보고, ‘다른 제품’은 뒤로 보냅니다. 실제 리랭커 모델을 흉내 낸 규칙입니다.</li>
+<li><code>first(q)[:4]</code> 상위 4개 후보만 재정렬합니다. 후보 밖 문서는 구할 수 없습니다(레슨 6).</li></ol>
+<p class="ask"><b>결과 예측</b> 재정렬 뒤 Recall@3과 MRR은 각각 어떻게 될까요?</p>
+<details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">  1차 P 무료 플랜 ..: ['A', 'B', 'C']
+  1차 무료 플랜 로그..: ['A', 'D', 'B']
+1차 Recall@3=1.00 MRR=0.50
+  재정렬 P 무료 플랜 ..: ['B', 'D', 'C']
+  재정렬 무료 플랜 로그..: ['D', 'B', 'C']
+재정렬 Recall@3=1.00 MRR=1.00</pre></div><p>Recall@3은 1.00 그대로입니다. 정답이 이미 상위 3개 안에 있었기 때문입니다. 대신 정답이 2위에서 1위로 올라 MRR이 0.50→1.00이 됐습니다. 리랭커는 주로 <b>순위</b> 지표를 올리고, 후보에 없던 정답을 살리지는 못합니다. 그래서 Ablation 표에서 리랭커 행은 MRR이 크게, Recall은 작게 움직이는 것이 흔한 모양입니다.</p></details>
+
+<hr><p><b>예시 2</b> 압축·중복 제거와 과압축</p>
+<pre class="code">ctx = [
+    "무료 플랜 로그 보관 기간은 7일",
+    "무료 플랜 로그 보관 기간은 7일 입니다",
+    "회사 소개와 연혁",
+    "단 기업 체험판은 보관 14일",
+    "고객센터 운영 시간 안내",
+    "로그 보관 기간 연장은 유료",
+]
+q = set("무료 플랜 로그 보관 기간".split())
+
+def jac(a, b):
+    a, b = set(a.split()), set(b.split())
+    return len(a &amp; b) / len(a | b)
+
+def compress(th):
+    keep = []
+    for s in ctx:
+        if any(jac(s, k) &gt; 0.8 for k in keep):
+            continue  # 거의 같은 문장 제거
+        if len(q &amp; set(s.split())) &gt;= th:
+            keep.append(s)
+    return keep
+
+full = sum(len(s) for s in ctx)
+for th in (1, 2, 4):
+    k = compress(th)
+    n = sum(len(s) for s in k)
+    print(f"th={th}: {len(k)}문장 {n}/{full}자,"
+          f" 예외유지={any('체험판' in s for s in k)}")</pre>
+<ol class="walk">
+<li><code>jac(a, b) &gt; 0.8</code> 단어 집합 겹침 비율이 0.8보다 크면 거의 같은 문장으로 보고 버립니다.</li>
+<li><code>th</code> 질문 단어가 몇 개 이상 겹쳐야 남길지 정하는 압축 강도입니다.</li>
+<li><code>'체험판' in s</code> 예외 문장 ‘단 기업 체험판은 보관 14일’이 살아남았는지 확인합니다.</li></ol>
+<p class="ask"><b>결과 예측</b> th를 1, 2, 4로 올리면 글자 수와 예외 문장 유지는 어떻게 바뀔까요?</p>
+<details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">th=1: 3문장 49/93자, 예외유지=True
+th=2: 2문장 33/93자, 예외유지=False
+th=4: 1문장 18/93자, 예외유지=False</pre></div><p>th=1에서도 중복 문장과 회사 소개·고객센터 문장이 빠져 93자가 49자로 줄었고 예외도 남았습니다. th=2부터는 예외 문장(질문 단어 ‘보관’ 하나만 겹침)이 사라집니다. 글자 수는 더 줄었지만 “기업 체험판은 14일”이라는 조건을 잃어, 체험판 사용자에게 틀린 답을 줄 수 있습니다. 이것이 <b>과압축</b>입니다. 압축 강도는 토큰만 보지 말고 근거충실도와 함께 잽니다.</p></details>
+
+<hr><p><b>예시 3</b> 의미 캐시가 잘못 적중하는 순간</p>
+<pre class="code">def grams(s):
+    s = s.replace(" ", "")
+    return {s[i:i+2] for i in range(len(s) - 1)}
+
+def sim(a, b):
+    a, b = grams(a), grams(b)
+    return len(a &amp; b) / len(a | b)
+
+cache = {"무료 플랜 로그 보관 기간은?": "7일"}
+new = ["무료 플랜 로그 보관 기간 알려줘",
+       "유료 플랜 로그 보관 기간은?",
+       "회의실 예약 방법은?"]
+for th in (0.5, 0.8):
+    print(f"임계값 {th}")
+    for q in new:
+        k, v = max(((k, v) for k, v in cache.items()),
+                   key=lambda kv: sim(q, kv[0]))
+        s = sim(q, k)
+        hit = "적중→" + v if s &gt;= th else "새로 검색"
+        print(f"  {q} {s:.2f} {hit}")</pre>
+<ol class="walk">
+<li><code>grams(s)</code> 공백을 뺀 두 글자 묶음 집합입니다. 임베딩 대신 쓰는 장난감 유사도입니다.</li>
+<li><code>cache</code> 이미 답한 질문 하나와 답 ‘7일’이 저장돼 있습니다.</li>
+<li><code>s &gt;= th</code> 유사도가 임계값 이상이면 저장된 답을 그대로 돌려줍니다.</li></ol>
+<p class="ask"><b>결과 예측</b> ‘유료 플랜’ 질문은 캐시에 적중할까요? 임계값을 0.8로 올리면 해결될까요?</p>
+<details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">임계값 0.5
+  무료 플랜 로그 보관 기간 알려줘 0.64 적중→7일
+  유료 플랜 로그 보관 기간은? 0.83 적중→7일
+  회의실 예약 방법은? 0.06 새로 검색
+임계값 0.8
+  무료 플랜 로그 보관 기간 알려줘 0.64 새로 검색
+  유료 플랜 로그 보관 기간은? 0.83 적중→7일
+  회의실 예약 방법은? 0.06 새로 검색</pre></div><p>뜻이 같은 ‘무료… 알려줘’(0.64)보다 뜻이 다른 ‘유료… 기간은?’(0.83)이 더 닮아 보입니다. 글자 한 자만 다르기 때문입니다. 임계값을 0.8로 올리면 맞는 재사용은 막히고 틀린 재사용은 그대로 남습니다. 임계값만으로는 못 고칩니다. 플랜·제품·날짜 같은 조건 슬롯이 같은지 따로 검사하고, 캐시 키에 권한·버전을 넣는 규칙(레슨 9)을 함께 씁니다. 실제 임베딩은 이 장난감보다 낫지만 “한 단어 차이로 뜻이 뒤집히는” 질문에 같은 위험이 있습니다.</p></details>
+
+<hr><p><b>예시 4</b> 가상 Ablation 표 읽기</p>
+<pre class="code">가상 설정: 사내 문서 질문 200개 고정,
+생성 모델·프롬프트·top k 고정, 한 행에 한 변경</pre>
+<ol class="walk">
+<li><code>한 행에 한 변경</code> 각 행은 바로 위 행에 기법 하나만 더한 것입니다.</li>
+<li><code>질문 200개 고정</code> 행마다 같은 질문으로 재야 비교가 됩니다.</li></ol>
+<p class="ask"><b>결과 예측</b> 리랭커는 어느 지표를 가장 크게 움직이고, 압축을 세게 하면 어떤 지표가 나빠질까요?</p>
+<details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">단계         R@5   MRR   충실도 지연  토큰
+baseline     0.62  0.48  0.78  0.8s  3.0k
++하이브리드  0.71  0.55  0.80  0.9s  3.0k
++리랭커      0.76  0.68  0.84  1.4s  3.0k
++문맥머리말  0.81  0.72  0.86  1.4s  3.3k
++압축(적정)  0.81  0.72  0.86  1.6s  1.5k
++압축(과도)  0.81  0.72  0.74  1.5s  0.6k
+(R@5·MRR은 압축 전 검색 결과 기준)</pre></div><p>모두 경향을 보여 주려고 만든 가상 값입니다. 리랭커 행은 MRR이 가장 크게 오르지만 지연도 0.5초쯤 늘어납니다. 문맥 머리말은 조각이 길어져 토큰이 약간 늘었습니다. 적정 압축은 토큰을 절반으로 줄이고 충실도를 지켰지만, 과도한 압축은 토큰을 더 줄인 대신 예외·조건을 잃어 충실도가 baseline보다도 낮아졌습니다. 압축기 자체가 계산을 하므로 지연은 조금 늘 수 있습니다. 이 표에서 고를 행은 “+압축(적정)”이고, 과도 압축 행은 되돌립니다.</p></details>
+</div></div>
+
+<div class="blk"><div class="lab">외우는 법</div><div class="memo">
+<p><b>재고, 찾고, 하나만</b> 개선 순서는 측정 → 병목 → 한 번에 하나. 양념은 하나씩 넣고 맛봅니다.</p>
+<p><b>리랭커는 순서, 압축은 분량, CRAG는 재검색</b> 세 기법이 바꾸는 대상이 다릅니다.</p>
+<p><b>한 글자 차이가 캐시를 속인다</b> ‘무료’와 ‘유료’는 닮았지만 뜻은 반대입니다.</p>
+</div></div>
+
+<div class="blk"><div class="lab">미션 17</div><div class="mission">
+<p class="mt">게임: 실험 일지에서 범인 찾기</p>
+<p><b>가상 예시</b> 팀 실험 일지입니다. “월요일: 하이브리드+리랭커+압축을 한꺼번에 켬. MRR 0.48→0.70, 근거충실도 0.78→0.75, 지연 0.8→1.7초. 화요일: 결과가 좋으니 배포하자.” 이 일지의 문제 두 가지와, 충실도를 떨어뜨린 범인을 찾는 실험 계획을 써 보세요.</p>
+<details><summary>힌트 1</summary><p>세 가지를 동시에 켜면 어느 것이 MRR을 올리고 어느 것이 충실도를 내렸는지 알 수 있나요?</p></details>
+<details><summary>힌트 2</summary><p>예시 2·4에서 충실도를 깎은 기법은 무엇이었나요? 합격 기준은 언제 정해야 할까요?</p></details>
+<details class="ans"><summary>모범 답안</summary><p>문제 ①: 세 기법을 한꺼번에 켜서 원인을 나눌 수 없습니다. 문제 ②: 충실도가 떨어지고 지연이 두 배가 넘었는데, 미리 정한 합격 기준 없이 MRR만 보고 배포를 결정했습니다. 계획: 같은 평가 세트로 baseline → +하이브리드 → +리랭커 → +압축을 한 행씩 잽니다. 압축 행에서 충실도가 떨어지면 압축 강도를 낮춘 행을 하나 더 잽니다. 가장 의심되는 범인은 압축(과압축)이지만 측정 전에 단정하지 않습니다.</p></details>
+</div></div>
+
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>CRAG에서 평가기가 검색 결과를 ‘Incorrect(틀림)’로 판정하면?</p><div class="opts">
+<button class="opt" type="button" data-why="그대로 쓰는 것은 Correct일 때이며, 그때도 관계없는 부분은 걸러 냅니다.">검색 문서를 그대로 모델에 넣는다</button>
+<button class="opt" type="button" data-why="요약 나무를 만드는 것은 RAPTOR입니다. CRAG는 색인 구조를 바꾸지 않고 검색 결과를 채점해 교정합니다.">조각을 묶어 요약 나무를 만든다</button>
+<button class="opt" type="button" data-ok>검색 문서를 버리고 웹 검색 결과로 대신한다</button></div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>상한 재료는 버리고 다시 장을 봅니다. 애매하면 둘 다 씁니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>Ablation 실험에서 각 행을 “바로 위 행에 기법 하나만 더한 것”으로 만드는 이유는?</p><div class="opts">
+<button class="opt" type="button" data-ok>점수 변화가 어느 기법 때문인지 나눠 말하려고</button>
+<button class="opt" type="button" data-why="횟수를 줄이는 것이 목적이 아닙니다. 기법마다 한 행씩 재므로 실험은 오히려 늘어나며, 그 대가로 원인을 나눠 말할 수 있습니다.">실험 횟수를 줄이려고</button>
+<button class="opt" type="button" data-why="한 번에 하나씩 넣어도 지연은 기법에 따라 늘 수 있습니다.">지연이 절대 늘지 않게 하려고</button></div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>양념을 하나씩 넣어야 맛의 범인을 압니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q3 응용</small><b>가상 예시</b> 의미 캐시에 ‘무료 플랜 로그 보관 기간은?’ → ‘7일’이 있습니다. ‘유료 플랜 로그 보관 기간은?’이 유사도 0.83으로 적중했습니다. 가장 알맞은 대응은?</p><div class="opts">
+<button class="opt" type="button" data-why="실행 결과처럼 0.8로 올려도 0.83인 틀린 적중은 남고 맞는 재사용만 막힙니다.">임계값을 0.8로 올리면 해결된다</button>
+<button class="opt" type="button" data-ok>플랜 같은 조건 슬롯이 같은지 따로 검사하고, 다르면 새로 검색한다</button>
+<button class="opt" type="button" data-why="유사도가 높다고 뜻이 같지는 않습니다. 이 경우 답이 틀립니다.">유사도가 높으니 7일을 그대로 답한다</button></div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>닮은 얼굴이 같은 사람은 아닙니다. 신분증(조건 슬롯·권한·버전)을 확인하세요.</p></div></div>
+</div>
+
+<div class="blk"><div class="link"><b>연결 고리</b><span>RAG를 측정하고, 병목을 찾고, 한 번에 하나씩 고치는 실험실을 마쳤습니다. 이제 이 검색 기능을 여러 AI 도구와 MCP로 연결하고, 도구 시대의 작업 흐름과 보안을 배울 차례입니다. <a href="aitools.html">AI 도구·MCP 완전 정복으로</a></span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

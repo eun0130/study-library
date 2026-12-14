@@ -1,0 +1,248 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 10 / 12</span></div>
+  <h2>품질 불량과 이상 거래 탐지</h2>
+  <p class="hook">1000개 중 995개가 정상이면, "전부 정상"이라고 답하는 모델이 정확도 99.5%를 받습니다. 그 모델은 불량을 하나도 못 찾는데도요.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>공장의 불량품과 카드 사기 거래는 공통점이 있습니다. <b>아주 드물고</b>, 놓치면 비싸고, 의심만 해도 사람이 확인하느라 돈이 듭니다. 이 레슨은 "맞힌 개수"가 아니라 <b>"틀렸을 때 드는 돈"</b>으로 모델의 기준선(임계값)을 정하는 법을 배웁니다.</p>
+    <p>불균형이나 혼동 행렬 자체는 이미 배웠습니다. <a href="defect.html#l4">defect.html#l4</a>(평가 지표)와 <a href="defect.html#l5">defect.html#l5</a>(불균형 처리)를 먼저 보고 오세요. 여기서는 그 다음 단계인 비용 계산에 집중합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>공항 보안 검색대를 떠올려 보세요. 민감도를 높이면 위험물은 거의 다 잡지만, 벨트 버클에도 경보가 울려 줄이 길어집니다. 낮추면 줄은 짧아지지만 위험물을 놓칠 수 있습니다. 적절한 민감도는 "위험물을 놓칠 때의 피해"와 "검사 한 번에 드는 시간"을 저울에 올려 정합니다. 단, 공항은 놓침의 피해를 돈으로 환산하기 어렵지만, 공장은 불량 한 개의 클레임 비용을 대개 계산할 수 있다는 점이 다릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">극단적 불균형(extreme imbalance)</span>: 불량이 0.5%처럼 드문 상태. 정확도는 쓸모가 없고, 순위 지표(PR-AUC)와 비용으로 봅니다.</li>
+      <li><span class="term">비용 민감 임계값(cost-sensitive threshold)</span>: 확률이 몇 이상이면 "불량 의심"으로 보낼지를, 놓친 불량 비용(C<sub>놓침</sub>)과 재검사 비용(C<sub>재검사</sub>)으로 정합니다. 기본값 0.5는 두 비용이 같을 때만 맞습니다.</li>
+      <li><span class="term">적대적 변화(adversarial drift)</span>: 사기범은 모델에 걸리지 않도록 행동을 바꿉니다. 공정의 불량은 스스로 숨지 않지만 사기는 숨습니다. 그래서 사기 탐지는 만든 뒤가 더 중요합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 과자 공장에서 하루 1000봉지 중 5봉지가 불량입니다. 불량이 손님에게 가면 환불과 이미지 손실로 봉지당 800원이 듭니다. 의심 봉지를 다시 뜯어 확인하면 봉지당 12원입니다.</p>
+    <p>모든 봉지를 확인하면 1000 × 12 = 12,000원. 하나도 확인하지 않으면 5 × 800 = 4,000원입니다. 모델이 의심 봉지 40개를 골라 불량 4개를 잡으면 40 × 12 + 1 × 800 = 1,280원입니다. 이처럼 "얼마를 아끼는가"로 모델을 비교하는 것이 곧 <b>비용 기반 평가</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1924 · 월터 슈하트, 관리도</b>전화 장비를 만들던 웨스턴 일렉트릭의 슈하트가 공정의 흔들림을 "우연한 변동"과 "원인이 있는 변동"으로 나누는 관리도를 그렸습니다. <em>그런데</em> 관리도는 변수 한두 개만 봅니다.</li>
+      <li><b>1980년대 중반 · 모토로라 식스 시그마</b>불량을 100만 개당 몇 개(ppm) 수준으로 줄이겠다는 품질 운동이 시작됐습니다. <em>그런데</em> 센서가 수십 개로 늘자 사람이 차트를 일일이 볼 수 없었습니다.</li>
+      <li><b>1990년대 · HNC의 Falcon</b>카드 거래 하나하나에 사기 점수를 매기는 신경망 시스템이 카드사에 쓰이기 시작했습니다. <em>그런데</em> 사기범이 점수를 피하는 쪽으로 행동을 바꿨습니다.</li>
+      <li><b>2013년 거래를 담은 공개 데이터</b>벨기에 ULB 연구진 등이 유럽 카드 거래 중 사기 비율 약 0.17%인 데이터를 연구용으로 공개해, 극단적 불균형 연구가 퍼졌습니다(공개 시점은 확인 필요). <em>그런데</em> 만든 모델을 운영하면서 성능이 떨어지는 문제가 남았습니다. 다음 레슨에서 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">비용으로 임계값 고르기</div>
+    <p>모델이 불량 확률 p 를 내놓았을 때, 의심으로 보냈는데 정상이면(확률 1 − p) 재검사 비용 C<sub>재검사</sub>가 헛돈이 되고, 보내지 않았는데 불량이면(확률 p) C<sub>놓침</sub>을 잃습니다. 두 기대 손실 (1 − p) × C<sub>재검사</sub> 와 p × C<sub>놓침</sub> 이 같아지는 점이 경계입니다.</p>
+    <div class="formula">p* = C재검사 ÷ (C재검사 + C놓침)<small>확률이 p* 이상이면 확인합니다. 놓침이 비쌀수록 p* 는 0 에 가까워집니다. 예: 12 ÷ (12 + 800) = 0.0148</small></div>
+    <div class="tbl"><table>
+      <tr><th>놓침 : 재검사 비용</th><th>임계값 p*</th></tr>
+      <tr><td>1 : 1</td><td>0.50 (기본값)</td></tr>
+      <tr><td>10 : 1</td><td>1 ÷ 11 = 0.09</td></tr>
+      <tr><td>67 : 1 (800 : 12)</td><td>0.0148</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>이 공식은 모델의 확률이 <b>실제 확률에 가까울 때</b>만 맞습니다. 불균형을 풀려고 클래스 가중치를 크게 준 모델의 확률은 실제보다 부풀려져 있어 이 공식을 그대로 쓰면 안 됩니다. 가중치 없이 학습하거나 보정(calibration)을 거친 확률을 쓰세요. 보정은 <a href="defect.html#l4">defect.html#l4</a>를 참고합니다.</div>
+    <div class="note"><b>비용을 세는 방식에 따라 식이 조금 다릅니다</b> 위 식과 실습 코드는 "진짜 불량을 잡은 검사는 비용 0"으로 셉니다. 잡은 불량에도 검사비를 낸다고 세면 경계는 p* = C재검사 ÷ C놓침 이 됩니다(<a href="#l6">레슨 6</a>의 0.02 가 이 방식). 800 대 12 에서는 0.0148 과 0.015 로 거의 같지만, 두 비용이 비슷할수록 차이가 커지니 보고서에 어떤 방식으로 셌는지 적습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">사기 탐지가 공정 불량과 다른 점</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>공정 불량</th><th>사기 거래</th></tr>
+      <tr><td>상대</td><td>물리 법칙</td><td>사람(적대자)</td></tr>
+      <tr><td>시간</td><td>서서히 변함</td><td>수 주 만에 수법 변경</td></tr>
+      <tr><td>판정 속도</td><td>검사 라인 속도</td><td>결제 승인 시 즉시(실시간)</td></tr>
+      <tr><td>라벨</td><td>검사로 바로 확인</td><td>고객 신고까지 수 주 지연</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>실시간</b>: 승인 순간에 점수를 내야 하므로 계산이 가벼워야 하고, 특성도 그 순간 알 수 있는 것(최근 1시간 거래 수, 평소 사용 지역과의 거리)만 씁니다.</li>
+      <li><b>라벨 지연</b>: 사기 확정은 고객 신고 뒤라서, 최근 데이터는 "정상"으로 잘못 붙어 있을 수 있습니다. 학습 데이터를 자를 때 이 지연을 둡니다.</li>
+      <li><b>사람이 마지막</b>: 의심 건수는 검토 인력 용량으로 제한됩니다. 실습에서 "상위 150건만" 보는 방식을 해 봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>카드 사기 공개 데이터의 불균형</b>유럽 카드 소지자의 2013년 9월 거래를 담은 공개 데이터(캐글)는 거래 284,807건 중 사기가 492건으로 약 0.17%입니다. 대부분의 특성은 개인정보 보호를 위해 PCA 로 변환되어 공개됩니다. 이 정도 불균형에서는 "전부 정상" 모델의 정확도가 99.8%를 넘습니다. 교훈: 정확도 숫자가 높다는 말만 듣고 안심하지 말고, 사기 중 몇 건을 잡았고 확인에 얼마가 드는지를 물어야 합니다.<small class="src">출처: 캐글 Credit Card Fraud Detection 데이터 설명, ULB 머신러닝 그룹 제공</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">불량 0.5% 공정에서 비용으로 임계값 고르기</p>
+      <p class="pm">준비물: numpy, scikit-learn · 약 15분 · 데이터는 코드 안에서 만든 가상 예시 데이터(시드 고정)</p>
+      <ol class="steps">
+        <li>공정 데이터를 만듭니다. 온도·압력이 기준에서 멀수록, 진동이 클수록, 야간일수록 불량 확률이 올라갑니다. 앞 45000건으로 학습, 뒤 15000건으로 시험합니다.
+<pre class="code"><code>import numpy as np
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.metrics import average_precision_score
+
+def make_line(n=60000, seed=10):
+    r = np.random.default_rng(seed)
+    temp = r.normal(200, 5, n)
+    press = r.normal(50, 3, n)
+    vib = r.gamma(2.0, 0.5, n)
+    night = r.integers(0, 2, n)
+    z = (-13.5 + 0.03*(temp-200)**2 + 1.6*vib
+         + 0.12*(press-50)**2 + 1.0*night)
+    p = 1/(1+np.exp(-z))
+    y = (r.random(n) &lt; p).astype(int)
+    return np.column_stack([temp, press, vib, night]), y
+
+X, y = make_line()
+Xtr, ytr = X[:45000], y[:45000]
+Xte, yte = X[45000:], y[45000:]
+print("defect rate %", round(y.mean()*100, 2))
+print("train/test defects", ytr.sum(), yte.sum())
+print("all-good accuracy", round(1-yte.mean(), 4))</code></pre>
+        <span class="out">예상 결과: defect rate % 0.48 / train/test defects 209 76 / all-good accuracy 0.9949</span></li>
+        <li>모델을 학습합니다. 클래스 가중치는 주지 않습니다(확률을 비용 공식에 쓰기 위해). 정확도 대신 PR-AUC 를 봅니다.
+<pre class="code"><code>m = HistGradientBoostingClassifier(max_iter=150,
+        learning_rate=0.05, max_depth=3, random_state=0)
+m.fit(Xtr, ytr)
+p = m.predict_proba(Xte)[:, 1]
+print("PR-AUC", round(average_precision_score(yte, p), 2))
+print("base rate", round(yte.mean(), 4))</code></pre>
+        <span class="out">예상 결과: PR-AUC 0.5 / base rate 0.0051 (아무렇게나 찍어도 0.0051 인 지표가 0.5 가 됐다는 뜻입니다)</span></li>
+        <li>비용 함수를 만들고 임계값마다 총 비용을 계산합니다. 놓침 800원, 재검사 12원입니다.
+<pre class="code"><code>C_FN, C_FP = 800, 12
+def cost(t):
+    pred = p &gt;= t
+    fn = int(((~pred) &amp; (yte == 1)).sum())
+    fp = int((pred &amp; (yte == 0)).sum())
+    return fn, fp, fn*C_FN + fp*C_FP
+
+tstar = C_FP/(C_FP + C_FN)
+print("t*", round(tstar, 4))
+for t in (0.5, 0.1, 0.05, tstar, 0.005):
+    print(round(t, 4), cost(t))
+print("inspect none", int(yte.sum())*C_FN)
+print("inspect all", len(yte)*C_FP)</code></pre>
+        <span class="out">예상 결과: t* 0.0148 / 0.5 (52, 11, 41732) / 0.1 (26, 87, 21844) / 0.05 (21, 123, 18276) / 0.0148 (9, 287, 10644) / 0.005 (3, 728, 11136) / inspect none 60800 / inspect all 180000. 각 괄호는 (놓침, 재검사, 총비용) 입니다.</span></li>
+        <li>현장 제약 두 가지를 봅니다. 하루 확인 가능 인원이 150건뿐이면 상위 150건만 보고, 불량이 신호를 숨기려 진동을 30% 줄이는 상황도 시험합니다.
+<pre class="code"><code>top = np.argsort(-p)[:150]
+print("top150", int(yte[top].sum()), "of", int(yte.sum()))
+d = yte == 1
+Xadv = Xte.copy()
+Xadv[d, 2] *= 0.7
+p2 = m.predict_proba(Xadv)[:, 1]
+print("caught before", int(((p &gt;= tstar) &amp; d).sum()))
+print("caught after", int(((p2 &gt;= tstar) &amp; d).sum()))</code></pre>
+        <span class="out">예상 결과: top150 53 of 76 / caught before 67 / caught after 61</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 3단계에서 C_FN 을 100 으로 줄이면 t* 가 0.1071 로 올라갑니다. 또 4단계의 0.7 을 0.4 로 바꾸면 숨기는 정도가 커져 잡는 개수가 얼마나 더 줄어드는지 보세요.</p>
+      <details><summary>결과 확인</summary><p>임계값 0.5 의 총비용은 41,732원으로 "아무것도 안 함"(60,800원)보다 조금 낫고, t* 에서는 10,644원입니다. 하나도 확인 안 할 때보다 약 50,156원(60,800 - 10,644), 0.5 를 쓸 때보다 31,088원(41,732 - 10,644)을 아낍니다. 시험 데이터에서 최저점은 t* 와 약간 다를 수 있으니(0.005 도 11,136원으로 비슷), 공식은 출발점이고 값이 평평한 구간 안에서 고르면 됩니다. 사기범이 신호를 숨기면 잡는 개수가 67에서 61로 줄어, 모델 점검이 필요합니다. 이 결과는 가상 예시 데이터 기준이며 실제 공정 성능이 아닙니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">비용이 바뀌면 임계값과 총비용은 어떻게 될까</p>
+      <p class="pm">위 실습 전체를 휴대폰에서 돌리기는 번거롭습니다. PC 에서는 실습 코드의 3단계에서 C_FN 값만 바꿔 다시 실행하면 됩니다.</p>
+      <p><b>예시 1</b> 놓침 비용이 100원으로 싼 라인입니다.</p>
+      <pre class="code"><code>C_FN, C_FP = 100, 12
+tstar = C_FP/(C_FP + C_FN)
+for t in (0.5, tstar, 0.05):
+    print(round(t, 4), cost(t))</code></pre>
+      <ol class="walk">
+        <li><code>C_FN, C_FP = 100, 12</code> 놓침이 800원이던 앞 실습보다 훨씬 쌉니다.</li>
+        <li><code>tstar = ...</code> 12 ÷ 112 로 공식을 다시 계산합니다.</li>
+        <li><code>cost(t)</code> 같은 모델 확률 p 로 총비용만 다시 셉니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 임계값 t* 는 0.0148 보다 커질까요, 작아질까요? 총비용이 가장 낮은 것은 0.5, t*, 0.05 중 무엇일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">0.5 (52, 11, 5332)
+0.1071 (27, 84, 3708)
+0.05 (21, 123, 3576)</pre></div><p>해설: 놓침이 싸지면 굳이 많이 확인할 이유가 줄어 t* 는 0.1071 로 커집니다. 총비용은 0.05 가 3,576원으로 근소하게 가장 낮지만 t* 와 차이는 약 130원이라, 공식이 거의 최적을 찾아 준 셈입니다. 0.5 는 여전히 가장 비쌉니다.</p></details>
+      <p><b>예시 2</b> 확인 인원이 정해진 사기 검토 팀입니다.</p>
+      <pre class="code"><code>order = np.argsort(-p)
+for k in (50, 150, 300):
+    c = int(yte[order[:k]].sum())
+    print(k, c, round(c/k, 2), round(c/yte.sum(), 2))</code></pre>
+      <ol class="walk">
+        <li><code>np.argsort(-p)</code> 불량 확률이 큰 순서로 번호를 줄 세웁니다.</li>
+        <li><code>yte[order[:k]].sum()</code> 상위 k 건 중 진짜 불량 수입니다.</li>
+        <li><code>c/k</code>, <code>c/yte.sum()</code> 각각 정밀도, 재현율입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> k 를 50, 150, 300 으로 늘리면 정밀도와 재현율은 각각 어느 쪽으로 움직일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">50 29 0.58 0.38
+150 53 0.35 0.7
+300 64 0.21 0.84</pre></div><p>해설: 많이 볼수록 재현율은 0.38 에서 0.84 로 오르고 정밀도는 0.58 에서 0.21 로 내려갑니다. 인원 증원 한 명이 더 잡는 불량 수가 점점 줄어드니, 증원의 비용과 비교해 k 를 정합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>싼 쪽으로 많이, 비싼 쪽으로 촘촘히</b> 놓침이 비쌀수록 임계값 p* 를 낮춰 의심을 많이 합니다.</p>
+    <p><b>분자는 재검사</b> p* = 재검사 ÷ (재검사 + 놓침). 재검사(확인)가 분자로 간다고 외우면 놓침이 비쌀 때 p* 가 작아지는 방향이 맞습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내 라인의 임계값 계산</p>
+      <p>놓친 불량 하나의 비용이 500원, 재검사 한 번이 10원입니다. (1) p* 를 구하세요. (2) 하루 10,000개 중 불량이 50개일 때 "하나도 확인 안 함"과 "전부 확인"의 비용을 비교하세요.</p>
+      <details><summary>힌트 1</summary><p>p* = 10 ÷ (10 + 500) 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>안 함은 50 × 500, 전부는 10,000 × 10 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 10 ÷ 510 = 0.0196, 약 2% 입니다. (2) 안 함 = 25,000원, 전부 확인 = 100,000원이라 둘 중에서는 안 하는 편이 쌉니다. 그래서 모델로 좋은 부분 집합을 골라 확인하는 것이 가치가 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (범인 찾기)</p>
+      <p>신입 분석가의 보고서입니다. "불량률 0.5% 데이터에서 모델 정확도가 99.4% 로 나왔으니 우수합니다. 불균형이라 클래스 가중치를 100배 주고, 그 모델의 확률에 공식 p* = 12 ÷ 812 를 그대로 적용했습니다." 문제가 두 가지 있습니다. 찾아보세요.</p>
+      <details><summary>힌트 1</summary><p>"전부 정상" 모델의 정확도를 계산해 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>가중치를 100배 주면 모델이 내놓는 확률은 실제와 같을까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>첫째, 전부 정상이라고 해도 정확도가 99.5% 라 99.4% 는 그보다 낮아 우수하다는 근거가 못 됩니다. 둘째, 가중치로 부풀린 확률에는 비용 공식을 쓸 수 없습니다. 가중치 없는 모델의 확률이나 보정한 확률을 써야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>불량이 0.5% 인 데이터에서 "모두 정상"이라고만 답하는 모델의 정확도는 약 얼마일까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.5% 는 불량의 비율입니다. 정확도는 맞힌 비율이므로 정상을 맞힌 99.5% 가 됩니다.">약 0.5%</button>
+        <button class="opt" type="button" data-ok>약 99.5%</button>
+        <button class="opt" type="button" data-why="50% 는 정상과 불량이 반반일 때 아무렇게나 찍은 정확도입니다. 불량이 0.5% 라면 그 값이 아닙니다.">약 50%</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정상 995개를 모두 맞히므로 99.5% 입니다. 정확도가 높아도 불량은 하나도 못 잡습니다. 불균형에서는 정확도를 믿지 마세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>놓친 불량 비용 800원, 재검사 비용 12원이고 모델 확률이 믿을 만할 때 비용 기준 임계값은 약 얼마일까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.5 는 두 비용이 같을 때의 값입니다. 놓침이 훨씬 비싸므로 더 낮은 임계값이 맞습니다.">0.5</button>
+        <button class="opt" type="button" data-why="0.985 는 800 ÷ 812 로 분자와 분모를 뒤바꾼 값입니다. 재검사 비용이 분자에 와야 합니다.">약 0.985</button>
+        <button class="opt" type="button" data-ok>약 0.0148</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>12 ÷ (12 + 800) = 0.0148 입니다. 놓침이 비쌀수록 약한 의심에도 확인합니다. 분자는 재검사, 로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>임계값을 0.5 에서 비용 기준 값(0.0148)으로 낮추면 실습에서 일어난 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>놓친 불량은 52개에서 9개로 줄고 재검사는 늘어나지만 총비용은 줄었다</button>
+        <button class="opt" type="button" data-why="정확도는 오히려 약간 떨어집니다. 정상 제품을 더 많이 의심하기 때문입니다. 하지만 목표는 정확도가 아니라 총비용입니다.">정확도가 올라서 총비용이 줄었다</button>
+        <button class="opt" type="button" data-why="재검사 건수는 11건에서 287건으로 늘었습니다. 줄어든 것은 놓친 불량 쪽입니다.">재검사 건수와 놓침이 모두 줄었다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>의심 대상을 넓히면 놓침은 줄고 재검사는 늘어납니다. 총비용은 41,732원에서 10,644원이 됐습니다. 두 오류의 교환 비율이 돈이라는 점이 핵심입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>불균형 데이터의 이상 거래 탐지 모델에 대한 설명으로 옳지 않은 것은? (ADsP·빅데이터분석기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 불량이나 사기는 극히 드물어 정확도가 높게 나오기 쉬우므로 재현율, 정밀도, PR-AUC 를 함께 봅니다.">정확도보다 재현율, 정밀도, PR-AUC 를 함께 본다</button>
+        <button class="opt" type="button" data-ok>클래스 가중치로 부풀린 확률에도 비용 기준 임계값 공식을 그대로 쓸 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 놓침과 재검사의 비용 비율이 바뀌면 최적 임계값도 바뀌므로 다시 계산해야 합니다.">비용 비율이 바뀌면 임계값을 다시 정해야 한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 사기범이 수법을 바꾸므로 모니터링과 재학습이 정적인 공정 불량보다 더 중요합니다.">사기 탐지는 사기범이 수법을 바꿔 성능이 떨어질 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>가중치를 준 모델의 확률은 실제보다 부풀려져 있어 공식이 가정하는 "실제 확률"이 아닙니다. 시험에서는 "그대로 쓸 수 있다"처럼 단정하는 보기를 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">Google ML Engineer</span></div>
+    <p>ADsP·빅데이터분석기사에서는 불균형 데이터와 평가 지표(재현율, 정밀도, F1)를 묻고, AICE 는 불균형 분류 실습 과제로, Google ML Engineer 는 비용이 서로 다른 오류에서 임계값을 고르는 문제로 나옵니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>확률 보정(calibration)</b> 모델 점수를 실제 확률처럼 만들면 비용 공식을 안전하게 쓸 수 있습니다. 보정 곡선과 등위 회귀(isotonic)를 찾아보세요.</li>
+      <li><b>관리도(SPC)</b> 센서 하나를 시간순으로 보는 고전 방법입니다. 모델과 함께 쓰는 법을 찾아보세요.</li>
+      <li><b>비용 행렬이 불확실할 때</b> 놓침 비용을 모를 때 값의 범위로 민감도 분석을 합니다. 민감도 분석을 찾아보세요.</li>
+      <li><b>그래프 기반 사기 탐지</b> 계정 사이 연결(같은 기기, 같은 계좌)을 쓰는 방법입니다. 그래프 특성을 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>비용으로 임계값을 정하는 모델을 만들었습니다. 그런데 만든 뒤 데이터가 바뀌면 이 임계값도 틀어집니다. 다음 레슨 <a href="#l11">예측을 운영하기</a>에서 감시하는 법을 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

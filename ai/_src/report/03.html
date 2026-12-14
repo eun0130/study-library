@@ -1,0 +1,221 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 12</span></div>
+  <h2>Excel 실전: 한 행 한 건, 피벗, 자동 새로 고침</h2>
+  <p class="hook">2020년 10월 영국 공중보건청(PHE)은 코로나19 양성 15,841건이 일일 집계에서 빠졌다고 발표했습니다. 언론은 원인으로 행 수 제한이 있는 옛 Excel 파일 형식(.xls)을 지목했습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>회사 보고 숫자의 상당수는 결국 Excel 을 한 번 거칩니다. Excel 은 누구나 쓸 수 있어 강력하지만, 같은 이유로 병합 셀, 손으로 칠한 색, 매주 복사해 붙여 넣기 같은 습관이 쌓여 숫자를 망가뜨립니다.</p><p>표를 <b>한 행 한 건</b>으로 만들어 두면 피벗 테이블, COUNTIFS, XLOOKUP, 파워 쿼리가 모두 그 표 위에서 바로 돌아갑니다. 매주 하던 30분 수작업이 "모두 새로 고침" 한 번으로 줄어듭니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>도서관 대출 장부를 생각해 보세요. 좋은 장부는 대출 한 건마다 한 줄(날짜, 책, 사람)을 씁니다. 나쁜 장부는 사서가 보기 좋게 "3월 소설 합계"를 중간에 끼워 넣고, 연체 책은 빨간 펜으로 칠합니다. 사람 눈에는 편하지만, 나중에 "4월 연체 몇 권?"을 세려면 장부를 처음부터 다시 읽어야 합니다.</p><p>비유의 한계: 종이 장부는 줄 수 제한이 없지만, Excel 파일 형식에는 시트당 행 수 한계가 있습니다(아래 표).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">정돈된 표(tidy data)</span>: 한 행 = 한 건(관측), 한 열 = 한 변수, 한 칸 = 한 값. 합계 행, 병합 셀, 색 표시를 데이터 안에 넣지 않습니다.</li>
+      <li><span class="term">표 기능(Ctrl+T)과 피벗 테이블</span>: 범위를 "표"로 바꾸면 행이 늘어도 수식과 피벗이 자동으로 따라갑니다. 피벗 테이블은 행·열·값을 끌어 놓아 집계표를 만듭니다.</li>
+      <li><span class="term">조건 집계와 찾기(COUNTIFS·SUMIFS·XLOOKUP)</span>와 <span class="term">파워 쿼리(Power Query)</span>: 조건에 맞는 개수·합계를 세고, 기준표에서 값을 찾아오며, 매주 같은 가공 단계를 기록해 두었다가 새 파일에 다시 실행합니다.</li>
+    </ol>
+    <p class="note">먼저 읽기: <a href="python.html#l5">파이썬 5강</a> 에서 groupby 가 피벗 테이블과 같고 merge 가 VLOOKUP 과 같다고 배웠습니다. 여기서는 Excel 쪽 실무 기능과 함정을 다루고, 실습에서 같은 계산을 pandas 로 검산합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 김 과장이 물려받은 주간 집계 시트는 이렇게 생겼습니다. A1:C1 이 병합된 "12월 2주 FTL" 제목, 그 아래 우선순위별 건수 3줄, 맨 아래 "합계 10" 행. 다음 주 시트도 같은 모양으로 복사해 숫자만 바꿉니다.</p><p>임원이 "12주 동안 FTL High 이상이 몇 건이야?"라고 묻습니다. 시트 12장을 열어 High 와 Highest 칸을 하나씩 더해야 합니다. 한 행 한 건 표라면 <code>=COUNTIFS(이슈[component],"FTL",이슈[priority],"High")</code> 와 Highest 를 센 값을 더하면 끝입니다. 레슨 2의 가상 데이터로는 16 + 4 = 20건입니다.</p><p>이것이 곧 <b>정돈된 표</b>가 보고 속도를 바꾸는 이유입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1979 · VisiCalc</b>댄 브리클린과 밥 프랭크스턴이 개인용 컴퓨터의 첫 전자 스프레드시트를 냈습니다. 칸 하나를 고치면 합계가 저절로 바뀌었습니다. <em>그런데</em> 사람마다 시트를 자기 식으로 그려, 남이 읽기 어려웠습니다.</li>
+      <li><b>1985 · Microsoft Excel</b>매킨토시용으로 처음 나와 그래픽 화면의 표 계산을 대중화했습니다. <em>그런데</em> .xls 형식은 시트당 65,536 행이 한계였습니다.</li>
+      <li><b>2007 · Excel 2007 과 .xlsx</b>시트당 1,048,576 행으로 늘고, 범위를 "표"로 다루는 기능이 강화되었습니다. <em>그런데</em> 매주 새 파일을 받아 같은 정리를 반복하는 일은 여전히 손으로 했습니다.</li>
+      <li><b>2013 · 파워 쿼리 추가 기능</b>Excel 2010·2013 용 무료 추가 기능으로 나왔고(처음 이름은 Data Explorer), Excel 2016 부터 "데이터 가져오기 및 변환"으로 기본 탑재되었습니다. <em>그런데</em> 표 모양 자체가 지저분하면 자동화도 지저분했습니다.</li>
+      <li><b>2014 · 해들리 위컴, 「Tidy Data」</b>한 행 한 관측, 한 열 한 변수라는 정돈된 표 원칙을 논문으로 정리했습니다(Journal of Statistical Software). <em>그런데</em> 찾기 함수 VLOOKUP 은 열 번호를 손으로 세야 해서 열을 하나 끼우면 깨졌습니다.</li>
+      <li><b>2019 · XLOOKUP 발표</b>찾을 열과 돌려줄 열을 따로 지정하고, 기본이 정확히 일치인 찾기 함수가 Microsoft 365 에 들어왔습니다. Excel 로 정리할 표의 원재료는 대부분 Jira 같은 시스템에서 옵니다. 다음 레슨입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 보고용 Excel 기능 지도</div>
+    <div class="tbl"><table>
+      <tr><th>기능</th><th>쓰는 법 (요약)</th><th>보고에서 쓰는 곳</th></tr>
+      <tr><td class="id">표 (Ctrl+T)</td><td>범위 선택 → 삽입 &gt; 표. 표 이름을 "이슈"처럼 붙임</td><td>행이 늘어도 수식·피벗 범위 자동 확장</td></tr>
+      <tr><td class="id">피벗 테이블</td><td>삽입 &gt; 피벗 테이블. 행=주, 열=컴포넌트, 값=개수</td><td>주×컴포넌트 결함 추세표</td></tr>
+      <tr><td class="id">COUNTIFS / SUMIFS</td><td>=COUNTIFS(범위1,조건1,범위2,조건2) / =SUMIFS(합할범위,범위1,조건1,…)</td><td>"FTL 이면서 High" 같은 조건 집계</td></tr>
+      <tr><td class="id">XLOOKUP</td><td>=XLOOKUP(찾을값, 찾을범위, 돌려줄범위, 못찾을때)</td><td>기준표에서 담당 팀·목표치 붙이기</td></tr>
+      <tr><td class="id">ISOWEEKNUM</td><td>=ISOWEEKNUM(날짜)</td><td>날짜를 ISO 주 번호로 (레슨 6에서 자세히)</td></tr>
+      <tr><td class="id">파워 쿼리</td><td>데이터 &gt; 데이터 가져오기 및 변환. 단계 기록 → 모두 새로 고침(Ctrl+Alt+F5)</td><td>매주 새 CSV 를 같은 순서로 정리</td></tr>
+    </table></div>
+    <p class="note">메뉴 이름은 2026-12 Microsoft 365 한국어판 기준입니다. Excel 버전과 언어에 따라 메뉴 이름이 다를 수 있습니다. XLOOKUP 은 Microsoft 365 와 Excel 2021 이후 버전에 있습니다.</p>
+    <div class="formula">실패율 = SUMIFS(실패) ÷ SUMIFS(실행)<small>가상 데이터 FTL 최근 3주(2026-W48~W50): 53 ÷ 610 ≈ 8.7%. 주별 실패율의 평균을 내지 말고 합계끼리 나눕니다.</small></div>
+    <div class="trap"><b>자주 틀리는 함정</b> VLOOKUP 의 네 번째 인수를 비우면 기본이 <b>근사 일치</b>입니다. 정렬 안 된 표에서 엉뚱한 값을 조용히 돌려줍니다. VLOOKUP 은 FALSE 를 꼭 쓰고, XLOOKUP 은 기본이 정확히 일치입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 보고서를 망치는 Excel 습관</div>
+    <ul class="plain">
+      <li><b>병합 셀</b>: 정렬·필터·피벗이 깨집니다. 제목은 표 밖에 두고, 같은 값은 행마다 반복해 씁니다.</li>
+      <li><b>수기 색칠</b>: "빨간 행 = 지연"은 수식이 셀 수 없습니다. 상태 열(예: 지연 Y/N)을 만들고, 색은 조건부 서식으로 그 열에서 자동으로 칠합니다.</li>
+      <li><b>데이터 안의 합계 행</b>: 피벗이 합계를 한 건으로 또 셉니다. 합계는 피벗이나 별도 요약 시트에서 냅니다.</li>
+      <li><b>텍스트 날짜와 숫자</b>: "2026.12.07" 같은 글자는 날짜가 아닙니다. 왼쪽 정렬된 숫자·날짜를 의심합니다.</li>
+      <li><b>매주 복사한 시트 12장</b>: 시트를 늘리지 말고 한 표에 week 열을 두고 행을 쌓습니다.</li>
+    </ul>
+    <div class="note"><b>나쁜 예 (가상 예시)</b> 주마다 시트 하나, 병합 제목, 지연 이슈는 노란 칠, 맨 아래 합계 행. 임원 질문 하나에 30분.</div>
+    <div class="note"><b>고친 예</b> 시트 하나에 이슈 표(key, week, component, priority, status, 지연 Y/N), 요약 시트에 피벗과 COUNTIFS, 파워 쿼리로 매주 새 CSV 를 덧붙임. 같은 질문에 1분.</div>
+    <div class="trap"><b>자주 틀리는 함정</b> 피벗 테이블은 원본이 바뀌어도 저절로 바뀌지 않습니다. 새로 고침(또는 모두 새로 고침)을 눌러야 합니다. 보고 직전 마지막 단계로 체크리스트에 넣으세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>15,841건이 빠진 코로나19 집계</b>영국 공중보건청은 2020년 9월 25일부터 10월 2일 사이 양성 15,841건이 일일 보고에서 빠졌다고 발표했습니다. BBC 등은 검사 결과를 옛 .xls 형식으로 옮기다 시트당 행 한계(65,536 행)를 넘은 부분이 잘려 나갔다고 보도했습니다. 공식 발표는 "기술적 문제"라고만 했습니다. 교훈: 보고 파이프라인에서 행 수를 검산하는 단계가 필요합니다(레슨 6).<small class="src">출처: Public Health England, PHE statement on delayed reporting of COVID-19 cases, 2020-10-05 / The Register, 2020-10-05 (BBC 보도 인용)</small></div>
+    <div class="case"><b>범위 선택 실수가 섞인 유명 논문</b>라인하트와 로고프의 2010년 논문은 국가부채가 GDP 의 90%를 넘으면 평균 성장률이 -0.1% 라고 했습니다. 2013년 대학원생 토머스 헌던과 애시·폴린이 원본 스프레드시트를 받아 다시 계산해 보니, 평균 범위에서 몇 나라가 빠진 Excel 오류와 다른 처리 방식 문제가 있었고, 고친 값은 약 2.2% 였습니다. 교훈: 수식 범위는 눈으로 확인하고, 다른 사람이 다시 계산할 수 있게 원본을 남깁니다.<small class="src">출처: Herndon, Ash, Pollin, Does High Public Debt Consistently Stifle Economic Growth? A Critique of Reinhart and Rogoff, PERI 워킹 페이퍼 2013 (Cambridge Journal of Economics 2014)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">Excel 계산을 pandas 로 검산하기</p>
+      <p class="pm">준비물: 레슨 2에서 만든 <code>jira_issues.csv</code>, Colab 또는 PC 파이썬 · 약 15분. 아래 블록을 이어서 실행합니다.</p>
+      <ol class="steps">
+        <li>버그만 골라 ISO 주 번호 열을 붙입니다(Excel 의 ISOWEEKNUM 과 같음).<pre class="code"><code>import pandas as pd
+
+j = pd.read_csv("jira_issues.csv", parse_dates=["created"])
+bug = j[j["type"] == "Bug"].copy()
+iso = bug["created"].dt.isocalendar()
+bug["week"] = iso["week"]          # ISO 주 번호
+print(bug.shape)</code></pre><span class="out">예상 결과 (실행 결과): (150, 9)</span></li>
+        <li>COUNTIFS 와 같은 계산: FTL 이면서 우선순위 High 이상.<pre class="code"><code>hi = bug["priority"].isin(["Highest", "High"])
+print("FTL·High+", ((bug["component"] == "FTL") &amp; hi).sum())</code></pre><span class="out">예상 결과 (실행 결과): FTL·High+ 20</span></li>
+        <li>피벗 테이블: 행 = 주, 열 = 컴포넌트, 값 = 개수. 마지막 4주만 봅니다.<pre class="code"><code>pv = pd.pivot_table(bug, index="week",
+                    columns="component", values="key",
+                    aggfunc="count", fill_value=0)
+print(pv.tail(4))</code></pre><span class="out">예상 결과 (실행 결과)</span><pre class="code"><code>component  BOOT  FTL  HOST  NAND  POWER
+week
+47            1    5     0     5      0
+48            3   12     2     3      0
+49            0    6     4     2      2
+50            3   10     2     2      0</code></pre></li>
+        <li>XLOOKUP 과 같은 계산: 기준표(가상 담당 팀 표)에서 팀 이름을 붙이고, 못 찾은 행을 셉니다.<pre class="code"><code>owner = pd.DataFrame({
+    "component": ["BOOT", "FTL", "NAND", "HOST"],
+    "team": ["부트", "FTL", "미디어", "호스트"]})
+m = bug.merge(owner, on="component", how="left")
+print(m["team"].isna().sum(), "건 못 찾음")
+print(m[m["team"].isna()]["component"].unique().tolist())</code></pre><span class="out">예상 결과 (실행 결과)</span><pre class="code"><code>8 건 못 찾음
+['POWER']</code></pre></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 <code>isin(["Highest", "High"])</code> 를 <code>== "High"</code> 로 바꾸면 16 이 나옵니다. "High 이상"과 "High"는 다른 질문이라는 것을 보고서 정의에 적어 두세요.</p>
+      <p class="try"><b>바꿔 보기</b> 4단계 기준표에 POWER 줄을 더하면 못 찾은 건수가 0 이 됩니다. 기준표가 불완전하면 그만큼의 결함이 팀별 보고에서 사라집니다.</p>
+      <details><summary>결과 확인</summary><p>피벗의 47~50주는 레슨 2의 9~12주차입니다(2026-09-21 이 ISO 39주). FTL 이 48주 12건, 50주 10건으로 튀는 것이 보입니다. Excel 에서 같은 피벗을 만들었는데 숫자가 다르면, 원본 행 수(150)와 필터(type = Bug)부터 확인합니다. XLOOKUP 의 네 번째 인수에 "미등록"을 넣으면 Excel 에서도 POWER 8건이 빈칸 대신 "미등록"으로 드러납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">Excel 수식과 파워 쿼리 결과 예측하기</p>
+      <p class="pm">휴대폰 Excel 앱에서는 피벗·파워 쿼리 편집이 제한됩니다. PC 에서 <code>jira_issues.csv</code> 와 <code>test_results.csv</code> 를 열고 각각 Ctrl+T 로 표를 만든 뒤, 표 이름을 "이슈", "시험"으로 바꿔 따라 합니다.</p>
+      <pre class="code"><code>=SUMIFS(시험[tests_failed], 시험[component], "FTL",
+        시험[week], "&gt;=2026-W48")</code></pre>
+      <ol class="walk">
+        <li><code>SUMIFS(합할범위, …)</code> 첫 인수가 더할 열입니다. COUNTIFS 와 달리 맨 앞에 옵니다.</li>
+        <li><code>"&gt;=2026-W48"</code> week 가 글자이므로 글자 순서로 비교됩니다. 같은 해 안에서 "W" 뒤 두 자리가 맞춰져 있어 이번에는 통합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> FTL 의 2026-W48~W50 실패 합계는 몇일까요? 같은 조건으로 tests_run 을 더하면 실패율은?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b> (Excel 은 실행하지 않았고, 같은 계산을 pandas 로 한 값)<pre class="code"><code>실패 합계 53   (14 + 22 + 17)
+실행 합계 610  (195 + 212 + 203)
+실패율 약 8.7%</code></pre></div><p>해설: 해가 바뀌어 "2027-W01" 이 오면 글자 비교는 여전히 맞지만, "W1" 처럼 자리를 안 맞춘 표기가 섞이면 틀어집니다. 날짜 기준표(주 시작일)를 두고 날짜로 비교하는 편이 안전합니다(레슨 6).</p></details>
+      <pre class="code"><code>=XLOOKUP([@component], 담당[component], 담당[team],
+         "미등록")</code></pre>
+      <ol class="walk">
+        <li><code>[@component]</code> 같은 행의 component 값. 표 기능을 써야 이런 이름 참조가 됩니다.</li>
+        <li><code>"미등록"</code> 네 번째 인수. 못 찾으면 #N/A 대신 이 글자를 돌려줍니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 담당 표에 BOOT·FTL·NAND·HOST 만 있을 때, 이슈 표의 버그 150건 중 "미등록"은 몇 행일까요? 이 행들을 피벗에서 빼면 보고서에 무슨 일이 생길까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b> (pandas 실습 4단계와 같은 계산)<pre class="code"><code>미등록 8행, 모두 POWER</code></pre></div><p>해설: 팀별 결함 보고에서 POWER 8건이 통째로 사라집니다. 합계 행이 150 이 아니라 142 가 되므로, 피벗 총합을 원본 행 수와 맞춰 보는 습관이 이 실수를 잡습니다.</p></details>
+      <pre class="code"><code>파워 쿼리 단계 (가상 예시)
+1 원본: 폴더 \\share\jira_weekly\ 의 CSV 전부
+2 열 형식 변경: created, resolved → 날짜
+3 필터: type = Bug
+4 열 추가: week = Date.WeekOfYear([created])</code></pre>
+      <ol class="walk">
+        <li><code>폴더 원본</code> 매주 새 CSV 를 폴더에 넣기만 하면 모든 파일을 이어 붙입니다.</li>
+        <li><code>Date.WeekOfYear</code> 파워 쿼리(M 언어)의 주 번호 함수. 1월 1일이 든 주를 1주로 세어 1~54 를 돌려주며 ISO 주가 아닙니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 다음 주 새 CSV 를 폴더에 넣고 Ctrl+Alt+F5(모두 새로 고침)를 누르면 무엇이 바뀌고, 무엇을 꼭 확인해야 할까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code"><code>표 행 수 증가 → 피벗·COUNTIFS 결과 자동 갱신
+확인: 새 파일 열 이름이 지난주와 같은지, 행 수가 예상 범위인지</code></pre></div><p>해설: 파워 쿼리는 기록된 단계를 그대로 다시 실행할 뿐이라, Jira 내보내기 열 이름이 바뀌면 오류가 나거나 열이 비어 나옵니다. Date.WeekOfYear 는 ISO 주 방식이 없고, 둘째 인수(주 시작 요일)를 비우면 지역 설정에 따라 결과가 달라집니다(Microsoft Learn, 2026-12 확인). 그래서 2027-01-01 은 ISO 로 2026-W53 인데 이 함수는 1 을 돌려줍니다. ISO 주가 필요하면 시트에서 ISOWEEKNUM 열을 만들거나, 주 시작일이 적힌 날짜 기준표를 붙이는 편이 안전합니다(레슨 6).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>한 줄 한 건, 한 칸 한 값</b> 병합·색칠·합계 행은 데이터 밖으로.</p><p><b>SUMIFS 는 합할 것부터</b> COUNTIFS 는 조건부터, SUMIFS 는 더할 열을 맨 앞에.</p><p><b>V 는 FALSE, X 는 그냥</b> VLOOKUP 은 정확히 일치를 직접 써 주고, XLOOKUP 은 기본이 정확히 일치.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 김 과장의 물려받은 시트</p>
+      <p><b>가상 예시</b> 시트에 다음이 있습니다. ① A1:F1 병합 제목 ② 지연 이슈는 노란 칠 ③ 20행에 "합계" ④ 날짜 열 "2026.12.07" ⑤ 표 이름 "이슈"로 Ctrl+T 적용. 고칠 것을 모두 고르고 각각 어떻게 고칠지 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>"보고서를 망치는 Excel 습관" 목록과 하나씩 대 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>⑤ 하나만 좋은 습관입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>①②③④ 를 고칩니다. ① 제목을 표 위 별도 행이나 시트 이름으로 옮기고 병합을 풉니다. ② "지연" 열(Y/N)을 만들고 조건부 서식으로 칠합니다. ③ 합계 행을 지우고 피벗이나 요약 시트에서 합계를 냅니다. ④ 데이터 &gt; 텍스트 나누기 또는 DATE 함수로 진짜 날짜로 바꿉니다. ⑤ 표 기능은 그대로 둡니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">내기: 주별 실패율 평균 vs 합계 실패율</p>
+      <p>FTL 의 3주 실패율이 14/195, 22/212, 17/203 입니다. 동료는 "세 주 실패율을 평균 내면 된다"고 하고, 김 과장은 "실패 합계를 실행 합계로 나눠야 한다"고 합니다. 두 값을 계산하고, 보고서에는 어느 쪽을 쓸지 정하세요.</p>
+      <details><summary>힌트 1</summary><p>각 주 실패율: 14 ÷ 195, 22 ÷ 212, 17 ÷ 203.</p></details>
+      <details><summary>힌트 2</summary><p>주마다 실행 수가 다르면 두 방법의 값이 갈립니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>주별: 7.18%, 10.38%, 8.37%. 평균 = 25.93 ÷ 3 ≈ 8.64%. 합계: 53 ÷ 610 ≈ 8.69%. 이번에는 실행 수가 비슷해 차이가 작지만, 원칙은 합계끼리 나누기입니다. 실행이 10건뿐인 주가 끼면 그 주가 실행 200건인 주와 같은 무게를 받아 평균이 흔들립니다. 분모 이야기는 레슨 7에서 더 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>정돈된 표(tidy data)의 원칙으로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>한 행에 한 건, 한 열에 한 변수, 한 칸에 한 값</button>
+        <button class="opt" type="button" data-why="주마다 시트를 나누면 기간 비교를 할 때 시트를 모두 열어야 합니다. week 열을 두고 한 표에 쌓는 것이 정돈된 표입니다.">한 주에 시트 하나씩 만들어 보기 좋게 나눈다</button>
+        <button class="opt" type="button" data-why="합계 행은 피벗과 COUNTIFS 가 한 건으로 또 세게 만듭니다. 합계는 표 밖에서 계산합니다.">맨 아래에 합계 행을 넣어 검산하기 쉽게 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 위컴의 Tidy Data(2014) 원칙입니다. 한 줄 한 건, 한 칸 한 값.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>SUMIFS 의 인수 순서로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 순서는 SUMIF(조건 하나짜리)의 순서입니다. SUMIFS 는 합할 범위가 맨 앞에 옵니다.">조건범위, 조건, 합할범위</button>
+        <button class="opt" type="button" data-ok>합할범위, 조건범위1, 조건1, 조건범위2, 조건2 …</button>
+        <button class="opt" type="button" data-why="SUMIFS 는 조건 쌍만큼 인수가 늘어나는 함수이고, 조건을 하나의 글자로 합쳐 넣지 않습니다.">합할범위, 조건 전체를 묶은 문자열 하나</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. SUMIFS 는 합할 것부터. 조건이 여러 개라 맨 앞 자리를 합할 범위가 차지합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>매주 Jira 에서 받은 CSV 를 같은 순서로 정리하는 데 30분이 걸립니다. 가장 알맞은 개선은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="매크로 녹화도 가능하지만, 파일 형식이 조금만 바뀌어도 깨지기 쉽고 단계를 읽기 어렵습니다. 데이터 가져오기 단계 기록에는 파워 쿼리가 맞습니다.">지난주 시트를 복사해 값만 붙여 넣는다</button>
+        <button class="opt" type="button" data-why="정리 단계를 줄이는 것이 아니라 보는 사람만 바뀝니다. 반복 작업 시간은 그대로입니다.">정리를 다른 팀원에게 돌아가며 맡긴다</button>
+        <button class="opt" type="button" data-ok>파워 쿼리로 폴더의 CSV 를 불러오는 단계를 기록하고 매주 모두 새로 고침한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 단계를 한 번 기록하면 새 파일에 같은 정리를 반복합니다. 새로 고침 뒤 행 수와 열 이름 확인은 빼지 마세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 함정</small>Excel 찾기 함수에 대한 설명으로 <b>옳지 않은</b> 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. XLOOKUP 의 일치 방식 기본값은 정확히 일치이고, 네 번째 인수로 못 찾을 때의 값을 줄 수 있습니다.">XLOOKUP 은 기본이 정확히 일치이고 못 찾을 때 돌려줄 값을 정할 수 있다</button>
+        <button class="opt" type="button" data-ok>VLOOKUP 의 네 번째 인수를 비우면 정확히 일치로 찾는다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. VLOOKUP 은 돌려줄 열을 번호로 지정하므로 중간에 열을 끼우면 엉뚱한 열을 가리킬 수 있습니다.">VLOOKUP 은 열 번호로 지정해 중간에 열을 넣으면 결과가 틀어질 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. pandas 의 merge(how='left')는 왼쪽 표의 모든 행을 남기고 못 찾은 값을 빈칸으로 두어, XLOOKUP 과 같은 역할을 합니다.">pandas 의 left merge 로 같은 찾기 결과를 검산할 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. VLOOKUP 의 기본값은 근사 일치(TRUE)라 정렬되지 않은 표에서 틀린 값을 조용히 돌려줍니다. V 는 FALSE, X 는 그냥.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">SQLD</span></div>
+    <p>ADsP·빅데이터분석기사에서는 데이터 정제와 집계, 분석 도구 활용이 나오고, SQLD 의 GROUP BY·조인은 피벗과 XLOOKUP 을 SQL 로 옮긴 것입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>파워 쿼리 폴더 원본</b> 공식 문서에서 "폴더에서 가져오기"와 파일 결합을 찾아 내 주간 보고에 붙여 보세요.</li>
+      <li><b>조건부 서식 수식 규칙</b> 상태 열을 보고 자동으로 칠하는 규칙을 익히면 수기 색칠을 없앨 수 있습니다.</li>
+      <li><b>Power Pivot 과 데이터 모델</b> 표 여러 개를 키로 이어 피벗 하나로 보는 기능입니다. 레슨 6 합치기와 이어집니다.</li>
+      <li><b>스프레드시트 위험 연구</b> 유럽 스프레드시트 위험 관심 그룹(EuSpRIG)의 사례 모음에서 실제 사고 유형을 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>Excel 에서 표를 정돈하고 집계하는 법을 익혔습니다. 다음 레슨에서는 그 표의 원재료를 Jira 에서 JQL 로 정확히 뽑아 내고, 상태 변경 이력으로 리드 타임을 잽니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

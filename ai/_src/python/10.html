@@ -1,0 +1,150 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>성능·재현성·품질</h2>
+  <p class="hook">같은 코드, 같은 데이터인데 어제와 오늘 결과가 다릅니다. 코드는 그대로이니 바뀐 것은 환경, 시드(난수의 출발값), 실행 순서 중 하나입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>모델이 한 번 돌아가는 것과 <b>믿고 쓸 수 있는 것</b>은 다릅니다. 데이터가 커지면 메모리가 터지고, 어제 나온 점수가 오늘 안 나오고, 동료의 컴퓨터에서는 돌아가지 않습니다. 실무에서는 이런 문제를 푸는 데 시간의 대부분이 듭니다.</p><p>이 레슨은 <b>빠르게(성능), 같은 결과로(재현성), 깨지지 않게(품질)</b> 만드는 도구를 모두 다룹니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>연구실의 <b>실험 노트</b>를 떠올리세요. 어떤 재료(데이터), 어떤 기구(환경), 어떤 순서(코드), 어떤 조건(시드)으로 했는지 적어 두어야 다른 사람이 같은 결과를 얻습니다. 프로파일링(코드가 어디서 시간을 쓰는지 재는 일)은 실험이 느린 이유를 시간 기록으로 찾는 일이고, 테스트는 기구가 고장 나지 않았는지 확인하는 점검표입니다. 한계: 화학 실험과 달리 GPU 계산은 같은 조건에서도 미세하게 다른 값이 나오기도 합니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key"><li><span class="term">성능은 재고 고친다</span>: 느린 곳을 추측하지 말고 <b>프로파일링(profiling)</b> 으로 측정합니다. 메모리는 제너레이터(generator, 값을 하나씩 만들어 주는 함수)로 하나씩 흘리고, dtype(자료형)을 줄이고, 파일은 청크(chunk, 조각)로 나눠 읽습니다. 큰 계산은 GIL(한 번에 한 스레드만 실행하게 하는 잠금) 때문에 스레드가 아닌 프로세스로 나눕니다.</li><li><span class="term">재현성(reproducibility)</span>: 같은 코드·데이터·환경이면 같은 결과가 나와야 합니다. 시드 고정, 버전 고정(<code>requirements.txt</code>, 잠금 파일), 실행 순서 고정이 세 기둥입니다.</li><li><span class="term">품질 도구</span>: <b>타입 힌트</b>(type hint)는 읽는 사람과 도구에게 자료형을 알려 줍니다. <b>pytest</b> 는 함수가 기대대로 동작하는지 자동으로 검사합니다. 노트북은 탐색에는 좋지만 숨은 상태(눈에 안 보이는 이전 실행 결과)라는 함정이 있습니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 라면 맛이 매번 다르면 곤란하니 레시피에 "물 550mL, 4분 30초, 이 브랜드의 이 제품" 이라고 적어 둡니다. 물 양이 시드, 제품 버전이 라이브러리 버전, 냄비가 실행 환경입니다. 이 가운데 하나라도 바뀌면 맛(결과)이 달라질 수 있습니다.</p><p>또 라면 1000개를 상자째 한꺼번에 옮기면 힘들지만, 컨베이어 벨트로 하나씩 흘려 보내면 한 번에 하나만 들면 됩니다. 이것이 제너레이터입니다. 이것이 곧 <b>재현성(레시피 고정)과 메모리 절약(하나씩 흘리기)</b> 입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain"><li><b>2001년 · IPython</b>페르난도 페레스가 대화형으로 코드를 실행하는 IPython 을 만들었습니다. <em>그런데</em> 결과를 바로 보는 즐거움은 있었지만, 셀(코드 한 칸) 실행 순서가 바뀌면 결과도 바뀌는 위험이 생겼습니다.</li><li><b>2014년 · Jupyter</b>IPython 노트북이 여러 언어를 지원하는 Jupyter 로 독립했고 데이터 과학의 표준 작업 공간이 되었습니다. <em>그런데</em> 노트북은 환경과 실행 순서에 따라 결과가 달라져 재현이 어려웠습니다.</li><li><b>2015년 · 타입 힌트와 2023년 · GIL 선택제</b>PEP 484 로 타입 힌트가 3.5 에 들어왔습니다. PEP 703 은 2023년 GIL 없는 빌드를 선택 사항으로 받아들였습니다(3.13 에서 실험 도입). <em>그런데</em> 속도, 재현성, 품질의 도구를 갖췄습니다. 이제 알고리즘(algo.html)과 머신러닝(ml.html)으로 나아갑니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">프로파일링과 측정</div>
+    <pre class="code"><code>import timeit
+a = list(range(10**6)); s = set(a)
+t1 = timeit.timeit(lambda: 999999 in a, number=10)
+t2 = timeit.timeit(lambda: 999999 in s, number=10)
+print(t1 &gt; t2)
+# True   (리스트 O(n) 탐색 vs 집합 평균 O(1))
+# 전체 스크립트: python -m cProfile -s cumtime run.py</code></pre><ul class="plain"><li><b>측정 도구</b>: <code>timeit</code>(작은 코드를 반복해 잰 시간), <code>cProfile</code>(함수별 누적 시간), 줄 단위 프로파일러(<code>line_profiler</code>)가 있고, 메모리는 <code>memory_profiler</code>·<code>tracemalloc</code> 으로 잽니다.</li><li><b>원칙</b>: ① 먼저 정확하게 만들고 ② 측정하고 ③ 가장 느린 곳만 고칩니다. 느리다는 느낌은 자주 틀립니다.</li><li><b>흔한 해법</b>: 반복문은 NumPy 벡터화로, 리스트 탐색은 set/dict 로 바꿉니다. 같은 계산의 반복은 캐싱(계산 결과를 저장해 재사용, <code>functools.lru_cache</code>)으로 줄입니다.</li></ul><div class="trap"><b>자주 틀리는 함정</b><b>시간복잡도(데이터가 늘 때 시간이 느는 정도)가 같아도</b> 실제 걸리는 시간은 상수 배만큼 차이 날 수 있습니다. 또 입력이 작으면 복잡한 최적화가 오히려 느립니다. "작은 데이터에서 빠르게 하려고 set 으로 바꿨더니 변환 비용이 더 컸다"가 전형적인 실수입니다. 측정이 답입니다.</div>
+  </div>
+  <div class="blk"><div class="lab">제너레이터, 메모리, 청크</div>
+    <pre class="code"><code>def squares(n):
+    for i in range(n):
+        yield i * i          # 값을 하나 내보내고 멈춤
+g = squares(3)
+print(next(g), next(g), list(g))
+# 0 1 [4]
+print(sum(i * i for i in range(10**6)))
+# 333332833333500000   (리스트를 만들지 않음)</code></pre><ul class="plain"><li><b>이터레이터(iterator)</b>: <code>__iter__</code> 와 <code>__next__</code> 를 가진 객체로, 값을 차례로 하나씩 꺼내 줍니다. <code>for</code> 문이 쓰는 약속(규약)입니다. 다 쓰면 <code>StopIteration</code> 이 납니다.</li><li><b>제너레이터</b>: <code>yield</code> 가 든 함수 또는 <code>(식 for ...)</code> 입니다. 값을 필요할 때 하나씩 만들어 메모리를 거의 쓰지 않습니다. 한 번 다 쓰면 다시 쓸 수 없습니다.</li><li><b>DataLoader 와의 관계</b>: 큰 데이터셋도 한꺼번에 올리지 않고 배치 단위로 흘려보냅니다.</li></ul><pre class="code"><code>a = np.arange(1_000_000, dtype=np.int64)
+print(a.nbytes, a.astype(np.int32).nbytes)
+# 8000000 4000000
+total = 0
+for chunk in pd.read_csv("big.csv", chunksize=100_000):
+    total += chunk["amount"].sum()</code></pre><p><b>메모리 줄이기</b>: 값 범위가 작으면 dtype 을 줄입니다(int64 → int32/int16, float64 → float32). 같은 문자열이 자주 반복되는 Pandas 열은 <code>category</code> 형이 효과적입니다. 파일은 <code>chunksize</code> 로 나눠 읽고, 필요한 열만 <code>usecols</code> 로 읽습니다. 작은 자료형으로 줄이기(다운캐스트) 전에 값 범위를 확인하세요. int16 은 32767 을 넘으면 넘칩니다.</p>
+  </div>
+  <div class="blk"><div class="lab">GIL, 병렬화, 시드</div>
+    <div class="tbl"><table><tr><th>작업 종류</th><th>병목</th><th>알맞은 방법</th></tr><tr><td>I/O 바운드(입출력 위주)</td><td>네트워크·디스크 대기</td><td>스레드(threading), 비동기(asyncio)</td></tr><tr><td>CPU 바운드(계산 위주)</td><td>계산 자체</td><td>멀티프로세싱(multiprocessing), NumPy 벡터화, GPU</td></tr></table></div><ul class="plain"><li><b>GIL(Global Interpreter Lock)</b>: 표준 CPython 은 한 시점에 한 스레드(프로그램 안의 작업 흐름)만 파이썬 바이트코드(번역된 실행 코드)를 실행합니다. 그래서 순수 파이썬 계산은 스레드를 늘려도 빨라지지 않습니다.</li><li><b>멀티프로세싱</b>: 프로세스(따로 실행되는 프로그램)마다 GIL 이 따로 있어 CPU 작업이 병렬로 돕니다. 대신 프로세스끼리 데이터를 주고받는 비용이 듭니다.</li><li><b>비동기(asyncio)</b>: 한 스레드에서 기다리는 동안 다른 일을 처리합니다. 웹 요청이 많은 작업에 알맞습니다.</li><li><b>예외</b>: NumPy 같은 확장 모듈은 계산 중 GIL 을 풀어 주는 경우가 많습니다. GIL 이 없는 빌드(free-threaded)는 파이썬 3.13 에서 실험적으로 도입되었습니다(PEP 703). 3.14 에서 공식 지원이 되었지만 기본값이 아닌 선택 사항이고, 3.15(2026-10 출시)에서도 기본값으로 바꾸는 결정은 나오지 않았습니다(PEP 779, 2026-12 기준). 초보자는 평소 받던 일반 빌드를 그대로 쓰면 됩니다. 쓰는 버전의 상태는 파이썬 공식 문서에서 확인하세요.</li></ul><pre class="code"><code>import random, numpy as np, torch
+def seed_all(s=42):
+    random.seed(s)
+    np.random.seed(s)
+    torch.manual_seed(s)
+    # GPU 사용 시 torch.cuda.manual_seed_all(s) 도</code></pre><div class="trap"><b>자주 틀리는 함정</b><code>random.seed(0)</code> 만 부르고 NumPy 난수를 쓰면 <b>재현되지 않습니다</b>. 라이브러리마다 난수 생성기가 따로입니다. NumPy 안에서도 <code>np.random.seed(s)</code> 는 <code>np.random.rand()</code> 같은 옛 함수에만 듣고, 레슨 4 의 <code>np.random.default_rng()</code> 로 만든 생성기에는 듣지 않습니다. 생성기에는 <code>default_rng(s)</code> 처럼 시드를 직접 주세요. 또 시드를 맞춰도 GPU 의 일부 연산은 병렬 실행 순서 때문에 결과가 미세하게 달라질 수 있습니다(비결정성). 엄격한 재현이 필요하면 PyTorch 의 결정적 알고리즘 옵션을 켜면 되지만 속도가 느려질 수 있습니다.</div>
+  </div>
+  <div class="blk"><div class="lab">타입 힌트, pytest, 환경, 노트북</div>
+    <pre class="code"><code>def mean(xs: list[float]) -&gt; float:
+    return sum(xs) / len(xs)
+
+# test_stats.py  -&gt;  터미널에서 pytest
+import pytest
+def test_mean():
+    assert mean([1.0, 2.0, 3.0]) == 2.0
+def test_empty():
+    with pytest.raises(ZeroDivisionError):
+        mean([])</code></pre><ul class="plain"><li><b>타입 힌트</b>: <code>def f(x: int) -> str</code> 처럼 씁니다. 파이썬은 실행 중에 검사하지 않고(<code>mean([1, 2])</code> 도 그냥 1.5 를 돌려줍니다), <code>mypy</code> 같은 도구와 편집기가 미리 점검합니다.</li><li><b>pytest</b>: <code>test_</code> 로 시작하는 함수의 <code>assert</code>(참이어야 하는 조건)를 검사합니다. 실수 비교는 <code>pytest.approx</code> 를 씁니다. 전처리 함수처럼 입력이 같으면 결과도 같은 함수부터 시험하세요.</li><li><b>환경 고정</b>: <code>pip freeze &gt; requirements.txt</code> 로 정확한 버전(<code>numpy==2.x.y</code>)을 적습니다. 의존성(함께 필요한 다른 라이브러리)까지 잠그려면 잠금 파일(uv 의 <code>uv.lock</code>, poetry, pip-tools 등. uv 사용법은 레슨 3)이나 Docker 이미지(실행 환경을 통째로 담은 꾸러미)를 씁니다.</li></ul><div class="tbl"><table><tr><th>노트북의 함정</th><th>대응</th></tr><tr><td>셀을 순서 없이 실행해 숨은 상태가 쌓임</td><td>커널 재시작 후 처음부터 모두 실행(Restart and Run All)</td></tr><tr><td>환경·버전 기록이 없음</td><td>첫 셀이나 별도 파일에 버전 고정</td></tr><tr><td>출력·비밀키가 파일에 들어감</td><td>깃에 올리기 전 출력 제거, 키는 환경변수</td></tr><tr><td>재사용 가능한 코드가 셀에 갇힘</td><td>함수는 .py 모듈로 빼서 테스트</td></tr></table></div>
+  </div>
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Jupyter 노트북 재현성 연구 (2019)</b>피멘텔 등은 GitHub 의 Jupyter 노트북 약 140만 개를 분석했습니다. 오류 없이 다시 실행되는지, 같은 결과가 나오는지 조사했고, 상당수가 재현에 실패한다고 보고했습니다. 환경 정보 누락과 실행 순서 의존이 주요 원인이었고, 이를 줄이는 모범 사례를 제안했습니다. 교훈: 노트북은 처음부터 다시 실행해 보고 환경을 함께 기록해야 합니다.<small class="src">출처: Pimentel, Murta, Braganholo, Freire, A Large-scale Study about Quality and Reproducibility of Jupyter Notebooks, MSR 2019</small></div>
+  </div>
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice"><p class="pt">측정하고 시드 고정하고 테스트하기</p><p class="pm">준비물: 파이썬 + NumPy · 약 10분</p><ol class="steps"><li>리스트와 집합의 포함 검사 시간을 재 봅니다.<pre class="code"><code>import timeit
+a = list(range(10**6)); s = set(a)
+t1 = timeit.timeit(lambda: 999999 in a, number=20)
+t2 = timeit.timeit(lambda: 999999 in s, number=20)
+print(t1 &gt; t2 * 100)</code></pre><span class="out">예상 결과: True</span></li><li>리스트와 제너레이터의 메모리를 비교합니다.<pre class="code"><code>import sys
+lst = [i * i for i in range(10**6)]
+gen = (i * i for i in range(10**6))
+print(sys.getsizeof(lst) &gt; 1000 * sys.getsizeof(gen))
+print(sum(lst) == sum(i * i for i in range(10**6)))</code></pre><span class="out">예상 결과: True<br>True</span></li><li>시드를 고정하면 같은 난수가 나옵니다.<pre class="code"><code>import numpy as np
+def draw(seed):
+    g = np.random.default_rng(seed)
+    return g.random(3).round(3).tolist()
+print(draw(42), draw(42) == draw(42), draw(1) == draw(42))</code></pre><span class="out">예상 결과: [0.774, 0.439, 0.859] True False</span></li><li>간단한 테스트 함수를 직접 실행합니다(pytest 가 하는 일의 축소판).<pre class="code"><code>def mean(xs: list[float]) -&gt; float:
+    return sum(xs) / len(xs)
+def test_mean():
+    assert mean([1.0, 2.0, 3.0]) == 2.0
+def test_empty():
+    try:
+        mean([])
+    except ZeroDivisionError:
+        return
+    raise AssertionError("예외가 나야 함")
+test_mean(); test_empty()
+print("통과")</code></pre><span class="out">예상 결과: 통과</span></li></ol><p class="try"><b>바꿔 보기</b> <code>draw(42)</code> 를 <code>draw(43)</code> 과 비교해 보세요. 값이 같은가요? <code>mean([2, 4])</code> 의 기대값 3.0 을 확인하는 테스트도 추가해 보세요.</p><details><summary>결과 확인</summary><p>시간 비교, 메모리 비교, 시드 재현성 세 가지가 모두 True 로 확인됩니다. 시드가 다르면 난수 3개가 다른 값이 됩니다. 테스트 함수 두 개가 모두 예외 없이 끝나 "통과"가 찍힙니다. 시간과 메모리 크기의 정확한 수치는 컴퓨터마다 다르므로 비교 결과(True)만 확인합니다.</p></details></div>
+  </div>
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>측정 먼저, 최적화 나중</b> 느린 곳을 추측하지 말고 프로파일러(cProfile)로 잰 뒤에 고칩니다.</p><p><b>시드는 세 곳</b> random, numpy, torch. 세 라이브러리의 시드를 각각 고정해야 합니다. 그래도 GPU 연산은 비결정적일 수 있습니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">느린 포함 검사 고치기</p>
+      <p>10만 개 상품 번호 리스트 <code>ids</code> 가 있고, 새로 들어온 10만 건 주문마다 <code>order in ids</code> 로 존재 여부를 검사합니다. (1) 최악의 비교 횟수는? (2) 어떻게 고치고, 이때 검사 횟수는 대략 몇 번으로 줄어드나요? (3) 고친 뒤에 확인할 것은?</p>
+      <details><summary>힌트 1</summary><p>리스트의 <code>in</code> 은 O(n) 이었습니다. 주문이 10만 건이면 이것을 10만 번 반복합니다.</p></details>
+      <details><summary>힌트 2</summary><p>set 의 <code>in</code> 은 평균 O(1) 입니다. 변환은 한 번만 합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 최악 10만 × 10만 = <b>10¹⁰ 번</b> 비교(평균은 약 절반). (2) <code>id_set = set(ids)</code> 로 한 번 변환(10만 번 연산)하고 <code>order in id_set</code> 으로 검사하면 주문당 평균 1번이라 합쳐 약 <b>10만 번</b>, 즉 10만 배 줄어듭니다(해시 비용 상수 무시). (3) 결과가 같은지, <code>timeit</code> 로 실제로 빨라졌는지, set 변환의 메모리 증가가 허용되는지 확인합니다. 단, <code>ids</code> 가 바뀌면 set 도 함께 갱신해야 합니다.</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>값을 하나씩 만들어 내보내 메모리를 아끼는 함수를 만들 때 쓰는 키워드는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="return 은 값을 한 번 돌려주고 함수를 끝냅니다. 값을 여러 번 나눠 내보내며 상태를 유지하려면 yield 를 써야 합니다."><code>return</code></button>
+        <button class="opt" type="button" data-why="lambda 는 이름 없는 한 줄 함수를 만드는 키워드입니다. 값을 하나씩 흘려 내보내는 기능과는 관계가 없습니다."><code>lambda</code></button>
+        <button class="opt" type="button" data-ok><code>yield</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>yield 가 있으면 제너레이터가 됩니다. return 은 끝, yield 는 잠깐 멈춤으로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>웹 API 를 100번 호출하며 대부분 응답을 기다리는 작업에 가장 알맞은 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>스레드나 asyncio 로 기다리는 동안 다른 요청을 처리한다</button>
+        <button class="opt" type="button" data-why="멀티프로세싱은 CPU 계산이 병목일 때 효과가 큽니다. 응답을 기다리는 I/O 작업에는 프로세스 생성 비용이 오히려 부담입니다.">멀티프로세싱으로 CPU 코어를 모두 쓴다</button>
+        <button class="opt" type="button" data-why="정확히 동작은 하지만 응답을 기다리는 시간이 그대로 쌓여 가장 느립니다. 대기 시간은 겹쳐서 처리할 수 있습니다.">for 문으로 한 번에 하나씩 순서대로 호출한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>I/O 바운드는 스레드·asyncio, CPU 바운드는 멀티프로세싱·벡터화. 기다림이면 겹치고, 계산이면 나눈다고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small><code>random.seed(0)</code> 만 호출한 뒤 <code>np.random.rand()</code> 를 쓰는 코드를 두 번 실행했습니다. 결과는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="random 모듈의 시드는 NumPy 난수 생성기에 영향을 주지 않습니다. 둘은 별개의 생성기입니다.">두 번 모두 같은 값이 나온다</button>
+        <button class="opt" type="button" data-ok>실행할 때마다 다른 값이 나올 수 있다</button>
+        <button class="opt" type="button" data-why="오류가 나지 않습니다. 시드는 몇 번을 불러도 되고, 문제는 NumPy 쪽 시드를 따로 맞추지 않은 것입니다."><code>seed</code> 를 두 번 불러야 해서 오류가 난다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>라이브러리마다 난수 생성기가 따로입니다. random, numpy, torch 세 곳의 시드를 각각 고정하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>파이썬 코드의 품질·재현성에 대한 설명으로 <b>옳지 않은 것</b>은? (AICE 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>타입 힌트를 지정하면 파이썬이 실행 중에 자동으로 형을 검사해 잘못된 형이면 오류를 낸다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 정확한 버전을 적어 두면 다른 사람과 같은 라이브러리를 설치할 수 있습니다. 정답 후보가 아닙니다."><code>requirements.txt</code> 에 버전을 고정하면 같은 환경을 다시 만들기 쉽다</button>
+        <button class="opt" type="button" data-why="이 보기도 옳은 설명입니다. assert 문으로 기대 결과를 검사합니다. 옳지 않은 보기가 아닙니다."><code>pytest</code> 는 <code>test_</code> 로 시작하는 함수를 찾아 자동으로 실행한다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 순서 없이 실행하면 눈에 보이는 코드와 결과가 어긋날 수 있습니다. 정답이 아닙니다.">노트북은 셀 실행 순서에 따라 숨은 상태가 생겨 재현이 어려울 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>타입 힌트는 실행 시 강제되지 않는 <b>힌트</b>일 뿐이고, mypy 같은 도구가 미리 검사합니다. 힌트는 안내판, 검사는 도구라고 기억하세요.</p></div>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AICE</span><span class="chip">정보처리기사</span><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">Databricks ML</span></div>
+    <p>정보처리기사와 AICE 는 코드 품질·테스트·환경 개념을, AWS ML Engineer·Google ML Engineer·Databricks ML 은 환경 고정, 재현 가능한 파이프라인, 대용량 처리와 성능을 시나리오로 묻습니다.</p>
+  </div>
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more"><li><b>Docker</b> 환경 전체를 이미지로 포장해 어디서나 똑같이 실행합니다. mlops.html 레슨 6 과 이어집니다.</li><li><b>Ray 와 Dask</b> 여러 코어(계산 장치)나 여러 서버로 계산을 나누는 파이썬 도구입니다.</li><li><b>Parquet 형식</b> 열 단위로 압축해 저장하는 형식입니다. CSV 보다 읽기 속도와 메모리 면에서 유리한 경우가 많습니다.</li><li><b>CI</b> 코드를 올릴 때마다 pytest 를 자동으로 실행하는 지속적 통합(Continuous Integration)입니다. mlops.html 레슨 5 와 이어집니다.</li><li><b>실험 추적</b> MLflow 같은 도구로 시드·파라미터(설정값)·결과를 기록합니다.</li></ul>
+  </div>
+  <div class="blk"><div class="link"><b>연결 고리</b><span>파이썬 기초에서 NumPy, Pandas, SQL, PyTorch, 재현성까지 한 줄기를 마쳤습니다. 이제 속도와 복잡도를 수학적으로 다루는 <a href="algo.html#l1">algo.html</a>, 모델을 만드는 <a href="ml.html#l1">ml.html</a> 로 넘어가세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

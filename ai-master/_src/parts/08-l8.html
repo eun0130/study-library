@@ -1,0 +1,172 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실전</span><span class="lnum">레슨 8 / 18</span></div>
+  <h2>에이전트 병렬 활용</h2>
+  <p class="hook">일꾼을 3명에서 6명으로 늘렸는데 일이 더 느려졌다면 무슨 일이 벌어진 걸까요? 에이전트 세계에서는 흔한 일입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>에이전트 한 명이 6가지 일을 차례로 하면 시간이 6배 걸리고, 대화창(컨텍스트 창)도 일 하나하나가 쌓여 금방 가득 찹니다. 서로 상관없는 일을 <b>여러 에이전트에게 동시에</b> 나눠 주면 시간이 줄고, 각자 자기 일만 기억하니 머리도 덜 복잡합니다. 그러나 나누는 데도 비용이 듭니다. 이 레슨은 "언제 나누고 언제 나누지 말아야 하는지"를 배웁니다. 2026년 11월 기준입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>김밥집 주방입니다. 재료 손질, 김밥 말기, 포장을 한 사람이 하면 느립니다. 세 명이 나누면 빨라집니다. 대신 <b>주방장(오케스트레이터)</b>이 "누가 뭘 할지" 정하고 만든 걸 모아 확인해야 합니다. 또 한 도마에 세 명이 동시에 칼질하면 부딪칩니다. 그래서 각자 도마를 따로 줍니다. 에이전트에서 그 "각자의 도마"가 뒤에 나올 git worktree 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">오케스트레이터-워커 패턴</span>: 지휘자(오케스트레이터, orchestrator) 에이전트가 일을 쪼개 워커(worker, 일꾼) 에이전트들에게 나눠 주고 결과를 모읍니다. 일을 나눠 보내는 것이 <span class="term">팬아웃(fan-out)</span>, 결과를 하나로 모으는 것이 <span class="term">팬인(fan-in)</span>입니다.</li>
+      <li><span class="term">파이프라인(pipeline)</span>: 앞 단계의 결과가 다음 단계의 입력이 되는 일렬 구조입니다(조사 → 초안 → 검토). 앞 결과가 필요하니 병렬로 할 수 없고, <b>서로 독립인 일만</b> 병렬로 합니다.</li>
+      <li><span class="term">역할 분담</span>: 설계와 판단은 상위(강한) 모델, 정해진 단순 작업은 하위(가볍고 싼) 모델이 맡습니다. 마지막에는 만든 쪽이 아닌 <span class="term">검증 에이전트</span>가 일부러 흠을 찾습니다(적대적 리뷰).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 영어 기사 6편을 요약해야 합니다. 한 편에 0.5초(가상의 시간) 걸리는 일꾼이 있습니다.</p>
+      <p>한 명이 차례로: 6편 x 0.5초 = <b>3초</b>. 일꾼 3명이 동시에: 3편씩 두 번 = 2번 x 0.5초 = <b>1초</b>. 6편이 서로 독립이라 가능합니다.</p>
+      <p>이것이 곧 <b>팬아웃과 팬인</b>입니다. 6편을 나눠 주고(팬아웃) 요약 6개를 한 곳에 모읍니다(팬인).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>한 AI가 모든 일을</b>한 대화에서 조사·작성·검토를 다 했습니다. <em>그런데</em> 길어지면 앞 내용을 잊고 컨텍스트 창이 가득 찼습니다.</li>
+      <li><b>서브에이전트로 분리</b>일마다 깨끗한 대화창을 가진 일꾼을 따로 불렀습니다(레슨 7). <em>그런데</em> 일꾼을 순서대로만 부르면 여전히 느렸습니다.</li>
+      <li><b>병렬 실행</b>독립적인 일을 동시에 시켰습니다. <em>그런데</em> 같은 파일을 동시에 고치면 서로 덮어썼습니다.</li>
+      <li><b>작업 공간 분리</b>git worktree 로 각 일꾼에게 별도 폴더를 주었습니다. <em>그런데</em> 일꾼이 만든 결과가 믿을 만한지 누가 확인할까요?</li>
+      <li><b>검증 에이전트</b>만든 쪽과 다른 에이전트가 따져 보게 했습니다. 다음 레슨에서는 이런 AI 도구로 논문과 특허를 다룰 때의 규칙과 위험으로 넘어갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">패턴 비교와 역할 분담</div>
+    <div class="tbl"><table>
+      <tr><th>패턴</th><th>모양</th><th>쓰는 때</th></tr>
+      <tr><td class="id">팬아웃/팬인</td><td>하나 → 여럿 → 하나</td><td>독립된 조사·번역·요약 여러 건</td></tr>
+      <tr><td class="id">파이프라인</td><td>A → B → C</td><td>앞 결과가 뒤에 필요한 일</td></tr>
+      <tr><td class="id">오케스트레이터-워커</td><td>지휘자가 분배·취합</td><td>일을 쪼개는 판단이 필요한 큰 일</td></tr>
+      <tr><td class="id">검증 에이전트</td><td>만든 쪽 ≠ 검토 쪽</td><td>중요한 결과, 오류 비용이 큰 일</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>상위 모델이 할 일</b>: 요구사항 정리, 설계, 시험 기준 정하기, 최종 리뷰.</li>
+      <li><b>하위 모델이 할 일</b>: 설계가 끝난 단순 구현, 시험 작성·실행. 돌아온 결과는 그대로 믿지 않고 상위 쪽이 리뷰합니다.</li>
+      <li>Claude Code 서브에이전트 파일에서는 <code>model: haiku</code> 처럼 일꾼마다 모델을 지정합니다(레슨 7).</li>
+    </ul>
+    <p><b>오케스트레이터 지시 템플릿</b>(워커에게 줄 위임 프롬프트)</p>
+<pre class="code">목표: ___ (한 문장)
+대상 파일/자료: ___
+설계 명세: ___ (이미 정해진 규칙·형식)
+금지 사항: ___ (대상 밖 파일 수정 금지, 삭제 금지)
+보고 형식: 3줄 이내, 확인하지 못한 것은 "확인 필요"로 표시</pre>
+  </div>
+
+  <div class="blk"><div class="lab">충돌 없이 병렬 코딩: git worktree</div>
+    <p><b>git worktree</b>는 한 저장소(repository)에서 폴더를 여러 개 꺼내 각각 다른 브랜치(작업 가지)로 쓰는 기능입니다. 일꾼마다 폴더가 달라서 같은 파일을 동시에 고쳐도 서로 덮어쓰지 않습니다. 실제로 실행해 본 결과입니다.</p>
+<pre class="code">git worktree add ../work-a -b task-a
+git worktree add ../work-b -b task-b
+git worktree list</pre>
+    <ul class="plain">
+      <li>출력에는 메인 폴더(main)와 work-a(task-a), work-b(task-b) 세 줄이 나옵니다.</li>
+      <li>Claude Code 서브에이전트는 프론트매터에 <code>isolation: worktree</code> 를 쓰면 임시 worktree 에서 일합니다. 변경이 없으면 자동으로 치워질 수 있습니다(공식 문서, 2026-11 확인).</li>
+      <li>작업이 끝나면 각 브랜치를 합칩니다(merge). 같은 줄을 건드렸다면 이때 충돌을 사람이 해결합니다. 병렬은 충돌을 없애는 게 아니라 <b>합치는 시점으로 미루는</b> 것입니다.</li>
+    </ul>
+    <div class="note"><b>언제 병렬이 손해일까</b> 1) 일이 서로 의존할 때(앞 결과가 필요). 2) 일이 너무 작아서 설명하는 비용이 일하는 비용보다 클 때. 3) 같은 파일·같은 자원을 동시에 건드릴 때. 4) 합치고 검증하는 사람의 시간이 병목일 때. 병렬을 쓰면 토큰 비용도 늘어납니다.</div>
+    <div class="note"><b>맡길 때 새는 것</b> 워커는 지휘자의 대화를 보지 못하고 위임 프롬프트만 읽습니다. 지휘자도 워커가 한 일을 다 보지 못하고 돌아온 요약만 봅니다. 두 번의 전달에서 세부가 빠집니다. 그래서 위임 프롬프트에는 이미 확인한 것과 하지 말 것을 적고, 돌아온 요약은 자신 있는 말투여도 핵심 한두 가지를 직접 열어 확인합니다. 또 워커에게 내 추측을 정답처럼 건네면 그 추측을 확인해 주는 답이 돌아오기 쉬우니, 검증을 맡길 때는 결론이 아니라 자료를 줍니다. 평가·예산 통제 같은 운영 심화는 <a href="https://claude.ai/artifact/RwJ8BK7VhTHRd5Xcv6mn9a">AI 완전 정복 학습서</a>의 「에이전트 공학 완전 정복」 레슨 10에 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Anthropic 의 멀티에이전트 리서치 시스템</b>Anthropic 은 지휘자 에이전트가 하위 에이전트 여럿을 병렬로 띄워 조사하는 시스템을 만들었습니다. 지휘자를 Claude Opus 4, 하위 에이전트를 Claude Sonnet 4 로 한 구성이 내부 조사 평가에서 Opus 4 단독보다 90.2% 더 좋았다고 합니다. 대신 비용이 큽니다. 자체 데이터에서 에이전트는 챗봇 대화의 약 4배, 멀티에이전트는 약 15배의 토큰을 썼습니다. 그래서 일의 가치가 충분히 높을 때만 경제성이 있다고 설명합니다. 성능 차이의 80%는 토큰 사용량으로 설명된다고도 밝혔습니다.<small class="src">출처: Anthropic Engineering, "How we built our multi-agent research system", 2025년 6월 (anthropic.com/engineering/multi-agent-research-system). 수치는 Anthropic 내부 평가 기준</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">가짜 작업을 병렬로 돌려 시간 비교하기</p>
+      <p class="pm">준비물: Python 3 (표준 라이브러리만 사용) · 약 10분</p>
+      <ol class="steps">
+        <li>아래 코드를 <code>par.py</code> 로 저장해 실행합니다. 작업 하나는 0.5초 잠자기(<code>sleep</code>)로 흉내 냅니다.
+<pre class="code">import time
+from concurrent.futures import ThreadPoolExecutor
+
+def worker(name):
+    time.sleep(0.5)          # 가짜 작업: 0.5초 걸리는 일
+    return f"{name} 완료"
+
+tasks = ["자료조사", "표 정리", "초안 쓰기", "번역", "요약", "검토"]
+
+t0 = time.perf_counter()
+serial = [worker(t) for t in tasks]
+t_serial = time.perf_counter() - t0
+
+t0 = time.perf_counter()
+with ThreadPoolExecutor(max_workers=3) as pool:
+    parallel = list(pool.map(worker, tasks))   # 팬아웃 후 순서대로 모으기(팬인)
+t_par = time.perf_counter() - t0
+
+print("순차:", round(t_serial, 1), "초")
+print("병렬(작업자 3명):", round(t_par, 1), "초")
+print("결과 같음:", serial == parallel)
+print(parallel)</pre>
+          <span class="out">예상 결과: 순차: 3.0 초 / 병렬(작업자 3명): 1.0 초 / 결과 같음: True / ['자료조사 완료', '표 정리 완료', '초안 쓰기 완료', '번역 완료', '요약 완료', '검토 완료'] (시간은 컴퓨터에 따라 0.1초 정도 다를 수 있음)</span></li>
+        <li>결과 목록의 순서를 봅니다.<span class="out">관찰할 점: 병렬로 돌렸는데도 결과는 원래 순서입니다. 모으는 쪽(팬인)이 순서를 지켜 주기 때문입니다</span></li>
+        <li>실제 에이전트에서는 sleep 대신 "모델이 답할 때까지 기다리는 시간"이 들어갑니다. 기다리는 일이 많을수록 병렬이 유리합니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>max_workers=6</code> 으로 바꾸면 약 0.5초가 됩니다. 이번엔 <code>max_workers=1</code> 로 바꿔 보세요. 순차와 같은 3.0초 근처가 됩니다.</p>
+      <p class="try"><b>바꿔 보기</b> tasks 를 "작업 1개"로 줄이면 병렬의 이득이 사라집니다. 나눌 일이 없으면 일꾼을 늘려도 소용없습니다.</p>
+      <details><summary>결과 확인</summary><p>독립적인 6개 작업은 3명이 나누면 시간이 대략 6/3 = 2번 분량으로 줄어듭니다. 이 코드는 실제로 실행해 위 출력을 확인했습니다(Python 3.14, 시간은 반올림). 다만 실제 에이전트는 호출마다 토큰 비용이 들기 때문에, 시간은 줄어도 비용은 오히려 늘 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>나누고(팬아웃) 모으고(팬인) 따진다(검증)</b> 병렬 작업의 3박자입니다.</p><p><b>독립이면 병렬, 의존이면 줄 세우기</b> 앞 결과가 필요하면 파이프라인으로 처리합니다.</p><p><b>도마는 각자</b> 같은 파일을 만지는 일꾼에게는 worktree 로 별도 도마를 줍니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1 (범인 찾기)</div>
+    <div class="mission">
+      <p class="mt">누가 파일을 망가뜨렸나</p>
+      <p>일꾼 A, B, C 에게 같은 폴더에서 동시에 일을 시켰는데, 마지막에 <code>report.md</code> 에 A 의 내용이 사라졌습니다. 로그는 다음과 같습니다. 원인은 무엇이고 어떻게 막겠습니까?</p>
+<pre class="code">10:00 A report.md 를 읽음
+10:00 B report.md 를 읽음
+10:02 A report.md 에 결과 저장
+10:03 B report.md 에 결과 저장</pre>
+      <details><summary>힌트 1</summary><p>B 는 A 가 저장하기 전의 파일을 읽었습니다.</p></details>
+      <details><summary>힌트 2</summary><p>같은 파일을 두 명이 같이 고치지 않게 하는 방법을 떠올려 보세요. 폴더, 브랜치, 담당 파일 나누기.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 "공유 파일 동시 수정"입니다. B 가 A 의 결과가 없는 옛 파일을 기준으로 저장해 A 의 내용을 덮어썼습니다. 막는 법: 일꾼마다 worktree 로 폴더를 나누거나, 각자 다른 파일에만 쓰게 하고 오케스트레이터가 마지막에 합칩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">병렬로 할까 말까</p>
+      <p>다음 두 가지 일에 병렬이 맞는지 이유와 함께 판단하세요. (가) 서로 다른 나라 5곳의 정책 자료 조사. (나) 설계 문서를 쓴 뒤 그 문서대로 코드를 구현하고 시험하기.</p>
+      <details><summary>힌트 1</summary><p>각 일이 서로의 결과를 필요로 하는지 살펴보세요.</p></details>
+      <details><summary>힌트 2</summary><p>(나)는 앞 결과가 뒤의 입력입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 병렬이 맞습니다. 5곳 조사는 서로 독립이라 팬아웃 후 팬인으로 모으면 됩니다. (나) 파이프라인입니다. 설계가 끝나야 구현할 수 있으므로 병렬이 아닙니다. 단, 설계가 끝난 뒤 서로 다른 모듈 구현은 병렬로 나눌 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>일을 나눠 보내는 것과 결과를 모으는 것을 각각 부르는 말은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>팬아웃, 팬인</button>
+        <button class="opt" type="button" data-why="순서가 반대입니다. 나누는 쪽이 팬아웃입니다.">팬인, 팬아웃</button>
+        <button class="opt" type="button" data-why="파이프라인은 앞 결과를 뒤에 넘기는 일렬 구조를 말합니다.">파이프라인, 워커</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 부채처럼 퍼지면 팬아웃, 다시 모이면 팬인. 한 줄 기억: 펼치고(out) 모은다(in).</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>git worktree 를 쓰는 가장 큰 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="worktree 는 모델 속도와 관계가 없습니다.">모델의 답변 속도를 높이려고</button>
+        <button class="opt" type="button" data-ok>일꾼마다 별도 폴더·브랜치로 작업해 같은 파일 충돌을 피하려고</button>
+        <button class="opt" type="button" data-why="worktree 는 비용을 줄이는 기능이 아닙니다. 병렬은 오히려 토큰을 더 씁니다.">토큰 비용을 줄이려고</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 단, 충돌이 없어지는 게 아니라 합치는 시점으로 미뤄집니다. 한 줄 기억: 도마는 각자, 합치기는 마지막에.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>다음 중 병렬로 돌리면 손해일 가능성이 가장 큰 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="서로 독립이라 병렬에 알맞습니다.">서로 다른 논문 10편 요약</button>
+        <button class="opt" type="button" data-why="서로 다른 파일이면 worktree 와 함께 병렬이 가능합니다.">서로 다른 모듈 3개의 시험 작성</button>
+        <button class="opt" type="button" data-ok>한 줄짜리 오타 수정을 에이전트 3명에게 나눠 맡기기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 일이 너무 작으면 설명하고 모으는 비용이 더 큽니다. 한 줄 기억: 나누는 값이 일의 값보다 크면 나누지 않는다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>에이전트 여럿을 지휘하는 법을 배웠으니, 이 힘을 긴 글쓰기 작업에 써 볼 수 있습니다. 다음 레슨에서는 논문과 특허를 다룹니다. AI가 만든 가짜 인용과 비밀 유지 같은 위험을 함께 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

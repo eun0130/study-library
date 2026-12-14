@@ -1,0 +1,261 @@
+<section class="lesson" id="l12">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 12 / 12</span></div>
+  <h2>캡스톤: 내 업무 예측 프로젝트</h2>
+  <p class="hook">좋은 예측 프로젝트는 모델에서 시작하지 않습니다. "그 숫자가 나오면 누가 무엇을 바꾸는가?"라는 한 문장에서 시작합니다. 이 질문에 답하지 못하면 정확도가 아무리 높아도 쓰이지 않습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>앞의 11개 레슨은 주제마다 부품을 하나씩 익혔습니다. 실무에서는 부품을 <b>순서대로 조립</b>해야 일이 됩니다. 이 레슨은 내 업무 하나를 골라 "주제 정의서, 데이터 사전, 기준선, 모델, 비용 평가, 의사결정 보고서"까지 한 번에 끝내는 틀을 줍니다. 또 사람에 관한 예측(채용, 평가)에 왜 특별한 주의가 필요한지도 다룹니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>집을 짓는 순서와 같습니다. 설계도(주제 정의서), 자재 확인(데이터 사전), 뼈대(기준선), 마감(모델), 준공 검사(비용 평가), 입주 안내문(보고서). 뼈대 없이 마감부터 하는 사람은 없는데, 예측 프로젝트에서는 기준선 없이 모델부터 만드는 일이 흔합니다. 비유의 한계: 집은 한 번 지으면 끝이지만, 모델은 레슨 11처럼 지은 뒤에도 계속 손봐야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">주제 정의서(problem statement)</span>: 결정, 예측 대상, 주기, 사용할 수 있는 데이터, 오류 비용, 성공 기준을 한 장에 적은 문서. 이것이 있어야 팀이 같은 곳을 봅니다.</li>
+      <li><span class="term">기준선 → 모델 → 비용 평가</span>: 단순한 방법(기준선)을 먼저 재고, 모델이 그보다 <b>돈으로</b> 얼마나 나은지로 판정합니다. 정확도가 몇 점 올랐는지는 부수적입니다.</li>
+      <li><span class="term">책임 있는 예측</span>: 사람에 대한 예측은 개인정보, 편향, 이의 제기 경로를 설계에 넣어야 합니다. 기술이 가능한 것과 해도 되는 것은 다릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 물류센터 팀장이 "내일 들어올 물량을 맞혀 줘"라고 합니다. 정의서를 쓰다 보니 질문이 바뀝니다. 팀장이 바꿀 수 있는 것은 내일 아침 배치할 <b>인원 수</b>이고, 인원이 모자라면 건당 3,000원의 지연 비용이, 남으면 건당 1,000원의 유휴 비용이 듭니다.</p>
+    <p>그러면 "평균을 정확히 맞히는 모델"이 아니라 "모자라는 것이 더 비싸니 평균보다 약간 높게 잡는 모델"이 목표입니다. 정의서를 쓰는 순간 레슨 4의 분위수 예측이 답으로 떠오릅니다. 이것이 곧 <b>결정에서 거꾸로 설계하는 법</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1996~2000 · CRISP-DM</b>NCR, 다임러크라이슬러, SPSS 등이 1996년 말 구상해 2000년 1.0 안내서를 낸 데이터 마이닝 절차입니다. 첫 단계가 "비즈니스 이해"입니다. <em>그런데</em> 절차가 있어도 사람에 관한 결정에서 생기는 윤리 문제는 따로 챙겨야 했습니다.</li>
+      <li><b>2018 · 로이터, 아마존 채용 AI 보도</b>아마존이 이력서 선별 도구를 실험하다 여성에게 불리한 패턴을 발견하고 접었다고 보도됐습니다. <em>그런데</em> 이 사건은 하나의 회사 일이 아니라, 과거 데이터를 학습한 모델 전반의 위험을 보여 줬습니다.</li>
+      <li><b>2024 · 한국 개인정보 보호법 자동화된 결정 조항</b>완전히 자동화된 결정이 권리나 의무에 중대한 영향을 줄 때, 정보주체가 설명이나 검토를 요구할 수 있는 권리(제37조의2)가 2024년 3월 15일 시행됐습니다. <em>그런데</em> 법을 지키는 것과 신뢰받는 것은 또 다른 일이라, 문서화와 설명이 일상 업무가 됐습니다.</li>
+      <li><b>지금 · 내 프로젝트</b>이 책의 틀을 내 업무에 적용해 포트폴리오로 남깁니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">주제 정의서 템플릿</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>채울 질문</th></tr>
+      <tr><td>결정</td><td>이 숫자로 누가 무엇을 바꾸나?</td></tr>
+      <tr><td>예측 대상</td><td>무엇을, 언제까지, 어떤 단위로?</td></tr>
+      <tr><td>기준선</td><td>지금 쓰는 방법 또는 지난주 값은?</td></tr>
+      <tr><td>데이터</td><td>예측 시점에 알 수 있는 것만 쓰는가?</td></tr>
+      <tr><td>오류 비용</td><td>모자랄 때, 남을 때 각각 얼마?</td></tr>
+      <tr><td>성공 기준</td><td>기준선보다 월 몇 원 절감?</td></tr>
+      <tr><td>위험</td><td>사람, 개인정보, 공정성은?</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>데이터 사전</b>: 열마다 이름, 뜻, 단위, 예측 시점에 아는지(예/아니오), 출처를 적습니다. "예측 시점에 아는지"가 미래 누수를 막습니다.</li>
+      <li><b>보고서 구조</b>: 결론(한 줄), 숫자(절감액과 구간), 근거(기준선과 비교), 위험과 한계, 요청하는 결정. 임원용 보고서로 만드는 법은 <a href="report.html#l11">report.html#l11</a>이 맡습니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>"정확도가 높은 모델 = 가치 있는 모델"이 아닙니다. 평균 오차(MAE)가 가장 작은 모델이 비용이 가장 낮은 모델이 아닐 수 있습니다. 실습에서도 평균을 맞히는 모델이 더 정확했지만, 비용은 분위수 모델이 더 쌌습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">인사·채용 예측의 위험</div>
+    <ul class="plain">
+      <li><b>과거가 편견이면 모델도 편견</b>: 과거 합격자가 대부분 남성이면 "남성스러운 이력"을 좋은 신호로 배웁니다.</li>
+      <li><b>성별 열을 지워도 끝나지 않음</b>: 우편번호, 동아리, 학교 이름 같은 <b>대리 변수</b>가 같은 정보를 실어 나릅니다.</li>
+      <li><b>정답이 사람의 판단</b>: 채용, 평가의 "정답"은 과거 평가자의 결정이라 객관적 사실이 아닙니다.</li>
+      <li><b>당사자의 삶에 영향</b>: 틀렸을 때 비용은 회사가 아니라 지원자가 집니다. 사람이 최종 판단하고, 설명과 이의 제기 경로가 있어야 합니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>점검 항목</th><th>확인할 것</th></tr>
+      <tr><td>목적과 최소 수집</td><td>꼭 필요한 정보만 쓰는가</td></tr>
+      <tr><td>민감 특성과 대리 변수</td><td>성별, 나이, 지역 등의 우회 경로</td></tr>
+      <tr><td>집단별 오류율</td><td>집단마다 놓침, 오경보가 같은가</td></tr>
+      <tr><td>사람 개입과 이의 제기</td><td>설명을 듣고 다시 심사받을 수 있는가</td></tr>
+    </table></div>
+    <p>공정성과 개인정보의 구체적 방법은 <a href="mlops.html#l8">mlops.html#l8</a>에 있습니다. 채용 선별 AI 는 EU AI Act 에서 고위험(부속서 III)이고, 그 의무 적용은 2026년 7월 발효한 옴니버스 개정으로 2027.12.2 로 미뤄졌습니다. 한국 인공지능기본법은 2026.1.22 시행됐고 채용을 고영향 AI 영역의 예로 듭니다. 날짜와 근거는 <a href="mlops.html#l10">mlops.html#l10</a>(2026-12 기준)에 있고, 법은 바뀌므로 적용 전에 공식 자료를 다시 확인합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>아마존 채용 AI 폐기 보도 (2018)</b>로이터는 2018년 10월 10일 아마존이 2014년경부터 이력서를 점수화하는 실험적 채용 엔진을 만들었는데, 이 엔진이 남성에게 유리하게 작동했고 "women's"라는 단어가 들어간 이력서에 불이익을 주는 패턴을 배웠다고 보도했습니다. 보도에 따르면 팀은 2017년 초까지 해체됐습니다. 아마존은 이 도구가 채용 담당자의 평가에 단독으로 쓰인 적은 없다는 취지로 설명했다고 전해집니다. 교훈: 과거 데이터에 담긴 편향은 모델이 그대로 배우며, 문제 단어를 지우는 식의 땜질로는 다른 우회 경로를 막을 수 없습니다.<small class="src">출처: Jeffrey Dastin, Reuters, 2018.10.10 (회사 입장은 보도 내용 기준)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">정의서에서 보고 숫자까지: 물류센터 입고량 예측</p>
+      <p class="pm">준비물: numpy, scikit-learn · 약 20분 · 가상 예시 데이터(730일 일별 입고 건수, 시드 고정)</p>
+      <ol class="steps">
+        <li>주제 정의서를 코드의 사전(dict)으로 먼저 적고, 그 아래 가상 데이터를 만듭니다. 장기 증가 추세, 요일 패턴, 가끔 있는 행사일(+50%)이 들어 있습니다.
+<pre class="code"><code>import numpy as np
+from sklearn.ensemble import (
+    HistGradientBoostingRegressor as HGR)
+
+spec = {"결정": "내일 입고 처리 인원 배치",
+        "예측 대상": "내일 입고 건수",
+        "기준선": "지난주 같은 요일 값",
+        "부족 비용": 3000, "여유 비용": 1000}  # 원/건
+
+def make_parcels(n=730, seed=12):
+    r = np.random.default_rng(seed)
+    d = np.arange(n)
+    wk = np.array([1.3, 1.1, 1.0, 1.0, 1.05, 0.6, 0.4])
+    promo = (r.random(n) &lt; 0.06).astype(float)
+    y = (1000 + 0.4*d)*wk[d % 7]*(1 + 0.5*promo)
+    y = y*np.exp(r.normal(0, 0.07, n))
+    return d, promo, y
+
+d, promo, y = make_parcels()
+print("days", len(y), "avg", round(y.mean()),
+      "promo", int(promo.sum()))</code></pre>
+        <span class="out">예상 결과: days 730 avg 1097 promo 51</span></li>
+        <li>데이터 사전에 맞춰 특성을 만듭니다. 모두 "예측 시점(전날)에 아는 값"입니다. 최근 7일 평균 대비 비율을 쓰고(추세에 강하게), 행사 여부는 미리 계획되어 있어 쓸 수 있습니다. 앞 600일을 학습, 뒤 130일을 시험으로 나눕니다.
+<pre class="code"><code>t = np.arange(14, len(y))
+m7 = np.array([y[i-7:i].mean() for i in t])
+F = np.column_stack([y[t-1]/m7, y[t-7]/m7, y[t-14]/m7,
+                     m7, d[t] % 7, promo[t]])
+yt = y[t]; cut = 600 - 14
+Ftr, Fte = F[:cut], F[cut:]
+ytr, yte = yt[:cut], yt[cut:]
+print(F.shape, "train", cut, "test", len(yt)-cut)</code></pre>
+        <span class="out">예상 결과: (716, 6) train 586 test 130</span></li>
+        <li>기준선(지난주 같은 요일)의 오차와 비용을 잽니다. 비용 함수는 부족과 여유를 다른 단가로 셉니다.
+<pre class="code"><code>cu, co = spec["부족 비용"], spec["여유 비용"]
+def cost(plan):
+    short = np.maximum(yte-plan, 0)
+    idle = np.maximum(plan-yte, 0)
+    return int(short.sum()*cu + idle.sum()*co)
+
+base = Fte[:, 1]*Fte[:, 3]
+print("baseline MAE", round(np.abs(yte-base).mean(), 1),
+      "cost", cost(base))</code></pre>
+        <span class="out">예상 결과: baseline MAE 146.8 cost 38088220</span></li>
+        <li>평균 예측 모델과 분위수 예측 모델(q = 3000 ÷ (3000 + 1000) = 0.75)을 만들어 비교합니다.
+<pre class="code"><code>def fit(**kw):
+    m = HGR(max_iter=150, learning_rate=0.05, max_depth=3,
+            random_state=0, **kw)
+    return m.fit(Ftr, ytr/Ftr[:, 3])
+
+q = cu/(cu + co)
+mean_p = fit().predict(Fte)*Fte[:, 3]
+q_p = fit(loss="quantile", quantile=q).predict(Fte)
+q_p = q_p*Fte[:, 3]
+plans = {"mean": mean_p, "q75": q_p}
+for k, v in plans.items():
+    print(k, "MAE", round(np.abs(yte-v).mean(), 1),
+          "short%", round((yte &gt; v).mean()*100),
+          "cost", cost(v))</code></pre>
+        <span class="out">예상 결과: mean MAE 85.1 short% 64 cost 28108400 / q75 MAE 99.8 short% 39 cost 21983212</span></li>
+        <li>의사결정자에게 갈 숫자 세 개를 뽑습니다.
+<pre class="code"><code>saved = cost(base) - cost(plans["q75"])
+print("critical ratio", q)
+print("saved", saved, "per day", round(saved/len(yte)))
+print("saved %", round(saved/cost(base)*100, 1))</code></pre>
+        <span class="out">예상 결과: critical ratio 0.75 / saved 16105008 per day 123885 / saved % 42.3</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> spec 의 부족 비용과 여유 비용을 서로 바꿔(1000, 3000) 3~5단계를 다시 실행해 보세요. 비용 비율이 바뀌면 q 도, 계획도 어떻게 달라지나요?</p>
+      <details><summary>결과 확인</summary><p>기준선의 130일 비용은 약 3,809만 원, 분위수 모델은 약 2,198만 원으로 130일에 약 1,611만 원(하루 약 12.4만 원, 42.3%)을 아낍니다. 평균 모델은 MAE 가 85.1 로 가장 정확하지만 부족하게 잡는 날이 64% 라 비용은 분위수 모델보다 큽니다. 분위수 모델은 부족한 날이 39% 로 목표 25% 보다 높은데, 시험 기간에 추세가 이어지는 점 등이 학습 기간과 약간 달라서입니다. 레슨 11처럼 계속 점검해야 한다는 신호입니다. 이 숫자는 가상 단가와 가상 데이터 기준입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">비용이 거꾸로면 계획도 거꾸로</p>
+      <p class="pm">위 실습은 PC 에서 실행합니다. 휴대폰에서는 아래 두 상황의 결과를 예측해 보세요.</p>
+      <p><b>예시 1</b> 반대 비용(부족 1,000원, 여유 3,000원)입니다.</p>
+      <pre class="code"><code>spec["부족 비용"] = 1000
+spec["여유 비용"] = 3000
+# 3~5단계 다시 실행 (q = 1000/4000)
+print(q, round((yte &gt; plans["q75"]).mean()*100))</code></pre>
+      <ol class="walk">
+        <li><code>spec[...]</code> 두 단가를 맞바꿉니다.</li>
+        <li><code>q = cu/(cu+co)</code> 임계 비율이 다시 계산됩니다.</li>
+        <li><code>(yte &gt; plans["q75"])</code> 실제가 계획보다 큰(부족한) 날의 비율입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> q 는 얼마이고, 계획은 평균보다 높을까요 낮을까요? 부족한 날의 비율은 높아질까요 낮아질까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">0.25 85</pre></div><p>해설: q = 1000 ÷ 4000 = 0.25 라 계획이 평균보다 낮아지고, 실제가 계획을 넘는 날이 85%입니다. 남는 쪽이 비싸므로 일부러 모자라게 잡는 것입니다. 이때 비용은 약 1,717만 원으로 기준선(약 3,824만 원)보다 낮습니다. 다만 이 시험 구간에서는 평균 모델(약 1,612만 원)이 조금 더 쌌습니다. 분위수 모델이 목표(75%)보다 자주(85%) 모자라게 잡았기 때문이고, 이론상 최적도 보정이 어긋나면 진다는 예입니다. 이 열 이름의 q75 는 그냥 이름일 뿐 실제 분위수는 0.25 입니다.</p></details>
+      <p><b>예시 2</b> 행사일과 평일의 평균 오차(MAE)를 나눠 봅니다. 시험 130일 중 행사일은 8일입니다.</p>
+      <pre class="code"><code>pm = Fte[:, 5] == 1
+for k in ("base", "mean"):
+    v = base if k == "base" else plans["mean"]
+    e = np.abs(yte-v)
+    print(k, round(e[pm].mean(), 1), round(e[~pm].mean(), 1))</code></pre>
+      <ol class="walk">
+        <li><code>pm</code> 행사일인 날만 True 입니다.</li>
+        <li><code>e[pm]</code> 행사일 오차의 평균입니다.</li>
+        <li><code>e[~pm]</code> 평일 오차의 평균입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 기준선(지난주 같은 요일)은 행사일에 평일보다 몇 배쯤 틀릴까요? 모델은 어떨까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">base 488.3 124.4
+mean 126.8 82.3</pre></div><p>해설: 기준선은 행사 사실을 모르므로 행사일 오차가 평일의 약 4배(488.3 대 124.4)입니다. 모델은 행사 여부를 특성으로 알고 있어 행사일도 126.8 로 억제합니다. 이처럼 "기준선이 약한 곳"을 찾아 보고하면 모델의 가치가 설득력을 얻습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>결정, 대상, 기준선, 데이터, 비용, 성공, 위험</b> 정의서 일곱 칸의 순서입니다. 결정이 맨 앞이라는 것만 기억하면 나머지는 따라옵니다.</p>
+    <p><b>정확도는 기술, 절감액은 언어</b> 보고서 첫 줄은 항상 돈과 결정의 언어로 씁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내 업무 정의서 쓰기</p>
+      <p>내 일에서 "미리 알면 달라질 숫자" 하나를 골라 위 템플릿 7칸을 채우세요. 예: 병원 외래 환자 수로 간호사 배치, 식당 재료 발주. 특히 "오류 비용"에 모자랄 때와 남을 때의 단가를 가정해서라도 적으세요.</p>
+      <details><summary>힌트 1</summary><p>"결정"이 비어 있으면 그 주제는 예측할 가치가 낮습니다. 다른 주제를 고르세요.</p></details>
+      <details><summary>힌트 2</summary><p>단가를 모르면 어림값과 범위(예: 1,000~3,000원)로 적고 보고서에 "가정"이라고 표시하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>예: 결정은 "내일 외래 접수 창구 인원"이고, 예측 대상은 내일 접수 건수입니다. 기준선은 지난주 같은 요일, 데이터는 어제까지의 접수 기록과 공휴일 달력(미리 알 수 있음), 오류 비용은 모자라면 대기 불만과 시간외 근무, 남으면 인건비입니다. 성공 기준은 월 인건비와 대기 시간의 합이 기준선보다 줄어드는 것입니다. 위험은 환자 개인정보라 집계 건수만 쓴다고 적습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">심사위원 되기: 틀린 곳 찾기</p>
+      <p>어떤 포트폴리오 보고서의 첫 줄입니다. "XGBoost 로 정확도 92% 를 달성했습니다. 데이터는 회사 내부라 공개할 수 없습니다. 성별 열은 삭제하여 공정합니다." 심사위원으로서 지적할 점 세 가지를 찾으세요.</p>
+      <details><summary>힌트 1</summary><p>비교 대상(기준선)과 돈의 숫자가 보이나요?</p></details>
+      <details><summary>힌트 2</summary><p>성별 열을 지우면 다른 열이 같은 정보를 실어 나르지 않을까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>첫째, 기준선이 없어 92% 가 좋은지 알 수 없습니다. 둘째, 절감액과 의사결정 정보가 없습니다. 셋째, 성별 열 삭제만으로 공정하다고 말할 수 없습니다. 대리 변수를 점검하고 집단별 오류율을 비교해야 합니다. 데이터를 비공개로 하는 것은 괜찮지만, 그럴 때는 가상 데이터로 재현 가능한 코드를 함께 올리는 것이 좋습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>예측 프로젝트 주제 정의서에서 가장 먼저 정해야 하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="알고리즘은 결정과 데이터가 정해진 뒤에 고르는 수단입니다. 먼저 정할 항목이 아닙니다.">사용할 알고리즘</button>
+        <button class="opt" type="button" data-ok>그 숫자로 바뀌는 결정</button>
+        <button class="opt" type="button" data-why="화면과 도구는 마지막 단계입니다. 결정이 없으면 보고서에 어떤 숫자를 넣을지도 정할 수 없습니다.">보고서에 쓸 그래프 모양</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>결정이 정해져야 예측 대상, 오류 비용, 성공 기준이 따라옵니다. 결정이 맨 앞, 이라고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>실습에서 평균 예측 모델이 MAE 85.1 로 가장 정확했는데, 분위수 모델(MAE 99.8)이 채택된 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="분위수 모델의 MAE 는 99.8 로 오히려 더 큽니다. 선택 이유는 정확도가 아니라 비용이었습니다.">분위수 모델의 MAE 가 더 작아서</button>
+        <button class="opt" type="button" data-why="시험 기간에 기준선과 같은 데이터를 썼으므로 비교는 공정했습니다. 선택 이유는 데이터의 차이가 아닙니다.">분위수 모델만 시험 데이터를 더 많이 썼기 때문</button>
+        <button class="opt" type="button" data-ok>부족이 여유보다 3배 비싸서, 일부러 높게 잡는 쪽이 총비용이 낮았다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>비용이 비대칭이면 최적 계획은 평균이 아니라 분위수입니다. 비용 2,198만 원 대 2,811만 원으로 분위수 모델이 쌌습니다. 평균 정확도와 최종 비용은 다릅니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>부족하면 건당 1,000원, 남으면 건당 3,000원이 듭니다. 비용을 최소화하는 계획은 어느 분위수에 가까울까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.75 는 부족 비용이 3,000, 여유 비용이 1,000 일 때의 값입니다. 이 문제는 두 비용이 반대로 주어졌습니다.">0.75 분위수</button>
+        <button class="opt" type="button" data-why="0.5(중앙값)는 두 비용이 같을 때의 값입니다. 여기서는 남는 비용이 3배라 중앙값보다 낮게 잡는 것이 유리합니다.">0.5 분위수</button>
+        <button class="opt" type="button" data-ok>0.25 분위수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>부족 비용 ÷ (부족 + 여유) = 1000 ÷ 4000 = 0.25 입니다. 남는 것이 더 비싸니 일부러 낮게 잡습니다. 분자는 부족 비용(내가 모자랄 때의 비용)이라고 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>채용 선별 모델의 공정성에 대한 설명으로 옳지 않은 것은? (IAPP AIGP·ISO/IEC 42001 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 과거 채용 결과가 편향되어 있으면 그것을 정답으로 학습한 모델도 편향을 되풀이할 수 있습니다.">과거 채용 결과로 학습하면 과거의 편향을 학습할 수 있다</button>
+        <button class="opt" type="button" data-ok>성별 열을 삭제하면 성별에 의한 편향이 완전히 사라진다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 집단별 오류율 비교는 공정성 점검의 기본 방법입니다.">집단별 오류율을 비교하는 것은 점검 방법이다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 사람이 최종 판단하고 이의 제기를 받는 경로는 고위험 AI 관리의 핵심 요건입니다.">사람의 개입과 이의 제기 경로를 설계에 넣어야 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>우편번호, 취미, 학교 같은 대리 변수가 성별 정보를 실어 나르므로 열 삭제만으로는 부족합니다. 시험에서 "완전히", "반드시" 같은 단정 표현은 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADP</span><span class="chip">IAPP AIGP</span><span class="chip">ISO/IEC 42001</span><span class="chip">Google ML Engineer</span><span class="chip">AICE</span></div>
+    <p>ADP 와 AICE 는 문제 정의에서 평가까지의 분석 절차를, AIGP 와 ISO/IEC 42001 은 인사 AI 같은 고위험 용도의 공정성, 문서화, 책임을, Google ML Engineer 는 비즈니스 지표와 모델 지표를 연결하는 문제를 냅니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>CRISP-DM 과 MLOps 생애주기</b> 프로젝트 절차 전체를 다룹니다. <a href="mlops.html#l1">mlops.html#l1</a>에서 이어집니다.</li>
+      <li><b>공정성 지표</b> 집단별 정확도, 기회 균등 같은 지표를 직접 계산해 보세요.</li>
+      <li><b>인과추론 입문</b> 예측이 아니라 "바꾸면 어떻게 되나"를 묻는 방법입니다. 레슨 8과 <a href="ml.html#l10">ml.html#l10</a>에서 이어집니다.</li>
+      <li><b>포트폴리오 구성</b> 가상 데이터로 재현 가능한 코드, 한 장 보고서, 모델 카드를 한 저장소에 묶는 법을 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>여기까지가 이 책의 본문입니다. 용어를 다시 확인하려면 <a href="#glossary">용어집</a>으로, 더 넓은 지도는 <a href="#l1">레슨 1</a>로 돌아가세요. 결함 예측으로 다시 돌아가려면 <a href="defect.html">defect.html</a>이 있습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

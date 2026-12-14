@@ -1,0 +1,2497 @@
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html" aria-label="학습서 목록">←</a>
+    <span class="name">AI 알고리즘 완전 정복</span>
+    <span class="prog"><span class="bar"><i id="prog-bar"></i></span><span id="prog-n">0/11</span></span>
+    <button class="btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  </div>
+  <nav id="toc" hidden>
+    <div class="wrap">
+      <ol>
+        <li><a href="#l1"><span class="lvd">L1</span>알고리즘과 빅오</a></li>
+        <li><a href="#l2"><span class="lvd">L1</span>배열·연결 리스트·스택·큐</a></li>
+        <li><a href="#l3"><span class="lvd">L2</span>해시·트리·힙</a></li>
+        <li><a href="#l4"><span class="lvd">L2</span>정렬과 이진 탐색</a></li>
+        <li><a href="#l5"><span class="lvd">L3</span>재귀·분할 정복·백트래킹</a></li>
+        <li><a href="#l6"><span class="lvd">L3</span>그래프</a></li>
+        <li><a href="#l7"><span class="lvd">L4</span>동적 계획법과 그리디</a></li>
+        <li><a href="#l8"><span class="lvd">L4</span>AI 탐색: A*·minimax·MCTS</a></li>
+        <li><a href="#l9"><span class="lvd">L5</span>메타휴리스틱과 지식 표현</a></li>
+        <li><a href="#l10"><span class="lvd">L6</span>대규모 알고리즘</a></li>
+        <li><a href="#glossary"><span class="lvd">+</span>용어집 · 한 장 요약</a></li>
+      </ol>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero" id="top">
+  <div class="eyebrow">Algorithms &amp; Data Structures for AI</div>
+  <h1>AI 알고리즘 완전 정복</h1>
+  <p class="lede">빅오와 기본 자료구조에서 출발해 정렬, 그래프, 동적 계획법, A*와 minimax 같은 AI 탐색, 그리고 벡터 DB가 쓰는 근사 최근접 탐색(가장 비슷한 것을 빠르게 대강 찾는 방법)까지 10개 레슨으로 올라갑니다. 모든 레슨에는 손으로 따라가는 추적(trace) 예제가 있습니다. 종이에 직접 따라 써 보세요.</p>
+  <div class="how">
+    <div><b>공부 방법</b> 레슨 하나 = 약 20분. 왜 필요한지 → 비유 → 핵심 개념 → 깊이 → 미션 → 퀴즈 순서입니다. 추적 예제는 반드시 손으로 먼저 풀어 보세요.</div>
+    <div><b>미션</b> 정답을 바로 열지 말고 힌트 1, 힌트 2 순서로 열어 보세요.</div>
+    <div><b>실습</b> 코드는 브라우저의 Google Colab 이나 내 PC 파이썬에서 그대로 실행합니다. 필요한 설치는 없습니다(파이썬 기본 기능만 사용).</div>
+    <div><b>진도</b> 레슨 끝의 "완료 표시"를 누르면 이 기기 브라우저에 저장됩니다.</div>
+  </div>
+  <p class="lede"><b>이 책을 읽기 전에</b> 파이썬 문법이 낯설면 <a href="python.html">python.html</a>을 먼저 보세요. <b>읽은 뒤에</b> <a href="ml.html">ml.html</a>(머신러닝)과 <a href="llm.html">llm.html</a>(LLM·RAG)로 이어집니다.</p>
+  <div class="ladder" aria-hidden="true"><span class="lv1">L1</span><span class="lv2">L2</span><span class="lv3">L3</span><span class="lv4">L4</span><span class="lv5">L5</span><span class="lv6">L6</span></div>
+  <div class="ladder-cap"><span>입문</span><span>기초</span><span>중급</span><span>실무</span><span>심화</span><span>전문가</span></div>
+</section>
+
+
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>알고리즘과 빅오</h2>
+  <p class="hook">컴퓨터가 1초에 10억 번 계산해도 O(2ⁿ) 알고리즘에 n=1000을 넣으면 사실상 끝나지 않습니다. 2¹⁰⁰⁰ 은 약 10³⁰¹ 이니까요.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>데이터가 100개일 때는 어떤 방법을 써도 빠릅니다. 하지만 1억 개가 되면 어떤 방법은 1초, 어떤 방법은 며칠이 걸립니다. 같은 문제를 푸는 여러 방법 중 <b>어느 쪽이 데이터가 커져도 잘 버틸지</b> 미리 알아보는 도구가 빅오(Big-O)입니다. AI에서도 학습 데이터, 벡터(숫자 묶음) 검색, 토큰(글을 자른 조각) 길이가 커질 때마다 이 질문이 나옵니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>전화번호부에서 이름을 찾는 두 가지 방법을 생각해 보세요. 첫 쪽부터 한 줄씩 읽는 방법과, 가운데를 펼쳐 앞뒤를 가르는 방법입니다. 책이 두 배로 두꺼워지면 앞의 방법은 두 배 오래 걸리지만 뒤의 방법은 한 번만 더 펼치면 됩니다. 빅오는 "두꺼워질 때 얼마나 느려지나"를 숫자 대신 모양으로 적는 방법입니다. 다만 실제로 몇 초 걸리는지는 알려 주지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">알고리즘(algorithm)</span>은 문제를 푸는 <b>유한한 단계의 절차</b>입니다. 입력, 출력, 명확성(뜻이 분명함), 유한성(반드시 끝남), 효과성(실제로 할 수 있는 단계일 것)을 갖춰야 합니다.</li>
+      <li><span class="term">시간 복잡도(time complexity)</span>는 입력 크기 n이 커질 때 계산 횟수가 얼마나 늘어나는지 나타냅니다. <span class="term">공간 복잡도(space complexity)</span>는 추가로 쓰는 메모리가 얼마나 늘어나는지 나타냅니다.</li>
+      <li><span class="term">빅오(O)</span>는 n이 아주 클 때 <b>가장 빨리 커지는 항만 남기고 앞에 붙은 상수(고정된 수)를 버린</b> 상한(이보다 나빠지지 않는다는 한계) 표기입니다. 3n²+5n+7 은 O(n²) 입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 학급 학생이 30명입니다. 선생님이 한 명씩 이름을 부르며 프린트를 나눠 주면 30번 움직입니다. 이번에는 모든 학생이 서로 한 번씩 악수를 한다고 해 봅시다. 30 × 29 ÷ 2 = 435번입니다.</p><p>학생이 60명으로 두 배가 되면 나눠 주기는 60번(2배)이지만 악수는 60 × 59 ÷ 2 = 1,770번으로 약 4배 늘어납니다. 이것이 곧 <b>O(n)과 O(n²)의 차이</b>입니다. 데이터가 늘 때 일이 얼마나 빨리 불어나는지를 말하는 것이 빅오입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>9세기경 · 알콰리즈미</b>페르시아 수학자 알콰리즈미의 이름이 라틴어로 옮겨져 algorithm 이라는 말이 되었다고 알려져 있습니다. 계산을 단계별 절차로 적는 전통이 이때 시작되었습니다. <em>그런데</em> 절차가 얼마나 빠른지 말하는 방법이 없었습니다.</li>
+      <li><b>1965 · 하트마니스와 스턴스</b>논문 「On the Computational Complexity of Algorithms」에서 계산 시간을 입력 크기의 함수로 분류하는 틀을 세웠습니다. <em>그런데</em> 증가하는 모양을 간단히 적는 표기가 필요했습니다.</li>
+      <li><b>1976 · 크누스</b>수학의 O 표기를 알고리즘 분석에 맞게 Ω, Θ 와 함께 정리해 널리 퍼뜨렸습니다. 지금 쓰는 빅오입니다. <em>그런데</em> 같은 알고리즘도 데이터를 어떤 모양으로 담느냐에 따라 연산 비용이 달라집니다. 그래서 다음 레슨은 자료구조입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">알고리즘의 조건과 복잡도 비교</div>
+    <ul class="plain">
+      <li><b>입력</b>은 0개 이상, <b>출력</b>은 1개 이상이어야 합니다. <b>명확성</b>은 각 단계가 분명해야 한다는 뜻이고, <b>유한성</b>은 반드시 끝나야 한다는 뜻입니다. <b>효과성</b>은 모든 단계가 실제로 할 수 있는 연산이어야 한다는 뜻입니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>빅오</th><th>이름</th><th>n=1000일 때</th></tr>
+      <tr><td class="id">O(1)</td><td>상수</td><td>1번</td></tr>
+      <tr><td class="id">O(log n)</td><td>로그</td><td>약 10번</td></tr>
+      <tr><td class="id">O(n)</td><td>선형</td><td>1,000번</td></tr>
+      <tr><td class="id">O(n log n)</td><td>선형 로그</td><td>약 9,966번</td></tr>
+      <tr><td class="id">O(n²)</td><td>제곱</td><td>1,000,000번</td></tr>
+      <tr><td class="id">O(2ⁿ)</td><td>지수</td><td>약 10³⁰¹번 (사실상 불가능)</td></tr>
+    </table></div>
+    <div class="formula">log₂ 1000 ≈ 9.97 → O(log n) ≈ 10<small>2를 10번 곱하면 1024. 1000개를 반씩 10번만 줄이면 1개가 남습니다.</small></div>
+    <p>커지는 속도 순서는 <b>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ)</b> 입니다. 이 순서는 시험에 그대로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">최선·평균·최악</div>
+    <p>같은 알고리즘도 입력이 어떤 모양이냐에 따라 걸리는 시간이 다릅니다. 숫자 하나를 리스트(여러 값을 순서대로 담은 것)에서 앞에서부터 찾는 선형 탐색(linear search)을 보세요.</p>
+    <div class="tbl"><table>
+      <tr><th>경우</th><th>상황</th><th>비교 횟수</th></tr>
+      <tr><td class="id">최선</td><td>첫 칸에 있음</td><td>1, 즉 O(1)</td></tr>
+      <tr><td class="id">평균</td><td>중간쯤에 있음</td><td>약 n/2, 즉 O(n)</td></tr>
+      <tr><td class="id">최악</td><td>맨 끝이거나 없음</td><td>n, 즉 O(n)</td></tr>
+    </table></div>
+    <p>복잡도를 말할 때는 보통 <b>최악의 경우</b>를 기준으로 삼습니다. 최악이 "이보다 나쁠 수 없다"는 약속이기 때문입니다. 기호의 뜻은 따로 있습니다. O는 상한, Ω(오메가)는 하한(이보다 좋아지지 않는다는 한계)입니다. Θ(세타)는 상한과 하한이 같아서 딱 맞는 증가 속도를 뜻합니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: O는 최악, Ω는 최선, Θ는 평균이 아니다</b>세 기호는 "어느 경우인가"가 아니라 "증가 속도의 위·아래 한계"를 말합니다. 그래서 한 경우에 세 기호를 모두 쓸 수 있습니다. 선형 탐색의 최악은 딱 n 에 비례하므로 Θ(n)이고, 최선은 Θ(1)입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 코드 보고 복잡도 세기</div>
+    <p>규칙은 세 가지입니다. 반복문 안의 반복문은 <b>곱하고</b>, 순서대로 나란히 있는 블록은 <b>더하고</b>, 마지막에 가장 큰 항만 남깁니다.</p>
+<pre class="code"><code>def f(a):            # n = len(a)
+    s = 0            # 1번
+    for x in a:      # n번 반복
+        s += x       #   각 1번
+    for x in a:      # n번 반복
+        for y in a:  #   n번 반복
+            s += x*y #     각 1번
+    return s</code></pre>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">연산 횟수 세기</span></summary><div class="pbody"><ol>
+      <li>첫 줄 s = 0 은 1번 실행합니다.</li>
+      <li>첫 for 는 n번 돌고 안에서 1번씩 하므로 n번입니다.</li>
+      <li>이중 for 는 n × n = n²번입니다.</li>
+      <li>합계는 1 + n + n² 이고 가장 큰 항만 남기면 <b>O(n²)</b>입니다.</li>
+      <li>n=10 이면 1 + 10 + 100 = 111번. n=1000 이면 1,001,001번으로 n² 항이 거의 전부입니다.</li>
+    </ol></div></details>
+    <p>반복할 때마다 변수가 두 배가 되거나 절반이 되면 로그(몇 번 곱하거나 나눠야 하는지 세는 수)입니다.</p>
+<pre class="code"><code>i = 1
+while i &lt; n:
+    i *= 2          # 1,2,4,8,... 몇 번 만에 n을 넘나?</code></pre>
+    <p>n=16 이면 i가 1, 2, 4, 8, 16 으로 4번 곱한 뒤 멈춥니다. 반복 횟수는 log₂ n 이므로 O(log n) 입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 상수와 낮은 차수는 버린다</b>O(2n) 도 O(n), O(n² + n) 도 O(n²) 입니다. 하지만 <b>반복문이 두 개여도 안에 들어 있지 않으면 더합니다</b>. for 2개가 나란히 있으면 O(n+n)=O(n)이고, 안에 들어 있으면 O(n²) 입니다.</div>
+    <div class="trap"><b>자주 틀리는 함정: 빅오가 작다고 항상 빠른 것은 아니다</b>n이 작으면 앞의 상수가 큰 O(n)이 상수가 작은 O(n²)보다 느릴 수 있습니다. 빅오는 n이 충분히 클 때의 경향을 말합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">공간 복잡도와 시간·공간 맞바꿈</div>
+    <ul class="plain">
+      <li>입력 자체는 빼고 <b>추가로 쓰는 메모리</b>만 셉니다. 리스트를 그 자리에서 뒤집으면 O(1), 새 리스트에 복사해서 뒤집으면 O(n)입니다.</li>
+      <li>재귀(함수가 자기 자신을 부르는 방식) 호출은 호출 스택(부른 순서를 쌓아 두는 곳)의 깊이만큼 공간을 씁니다. 깊이가 n 이면 O(n)입니다.</li>
+      <li><b>맞바꿈(trade-off)</b>은 메모리를 더 써서 시간을 줄이는 일입니다. 흔한 방법입니다. 이미 계산한 값을 저장해 두는 캐시(자주 쓰는 값을 가까이 두는 곳), 해시 테이블(키로 값을 바로 찾는 표)이 그 예입니다.</li>
+    </ul>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>복잡도 이론의 출발</b>하트마니스와 스턴스는 1965년 논문에서 계산 시간을 입력 크기의 함수로 다루는 틀을 제시했습니다. 두 사람은 1993년 튜링상을 공동 수상했습니다. 여기서 배울 점은, 빠르다 느리다를 숫자 하나로 말하지 않고 입력이 커질 때 늘어나는 모양으로 말한다는 것입니다.<small class="src">출처: ACM A.M. Turing Award 수상자 소개 / Hartmanis·Stearns, Trans. AMS 117권, 1965</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">연산 횟수를 직접 세어 보기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 10분</p>
+      <ol class="steps">
+        <li>두 함수를 만들고 n 이 10배씩 커질 때 연산 횟수를 비교합니다.<pre class="code"><code>def lin(n):
+    c = 0
+    for i in range(n):
+        c += 1
+    return c
+
+def quad(n):
+    c = 0
+    for i in range(n):
+        for j in range(n):
+            c += 1
+    return c
+
+for n in (10, 100, 1000):
+    print(n, lin(n), quad(n))</code></pre><span class="out">예상 결과: 10 10 100 / 100 100 10000 / 1000 1000 1000000</span></li>
+        <li>같은 quad 함수의 실제 걸린 시간을 잽니다.<pre class="code"><code>import time
+
+for n in (500, 1000, 2000):
+    t = time.perf_counter()
+    quad(n)
+    print(n, round(time.perf_counter() - t, 3), &quot;초&quot;)</code></pre><span class="out">관찰할 점: n 이 2배가 될 때마다 시간이 약 4배가 됩니다. 필자 PC 에서는 0.005, 0.025, 0.074초였고 값은 컴퓨터마다 다릅니다.</span></li>
+        <li>2로 계속 나누는 횟수가 로그임을 확인합니다.<pre class="code"><code>def halve(n):
+    c = 0
+    while n &gt; 1:
+        n //= 2
+        c += 1
+    return c
+
+print(halve(1000), halve(1000000))</code></pre><span class="out">예상 결과: 9 19</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> quad 의 안쪽 <code>range(n)</code> 을 <code>range(10)</code> 으로 바꿔 n=1000 일 때 횟수를 확인해 보세요. 그리고 halve 에 10억(1000000000)을 넣어 보세요.</p>
+      <details><summary>결과 확인</summary><p>안쪽 반복이 상수 10번이면 횟수가 n × 10 = 10,000번이라 O(n)이 됩니다. halve(1000000000)은 29가 나옵니다(2²⁹ &lt; 10억 &lt; 2³⁰). 10억 개를 반씩 줄여도 30번이 안 됩니다. n=1000에서 횟수가 1,000 대 1,000,000 으로 갈라지는 것이 O(n)과 O(n²)의 차이입니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>1 로 선 엔로 제곱 지수</b> 순서는 O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)입니다. 반씩 자르기 &lt; 한 번 훑기 &lt; 정렬 &lt; 이중 반복 &lt; 모든 조합 시도, 이렇게 그림으로 떠올리세요.</p><p><b>나란히는 더하고 중첩은 곱한다</b> 반복문이 나란히 있으면 O(n+n)=O(n)이고, 안에 들어 있으면 O(n×n)=O(n²)입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">복잡도 직접 구하기</p>
+      <p>아래 함수의 시간 복잡도를 구하고, n=100 일 때 대략 몇 번 실행되는지 쓰세요.</p>
+<pre class="code"><code>def g(n):
+    c = 0
+    for i in range(n):
+        for j in range(i):
+            c += 1
+    return c</code></pre>
+      <details><summary>힌트 1</summary><p>안쪽 for 는 i번 돕니다. i가 0부터 n-1까지 변하니 그 횟수를 모두 더해야 합니다.</p></details>
+      <details><summary>힌트 2</summary><p>0 + 1 + 2 + ... + (n-1) 은 n(n-1)/2 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>안쪽 반복 횟수의 합은 0+1+...+(n-1) = n(n-1)/2 입니다. 상수 1/2 와 낮은 차수를 버리면 <b>O(n²)</b>입니다. n=100 이면 100×99/2 = <b>4,950번</b>입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>n=1000 일 때 연산 수가 가장 적은 복잡도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="O(n)은 약 1,000번으로 로그보다 훨씬 많습니다. 선형은 모든 원소를 한 번씩 본다는 뜻입니다.">O(n)</button>
+        <button class="opt" type="button" data-why="O(n²)은 약 100만 번입니다. 중첩 반복문에서 나오는 제곱 복잡도로 큰 n에서 급격히 느려집니다.">O(n²)</button>
+        <button class="opt" type="button" data-ok>O(log n)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>log₂ 1000 은 약 10 으로 세 보기 중 가장 작습니다. 기억법: 로그는 반으로 자르는 횟수입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>3n² + 5n + 7 의 빅오 표기는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>O(n²)</button>
+        <button class="opt" type="button" data-why="상수 계수 3 은 빅오에서 버립니다. O(3n²)이라고 쓰지 않고 가장 큰 항의 모양만 O(n²)로 씁니다.">O(3n²)</button>
+        <button class="opt" type="button" data-why="O(n)은 가장 큰 항이 아니라 낮은 차수 항입니다. n이 커지면 n² 항이 지배합니다.">O(n)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>n이 커지면 n² 항이 전체를 지배하므로 나머지 항과 계수는 버립니다. 가장 큰 항만, 계수 없이.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>리스트에서 값 하나를 앞에서부터 찾을 때, 그 값이 맨 끝에 있거나 아예 없는 경우의 비교 횟수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="O(1)은 첫 칸에서 바로 찾는 최선의 경우입니다. 문제는 최악의 경우를 묻고 있습니다.">O(1)</button>
+        <button class="opt" type="button" data-why="O(log n)은 정렬된 배열에서 이진 탐색을 할 때의 복잡도입니다. 앞에서부터 하나씩 보는 선형 탐색과 다릅니다.">O(log n)</button>
+        <button class="opt" type="button" data-ok>O(n)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>끝까지 가야 하므로 n번 비교합니다. 최악의 경우가 빅오의 기본 기준입니다. 끝까지 가 봐야 아는 경우가 최악입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 코드의 시간 복잡도로 옳은 것은? (정보처리기사 유형)<br><code>for i in range(n): for j in range(n): for k in range(10): work()</code></p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="O(n³)은 세 번 모두 n번 돌 때입니다. 맨 안쪽은 상수 10번이라 n에 의존하지 않습니다.">O(n³)</button>
+        <button class="opt" type="button" data-why="O(10n)은 반복문 하나에 10이 곱해진 모양입니다. 이 코드는 n이 중첩 두 번이라 n²이 나옵니다.">O(10n)</button>
+        <button class="opt" type="button" data-why="O(n log n)은 병합 정렬처럼 반씩 나누는 구조에서 나옵니다. 여기에는 반으로 줄이는 부분이 없습니다.">O(n log n)</button>
+        <button class="opt" type="button" data-ok>O(n²)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>n × n × 10 = 10n² 이고 상수 10 은 버리므로 O(n²)입니다. 시험 팁: 반복 횟수가 n에 의존하는 중첩만 세세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">ADsP</span><span class="chip">AICE</span></div>
+    <p>정보처리기사에서는 코드나 복잡도 표를 주고 빅오를 고르게 합니다. 알고리즘의 조건이나 시간 복잡도의 크기 순서를 묻기도 합니다. ADsP·AICE는 개념 수준으로 가끔 언급됩니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>점근 표기 Ω·Θ</b> n이 아주 클 때를 말하는 표기입니다. 상한, 하한, 딱 맞는 증가 속도의 차이를 정의식(c·g(n) 이하)으로 확인해 보세요.</li>
+      <li><b>분할 상환 분석(amortized)</b> 가끔 비싼 연산을 여러 번에 나눠 평균을 내는 방법입니다. 크기가 늘어나는 배열에 append(끝에 붙이기)가 평균 O(1)인 이유를 이것으로 설명합니다.</li>
+      <li><b>마스터 정리</b> 재귀식의 복잡도를 바로 읽는 공식입니다. 레슨 5에서 다룹니다.</li>
+      <li><b>공간 복잡도 줄이기</b> 제자리(in-place, 추가 메모리 없이 그 자리에서 바꾸는 방식) 알고리즘은 무엇을 얻고 무엇을 포기하는지 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>복잡도를 읽을 수 있게 되었으니, 다음 레슨 2에서 배열·연결 리스트·스택·큐의 연산이 각각 O(1)인지 O(n)인지 표로 확인합니다. 파이썬 문법은 <a href="python.html#l2">python.html#l2</a>를 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>배열·연결 리스트·스택·큐</h2>
+  <p class="hook">파이썬 list 의 맨 앞 원소를 꺼내는 일은 O(n)이고 deque(양쪽 끝에서 넣고 뺄 수 있는 구조)에서는 O(1)입니다. 똑같은 꺼내기(pop)인데 왜 이렇게 다를까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>알고리즘의 속도는 데이터를 <b>어떤 모양으로 담아 두었느냐</b>에 크게 좌우됩니다. 같은 "값 하나 꺼내기"도 어떤 구조에서는 1번, 어떤 구조에서는 n번 걸립니다. 자료구조(data structure)는 데이터를 담는 방식과, 그 방식에서 쓸 수 있는 연산(꺼내기·넣기 같은 동작)을 함께 부르는 말입니다. 이 책의 이후 알고리즘은 모두 이 네 가지 위에 쌓입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>배열은 번호가 붙은 사물함 줄입니다. 17번 사물함은 바로 찾아가지만, 중간에 새 사물함을 끼워 넣으려면 뒤를 모두 밀어야 합니다. 연결 리스트는 보물찾기 쪽지입니다. 각 쪽지가 다음 쪽지의 위치를 알려 주니 끼워 넣기는 쉽습니다. 대신 10번째 쪽지는 앞에서부터 따라가야 합니다. 스택은 접시 더미, 큐는 줄 서기입니다. 다만 실제 컴퓨터 메모리에서는 배열이 이어진 한 덩어리로 놓이고, 이 점이 속도에 큰 영향을 줍니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">배열(array)</span>은 메모리에 같은 크기 칸을 이어 놓아 <b>인덱스(칸 번호)로 O(1)에 바로 찾습니다</b>. <span class="term">연결 리스트(linked list)</span>는 노드(값과 다음 위치를 담은 칸)가 다음 노드를 가리키는 구조라서 <b>넣고 빼기는 쉽지만 찾기는 O(n)</b>입니다.</li>
+      <li><span class="term">스택(stack)</span>은 나중에 넣은 것이 먼저 나오는 <b>LIFO</b>(Last In First Out), <span class="term">큐(queue)</span>는 먼저 넣은 것이 먼저 나오는 <b>FIFO</b>(First In First Out)입니다.</li>
+      <li><span class="term">덱(deque, double-ended queue)</span>은 양쪽 끝에서 모두 넣고 뺄 수 있어서 스택과 큐 역할을 둘 다 할 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 카페에 주문 줄이 있습니다. 먼저 온 손님이 먼저 주문하니 이것은 <b>큐</b>입니다. 설거지가 끝난 접시 더미는 마지막에 얹은 접시를 먼저 집으니 <b>스택</b>입니다. 접시 더미에서 맨 아래 접시를 꺼내려면 위의 접시를 모두 들어내야 합니다.</p><p>번호가 붙은 사물함 줄에서 12번을 찾으면 곧장 갑니다. 이것이 <b>배열</b>입니다. 반대로 보물찾기 쪽지는 3번째 쪽지를 보려면 첫째, 둘째 쪽지를 차례로 거쳐야 합니다. 이것이 <b>연결 리스트</b>입니다. 같은 3번째를 찾아도 앞의 방법은 1번, 뒤의 방법은 3번 움직입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1955년경 · 바우어와 사무엘슨</b>독일의 바우어와 사무엘슨은 괄호가 많은 수식을 계산하려고, 나중에 넣은 것을 먼저 꺼내는 스택 원리를 생각해 냈습니다. <em>그런데</em> 크기를 미리 정한 배열로는 길이가 바뀌는 데이터를 다루기 어려웠습니다.</li>
+      <li><b>1950년대 중반 · 뉴웰·쇼·사이먼</b>기호를 다루는 AI 프로그램을 위해, 노드가 다음 노드를 가리키는 리스트 처리 언어(IPL)를 만들었습니다. 이것이 연결 리스트의 뿌리로 알려져 있습니다. <em>그런데</em> i번째 원소에 가려면 앞에서부터 따라가야 합니다.</li>
+      <li><b>동적 배열</b>배열이 가득 차면 더 큰 배열로 옮기는 방식으로, 끝에 넣기를 평균 O(1)로 만들었습니다. <em>그런데</em> 앞쪽 삽입·삭제는 여전히 O(n)입니다.</li>
+      <li><b>덱과 파이썬 collections.deque</b>양쪽 끝에서 넣고 빼는 연산을 O(1)로 만든 구조입니다. <em>그런데</em> 값을 찾는 일은 여전히 O(n)이라, 키로 곧장 찾는 해시(키를 계산해 위치를 바로 구하는 방식)가 필요해졌습니다. 다음 레슨에서 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">연산별 복잡도 표</div>
+    <div class="tbl"><table>
+      <tr><th>연산</th><th>배열</th><th>연결 리스트</th></tr>
+      <tr><td>인덱스로 읽기</td><td>O(1)</td><td>O(n)</td></tr>
+      <tr><td>값으로 탐색</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><td>맨 앞 삽입·삭제</td><td>O(n)</td><td>O(1)</td></tr>
+      <tr><td>맨 뒤 삽입</td><td>O(1)*</td><td>O(1)**</td></tr>
+      <tr><td>중간 삽입·삭제</td><td>O(n)</td><td>O(1)***</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>* 크기가 늘어나는 배열(동적 배열)은 칸이 다 찼을 때만 O(n) 복사가 일어나므로 평균으로는 O(1)입니다. 이런 계산을 분할 상환이라 하며, 가끔 드는 큰 비용을 여러 번에 나눠 셉니다.</li>
+      <li>** 마지막 노드를 가리키는 꼬리 포인터(tail, 위치를 가리키는 값)를 가지고 있을 때입니다.</li>
+      <li>*** 삽입할 <b>위치의 노드를 이미 알고 있을 때</b>. 그 위치까지 찾아가는 비용 O(n)은 별도입니다</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: 연결 리스트가 항상 삽입이 빠른 것은 아니다</b>중간 삽입이 O(1)이라는 말은 위치를 이미 안다는 전제입니다. 값으로 위치를 찾아야 한다면 전체는 O(n)이라 배열과 같습니다. 게다가 실제로는 배열이 캐시(자주 쓰는 데이터를 가까이 두는 빠른 메모리) 덕분에 더 빠른 경우가 많습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">스택·큐·덱과 사용처</div>
+    <div class="tbl"><table>
+      <tr><th>구조</th><th>넣기 / 빼기</th><th>대표 사용처</th></tr>
+      <tr><td class="id">스택</td><td>push / pop (같은 쪽)</td><td>함수 호출 스택, 되돌리기(undo), 괄호 검사, DFS</td></tr>
+      <tr><td class="id">큐</td><td>enqueue / dequeue (반대쪽)</td><td>BFS, 작업 대기열, 프린터 대기</td></tr>
+      <tr><td class="id">덱</td><td>양쪽 모두</td><td>슬라이딩 윈도, 스택·큐 겸용</td></tr>
+    </table></div>
+    <p>셋 모두 핵심 연산이 <b>O(1)</b>입니다. 표의 push는 넣기, pop은 꺼내기, enqueue·dequeue는 큐에 넣기·빼기이고, DFS·BFS는 그래프를 훑는 방법(레슨 6), 슬라이딩 윈도는 일정한 구간을 밀면서 보는 기법입니다. 함수가 다른 함수를 부르면 현재 상태를 스택 위에 쌓고, 끝나면 맨 위부터 꺼내 돌아갑니다. 레슨 5의 재귀가 바로 이 구조입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">파이썬에서는 무엇을 쓰나</div>
+<pre class="code"><code>from collections import deque
+
+st = []              # list 를 스택으로
+st.append(1); st.append(2)
+print(st.pop())      # 2  (LIFO)
+
+q = deque()          # deque 를 큐로
+q.append(1); q.append(2)
+print(q.popleft())   # 1  (FIFO)
+
+lst = [1, 2, 3]
+lst.pop(0)           # O(n): 뒤를 전부 당긴다
+q.appendleft(0)      # O(1)</code></pre>
+    <ul class="plain">
+      <li>파이썬 <b>list</b>는 동적 배열입니다. 끝에서 append(붙이기)·pop은 O(1)이고, 앞쪽의 pop(0)·insert(0, x)는 O(n)입니다.</li>
+      <li><b>deque</b>는 양쪽 끝 연산이 O(1)인 이중 연결 구조(앞뒤 양쪽으로 이어진 구조)입니다. 큐가 필요하면 list 대신 deque를 쓰는 것이 기본입니다.</li>
+      <li>deque의 중간 칸을 번호로 찾는 일은 O(n)입니다. 아무 위치나 바로 찾아야 하면 list를 쓰세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 스택으로 괄호 검사</div>
+    <p>문자열 <code>( [ { } ] )</code> 의 괄호가 올바른지 스택으로 확인합니다. 여는 괄호는 push 하고, 닫는 괄호가 나오면 pop 해서 짝이 맞는지 봅니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">( [ { } ] ) 검사</span></summary><div class="pbody"><ol>
+      <li>( → push. 스택 [ ( ]</li>
+      <li>[ → push. 스택 [ (, [ ]</li>
+      <li>{ → push. 스택 [ (, [, { ]</li>
+      <li>} → pop 하면 {. 짝 맞음. 스택 [ (, [ ]</li>
+      <li>] → pop 하면 [. 짝 맞음. 스택 [ ( ]</li>
+      <li>) → pop 하면 (. 짝 맞음. 스택 [ ]</li>
+      <li>끝났고 스택이 비었으므로 <b>올바릅니다</b>. 만약 <code>( [ )</code> 였다면 ) 에서 pop 한 것이 [ 라서 짝이 틀립니다.</li>
+    </ol></div></details>
+    <p>큐는 반대로 먼저 들어온 것이 나갑니다. 큐 [3, 5, 7] 에서 dequeue 하면 3이 나가고 [5, 7]이 됩니다. 이 성질 때문에 가까운 것부터 차례로 방문하는 BFS에 쓰입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 스택과 큐 출력 순서</b>1, 2, 3 을 차례로 넣고 모두 뺄 때 스택은 3, 2, 1, 큐는 1, 2, 3 입니다. 스택은 뒤집고 큐는 그대로입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">원형 큐와 우선순위 큐 한 줄 설명</div>
+    <ul class="plain">
+      <li><b>원형 큐(circular queue)</b> 배열 끝에 닿으면 처음으로 돌아가 빈 칸을 다시 씁니다. 다음 칸 번호는 (i+1) % 크기 로 계산합니다(%는 나눈 나머지).</li>
+      <li><b>우선순위 큐(priority queue)</b> 들어온 순서가 아니라 우선순위가 높은 것이 먼저 나옵니다. 보통 힙(가장 작은 값을 빨리 꺼내는 구조)으로 만들며 레슨 3에서 다룹니다.</li>
+    </ul>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>list.pop(0) 대신 deque</b>파이썬 공식 문서는 list 에서 pop(0), insert(0, v)를 하면 값을 옮기느라 O(n) 비용이 든다고 설명합니다. 반면 deque 는 양쪽 끝의 append 와 pop 이 빠르다고 안내합니다. 그래서 큐가 필요한 BFS 같은 코드에서는 deque 를 씁니다.<small class="src">출처: Python 공식 문서, collections.deque</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">스택·큐·괄호 검사와 속도 비교</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 10분</p>
+      <ol class="steps">
+        <li>스택(list)과 큐(deque)에 1, 2, 3을 넣고 모두 꺼냅니다.<pre class="code"><code>from collections import deque
+
+st = []
+for x in (1, 2, 3):
+    st.append(x)
+print([st.pop() for _ in range(3)])
+
+q = deque()
+for x in (1, 2, 3):
+    q.append(x)
+print([q.popleft() for _ in range(3)])</code></pre><span class="out">예상 결과: [3, 2, 1] / [1, 2, 3]</span></li>
+        <li>스택으로 괄호가 맞는지 검사하는 함수를 만들어 세 문자열에 적용합니다.<pre class="code"><code>def ok(s):
+    st = []
+    pair = {&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}
+    for ch in s:
+        if ch in &quot;([{&quot;:
+            st.append(ch)
+        elif ch in pair:
+            if not st or st.pop() != pair[ch]:
+                return False
+    return not st
+
+print(ok(&quot;([{}])&quot;), ok(&quot;([)]&quot;), ok(&quot;((&quot;))</code></pre><span class="out">예상 결과: True False False</span></li>
+        <li>맨 앞에서 5만 번 꺼낼 때 list 와 deque 의 시간을 비교합니다.<pre class="code"><code>import time
+
+N = 50000
+a = list(range(N))
+d = deque(range(N))
+t = time.perf_counter()
+while a:
+    a.pop(0)
+t1 = time.perf_counter() - t
+t = time.perf_counter()
+while d:
+    d.popleft()
+t2 = time.perf_counter() - t
+print(&quot;list&quot;, round(t1, 3), &quot;deque&quot;, round(t2, 3))</code></pre><span class="out">관찰할 점: list 쪽이 deque 보다 수십 배 이상 오래 걸립니다. 필자 PC 에서는 list 0.088초, deque 0.002초였고 시간은 컴퓨터마다 다릅니다.</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 괄호 검사에 <code>"{[()]}"</code> 와 <code>"(()"</code> 를 넣어 보세요. 또 N 을 100000 으로 키우면 list 시간이 얼마나 늘까요?</p>
+      <details><summary>결과 확인</summary><p>"{[()]}"는 True, "(()"는 False(여는 괄호가 남음)입니다. N 이 2배면 list 의 pop(0) 총 비용은 약 4배(O(N²))로 늘고 deque 는 2배(O(N))로 늘어납니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>스택은 접시, 큐는 줄</b> 접시는 마지막에 얹은 것을 먼저 집고(LIFO), 줄은 먼저 선 사람이 먼저 나갑니다(FIFO).</p><p><b>앞은 deque, 뒤는 list</b> 맨 앞을 자주 건드리면 deque, 끝만 건드리면 list 가 빠릅니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 가짜 선생님의 오답 노트</p>
+      <p>가짜 선생님이 칠판에 세 줄을 적었는데 두 줄이 틀렸습니다. 틀린 줄을 찾아 고치세요. 또 빈 스택에 push(1), push(2), pop(), push(3), push(4), pop() 을 차례로 했을 때 나온 값과 남은 값도 쓰세요. (가) 스택은 먼저 넣은 것이 먼저 나온다. (나) deque 의 popleft 는 O(n)이다. (다) 파이썬 list 의 append 는 평균 O(1)이다.</p>
+      <details><summary>힌트 1</summary><p>스택은 가장 마지막에 넣은 값이 나옵니다. 각 단계마다 스택 상태를 적어 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>스택 상태: [1] → [1,2] → [1] (2 나옴) → [1,3] → [1,3,4] → [1,3] (4 나옴).</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>틀린 줄은 (가)와 (나)입니다. (가)는 스택에서 <b>나중에 넣은 것이 먼저 나온다(LIFO)</b>가 맞고, (나)는 deque 의 popleft 가 <b>O(1)</b> 이라야 맞습니다. (다)는 맞습니다. 스택 실행은 pop 결과가 <b>2, 4</b>이고 남은 값은 아래부터 <b>[1, 3]</b>입니다. 참고로 같은 순서를 큐에 했다면(push 는 넣기, pop 은 맨 앞 빼기) 1, 2 가 들어간 뒤 맨 앞의 1이 나오고, 3, 4 가 들어가 [2,3,4] 가 되고, 다시 2가 나옵니다. 따라서 큐는 <b>1, 2</b>가 나오고 남은 값은 [3, 4]입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>나중에 넣은 데이터가 먼저 나오는 자료구조는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="큐는 먼저 넣은 것이 먼저 나오는 FIFO입니다. 줄 서기와 같고 나중에 넣은 것이 먼저 나오지 않습니다.">큐</button>
+        <button class="opt" type="button" data-ok>스택</button>
+        <button class="opt" type="button" data-why="연결 리스트는 노드가 포인터로 이어진 구조이고 입출력 순서 규칙 자체는 없습니다. LIFO는 스택의 성질입니다.">연결 리스트</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>스택은 접시 더미처럼 마지막에 얹은 것을 먼저 집습니다. LIFO = 스택, FIFO = 큐로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>파이썬 list의 맨 앞 원소를 반복해서 꺼내 큐처럼 쓸 때 더 적합한 대안은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="set은 중복 없는 집합이라 순서와 위치 개념이 없습니다. 먼저 넣은 것을 꺼내는 큐 동작에 맞지 않습니다.">set</button>
+        <button class="opt" type="button" data-why="tuple은 변경 불가능한 시퀀스라 원소를 넣고 뺄 수 없습니다. 큐처럼 변하는 구조에는 쓸 수 없습니다.">tuple</button>
+        <button class="opt" type="button" data-ok>collections.deque</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>list.pop(0)은 O(n)이지만 deque.popleft()는 O(1)입니다. BFS를 짤 때는 항상 deque.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>연결 리스트가 배열보다 유리한 경우로 가장 알맞은 것은? (삽입할 노드의 위치는 이미 알고 있다)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>리스트 중간에 원소를 자주 끼워 넣는다</button>
+        <button class="opt" type="button" data-why="인덱스로 임의 접근하는 일은 배열이 O(1)이고 연결 리스트는 O(n)입니다. 이 경우는 배열이 유리합니다.">i번째 원소를 자주 읽는다</button>
+        <button class="opt" type="button" data-why="메모리 캐시 효율은 연속 배열이 더 좋습니다. 포인터를 따라가는 연결 리스트는 이 점에서 불리합니다.">연속 순회를 최대한 빠르게 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>위치를 알면 포인터 두 개만 고쳐 O(1)에 삽입합니다. 배열은 뒤 원소를 모두 밀어야 해서 O(n)입니다. 위치를 알면 포인터만 고친다고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>스택에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 문장은 옳은 설명입니다. 함수가 호출될 때 복귀 주소와 지역 변수를 스택에 쌓고 끝나면 꺼냅니다.">함수 호출의 복귀 주소 관리에 사용된다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳은 설명입니다. 삽입 push 와 삭제 pop 이 모두 top 한 쪽 끝에서만 일어납니다.">삽입과 삭제가 한쪽 끝에서만 일어난다</button>
+        <button class="opt" type="button" data-ok>가장 먼저 삽입된 데이터가 가장 먼저 삭제된다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳은 설명입니다. 스택의 push·pop 은 top 만 움직이므로 O(1)입니다. 옳지 않은 것은 따로 있습니다.">push 와 pop 은 각각 O(1)이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>먼저 들어간 것이 먼저 나오는 것은 FIFO, 즉 큐의 성질입니다. 스택은 LIFO입니다. "옳지 않은 것" 문제는 보기를 하나씩 참 거짓으로 판정하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADsP</span></div>
+    <p>정보처리기사는 스택·큐에서 값이 나오는 순서 따라가기, LIFO와 FIFO 구분, 연결 리스트에 넣을 때 포인터가 어떻게 바뀌는지를 자주 묻습니다. 파이썬 list와 deque의 차이는 코딩 실기형 문제에서 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>이중 연결 리스트</b> 앞뒤를 가리키는 포인터를 모두 가진 구조입니다. 양쪽 방향으로 훑을 수 있고 삭제가 O(1)입니다.</li>
+      <li><b>동적 배열의 용량 늘리기</b> 가득 차면 2배로 늘리는 이유와, 평균 O(1)이 되는 까닭(분할 상환)을 찾아보세요.</li>
+      <li><b>모노토닉 스택</b> 값이 한 방향으로만 커지거나 작아지게 유지하는 스택입니다. 다음으로 큰 값 찾기 같은 문제를 O(n)에 풉니다.</li>
+      <li><b>메모리 지역성(cache locality)</b> 가까이 놓인 데이터를 한꺼번에 빨리 읽는 성질입니다. 같은 O(n) 훑기라도 배열이 연결 리스트보다 빠른 진짜 이유입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이 네 가지는 모두 "순서가 있는" 구조입니다. 다음 레슨 3에서는 키로 바로 찾는 해시, 부모-자식 관계의 트리, 최솟값을 빨리 꺼내는 힙을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>해시·트리·힙</h2>
+  <p class="hook">책 100만 권 중 한 권을 한 번에 찾아가는 방법이 있습니다. 대신 가끔 두 책이 같은 자리를 놓고 다툽니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>리스트에서 값을 찾으면 O(n)입니다. 사용자 100만 명 중 한 명을 이름으로 찾을 때마다 100만 번 비교할 수는 없습니다. 해시(키로 위치를 바로 계산하는 방법)는 거의 O(1)로 찾게 해 줍니다. 이진 탐색 트리는 O(log n)으로 찾게 해 주고, 힙은 "가장 작은 것"을 O(log n)에 꺼내게 해 줍니다. 딕셔너리, 데이터베이스 인덱스(찾기를 빠르게 하는 목차), 작업 스케줄러(일을 순서대로 맡기는 프로그램), 다익스트라 알고리즘(레슨 6)이 모두 이 셋을 바탕으로 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>해시는 도서관 청구기호입니다. 책 이름에서 "몇 번 서가 몇 번 칸"을 계산해 곧장 갑니다. 트리는 회사 조직도처럼 위에서 아래로 갈라지는 구조이고, 이진 탐색 트리는 "이 값보다 작으면 왼쪽, 크면 오른쪽"으로 매번 절반을 버립니다. 힙은 토너먼트 대진표처럼 가장 강한 선수가 늘 맨 위에 있습니다. 다만 해시는 계산 결과가 같으면 두 책이 같은 칸에 배정될 수 있습니다. 이것을 충돌이라 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">해시 테이블(hash table)</span>은 <b>해시 함수(hash function, 키를 칸 번호로 바꾸는 계산식)</b>로 키를 배열 인덱스로 바꿔서 평균 O(1)에 넣고 찾습니다. 서로 다른 키가 같은 칸 번호를 얻는 일을 <span class="term">충돌(collision)</span>이라 합니다.</li>
+      <li><span class="term">이진 트리(binary tree)</span>는 노드(값을 담은 칸)마다 자식이 최대 2개인 트리입니다. <span class="term">이진 탐색 트리(BST)</span>는 왼쪽 &lt; 부모 &lt; 오른쪽 규칙을 지켜서 찾기를 빠르게 합니다. 이 규칙은 바로 아래 자식만이 아니라 <b>왼쪽 아래 전체(서브트리)와 오른쪽 아래 전체</b>에 적용됩니다.</li>
+      <li><span class="term">힙(heap)</span>은 부모가 자식보다 항상 작거나 같은(최소 힙), 또는 항상 크거나 같은(최대 힙) 완전 이진 트리입니다. <span class="term">우선순위 큐(priority queue)</span>를 만드는 기본 방법입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 친구가 1부터 100 사이의 숫자를 하나 정했습니다. 먼저 50을 부르면 "더 커"라고 합니다. 다음은 75, "더 작아". 다음은 62... 이렇게 매번 절반을 버리면 7번 안에 맞힙니다(2⁷ = 128이 100보다 큽니다). 이것이 <b>이진 탐색과 이진 탐색 트리</b>의 생각입니다.</p><p>사물함 번호를 학번 ÷ 5의 나머지로 정한다고 합시다. 학번 12는 2번, 17도 2번이라 같은 칸을 놓고 만납니다. 이것이 <b>충돌</b>입니다. 한 칸에 두 명이 줄을 서서 쓰게 하면 체이닝, 옆 칸으로 밀어내면 개방 주소법입니다. 이렇게 번호를 계산해 곧장 찾아가는 방법이 <b>해시</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1953 · 한스 피터 루한</b>IBM 에서 키로 계산한 자리에 바로 저장하는 해싱을 생각해 냈다고 전해집니다. <em>그런데</em> 서로 다른 키가 같은 자리에 걸리는 충돌이 생깁니다.</li>
+      <li><b>1962 · 아델슨-벨스키와 란디스</b>BST 가 한쪽으로 쏠리면 O(n)이 되는 문제가 있었습니다. 이를 회전(노드 위치를 돌려 바꾸는 일)으로 높이를 맞추는 AVL 트리로 풀었습니다. <em>그런데</em> 최솟값만 빨리 꺼내고 싶을 때는 트리 전체를 정돈할 필요가 없습니다.</li>
+      <li><b>1964 · 윌리엄스</b>힙을 이용한 정렬을 발표하면서 힙이 알려졌습니다. 부모가 자식보다 작기만 하면 되니 적은 비용으로 최솟값을 관리합니다. <em>그런데</em> 데이터가 디스크에 있으면 노드를 한 개씩 읽는 비용이 너무 큽니다.</li>
+      <li><b>1970 · 바이어와 매크레이트</b>Boeing 연구소에서 한 노드에 키를 많이 담아 디스크 읽기를 줄이는 B-트리를 만들었습니다. 지금도 DB(데이터베이스) 인덱스의 기본입니다. <em>그런데</em> 이 구조들은 담고 찾는 도구일 뿐입니다. 데이터를 줄 세우는 일은 다음 레슨의 정렬이 맡습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">해시: 함수와 충돌 해결</div>
+    <p>해시 함수는 같은 키에는 항상 같은 값을 줘야 하고, 키를 고르게 흩어 놓아야 하며, 계산도 빨라야 합니다. 가장 단순한 예는 <b>나머지 연산</b> h(k) = k mod m 입니다(mod는 나눈 나머지). 충돌을 푸는 방법은 두 가지입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>충돌이 나면</th></tr>
+      <tr><td class="id">체이닝<br>(separate chaining)</td><td>같은 칸에 연결 리스트로 줄줄이 매단다</td></tr>
+      <tr><td class="id">개방 주소법<br>(open addressing)</td><td>다른 빈 칸을 찾는다. 선형 탐사는 한 칸씩, 이차 탐사는 1, 4, 9칸씩 건너뛴다</td></tr>
+    </table></div>
+    <p>키 10, 22, 31, 4, 15 를 크기 m=7 테이블(칸이 7개인 표)에 넣어 봅니다. 7로 나눈 나머지는 각각 3, 1, 3, 4, 1 입니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">체이닝 vs 선형 탐사</span></summary><div class="pbody"><ol>
+      <li><b>체이닝</b>: 10→칸3, 22→칸1, 31→칸3(10 뒤에 연결), 4→칸4, 15→칸1(22 뒤에 연결).</li>
+      <li>결과는 칸1 = 22→15, 칸3 = 10→31, 칸4 = 4 이고 나머지 칸은 비어 있습니다.</li>
+      <li><b>선형 탐사</b>: 10→칸3, 22→칸1, 31은 칸3이 차서 칸4, 4는 칸4가 차서 칸5, 15는 칸1이 차서 칸2.</li>
+      <li>결과는 [칸0 비어 있음, 칸1=22, 칸2=15, 칸3=10, 칸4=31, 칸5=4, 칸6 비어 있음]입니다.</li>
+      <li>4의 원래 자리는 칸4였지만 31 때문에 밀려났습니다. 이렇게 충돌이 또 다른 충돌을 부르는 현상이 <b>군집(clustering)</b>입니다.</li>
+    </ol></div></details>
+    <div class="formula">적재율 α = 저장한 키 수 n ÷ 칸 수 m<small>위 예에서 α = 5/7 ≈ 0.71. 개방 주소법은 α가 1에 가까우면 아주 느려집니다. 그래서 보통 0.7 안팎에서 테이블을 키우고 다시 배치합니다(rehash).</small></div>
+    <ul class="plain">
+      <li>찾는 시간은 평균 O(1)이고, 모든 키가 한 칸에 몰리는 최악에는 O(n)입니다. 키의 정렬 순서는 유지되지 않습니다.</li>
+      <li>개방 주소법에서 키를 지울 때 그냥 비우면 이어서 찾던 길이 끊깁니다. 그래서 "삭제 표시"를 남깁니다.</li>
+      <li>파이썬의 dict(딕셔너리)와 set(집합)이 해시 테이블입니다. 키가 되려면 값이 변하지 않아야 합니다(hashable).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">이진 트리 용어와 순회</div>
+    <ul class="plain">
+      <li><b>루트</b>는 맨 위 노드, <b>리프(잎)</b>는 자식이 없는 노드입니다. <b>깊이</b>는 루트에서 그 노드까지 지나는 선(간선)의 수, <b>높이</b>는 가장 깊은 리프의 깊이입니다.</li>
+      <li><b>완전 이진 트리</b>는 마지막 층만 빼고 모두 꽉 차 있고 마지막 층은 왼쪽부터 채운 트리입니다. <b>포화 이진 트리</b>는 모든 층이 꽉 찬 트리입니다.</li>
+      <li>높이가 h 인 포화 이진 트리의 노드 수는 2^(h+1) − 1 개입니다.</li>
+    </ul>
+    <p>다음 트리로 순회(노드를 빠짐없이 한 번씩 방문하는 일)를 따라가 봅니다. A의 자식은 B, C, B의 자식은 D, E, C의 오른쪽 자식은 F 입니다.</p>
+    <figure><div class="svgbox"><svg viewBox="0 0 320 170" role="img" aria-label="루트 A, 자식 B와 C, B의 자식 D와 E, C의 오른쪽 자식 F">
+      <g stroke="var(--line)" stroke-width="2"><line x1="160" y1="26" x2="100" y2="76"/><line x1="160" y1="26" x2="220" y2="76"/><line x1="100" y1="76" x2="60" y2="130"/><line x1="100" y1="76" x2="140" y2="130"/><line x1="220" y1="76" x2="260" y2="130"/></g>
+      <g fill="var(--bg)" stroke="var(--accent)" stroke-width="2"><circle cx="160" cy="26" r="16"/><circle cx="100" cy="76" r="16"/><circle cx="220" cy="76" r="16"/><circle cx="60" cy="130" r="16"/><circle cx="140" cy="130" r="16"/><circle cx="260" cy="130" r="16"/></g>
+      <g fill="var(--ink)" font-size="14" text-anchor="middle"><text x="160" y="31">A</text><text x="100" y="81">B</text><text x="220" y="81">C</text><text x="60" y="135">D</text><text x="140" y="135">E</text><text x="260" y="135">F</text></g>
+    </svg></div><figcaption>순회 연습용 이진 트리</figcaption></figure>
+    <div class="tbl"><table>
+      <tr><th>순회</th><th>방문 순서 규칙</th><th>결과</th></tr>
+      <tr><td class="id">전위</td><td>루트 → 왼쪽 → 오른쪽</td><td>A B D E C F</td></tr>
+      <tr><td class="id">중위</td><td>왼쪽 → 루트 → 오른쪽</td><td>D B E A C F</td></tr>
+      <tr><td class="id">후위</td><td>왼쪽 → 오른쪽 → 루트</td><td>D E B F C A</td></tr>
+      <tr><td class="id">레벨</td><td>위층부터 왼쪽→오른쪽 (큐 사용)</td><td>A B C D E F</td></tr>
+    </table></div>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">중위 순회 D B E A C F</span></summary><div class="pbody"><ol>
+      <li>A 의 왼쪽 B 로 내려가고, B 의 왼쪽 D 로 내려갑니다. D 는 자식이 없으니 <b>D 방문</b>.</li>
+      <li>B 로 올라와 <b>B 방문</b>, 오른쪽 E 로 가서 <b>E 방문</b>.</li>
+      <li>A 로 올라와 <b>A 방문</b>, 오른쪽 C 로 갑니다. C 의 왼쪽은 없으므로 <b>C 방문</b>, 오른쪽 F 로 가서 <b>F 방문</b>.</li>
+    </ol></div></details>
+    <div class="trap"><b>자주 틀리는 함정: 이름은 루트의 위치</b>전위(pre)는 루트가 앞, 중위(in)는 루트가 가운데, 후위(post)는 루트가 뒤입니다. 왼쪽이 오른쪽보다 먼저인 점은 셋 모두 같습니다. 수식을 담은 트리를 후위로 순회하면 후위 표기법(연산자를 뒤에 쓰는 수식, postfix)이 됩니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">이진 탐색 트리(BST)와 균형 트리</div>
+    <p>8, 3, 10, 1, 6, 14, 4 를 차례로 BST 에 넣으면 8이 루트, 3은 왼쪽, 10은 오른쪽, 1은 3의 왼쪽, 6은 3의 오른쪽, 14는 10의 오른쪽, 4는 6의 왼쪽에 놓입니다. 4를 찾으려면 8 → 3 → 6 → 4, 세 번 내려갑니다. <b>BST를 중위 순회하면 항상 오름차순</b>이 됩니다. 이 트리는 1 3 4 6 8 10 14 가 됩니다.</p>
+    <ul class="plain">
+      <li>찾기·넣기·지우기는 평균 O(log n)입니다. 하지만 1, 2, 3, 4, ... 처럼 정렬된 순서로 넣으면 한 줄로 늘어선 <b>편향 트리</b>가 되어 O(n)이 됩니다.</li>
+      <li><b>균형 트리</b>는 넣거나 지울 때 회전(rotation, 노드 위치를 바꿔 모양을 맞추는 일)으로 높이를 log n 으로 유지합니다. 대표로 <b>AVL 트리</b>(좌우 높이 차가 1 이하), <b>레드-블랙 트리</b>, 디스크용 <b>B-트리</b>(DB 인덱스)가 있습니다.</li>
+      <li>지울 때 자식이 0개면 그냥 지우고, 1개면 그 자식으로 바꿉니다. 2개면 오른쪽 서브트리(오른쪽 자식 아래 전체)의 최솟값(중위 후속자)으로 바꿉니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">힙과 우선순위 큐</div>
+    <p>힙은 배열에 담습니다. 칸 번호를 0부터 세면 i 번 칸의 부모는 (i−1)//2 번, 자식은 2i+1 번과 2i+2 번입니다(//는 나눈 몫). 최소 힙의 루트는 항상 최솟값입니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">최소 힙 삽입 5, 3, 8, 1</span></summary><div class="pbody"><ol>
+      <li>5 삽입 → [5]</li>
+      <li>3 삽입 → 맨 끝에 놓고 부모 5 와 비교합니다. 3 &lt; 5 라서 자리를 바꿉니다 → [3, 5]</li>
+      <li>8 삽입 → 부모 3 보다 크니 그대로 둡니다 → [3, 5, 8]</li>
+      <li>1 삽입 → 3번 칸에 놓습니다. 부모는 1번 칸의 5 이므로 자리를 바꿉니다 → [3, 1, 8, 5]. 부모 3 과 또 비교해 바꿉니다 → <b>[1, 3, 8, 5]</b></li>
+    </ol></div></details>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">최솟값 삭제(pop)</span></summary><div class="pbody"><ol>
+      <li>[1, 3, 8, 5] 에서 루트 1 을 꺼냅니다.</li>
+      <li>마지막 원소 5 를 루트 자리로 올립니다 → [5, 3, 8]</li>
+      <li>자식 3, 8 중 작은 3 과 비교해 5 &gt; 3 이므로 자리를 바꿉니다 → <b>[3, 5, 8]</b>. 이 과정을 아래로 내려가며 반복합니다(sift-down).</li>
+    </ol></div></details>
+    <div class="formula">삽입 O(log n), 최솟값 꺼내기 O(log n), 최솟값 보기 O(1)<small>높이가 log n 이라 위로(sift-up) 또는 아래로(sift-down) 최대 log n 번 자리를 바꿉니다. 배열 하나를 힙으로 바꾸는 heapify 는 O(n)입니다.</small></div>
+<pre class="code"><code>import heapq
+
+h = []
+for x in [5, 3, 8, 1]:
+    heapq.heappush(h, x)
+print(h)                  # [1, 3, 8, 5]
+print(heapq.heappop(h))   # 1
+print(h)                  # [3, 5, 8]</code></pre>
+    <div class="trap"><b>자주 틀리는 함정: 힙은 정렬된 배열이 아니다</b>힙은 부모와 자식 사이의 크고 작음만 보장합니다. [1, 3, 8, 5] 에서 형제인 3 과 8 의 순서, 5 의 위치는 정해져 있지 않습니다. 또 파이썬 heapq 는 최소 힙만 있으므로, 최대 힙이 필요하면 값에 −를 붙여 씁니다.</div>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>자바 8 HashMap 의 안전장치</b>자바 8 의 HashMap 은 충돌로 한 칸의 연결 리스트가 길어지면(임계값 8) 그 칸을 균형 트리로 바꿉니다. 그러면 가장 나쁜 경우의 탐색 시간이 O(n)에서 O(log n)으로 줄어듭니다. 충돌을 일부러 일으키는 공격에도 견딥니다. 해시의 약점을 트리가 채워 준다는 것이 배울 점입니다.<small class="src">출처: OpenJDK, JEP 180: Handle Frequent HashMap Collisions with Balanced Trees</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">해시 충돌, 힙, BST 를 코드로 확인</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>키 10, 22, 31, 4, 15 를 크기 7 테이블에 체이닝으로 넣습니다.<pre class="code"><code>m = 7
+table = [[] for _ in range(m)]
+for k in (10, 22, 31, 4, 15):
+    table[k % m].append(k)
+print(table)</code></pre><span class="out">예상 결과: [[], [22, 15], [], [10, 31], [4], [], []]</span></li>
+        <li>같은 키를 선형 탐사(개방 주소법)로 넣습니다.<pre class="code"><code>slots = [None] * 7
+for k in (10, 22, 31, 4, 15):
+    i = k % 7
+    while slots[i] is not None:
+        i = (i + 1) % 7
+    slots[i] = k
+print(slots)</code></pre><span class="out">예상 결과: [None, 22, 15, 10, 31, 4, None]</span></li>
+        <li>heapq 로 5, 3, 8, 1 을 넣고 최솟값을 꺼냅니다.<pre class="code"><code>import heapq
+
+h = []
+for x in (5, 3, 8, 1):
+    heapq.heappush(h, x)
+print(h)
+print(heapq.heappop(h), h)</code></pre><span class="out">예상 결과: [1, 3, 8, 5] / 1 [3, 5, 8]</span></li>
+        <li>BST 에 8, 3, 10, 1, 6, 14, 4 를 넣고 중위 순회합니다.<pre class="code"><code>def insert(t, x):
+    if t is None:
+        return [x, None, None]
+    side = 1 if x &lt; t[0] else 2
+    t[side] = insert(t[side], x)
+    return t
+
+def inorder(t):
+    if t is None:
+        return []
+    return inorder(t[1]) + [t[0]] + inorder(t[2])
+
+root = None
+for x in (8, 3, 10, 1, 6, 14, 4):
+    root = insert(root, x)
+print(inorder(root))</code></pre><span class="out">예상 결과: [1, 3, 4, 6, 8, 10, 14]</span></li>
+        <li>정렬된 순서로 넣은 BST 와 높이를 비교합니다.<pre class="code"><code>def height(t):
+    if t is None:
+        return 0
+    return 1 + max(height(t[1]), height(t[2]))
+
+line = None
+for x in range(1, 8):
+    line = insert(line, x)
+print(height(root), height(line))</code></pre><span class="out">예상 결과: 4 7 (이 함수는 층 수를 셉니다. 본문 정의대로 간선 수로 세면 1씩 작은 3 과 6 입니다)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 3단계의 넣는 순서를 (1, 3, 5, 8)로 바꿔도 heappop 결과는 어떨까요? 5단계에서 range(1, 8) 대신 range(1, 16) 이면 한 줄 트리의 높이는요?</p>
+      <details><summary>결과 확인</summary><p>순서를 바꿔도 heappop 은 항상 최솟값 1 을 먼저 줍니다(배열 모양만 달라집니다). 한 줄로 쏠린 트리는 15층(간선 수로는 14)이 되어, 평균 O(log n)이던 것이 최악 O(n)이 되는 것을 볼 수 있습니다. 중위 순회가 오름차순이라는 점도 확인했습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>전중후는 루트의 자리</b> 전위는 루트가 맨 앞, 중위는 가운데, 후위는 맨 뒤입니다. 왼쪽은 언제나 오른쪽보다 먼저입니다.</p><p><b>BST 의 중위는 오름차순</b> BST 문제에서 중위 순회가 나오면 정렬된 결과를 떠올리세요.</p><p><b>힙 인덱스</b> 0부터 세면 부모 (i−1)//2, 자식 2i+1, 2i+2 입니다. i=3 의 부모는 (3−1)//2 = 1 입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">순회와 BST 복원</p>
+      <p>BST에 5, 2, 8, 1, 3 을 차례로 삽입했습니다. (1) 전위 순회 결과와 (2) 중위 순회 결과를 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>5가 루트, 2는 왼쪽, 8은 오른쪽, 1은 2의 왼쪽, 3은 2의 오른쪽입니다.</p></details>
+      <details><summary>힌트 2</summary><p>전위는 루트 먼저입니다. 5를 쓰고 왼쪽 서브트리(2,1,3)를 전위로, 그다음 8입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>전위: 5 → (2 → 1 → 3) → 8 이므로 <b>5 2 1 3 8</b>. 중위: (1 2 3) → 5 → 8 이므로 <b>1 2 3 5 8</b>이며 BST의 중위 순회라서 오름차순이 나옵니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>해시 테이블에서 서로 다른 키가 같은 칸에 배정되는 현상은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>충돌</button>
+        <button class="opt" type="button" data-why="회전은 AVL 같은 균형 트리가 높이를 맞추려고 노드 위치를 바꾸는 연산입니다. 해시와 무관합니다.">회전</button>
+        <button class="opt" type="button" data-why="오버플로는 정해진 크기를 넘쳐 저장하지 못하는 상황을 말합니다. 같은 칸에 배정되는 것은 충돌입니다.">오버플로</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>서로 다른 키가 같은 해시값을 얻으면 충돌입니다. 체이닝이나 개방 주소법으로 해결합니다. 같은 칸이면 줄 세우거나(체이닝) 옆 칸으로(개방 주소).</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>BST를 중위 순회했을 때 나오는 결과는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="삽입한 순서는 보존되지 않습니다. 트리의 모양은 삽입 순서에 따라 달라지지만 중위 결과는 늘 같습니다.">삽입한 순서</button>
+        <button class="opt" type="button" data-ok>오름차순 정렬된 키</button>
+        <button class="opt" type="button" data-why="내림차순은 오른쪽부터 방문하는 역중위 순회에서 나옵니다. 일반 중위 순회는 왼쪽부터라 오름차순입니다.">내림차순 정렬된 키</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>왼쪽(작은 값) → 루트 → 오른쪽(큰 값) 순이므로 오름차순입니다. BST 문제의 단골 정답입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>최소 힙 [2, 5, 4, 9, 6] 에 1을 삽입한 직후의 배열은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1이 맨 끝에 그대로 있는 상태입니다. 부모 4(인덱스 2)보다 작으므로 위로 교환해야 합니다. 힙 규칙이 깨져 있습니다.">[2, 5, 4, 9, 6, 1]</button>
+        <button class="opt" type="button" data-why="1이 부모 4 와 한 번만 바뀐 상태입니다. 새 부모 2 도 1 보다 크니 한 번 더 교환해야 루트까지 올라갑니다.">[2, 5, 1, 9, 6, 4]</button>
+        <button class="opt" type="button" data-ok>[1, 5, 2, 9, 6, 4]</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>1은 인덱스 5에 놓이고 부모는 (5−1)//2 = 2 의 값 4, 다시 부모 0 의 2 와 교환되어 루트가 됩니다. 결과 [1, 5, 2, 9, 6, 4]. 새 값은 끝에서 위로 올라갑니다(sift-up).</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>이진 트리의 전위 순회가 A B D E C F, 중위 순회가 D B E A C F 일 때 후위 순회 결과는? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="D E B C F A 는 C 와 F 의 순서가 뒤바뀐 결과입니다. C 의 오른쪽 자식이 F 이므로 후위에서는 F 가 C 보다 먼저 옵니다.">D E B C F A</button>
+        <button class="opt" type="button" data-why="F E D C B A 는 단순히 역순으로 쓴 것으로 후위 순회 규칙이 아닙니다. 왼쪽, 오른쪽, 루트 순서를 따라야 합니다.">F E D C B A</button>
+        <button class="opt" type="button" data-why="A B C D E F 는 레벨 순회 결과입니다. 후위는 루트를 맨 마지막에 방문하므로 A 가 끝에 와야 합니다.">A B C D E F</button>
+        <button class="opt" type="button" data-ok>D E B F C A</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>전위의 첫 값 A 가 루트, 중위에서 A 왼쪽 D B E 가 왼쪽 서브트리, 오른쪽 C F 가 오른쪽입니다. 후위는 왼쪽(D E B), 오른쪽(F C), 루트(A) 이므로 D E B F C A. 전위로 루트를 찾고 중위로 좌우를 가르세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">SQLD</span></div>
+    <p>정보처리기사에는 순회 결과 묻기, 전위·중위로 후위 구하기, 해시 충돌 푸는 법, 힙에 넣은 뒤의 배열 모양이 자주 나옵니다. SQLD 에서는 인덱스가 B-트리라는 점과 해시 조인(해시로 두 표를 맞붙이는 방법)이 개념으로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>AVL 회전 4종(LL, RR, LR, RL)</b> 균형 트리가 높이를 맞추는 구체적인 방법입니다. 직접 그려 보세요.</li>
+      <li><b>B-트리와 B+트리</b> 데이터베이스 인덱스가 디스크를 읽는 횟수를 줄이는 구조입니다.</li>
+      <li><b>트라이(trie)</b> 글자를 하나씩 따라 내려가는 트리입니다. 앞부분이 같은 낱말 찾기와 자동 완성에 씁니다.</li>
+      <li><b>이진 힙과 피보나치 힙</b> 다익스트라의 이론상 복잡도를 줄이는 힙의 변형을 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 자료구조 도구함이 갖춰졌습니다. 다음 레슨 4에서는 이 구조 위에서 데이터를 정렬하는 여섯 알고리즘과 이진 탐색을 비교합니다. 힙 정렬은 방금 배운 힙을 그대로 씁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>정렬과 이진 탐색</h2>
+  <p class="hook">10억 개 중 하나를 30번 만에 찾을 수 있습니다. 단, 미리 줄을 세워 놓았다면요.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>정렬된 데이터는 많은 일을 공짜로 해 줍니다. 이진 탐색(절반씩 버리며 찾는 방법)으로 100만 개 중 하나를 20번 만에 찾고, 같은 값을 쉽게 찾고, 중앙값(가운데 값, median)을 바로 읽습니다. 데이터 전처리(쓰기 좋게 데이터를 손질하는 일), 순위 매기기, k-NN(가까운 이웃을 보고 판단하는 방법)의 이웃 고르기에도 정렬이 들어갑니다. 정렬 알고리즘 여섯 가지의 <b>비교표</b>는 시험에서 가장 많이 묻는 내용 중 하나입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>카드 게임에서 손패를 정렬하는 방법은 알고리즘마다 다릅니다. 삽입 정렬은 카드를 한 장씩 뽑아 이미 정렬된 손패의 알맞은 자리에 끼웁니다. 선택 정렬은 남은 카드 중 가장 작은 것을 골라 앞에 놓습니다. 병합 정렬은 카드를 반으로 나눠 각각 정렬한 뒤 두 더미를 합칩니다. 다만 컴퓨터는 카드를 한눈에 보지 못하고 두 값씩만 비교할 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">비교 기반 정렬</span>은 두 값을 비교해서만 순서를 정합니다. 이 방식은 아무리 잘해도 <b>Ω(n log n)</b>보다 빠를 수 없습니다(하한, 이보다 좋아질 수 없는 한계). 이보다 빠르게 하려면 계수 정렬(값을 세어서 정렬하는 방법)처럼 값의 범위를 이용해야 합니다.</li>
+      <li><span class="term">안정 정렬(stable sort)</span>은 값이 같은 원소들의 <b>원래 상대 순서를 유지</b>하는 정렬이고, <span class="term">제자리 정렬(in-place)</span>은 추가로 쓰는 메모리가 O(1) 안팎인 정렬입니다.</li>
+      <li><span class="term">이진 탐색(binary search)</span>은 <b>정렬된 배열</b>에서 가운데 값과 비교해 절반씩 버리면서 O(log n)에 찾습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 손에 카드 [7, 3, 5, 1]이 있습니다. 왼쪽부터 한 장씩 정리된 손패에 끼워 넣습니다. 3을 7 앞에 끼워 [3, 7], 5를 3과 7 사이에 끼워 [3, 5, 7], 1을 맨 앞에 끼워 [1, 3, 5, 7]이 됩니다. 이것이 곧 <b>삽입 정렬</b>입니다.</p><p>업다운 게임도 같은 모양입니다. 1부터 100 사이에서 정답이 37이라면 50(다운) → 25(업) → 37 처럼 절반씩 줄입니다. 숫자가 줄 서 있어야 가능한 방법입니다. 그래서 <b>이진 탐색은 정렬된 데이터에서만</b> 쓸 수 있습니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1945년경 · 폰 노이만</b>반으로 나눠 각각 정렬한 뒤 합치는 병합 정렬이 이 무렵 만들어졌다고 알려져 있습니다. <em>그런데</em> 합칠 때 추가 메모리가 듭니다.</li>
+      <li><b>1959 · 토니 호어</b>기준값(피벗)을 정해 작은 쪽과 큰 쪽으로 나누는 퀵 정렬을 생각해 냈습니다(1961 발표). 기계 번역 사전을 정렬하다 떠올렸다고 전해집니다. <em>그런데</em> 피벗이 나쁘면 최악이 O(n²)입니다.</li>
+      <li><b>1964 · 윌리엄스</b>힙 정렬로, 가장 나쁜 경우에도 O(n log n)이면서 제자리인 방법을 얻었습니다. <em>그런데</em> 실제 데이터에는 이미 정렬된 구간이 많은데, 이 방법은 그것을 활용하지 못합니다.</li>
+      <li><b>2002 · 팀 피터스</b>이미 정렬된 구간을 찾아 병합하고 작은 구간은 삽입 정렬로 처리하는 팀소트를 파이썬용으로 만들었습니다. <em>그런데</em> 정교한 알고리즘일수록 버그(오류)가 숨기 쉽습니다. 2015년 연구진이 팀소트 구현의 결함을 찾았습니다. 문제를 쪼개 같은 방법으로 푸는 재귀는 다음 레슨에서 정리합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">여섯 정렬 비교표</div>
+    <div class="tbl"><table>
+      <tr><th>정렬</th><th>평균 / 최악</th><th>안정 / 제자리</th></tr>
+      <tr><td class="id">버블</td><td>n² / n²</td><td>안정 / 제자리</td></tr>
+      <tr><td class="id">선택</td><td>n² / n²</td><td>불안정 / 제자리</td></tr>
+      <tr><td class="id">삽입</td><td>n² / n²</td><td>안정 / 제자리</td></tr>
+      <tr><td class="id">병합</td><td>n log n / n log n</td><td>안정 / 아님(O(n) 추가)</td></tr>
+      <tr><td class="id">퀵</td><td>n log n / n²</td><td>불안정 / 제자리</td></tr>
+      <tr><td class="id">힙</td><td>n log n / n log n</td><td>불안정 / 제자리</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>삽입 정렬은 <b>이미 거의 정렬된</b> 입력에서 가장 좋은 경우가 O(n)이라 작은 배열이나 마무리에 좋습니다. 버블 정렬도 교환이 없으면 끝내는 방식이면 가장 좋은 경우가 O(n)입니다.</li>
+      <li>퀵 정렬의 최악 O(n²)은 피벗이 매번 최솟값이나 최댓값이 되는 경우입니다. 이미 정렬된 입력에서 첫 원소를 피벗으로 쓰면 그렇게 됩니다. 피벗을 무작위로 고르면 피할 수 있습니다.</li>
+      <li>병합 정렬은 안정적이고 최악도 n log n 이라 연결 리스트와 외부 정렬(디스크 위 정렬)에 좋습니다. 파이썬 sorted·list.sort 의 팀소트(Timsort)는 병합과 삽입을 섞은 방식이고 안정 정렬입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 삽입·선택·버블</div>
+    <p>배열 [5, 2, 4, 1, 3] 을 <b>삽입 정렬</b>로 정렬합니다. 왼쪽을 정렬된 구역으로 보고, 다음 원소를 그 구역의 알맞은 자리에 끼웁니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">삽입 정렬 [5,2,4,1,3]</span></summary><div class="pbody"><ol>
+      <li>2 를 끼웁니다. 5 보다 작아서 5가 밀립니다 → [2, 5, 4, 1, 3]</li>
+      <li>4 를 끼웁니다. 5 만 밀립니다 → [2, 4, 5, 1, 3]</li>
+      <li>1 을 끼웁니다. 5, 4, 2 가 모두 밀립니다 → [1, 2, 4, 5, 3]</li>
+      <li>3 을 끼웁니다. 5, 4 가 밀립니다 → <b>[1, 2, 3, 4, 5]</b></li>
+    </ol></div></details>
+    <p><b>선택 정렬</b>은 남은 구간의 최솟값을 찾아 맨 앞 값과 자리를 바꿉니다(↔는 서로 바꾼다는 뜻). [64, 25, 12, 22, 11] 은 11↔64 → [11, 25, 12, 22, 64], 12↔25 → [11, 12, 25, 22, 64], 22↔25 → [11, 12, 22, 25, 64] 로 끝납니다. 멀리 있는 값과 바꾸다 보면 같은 값끼리 순서가 뒤바뀔 수 있으므로 <b>불안정</b>합니다. [3a, 3b, 2] 에서 2와 3a를 바꾸면 [2, 3b, 3a] 가 되어 3b가 3a 앞으로 옵니다.</p>
+    <p><b>버블 정렬</b>은 이웃끼리 비교해 큰 값을 오른쪽으로 보냅니다. [5, 1, 4, 2, 8] 의 1회전은 5↔1, 5↔4, 5↔2, 5와 8은 그대로로 [1, 4, 2, 5, 8], 2회전은 4↔2 로 [1, 2, 4, 5, 8] 입니다. 총 교환은 4번이고, 이 값은 <b>역순쌍(inversion, 순서가 뒤바뀐 두 값의 짝)</b>의 수와 같습니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">퀵 정렬 분할(Lomuto) [7,2,9,4,3,6]</span></summary><div class="pbody"><ol>
+      <li>피벗을 마지막 값 6 으로 잡고, 6 이하인 값을 왼쪽에 모읍니다.</li>
+      <li>7 은 큽니다. 2 는 작으므로 7과 바꿉니다 → [2, 7, 9, 4, 3, 6]</li>
+      <li>9 는 큽니다. 4 는 작으므로 7과 바꿉니다 → [2, 4, 9, 7, 3, 6]</li>
+      <li>3 은 작으므로 9와 바꿉니다 → [2, 4, 3, 7, 9, 6]</li>
+      <li>마지막에 피벗 6 을 첫 큰 값 7 의 자리와 바꿉니다 → <b>[2, 4, 3, 6, 9, 7]</b>. 6은 제자리를 찾았습니다. 왼쪽 [2,4,3], 오른쪽 [9,7]도 같은 방법을 반복해서(재귀) 정렬합니다.</li>
+    </ol></div></details>
+<pre class="code"><code>def insertion_sort(a):
+    for i in range(1, len(a)):
+        key = a[i]
+        j = i - 1
+        while j &gt;= 0 and a[j] &gt; key:
+            a[j + 1] = a[j]   # 큰 값을 한 칸 민다
+            j -= 1
+        a[j + 1] = key
+    return a
+
+print(insertion_sort([5, 2, 4, 1, 3]))</code></pre>
+    <div class="trap"><b>자주 틀리는 함정: 안정과 제자리는 다른 성질</b>퀵은 제자리지만 불안정하고, 병합은 안정이지만 제자리가 아닙니다. 또 선택 정렬은 항상 n² 이라 가장 좋은 경우도 O(n²)입니다(삽입·버블과 다릅니다).</div>
+  </div>
+
+  <div class="blk"><div class="lab">안정 정렬이 왜 중요한가</div>
+    <p>학생을 점수로 정렬한 뒤 반별로 다시 정렬하는 경우를 생각해 보세요. 두 번째 정렬이 안정이면 같은 반 안에서 점수 순서가 그대로 남습니다. 불안정이면 같은 반 안의 점수 순서가 섞입니다. 여러 기준으로 차례로 정렬할 때(예: 먼저 이름순, 다음 나이순) 안정성이 필요합니다. 힙 정렬은 힙에서 최댓값을 꺼내 뒤로 보내는 방식이고 O(n log n)이며 제자리입니다. 레슨 3의 힙을 그대로 씁니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">이진 탐색: 조건과 단계 수</div>
+    <p>조건은 두 가지입니다. 배열이 <b>정렬되어 있어야</b> 하고, 가운데 원소를 <b>칸 번호로 O(1)에 바로 찾을 수 있어야</b> 합니다(연결 리스트에서는 쓸 수 없습니다). 한 번 비교할 때마다 찾을 범위가 절반이 됩니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">[2,5,8,12,16,23,38,56,72,91]에서 23</span></summary><div class="pbody"><ol>
+      <li>범위는 0~9 이고 가운데 4번 칸의 값은 16 입니다. 23 &gt; 16 이므로 오른쪽으로 갑니다 → 범위 5~9</li>
+      <li>가운데 7번 칸의 값은 56 입니다. 23 &lt; 56 이므로 왼쪽으로 갑니다 → 범위 5~6</li>
+      <li>가운데 5번 칸의 값은 23 입니다. 찾았습니다! <b>3번 비교</b>했습니다.</li>
+    </ol></div></details>
+<pre class="code"><code>def bsearch(a, t):
+    lo, hi = 0, len(a) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == t:
+            return mid
+        if a[mid] &lt; t:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1</code></pre>
+    <div class="formula">최악 비교 횟수 = ⌊log₂ n⌋ + 1<small>n=1000 이면 10번, n=100만이면 20번, n=10억이면 30번. 10억 개도 30번이면 됩니다.</small></div>
+    <p>정렬에 O(n log n)이 들기 때문에, <b>한 번만 찾을 때는 선형 탐색(앞에서부터 하나씩 보기)이 이득</b>입니다. 여러 번 찾을 때는 정렬한 뒤 이진 탐색을 하는 편이 이득입니다. 파이썬에서는 bisect 모듈을 씁니다.</p>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>팀소트는 어디서 쓰이나</b>팀소트는 파이썬의 기본 정렬이고, 자바 SE 7 의 객체 정렬과 V8(크롬 70의 V8 7.0)의 Array.prototype.sort 에도 채택되었습니다. 안정 정렬이면서 거의 정렬된 데이터에 강해 실제로 쓰기에 알맞다는 점이 채택 이유로 소개됩니다.<small class="src">출처: V8 블로그, Getting things sorted in V8</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">삽입 정렬 이동 횟수와 이진 탐색 단계 세기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>삽입 정렬 함수를 만들어 세 가지 입력의 이동 횟수를 봅니다.<pre class="code"><code>def insertion(a):
+    a = a[:]
+    moves = 0
+    for i in range(1, len(a)):
+        key, j = a[i], i - 1
+        while j &gt;= 0 and a[j] &gt; key:
+            a[j + 1] = a[j]
+            j -= 1
+            moves += 1
+        a[j + 1] = key
+    return a, moves
+
+print(insertion([5, 2, 4, 1, 3]))
+print(insertion([1, 2, 3, 4, 5]))
+print(insertion([5, 4, 3, 2, 1]))</code></pre><span class="out">예상 결과: ([1, 2, 3, 4, 5], 7) / ([1, 2, 3, 4, 5], 0) / ([1, 2, 3, 4, 5], 10)</span></li>
+        <li>파이썬 sorted 가 안정 정렬인지 확인합니다.<pre class="code"><code>people = [(&quot;민&quot;, 2), (&quot;수&quot;, 1), (&quot;진&quot;, 2), (&quot;호&quot;, 1)]
+print(sorted(people, key=lambda p: p[1]))</code></pre><span class="out">예상 결과: [(&#x27;수&#x27;, 1), (&#x27;호&#x27;, 1), (&#x27;민&#x27;, 2), (&#x27;진&#x27;, 2)]</span></li>
+        <li>이진 탐색의 비교 횟수를 세어 봅니다.<pre class="code"><code>def bsearch(a, t):
+    lo, hi, steps = 0, len(a) - 1, 0
+    while lo &lt;= hi:
+        steps += 1
+        mid = (lo + hi) // 2
+        if a[mid] == t:
+            return mid, steps
+        if a[mid] &lt; t:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1, steps
+
+a = list(range(0, 2000, 2))
+print(bsearch(a, 1000), bsearch(a, 7))</code></pre><span class="out">예상 결과: (500, 9) (-1, 10)</span></li>
+        <li>100만 개 배열에서도 비교 횟수를 봅니다.<pre class="code"><code>big = list(range(1000000))
+print(bsearch(big, 999999), bsearch(big, -5))</code></pre><span class="out">예상 결과: (999999, 20) (-1, 19)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계에 길이 6인 거꾸로 정렬 [6, 5, 4, 3, 2, 1]을 넣으면 이동 횟수가 몇일지 먼저 예측한 뒤 실행해 보세요.</p>
+      <details><summary>결과 확인</summary><p>이미 정렬된 입력은 이동 0번(최선 O(n)), 거꾸로는 5×4÷2 = 10번(최악 n(n−1)/2). 길이 6의 거꾸로 정렬은 6×5÷2 = 15번입니다. 이동 횟수는 역순쌍의 수와 같습니다. 이진 탐색은 100만 개에서도 최대 20번이라 ⌊log₂ n⌋ + 1 과 맞습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>안정은 버삽병, 불안정은 선퀵힙</b> 안정 정렬은 버블·삽입·병합이고, 불안정 정렬은 선택·퀵·힙입니다. 각각 앞 글자 3개를 외우세요.</p><p><b>이진 탐색 횟수</b> ⌊log₂ n⌋ + 1 입니다. 1,000개면 10번, 100만이면 20번, 10억이면 30번입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">선택 정렬 추적과 이진 탐색 횟수</p>
+      <p>(1) [29, 10, 14, 37, 13] 을 선택 정렬하며 각 회전 후 배열을 쓰세요. (2) 길이 1,000,000 인 정렬 배열의 이진 탐색 최악 비교 횟수는?</p>
+      <details><summary>힌트 1</summary><p>1회전에서 전체 최솟값 10 을 찾아 맨 앞 29 와 바꿉니다.</p></details>
+      <details><summary>힌트 2</summary><p>(2)는 2를 몇 번 곱해야 100만을 넘는지 보세요. 2²⁰ = 1,048,576 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 1회전 [10, 29, 14, 37, 13], 2회전(최솟값 13) [10, 13, 14, 37, 29], 3회전(14 제자리) [10, 13, 14, 37, 29], 4회전(29↔37) <b>[10, 13, 14, 29, 37]</b>. (2) ⌊log₂ 1,000,000⌋ + 1 = 19 + 1 = <b>20번</b>입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>이진 탐색을 쓰기 위해 반드시 필요한 조건은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="중복이 없을 필요는 없습니다. 중복이 있어도 이진 탐색은 동작하며 어느 위치를 찾을지만 정해 주면 됩니다.">데이터에 중복이 없을 것</button>
+        <button class="opt" type="button" data-why="원소 개수가 짝수일 필요는 없습니다. 가운데 인덱스는 내림 나눗셈으로 구하니 홀짝과 무관합니다.">원소 개수가 짝수일 것</button>
+        <button class="opt" type="button" data-ok>데이터가 정렬되어 있을 것</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>가운데 값과 비교해 한쪽을 통째로 버릴 수 있는 것은 정렬 덕분입니다. 정렬 + 인덱스 접근, 이 둘이 조건입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>평균 시간 복잡도가 O(n log n)이고 최악도 O(n log n)이며 안정 정렬인 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>병합 정렬</button>
+        <button class="opt" type="button" data-why="퀵 정렬은 평균 n log n 이지만 최악이 n²이고 불안정입니다. 둘 다 조건에 어긋납니다.">퀵 정렬</button>
+        <button class="opt" type="button" data-why="힙 정렬은 최악도 n log n 이지만 불안정합니다. 안정 조건에서 탈락합니다.">힙 정렬</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>병합 정렬만 세 조건을 모두 만족합니다. 대신 추가 메모리 O(n)이 듭니다. 안정 정렬 = 버블·삽입·병합으로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>이미 거의 정렬된 배열을 정렬할 때 가장 유리한 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="선택 정렬은 입력이 정렬되어 있어도 최솟값을 매번 끝까지 찾아서 항상 n²입니다. 거의 정렬된 입력의 이점이 없습니다.">선택 정렬</button>
+        <button class="opt" type="button" data-ok>삽입 정렬</button>
+        <button class="opt" type="button" data-why="첫 원소를 피벗으로 쓰는 퀵 정렬은 정렬된 입력에서 최악 n²이 됩니다. 오히려 가장 불리한 경우입니다.">첫 원소를 피벗으로 쓰는 퀵 정렬</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>거의 정렬됐다면 삽입 정렬은 원소가 조금만 밀려서 O(n)에 가깝습니다. 그래서 팀소트도 작은 구간에 삽입 정렬을 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 정렬 알고리즘에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 퀵 정렬은 분할이 한쪽으로 치우치면 O(n²)이 되고, 평균은 O(n log n)입니다.">퀵 정렬의 최악 시간 복잡도는 O(n²)이다</button>
+        <button class="opt" type="button" data-ok>선택 정렬은 안정 정렬이다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 삽입 정렬은 이미 정렬된 입력에서 비교만 n-1번 해서 최선 O(n)입니다.">삽입 정렬의 최선 시간 복잡도는 O(n)이다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 힙 정렬은 힙 구성과 추출로 최악에도 O(n log n)이며 추가 메모리가 거의 없는 제자리 정렬입니다.">힙 정렬은 최악에도 O(n log n)이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>선택 정렬은 멀리 있는 원소와 교환하므로 같은 값의 순서가 바뀔 수 있는 불안정 정렬입니다. 외울 것: 불안정은 선택·퀵·힙, 안정은 버블·삽입·병합.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADsP</span></div>
+    <p>정보처리기사는 정렬 단계마다 배열이 어떻게 바뀌는지, 정렬 알고리즘별 평균·최악 복잡도, 안정성을 묻습니다. 이진 탐색의 비교 횟수 계산도 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>계수·기수·버킷 정렬</b> 값끼리 비교하지 않고 O(n+k)에 정렬하는 방법입니다. 쓸 수 있는 조건(정수, 범위가 좁음)을 찾아보세요.</li>
+      <li><b>퀵 정렬의 피벗 고르기</b> 무작위로 고르거나, 세 값의 중앙값(median-of-three)을 쓰면 최악을 피할 수 있습니다.</li>
+      <li><b>Timsort</b> 파이썬과 자바(객체 정렬)가 기본 정렬로 쓰는, 병합과 삽입을 섞은 알고리즘입니다. 파이썬은 3.11 부터 구간을 합치는 순서를 정하는 규칙만 Powersort 방식으로 바꿨고, 안정 정렬이라는 성질은 그대로입니다.</li>
+      <li><b>외부 정렬</b> 메모리보다 큰 데이터를 디스크 위에서 병합으로 정렬하는 방법입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>병합 정렬과 퀵 정렬은 "문제를 쪼개 같은 방법으로 푼다"는 재귀 구조입니다. 다음 레슨 5에서 재귀, 분할 정복, 백트래킹을 정리합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>재귀·분할 정복·백트래킹</h2>
+  <p class="hook">재귀 함수(자기 자신을 부르는 함수)에 멈추는 조건을 빼먹으면 컴퓨터는 영원히 자기 자신을 부릅니다. 파이썬은 약 1000번에서 RecursionError 로 막아 줍니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>트리 순회, 병합·퀵 정렬, 그래프 탐색, 게임 AI의 수 읽기는 모두 "큰 문제를 같은 모양의 작은 문제로 줄여서" 풉니다. 이런 생각의 방식이 재귀(recursion)입니다. 재귀를 이해하면 알고리즘의 절반이 읽힙니다. 재귀의 복잡도를 식으로 푸는 법까지 알면 자격증 문제도 풀 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>러시아 인형 마트료시카를 열면 안에 더 작은 인형이 있고, 마지막에 열리지 않는 가장 작은 인형이 나옵니다. 재귀 함수는 "자기보다 작은 문제를 풀어 달라고 부탁하고, 돌아온 답으로 내 답을 만든다"는 방식입니다. 가장 작은 인형이 <b>기저 조건</b>입니다. 다만 인형은 그냥 열면 되지만, 재귀는 부탁한 만큼 호출 기록이 메모리에 쌓입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">재귀(recursion)</span> 함수에는 반드시 <b>기저 조건(base case)</b>(더 쪼개지 않고 바로 답하는 경우)과 <b>재귀 단계(recursive case)</b>(더 작은 입력으로 자기를 부르는 경우)가 있어야 합니다.</li>
+      <li><span class="term">분할 정복(divide and conquer)</span>은 문제를 <b>나누고(divide), 각각 풀고(conquer), 합치는(combine)</b> 3단계로 푸는 전략입니다. 병합 정렬, 퀵 정렬, 이진 탐색이 그 예입니다.</li>
+      <li><span class="term">백트래킹(backtracking)</span>은 답(해)을 한 조각씩 만들다가 <b>더 갈 수 없으면 한 단계 되돌아와 다른 선택</b>을 해 보는 방법입니다. 가망 없는 가지를 일찍 자르는 것은 <span class="term">가지치기(pruning)</span>라고 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 줄 서 있는 사람들 중 내가 몇 번째인지 모릅니다. 내 앞사람에게 "당신은 몇 번째?"라고 묻고 그 답에 1을 더하면 됩니다. 앞사람도 자기 앞사람에게 묻습니다. 맨 앞 사람은 물을 사람이 없으니 "내 앞에는 0명"이라고 답합니다.</p><p>4번째 사람이라면 질문이 3번 전달되고, 맨 앞의 0에서 시작해 1, 2, 3으로 답이 돌아옵니다. 자기보다 작은 같은 문제에 묻고(재귀 단계), 더 물을 수 없는 곳에서 멈추는(기저 조건) 이 방식이 곧 <b>재귀</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1848 · 막스 베첼</b>체스판에 퀸(체스 말) 8개를 서로 공격하지 못하게 놓는 문제를 내놓았고, 해(답)가 92개라는 것이 알려졌습니다. <em>그런데</em> 모든 배치를 시험하기에는 경우가 너무 많습니다. 그래서 막다른 길을 일찍 버리는 백트래킹이 필요합니다.</li>
+      <li><b>1883 · 에두아르 뤼카</b>하노이 탑 퍼즐을 소개했습니다. 큰 문제를 작은 문제로 줄이는 재귀의 대표 예입니다. <em>그런데</em> 줄이기만 하면 같은 계산을 되풀이할 수 있습니다(레슨 7에서 풉니다).</li>
+      <li><b>1960 · 카라추바</b>n자리 수의 곱셈에는 n²번 계산이 든다고 여겨 왔습니다. 카라추바는 수를 반으로 쪼개는 방법으로 이를 약 n^1.585 로 줄였습니다. <em>그런데</em> 쪼개기가 더 큰 곳에서도 통할까요?</li>
+      <li><b>1965 · 쿨리와 튜키</b>분할 정복으로 푸리에 변환(신호를 주파수별로 나누는 계산) 시간을 O(n²)에서 O(n log n)으로 줄였습니다. <em>그런데</em> 쪼개고 되돌아가는 「가능성의 트리」를 더 넓게 일반화하면 그래프가 됩니다. 다음 레슨에서 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">재귀와 호출 스택 손으로 따라가기</div>
+<pre class="code"><code>def fact(n):
+    if n &lt;= 1:        # 기저 조건
+        return 1
+    return n * fact(n - 1)
+
+print(fact(4))      # 24</code></pre>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">fact(4)의 호출 스택</span></summary><div class="pbody"><ol>
+      <li>fact(4) 가 호출되어 스택에 쌓입니다. 4 × fact(3) 을 계산하려고 fact(3) 을 부릅니다.</li>
+      <li>fact(3) 은 3 × fact(2) 를 계산하려고 fact(2) 를 부릅니다.</li>
+      <li>fact(2) 는 2 × fact(1) 을 계산하려고 fact(1) 을 부릅니다.</li>
+      <li>fact(1) 은 기저 조건이라 <b>1 을 돌려주고</b> 스택에서 사라집니다 (스택 깊이 4가 최대입니다).</li>
+      <li>fact(2) 가 2 × 1 = 2 를 돌려주고, fact(3) 이 3 × 2 = 6 을, fact(4) 가 4 × 6 = <b>24</b> 를 차례로 돌려줍니다.</li>
+    </ol></div></details>
+    <ul class="plain">
+      <li>기저 조건이 없거나 입력이 줄어들지 않으면 무한 재귀가 되어 스택이 넘칩니다. 파이썬은 기본 깊이 약 1000 에서 RecursionError 를 냅니다.</li>
+      <li>fact 는 깊이 n 이므로 시간 O(n), 공간(스택) O(n)입니다.</li>
+      <li>같은 값을 되풀이해서 계산하는 재귀는 위험합니다. 피보나치 fib(n) = fib(n−1) + fib(n−2) 를 그대로 재귀로 짜면 fib(5) 한 번에 호출이 15번이고 대략 O(2ⁿ)입니다. 해법은 계산한 값을 저장해 두고 다시 쓰는 메모이제이션(레슨 7)입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: 재귀가 반복문보다 빠른 것은 아니다</b>재귀는 읽기 쉽게 쓰는 방법일 뿐 속도를 높여 주지 않습니다. 호출 비용과 스택 공간이 더 듭니다. 모든 재귀는 스택을 직접 만들어 쓰는 반복문으로 바꿀 수 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">점화식과 마스터 정리 직관</div>
+    <p>재귀 알고리즘의 시간은 <b>점화식(recurrence, 큰 문제의 시간을 작은 문제의 시간으로 적은 식)</b>으로 나타냅니다. 병합 정렬은 반으로 나눠 두 번 풀고(2T(n/2)), 합치는 데 n 이 듭니다.</p>
+    <div class="formula">T(n) = 2T(n/2) + n  →  O(n log n)<small>길이 n 을 반씩 줄이면 층이 log n 개이고, 각 층의 합치기 비용을 더하면 n 이므로 n × log n 입니다.</small></div>
+    <p>일반형은 T(n) = a·T(n/b) + f(n) 입니다. a 는 만드는 하위 문제의 수, b 는 입력이 줄어드는 배수, f(n) 은 나누고 합치는 비용입니다. <b>마스터 정리의 기본 생각</b>은 "잎 쪽 일의 양 n^(log_b a)과 뿌리 쪽 일 f(n) 중 어느 쪽이 더 큰가"를 보는 것입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>점화식</th><th>결과</th><th>예</th></tr>
+      <tr><td>T(n/2) + 1</td><td>O(log n)</td><td>이진 탐색</td></tr>
+      <tr><td>2T(n/2) + n</td><td>O(n log n)</td><td>병합 정렬</td></tr>
+      <tr><td>2T(n/2) + 1</td><td>O(n)</td><td>트리 전체 순회</td></tr>
+      <tr><td>T(n−1) + 1</td><td>O(n)</td><td>fact (마스터 정리 대상 아님)</td></tr>
+      <tr><td>T(n−1) + T(n−2)</td><td>약 O(2ⁿ)</td><td>단순 피보나치</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>잎 쪽이 더 크면 T = O(n^(log_b a)), 같으면 O(f(n) · log n), 뿌리 쪽이 더 크면 O(f(n)) 입니다.</li>
+      <li>병합 정렬은 a=2, b=2 라서 n^(log₂2) = n 이고 f(n) = n 으로 같으므로 n log n 입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">분할 정복: 병합 정렬 따라가기</div>
+<pre class="code"><code>def msort(a):
+    if len(a) &lt;= 1:           # 기저 조건
+        return a
+    m = len(a) // 2
+    l, r = msort(a[:m]), msort(a[m:])   # 나누고 푼다
+    out = []
+    while l and r:            # 합친다
+        out.append(l.pop(0) if l[0] &lt;= r[0] else r.pop(0))
+    return out + l + r</code></pre>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">[38, 27, 43, 3] 병합 정렬</span></summary><div class="pbody"><ol>
+      <li>나누기: [38, 27, 43, 3] → [38, 27] 과 [43, 3] → [38] [27] [43] [3] 로 나뉩니다 (길이 1 은 기저 조건).</li>
+      <li>합치기: [38] 과 [27] 중 작은 27 을 먼저 놓습니다 → [27, 38]</li>
+      <li>합치기: [43] 과 [3] 중 3 을 먼저 놓습니다 → [3, 43]</li>
+      <li>마지막: [27, 38] 과 [3, 43] 의 앞을 비교해 3, 27, 38, 43 순으로 뽑습니다 → <b>[3, 27, 38, 43]</b></li>
+    </ol></div></details>
+    <p>합치기는 두 정렬된 리스트의 맨 앞끼리만 비교하므로 길이 n 에 O(n)이고, 층이 log n 개라 전체는 O(n log n)입니다. 위 코드의 pop(0)은 O(n)이라 공부용이고, 실제로는 칸 번호 두 개를 씁니다. 같은 값이면 왼쪽(l)을 먼저 뽑는 <code>&lt;=</code> 덕분에 <b>안정</b> 정렬입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">백트래킹: N-Queen과 부분집합</div>
+    <p>N-Queen 은 N×N 판에 퀸 N 개를 서로 공격하지 못하게 놓는 문제입니다. 한 행(가로줄)에 하나씩 놓습니다. 열(세로줄)이나 대각선이 겹치면 그 칸을 건너뛰고, 모든 열이 막히면 이전 행으로 돌아갑니다(백트랙).</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">4-Queen (열 번호는 0부터)</span></summary><div class="pbody"><ol>
+      <li>0행 0열에 놓습니다. 1행은 0열(같은 열)과 1열(대각선)에 놓을 수 없으므로 <b>2열</b>에 놓습니다.</li>
+      <li>2행은 0, 1, 2, 3열이 모두 막혔습니다. 1행으로 <b>백트랙</b>해서 1행 3열로 옮깁니다.</li>
+      <li>2행 1열에 놓습니다. 3행은 모든 열이 막혔고, 2행의 다른 열(2, 3)도 안 됩니다. 1행, 0행까지 올라가 0행의 선택을 바꿉니다.</li>
+      <li>0행 1열로 시작하면 1행 3열, 2행 0열, 3행 2열로 모두 놓입니다. 해 <b>[1, 3, 0, 2]</b>. 4-Queen 의 해는 [1,3,0,2] 와 [2,0,3,1] 두 개입니다.</li>
+      <li>해 두 개를 모두 찾을 때까지 열 후보를 검사한 횟수는 총 60번입니다(첫 해까지는 26번). 행마다 4칸을 모두 놓아 보는 4⁴ = 256 가지보다 훨씬 적습니다. 이것이 가지치기의 효과입니다.</li>
+    </ol></div></details>
+<pre class="code"><code>nums, T = [2, 3, 5, 7], 7
+res = []
+def go(i, s, ch):
+    if s &gt; T: return          # 가지치기 (양수만 가능)
+    if i == len(nums):
+        if s == T: res.append(ch[:])
+        return
+    ch.append(nums[i]); go(i + 1, s + nums[i], ch)  # 선택
+    ch.pop();           go(i + 1, s, ch)            # 선택 안 함
+go(0, 0, [])
+print(res)    # [[2, 5], [7]]</code></pre>
+    <p>부분집합 합 문제는 각 원소를 넣거나 말거나 두 갈래로 갈라지므로 전체가 2ⁿ 개 상태입니다. 합이 목표 7 을 넘으면 그 뒤를 볼 필요가 없어서 가지를 자릅니다. 이 예에서는 호출이 31번에서 27번으로 줄었습니다. 원소가 많고 가지치기 조건이 강할수록 차이가 커집니다. 그래도 백트래킹의 최악은 여전히 지수 시간입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 백트래킹 vs 완전 탐색(브루트 포스)</b>완전 탐색은 모든 후보를 끝까지 만들어 검사하고, 백트래킹은 만드는 도중에 불가능한 것을 일찍 버립니다. 가장 나쁜 경우의 후보 수는 같아도 실제로 살펴보는 양이 다릅니다. 또 분할 정복은 하위 문제가 서로 겹치지 않고, 동적 계획법(레슨 7)은 겹친다는 점이 다릅니다.</div>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>고속 푸리에 변환(FFT)</b>쿨리와 튜키는 1965년 복소 푸리에 급수를 기계로 계산하는 알고리즘을 발표했습니다. 신호를 짝수 번째와 홀수 번째로 나눠 풀고 합치는 분할 정복 구조라서 계산량이 O(n log n)이 됩니다. 신호 처리와 음성·영상 분야의 바탕이 되었습니다.<small class="src">출처: Cooley·Tukey, An algorithm for the machine calculation of complex Fourier series, Math. Comp., 1965</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">재귀 호출 횟수와 N-Queen 해 세기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>단순 재귀 피보나치(앞의 두 수를 더해 다음 수를 만드는 수열)의 호출 횟수를 셉니다.<pre class="code"><code>calls = 0
+
+def fib(n):
+    global calls
+    calls += 1
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+
+print(fib(20), calls)</code></pre><span class="out">예상 결과: 6765 21891</span></li>
+        <li>메모이제이션(계산 결과를 저장해 두는 방법, lru_cache)을 붙여 호출 횟수를 비교합니다.<pre class="code"><code>from functools import lru_cache
+calls = 0
+
+@lru_cache(maxsize=None)
+def fib2(n):
+    global calls
+    calls += 1
+    return n if n &lt; 2 else fib2(n - 1) + fib2(n - 2)
+
+print(fib2(20), calls)</code></pre><span class="out">예상 결과: 6765 21</span></li>
+        <li>백트래킹으로 N-Queen 해의 수를 4~8 에서 셉니다.<pre class="code"><code>def queens(n, cols=()):
+    r = len(cols)
+    if r == n:
+        return 1
+    total = 0
+    for c in range(n):
+        if all(c != x and abs(c - x) != r - i
+               for i, x in enumerate(cols)):
+            total += queens(n, cols + (c,))
+    return total
+
+print([queens(n) for n in range(4, 9)])</code></pre><span class="out">예상 결과: [2, 10, 4, 40, 92]</span></li>
+        <li>파이썬의 재귀 한계를 확인합니다.<pre class="code"><code>import sys
+print(sys.getrecursionlimit())</code></pre><span class="out">예상 결과: 1000 (파이썬 기본값. Colab·Jupyter 처럼 실행 환경이 값을 바꿔 둔 곳에서는 3000 같은 다른 수가 나올 수 있습니다)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계에서 fib(20) 을 fib(25) 로 바꾸면 호출 횟수가 몇 번이 될까요? 2단계의 @lru_cache 줄을 지우면 어떻게 되나요?</p>
+      <details><summary>결과 확인</summary><p>fib(25) 는 75025 를 내고 호출은 242,785번입니다(fib(20)의 약 11배). n 이 5 늘었을 뿐인데 호출이 11배 늘어나는 것이 지수 증가입니다. 메모이제이션을 지우면 다시 단순 재귀가 되어 호출이 폭발적으로 늘어납니다. N-Queen 은 8에서 92개로 앞서 본 숫자와 같습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>재귀 = 기저 + 줄이기</b> 재귀 함수를 볼 때는 멈추는 조건이 있는지, 입력이 줄어드는지 두 가지를 먼저 확인하세요.</p><p><b>병합은 합치기가 일, 퀵은 나누기가 일</b> 병합 정렬은 합치는 단계에서, 퀵 정렬은 피벗으로 나누는 단계에서 값을 비교합니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">재귀 추적과 점화식</p>
+      <p>(1) 아래 함수에서 f(5) 의 값은? (2) T(n) = 4T(n/2) + n 이면 n^(log₂ 4) 는 얼마이고, 누가 더 큰가요?</p>
+<pre class="code"><code>def f(n):
+    if n == 0:
+        return 0
+    return n + f(n - 1)</code></pre>
+      <details><summary>힌트 1</summary><p>f(5) = 5 + f(4) = 5 + 4 + f(3) ... 기저 조건에서 0 이 돌아옵니다.</p></details>
+      <details><summary>힌트 2</summary><p>(2) log₂ 4 = 2 이므로 n²과 f(n) = n 을 비교합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) f(5) = 5+4+3+2+1+0 = <b>15</b> 입니다. 1부터 n 까지의 합입니다. (2) n^(log₂ 4) = <b>n²</b> 이고 f(n) = n 보다 훨씬 큽니다. 잎 쪽 일이 더 크므로 T(n) = <b>O(n²)</b>입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>재귀 함수에 반드시 있어야 하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="전역 변수는 필수가 아닙니다. 재귀는 인자와 반환값만으로 충분히 작성할 수 있습니다.">전역 변수</button>
+        <button class="opt" type="button" data-why="반복문은 재귀와 별개의 방법입니다. 재귀 함수에 반복문이 있어야 하는 것은 아닙니다.">반복문</button>
+        <button class="opt" type="button" data-ok>기저 조건</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>기저 조건이 있어야 재귀가 끝납니다. 없으면 스택이 넘칩니다. 기저 조건 + 더 작은 입력, 두 가지를 확인하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>T(n) = 2T(n/2) + n 으로 표현되는 알고리즘의 복잡도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="O(n)은 2T(n/2) + 1 처럼 합치는 비용이 상수일 때입니다. 여기서는 합치는 데 n이 들어 층마다 n씩 더해집니다.">O(n)</button>
+        <button class="opt" type="button" data-ok>O(n log n)</button>
+        <button class="opt" type="button" data-why="O(n²)은 T(n) = 4T(n/2) + n 처럼 하위 문제가 4개일 때입니다. 여기서는 2개로 쪼개 층 수가 log n 입니다.">O(n²)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>층이 log n 개이고 층마다 n 이므로 n log n, 병합 정렬의 점화식입니다. 외워 두세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>4-Queen 에서 2행의 모든 열이 막혔을 때 알고리즘이 하는 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>1행으로 돌아가 다른 열을 시도한다</button>
+        <button class="opt" type="button" data-why="막혔다고 판을 모두 지우고 처음부터 하는 것이 아닙니다. 백트래킹은 직전 선택 하나만 취소하고 다음 후보로 갑니다.">모든 퀸을 지우고 처음부터 다시 시작한다</button>
+        <button class="opt" type="button" data-why="규칙을 어기며 겹치게 놓으면 해가 아닙니다. 백트래킹은 불가능한 칸을 놓지 않고 되돌아가는 방식입니다.">겹치더라도 퀸을 억지로 놓는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>직전 단계로 되돌아와 다른 선택을 하는 것이 백트래킹입니다. 막다른 길에서 한 칸 뒤로.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 재귀 함수에서 g(3) 의 반환값은? (정보처리기사 유형)<br><code>def g(n): return 1 if n &lt;= 1 else g(n-1) + g(n-2)</code></p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1은 기저 조건인 g(0) 이나 g(1) 의 값입니다. g(3) 은 g(2) + g(1) = 2 + 1 이라 이보다 큽니다.">1</button>
+        <button class="opt" type="button" data-ok>3</button>
+        <button class="opt" type="button" data-why="2 는 g(3) = g(2) + g(1) 에서 g(2) = 2 라고만 계산한 값입니다. 여기에 g(1) = 1 을 더해야 합니다.">2</button>
+        <button class="opt" type="button" data-why="5 는 g(4) 의 값입니다. g(4) = g(3) + g(2) = 3 + 2 이니 한 단계 더 나간 계산입니다.">5</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>g(1)=1, g(0)=1 이므로 g(2) = g(1) + g(0) = 2, g(3) = g(2) + g(1) = 2 + 1 = 3 입니다. 기저 조건 값을 먼저 적고 아래에서 위로 채우세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span></div>
+    <p>정보처리기사는 재귀 함수가 돌려주는 값 따라가기, 분할 정복 알고리즘의 예(병합·퀵·이진 탐색), 백트래킹의 뜻과 N-Queen 을 묻습니다. 마스터 정리를 직접 계산하는 문제는 드물지만 점화식을 읽는 문제는 나올 수 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>꼬리 재귀(tail recursion)</b> 맨 마지막에 자기 자신을 부르는 재귀입니다. 스택을 아낄 수 있는 형태인데 파이썬은 이를 최적화하지 않는다는 점을 확인해 보세요.</li>
+      <li><b>마스터 정리 3가지 경우</b> 위의 기본 생각을 f(n)과의 크기 비교로 정확하게 정리한 공식입니다.</li>
+      <li><b>분기 한정(branch and bound)</b> 백트래킹에 "지금까지 찾은 최고 값"으로 가지를 더 자르는 기법을 더한 방법입니다.</li>
+      <li><b>스도쿠·순열·조합 생성</b> 백트래킹으로 풀 수 있는 대표 문제를 직접 구현해 보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>재귀와 백트래킹은 "모든 가능성의 트리"를 훑는 일입니다. 다음 레슨 6의 그래프 탐색(DFS, BFS)이 바로 그 일반형이고, 레슨 8의 minimax 도 같은 구조입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>그래프</h2>
+  <p class="hook">1736년 오일러는 쾨니히스베르크의 일곱 다리를 한 번씩만 건널 수 있느냐는 질문을 점과 선으로 바꿔 풀었다고 합니다. 이것이 그래프 이론의 출발로 알려져 있습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>지하철 노선도, 친구 관계, 웹 링크, 추천 시스템의 사용자-상품 관계, 신경망의 계산 그래프, 지식 그래프(개념 사이의 관계를 이은 그림)는 모두 "점과 선"으로 나타낼 수 있습니다. 이런 문제가 AI 곳곳에 있습니다. 그래프(graph)는 정점(vertex, 점)과 간선(edge, 선)으로 이루어진 구조입니다. 이 레슨의 탐색, 최단 경로, 신장 트리(뒤에서 설명)가 이후 AI 탐색(레슨 8)의 뼈대입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>BFS(너비 우선 탐색)는 호수에 돌을 던졌을 때 퍼지는 물결처럼 가까운 곳부터 한 겹씩 넓혀 갑니다. DFS(깊이 우선 탐색)는 미로에서 한 길로 끝까지 가 보고 막히면 돌아오는 탐험가입니다. 최단 경로는 내비게이션이고, 최소 신장 트리는 모든 마을을 가장 싼 도로 비용으로 잇는 공사 계획입니다. 다만 실제 그래프에는 방향과 가중치(선마다 붙은 값)가 있고, 지도처럼 평면이 아닐 수도 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">그래프 G = (V, E)</span>는 정점의 모임(V)과 간선의 모임(E)으로 이루어집니다. 간선에 방향이 있으면 <b>방향 그래프</b>, 값(비용)이 있으면 <b>가중치 그래프</b>입니다.</li>
+      <li><span class="term">표현 방법</span>은 <b>인접 행렬</b>(V×V 표)과 <b>인접 리스트</b>(정점마다 이웃 목록) 두 가지입니다. 간선이 적은 듬성한(희소한) 그래프에는 리스트가 유리합니다.</li>
+      <li><span class="term">BFS</span>(너비 우선, 큐)는 간선 수로 잰 최단 거리를 구할 때 씁니다. <span class="term">DFS</span>(깊이 우선, 스택·재귀)는 경로 찾기, 사이클(한 바퀴 도는 길) 찾기, 위상 정렬에 씁니다. 둘 다 O(V + E)입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 지하철 노선도에서 A역에서 B역으로 가려 합니다. 환승 횟수가 가장 적은 길을 찾는 것은 <b>BFS</b>(가까운 역부터 한 겹씩)입니다. 이번에는 걸리는 시간을 따져 봅시다. A에서 B로 바로 가면 4분이고, A에서 C를 거쳐 가면 2분 + 1분 = 3분입니다.</p><p>직접 가는 길이 항상 빠른 것은 아닙니다. 이렇게 구간마다 시간(가중치)이 다를 때 가장 빠른 길을 찾는 것이 <b>다익스트라</b>입니다. 역은 정점, 선로는 간선, 걸리는 시간은 가중치입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1736 · 오일러</b>다리 건너기 문제를 점(땅)과 선(다리)으로 단순화했습니다. <em>그런데</em> 점 사이의 가장 짧은 길은 어떻게 구할까요?</li>
+      <li><b>1956 · 다익스트라</b>다익스트라가 암스테르담의 카페에서 20분쯤 만에 떠올렸다고 회고한 최단 경로 알고리즘입니다(1959 발표). <em>그런데</em> 값이 음수인 간선이 있으면 틀립니다.</li>
+      <li><b>1950년대 · 벨먼과 포드</b>모든 간선을 반복해서 검사하며 거리를 줄여 가는(완화) 방법으로 음수 간선도 처리할 수 있게 되었습니다. <em>그런데</em> 최단 경로가 아니라 모든 점을 가장 싸게 잇는 문제도 있습니다.</li>
+      <li><b>1956 · 크루스칼, 1957 · 프림</b>최소 신장 트리를 그리디(그때그때 가장 좋아 보이는 것을 고르는 방법)로 만드는 두 방법입니다. <em>그런데</em> 크루스칼은 사이클 검사가 느립니다.</li>
+      <li><b>1975 · 타잔</b>유니온 파인드(같은 묶음인지 빠르게 알아내는 구조)의 시간을 분석해서 사실상 상수에 가깝다고 보였습니다. <em>그런데</em> 같은 하위 문제를 되풀이해 계산하는 문제는 그래프 탐색만으로 풀기 어렵습니다. 다음 레슨의 동적 계획법으로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">인접 행렬 vs 인접 리스트</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>행렬</th><th>리스트</th></tr>
+      <tr><td>공간</td><td>O(V²)</td><td>O(V + E)</td></tr>
+      <tr><td>간선 (u,v) 있나?</td><td>O(1)</td><td>O(deg(u))</td></tr>
+      <tr><td>u 의 이웃 모두 나열</td><td>O(V)</td><td>O(deg(u))</td></tr>
+      <tr><td>알맞은 경우</td><td>촘촘한(dense) 그래프</td><td>듬성한(sparse) 그래프</td></tr>
+    </table></div>
+<pre class="code"><code>adj = {                # 인접 리스트 (dict)
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E'],
+}</code></pre>
+    <p>정점이 100만 개인 소셜 네트워크를 행렬로 나타내면 10¹² 칸이 필요합니다. 친구가 평균 수백 명인 듬성한 그래프이므로 리스트를 씁니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: BFS와 DFS</div>
+    <p>위 그래프(A에 B, C / B에 D, E / C에 F / E와 F 연결)에서 A 부터 출발하고 이웃은 알파벳 순서로 봅니다.</p>
+    <details class="proc"><summary><span class="pid">BFS</span><span class="pn">큐로 겹겹이 확장</span></summary><div class="pbody"><ol>
+      <li>큐 [A]. A 를 꺼내고 이웃 B, C 를 넣습니다. 큐 [B, C]</li>
+      <li>B 를 꺼내고 새 이웃 D, E 를 넣습니다(A는 이미 방문했습니다). 큐 [C, D, E]</li>
+      <li>C 를 꺼내고 F 를 넣습니다. 큐 [D, E, F]</li>
+      <li>D, E, F 를 차례로 꺼냅니다(새 이웃이 없습니다). 방문 순서는 <b>A B C D E F</b> 입니다.</li>
+      <li>거리는 A=0, B·C=1, D·E·F=2 입니다. 이것이 가중치 없는 그래프의 최단 거리입니다. A→F 의 최단 경로는 A-C-F 로 2칸입니다.</li>
+    </ol></div></details>
+    <details class="proc"><summary><span class="pid">DFS</span><span class="pn">한 길로 끝까지, 막히면 되돌아옴</span></summary><div class="pbody"><ol>
+      <li>A 를 방문하고 첫 이웃 B 로 갑니다. B 의 첫 이웃 A 는 이미 방문했으므로 다음 이웃 D 로 갑니다.</li>
+      <li>D 의 이웃은 B 뿐이고 이미 방문했으므로 막힙니다. B 로 <b>되돌아옵니다</b>.</li>
+      <li>B 의 다음 이웃 E 를 방문합니다. E 의 이웃 B 는 이미 방문했으므로 F 를 방문하고, F 의 이웃 C 를 방문합니다.</li>
+      <li>C 의 이웃 A, F 는 모두 방문했으므로 끝납니다. 방문 순서는 <b>A B D E F C</b> 입니다.</li>
+    </ol></div></details>
+<pre class="code"><code>from collections import deque
+
+def bfs(adj, s):
+    seen, q, order = {s}, deque([s]), []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in adj[u]:
+            if v not in seen:
+                seen.add(v)
+                q.append(v)
+    return order      # DFS: popleft 를 pop 으로 바꾸면 스택</code></pre>
+    <div class="trap"><b>자주 틀리는 함정: 최단 경로는 BFS인가 다익스트라인가</b>BFS가 최단 경로를 주는 것은 모든 간선 비용이 같을 때(간선 수 기준)뿐입니다. 비용이 제각각이면 다익스트라를 씁니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">위상 정렬(topological sort)</div>
+    <p>방향이 있고 사이클이 없는 그래프(DAG)에서 <b>모든 간선이 앞에서 뒤로 향하게</b> 줄 세우는 일입니다. 먼저 들어야 하는 과목의 순서, 프로그램을 만드는 순서, 신경망의 계산 순서가 예입니다. 진입 차수(들어오는 간선 수)가 0 인 것부터 꺼내는 Kahn 알고리즘을 따라가 봅니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">간선 A→C, B→C, C→D, B→E, D→F, E→F</span></summary><div class="pbody"><ol>
+      <li>진입 차수는 A0, B0, C2, D1, E1, F2 입니다. 큐 [A, B]</li>
+      <li>A 를 꺼내면 C 의 차수가 1 이 됩니다. B 를 꺼내면 C 의 차수가 0 이 되어 큐에 넣고, E 의 차수도 0 이 되어 넣습니다. 큐 [C, E]</li>
+      <li>C 를 꺼내면 D 의 차수가 0 이 되어 넣습니다. E 를 꺼내면 F 의 차수가 1 이 됩니다. D 를 꺼내면 F 의 차수가 0 이 되어 넣고, 마지막으로 F 를 꺼냅니다.</li>
+      <li>결과는 <b>A B C E D F</b> 입니다. 답은 여러 개일 수 있습니다. 꺼낸 정점 수가 V 보다 적으면 사이클이 있다는 뜻입니다.</li>
+    </ol></div></details>
+  </div>
+
+  <div class="blk"><div class="lab">최단 경로: 다익스트라 손계산</div>
+    <p>간선 A-B 4, A-C 2, B-C 1, B-D 5, C-D 8, C-E 10, D-E 2, D-F 6, E-F 3 (무방향). A 에서 각 정점까지 최단 거리를 구합니다. 규칙은 "아직 확정하지 않은 정점 중 거리가 가장 작은 것을 확정하고, 그 이웃의 거리를 새로 계산한다"입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>단계</th><th>확정</th><th>갱신</th></tr>
+      <tr><td>1</td><td>A(0)</td><td>B=4, C=2</td></tr>
+      <tr><td>2</td><td>C(2)</td><td>B=3(2+1), D=10, E=12</td></tr>
+      <tr><td>3</td><td>B(3)</td><td>D=8(3+5)</td></tr>
+      <tr><td>4</td><td>D(8)</td><td>E=10(8+2), F=14</td></tr>
+      <tr><td>5</td><td>E(10)</td><td>F=13(10+3)</td></tr>
+      <tr><td>6</td><td>F(13)</td><td>끝</td></tr>
+    </table></div>
+    <p>결과는 B=3, C=2, D=8, E=10, F=13 이고 F 로 가는 경로는 A-C-B-D-E-F 입니다. 직접 이어진 A-B(4)보다 C 를 거치는 3 이 더 짧습니다. 우선순위 큐(힙)를 쓰면 시간은 O((V + E) log V)입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>알고리즘</th><th>언제 쓰나</th><th>복잡도</th></tr>
+      <tr><td class="id">다익스트라</td><td>한 출발점, <b>음수 간선 없음</b></td><td>O((V+E) log V)</td></tr>
+      <tr><td class="id">벨만-포드</td><td>한 출발점, <b>음수 간선 허용</b>, 음수 사이클 탐지</td><td>O(V·E)</td></tr>
+      <tr><td class="id">플로이드-워셜</td><td><b>모든 쌍</b> 최단 거리, 정점 수가 작을 때</td><td>O(V³)</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정: 음수 간선과 다익스트라</b>다익스트라는 한 번 확정한 거리가 다시 줄지 않는다는 전제를 씁니다. 음수 간선이 있으면 이 전제가 깨져서 틀린 답이 나옵니다. 음수가 있으면 벨만-포드를 씁니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">최소 신장 트리와 유니온 파인드</div>
+    <p><b>신장 트리(spanning tree)</b>는 모든 정점을 사이클 없이 잇는 V−1 개의 간선으로 이루어진 그래프입니다. 가중치(비용)의 합이 가장 작은 것이 <b>MST</b>(최소 신장 트리)입니다. 같은 그래프로 두 알고리즘을 비교합니다.</p>
+    <ul class="plain">
+      <li><b>크루스칼(Kruskal)</b> 간선을 비용이 작은 순서로 정렬한 뒤, 사이클이 생기지 않으면 하나씩 추가합니다. 사이클 검사에는 유니온 파인드를 쓰고 시간은 O(E log E)입니다.</li>
+      <li><b>프림(Prim)</b> 한 정점에서 시작해, 지금의 트리에 이어진 간선 중 가장 싼 것을 하나씩 추가합니다. 힙을 쓰면 시간은 O(E log V)입니다.</li>
+    </ul>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">크루스칼 (위 다익스트라 그래프)</span></summary><div class="pbody"><ol>
+      <li>비용순: B-C 1, A-C 2, D-E 2, E-F 3, A-B 4, B-D 5, D-F 6, C-D 8, C-E 10</li>
+      <li>B-C 1, A-C 2, D-E 2, E-F 3 을 차례로 채택합니다.</li>
+      <li>A-B 4: A 와 B 는 이미 같은 묶음(A-C-B)이라 사이클이 생깁니다. 그래서 <b>건너뜁니다</b>.</li>
+      <li>B-D 5: {A,B,C} 와 {D,E,F} 를 처음 연결하므로 채택합니다. 간선이 5개로 V−1 과 같아서 끝납니다.</li>
+      <li>총합 1 + 2 + 2 + 3 + 5 = <b>13</b>. 프림으로 A 에서 시작해도 2, 1, 5, 2, 3 을 골라 같은 13 입니다.</li>
+    </ol></div></details>
+<pre class="code"><code>parent = list(range(6))        # 정점 0~5, 각자 자기 대표
+
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])   # 경로 압축
+    return parent[x]
+
+def union(a, b):
+    ra, rb = find(a), find(b)
+    if ra == rb: return False         # 이미 같은 묶음 = 사이클
+    parent[rb] = ra
+    return True</code></pre>
+    <p>union(0,1), union(2,3), union(1,2) 를 한 뒤 find(3)은 0 입니다. 경로 압축(대표를 찾으며 길을 짧게 만드는 일)과 랭크 합치기(작은 묶음을 큰 묶음에 붙이는 일)를 쓰면 연산 하나가 사실상 상수 시간입니다.</p>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>인터넷 라우터와 다익스트라</b>OSPF 는 한 조직의 네트워크 안에서 길 찾기를 하는 규칙(라우팅 프로토콜)입니다. 라우터(길을 안내하는 장비)들이 링크 상태 정보를 서로 주고받습니다. 각 라우터는 그 지도를 바탕으로 다익스트라 계열의 최단 경로 계산(SPF)을 해서 경로표를 만듭니다.<small class="src">출처: IETF, RFC 2328, OSPF Version 2, 1998</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">다익스트라와 크루스칼 직접 돌려 보기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>레슨의 그래프를 만들고 C의 이웃을 확인합니다.<pre class="code"><code>import heapq
+
+edges = [(&quot;A&quot;, &quot;B&quot;, 4), (&quot;A&quot;, &quot;C&quot;, 2), (&quot;B&quot;, &quot;C&quot;, 1),
+         (&quot;B&quot;, &quot;D&quot;, 5), (&quot;C&quot;, &quot;D&quot;, 8), (&quot;C&quot;, &quot;E&quot;, 10),
+         (&quot;D&quot;, &quot;E&quot;, 2), (&quot;D&quot;, &quot;F&quot;, 6), (&quot;E&quot;, &quot;F&quot;, 3)]
+g = {}
+for u, v, w in edges:
+    g.setdefault(u, []).append((v, w))
+    g.setdefault(v, []).append((u, w))
+print(g[&quot;C&quot;])</code></pre><span class="out">예상 결과: [(&#x27;A&#x27;, 2), (&#x27;B&#x27;, 1), (&#x27;D&#x27;, 8), (&#x27;E&#x27;, 10)]</span></li>
+        <li>우선순위 큐로 A에서 모든 정점까지의 최단 거리를 구합니다.<pre class="code"><code>def dijkstra(s):
+    dist = {s: 0}
+    pq = [(0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist[u]:
+            continue
+        for v, w in g[u]:
+            if d + w &lt; dist.get(v, 1e9):
+                dist[v] = d + w
+                heapq.heappush(pq, (d + w, v))
+    return dist
+
+print(dijkstra(&quot;A&quot;))</code></pre><span class="out">예상 결과: {&#x27;A&#x27;: 0, &#x27;B&#x27;: 3, &#x27;C&#x27;: 2, &#x27;D&#x27;: 8, &#x27;E&#x27;: 10, &#x27;F&#x27;: 13}</span></li>
+        <li>간선을 비용순으로 보며 크루스칼로 최소 신장 트리를 만듭니다.<pre class="code"><code>parent = {x: x for x in g}
+
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])
+    return parent[x]
+
+total = 0
+for u, v, w in sorted(edges, key=lambda e: e[2]):
+    if find(u) != find(v):
+        parent[find(v)] = find(u)
+        total += w
+        print(u, v, w)
+print(&quot;합계&quot;, total)</code></pre><span class="out">예상 결과: B C 1 / A C 2 / D E 2 / E F 3 / B D 5 / 합계 13</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> edges 에서 ("C", "D", 8) 을 ("C", "D", 1) 로 바꾸고 1~3단계를 다시 실행해 보세요. 최단 거리와 MST 합계가 어떻게 달라질까요?</p>
+      <details><summary>결과 확인</summary><p>C-D 가 1이 되면 D 까지의 최단 거리가 8에서 3(A-C-D)으로, F 는 13에서 8로 줄어듭니다. MST 는 B-C, C-D, A-C, D-E, E-F 로 합계가 9가 됩니다. 간선 비용 하나만 바뀌어도 최단 경로와 MST 가 모두 바뀔 수 있습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>BFS 는 물결, DFS 는 미로</b> BFS 는 큐로 겹겹이 넓히고, DFS 는 스택으로 한 길 끝까지 갑니다.</p><p><b>음수면 벨만, 모든 쌍이면 플로이드</b> 다익스트라 = 음수 없음, 벨만-포드 = 음수 가능, 플로이드-워셜 = 모든 쌍 O(V³).</p><p><b>신장 트리 간선은 V−1</b> 정점마다 간선 하나씩으로 잇는데 첫 정점은 공짜라서 V−1 개입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 다익스트라를 이겨라</p>
+      <p>친구가 "다익스트라는 절대 안 틀린다"며 내기를 겁니다. 먼저 방향 없는 간선 S-A 7, S-B 2, B-A 3, A-T 1, B-T 8 에서 S 에서 T 까지 최단 거리와 경로를 구하세요. 그다음 친구를 이길 반례(틀리는 예)를 만드세요. 방향 간선 S→A 2, S→B 3, B→A −2 에서, 한 번 확정한 정점을 다시 고치지 않는 다익스트라가 내놓는 S→A 거리와 실제 최단 거리는 각각 얼마일까요?</p>
+      <details><summary>힌트 1</summary><p>S 에서 가장 가까운 정점은 B(2)입니다. B 를 확정하고 A, T 를 갱신해 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>B 확정 후 A = min(7, 2+3) = 5, T = 2+8 = 10 입니다. 다음은 A(5)를 확정합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>S(0) → B(2) 확정, A=5, T=10 → A(5) 확정, T = min(10, 5+1) = 6 → T(6). 최단 거리 <b>6</b>, 경로 <b>S-B-A-T</b> (2+3+1)입니다. 내기: A 가 2 로 먼저 확정되어서 다익스트라는 <b>2</b>를 답합니다. 하지만 S→B→A 는 3 + (−2) = <b>1</b>이라서 내기에서 이깁니다. 음수 간선이 있으면 벨만-포드를 쓰세요. 참고로 실습 2단계의 코드는 더 짧은 거리가 나오면 정점을 큐에 다시 넣는 방식이라 이 작은 예에서는 1 을 냅니다. 하지만 그것은 다익스트라의 보장이 아니며, 음수 사이클이 있으면 끝나지 않습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>BFS가 방문 순서를 관리하기 위해 쓰는 자료구조는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="스택은 DFS에서 쓰는 구조입니다. 후입선출이라 가장 최근 정점부터 깊이 들어가 BFS의 겹겹 확장과 반대입니다.">스택</button>
+        <button class="opt" type="button" data-ok>큐</button>
+        <button class="opt" type="button" data-why="힙(우선순위 큐)은 다익스트라처럼 가장 작은 거리를 먼저 꺼낼 때 씁니다. BFS는 단순 선입선출이면 충분합니다.">힙</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>먼저 발견한 정점을 먼저 처리하는 FIFO 큐라서 가까운 것부터 한 겹씩 넓혀 갑니다. BFS = 큐, DFS = 스택입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>음수 가중치 간선이 있는 그래프에서 한 점으로부터의 최단 경로를 구할 때 쓸 수 있는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>벨만-포드</button>
+        <button class="opt" type="button" data-why="다익스트라는 음수 간선이 없다는 전제에서만 맞습니다. 음수가 있으면 확정한 거리가 나중에 더 줄 수 있어 틀립니다.">다익스트라</button>
+        <button class="opt" type="button" data-why="크루스칼은 최소 신장 트리를 만드는 알고리즘이며 최단 경로 알고리즘이 아닙니다. 목적 자체가 다릅니다.">크루스칼</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>벨만-포드는 모든 간선을 V−1 번 완화(relax, 거리를 줄일 수 있으면 줄이기)해서 음수 간선을 처리하고 음수 사이클도 찾아냅니다. 음수가 있으면 벨만-포드를 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>정점이 V개인 연결 무방향 그래프의 신장 트리는 간선이 몇 개인가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="V개는 정점 수와 같아 사이클이 하나 생깁니다. 트리는 사이클이 없으므로 한 개 모자란 간선을 갖습니다.">V</button>
+        <button class="opt" type="button" data-why="V+1 개는 사이클이 여러 개 생기는 수입니다. 신장 트리는 최소한의 간선으로 모두 연결합니다.">V + 1</button>
+        <button class="opt" type="button" data-ok>V − 1</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정점을 하나씩 잇는 데 간선 하나씩 쓰고 첫 정점은 공짜이므로 V−1 개입니다. 크루스칼이 멈추는 시점도 V−1 개 채택입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>간선이 1-2, 1-3, 2-4, 3-4, 4-5 인 무방향 그래프를 정점 1에서 시작해 DFS할 때 방문 순서는? (번호가 작은 이웃부터 방문) (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1 2 3 4 5 는 BFS의 방문 순서입니다. DFS는 2 에서 멈추지 않고 이웃 4 로 깊이 들어가야 합니다.">1 2 3 4 5</button>
+        <button class="opt" type="button" data-why="1 3 4 2 5 는 처음에 큰 번호 이웃 3 부터 간 순서입니다. 문제 조건은 작은 번호 이웃(2)부터입니다.">1 3 4 2 5</button>
+        <button class="opt" type="button" data-why="1 2 4 5 3 은 4 에서 작은 이웃 3 을 건너뛰고 5 로 간 순서입니다. 4 의 이웃 중 3 이 5 보다 작으니 3 이 먼저입니다.">1 2 4 5 3</button>
+        <button class="opt" type="button" data-ok>1 2 4 3 5</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>1 → 2 → 4 로 내려가고 4 의 이웃은 2(방문함), 3, 5 순이므로 3 을 방문하고 막혀 4 로 되돌아와 5 를 방문합니다. 결과 1 2 4 3 5. 깊이 들어갔다가 되돌아오는 순서를 그려 보세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span></div>
+    <p>정보처리기사는 BFS·DFS 방문 순서, 최단 경로 알고리즘과 최소 신장 트리 알고리즘의 구분, 인접 행렬 표현을 묻습니다. ADsP·빅데이터분석기사에는 네트워크 분석(누가 관계의 중심인지 보는 일, 중심성) 개념으로 가볍게 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>강연결 요소(SCC)</b> 방향 그래프에서 서로 오갈 수 있는 정점 묶음을 찾는 방법입니다.</li>
+      <li><b>이분 그래프 판정</b> 이웃끼리 다른 색이 되도록 두 색으로 칠할 수 있는지 BFS로 확인하는 대표 응용입니다.</li>
+      <li><b>최대 유량</b> 네트워크에서 흘려보낼 수 있는 가장 큰 양을 구하는 포드-풀커슨 알고리즘입니다.</li>
+      <li><b>PageRank와 그래프 신경망(GNN)</b> AI가 그래프 구조를 활용하는 대표 방법입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>그래프 탐색은 "상태를 정점, 행동을 간선"으로 보면 AI 탐색 그 자체입니다. 다음 레슨 7에서는 겹치는 하위 문제를 저장해 두는 동적 계획법과 그리디를 배웁니다. 다익스트라와 MST 가 그리디라는 점도 확인합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>동적 계획법과 그리디</h2>
+  <p class="hook">피보나치 50번째 수를 단순 재귀로 구하면 호출이 약 407억 번입니다. 노트에 적어 두면 50번이면 됩니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>레슨 5에서 단순 재귀 피보나치는 O(2ⁿ)이라 fib(50)이 사실상 끝나지 않는다고 했습니다. 같은 계산을 수없이 되풀이하기 때문입니다. 한 번 푼 답을 적어 두면 O(n)으로 끝납니다. 이 아이디어가 동적 계획법(DP, Dynamic Programming)입니다. 최적 경로, 편집 거리(두 글을 같게 만드는 최소 수정 횟수), 음성 인식의 Viterbi, 강화학습의 가치 반복이 모두 DP입니다. 반대로 그리디(greedy)는 매 순간 가장 좋아 보이는 선택만 합니다. 단순하고 빠르지만 항상 맞지는 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>DP는 시험 공부용 정리 노트입니다. 어려운 문제를 풀다가 나온 작은 공식을 노트에 적어 두면, 다음에 같은 공식이 나왔을 때 다시 만들지 않고 노트를 봅니다. 그리디는 배고플 때 눈앞에서 가장 가까운 식당에 들어가는 방식입니다. 대개 괜찮지만, 조금 더 걸으면 훨씬 좋은 식당이 있었을 수도 있습니다. 다만 DP 노트는 "작은 문제의 답이 큰 문제 답의 재료가 될 때"만 쓸모가 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">최적 부분 구조(optimal substructure)</span>는 큰 문제의 가장 좋은 답(최적해)이 작은 문제들의 가장 좋은 답으로 이루어진다는 성질입니다. <span class="term">중복 부분 문제(overlapping subproblems)</span>는 같은 작은 문제가 여러 번 나온다는 성질입니다. DP는 이 둘이 있을 때 씁니다.</li>
+      <li>DP 구현은 두 가지입니다. <span class="term">메모이제이션(memoization)</span>은 위에서 아래로 재귀하며 결과를 저장합니다. <span class="term">타뷸레이션(tabulation)</span>은 아래에서 위로 표를 채웁니다.</li>
+      <li><span class="term">그리디(greedy)</span>는 매 단계에서 지금 가장 좋은 선택을 하고 되돌리지 않습니다. <b>탐욕 선택 성질</b>(지금의 최선이 전체의 최선에 들어간다는 성질)과 최적 부분 구조가 있어야 최적해가 보장됩니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 어느 나라 동전이 1원, 4원, 5원뿐입니다. 8원을 내야 합니다. 큰 동전부터 쓰면 5 + 1 + 1 + 1 = 4개입니다. 그런데 4 + 4 = 2개로도 됩니다. 눈앞에서 가장 큰 것을 고르는 방법(그리디)이 항상 최선은 아닙니다.</p><p>그래서 작은 금액부터 노트에 적습니다. 1원은 1개, 2원은 2개, 3원은 3개, 4원은 1개(4원 동전), 5원은 1개... 8원은 (4원의 답 1) + 1 = 2개로 찾아집니다. 한 번 구한 답을 노트에 적어 두고 다시 쓰는 방법이 곧 <b>동적 계획법</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1950년대 · 리처드 벨먼</b>RAND 연구소에서 큰 최적화 문제를 단계로 쪼개 결과를 다시 쓰는 동적 계획법을 정리했습니다. 이름의 유래는 본인 자서전에 나오는데, 학자들이 의문을 제기하기도 합니다. <em>그런데</em> 모든 문제가 부분 해를 저장해야 하는 것은 아닙니다.</li>
+      <li><b>1952 · 데이비드 허프만</b>MIT 학생 시절 과제로 떠올렸다고 알려진 허프만 부호(자주 나오는 글자에 짧은 부호를 주는 압축법)는, 빈도가 낮은 둘을 합치는 그리디로 최적해를 얻습니다. <em>그런데</em> 그리디는 조건이 맞을 때만 최적입니다.</li>
+      <li><b>1976 · 헌트와 맥일로이</b>Bell 연구소에서 두 파일의 최장 공통 부분 수열(LCS)을 구하는 방식으로 diff(두 파일의 다른 곳을 찾는 도구) 알고리즘을 만들었습니다. <em>그런데</em> 이것들은 모든 상태를 다 따져 볼 수 있는 문제입니다. 상태가 너무 많은 AI 문제는 탐색이 필요합니다. 다음 레슨에서 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">피보나치: 메모이제이션 vs 타뷸레이션</div>
+<pre class="code"><code>from functools import lru_cache
+
+@lru_cache(maxsize=None)      # 메모이제이션 (Top-down)
+def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+
+def fib_tab(n):               # 타뷸레이션 (Bottom-up)
+    dp = [0, 1] + [0] * (n - 1)
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]
+
+print(fib(50), fib_tab(50))   # 12586269025 12586269025</code></pre>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>메모이제이션</th><th>타뷸레이션</th></tr>
+      <tr><td>방향</td><td>위에서 아래 (재귀)</td><td>아래에서 위 (반복)</td></tr>
+      <tr><td>계산하는 것</td><td>필요한 하위 문제만</td><td>표 전체</td></tr>
+      <tr><td>단점</td><td>재귀 깊이 한계</td><td>필요 없는 칸도 계산</td></tr>
+    </table></div>
+    <p>fib(5) 단순 재귀는 호출이 15번이지만, 메모이제이션은 fib(0)~fib(5)를 각각 한 번씩만 계산합니다. 시간이 O(2ⁿ)에서 O(n)으로 바뀝니다. DP를 만드는 순서는 <b>(1) 상태 정의 (2) 점화식 (3) 초기값 (4) 채우는 순서</b>입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 0/1 배낭 표 채우기</div>
+    <p>배낭 용량(담을 수 있는 무게)은 7 입니다. 물건 (무게, 가치)는 1:(1,1), 2:(3,4), 3:(4,5), 4:(5,7) 입니다. 각 물건은 넣거나 안 넣거나, 하나뿐입니다(0/1). dp[i][c] 는 앞의 i개 물건 중에서 용량 c 로 얻을 수 있는 최대 가치입니다.</p>
+    <div class="formula">dp[i][c] = max( dp[i−1][c], dp[i−1][c−wᵢ] + vᵢ )<small>i번째 물건을 안 넣는 경우와 넣는 경우(무게만큼 용량이 줄고 가치가 더해집니다) 중 큰 값을 고릅니다. 넣을 수 있는 경우는 c ≥ wᵢ 일 때뿐입니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>c</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+      <tr><td>i=0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>i=1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>i=2</td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+      <tr><td>i=3</td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>6</td><td>6</td><td>9</td></tr>
+      <tr><td>i=4</td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>7</td><td>8</td><td>9</td></tr>
+    </table></div>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">몇 칸을 직접 계산</span></summary><div class="pbody"><ol>
+      <li>dp[2][4]: 물건 2(3,4). 안 넣으면 dp[1][4] = 1, 넣으면 dp[1][1] + 4 = 1 + 4 = 5 입니다. 큰 값은 <b>5</b></li>
+      <li>dp[3][7]: 물건 3(4,5). 안 넣으면 dp[2][7] = 5, 넣으면 dp[2][3] + 5 = 4 + 5 = 9 입니다. 큰 값은 <b>9</b></li>
+      <li>dp[4][5]: 물건 4(5,7). 안 넣으면 dp[3][5] = 6, 넣으면 dp[3][0] + 7 = 7 입니다. 큰 값은 <b>7</b></li>
+      <li>dp[4][7]: 안 넣으면 dp[3][7] = 9, 넣으면 dp[3][2] + 7 = 1 + 7 = 8 입니다. 큰 값은 <b>9</b> 이므로 최종 답은 9 입니다 (물건 2와 3: 무게 3+4 = 7, 가치 4+5 = 9).</li>
+    </ol></div></details>
+    <p>시간은 O(N·W), 공간도 O(N·W)입니다(바로 앞 행만 필요하므로 O(W)로 줄일 수 있습니다). 걸리는 시간이 입력의 길이가 아니라 W의 값에 비례하므로 <b>의사 다항 시간</b>이라 부릅니다(레슨 10).</p>
+  </div>
+
+  <div class="blk"><div class="lab">LCS(최장 공통 부분 수열)</div>
+    <p>두 문자열에서 <b>순서는 지키면서 둘 다에 들어 있는 가장 긴 글자 모음</b>(부분 수열)을 찾습니다. 붙어 있을 필요는 없습니다(붙어 있어야 하면 최장 공통 부분 문자열입니다). dp[i][j] 는 X의 앞 i글자와 Y의 앞 j글자의 LCS 길이입니다. 글자가 같으면 대각선 값 + 1 이고, 다르면 위쪽과 왼쪽 중 큰 값입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>X \ Y</th><th>-</th><th>B</th><th>D</th><th>C</th><th>B</th></tr>
+      <tr><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>A</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>B</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>C</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+      <tr><td>B</td><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td></tr>
+    </table></div>
+    <p>X = ABCB, Y = BDCB 의 LCS 길이는 맨 오른쪽 아래 칸의 <b>3</b>이고, 그 수열은 BCB 입니다. 예를 들어 (C, C) 칸은 대각선 값 1 + 1 = 2, 마지막 (B, B) 칸은 대각선 값 2 + 1 = 3 입니다. 시간과 공간은 O(m·n)입니다. diff 도구, 유전자 서열 비교, 편집 거리와 같은 계열입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">그리디: 성립 조건과 반례</div>
+    <ul class="plain">
+      <li><b>탐욕 선택 성질</b> 지금 고른 최선의 선택을 포함하는 최적해가 적어도 하나는 있다는 성질입니다(모든 최적해에 들어간다는 뜻은 아닙니다).</li>
+      <li><b>최적 부분 구조</b> 선택하고 남은 문제의 최적해가 전체 최적해를 이룬다는 성질입니다.</li>
+      <li>성립하는 예는 활동 선택(끝나는 시간이 빠른 순), 허프만 부호, 크루스칼·프림(MST), 다익스트라, 쪼갤 수 있는 배낭(fractional knapsack)입니다.</li>
+    </ul>
+    <p>동전 문제로 반례를 봅니다. 동전이 {1, 4, 5}원이고 8원을 만들 때 가장 적은 개수는?</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">그리디는 4개, 최적은 2개</span></summary><div class="pbody"><ol>
+      <li>그리디: 가장 큰 5원을 먼저 씁니다. 남은 3원에는 4원을 못 쓰니 1원 3개를 씁니다. 5 + 1 + 1 + 1 로 <b>4개</b>입니다.</li>
+      <li>최적: 4 + 4 로 <b>2개</b>입니다. 그리디가 5를 고른 순간 4 + 4 의 길이 막혔습니다.</li>
+      <li>DP 로 푸는 표(금액 a 를 만드는 최소 동전 개수)는 d[0..8] = 0, 1, 2, 3, 1, 1, 2, 3, <b>2</b> 입니다. 식은 d[a] = min(d[a−c] + 1) 입니다. d[8] = min(d[7]+1 = 4, d[4]+1 = 2, d[3]+1 = 4) = 2 입니다.</li>
+    </ol></div></details>
+    <p>우리나라 동전(1, 5, 10, 50, 100, 500)은 각 동전이 다음 동전의 약수(나누어떨어지게 하는 수)라서 그리디가 항상 최적입니다. 동전이 이런 배수 관계가 아니면 DP를 써야 합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>그리디</th><th>동적 계획법</th></tr>
+      <tr><td>선택</td><td>지금 최선, 되돌리지 않음</td><td>모든 하위 해를 저장해 비교</td></tr>
+      <tr><td>최적 보장</td><td>조건 만족 시에만</td><td>최적 부분 구조면 항상</td></tr>
+      <tr><td>속도·코드</td><td>빠르고 단순</td><td>표 크기만큼 느리고 복잡</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정: 0/1 배낭은 그리디가 아니다</b>무게 대비 가치가 좋은 것부터 넣는 그리디는 물건을 쪼갤 수 있는 배낭에서만 최적입니다. 0/1 배낭은 DP로 풉니다. 또 분할 정복과 DP는 둘 다 문제를 쪼개지만, DP는 하위 문제가 서로 겹칩니다.</div>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>diff 와 최장 공통 부분 수열</b>유닉스의 diff 는 두 파일에서 공통으로 이어지는 줄(최장 공통 부분 수열)을 찾아 바뀐 줄만 보여 줍니다. 이 논문은 파일 비교를 LCS 로 풀어 효율적으로 만든 것으로 알려져 있습니다. 우리가 쓰는 도구 뒤에도 DP 표가 숨어 있다는 것을 알 수 있습니다.<small class="src">출처: Hunt·McIlroy, An Algorithm for Differential File Comparison, Bell Labs CSTR 41, 1976</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">배낭 표와 동전 반례를 코드로 확인</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>0/1 배낭 표를 채우고 마지막 행을 확인합니다.<pre class="code"><code>items = [(1, 1), (3, 4), (4, 5), (5, 7)]
+W = 7
+n = len(items)
+dp = [[0] * (W + 1) for _ in range(n + 1)]
+for i, (w, v) in enumerate(items, 1):
+    for c in range(W + 1):
+        dp[i][c] = dp[i - 1][c]
+        if c &gt;= w:
+            dp[i][c] = max(dp[i][c], dp[i - 1][c - w] + v)
+for row in dp:
+    print(row)</code></pre><span class="out">예상 결과: [0, 0, 0, 0, 0, 0, 0, 0] / [0, 1, 1, 1, 1, 1, 1, 1] / [0, 1, 1, 4, 5, 5, 5, 5] / [0, 1, 1, 4, 5, 6, 6, 9] / [0, 1, 1, 4, 5, 7, 8, 9]</span></li>
+        <li>동전 {1, 4, 5}로 8원을 만들 때 그리디와 DP 를 비교합니다.<pre class="code"><code>coins, amount = (1, 4, 5), 8
+greedy, left = 0, amount
+for c in sorted(coins, reverse=True):
+    greedy += left // c
+    left %= c
+d = [0] + [99] * amount
+for a in range(1, amount + 1):
+    d[a] = min(d[a - c] + 1 for c in coins if a &gt;= c)
+print(greedy, d[amount])</code></pre><span class="out">예상 결과: 4 2</span></li>
+        <li>LCS 길이를 구합니다.<pre class="code"><code>def lcs(x, y):
+    t = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]
+    for i in range(1, len(x) + 1):
+        for j in range(1, len(y) + 1):
+            if x[i - 1] == y[j - 1]:
+                t[i][j] = t[i - 1][j - 1] + 1
+            else:
+                t[i][j] = max(t[i - 1][j], t[i][j - 1])
+    return t[-1][-1]
+
+print(lcs(&quot;ABCB&quot;, &quot;BDCB&quot;))</code></pre><span class="out">예상 결과: 3</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계의 coins 를 (1, 5, 10) 으로 바꾸면 그리디와 DP 가 같아질까요? (1, 4, 5) 에 amount 13 도 시험해 보세요.</p>
+      <details><summary>결과 확인</summary><p>(1, 5, 10)은 8원이 4개, 12원이 3개로 그리디와 DP 결과가 같습니다. 각 동전이 다음 동전의 약수이기 때문입니다. 반면 (1, 4, 5)에 13원은 그리디가 5개(5+5+1+1+1), DP가 3개(5+4+4)로 서로 달라집니다. 표의 마지막 칸 9는 레슨 본문과 같습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>DP 는 기억하는 재귀</b> 같은 계산을 노트에 적어 두고 다시 쓰는 것입니다.</p><p><b>만드는 순서</b> 상태 → 점화식 → 초기값 → 채우는 순서입니다.</p><p><b>배낭은 한 쌍</b> 쪼갤 수 없으면 0/1 배낭이라 DP, 쪼갤 수 있으면 그리디입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">계단 오르기 DP</p>
+      <p>계단을 한 번에 1칸 또는 2칸씩 올라 5칸 계단을 오르는 방법은 모두 몇 가지인가요? 점화식(앞의 값으로 다음 값을 구하는 식)과 표를 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>n칸에 도착하는 마지막 걸음은 1칸(n−1에서) 아니면 2칸(n−2에서)입니다.</p></details>
+      <details><summary>힌트 2</summary><p>ways[0] = 1, ways[1] = 1 로 시작해 ways[n] = ways[n−1] + ways[n−2] 를 채웁니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>ways = 1, 1, 2, 3, 5, 8 (n = 0~5). 따라서 5칸은 <b>8가지</b>입니다. 점화식이 피보나치와 같고, 타뷸레이션으로 O(n)에 구합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>동적 계획법을 쓰기 위한 두 가지 성질은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="정렬된 입력과 해시는 이진 탐색이나 조회에 쓰는 조건입니다. DP의 성질은 부분 구조와 중복 하위 문제입니다.">정렬된 입력과 해시 함수</button>
+        <button class="opt" type="button" data-ok>최적 부분 구조와 중복 부분 문제</button>
+        <button class="opt" type="button" data-why="음수 간선 없음과 사이클 없음은 그래프 알고리즘의 전제 조건입니다. DP의 핵심 성질과는 다릅니다.">음수 간선 없음과 사이클 없음</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>큰 문제가 작은 문제의 최적해로 이루어지고(구조), 같은 작은 문제가 반복되어야(중복) 저장하는 보람이 있습니다. 구조와 중복, 둘 다 있어야 노트가 쓸모 있습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>메모이제이션과 타뷸레이션의 차이로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="방향이 뒤바뀌었습니다. 아래에서 위로 표를 채우는 것은 타뷸레이션이고 재귀하며 저장하는 것은 메모이제이션입니다.">메모이제이션은 반복문으로 표를 채운다</button>
+        <button class="opt" type="button" data-why="둘 다 같은 DP라서 시간 복잡도는 보통 같습니다. 차이는 구현 방향과 필요한 칸만 계산하느냐입니다.">타뷸레이션만 중복 계산을 막는다</button>
+        <button class="opt" type="button" data-ok>메모이제이션은 재귀로 내려가며 결과를 저장한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>메모이제이션 = Top-down 재귀 + 캐시, 타뷸레이션 = Bottom-up 반복 + 표. 둘 다 중복 계산을 막습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>동전 {1, 4, 5}원으로 8원을 만들 때 그리디(큰 동전 먼저)가 만드는 동전 개수와 최적 개수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="그리디도 최적도 2개라는 뜻인데 그리디는 5+1+1+1 로 4개가 됩니다. 이 문제가 그리디의 반례입니다.">둘 다 2개</button>
+        <button class="opt" type="button" data-ok>그리디 4개, 최적 2개</button>
+        <button class="opt" type="button" data-why="그리디가 2개라는 계산은 틀립니다. 5를 먼저 고르면 남는 3원은 1원 3개로 채워 모두 4개입니다.">그리디 2개, 최적 4개</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>그리디는 5, 1, 1, 1 로 4개, 최적은 4 + 4 로 2개입니다. 큰 동전부터가 안 맞는 대표 반례입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 그리디 알고리즘으로 최적해를 구할 수 없어 동적 계획법을 써야 하는 문제는? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="최소 신장 트리는 크루스칼·프림 같은 그리디로 최적해가 보장됩니다. 가장 싼 간선부터 고르는 방식이 맞습니다.">최소 신장 트리</button>
+        <button class="opt" type="button" data-why="활동 선택은 끝나는 시간이 빠른 순으로 고르는 그리디가 최적입니다. 대표적인 그리디 예제입니다.">활동 선택 문제</button>
+        <button class="opt" type="button" data-why="허프만 부호는 빈도가 가장 낮은 두 노드를 합치는 그리디로 최적 부호를 만듭니다. DP가 필요하지 않습니다.">허프만 부호화</button>
+        <button class="opt" type="button" data-ok>0/1 배낭 문제</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>0/1 배낭은 물건을 쪼갤 수 없어서 그리디가 최적을 보장하지 못하고 DP로 풉니다. 분할 가능 배낭은 그리디. 이 한 쌍을 꼭 구분하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADP</span></div>
+    <p>정보처리기사는 DP의 정의(작은 문제의 결과를 저장해 다시 쓰기), 그리디와 DP의 구분, 피보나치 계산 횟수를 묻습니다. ADP·AICE 에서는 알고리즘 개념 비교로 가끔 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>편집 거리(Levenshtein)</b> 두 문자열을 같게 만드는 최소 수정 횟수입니다. 맞춤법 교정과 닮은 정도 재기에 씁니다.</li>
+      <li><b>Viterbi 알고리즘</b> 은닉 마르코프 모델(겉으로 안 보이는 상태가 바뀌는 확률 모델)에서 가장 그럴듯한 상태 순서를 DP로 찾습니다.</li>
+      <li><b>가치 반복과 벨만 방정식</b> 강화학습(시행착오로 배우는 AI)에서 쓰는 DP이며 apps 책에서 이어집니다.</li>
+      <li><b>배낭 1차원 최적화</b> 용량을 뒤에서 앞으로 훑어서 공간을 O(W)로 줄이는 방법입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>지금까지는 "답이 있는 문제를 정확히 푸는" 알고리즘이었습니다. 다음 레슨 8에서는 답이 바로 보이지 않는 거대한 상태 공간을 똑똑하게 탐색하는 AI 탐색을 배웁니다. 강화학습의 DP는 <a href="apps.html#l5">apps.html#l5</a>에서 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>AI 탐색: A*·minimax·MCTS</h2>
+  <p class="hook">1997년 체스 챔피언 카스파로프가 컴퓨터에 졌습니다. 그 컴퓨터가 쓴 대표 기술이 이 레슨의 알파-베타 가지치기 계열입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>내비게이션의 경로 찾기, 게임 AI(체스·바둑), 로봇의 동작 계획, 퍼즐 풀이는 "가능한 상태가 너무 많아서 다 훑을 수 없는" 문제입니다. 고전 AI의 큰 줄기는 <b>상태 공간(state space, 문제가 가질 수 있는 모든 상태)을 영리하게 탐색</b>하는 것이었습니다. 이 생각은 AlphaGo의 MCTS와, 번역·음성 인식 모델이 문장을 만들 때 쓰는 빔 서치(좋은 후보 몇 개만 남기며 나아가는 탐색)로 이어집니다. 레슨 6의 그래프 탐색에 "휴리스틱(경험으로 하는 어림짐작)"을 얹는다고 생각하면 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>낯선 도시에서 목적지를 찾을 때, 맹목 탐색은 눈을 감고 골목을 하나씩 다 가 보는 것입니다. 휴리스틱 탐색은 "목적지가 저쪽 탑 방향이니 그쪽 길을 먼저"라며 방향 감각을 쓰는 것입니다. 다만 방향 감각이 실제보다 부풀려지면(실제보다 멀다고 믿으면) 더 좋은 길을 놓칩니다. 게임 AI의 minimax는 "상대도 최선을 둘 것"이라 믿고, 내가 겪을 최악의 경우를 가장 작게 만드는 신중한 사람입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">상태 공간 탐색</span>은 (처음 상태, 할 수 있는 행동, 행동 뒤 바뀐 상태, 목표인지 검사, 경로 비용)으로 문제를 정한 뒤, 처음 상태에서 목표 상태로 가는 경로를 찾는 일입니다.</li>
+      <li><span class="term">A*</span>는 비용 <b>f(n) = g(n) + h(n)</b>(지금까지 든 비용 + 앞으로 남은 비용의 추정)이 가장 작은 노드를 먼저 펼칩니다. h 가 허용 가능(실제보다 크게 어림하지 않음)하면 최적해가 보장됩니다.</li>
+      <li><span class="term">적대적 탐색</span>은 두 사람이 번갈아 두며 서로 겨루는 게임에서 씁니다. <b>minimax</b>가 기본이고, <b>알파-베타 가지치기</b>는 결과를 바꾸지 않고 탐색을 줄입니다. <b>MCTS</b>는 무작위로 끝까지 두어 보는 시뮬레이션으로 수를 평가합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 상자 세 개가 있고 각 상자에 카드가 두 장씩 있습니다. 상자 1은 [3, 9], 상자 2는 [5, 7], 상자 3은 [2, 8]입니다. 내가 상자를 고르면 상대가 그 상자에서 작은 카드를 나에게 줍니다. 나는 큰 숫자를 원합니다.</p><p>상대는 상자 1에서 3, 상자 2에서 5, 상자 3에서 2를 줄 것입니다. 이 중 가장 큰 5를 주는 상자 2를 고르는 것이 최선입니다. 나는 최댓값(MAX)을, 상대는 최솟값(MIN)을 고른다고 보고 선택하는 이 방식이 곧 <b>minimax</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1950 · 섀넌</b>체스를 두는 컴퓨터 프로그램 논문에서, 수를 미리 읽는 minimax 와 평가 함수(판의 좋고 나쁨을 점수로 매기는 식)의 틀을 내놓았습니다. <em>그런데</em> 가지가 너무 많아 끝까지 읽을 수 없습니다.</li>
+      <li><b>1950~60년대 · 알파-베타</b>결과를 바꾸지 않으면서 읽지 않아도 되는 가지를 잘라내는 방법이 정리되었습니다. <em>그런데</em> 길 찾기처럼 목표가 하나인 문제에는 다른 도구가 필요했습니다.</li>
+      <li><b>1968 · 하트·닐슨·라파엘</b>SRI 의 로봇 Shakey 를 위해, f = g + h 로 최적 경로를 찾는 A* 를 발표했습니다. <em>그런데</em> 바둑처럼 평가 함수를 만들기 어려운 게임에서는 이 방식이 막힙니다.</li>
+      <li><b>2006 · 쿨롱 등</b>무작위 시뮬레이션으로 수를 평가하는 MCTS 가 제안되었고, 코치스와 세페스바리의 UCT 가 선택 규칙을 정리했습니다. 2016년 알파고는 이를 신경망과 결합했습니다. <em>그런데</em> 이 모든 방법은 해 공간이 거대하면 결국 한계가 있습니다. 최적해를 포기하는 대신 빠르게 좋은 해를 찾는 메타휴리스틱이 다음 레슨입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">맹목 탐색 비교</div>
+    <p>맹목 탐색은 목표가 어디 있는지 모르는 채 찾아 나가는 방법입니다. b 는 가지 수(분기 계수), d 는 가장 얕은 곳에 있는 해의 깊이, m 은 최대 깊이입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>탐색</th><th>완전성</th><th>최적성</th></tr>
+      <tr><td class="id">BFS</td><td>예</td><td>간선 비용 동일할 때</td></tr>
+      <tr><td class="id">DFS</td><td>아니오 (무한 깊이·사이클)</td><td>아니오</td></tr>
+      <tr><td class="id">균일 비용</td><td>예 (비용 &gt; 0)</td><td>예</td></tr>
+      <tr><td class="id">반복 심화</td><td>예</td><td>간선 비용 동일할 때</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>완전성(completeness)</b>은 해가 있으면 반드시 찾는지, <b>최적성(optimality)</b>은 찾은 해가 비용이 가장 낮은지를 뜻합니다.</li>
+      <li>시간은 BFS·균일 비용이 O(b^d) 이상이고 DFS가 O(b^m)입니다. 공간은 BFS가 O(b^d)라서 메모리가 먼저 바닥나고, DFS는 O(b·m)으로 매우 작습니다.</li>
+      <li><b>균일 비용 탐색(UCS)</b>은 g(n)이 작은 순으로 펼치는 다익스트라와 같은 생각입니다. <b>반복 심화(IDS)</b>는 깊이 제한을 1, 2, 3 ... 으로 늘려 가며 DFS를 되풀이해서, BFS의 완전성과 DFS의 작은 메모리를 합친 방법입니다. 위쪽 층을 되풀이하는 낭비는 가장 아래층이 압도적으로 커서 무시해도 됩니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: 메모리 vs 시간</b>BFS는 간선 수가 가장 적은 경로를 보장하지만 메모리를 지수로(기하급수적으로) 씁니다. DFS는 메모리가 작지만 최단이 아니고, 끝없이 깊은 길에 빠질 수 있습니다. 이 둘의 균형을 맞춘 것이 반복 심화입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">휴리스틱과 A*</div>
+    <div class="formula">f(n) = g(n) + h(n)<small>g 는 시작에서 n 까지 실제로 든 비용, h 는 n 에서 목표까지 남은 비용의 추정, f 는 이 노드를 지나는 전체 경로의 추정 비용입니다. f 가 가장 작은 노드를 먼저 펼칩니다.</small></div>
+    <ul class="plain">
+      <li><b>허용 가능(admissible)</b>은 모든 n 에서 h(n) ≤ 실제 남은 비용이라는 뜻입니다. 즉 <b>실제보다 크게 어림하지 않는다</b>는 말입니다. 이 조건이면 A*(트리 탐색)는 최적해를 줍니다.</li>
+      <li><b>일관성(consistent, 단조)</b>은 모든 간선 n→n' 에서 h(n) ≤ c(n, n') + h(n') 이라는 뜻입니다. 삼각 부등식(돌아가는 길이 질러가는 길보다 짧을 수 없다는 규칙)과 같으며, 일관적이면 허용 가능합니다. 일관적이면 한 번 펼친 노드를 다시 열 일이 없습니다.</li>
+      <li>h=0 이면 균일 비용 탐색(다익스트라)이 되고, g=0 이면 탐욕 최선 우선 탐색(greedy best-first)이 됩니다. 후자는 빠르지만 최적이 아닙니다.</li>
+      <li>격자(바둑판 모양) 이동의 대표 휴리스틱은 <b>맨해튼 거리</b> |Δ행| + |Δ열|(가로와 세로로 움직여야 하는 칸 수)입니다. 상하좌우로만 이동할 때 허용 가능합니다.</li>
+    </ul>
+    <p>다음 격자에서 S(0,0)에서 G(1,3)까지 상하좌우로 한 칸씩(비용 1) 이동합니다. # 는 벽, 좌표는 (행, 열)이고 h 는 맨해튼 거리입니다.</p>
+<pre class="code"><code>S . # .     행0
+. . # G     행1
+. . . .     행2</code></pre>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">A* 펼치는 순서 (f 가 같으면 h 가 작은 쪽 먼저)</span></summary><div class="pbody"><ol>
+      <li>(0,0): g=0, h=4, <b>f=4</b>. 이웃 (0,1), (1,0) 의 f 는 둘 다 1+3 = 4 입니다.</li>
+      <li>(0,1): g=1, h=3, f=4. 오른쪽 (0,2)는 벽이고, 아래 (1,1)은 g=2, h=2, f=4 입니다.</li>
+      <li>(1,1): f=4 (h 가 더 작아서 먼저 펼칩니다). 오른쪽 (1,2)는 벽이고, 아래 (2,1)은 g=3, h=3, <b>f=6</b>으로 껑충 뜁니다.</li>
+      <li>(1,0): f=4. 아래 (2,0)은 g=2, h=4, f=6 입니다.</li>
+      <li>f=4 후보가 바닥나서 f=6 노드를 펼칩니다. (2,1) → (2,2)(g=4, h=2) → (2,3)(g=5, h=1) → (1,3)(g=6, h=0, f=6) 에 도착합니다.</li>
+      <li>최단 경로 비용은 <b>6</b>이고 경로는 (0,0)-(0,1)-(1,1)-(2,1)-(2,2)-(2,3)-(1,3) 입니다. 펼친 노드는 목표를 포함해 8개이고, 같은 격자를 BFS 로 풀면 9개입니다. 휴리스틱이 좋을수록 차이가 커집니다.</li>
+    </ol></div></details>
+    <p>f 가 4에서 6으로 뛴 것은 h 가 벽을 몰라서 낙관적으로 4라고 어림했기 때문입니다. 낙관적(실제보다 작게 어림함)이어서 최적이 보장되었습니다. 만약 h 가 실제보다 크게 부풀려졌다면(과대평가) 좋은 경로를 건너뛸 수 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">minimax와 알파-베타 가지치기</div>
+    <p>두 사람이 번갈아 두는 제로섬 게임(한쪽이 이득을 보면 다른 쪽이 손해를 보는 게임)에서 <b>MAX</b>(나)는 값을 키우려 하고 <b>MIN</b>(상대)은 줄이려 합니다. 맨 아래 잎의 평가값을 위로 올리면서, MAX 층은 최댓값을, MIN 층은 최솟값을 고릅니다. 루트가 MAX 이고 자식이 3개(MIN)이며, 각각 잎이 3개인 트리입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>MIN 노드</th><th>잎 값</th><th>MIN 이 고름</th></tr>
+      <tr><td>가</td><td>3, 12, 8</td><td>3</td></tr>
+      <tr><td>나</td><td>2, 4, 6</td><td>2</td></tr>
+      <tr><td>다</td><td>14, 5, 2</td><td>2</td></tr>
+    </table></div>
+    <p>MAX 는 3, 2, 2 중 최대인 <b>3</b>을 고르므로 노드 "가" 쪽으로 둡니다. 시간은 O(b^m)이라 깊이가 깊으면 불가능합니다. 그래서 깊이를 제한하고, 평가 함수로 잎의 값을 어림합니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">알파-베타: 잎 9개 중 7개만 본다</span></summary><div class="pbody"><ol>
+      <li>알파(α)는 MAX 가 확보한 최고 값, 베타(β)는 MIN 이 확보한 최저 값입니다. 처음에는 α=−∞, β=+∞ 입니다.</li>
+      <li>"가": 3, 12, 8 을 모두 보고 3 을 얻습니다. 루트의 <b>α = 3</b> 이 됩니다.</li>
+      <li>"나": 첫 잎 2 를 보는 순간 MIN 의 값은 2 이하로 정해집니다. 2 ≤ α(3) 라서 MAX 는 절대 이 쪽을 고르지 않습니다. 그래서 나머지 4, 6 은 <b>가지치기</b>합니다.</li>
+      <li>"다": 14, 5, 2 를 보면서 β 가 14 → 5 → 2 로 줄고, 2 ≤ α 가 되어 이 노드의 값은 2 입니다.</li>
+      <li>결과 루트 값은 3 으로 minimax 와 <b>같고</b>, 본 잎은 3, 12, 8, 2, 14, 5, 2 의 7개입니다. 가지치기는 답을 바꾸지 않습니다.</li>
+    </ol></div></details>
+    <p>좋은 수부터 보도록 수를 잘 정렬하면 가지치기가 많아집니다. 가장 좋은 경우 O(b^(m/2))이 되어, 같은 시간에 두 배 깊이까지 읽을 수 있습니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 알파-베타는 근사가 아니다</b>알파-베타는 minimax 와 항상 같은 값을 줍니다. 정확도를 포기하는 휴리스틱이 아니라, 필요 없는 계산을 건너뛰는 속도 개선입니다. 틀릴 수 있는 것은 깊이 제한과 평가 함수입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">MCTS(몬테카를로 트리 탐색)와 UCB</div>
+    <p>바둑처럼 가지가 너무 많고 평가 함수를 만들기 어려운 게임에서 씁니다. 무작위로 끝까지 두어 보기(rollout)를 많이 한 뒤, 승률이 높은 수를 고릅니다. 한 번의 반복은 네 단계입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>단계</th><th>하는 일</th></tr>
+      <tr><td class="id">1 선택</td><td>루트에서 UCB 값이 큰 자식을 따라 내려감</td></tr>
+      <tr><td class="id">2 확장</td><td>아직 안 가 본 수를 트리에 새 노드로 추가</td></tr>
+      <tr><td class="id">3 시뮬레이션</td><td>새 노드에서 끝까지 무작위(또는 정책)로 둠</td></tr>
+      <tr><td class="id">4 역전파</td><td>결과(승·패)를 경로의 노드들에 반영</td></tr>
+    </table></div>
+    <div class="formula">UCB = w/n + c · √( ln N / n )<small>w 는 이 자식의 승수, n 은 이 자식의 방문 수, N 은 부모의 방문 수, c ≈ √2 입니다. 앞 항은 활용(exploitation, 잘된 수를 더 해 보기), 뒤 항은 탐험(exploration, 덜 해 본 수를 해 보기)입니다.</small></div>
+    <p>부모 N=10 일 때 자식 A(w=6, n=8)는 0.75 + 1.414 × √(ln10 / 8) ≈ 0.75 + 0.76 = <b>1.51</b>, 자식 B(w=1, n=2)는 0.5 + 1.414 × √(ln10 / 2) ≈ 0.5 + 1.52 = <b>2.02</b>입니다. 승률은 A 가 높지만 B 는 덜 가 봐서 탐험 항이 크므로 <b>B 를 먼저 선택</b>합니다. 이렇게 자주 가 본 좋은 수와 덜 가 본 후보 사이의 균형을 잡습니다.</p>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>알파고와 이세돌</b>2016년 3월 알파고는 이세돌 9단과의 다섯 번 대국에서 4승 1패를 거뒀습니다. 알파고는 MCTS 에 정책·가치 신경망(둘 만한 수와 판세를 알려 주는 신경망)을 결합해 살펴볼 수를 줄였습니다. 고전 탐색과 학습을 합치면 더 강해진다는 것을 보여 준 사례입니다.<small class="src">출처: 방식은 Silver 등, Mastering the game of Go with deep neural networks and tree search, Nature, 2016년 1월(대국 전 발표) / 대국 결과는 Google DeepMind Challenge Match, 2016년 3월</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">A*, 알파-베타, UCB 를 코드로 확인</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>격자와 맨해튼 거리 h 를 만듭니다.<pre class="code"><code>import heapq
+
+grid = [&quot;S.#.&quot;, &quot;..#G&quot;, &quot;....&quot;]
+S, G = (0, 0), (1, 3)
+free = {(r, c) for r in range(3) for c in range(4)
+        if grid[r][c] != &quot;#&quot;}
+
+def h(p):
+    return abs(p[0] - G[0]) + abs(p[1] - G[1])
+
+print(h(S), h((2, 2)))</code></pre><span class="out">예상 결과: 4 2</span></li>
+        <li>A* 를 돌려 최단 비용과 펼친 순서를 봅니다.<pre class="code"><code>def astar():
+    pq, g, done = [(h(S), h(S), S)], {S: 0}, []
+    while pq:
+        f, _, u = heapq.heappop(pq)
+        if u in done:
+            continue
+        done.append(u)
+        if u == G:
+            return g[u], done
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            v = (u[0] + dr, u[1] + dc)
+            if v not in free or g[u] + 1 &gt;= g.get(v, 99):
+                continue
+            g[v] = g[u] + 1
+            heapq.heappush(pq, (g[v] + h(v), h(v), v))
+
+print(astar())</code></pre><span class="out">예상 결과: (6, [(0, 0), (0, 1), (1, 1), (1, 0), (2, 1), (2, 2), (2, 3), (1, 3)])</span></li>
+        <li>알파-베타로 평가한 잎과 루트 값을 봅니다.<pre class="code"><code>tree = [[3, 12, 8], [2, 4, 6], [14, 5, 2]]
+seen = []
+alpha = -99
+for leaves in tree:
+    beta = 99
+    for x in leaves:
+        seen.append(x)
+        beta = min(beta, x)
+        if beta &lt;= alpha:
+            break
+    alpha = max(alpha, beta)
+print(alpha, seen)</code></pre><span class="out">예상 결과: 3 [3, 12, 8, 2, 14, 5, 2]</span></li>
+        <li>MCTS 의 UCB 값을 계산합니다.<pre class="code"><code>import math
+
+for w, n in ((6, 8), (1, 2)):
+    ucb = w / n + math.sqrt(2 * math.log(10) / n)
+    print(w, n, round(ucb, 2))</code></pre><span class="out">예상 결과: 6 8 1.51 / 1 2 2.02</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계의 h 를 <code>h = lambda p: 0</code> 으로 바꾸고 2단계의 print(astar()) 를 다시 실행해 보세요(다익스트라와 같아집니다).</p>
+      <details><summary>결과 확인</summary><p>h 가 0이면 최단 비용은 똑같이 6이지만 펼친 노드가 8개에서 9개로 늘어납니다. 이 작은 격자에서는 차이가 작지만, 휴리스틱이 좋을수록 펼치는 노드가 줄어듭니다. 알파-베타는 잎 9개 중 4, 6 을 건너뛰고도 루트 값 3 을 그대로 얻었습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>f = g + h</b> 온 길 더하기 갈 길 추정입니다. g 만 쓰면 균일 비용, h 만 쓰면 탐욕 탐색입니다.</p><p><b>선확시역</b> MCTS 4단계는 선택, 확장, 시뮬레이션, 역전파입니다.</p><p><b>허용 가능은 과대평가 금지</b> h 는 실제보다 작거나 같아야 A* 가 최적입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">minimax와 알파-베타 직접 해 보기</p>
+      <p>루트(MAX)에 자식이 두 개 있고, 둘 다 MIN 노드 P, Q 입니다. P 의 잎은 4, 9 이고 Q 의 잎은 3, 8 입니다. (1) minimax 값을 구하세요. (2) 알파-베타로 평가하면 건너뛰는 잎이 있나요?</p>
+      <details><summary>힌트 1</summary><p>P 의 값 = min(4, 9), Q 의 값 = min(3, 8). 루트 = 둘 중 큰 값입니다.</p></details>
+      <details><summary>힌트 2</summary><p>P 를 본 뒤 루트의 α = 4. Q 의 첫 잎이 3 이면 3 ≤ 4 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) P = 4, Q = 3, 루트 = max(4, 3) = <b>4</b> 입니다. (2) P 를 모두 보고 α = 4 가 됩니다. Q 의 첫 잎 3 을 보면 MIN 의 값이 3 이하로 정해져서 MAX 에게 4 보다 못합니다. 그래서 두 번째 잎 8 은 <b>건너뜁니다</b>. 결과는 같은 4 입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>A* 알고리즘이 노드를 평가하는 식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="f = g − h 가 아니라 g + h 입니다. 지금까지의 비용에 앞으로 남은 비용 추정을 더해 전체 경로 비용을 어림합니다.">f(n) = g(n) − h(n)</button>
+        <button class="opt" type="button" data-why="g(n) × h(n) 같은 곱은 쓰지 않습니다. 비용이므로 합산해야 전체 경로 비용 추정이 됩니다.">f(n) = g(n) × h(n)</button>
+        <button class="opt" type="button" data-ok>f(n) = g(n) + h(n)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>g 는 온 길, h 는 갈 길의 추정입니다. 합이 가장 작은 노드부터 펼칩니다. g만 쓰면 균일 비용, h만 쓰면 탐욕 탐색입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>A*가 최적해를 보장하기 위한 휴리스틱의 조건은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>실제 남은 비용을 과대평가하지 않는다</button>
+        <button class="opt" type="button" data-why="항상 0 일 필요는 없습니다. h=0 은 다익스트라가 되어 최적이지만 느려질 뿐이고 최적의 조건은 과대평가 금지입니다.">값이 항상 0 이어야 한다</button>
+        <button class="opt" type="button" data-why="실제 비용보다 크게 부풀리면 좋은 경로를 건너뛰어 최적이 깨집니다. 부풀리는 쪽이 아니라 작게 어림해야 합니다.">실제 남은 비용보다 항상 크다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>h(n) ≤ h*(n) 이 허용 가능성입니다(h* 는 실제 남은 비용). 낙관적일수록 안전하지만 너무 작으면 탐색이 늘어납니다. 허용 가능 = 과대평가 금지입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>알파-베타 가지치기에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="결과가 달라지지 않습니다. 알파-베타는 minimax 와 같은 값을 보장하고 필요 없는 가지의 계산만 생략합니다.">minimax 보다 근사적인 값을 준다</button>
+        <button class="opt" type="button" data-ok>minimax 와 같은 값을 더 적은 노드 평가로 얻는다</button>
+        <button class="opt" type="button" data-why="적대적 탐색용이므로 협력 게임과 단일 에이전트 경로 찾기에는 맞지 않습니다. 경로 탐색은 A* 의 영역입니다.">길 찾기 문제에서 A* 대신 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>더 볼 필요가 없는 가지를 잘라서 같은 답을 빨리 얻습니다. 수 정렬이 좋을수록 절약이 큽니다. 같은 답, 더 적은 계산입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>모든 간선 비용이 같은 그래프에서 해를 가장 적은 간선 수로 찾는 것이 보장되고 완전한 탐색은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="깊이 우선 탐색은 먼저 발견한 깊은 해를 낼 수 있어 최단이 보장되지 않고, 무한 깊이에서는 완전하지도 않습니다.">깊이 우선 탐색</button>
+        <button class="opt" type="button" data-ok>너비 우선 탐색</button>
+        <button class="opt" type="button" data-why="깊이 제한 탐색은 제한보다 깊은 곳의 해를 놓치므로 완전하지 않습니다. 제한을 늘려 가며 반복하는 것이 반복 심화입니다.">깊이 제한 탐색</button>
+        <button class="opt" type="button" data-why="언덕 오르기는 지역 최적에 갇힐 수 있는 국소 탐색이라 완전성도 최적성도 보장하지 않습니다.">언덕 오르기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>BFS는 가까운 층부터 훑어서 비용이 같으면 최단 경로를 줍니다. 단점은 메모리 O(b^d)입니다. 완전하면서 최적인 것은 BFS, 균일 비용, 반복 심화(비용이 같을 때)입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADP</span><span class="chip">Azure AI-901</span></div>
+    <p>국내 시험은 BFS·DFS의 특징, 휴리스틱 탐색(A*)의 f = g + h, 허용 가능성을 개념 문제로 묻습니다. 알파-베타 가지치기 결과(어느 잎을 건너뛰는지)도 문제로 나올 수 있습니다. 국외 시험은 탐색보다 ML(머신러닝)이 중심이라 가볍게 다룹니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>IDA*</b> A*와 반복 심화를 합쳐서 메모리를 줄인 탐색입니다.</li>
+      <li><b>휴리스틱 설계</b> 8퍼즐에서 맨해튼 거리와 잘못 놓인 타일 수를 비교해 보고, 어느 휴리스틱이 더 나은지 따지는 휴리스틱 지배(dominance)도 찾아보세요.</li>
+      <li><b>AlphaGo·AlphaZero</b> MCTS에 신경망(정책·가치)을 결합해 바둑을 푼 방식입니다.</li>
+      <li><b>기댓값 minimax(expectimax)</b> 주사위처럼 우연이 끼어드는 게임에서 쓰는 탐색입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>여기까지는 "정확한 최적해"를 찾는 탐색이었습니다. 다음 레슨 9에서는 해 공간이 너무 커서 "충분히 좋은 해"로 만족하는 메타휴리스틱을 배웁니다. 또 지식을 규칙·논리·그래프로 나타내는 방법도 봅니다. 강화학습의 탐색은 <a href="apps.html#l4">apps.html#l4</a>에서 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>메타휴리스틱과 지식 표현</h2>
+  <p class="hook">산꼭대기에 올랐다고 생각했는데 안개가 걷히니 옆 산이 더 높았다면? 안개 속에서는 지금 서 있는 곳이 정상인지 알 방법이 없습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>A*와 minimax는 상태가 어느 정도 작아야 쓸 수 있습니다. 배송 경로 최적화, 시간표 짜기, 신경망 구조 탐색은 경우의 수가 천문학적으로 많습니다. 이런 문제에는 "최적해는 포기하고 충분히 좋은 해를 빨리" 찾는 전략이 필요합니다. 또 AI는 계산만 하는 것이 아니라 <b>지식을 표현하고 추론(알고 있는 것에서 새 결론을 끌어냄)</b>해야 합니다. 이 레슨은 그 두 갈래, 메타휴리스틱(metaheuristic)과 지식 표현을 다룹니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>안개 낀 산에서 가장 높은 곳을 찾는다고 합시다. 언덕 오르기는 "눈앞에서 더 높은 쪽으로만" 걷는 등산객입니다. 담금질 기법은 처음에는 내리막도 마다하지 않고 여기저기 다니다가 점점 신중해지는 등산객입니다. 유전 알고리즘은 등산객 100명을 흩어 놓고, 높은 곳에 있는 사람들끼리 정보를 섞는 원정대입니다. 다만 이 방법들은 "정상에 도착했다"는 것을 보장해 주지 못합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">지역 최적(local optimum)</span>은 이웃보다는 좋지만 전체에서 최고는 아닌 해입니다. <span class="term">언덕 오르기(hill climbing)</span>는 여기에 갇힙니다. 메타휴리스틱(여러 문제에 두루 쓰는 해 찾기 요령)은 여기서 벗어나는 방법을 설계합니다.</li>
+      <li><span class="term">담금질 기법(simulated annealing)</span>, <span class="term">유전 알고리즘(genetic algorithm)</span>, <span class="term">입자 군집 최적화(PSO)</span>는 <b>무작위성과 개체군(해 여러 개의 무리)</b>으로 탐험(새 곳 찾기)과 활용(좋은 곳 파고들기)의 균형을 잡습니다. 최적해가 나온다는 보장은 없습니다.</li>
+      <li><span class="term">지식 표현(knowledge representation)</span>은 규칙, 논리, 온톨로지·지식 그래프, 퍼지 집합 같은 틀로 세상의 지식을 적는 일입니다. 기계가 이 지식으로 추론할 수 있게 하려는 것입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 낯선 동네에서 점심을 고릅니다. 한 칸씩 이웃한 식당의 점수가 [2, 5, 7, 4, 3, 6, 9]입니다. 5점 집에서 시작해 더 높은 이웃으로만 가면 7점 집에서 멈춥니다. 이웃이 4점과 5점이라 더 나은 곳이 없기 때문입니다. 하지만 조금 더 가면 9점 집이 있습니다.</p><p>그래서 처음에는 일부러 점수가 낮은 집도 가 보고, 시간이 지날수록 나은 집만 고르게 합니다. 이것이 곧 <b>담금질 기법</b>이고, 7점에서 멈추는 것이 <b>지역 최적</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1968 · A*</b>길 찾기를 최적으로 풀었습니다. <em>그런데</em> 상태가 너무 많은 문제(경로 수가 팩토리얼로 늘어나는 외판원 문제 등)는 메모리가 먼저 바닥납니다.</li>
+      <li><b>언덕 오르기</b>이웃 중 더 좋은 해로 계속 옮겨 가는 가장 단순한 방법이라 메모리가 거의 안 듭니다. <em>그런데</em> 이웃이 모두 나쁘면 멈추므로 지역 최적에 갇힙니다.</li>
+      <li><b>1953 · 메트로폴리스, 1983 · 커크패트릭 등</b>물질을 천천히 식힐 때의 통계 규칙을 가져와, 나쁜 이동도 확률적으로 허용하는 담금질 기법을 만들었습니다. <em>그런데</em> 한 점만 따라가면 탐험이 느립니다.</li>
+      <li><b>1975 · 홀랜드</b>유전 알고리즘으로 해의 집단을 선택·교차·변이로 진화시켰습니다. 1995년 케네디와 에버하트는 새 떼를 본뜬 입자 군집 최적화를 내놓았습니다. <em>그런데</em> 이 방법들은 "무엇이 좋은 해인지"를 사람이 점수로 정해 줘야 합니다.</li>
+      <li><b>1960~70년대 · 전문가 시스템</b>사람 전문가의 지식을 IF-THEN 규칙(만약 ~이면 ~이다)으로 적어 컴퓨터가 추론하게 했습니다. <em>그런데</em> 규칙을 손으로 쓰는 일은 끝이 없습니다. 데이터가 쌓이면서 학습하는 방식이 주류가 되었습니다. 다음 레슨은 그 데이터가 수억 건일 때의 알고리즘입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 언덕 오르기와 담금질</div>
+    <p>위치 0~8 의 높이가 [2, 5, 7, 4, 3, 6, 9, 5, 1] 입니다. 가장 높은 곳은 위치 6(높이 9)입니다. 위치 1(5)에서 출발해, 좌우 이웃 중 더 높은 쪽으로만 가는 언덕 오르기를 따라가 봅니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">언덕 오르기는 7에서 멈춘다</span></summary><div class="pbody"><ol>
+      <li>위치 1(5): 이웃은 0(2), 2(7) 입니다. 더 높은 2로 이동합니다.</li>
+      <li>위치 2(7): 이웃은 1(5), 3(4) 로 둘 다 낮습니다. 그래서 <b>멈춥니다</b>. 답은 7 이지만 전체 최고는 9 입니다.</li>
+      <li>해결 방법 하나는 <b>무작위 재시작</b>입니다. 시작점을 바꿔 여러 번 실행하는 것입니다. 위치 5 에서 시작하면 6(9)에 도착합니다.</li>
+    </ol></div></details>
+    <p>담금질 기법은 더 나쁜 이웃으로도 확률적으로 이동합니다. 나빠지는 정도를 Δ(델타), 온도를 T 라 하면 받아들일 확률(수락 확률)은 다음과 같습니다.</p>
+    <div class="formula">P(수락) = e^(−Δ / T)<small>Δ 는 새 해가 나빠진 정도(최소화 문제에서 비용이 늘어난 양)입니다. 좋아지면 항상 받아들입니다. T 가 크면 거의 다 받아들이고(탐험), T 가 작아지면 거의 거부합니다(활용).</small></div>
+    <p>Δ = 2 일 때 T = 10 이면 e^(−0.2) ≈ <b>0.82</b>, T = 1 이면 e^(−2) ≈ <b>0.14</b>입니다. 온도를 서서히 낮추는 <b>냉각 일정</b>이 핵심입니다. 처음에는 탐험을 많이 하고, 나중에는 안정적으로 한 곳에 모입니다. 그래서 위의 7에서도 높이 4로 내려갔다가 다음 산으로 넘어갈 수 있습니다.</p>
+<pre class="code"><code>import math, random
+
+def sa(f, x, T=10.0, cool=0.95, steps=200):
+    for _ in range(steps):
+        y = x + random.choice([-1, 1])          # 이웃 하나
+        d = f(y) - f(x)                         # 최소화 문제
+        if d &lt; 0 or random.random() &lt; math.exp(-d / T):
+            x = y
+        T *= cool                               # 냉각
+    return x</code></pre>
+  </div>
+
+  <div class="blk"><div class="lab">유전 알고리즘과 입자 군집</div>
+    <ul class="plain">
+      <li><b>유전 알고리즘</b>의 한 세대는 네 단계입니다. ① 개체(염색체, 해 하나)마다 <b>적합도</b>(얼마나 좋은지의 점수)를 계산합니다. ② <b>선택</b>: 적합도가 높은 것을 부모로 뽑습니다(룰렛 휠·토너먼트). ③ <b>교차</b>: 두 부모의 일부를 맞바꿔 자식을 만듭니다. ④ <b>변이</b>: 작은 확률로 유전자 한 개를 바꿔 다양성을 지킵니다.</li>
+    </ul>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">1의 개수 최대화(OneMax)</span></summary><div class="pbody"><ol>
+      <li>부모는 11000(적합도 2)과 00111(적합도 3) 입니다. 5비트(두 가지 값만 갖는 칸 다섯 개)에서 1의 개수가 적합도입니다.</li>
+      <li>교차점을 2번째와 3번째 사이로 두면 11|000 과 00|111 의 뒷부분을 맞바꿉니다.</li>
+      <li>자식 1 은 11|111 = <b>11111</b>(적합도 5), 자식 2 는 00|000 = 00000(적합도 0) 입니다.</li>
+      <li>변이로 자식 2 의 비트 하나를 뒤집어 00100 이 될 수도 있습니다. 적합도가 낮은 자식은 선택 단계에서 다음 세대에 남기 어렵습니다.</li>
+    </ol></div></details>
+    <p><b>입자 군집 최적화(PSO)</b>는 입자(해 하나)들이 자기가 찾은 최고 위치(pbest)와 무리 전체의 최고 위치(gbest) 쪽으로 속도를 고쳐 가며 움직이는 방법입니다.</p>
+    <div class="formula">v' = w·v + c₁r₁(pbest − x) + c₂r₂(gbest − x),  x' = x + v'<small>w 는 관성(원래 가던 방향을 유지하는 힘), c₁·c₂ 는 학습 계수, r₁·r₂ 는 0~1 사이의 난수(무작위 수)입니다. 자기 경험과 무리의 경험이 함께 끌어당깁니다.</small></div>
+    <p>숫자 예로 w=0.5, v=2, x=4, pbest=6, gbest=10, c₁=c₂=2, r₁=r₂=0.5 라면 v' = 1 + 2 + 6 = 9, x' = 4 + 9 = <b>13</b> 입니다. 첫 항은 0.5×2 = 1, 둘째 항은 2×0.5×(6−4) = 2, 셋째 항은 2×0.5×(10−4) = 6 입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 메타휴리스틱은 최적해를 보장하지 않는다</b>유전 알고리즘, 담금질, PSO 는 "좋은 해를 빨리" 찾는 방법이고 전체에서 최고인 해(전역 최적)가 나온다는 보장은 없습니다. 또 이들은 기울기(미분)가 필요 없어서, 미분할 수 없거나 값이 띄엄띄엄 떨어진(이산적인) 문제에도 쓸 수 있습니다. 이 점이 경사하강법과 다릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">제약 만족 문제(CSP)</div>
+    <p>CSP 는 <b>변수, 각 변수의 도메인(가능한 값), 제약(지켜야 할 조건)</b> 세 가지로 문제를 나타냅니다. 지도 색칠이 대표 예입니다. 가상 예시로 지역 P, Q, R 은 서로 이웃해 있고, S 는 Q, R 과 이웃해 있습니다. 색은 빨강·초록·파랑 3가지이고, 이웃한 지역은 서로 다른 색이어야 합니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">백트래킹 + 전방 점검(forward checking)</span></summary><div class="pbody"><ol>
+      <li>P 를 빨강으로 정하고, 이웃한 Q, R 의 도메인에서 빨강을 지웁니다 (Q: {초, 파}, R: {초, 파}).</li>
+      <li>Q 를 초록으로 정하고, R 의 도메인에서 초록을 지웁니다 (R: {파}). S 의 도메인에서도 초록을 지웁니다 (S: {빨, 파}).</li>
+      <li>R 을 파랑으로 정하고, S 의 도메인에서 파랑을 지웁니다 (S: {빨}).</li>
+      <li>S 를 빨강으로 정합니다. S 는 P 와 이웃하지 않으므로 괜찮습니다. 해는 P 빨, Q 초, R 파, S 빨 입니다.</li>
+      <li>전방 점검은 어떤 변수의 도메인이 <b>텅 비는</b> 순간 그 선택을 바로 되돌립니다. 막다른 길을 일찍 알아채는 가지치기입니다.</li>
+    </ol></div></details>
+    <p>그 밖에 변수를 고르는 순서(도메인이 가장 작은 것 먼저, MRV)와 값을 고르는 순서에도 휴리스틱이 있습니다. 스도쿠, 시간표, 자원 배정이 모두 CSP 입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">규칙 기반 전문가 시스템과 논리</div>
+    <p>전문가 시스템은 <b>지식 베이스</b>(규칙과 사실을 모아 둔 곳)와 <b>추론 엔진</b>(규칙을 적용해 결론을 내는 부분)으로 이루어집니다. 가상 예시 규칙 R1 은 열 AND 기침 → 감기의심, R2 는 감기의심 AND 콧물 → 감기 입니다. 사실은 열, 기침, 콧물입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>방향</th><th>과정</th></tr>
+      <tr><td class="id">전방 추론</td><td>사실 → 결론</td><td>열·기침으로 R1 발동 → 감기의심, 이어서 R2 발동 → 감기</td></tr>
+      <tr><td class="id">후방 추론</td><td>목표 → 근거</td><td>목표 감기? → R2 가 감기의심과 콧물 필요 → 감기의심은 R1 이 열·기침 필요 → 모두 사실이라 증명</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>명제 논리</b>는 참 또는 거짓인 문장 p, q 를 ∧(그리고), ∨(또는), ¬(아니다), →(이면)로 잇습니다. p → q 와 p 가 참이면 q 도 참입니다(<b>긍정 논법, modus ponens</b>).</li>
+      <li><b>술어 논리</b>는 명제 논리에 변수와 한정사(모든, 어떤)를 더한 것입니다. ∀x (사람(x) → 죽는다(x)), 사람(소크라테스) ⊢ 죽는다(소크라테스) 처럼 씁니다. ∀ 는 모든, ∃ 는 어떤 것이 존재한다는 뜻입니다.</li>
+      <li><b>온톨로지(ontology)</b>는 개념과 그 관계를 정리한 체계입니다. <b>지식 그래프(knowledge graph)</b>는 (주어, 관계, 목적어) 세 개 한 쌍을 간선으로 이은 그래프입니다. 예: (서울, 수도_of, 대한민국).</li>
+      <li><b>퍼지 논리</b>는 참을 0~1 사이의 연속된 값으로 나타냅니다. "25℃는 따뜻하다"의 소속도(그 말에 얼마나 들어맞는지)가 0.6 이고 "습하다"가 0.4 라면, AND 는 min = 0.4, OR 는 max = 0.6 입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: 전방 vs 후방 추론</b>전방은 데이터에서 출발하고(데이터 주도), 후방은 가설에서 출발합니다(목표 주도). 진단처럼 결론 후보가 적으면 후방이 자연스럽고, 센서 데이터가 쏟아지면 전방이 자연스럽습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>유전 알고리즘으로 진화시킨 우주 안테나</b>NASA 연구진은 ST5 위성의 X-밴드 안테나 모양을 사람이 직접 설계하지 않고 진화 알고리즘으로 찾게 했습니다. 이렇게 진화시킨 안테나가 2006년 3월 22일 발사된 위성에 실렸습니다. 사람이 상상하기 어려운 모양도 점수(적합도)만 잘 정하면 찾을 수 있다는 것을 보여 줍니다.<small class="src">출처: Hornby 등, NASA ST5 안테나의 컴퓨터 자동 진화 설계, Evolutionary Computation, 2011</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">언덕 오르기, 담금질, 유전 알고리즘 돌려 보기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>시작점마다 언덕 오르기가 어디서 멈추는지 봅니다.<pre class="code"><code>import random, math
+
+h = [2, 5, 7, 4, 3, 6, 9, 5, 1]
+
+def climb(x):
+    while True:
+        near = [y for y in (x - 1, x + 1) if 0 &lt;= y &lt; 9]
+        best = max(near, key=lambda y: h[y])
+        if h[best] &lt;= h[x]:
+            return x
+        x = best
+
+print([(s, climb(s)) for s in range(9)])</code></pre><span class="out">예상 결과: [(0, 2), (1, 2), (2, 2), (3, 2), (4, 6), (5, 6), (6, 6), (7, 6), (8, 6)]</span></li>
+        <li>같은 지형에서 담금질을 5번 실행해, 가장 높았던 곳을 기록합니다.<pre class="code"><code>random.seed(1)
+
+def anneal(x, T=20.0, cool=0.98, steps=300):
+    top = x
+    for _ in range(steps):
+        y = x + random.choice([-1, 1])
+        if not 0 &lt;= y &lt; len(h):
+            continue
+        d = h[x] - h[y]
+        if d &lt; 0 or random.random() &lt; math.exp(-d / T):
+            x = y
+        if h[x] &gt; h[top]:
+            top = x
+        T *= cool
+    return top
+
+print([anneal(1) for _ in range(5)])</code></pre><span class="out">예상 결과: [2, 6, 6, 6, 6]</span></li>
+        <li>1의 개수를 최대로 만드는 유전 알고리즘을 15세대 돌립니다.<pre class="code"><code>random.seed(0)
+pop = [[random.randint(0, 1) for _ in range(10)]
+       for _ in range(6)]
+print(&quot;처음&quot;, max(sum(p) for p in pop))
+for gen in range(15):
+    pop.sort(key=sum, reverse=True)
+    a, b = pop[0], pop[1]
+    cut = random.randint(1, 9)
+    child = a[:cut] + b[cut:]
+    i = random.randrange(10)
+    if random.random() &lt; 0.3:
+        child[i] = 1 - child[i]
+    pop[-1] = child
+print(&quot;15세대 뒤&quot;, max(sum(p) for p in pop))</code></pre><span class="out">예상 결과: 처음 8 / 15세대 뒤 9</span></li>
+        <li>규칙 두 개로 전방 추론을 돌립니다(가상 예시).<pre class="code"><code>rules = [({&quot;열&quot;, &quot;기침&quot;}, &quot;감기의심&quot;), ({&quot;감기의심&quot;, &quot;콧물&quot;}, &quot;감기&quot;)]
+facts = {&quot;열&quot;, &quot;기침&quot;, &quot;콧물&quot;}
+changed = True
+while changed:
+    changed = False
+    for cond, res in rules:
+        if cond &lt;= facts and res not in facts:
+            facts.add(res)
+            changed = True
+print(len(facts), &quot;감기&quot; in facts)</code></pre><span class="out">예상 결과: 5 True</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계의 <code>cool=0.98</code> 을 <code>cool=0.5</code> 로 바꿔 보세요. 온도가 금방 0 에 가까워지면 결과가 어떻게 될까요?</p>
+      <details><summary>결과 확인</summary><p>1단계: 시작점 0~3 은 모두 위치 2(높이 7)에서, 4~8 은 위치 6(높이 9)에서 멈춥니다. 시작점에 따라 지역 최적에 갇히는 것입니다. cool=0.5 로 바꾸면 온도가 곧바로 낮아져서, 언덕 오르기처럼 5번 모두 2 에 머무는 결과가 나옵니다(필자 확인). 높은 온도에서 탐험을 충분히 해야 6 에 닿을 수 있습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>선교변</b> 유전 알고리즘의 순서는 선택, 교차, 변이입니다(앞 글자 3개).</p><p><b>높으면 뜨겁다</b> 온도 T 가 높을수록 나쁜 해를 받아들일 확률 e^(−Δ/T)가 커집니다.</p><p><b>전방은 사실부터, 후방은 목표부터</b> 사실에서 결론으로 밀고 나가는 것이 전방, 결론에서 거슬러 올라가는 것이 후방입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 이 알고리즘은 왜 멈췄을까</p>
+      <p>높이 [3, 6, 4, 8, 5, 9, 2] (위치 0~6)에서 언덕 오르기를 위치 1 에서 시작했더니 "정상은 6"이라고 보고했습니다. (1) 범인(원인)을 한 단어로 말하세요. (2) 위치 5 의 값 9 에 도달하려면 어떻게 고쳐야 하는지 두 가지를 쓰세요. (3) 담금질에서 Δ = 2, T = 4 일 때 수락 확률은 얼마입니까?</p>
+      <details><summary>힌트 1</summary><p>위치 1(6)의 이웃은 3 과 4 입니다. 더 좋은 이웃이 없습니다.</p></details>
+      <details><summary>힌트 2</summary><p>(3) e^(−2/4) = e^(−0.5) 입니다. e^(−0.5) ≈ 0.607.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 범인은 <b>지역 최적</b>입니다(좌우가 모두 낮아 멈춥니다). (2) 무작위 재시작으로 시작점을 바꿔 여러 번 실행하거나(위치 4~6 에서 출발하면 9 에 닿습니다. 위치 2, 3 에서 출발하면 높이 8 에서 또 멈춥니다), 담금질로 나쁜 이웃도 확률적으로 받아들여 낮은 곳(높이 4, 5)을 지나 9 까지 갑니다. (3) e^(−0.5) ≈ <b>0.61</b>입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>언덕 오르기 알고리즘의 가장 큰 약점은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="메모리는 현재 해 하나만 가지므로 오히려 아주 적게 씁니다. 이 알고리즘의 약점은 메모리가 아닙니다.">메모리를 너무 많이 쓴다</button>
+        <button class="opt" type="button" data-ok>지역 최적에 갇힐 수 있다</button>
+        <button class="opt" type="button" data-why="언덕 오르기는 이웃 해만 비교하면 되므로 미분은 필요 없습니다. 미분 가능성이 약점은 아닙니다.">반드시 미분 가능해야 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>이웃보다 좋은 곳에서 멈추기 때문에 더 높은 봉우리를 놓칩니다. 안개 속 등산객은 눈앞만 봅니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>담금질 기법에서 온도 T 가 높을 때의 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="온도가 높을수록 나쁜 해를 받아들이는 확률이 커집니다. 거의 다 거부하는 것은 온도가 낮을 때입니다.">나쁜 해를 거의 모두 거부한다</button>
+        <button class="opt" type="button" data-why="온도와 상관없이 더 좋은 해는 항상 수락합니다. 온도가 영향을 주는 것은 나빠지는 이동의 수락 확률입니다.">더 좋은 해도 거부할 수 있다</button>
+        <button class="opt" type="button" data-ok>나쁜 해로의 이동도 높은 확률로 수락한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>e^(−Δ/T)에서 T 가 크면 값이 1 에 가까워집니다. 높은 온도는 탐험, 낮은 온도는 한 곳으로 모이는 것(수렴)입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>제약 만족 문제에서 전방 점검(forward checking)이 하는 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>값을 정한 뒤 이웃 변수의 도메인에서 불가능한 값을 지우고 빈 도메인이 생기면 되돌린다</button>
+        <button class="opt" type="button" data-why="모든 조합을 끝까지 만들어 검사하는 것은 완전 탐색입니다. 전방 점검은 도중에 불가능을 감지해 줄이는 방법입니다.">모든 조합을 끝까지 만든 뒤 한꺼번에 검사한다</button>
+        <button class="opt" type="button" data-why="무작위로 값을 바꾸는 것은 유전 알고리즘의 변이 같은 방법입니다. 전방 점검은 규칙에 따라 결정적으로 도메인을 줄입니다.">무작위로 값을 바꿔 점수를 높인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>백트래킹에 도메인 줄이기를 더한 방법입니다. 막다른 길을 미리 알아채서 시간을 아낍니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 전문가 시스템의 후방 추론에 대한 설명으로 옳은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="사실에서 출발해 결론으로 나아가는 것은 전방 추론입니다. 후방은 방향이 반대입니다.">주어진 사실에서 시작해 가능한 모든 결론을 도출한다</button>
+        <button class="opt" type="button" data-why="규칙 없이 데이터로 학습해 가중치를 정하는 것은 기계학습입니다. 규칙 기반 추론과는 방식이 다릅니다.">학습 데이터로 규칙의 가중치를 자동으로 조정한다</button>
+        <button class="opt" type="button" data-ok>확인하려는 목표에서 출발해 그것을 뒷받침하는 사실을 거슬러 찾는다</button>
+        <button class="opt" type="button" data-why="규칙이 서로 모순되는지 검사하는 일은 지식 베이스 검증입니다. 후방 추론의 정의는 목표 주도형 증명입니다.">규칙 사이의 모순 여부를 검사한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>후방 추론은 목표 주도(goal-driven), 전방 추론은 데이터 주도(data-driven)입니다. 진단 시스템은 후방을 자주 씁니다. 기억법은 목표에서 거꾸로입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">ADP</span><span class="chip">AICE</span><span class="chip">Azure AI-901</span></div>
+    <p>국내 시험에서는 유전 알고리즘(선택·교차·변이), 전문가 시스템의 구성(지식 베이스·추론 엔진), 퍼지 논리, 온톨로지·지식 그래프 개념을 묻습니다. Azure AI 입문 시험은 옛 AI-900 에서 지식 마이닝(문서에서 지식을 뽑아내는 일) 개념으로 간접 연결되었습니다. 후속 AI-901 의 범위는 Microsoft Learn 학습 안내에서 직접 확인하세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>타부 탐색·개미 군집 최적화</b> 또 다른 메타휴리스틱입니다. 외판원 문제(여러 도시를 가장 짧게 도는 경로 찾기)를 푸는 단골 방법입니다.</li>
+      <li><b>진화 전략·진화 신경망</b> 신경망의 구조나 행동 방침(정책)을 진화로 찾는 연구(NEAT 등)입니다.</li>
+      <li><b>SAT 풀이기와 SMT</b> 논리식이 참이 될 수 있는지 자동으로 따져 주는 도구입니다. 프로그램 검증에 쓰입니다.</li>
+      <li><b>RDF·SPARQL</b> 지식 그래프를 저장하고 물어보는(질의하는) 표준입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>마지막 레슨 10은 규모가 폭발하는 세계입니다. 벡터 수억 개에서 가장 비슷한 것을 찾고, 메모리에 다 못 담는 스트림(끊임없이 흘러드는 데이터)을 세고, "원리적으로 풀기 어려운 문제"의 경계(NP)도 만납니다. 지식 그래프는 <a href="llm.html#l6">llm.html#l6</a> RAG 에서 다시 만납니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>대규모 알고리즘</h2>
+  <p class="hook">벡터 10억 개 중에서 질문과 가장 비슷한 것 10개를 0.1초에 찾으려면 모든 벡터와 비교해서는 안 됩니다. 일부러 "틀릴 수도 있는" 방법을 써야 합니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>LLM의 RAG(관련 문서를 찾아 답에 활용하는 방식)는 질문과 가까운 문서 조각을 벡터 DB에서 찾고, 서비스 로그(기록)는 하루에 수십억 줄이 쌓입니다. 이 규모에서는 정확한 답보다 <b>"거의 맞는 답을 아주 빠르고 작게"</b> 얻는 쪽이 현실적입니다. 이 레슨은 근사 최근접 탐색, 확률 자료구조, 스트리밍(데이터를 흘려 보내며 처리하기), 그리고 "원리적으로 풀기 어려운 문제"의 경계인 NP를 정리합니다. 이 책의 마지막 레슨입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>도서관에서 "이 책과 비슷한 책"을 찾을 때 서가 전체를 뒤지지 않고, 먼저 분야별 서가(IVF)로 가거나 사서가 알려 준 인맥 지도(HNSW)를 따라갑니다. 블룸 필터는 "이 책을 빌린 적 있나요?"를 묻는 문지기입니다. "없습니다"는 확실하지만 "있을 것 같습니다"는 가끔 틀립니다. 도서관에서는 틀려도 다시 가면 되지만, 대규모 시스템에서는 그 오류율을 수식으로 조절합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">근사 최근접 탐색(ANN, Approximate Nearest Neighbor)</span>은 정확히 가장 가까운 이웃 대신 <b>거의 가장 가까운 이웃</b>을 매우 빠르게 찾는 방법입니다. 품질은 <b>재현율(recall@k)</b>로 잽니다. 진짜 가까운 이웃 중에서 실제로 찾아낸 비율입니다.</li>
+      <li><span class="term">확률 자료구조·스트리밍</span>은 데이터를 한 번만 훑으며 작은 메모리로 어림값을 구하는 방법입니다. 집합에 들어 있는지(블룸 필터), 몇 번 나왔는지(Count-Min), 서로 다른 원소가 몇 개인지(HyperLogLog)를 어림합니다. 공평한 표본(저수지 추출)도 뽑습니다.</li>
+      <li><span class="term">P·NP</span>는 "빨리 풀 수 있는가"와 "빨리 확인할 수 있는가"를 구분하는 이름입니다. NP-난해 문제는 정확한 최적해 대신 <b>근사 알고리즘</b>(답에 가까운 값을 빨리 구하는 방법)이나 휴리스틱으로 접근합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 문지기가 칸 10개짜리 메모판을 씁니다. 손님 이름마다 정해진 칸 2개에 체크합니다. 새 손님의 두 칸 중 하나라도 비어 있으면 그 손님은 확실히 온 적이 없습니다. 두 칸이 모두 체크되어 있으면 "온 적 있을 것 같다"고 말합니다. 하지만 다른 손님들이 우연히 그 칸을 채웠을 수도 있습니다.</p><p>이 메모판은 아주 작은데도 "없다는 확실"을 줍니다. 이것이 곧 <b>블룸 필터</b>입니다. 한편 줄에 몇 명이 설지 모르는 추첨에서, i번째 사람이 1/i 확률로 현재 후보를 바꾸면 모두 공평합니다. 이것이 <b>저수지 표본추출</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1971 · 쿡, 1972 · 카프</b>쿡은 SAT(논리식을 참으로 만들 수 있는지 묻는 문제)이 NP-완전임을 보였고, 카프는 이를 21개 문제로 넓혔습니다. <em>그런데</em> 이런 문제는 정확히 풀려면 지수 시간이 드는 것 같습니다. 그래서 근사 알고리즘과 휴리스틱이 필요해졌습니다.</li>
+      <li><b>1970 · 블룸</b>작은 비트 배열(0과 1의 줄)로 "있는가"만 답하는 블룸 필터가 나왔습니다. <em>그런데</em> 개수를 세거나 서로 다른 원소 수를 알 수는 없었습니다.</li>
+      <li><b>2005 · Count-Min, 2007 · HyperLogLog</b>코머드·무탈리드난과 플라졸레 등이 빈도와 고유 개수를 수 KB로 어림했습니다. <em>그런데</em> 이것들은 집합이나 개수에 관한 방법이고, "비슷한 것 찾기"는 별개의 문제였습니다.</li>
+      <li><b>1998 · 인딕·모트와니(LSH)</b>비슷한 것이 같은 통에 담기도록 해시하는 방법을 제안했습니다. <em>그런데</em> 정확도를 올리려면 해시 표가 많아져서 메모리가 커집니다.</li>
+      <li><b>2011 · 제구 등(PQ), 2016 · 말코프·야슈닌(HNSW)</b>벡터를 압축해 메모리를 줄이는 방법(PQ)과 계층 그래프로 빠르게 찾는 방법(HNSW)이 발전했습니다. 이 둘은 벡터 DB의 뼈대가 되었습니다. 이 방법들은 <a href="llm.html#l6">llm.html#l6</a> RAG 에서 다시 만납니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">근사 최근접 탐색과 벡터 DB</div>
+    <p>정확한 탐색(brute force, 무식하게 전부 비교하기)은 질문(쿼리)마다 N개 벡터와의 거리를 모두 계산하므로 O(N·d)입니다. 근사 탐색의 대표 방식 네 가지는 다음과 같습니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>아이디어</th></tr>
+      <tr><td class="id">LSH</td><td>가까운 벡터가 같은 해시 통에 들어가게 하는 해시. 임의의 초평면(벡터 공간을 가르는 면)의 어느 쪽에 있는지를 0과 1로 이어 붙이는 방법이 대표적이며, 두 벡터가 같은 비트를 가질 확률은 1 − θ/π(θ는 사이각)</td></tr>
+      <tr><td class="id">IVF</td><td>k-means(비슷한 것끼리 묶는 방법)로 벡터를 여러 셀로 나눠 두고, 쿼리와 가까운 셀 몇 개(nprobe)만 뒤진다</td></tr>
+      <tr><td class="id">HNSW</td><td>위층일수록 성긴 계층 그래프. 위에서 대략 가까운 곳을 찾고 아래층에서 촘촘히 이웃을 따라 이동</td></tr>
+      <tr><td class="id">PQ</td><td>벡터를 m 조각으로 나눠 조각마다 가까운 대표 벡터 번호로 바꿔 압축</td></tr>
+    </table></div>
+    <div class="formula">PQ 압축: 128차원 float32 = 128 × 4 = 512바이트 → m=16 조각, 조각당 1바이트(대표 256개) = 16바이트<small>512 ÷ 16 = 32배 작아집니다. 거리는 대표 벡터 표를 미리 계산해 두고 더해서 근사합니다.</small></div>
+    <ul class="plain">
+      <li>핵심 트레이드오프(하나를 얻으면 다른 하나를 잃는 관계)는 <b>속도 ↔ 재현율 ↔ 메모리</b>입니다. nprobe 나 탐색 폭을 키우면 재현율이 오르지만 느려집니다.</li>
+      <li>실무에서는 IVF+PQ(메모리가 작음)와 HNSW(빠르고 정확하지만 메모리를 많이 씀)를 섞어 씁니다. FAISS(벡터 검색 라이브러리)와 여러 벡터 DB 가 이런 인덱스를 제공합니다.</li>
+      <li>벡터가 수만 개 수준이면 전부 비교하는 정확한 탐색으로도 충분히 빠른 경우가 많습니다. ANN 은 규모가 커져 정확한 탐색이 느려질 때 씁니다. HNSW 의 손잡이(이웃 수 M, 후보 수 ef)를 직접 바꿔 재현율을 재는 실습은 <a href="agenteng.html#l7">agenteng.html#l7</a> 에 있습니다.</li>
+      <li>거리는 코사인 유사도(두 벡터가 같은 방향인 정도)나 유클리드 거리(직선 거리)로 잽니다. 임베딩(글을 숫자 벡터로 바꾼 것)은 <a href="llm.html#l3">llm.html#l3</a> 에서 다룹니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: ANN은 정확한 탐색이 아니다</b>ANN 결과의 "1등"이 진짜 1등이 아닐 수 있습니다. 그래서 recall@k 로 품질을 따로 재고, 정확도가 중요하면 후보를 ANN 으로 뽑은 뒤 정확한 거리로 다시 줄 세웁니다(rerank).</div>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 블룸 필터와 저수지 추출</div>
+    <p>블룸 필터는 m 비트 배열과 k 개의 해시 함수로 이루어집니다. 넣을 때는 k 개 위치를 1로 바꾸고, 물어볼 때는 k 개 위치가 모두 1 인지 확인합니다. 가상 예시로 m = 10, k = 2 입니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">거짓 양성이 생기는 순간</span></summary><div class="pbody"><ol>
+      <li>"a" 를 넣으면 해시 위치가 1, 4 이므로 비트 1, 4 가 1 이 됩니다.</li>
+      <li>"b" 를 넣으면 해시 위치가 4, 7 이므로 비트 4, 7 이 1 이 됩니다. 켜진 비트는 {1, 4, 7} 입니다.</li>
+      <li>"d" 를 물어봅니다. 위치는 2, 4 이고 비트 2 가 0 이므로 <b>확실히 없습니다</b>(거짓 음성은 없습니다).</li>
+      <li>"c" 를 물어봅니다. 위치는 1, 7 이고 둘 다 1 이라 <b>있을 수도 있다</b>고 답하지만, c 는 넣은 적이 없습니다. 이것이 <b>거짓 양성(false positive, 없는데 있다고 하는 오류)</b>입니다.</li>
+    </ol></div></details>
+    <div class="formula">거짓 양성률 ≈ (1 − e^(−kn/m))^k<small>n 은 넣은 원소 수입니다. 위 예에서 n=2, k=2, m=10 이면 (1 − e^(−0.4))² ≈ 0.11 입니다. 원소를 지울 수 없고(카운팅 블룸 필터는 지울 수 있습니다), 비트를 더 쓰면 오류가 줄어듭니다.</small></div>
+    <p><b>저수지 표본추출(reservoir sampling)</b>은 길이를 모르는 스트림에서 원소 k 개를 균등하게(공평하게) 뽑는 방법입니다. k=1 이라면 첫 원소를 담고, i 번째 원소가 오면 1/i 확률로 바꿉니다. 스트림 a, b, c 에서 a 가 끝까지 남을 확률은 (2번째에서 안 바뀔 확률 1/2) × (3번째에서 안 바뀔 확률 2/3) = <b>1/3</b>이고, b, c 도 각각 1/3 입니다. 모두 균등합니다.</p>
+<pre class="code"><code>import random
+
+def reservoir(stream, k):
+    res = []
+    for i, x in enumerate(stream):
+        if i &lt; k:
+            res.append(x)
+        else:
+            j = random.randint(0, i)     # 0..i 중 하나
+            if j &lt; k:
+                res[j] = x               # 확률 k/(i+1)로 교체
+    return res</code></pre>
+    <ul class="plain">
+      <li><b>Count-Min Sketch</b>는 d 개 해시 행 × w 열의 카운터(세는 칸)입니다. 원소가 오면 행마다 해당 칸에 1을 더하고, 물어볼 때는 d 개 칸의 <b>최솟값</b>을 답합니다. 충돌 때문에 실제보다 크게만 틀립니다(과대 추정).</li>
+      <li><b>HyperLogLog</b>는 해시값 앞쪽 0 의 개수로 "얼마나 드문 값이 나왔나"를 보고 서로 다른 원소 수를 셉니다. 레지스터(기록 칸) m 개면 표준 오차(어림값이 흔들리는 정도)는 약 1.04/√m 입니다. m = 1024 라면 약 3.25% 입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">P·NP와 근사 알고리즘</div>
+    <div class="tbl"><table>
+      <tr><th>부류</th><th>뜻</th></tr>
+      <tr><td class="id">P</td><td>다항 시간(입력 크기의 거듭제곱 정도로 늘어나는 시간)에 <b>풀 수 있는</b> 결정 문제 (정렬, 최단 경로, 2-SAT)</td></tr>
+      <tr><td class="id">NP</td><td>답이 주어지면 다항 시간에 <b>확인할 수 있는</b> 문제. P ⊆ NP</td></tr>
+      <tr><td class="id">NP-난해</td><td>NP 의 모든 문제가 이 문제로 바뀌어 풀리는(환원) 문제로, 적어도 NP 만큼 어렵다. NP 안에 없어도 된다</td></tr>
+      <tr><td class="id">NP-완전</td><td>NP 이면서 NP-난해. SAT, 부분집합 합, 외판원 문제의 결정 버전</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>NP-완전 문제 하나가 다항 시간에 풀리면 NP 전체가 풀려서 P = NP 가 됩니다. P = NP 인지는 아직 아무도 풀지 못한 난제입니다.</li>
+      <li>정확한 해를 구하기 어려우면 <b>근사 알고리즘</b>으로 "최적의 c 배 이내"라는 것을 보장합니다. 이 c 가 근사 비율입니다.</li>
+    </ul>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">정점 덮개 2-근사</span></summary><div class="pbody"><ol>
+      <li>경로 그래프 a-b, b-c, c-d 에서, 모든 간선의 한 끝을 포함하는 가장 작은 정점 집합(정점 덮개)을 찾습니다.</li>
+      <li>아직 덮이지 않은 간선 하나(a-b)를 골라 <b>양쪽 끝 a, b</b>를 모두 넣습니다. 이제 a-b, b-c 가 덮였습니다.</li>
+      <li>남은 간선 c-d 의 양쪽 끝 c, d 를 넣습니다. 결과는 {a, b, c, d} 이고 크기는 4 입니다.</li>
+      <li>최적은 {b, c} 로 크기 2 입니다. 근사 비율은 4/2 = <b>2</b> 입니다. 고른 간선들은 서로 끝점을 공유하지 않으므로 최적도 간선마다 1개 이상 필요합니다. 그래서 어떤 입력에서도 2배를 넘지 않습니다.</li>
+    </ol></div></details>
+    <div class="trap"><b>자주 틀리는 함정: NP는 Non-Polynomial 이 아니다</b>NP 는 비결정적 다항 시간(Nondeterministic Polynomial)의 약자이지 "지수 시간이 걸린다"는 뜻이 아닙니다. NP-난해가 NP-완전보다 넓은 개념이라는 점도 헷갈리기 쉽습니다. NP-완전은 NP 이면서 NP-난해인 문제입니다(NP ∩ NP-난해).</div>
+  </div>
+
+  <div class="blk"><div class="lab">빔 서치와 분산 처리(MapReduce)</div>
+    <p><b>빔 서치(beam search)</b>는 단계마다 점수가 높은 k 개(빔 폭)만 남기며 넓혀 가는 탐색입니다. 탐욕(k=1)과 완전 탐색 사이의 절충이고, 언어 모델이 다음 토큰(글 조각)을 정하는 디코딩(글을 만들어 내는 과정)의 한 방식입니다. 번역·음성 인식에서 주로 쓰고, 요즘 챗봇형 LLM 은 대개 확률에 따라 뽑는 샘플링(temperature·top-p, <a href="llm.html#l4">llm.html#l4</a>)을 씁니다. 가상 예시로 첫 토큰 확률이 A 0.5, B 0.4 이고, 다음 토큰 확률은 A 뒤에서 x 0.4, y 0.3, B 뒤에서 z 0.9, w 0.1 입니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">탐욕은 0.20, 빔 2는 0.36</span></summary><div class="pbody"><ol>
+      <li>탐욕: 첫 토큰으로 A(0.5)를 고르고, 다음에 x(0.4)를 골라 문장 점수는 0.5 × 0.4 = <b>0.20</b> 입니다.</li>
+      <li>빔 폭 2: 첫 단계에서 A(0.5), B(0.4) 두 개를 모두 남깁니다.</li>
+      <li>후보 점수는 A x 0.20, A y 0.15, B z 0.36, B w 0.04 입니다. 점수가 높은 2개인 <b>B z 0.36</b>과 A x 0.20 을 남깁니다.</li>
+      <li>최종 최고는 B z = <b>0.36</b> 입니다. 첫 토큰으로는 덜 유력했던 B 가 전체로는 더 좋았습니다. 실제로는 확률을 곱하는 대신 로그 확률(확률에 로그를 씌운 값)을 더하고, 긴 문장이 불리하지 않도록 길이를 보정합니다.</li>
+    </ol></div></details>
+    <p><b>MapReduce</b>는 여러 컴퓨터에 나눠(분산 환경) Map(조각마다 (키, 값) 쌍 만들기) → Shuffle(같은 키끼리 모으기) → Reduce(키별 합치기) 3단계로 처리하는 방법입니다. 단어 세기 예: 조각 1 "a b a", 조각 2 "b a". Map 이 (a,1)(b,1)(a,1)(b,1)(a,1)을 내고, Shuffle 이 a:[1,1,1], b:[1,1]로 모으고, Reduce 가 <b>a=3, b=2</b>를 냅니다. 큰 문제를 서로 독립인 조각으로 쪼개므로, 컴퓨터를 늘리면 처리량이 늘어납니다. 일부 컴퓨터가 멈춰도 그 조각만 다시 하면 됩니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Redis 의 HyperLogLog</b>Redis(빠른 데이터 저장 프로그램)는 서로 다른 원소 수를 세는 HyperLogLog 자료형을 제공합니다. 한 키가 쓰는 메모리는 최대 약 12KB 이고 표준 오차는 0.81% 입니다. 몇 억 명이 방문해도 12KB 로 방문자 수를 어림할 수 있습니다. 이것이 확률 자료구조의 장점입니다.<small class="src">출처: Redis 공식 문서, HyperLogLog</small></div>
+    <div class="case"><b>Bigtable 의 블룸 필터</b>구글 Bigtable 논문은 디스크에 저장된 파일(SSTable)에 찾는 행·열 데이터가 들어 있을 수 있는지 블룸 필터로 미리 걸러서 디스크 읽기를 줄인다고 설명합니다. 없는 것을 있다고 착각하는 일은 가끔 있어도, 있는 것을 없다고 하지는 않으므로 안전하게 쓸 수 있습니다.<small class="src">출처: Chang 등, Bigtable: A Distributed Storage System for Structured Data, OSDI 2006</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">블룸 필터 오류율과 빔 서치 확인</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>원소 100개를 넣은 블룸 필터에서 거짓 양성률을 잽니다.<pre class="code"><code>import random
+m, k = 1000, 3
+bits = [0] * m
+
+def pos(x):
+    return [random.Random(f&quot;{x}-{i}&quot;).randrange(m)
+            for i in range(k)]
+
+def maybe(x):
+    return all(bits[p] for p in pos(x))
+
+for x in range(100):
+    for p in pos(x):
+        bits[p] = 1
+print(all(maybe(x) for x in range(100)))
+print(sum(maybe(x) for x in range(1000, 11000)) / 10000)</code></pre><span class="out">예상 결과: 첫 줄 True(넣은 원소는 모두 있다고 답함), 둘째 줄 0.017. 이론값 (1 − e^(−0.3))³ ≈ 0.017 과 같습니다.</span></li>
+        <li>저수지 표본추출이 a, b, c 를 공평하게 뽑는지 9000번 실험합니다.<pre class="code"><code>from collections import Counter
+random.seed(3)
+
+def reservoir(stream, k):
+    res = []
+    for i, x in enumerate(stream):
+        if i &lt; k:
+            res.append(x)
+        else:
+            j = random.randint(0, i)
+            if j &lt; k:
+                res[j] = x
+    return res
+
+print(Counter(reservoir(&quot;abc&quot;, 1)[0] for _ in range(9000)))</code></pre><span class="out">예상 결과: Counter({&#x27;a&#x27;: 3110, &#x27;c&#x27;: 2950, &#x27;b&#x27;: 2940})</span></li>
+        <li>탐욕(폭 1)과 빔 서치(폭 2)의 결과를 비교합니다.<pre class="code"><code>nxt = {&quot;&quot;: {&quot;A&quot;: .5, &quot;B&quot;: .4},
+       &quot;A&quot;: {&quot;x&quot;: .4, &quot;y&quot;: .3}, &quot;B&quot;: {&quot;z&quot;: .9, &quot;w&quot;: .1}}
+
+def beam(width):
+    beams = [(&quot;&quot;, 1.0)]
+    for _ in range(2):
+        cand = []
+        for s, p in beams:
+            for t, q in nxt[s[:1]].items():
+                cand.append((s + t, p * q))
+        beams = sorted(cand, key=lambda b: -b[1])[:width]
+    return [(s, round(p, 2)) for s, p in beams]
+
+print(beam(1), beam(2))</code></pre><span class="out">예상 결과: [(&#x27;Ax&#x27;, 0.2)] [(&#x27;Bz&#x27;, 0.36), (&#x27;Ax&#x27;, 0.2)]</span></li>
+        <li>MapReduce 의 단어 세기를 코드로 따라 합니다.<pre class="code"><code>from collections import defaultdict
+
+chunks = [&quot;a b a&quot;, &quot;b a&quot;]
+pairs = [(w, 1) for c in chunks for w in c.split()]
+groups = defaultdict(list)
+for w, one in pairs:
+    groups[w].append(one)
+print({w: sum(v) for w, v in groups.items()})</code></pre><span class="out">예상 결과: {&#x27;a&#x27;: 3, &#x27;b&#x27;: 2}</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계의 <code>m, k = 1000, 3</code> 을 <code>m, k = 300, 3</code> 으로 바꾸면 거짓 양성률이 어떻게 될까요?</p>
+      <details><summary>결과 확인</summary><p>칸이 줄면 켜진 비트의 비율이 늘어나 거짓 양성률이 약 0.27 로 크게 오릅니다(이론값 (1 − e^(−1))³ ≈ 0.25). 비트를 더 쓰면 오류가 줄어드는 트레이드오프입니다. 2단계는 각각 약 3000번(1/3)씩 나와서 공평하고, 3단계는 탐욕이 Ax 0.2, 빔이 Bz 0.36 을 찾습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>없다는 확실, 있다는 아마</b> 블룸 필터에는 거짓 음성이 없고 거짓 양성이 있습니다.</p><p><b>P는 풀고, NP는 확인한다</b> 풀기 쉬우면 P, 확인하기 쉬우면 NP 입니다. NP-완전은 NP 중에서 가장 어려운 부류입니다.</p><p><b>CMS 는 최솟값, HLL 은 0의 개수</b> Count-Min 은 d 칸의 min 을, HyperLogLog 는 앞쪽 0 의 길이를 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">역할극: 당신은 검색 인프라 담당자입니다</p>
+      <p>팀장이 세 가지를 요청했습니다. 각각 어떤 도구를 쓸지 고르고 이유를 한 줄씩 쓰세요. (A) 1억 개 임베딩에서 비슷한 문서를 찾습니다. 메모리는 넉넉하고 속도가 중요합니다. (B) 오늘 접속한 서로 다른 사용자 수를 가장 작은 메모리로 어림합니다. (C) 이미 크롤링(웹 페이지 수집)한 URL 인지 빠르게 확인합니다. 오차는 조금 허용됩니다. (D) 블룸 필터 m = 10, k = 2, n = 2 의 거짓 양성률은 얼마입니까?</p>
+      <details><summary>힌트 1</summary><p>(A) 속도와 정확도가 좋은 그래프 기반 인덱스, (B) 서로 다른 개수를 어림하는 방법, (C) 들어 있는지 확인하는 비트 배열입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(D) (1 − e^(−kn/m))^k 에 kn/m = 4/10 = 0.4 를 넣습니다. e^(−0.4) ≈ 0.670.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(A) <b>HNSW</b>(메모리를 더 쓰지만 빠르고 재현율이 높습니다). (B) <b>HyperLogLog</b>. (C) <b>블룸 필터</b>(없다는 확실, 있다는 아마). (D) (1 − 0.670)² = 0.33² ≈ <b>0.11</b>(약 11%)입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>블룸 필터에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="블룸 필터는 있는 것을 없다고 하는 거짓 음성이 없습니다. 오류는 없는 것을 있다고 하는 쪽(거짓 양성)에서 납니다.">있는 원소를 없다고 답할 수 있다</button>
+        <button class="opt" type="button" data-ok>없는 원소를 있다고 답할 수 있다</button>
+        <button class="opt" type="button" data-why="원소의 개수를 세는 용도가 아닙니다. 소속 여부만 답하며 개수는 Count-Min 이나 HyperLogLog 의 일입니다.">원소의 등장 횟수를 정확히 센다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>"없다"는 확실하고 "있다"는 아마입니다. 오류는 거짓 양성뿐이라고 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>IVF 인덱스에서 nprobe 값을 키우면 일반적으로 일어나는 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="더 많은 셀을 보므로 오히려 느려집니다. 빨라지는 쪽이 아니라 느려지고 재현율이 오르는 쪽입니다.">검색이 빨라지고 재현율이 떨어진다</button>
+        <button class="opt" type="button" data-ok>검색이 느려지고 재현율이 올라간다</button>
+        <button class="opt" type="button" data-why="nprobe 는 검색할 셀의 수이지 벡터 압축 정도가 아닙니다. 압축은 PQ 의 조각 수와 관련이 있습니다.">벡터가 더 작게 압축된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>더 많은 셀을 뒤질수록 정답 이웃을 놓칠 확률이 줄지만 계산이 늘어납니다. 속도와 재현율이 서로 맞서는 관계입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>스트림 a, b, c 에서 크기 1 저수지 표본추출을 했을 때 각 원소가 최종 표본일 확률은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="a 가 3분의 1이 아니라 절반이라는 계산은 두 번째 단계에서만 따진 값입니다. 세 번째 원소가 1/3 확률로 교체하는 것도 계산해야 합니다.">a 1/2, b 1/4, c 1/4</button>
+        <button class="opt" type="button" data-why="최신 원소만 남기는 방식입니다. 저수지 추출은 모든 원소가 같은 확률로 남도록 교체 확률을 1/i 로 줄입니다.">c 만 확률 1</button>
+        <button class="opt" type="button" data-ok>모두 1/3</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>a 는 (1/2)×(2/3) = 1/3, b 는 (1/2)×(2/3) = 1/3, c 는 1/3 입니다. i 번째가 1/i 확률로 들어가는 규칙이 균등하게 만듭니다. 줄이 얼마나 길어도 모두 공평합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>복잡도 클래스에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 다항 시간에 풀 수 있는 문제는 답을 확인하는 것도 다항 시간이라 P 는 NP 에 포함됩니다.">P 에 속하는 문제는 모두 NP 에도 속한다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. NP-완전의 정의가 NP 에 속하면서 NP-난해인 문제입니다.">NP-완전 문제는 NP 에 속하면서 NP-난해이다</button>
+        <button class="opt" type="button" data-ok>NP 는 지수 시간 알고리즘만 존재하는 문제들의 집합이다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 하나만 다항 시간에 풀 수 있으면 모든 NP 문제가 풀려 P = NP 가 됩니다.">NP-완전 문제 하나가 다항 시간에 풀리면 P = NP 이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>NP 는 답을 다항 시간에 확인할 수 있는 문제의 집합이고 P 도 포함합니다. 지수 시간 알고리즘만 있다는 설명은 틀립니다. P는 풀고, NP는 확인합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">ADP</span><span class="chip">Google ML Engineer</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>정보처리기사와 ADP 는 시간 복잡도 클래스, NP, 분산 처리 개념을 묻습니다. Google ML Engineer 와 NVIDIA Gen AI 에서는 벡터 검색(ANN)과 RAG 인덱스 고르기가 실무형 문제로 나올 수 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>FAISS 인덱스 유형</b> Flat, IVF, HNSW, PQ 를 섞어 쓰는 방법을 알아보고, recall 측정도 직접 해 보세요.</li>
+      <li><b>Cuckoo 필터·카운팅 블룸 필터</b> 원소를 지울 수 있는, 들어 있는지 확인하는 구조입니다.</li>
+      <li><b>근사 비율과 비근사성</b> 어떤 문제는 일정 비율 이하로 근사하는 것조차 NP-난해라는 결과가 있습니다.</li>
+      <li><b>Spark 와 데이터플로</b> MapReduce 의 뒤를 이은 분산 처리 엔진입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>알고리즘 책은 여기까지입니다. 데이터로 규칙을 배우는 방법은 <a href="ml.html">ml.html</a>, 벡터 검색을 실제 RAG 에 쓰는 방법은 <a href="llm.html#l6">llm.html#l6</a>, 벡터 DB 의 인덱스 설정은 <a href="agenteng.html#l7">agenteng.html#l7</a>에서 이어집니다. 마지막으로 용어집과 한 장 요약을 확인하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>빅오는 n 이 클 때 가장 큰 항만, 계수 없이 적습니다. 순서는 1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ 입니다.</li>
+    <li>배열은 칸 번호로 O(1)에 접근하고, 연결 리스트는 위치를 알 때 넣기가 O(1)입니다. 스택은 LIFO, 큐는 FIFO 이고, BFS는 큐를, DFS는 스택을 씁니다.</li>
+    <li>해시는 평균 O(1)이고 충돌은 체이닝·개방 주소법으로 풉니다. BST는 평균 O(log n)이고, 균형 트리는 높이를 일정하게 유지합니다. 힙은 최솟값 보기가 O(1), 꺼내기가 O(log n)입니다.</li>
+    <li>정렬에서 안정 정렬은 버블·삽입·병합, 불안정 정렬은 선택·퀵·힙입니다. 최악도 n log n 인 것은 병합·힙이고, 퀵의 최악은 n² 입니다.</li>
+    <li>이진 탐색은 정렬된 배열에서 ⌊log₂ n⌋ + 1 번 비교합니다.</li>
+    <li>재귀에는 기저 조건이 꼭 있어야 합니다. 병합 정렬은 T = 2T(n/2) + n 이고 결과는 n log n 입니다. 백트래킹은 가지치기가 핵심입니다.</li>
+    <li>그래프에서 BFS·DFS 는 O(V+E)입니다. 다익스트라는 음수 간선이 안 되고, 벨만-포드는 음수 간선도 됩니다. 플로이드는 모든 쌍의 최단 거리를, 크루스칼·프림은 MST(V−1 간선)를 구합니다.</li>
+    <li>DP 는 최적 부분 구조와 중복 부분 문제가 있을 때 씁니다. 그리디는 반례(동전 {1,4,5})를 조심해야 합니다. 0/1 배낭은 DP 로 풉니다.</li>
+    <li>A* 는 f = g + h 이고, h 는 과대평가하면 안 됩니다(허용 가능). 알파-베타는 minimax 와 같은 값을 줍니다. MCTS 는 선택·확장·시뮬레이션·역전파 순서입니다.</li>
+    <li>메타휴리스틱은 최적을 보장하지 않습니다. 담금질은 e^(−Δ/T), 유전 알고리즘은 선택·교차·변이를 씁니다. 전방 추론은 사실에서, 후방 추론은 목표에서 출발합니다.</li>
+    <li>ANN 은 속도·재현율·메모리 사이에서 균형을 잡습니다. 블룸 필터의 오류는 거짓 양성뿐이고, NP-완전은 NP 이면서 NP-난해인 문제입니다.</li>
+  </ul>
+
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>정렬</th><th>평균 / 최악</th><th>안정 / 제자리</th></tr>
+    <tr><td class="id">버블</td><td>n² / n²</td><td>안정 / 예</td></tr>
+    <tr><td class="id">선택</td><td>n² / n²</td><td>불안정 / 예</td></tr>
+    <tr><td class="id">삽입</td><td>n² / n² (최선 n)</td><td>안정 / 예</td></tr>
+    <tr><td class="id">병합</td><td>n log n / n log n</td><td>안정 / 아니오</td></tr>
+    <tr><td class="id">퀵</td><td>n log n / n²</td><td>불안정 / 예</td></tr>
+    <tr><td class="id">힙</td><td>n log n / n log n</td><td>불안정 / 예</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>그래프 알고리즘</th><th>복잡도</th></tr>
+    <tr><td class="id">BFS, DFS</td><td>O(V + E)</td></tr>
+    <tr><td class="id">다익스트라 (힙)</td><td>O((V + E) log V)</td></tr>
+    <tr><td class="id">벨만-포드</td><td>O(V·E)</td></tr>
+    <tr><td class="id">플로이드-워셜</td><td>O(V³)</td></tr>
+    <tr><td class="id">크루스칼</td><td>O(E log E)</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>맹목 탐색</th><th>완전 / 최적</th></tr>
+    <tr><td class="id">BFS</td><td>예 / 비용 동일 시</td></tr>
+    <tr><td class="id">DFS</td><td>아니오 / 아니오</td></tr>
+    <tr><td class="id">균일 비용</td><td>예 / 예</td></tr>
+    <tr><td class="id">반복 심화</td><td>예 / 비용 동일 시</td></tr>
+  </table></div>
+  <div class="formula">f(n) = g(n) + h(n)  ·  UCB = w/n + c√(ln N / n)  ·  P(수락) = e^(−Δ/T)<small>A* 평가, MCTS 선택, 담금질 수락 확률.</small></div>
+  <div class="formula">거짓 양성률 ≈ (1 − e^(−kn/m))^k  ·  HLL 오차 ≈ 1.04/√m<small>블룸 필터와 HyperLogLog 의 정확도.</small></div>
+
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">Big-O</span> 빅오</dt><dd>입력이 커질 때 계산량이 늘어나는 속도의 상한(위쪽 한계)을 나타내는 표기</dd>
+    <dt><span class="mono">Time/Space complexity</span> 시간·공간 복잡도</dt><dd>입력 크기에 따라 계산 횟수와 추가 메모리가 얼마나 늘어나는지</dd>
+    <dt><span class="mono">Amortized</span> 분할 상환</dt><dd>가끔 드는 큰 비용을 전체 연산에 나눠 평균을 낸 비용</dd>
+    <dt><span class="mono">Array / Linked list</span> 배열 / 연결 리스트</dt><dd>이어진 메모리에 놓인 칸들 / 포인터(다음 위치)로 이어진 노드들</dd>
+    <dt><span class="mono">Stack / Queue / Deque</span></dt><dd>나중에 넣은 것이 먼저 나옴 / 먼저 넣은 것이 먼저 나옴 / 양쪽 끝에서 넣고 뺌</dd>
+    <dt><span class="mono">Hash table</span> 해시 테이블</dt><dd>해시 함수로 키를 칸 번호로 바꿔 평균 O(1)에 접근하는 표</dd>
+    <dt><span class="mono">Collision</span> 충돌</dt><dd>서로 다른 키가 같은 칸에 배정되는 일. 체이닝·개방 주소법으로 풂</dd>
+    <dt><span class="mono">Load factor</span> 적재율</dt><dd>저장한 키 수를 칸 수로 나눈 값. 표가 얼마나 찼는지 보여 줌</dd>
+    <dt><span class="mono">Binary tree</span> 이진 트리</dt><dd>노드마다 자식이 최대 2개인 트리</dd>
+    <dt><span class="mono">BST</span> 이진 탐색 트리</dt><dd>왼쪽 아래 전체 &lt; 부모 &lt; 오른쪽 아래 전체 규칙을 지키는 트리. 중위 순회하면 오름차순</dd>
+    <dt><span class="mono">AVL / Red-Black / B-tree</span></dt><dd>높이를 고르게 유지하는 트리들. B-트리는 DB 인덱스에 씀</dd>
+    <dt><span class="mono">Heap</span> 힙</dt><dd>부모가 자식보다 작거나(또는 큰) 완전 이진 트리. 우선순위 큐를 만드는 데 씀</dd>
+    <dt><span class="mono">Stable sort</span> 안정 정렬</dt><dd>값이 같은 원소의 원래 순서를 지키는 정렬</dd>
+    <dt><span class="mono">In-place</span> 제자리</dt><dd>추가로 쓰는 메모리가 O(1) 안팎인 알고리즘</dd>
+    <dt><span class="mono">Binary search</span> 이진 탐색</dt><dd>정렬된 배열에서 절반씩 버리며 O(log n)에 찾는 방법</dd>
+    <dt><span class="mono">Base case</span> 기저 조건</dt><dd>재귀가 멈추는 가장 작은 경우</dd>
+    <dt><span class="mono">Divide and conquer</span> 분할 정복</dt><dd>문제를 나누고, 각각 풀고, 합치는 전략</dd>
+    <dt><span class="mono">Master theorem</span> 마스터 정리</dt><dd>T(n) = aT(n/b) + f(n) 꼴 식의 복잡도를 바로 읽는 공식</dd>
+    <dt><span class="mono">Backtracking</span> 백트래킹</dt><dd>답을 만들다가 막히면 되돌아가 다른 선택을 하는 탐색</dd>
+    <dt><span class="mono">Pruning</span> 가지치기</dt><dd>가망 없는 가지를 일찍 버리는 일</dd>
+    <dt><span class="mono">BFS / DFS</span></dt><dd>너비 우선 탐색(큐 사용) / 깊이 우선 탐색(스택·재귀 사용)</dd>
+    <dt><span class="mono">Topological sort</span> 위상 정렬</dt><dd>방향 있고 사이클 없는 그래프(DAG)의 정점을, 모든 간선이 앞에서 뒤로 향하게 줄 세움</dd>
+    <dt><span class="mono">Dijkstra</span> 다익스트라</dt><dd>음수 간선이 없는 그래프에서 한 출발점으로부터의 최단 경로를 구하는 방법</dd>
+    <dt><span class="mono">MST</span> 최소 신장 트리</dt><dd>모든 정점을 잇는 V−1 개 간선의 비용 합이 가장 작은 트리. 크루스칼·프림으로 구함</dd>
+    <dt><span class="mono">Union-Find</span> 유니온 파인드</dt><dd>겹치지 않는 묶음(서로소 집합)을 합치고 대표를 찾는 구조. 경로 압축으로 빨라짐</dd>
+    <dt><span class="mono">Dynamic programming</span> 동적 계획법</dt><dd>겹치는 하위 문제의 답을 저장해 두고 다시 쓰는 방법</dd>
+    <dt><span class="mono">Memoization / Tabulation</span></dt><dd>위에서 아래로 재귀하며 저장 / 아래에서 위로 표 채우기</dd>
+    <dt><span class="mono">Greedy</span> 그리디</dt><dd>매 단계에서 지금 최선을 고르는 방법. 조건이 맞을 때만 최적</dd>
+    <dt><span class="mono">Heuristic</span> 휴리스틱</dt><dd>경험에 바탕을 두고 어림하는 함수</dd>
+    <dt><span class="mono">Admissible / Consistent</span> 허용 가능 / 일관성</dt><dd>h 가 실제 비용보다 크게 어림하지 않음 / 삼각 부등식(질러가는 길이 가장 짧다는 규칙)을 만족함</dd>
+    <dt><span class="mono">A*</span></dt><dd>f = g + h 가 작은 노드부터 펼치는 최적 경로 탐색</dd>
+    <dt><span class="mono">Minimax / Alpha-beta</span></dt><dd>서로 겨루는 게임의 탐색 / 같은 값을 더 적은 노드로 얻는 가지치기</dd>
+    <dt><span class="mono">MCTS / UCB</span></dt><dd>무작위 시뮬레이션으로 하는 트리 탐색 / 활용과 탐험의 균형을 맞추는 점수</dd>
+    <dt><span class="mono">Local optimum</span> 지역 최적</dt><dd>이웃보다는 좋지만 전체에서 최고는 아닌 해</dd>
+    <dt><span class="mono">Simulated annealing</span> 담금질 기법</dt><dd>온도에 따라 나쁜 해도 확률적으로 받아들이는 탐색</dd>
+    <dt><span class="mono">Genetic algorithm</span> 유전 알고리즘</dt><dd>선택·교차·변이로 해의 집단을 진화시키는 방법</dd>
+    <dt><span class="mono">PSO</span> 입자 군집 최적화</dt><dd>입자가 자기 최고 위치와 무리 최고 위치 쪽으로 움직이며 찾는 방법</dd>
+    <dt><span class="mono">CSP</span> 제약 만족 문제</dt><dd>변수·도메인(가능한 값)·제약으로 나타내는 문제. 전방 점검으로 가지치기함</dd>
+    <dt><span class="mono">Knowledge graph</span> 지식 그래프</dt><dd>(주어, 관계, 목적어) 세 개 한 쌍으로 이루어진 그래프</dd>
+    <dt><span class="mono">ANN / recall@k</span></dt><dd>근사 최근접 탐색 / 진짜 이웃 중 찾아낸 비율</dd>
+    <dt><span class="mono">LSH / IVF / HNSW / PQ</span></dt><dd>해시 통 방식 / 셀 나누기 방식 / 계층 그래프 방식 / 벡터 압축 방식의 ANN 기법</dd>
+    <dt><span class="mono">Bloom filter</span> 블룸 필터</dt><dd>비트 배열로 들어 있는지 확인함. 오류는 거짓 양성뿐</dd>
+    <dt><span class="mono">Count-Min / HyperLogLog</span></dt><dd>나온 횟수를 어림함 / 서로 다른 원소 수를 어림함</dd>
+    <dt><span class="mono">Reservoir sampling</span> 저수지 표본추출</dt><dd>길이를 모르는 데이터 흐름(스트림)에서 공평하게 표본을 뽑는 방법</dd>
+    <dt><span class="mono">P / NP / NP-complete / NP-hard</span></dt><dd>풀기 쉬운 문제 / 답을 확인하기 쉬운 문제 / NP 중 가장 어려운 문제 / 적어도 그만큼 어려운 문제</dd>
+    <dt><span class="mono">Beam search</span> 빔 서치</dt><dd>단계마다 상위 k 개만 남기며 넓혀 가는 탐색. 번역·음성 인식 모델이 문장을 만들 때 주로 씀</dd>
+    <dt><span class="mono">MapReduce</span></dt><dd>Map, Shuffle, Reduce 세 단계로 나눠 여러 컴퓨터에서 처리하는 방법</dd>
+  </dl>
+
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>코드를 보고 시간 복잡도를 1분 안에 말할 수 있다 (<a href="algo.html#l1">레슨 1</a>)</li>
+    <li>정렬 6종의 평균·최악·안정성을 표 없이 쓸 수 있다 (<a href="algo.html#l4">레슨 4</a>)</li>
+    <li>트리 순회 결과와 힙 삽입·삭제를 손으로 추적할 수 있다 (<a href="algo.html#l3">레슨 3</a>)</li>
+    <li>다익스트라와 DP 표(배낭, LCS)를 직접 채울 수 있다 (<a href="algo.html#l6">레슨 6</a>, <a href="algo.html#l7">7</a>)</li>
+    <li>A*, 알파-베타를 작은 예로 계산할 수 있다 (<a href="algo.html#l8">레슨 8</a>)</li>
+    <li>다음 책: 이 알고리즘 위에서 데이터로 배우는 <a href="ml.html">머신러닝</a></li>
+    <li>벡터 검색을 실제로 쓰는 <a href="llm.html#l6">LLM의 RAG</a></li>
+    <li>파이썬 구현 연습은 <a href="python.html">python.html</a></li>
+  </ul>
+  <button class="btn done-btn" type="button">이 용어집 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 작성일 2026-11-24, 내용 검수 2026-12-13. 자격증 출제 범위와 유형은 바뀔 수 있으니 공식 안내를 확인하세요. 역사의 연도와 인물은 일반적으로 알려진 서지를 따랐으며, 사례 수치는 각 출처의 값입니다. 가상 예시는 설명용으로 만든 것입니다.</p>
+</footer>

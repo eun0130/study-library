@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-Native KPI 시뮬레이터</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: 위에 결론 표, 가운데 작은 그래프 4개, 아래 가정 입력. 세 시나리오는 항상 같은 색 */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152231; --muted:#566578; --line:#d6dee8;
+  --accent:#0d6a6a; --accent-ink:#ffffff; --accent-soft:#dff0ef;
+  --amber:#9a5b00; --amber-soft:#fcefd7; --ok:#1b7443; --bad:#a8271f; --code:#ebf0f5;
+  --s0:#2a78d6; --s1:#eb6834; --s2:#1baf7a;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151d; --surface:#17202b; --ink:#e4ebf3; --muted:#9aa9ba; --line:#2a3644;
+  --accent:#55c4bd; --accent-ink:#0b1420; --accent-soft:#16302f;
+  --amber:#f0b45a; --amber-soft:#33281a; --ok:#5fcf8f; --bad:#f08a80; --code:#1f2a37;
+  --s0:#3987e5; --s1:#d95926; --s2:#199e70; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f151d; --surface:#17202b; --ink:#e4ebf3; --muted:#9aa9ba; --line:#2a3644;
+  --accent:#55c4bd; --accent-ink:#0b1420; --accent-soft:#16302f;
+  --amber:#f0b45a; --amber-soft:#33281a; --ok:#5fcf8f; --bad:#f08a80; --code:#1f2a37;
+  --s0:#3987e5; --s1:#d95926; --s2:#199e70; color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.25;margin:.2em 0 .3em;text-wrap:balance}
+h2{font-size:18px;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:65ch}
+.warn{background:var(--amber-soft);border-radius:10px;padding:10px 14px;margin:12px 0}
+.warn b{color:var(--amber)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;min-width:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin:6px 0 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:3px;border-radius:2px;display:inline-block}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:150px}
+th{background:var(--bg);font-weight:600}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--muted);font-size:12px}
+.up{color:var(--ok);font-weight:600}.down{color:var(--bad);font-weight:600}
+.read{margin:12px 0 0;padding-left:1.2em}
+.read li{margin:.25em 0}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.chart{min-width:0;position:relative}
+.chart h3{font-size:14.5px;margin:0}
+.chart p{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.gridl{stroke:var(--line);stroke-width:1}
+.axt{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
+.endl{fill:var(--ink);font-family:var(--f-mono);font-size:10px;font-weight:600}
+.cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:5;min-width:120px}
+.tip b{font-family:var(--f-mono)}
+.tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.tip .wk{color:var(--muted);font-size:11.5px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.grp{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.grp h3{font-size:14px;margin:0 0 6px;color:var(--accent)}
+.fld{margin:8px 0}
+.fld label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.fld output{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.fld input{width:100%;accent-color:var(--accent);margin:2px 0 0}
+.fld small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+details.eq summary{cursor:pointer;font-weight:600;color:var(--accent)}
+pre{background:var(--code);border-radius:10px;padding:10px 12px;overflow-x:auto;font-family:var(--f-mono);font-size:12.5px;line-height:1.55}
+footer{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="trace-kpi.html">← 학습서로 돌아가기</a>
+  <div class="eyebrow">AI-Native 추적성 · KPI 학습서 부록</div>
+  <h1>AI-Native KPI 시뮬레이터</h1>
+  <p class="lede">같은 팀을 세 가지 방식으로 26주 돌려 봅니다. AI 없이, 개발자의 코드 agent만 쓸 때(inner loop), 독립된 검사 agent까지 붙일 때(inner + outer loop). 가정을 바꾸면 결과가 바로 바뀝니다.</p>
+  <div class="warn"><b>읽기 전에</b> 여기 나오는 숫자는 예측이 아닙니다. 아래 입력값(가정)에서 계산된 결과입니다. 기본값은 설명용으로 고른 값이며 어느 회사의 측정값도 아닙니다. 우리 과제의 실제 값을 넣어야 의미가 생깁니다.</div>
+
+  <div class="card">
+    <h2>가정 묶음 고르기</h2>
+    <div class="presets" id="presets"></div>
+    <p class="lede" id="preset-note" style="font-size:13.5px;margin:0"></p>
+  </div>
+
+  <div class="card">
+    <h2>결과 한눈에 보기 <small style="font-weight:400;color:var(--muted)">(마지막 4주 평균, 괄호는 AI 없음 대비)</small></h2>
+    <div class="legend" id="legend"></div>
+    <div class="tbl"><table id="sum"></table></div>
+    <ul class="read" id="read"></ul>
+  </div>
+
+  <div class="card">
+    <h2>주별 흐름</h2>
+    <div class="charts" id="charts"></div>
+    <details class="eq" style="margin-top:10px"><summary>표로 보기</summary><div class="tbl" style="margin-top:8px"><table id="weekly"></table></div></details>
+  </div>
+
+  <div class="card">
+    <h2>가정 바꾸기</h2>
+    <div class="groups" id="groups"></div>
+    <p style="margin:12px 0 0"><button class="btn" id="reset" type="button">기본값으로 되돌리기</button></p>
+  </div>
+
+  <div class="card">
+    <h2>계산식</h2>
+    <details class="eq" open><summary>한 주 동안 일어나는 일</summary>
+<pre>코딩 시간   A = A0 × ((1−a) + a/s)
+비코딩 시간 O = O0 × (1 − outer × 절감율)
+리뷰 시간   R = R0 × (1 + a×k) × (1 − outer × 절감율)
+
+작성 가능 건수 = (N×H×(1−ρ) − 지난주 재작업 시간) ÷ (A + O)
+리뷰 가능 건수 = N×H×ρ ÷ R
+merge 건수    = min(대기열 + 작성 건수, 리뷰 가능 건수)
+리드타임(주)  = 1 + 남은 대기열 ÷ merge 건수
+
+결함 = merge × d0 × ((1−a) + a×q)
+  → 리뷰 검출 → outer loop 검출 → 시험 검출 → 나머지는 유출
+재작업 시간 = 내부 검출 × w + 유출 × we + 링크 수정 + 오탐 확인
+
+링크: 새 변경의 존재율 ex, 정확율 va 는 사람·AI 값의 가중 평균
+  outer 없음: 정확 va / 있지만 틀림 ex−va / 없음 1−ex
+  outer 있음: 없거나 틀린 것 중 g 만큼 잡아 고침. 존재는 100% 강제
+매주 정확한 링크의 c 가 낡음
+  outer 없음: 아무도 모름 → "숨은 불일치"로 쌓임
+  outer 있음: hash 비교로 suspect 표시 → 주간 해소율만큼 처리
+
+링크 존재율 = 링크 있는 항목 ÷ 전체   (지금 보고하는 추적성)
+유효 추적율 = 지금도 내용이 맞는 링크 ÷ 전체
+검증 완료 처리량 = merge × 새 링크 유효율 × (1 − 유출 결함/건)</pre>
+    </details>
+    <p style="font-size:13.5px;color:var(--muted)">모델이 빼놓은 것: 사람마다 다른 숙련도, 학습 곡선, 리뷰 품질이 과부하 때 떨어지는 현상, HW 의존 시험 대기, 토큰 비용. 방향을 보는 용도이고 정밀 예측에는 쓰지 않습니다.</p>
+  </div>
+  <footer>가정 기반 계산 도구입니다. 2026-11-24 작성. 프리셋의 속도 배수는 학습서 레슨 8의 공개 연구 수치에서 가져왔고 나머지 계수는 설명용입니다.</footer>
+</div>
+<script>

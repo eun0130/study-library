@@ -1,0 +1,193 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>선형 회귀와 정규화</h2>
+  <p class="hook">키 큰 부모의 자녀는 대체로 부모만큼 크지 않습니다. 1880년대 한 영국 학자가 이 현상에 붙인 이름이 오늘 "회귀"라는 말의 기원입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>"공부 시간이 1시간 늘면 점수가 몇 점 오를까?" "방이 하나 늘면 집값은 얼마나 오를까?" 이런 질문에 숫자로 답하는 가장 기본적인 도구가 선형 회귀(linear regression)입니다. 가장 단순하지만 결과를 풀어 말하기 쉬워서, 지금도 실무와 시험에서 가장 많이 나옵니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>점들이 흩어져 있는 종이에 자를 놓고 점들에 최대한 가깝게 직선을 긋는 일입니다. "가깝다"의 기준은 이렇습니다. 각 점에서 직선까지 세로 거리(잔차)를 제곱해 모두 더합니다. 이 값이 가장 작은 직선이 가장 가까운 직선입니다. 다만 실제 세상이 직선이 아니면 아무리 잘 그어도 틀린다는 한계가 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">최소제곱법(OLS, Ordinary Least Squares)</span>. 잔차(실제값 − 예측값)를 제곱해 더한 값(SSE)이 가장 작아지는 계수(직선의 기울기 같은 값)를 찾습니다.</li>
+      <li><span class="term">결정계수 R²</span>는 모델이 설명해 내는 y의 들쭉날쭉함(변동)의 비율입니다. 학습 데이터에서는 0~1이며 클수록 잘 맞습니다. 처음 보는 시험 데이터에서는 평균으로 찍는 것보다 못하면 음수도 나옵니다.</li>
+      <li><span class="term">정규화(regularization)</span>는 계수가 커지면 벌점을 주어 과적합(학습 데이터에만 지나치게 맞는 일)을 막습니다. Ridge는 L2, Lasso는 L1 벌점입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 카페에서 기온에 따라 아이스 음료가 팔리는 양을 기록했습니다. 기온이 1도 오를 때마다 대략 6잔씩 더 팔린다면, 그 "6"이 <b>기울기</b>이고 기온 0도일 때 팔리는 기본 양이 <b>절편</b>입니다.</p><p>직선으로 예측하면 실제와 조금씩 어긋나는데, 이 어긋남(잔차)을 제곱해 모두 더한 값이 가장 작은 직선을 고릅니다. 이것이 곧 <b>최소제곱법</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1805~1809 · 르장드르와 가우스</b>천문 관측의 오차를 줄이려고 최소제곱법을 발표했습니다. <em>그런데</em> 이 직선이 변수 사이의 어떤 관계를 뜻하는지는 설명하지 못했습니다.</li>
+      <li><b>1886 · 프랜시스 골턴</b>부모와 자녀의 키를 분석해 "평균으로의 회귀"를 설명했고, 여기서 회귀(regression)라는 이름이 나왔습니다. <em>그런데</em> 변수가 여럿이고 서로 닮은 움직임(상관)을 보이면 계수가 불안정했습니다.</li>
+      <li><b>1970 · 후얼과 케너드의 릿지 회귀</b>L2 벌점(계수의 제곱에 매기는 벌점)으로 계수를 안정시켰습니다. <em>그런데</em> 변수를 골라내지는 못했습니다.</li>
+      <li><b>1996 · 티브시라니의 라쏘</b>L1 벌점(계수의 절댓값에 매기는 벌점)으로 일부 계수를 0으로 만들어 변수 선택까지 해냈습니다. <em>그런데</em> 서로 매우 닮은 변수 묶음에서는 불안정했습니다.</li>
+      <li><b>2005 · 저우와 헤이스티의 엘라스틱넷</b>L1과 L2를 섞어 둘의 장단점을 맞췄습니다. 이제 숫자가 아니라 범주를 맞히는 다음 레슨 분류로 넘어갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">공식과 손계산</div>
+    <div class="formula">ŷ = b₀ + b₁x     b₁ = Σ(x−x̄)(y−ȳ) ÷ Σ(x−x̄)²     b₀ = ȳ − b₁x̄<small>기울기 = x와 y의 공변동 ÷ x의 변동. 직선은 항상 평균점 (x̄, ȳ)를 지납니다</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">x = 1~5, y = 2, 4, 5, 4, 5</span></summary>
+      <div class="pbody"><p>x̄ = 3, ȳ = 4. Σ(x−x̄)(y−ȳ) = (−2)(−2) + (−1)(0) + (0)(1) + (1)(0) + (2)(1) = <b>6</b>. Σ(x−x̄)² = 4 + 1 + 0 + 1 + 4 = <b>10</b>.</p>
+      <p>b₁ = 6 ÷ 10 = <b>0.6</b>, b₀ = 4 − 0.6 × 3 = <b>2.2</b>. 예측값은 2.8, 3.4, 4.0, 4.6, 5.2이고 잔차는 −0.8, 0.6, 1.0, −0.6, −0.2입니다.</p>
+      <p>SSE = 0.64 + 0.36 + 1 + 0.36 + 0.04 = <b>2.4</b>. SST = Σ(y−ȳ)² = 4 + 0 + 1 + 0 + 1 = <b>6</b>. R² = 1 − 2.4 ÷ 6 = <b>0.6</b>.</p></div>
+    </details>
+    <div class="formula">R² = 1 − SSE/SST = SSR/SST     수정 R² = 1 − (1−R²)(n−1)/(n−p−1)<small>SST 총변동 = SSR 설명된 변동 + SSE 설명 안 된 변동. 변수 개수 p에 벌점을 주는 것이 수정 R²</small></div>
+    <p>위 예에서 n = 5, p = 1이면 수정 R² = 1 − 0.4 × 4 ÷ 3 = <b>0.467</b>입니다. 쓸모없는 변수를 넣으면 R²는 늘어도 수정 R²는 오히려 줄 수 있습니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>R²는 변수를 추가하면 절대 줄지 않습니다. 그래서 변수 개수가 다른 모델을 비교할 때는 수정 R²를 씁니다. 또 변수가 하나뿐인 단순 회귀에서는 R² = (상관계수 r)²입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">회귀 가정과 다중공선성</div>
+    <div class="tbl"><table>
+      <tr><th>가정</th><th>의미 · 진단</th></tr>
+      <tr><td class="id">선형성</td><td>x와 y가 직선 관계. 잔차 그림에 곡선 모양이 없어야 함</td></tr>
+      <tr><td class="id">독립성</td><td>잔차끼리 서로 무관. 시계열은 더빈-왓슨(Durbin-Watson) 검정으로 보며, 2 근처가 정상</td></tr>
+      <tr><td class="id">등분산성</td><td>잔차의 퍼짐이 일정. 부채꼴이면 이분산성(퍼짐이 들쭉날쭉)</td></tr>
+      <tr><td class="id">정규성</td><td>잔차가 정규분포. Q-Q 그림, 샤피로-윌크 검정</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>다중공선성(multicollinearity)</b>: 독립변수(결과를 설명하는 입력)끼리 강하게 닮은 움직임(상관)을 보이는 상태입니다. 계수가 불안정하고 뜻을 읽기 어렵습니다. 예측 성능 자체는 크게 안 변할 수 있습니다.</li>
+      <li><b>VIF(분산팽창계수)</b> = 1 ÷ (1 − R²ⱼ). 변수 j를 나머지 변수로 회귀한 R²ⱼ가 0.8이면 VIF = 1 ÷ 0.2 = <b>5</b>. 보통 10 이상(엄격하게는 5 이상)이면 다중공선성을 의심합니다.</li>
+      <li><b>대처</b>는 변수를 빼거나, 변수를 합치거나, PCA(변수를 적은 수로 요약하는 방법)나 Ridge 정규화를 쓰는 것입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>다중공선성은 독립변수끼리의 문제입니다. 독립변수와 종속변수(맞히려는 값)의 상관이 높은 것은 오히려 좋은 일입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">회귀 평가 지표</div>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>공식 · 특징</th></tr>
+      <tr><td class="id">MSE</td><td>Σ(y−ŷ)² ÷ n. 큰 오차에 민감</td></tr>
+      <tr><td class="id">RMSE</td><td>√MSE. 원래 단위로 되돌림, 이상치(튀는 값)에 민감</td></tr>
+      <tr><td class="id">MAE</td><td>Σ|y−ŷ| ÷ n. 이상치에 덜 민감</td></tr>
+      <tr><td class="id">MAPE</td><td>Σ|y−ŷ|/|y| ÷ n × 100%. 비율로 본 오차, y = 0이면 계산 못 함</td></tr>
+    </table></div>
+    <p>위 예: MSE = 2.4 ÷ 5 = <b>0.48</b>, RMSE = √0.48 ≈ <b>0.693</b>, MAE = (0.8 + 0.6 + 1.0 + 0.6 + 0.2) ÷ 5 = <b>0.64</b>. MAPE 예: 실제 100, 200에 예측 110, 180이면 (10% + 10%) ÷ 2 = <b>10%</b>.</p>
+  </div>
+
+  <div class="blk"><div class="lab">정규화, 변수 선택, 정보 기준</div>
+    <div class="formula">Ridge: SSE + λΣβⱼ²     Lasso: SSE + λΣ|βⱼ|     ElasticNet: SSE + λ₁Σ|βⱼ| + λ₂Σβⱼ²<small>λ(벌점의 세기)가 클수록 벌점이 강해져 계수가 작아짐. λ = 0이면 일반 OLS</small></div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>특징</th></tr>
+      <tr><td class="id">Ridge (L2)</td><td>계수를 0 근처로 줄이지만 정확히 0은 거의 안 됨. 다중공선성에 잘 버팀</td></tr>
+      <tr><td class="id">Lasso (L1)</td><td>일부 계수를 정확히 0으로 만들어 <b>변수 선택</b> 효과. 서로 닮은 변수 중 하나만 남기는 경향</td></tr>
+      <tr><td class="id">ElasticNet</td><td>L1 + L2 혼합. 서로 닮은 변수 묶음을 함께 다룸</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>변수 선택</b>에는 세 가지가 있습니다. 전진 선택은 빈 모델에서 변수를 하나씩 추가하고, 후진 제거는 전체에서 하나씩 뺍니다. 단계적 선택은 추가와 제거를 번갈아 합니다. 시험에는 그대로 나오지만 실무에서는 주의합니다. 같은 데이터로 고르고 같은 데이터로 평가하면 계수와 p값이 실제보다 좋아 보이므로, 교차검증 안에서 고르거나 Lasso 를 씁니다.</li>
+      <li><b>AIC</b> = 2k − 2lnL, <b>BIC</b> = k·ln(n) − 2lnL. k는 파라미터 수, L은 우도(모델이 이 데이터를 만들어 낼 가능성)입니다. 둘 다 모델을 비교하는 정보 기준이며 <b>작을수록 좋은 모델</b>입니다.</li>
+      <li>n ≥ 8이면 ln(n) &gt; 2이므로 BIC가 변수 개수에 더 강한 벌점을 주어 더 단순한 모델을 고릅니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>정규화 전에는 반드시 특성을 표준화(평균 0, 표준편차 1로 맞추기)해야 합니다. 단위가 큰 변수는 계수가 작아서 벌점을 덜 받으니 불공정해지기 때문입니다. 표준화의 평균·표준편차도 학습 세트로만 구합니다(<a href="#l2">레슨 2</a>의 누수).</div>
+    <div class="note"><b>scikit-learn 에서는</b> λ를 alpha 라고 부릅니다. Ridge 는 SSE + alpha·Σβ², Lasso 는 SSE ÷ (2n) + alpha·Σ|β| 를 줄이므로 두 모델의 alpha 는 눈금이 다릅니다. 같은 숫자를 넣고 "어느 쪽이 더 세다"고 비교하면 안 되고, 각각 교차검증(RidgeCV, LassoCV)으로 고릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>골턴의 키 연구</b>골턴은 부모와 성인 자녀의 키 자료를 분석했습니다. 키가 큰 부모의 자녀는 평균적으로 부모보다 덜 크고, 작은 부모의 자녀는 덜 작다는 경향이 나왔습니다. 그는 이를 "평균으로의 회귀"라고 불렀습니다. 이것은 한 사람 한 사람이 아니라 집단 전체의 평균 경향이라는 점에 주의해야 합니다.<small class="src">출처: F. Galton, "Regression towards mediocrity in hereditary stature", Journal of the Anthropological Institute, 1886</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">손계산 결과를 코드로 확인하고 Ridge·Lasso 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>레슨의 손계산 데이터(x = 1~5, y = 2, 4, 5, 4, 5)를 회귀시킵니다.
+<pre class="code"><code>import numpy as np
+from sklearn.linear_model import LinearRegression
+x = np.array([[1], [2], [3], [4], [5]])
+y = np.array([2, 4, 5, 4, 5])
+lr = LinearRegression().fit(x, y)
+print(round(lr.intercept_, 2), round(lr.coef_[0], 2))
+print(round(lr.score(x, y), 2))</code></pre><span class="out">예상 결과: 2.2 0.6 / 0.6 (절편 2.2, 기울기 0.6, R² 0.6)</span></li>
+        <li>당뇨병 데이터를 표준화(평균 0, 표준편차 1로 맞추기)합니다. 정규화 전에는 반드시 표준화합니다.
+<pre class="code"><code>from sklearn.datasets import load_diabetes
+from sklearn.preprocessing import StandardScaler
+Xd, yd = load_diabetes(return_X_y=True)
+Xs = StandardScaler().fit_transform(Xd)</code></pre></li>
+        <li>보통 회귀, Ridge, Lasso를 학습하고 계수가 0인 개수와 계수 절댓값 합을 봅니다.
+<pre class="code"><code>from sklearn.linear_model import Ridge, Lasso
+for M in (LinearRegression(), Ridge(alpha=10),
+          Lasso(alpha=1.0)):
+    M.fit(Xs, yd)
+    print(type(M).__name__, int((M.coef_ == 0).sum()),
+          round(np.abs(M.coef_).sum(), 1))</code></pre><span class="out">예상 결과: LinearRegression 0 164.6 / Ridge 0 105.0 / Lasso 3 90.7</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> Lasso 의 alpha 를 0.1, 1, 5 로 바꿔 계수가 0 인 개수가 어떻게 변하는지 보세요.</p>
+      <details><summary>결과 확인</summary><p>1단계는 손계산(b₀ = 2.2, b₁ = 0.6, R² = 0.6)과 같습니다. Ridge 는 계수를 줄이되 0 으로 만들지 않고, Lasso 는 3개를 정확히 0 으로 만들어 변수 선택 효과를 냅니다. alpha 를 키우면 0 이 되는 계수가 늘어납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>릿지는 능선, 라쏘는 올가미</b> 릿지(L2)는 계수를 전체적으로 낮추고, 라쏘(L1)는 올가미로 일부를 0으로 솎아 냅니다.</p><p><b>R²는 1에서 뺀다</b> R² = 1 − SSE/SST. 설명하지 못한 비율을 1에서 빼면 설명한 비율입니다.</p><p><b>AIC · BIC는 작을수록</b> 둘 다 작을수록 좋고, 표본이 8개 이상이면 BIC가 변수에 더 엄격합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">회귀식과 R² 직접 구하기</p>
+      <p>데이터 (x, y) = (1, 3), (2, 5), (3, 6)에 대해 최소제곱 직선 ŷ = b₀ + b₁x를 구하고 R²를 계산하세요.</p>
+      <details><summary>힌트 1</summary><p>x̄ = 2, ȳ = 14/3 ≈ 4.667. Σ(x−x̄)(y−ȳ)와 Σ(x−x̄)²를 먼저 구하세요.</p></details>
+      <details><summary>힌트 2</summary><p>x−x̄ = −1, 0, 1이므로 Σ(x−x̄)(y−ȳ) = −(3−4.667) + (6−4.667) = 3, Σ(x−x̄)² = 2.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>b₁ = 3 ÷ 2 = <b>1.5</b>, b₀ = 4.667 − 1.5 × 2 = <b>1.667</b>. 예측값 3.167, 4.667, 6.167, 잔차 −0.167, 0.333, −0.167. SSE = 0.0278 + 0.1111 + 0.0278 = 0.1667. SST = 2.778 + 0.111 + 1.778 = 4.667. R² = 1 − 0.1667 ÷ 4.667 ≈ <b>0.964</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>최소제곱법이 최소화하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>잔차(실제값 − 예측값)의 제곱합</button>
+        <button class="opt" type="button" data-why="잔차를 그냥 더하면 양수와 음수가 서로 지워져 0에 가까워집니다. 그래서 제곱해서 더하는 것이 최소제곱법입니다.">잔차의 단순 합</button>
+        <button class="opt" type="button" data-why="독립변수 개수는 모델이 얼마나 복잡한지를 보여 줄 뿐입니다. 최소제곱법은 오차가 가장 작아지는 계수를 찾는 방법입니다.">독립변수의 개수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. SSE = Σ(y − ŷ)²를 가장 작게 만듭니다. 제곱하는 이유는 양수와 음수가 서로 지워지는 것을 막고, 큰 오차에 더 큰 벌을 주기 위해서입니다. 기억 한 줄: 잔차는 제곱해서 더한다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>일부 회귀 계수를 정확히 0으로 만들어 변수 선택 효과를 내는 정규화는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="Ridge(L2)는 계수를 0 근처로 줄이지만 정확히 0으로 만들지는 못합니다. 변수 선택 효과는 Lasso의 특징입니다.">Ridge 회귀</button>
+        <button class="opt" type="button" data-why="OLS는 벌점이 없는 기본 최소제곱입니다. 정규화가 아니라서 계수를 0으로 만드는 효과가 없습니다.">보통 최소제곱(OLS)</button>
+        <button class="opt" type="button" data-ok>Lasso 회귀</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. L1 벌점(절댓값)은 그래프에 뾰족한 꼭짓점이 있어서 일부 계수가 0이 됩니다. 기억법: Lasso는 올가미로 변수를 솎아 낸다, Ridge는 능선처럼 전체를 낮춘다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>SST = 50, SSE = 10일 때 결정계수 R²는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.2는 SSE ÷ SST로 설명되지 않은 비율입니다. R²는 1에서 이 값을 뺀 설명된 비율을 뜻합니다.">0.2</button>
+        <button class="opt" type="button" data-ok>0.8</button>
+        <button class="opt" type="button" data-why="5는 SST ÷ SSE를 계산한 값입니다. R²는 1을 넘을 수 없으므로 5라는 값은 나올 수 없습니다.">5.0</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. R² = 1 − 10/50 = 0.8. 총변동의 80%를 모델이 설명합니다. 공식은 1 − SSE/SST 하나만 외우면 됩니다. 기억 한 줄: R²는 설명한 비율, 1에서 SSE 비율을 뺀다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다중공선성에 대한 설명으로 옳지 않은 것은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 다중공선성은 독립변수끼리 강한 상관이 있을 때 생기며 계수 추정이 불안정해집니다.">독립변수들 사이에 강한 상관관계가 있을 때 발생한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. VIF가 10 이상이면 다중공선성을 의심하는 것이 일반적인 기준입니다.">VIF가 10 이상이면 다중공선성을 의심한다</button>
+        <button class="opt" type="button" data-ok>독립변수와 종속변수 사이의 상관이 높을 때 발생한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 상관 높은 변수 제거, 변수 결합, PCA, Ridge 모두 다중공선성에 대한 대표적 대처입니다.">변수 제거, PCA, Ridge 등으로 완화할 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 독립변수와 종속변수의 높은 상관은 좋은 설명변수의 조건이고 문제가 아닙니다. 다중공선성은 독립변수끼리의 문제입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span></div>
+    <p>회귀 계수와 R² 계산, 회귀 가정, VIF, Ridge·Lasso 비교, 변수 선택법, AIC·BIC 읽는 법이 자주 나오는 주제입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>정규방정식</b> β = (XᵀX)⁻¹Xᵀy라는 식으로 계수를 한 번에 구하는 방법입니다. <a href="math.html#l2">math.html#l2</a>의 행렬을 참고하세요.</li>
+      <li><b>쿡의 거리·레버리지</b> 한두 개의 튀는 값(이상치)이 회귀선을 얼마나 끌어당기는지 재는 점검 값입니다.</li>
+      <li><b>다항 회귀</b> x², x³ 항을 더해 곡선을 맞추는 방법입니다. 차수가 오르면 과적합이 됩니다.</li>
+      <li><b>일반화 선형 모형(GLM)</b> 포아송 회귀 등, 맞히려는 값의 분포가 정규분포(종 모양)가 아닐 때 쓰는 확장입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>회귀가 숫자를 예측했다면, 다음 <a href="#l4">로지스틱 회귀와 분류 평가</a>는 확률을 예측해 범주로 바꿉니다. 정규화 수학은 <a href="math.html#l10">math.html#l10</a>입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

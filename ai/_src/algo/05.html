@@ -1,0 +1,233 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>재귀·분할 정복·백트래킹</h2>
+  <p class="hook">재귀 함수(자기 자신을 부르는 함수)에 멈추는 조건을 빼먹으면 컴퓨터는 영원히 자기 자신을 부릅니다. 파이썬은 약 1000번에서 RecursionError 로 막아 줍니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>트리 순회, 병합·퀵 정렬, 그래프 탐색, 게임 AI의 수 읽기는 모두 "큰 문제를 같은 모양의 작은 문제로 줄여서" 풉니다. 이런 생각의 방식이 재귀(recursion)입니다. 재귀를 이해하면 알고리즘의 절반이 읽힙니다. 재귀의 복잡도를 식으로 푸는 법까지 알면 자격증 문제도 풀 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>러시아 인형 마트료시카를 열면 안에 더 작은 인형이 있고, 마지막에 열리지 않는 가장 작은 인형이 나옵니다. 재귀 함수는 "자기보다 작은 문제를 풀어 달라고 부탁하고, 돌아온 답으로 내 답을 만든다"는 방식입니다. 가장 작은 인형이 <b>기저 조건</b>입니다. 다만 인형은 그냥 열면 되지만, 재귀는 부탁한 만큼 호출 기록이 메모리에 쌓입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">재귀(recursion)</span> 함수에는 반드시 <b>기저 조건(base case)</b>(더 쪼개지 않고 바로 답하는 경우)과 <b>재귀 단계(recursive case)</b>(더 작은 입력으로 자기를 부르는 경우)가 있어야 합니다.</li>
+      <li><span class="term">분할 정복(divide and conquer)</span>은 문제를 <b>나누고(divide), 각각 풀고(conquer), 합치는(combine)</b> 3단계로 푸는 전략입니다. 병합 정렬, 퀵 정렬, 이진 탐색이 그 예입니다.</li>
+      <li><span class="term">백트래킹(backtracking)</span>은 답(해)을 한 조각씩 만들다가 <b>더 갈 수 없으면 한 단계 되돌아와 다른 선택</b>을 해 보는 방법입니다. 가망 없는 가지를 일찍 자르는 것은 <span class="term">가지치기(pruning)</span>라고 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 줄 서 있는 사람들 중 내가 몇 번째인지 모릅니다. 내 앞사람에게 "당신은 몇 번째?"라고 묻고 그 답에 1을 더하면 됩니다. 앞사람도 자기 앞사람에게 묻습니다. 맨 앞 사람은 물을 사람이 없으니 "내 앞에는 0명"이라고 답합니다.</p><p>4번째 사람이라면 질문이 3번 전달되고, 맨 앞의 0에서 시작해 1, 2, 3으로 답이 돌아옵니다. 자기보다 작은 같은 문제에 묻고(재귀 단계), 더 물을 수 없는 곳에서 멈추는(기저 조건) 이 방식이 곧 <b>재귀</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1848 · 막스 베첼</b>체스판에 퀸(체스 말) 8개를 서로 공격하지 못하게 놓는 문제를 내놓았고, 해(답)가 92개라는 것이 알려졌습니다. <em>그런데</em> 모든 배치를 시험하기에는 경우가 너무 많습니다. 그래서 막다른 길을 일찍 버리는 백트래킹이 필요합니다.</li>
+      <li><b>1883 · 에두아르 뤼카</b>하노이 탑 퍼즐을 소개했습니다. 큰 문제를 작은 문제로 줄이는 재귀의 대표 예입니다. <em>그런데</em> 줄이기만 하면 같은 계산을 되풀이할 수 있습니다(레슨 7에서 풉니다).</li>
+      <li><b>1960 · 카라추바</b>n자리 수의 곱셈에는 n²번 계산이 든다고 여겨 왔습니다. 카라추바는 수를 반으로 쪼개는 방법으로 이를 약 n^1.585 로 줄였습니다. <em>그런데</em> 쪼개기가 더 큰 곳에서도 통할까요?</li>
+      <li><b>1965 · 쿨리와 튜키</b>분할 정복으로 푸리에 변환(신호를 주파수별로 나누는 계산) 시간을 O(n²)에서 O(n log n)으로 줄였습니다. <em>그런데</em> 쪼개고 되돌아가는 「가능성의 트리」를 더 넓게 일반화하면 그래프가 됩니다. 다음 레슨에서 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">재귀와 호출 스택 손으로 따라가기</div>
+<pre class="code"><code>def fact(n):
+    if n &lt;= 1:        # 기저 조건
+        return 1
+    return n * fact(n - 1)
+
+print(fact(4))      # 24</code></pre>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">fact(4)의 호출 스택</span></summary><div class="pbody"><ol>
+      <li>fact(4) 가 호출되어 스택에 쌓입니다. 4 × fact(3) 을 계산하려고 fact(3) 을 부릅니다.</li>
+      <li>fact(3) 은 3 × fact(2) 를 계산하려고 fact(2) 를 부릅니다.</li>
+      <li>fact(2) 는 2 × fact(1) 을 계산하려고 fact(1) 을 부릅니다.</li>
+      <li>fact(1) 은 기저 조건이라 <b>1 을 돌려주고</b> 스택에서 사라집니다 (스택 깊이 4가 최대입니다).</li>
+      <li>fact(2) 가 2 × 1 = 2 를 돌려주고, fact(3) 이 3 × 2 = 6 을, fact(4) 가 4 × 6 = <b>24</b> 를 차례로 돌려줍니다.</li>
+    </ol></div></details>
+    <ul class="plain">
+      <li>기저 조건이 없거나 입력이 줄어들지 않으면 무한 재귀가 되어 스택이 넘칩니다. 파이썬은 기본 깊이 약 1000 에서 RecursionError 를 냅니다.</li>
+      <li>fact 는 깊이 n 이므로 시간 O(n), 공간(스택) O(n)입니다.</li>
+      <li>같은 값을 되풀이해서 계산하는 재귀는 위험합니다. 피보나치 fib(n) = fib(n−1) + fib(n−2) 를 그대로 재귀로 짜면 fib(5) 한 번에 호출이 15번이고 대략 O(2ⁿ)입니다. 해법은 계산한 값을 저장해 두고 다시 쓰는 메모이제이션(레슨 7)입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: 재귀가 반복문보다 빠른 것은 아니다</b>재귀는 읽기 쉽게 쓰는 방법일 뿐 속도를 높여 주지 않습니다. 호출 비용과 스택 공간이 더 듭니다. 모든 재귀는 스택을 직접 만들어 쓰는 반복문으로 바꿀 수 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">점화식과 마스터 정리 직관</div>
+    <p>재귀 알고리즘의 시간은 <b>점화식(recurrence, 큰 문제의 시간을 작은 문제의 시간으로 적은 식)</b>으로 나타냅니다. 병합 정렬은 반으로 나눠 두 번 풀고(2T(n/2)), 합치는 데 n 이 듭니다.</p>
+    <div class="formula">T(n) = 2T(n/2) + n  →  O(n log n)<small>길이 n 을 반씩 줄이면 층이 log n 개이고, 각 층의 합치기 비용을 더하면 n 이므로 n × log n 입니다.</small></div>
+    <p>일반형은 T(n) = a·T(n/b) + f(n) 입니다. a 는 만드는 하위 문제의 수, b 는 입력이 줄어드는 배수, f(n) 은 나누고 합치는 비용입니다. <b>마스터 정리의 기본 생각</b>은 "잎 쪽 일의 양 n^(log_b a)과 뿌리 쪽 일 f(n) 중 어느 쪽이 더 큰가"를 보는 것입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>점화식</th><th>결과</th><th>예</th></tr>
+      <tr><td>T(n/2) + 1</td><td>O(log n)</td><td>이진 탐색</td></tr>
+      <tr><td>2T(n/2) + n</td><td>O(n log n)</td><td>병합 정렬</td></tr>
+      <tr><td>2T(n/2) + 1</td><td>O(n)</td><td>트리 전체 순회</td></tr>
+      <tr><td>T(n−1) + 1</td><td>O(n)</td><td>fact (마스터 정리 대상 아님)</td></tr>
+      <tr><td>T(n−1) + T(n−2)</td><td>약 O(2ⁿ)</td><td>단순 피보나치</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>잎 쪽이 더 크면 T = O(n^(log_b a)), 같으면 O(f(n) · log n), 뿌리 쪽이 더 크면 O(f(n)) 입니다.</li>
+      <li>병합 정렬은 a=2, b=2 라서 n^(log₂2) = n 이고 f(n) = n 으로 같으므로 n log n 입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">분할 정복: 병합 정렬 따라가기</div>
+<pre class="code"><code>def msort(a):
+    if len(a) &lt;= 1:           # 기저 조건
+        return a
+    m = len(a) // 2
+    l, r = msort(a[:m]), msort(a[m:])   # 나누고 푼다
+    out = []
+    while l and r:            # 합친다
+        out.append(l.pop(0) if l[0] &lt;= r[0] else r.pop(0))
+    return out + l + r</code></pre>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">[38, 27, 43, 3] 병합 정렬</span></summary><div class="pbody"><ol>
+      <li>나누기: [38, 27, 43, 3] → [38, 27] 과 [43, 3] → [38] [27] [43] [3] 로 나뉩니다 (길이 1 은 기저 조건).</li>
+      <li>합치기: [38] 과 [27] 중 작은 27 을 먼저 놓습니다 → [27, 38]</li>
+      <li>합치기: [43] 과 [3] 중 3 을 먼저 놓습니다 → [3, 43]</li>
+      <li>마지막: [27, 38] 과 [3, 43] 의 앞을 비교해 3, 27, 38, 43 순으로 뽑습니다 → <b>[3, 27, 38, 43]</b></li>
+    </ol></div></details>
+    <p>합치기는 두 정렬된 리스트의 맨 앞끼리만 비교하므로 길이 n 에 O(n)이고, 층이 log n 개라 전체는 O(n log n)입니다. 위 코드의 pop(0)은 O(n)이라 공부용이고, 실제로는 칸 번호 두 개를 씁니다. 같은 값이면 왼쪽(l)을 먼저 뽑는 <code>&lt;=</code> 덕분에 <b>안정</b> 정렬입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">백트래킹: N-Queen과 부분집합</div>
+    <p>N-Queen 은 N×N 판에 퀸 N 개를 서로 공격하지 못하게 놓는 문제입니다. 한 행(가로줄)에 하나씩 놓습니다. 열(세로줄)이나 대각선이 겹치면 그 칸을 건너뛰고, 모든 열이 막히면 이전 행으로 돌아갑니다(백트랙).</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">4-Queen (열 번호는 0부터)</span></summary><div class="pbody"><ol>
+      <li>0행 0열에 놓습니다. 1행은 0열(같은 열)과 1열(대각선)에 놓을 수 없으므로 <b>2열</b>에 놓습니다.</li>
+      <li>2행은 0, 1, 2, 3열이 모두 막혔습니다. 1행으로 <b>백트랙</b>해서 1행 3열로 옮깁니다.</li>
+      <li>2행 1열에 놓습니다. 3행은 모든 열이 막혔고, 2행의 다른 열(2, 3)도 안 됩니다. 1행, 0행까지 올라가 0행의 선택을 바꿉니다.</li>
+      <li>0행 1열로 시작하면 1행 3열, 2행 0열, 3행 2열로 모두 놓입니다. 해 <b>[1, 3, 0, 2]</b>. 4-Queen 의 해는 [1,3,0,2] 와 [2,0,3,1] 두 개입니다.</li>
+      <li>해 두 개를 모두 찾을 때까지 열 후보를 검사한 횟수는 총 60번입니다(첫 해까지는 26번). 행마다 4칸을 모두 놓아 보는 4⁴ = 256 가지보다 훨씬 적습니다. 이것이 가지치기의 효과입니다.</li>
+    </ol></div></details>
+<pre class="code"><code>nums, T = [2, 3, 5, 7], 7
+res = []
+def go(i, s, ch):
+    if s &gt; T: return          # 가지치기 (양수만 가능)
+    if i == len(nums):
+        if s == T: res.append(ch[:])
+        return
+    ch.append(nums[i]); go(i + 1, s + nums[i], ch)  # 선택
+    ch.pop();           go(i + 1, s, ch)            # 선택 안 함
+go(0, 0, [])
+print(res)    # [[2, 5], [7]]</code></pre>
+    <p>부분집합 합 문제는 각 원소를 넣거나 말거나 두 갈래로 갈라지므로 전체가 2ⁿ 개 상태입니다. 합이 목표 7 을 넘으면 그 뒤를 볼 필요가 없어서 가지를 자릅니다. 이 예에서는 호출이 31번에서 27번으로 줄었습니다. 원소가 많고 가지치기 조건이 강할수록 차이가 커집니다. 그래도 백트래킹의 최악은 여전히 지수 시간입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 백트래킹 vs 완전 탐색(브루트 포스)</b>완전 탐색은 모든 후보를 끝까지 만들어 검사하고, 백트래킹은 만드는 도중에 불가능한 것을 일찍 버립니다. 가장 나쁜 경우의 후보 수는 같아도 실제로 살펴보는 양이 다릅니다. 또 분할 정복은 하위 문제가 서로 겹치지 않고, 동적 계획법(레슨 7)은 겹친다는 점이 다릅니다.</div>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>고속 푸리에 변환(FFT)</b>쿨리와 튜키는 1965년 복소 푸리에 급수를 기계로 계산하는 알고리즘을 발표했습니다. 신호를 짝수 번째와 홀수 번째로 나눠 풀고 합치는 분할 정복 구조라서 계산량이 O(n log n)이 됩니다. 신호 처리와 음성·영상 분야의 바탕이 되었습니다.<small class="src">출처: Cooley·Tukey, An algorithm for the machine calculation of complex Fourier series, Math. Comp., 1965</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">재귀 호출 횟수와 N-Queen 해 세기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>단순 재귀 피보나치(앞의 두 수를 더해 다음 수를 만드는 수열)의 호출 횟수를 셉니다.<pre class="code"><code>calls = 0
+
+def fib(n):
+    global calls
+    calls += 1
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+
+print(fib(20), calls)</code></pre><span class="out">예상 결과: 6765 21891</span></li>
+        <li>메모이제이션(계산 결과를 저장해 두는 방법, lru_cache)을 붙여 호출 횟수를 비교합니다.<pre class="code"><code>from functools import lru_cache
+calls = 0
+
+@lru_cache(maxsize=None)
+def fib2(n):
+    global calls
+    calls += 1
+    return n if n &lt; 2 else fib2(n - 1) + fib2(n - 2)
+
+print(fib2(20), calls)</code></pre><span class="out">예상 결과: 6765 21</span></li>
+        <li>백트래킹으로 N-Queen 해의 수를 4~8 에서 셉니다.<pre class="code"><code>def queens(n, cols=()):
+    r = len(cols)
+    if r == n:
+        return 1
+    total = 0
+    for c in range(n):
+        if all(c != x and abs(c - x) != r - i
+               for i, x in enumerate(cols)):
+            total += queens(n, cols + (c,))
+    return total
+
+print([queens(n) for n in range(4, 9)])</code></pre><span class="out">예상 결과: [2, 10, 4, 40, 92]</span></li>
+        <li>파이썬의 재귀 한계를 확인합니다.<pre class="code"><code>import sys
+print(sys.getrecursionlimit())</code></pre><span class="out">예상 결과: 1000 (파이썬 기본값. Colab·Jupyter 처럼 실행 환경이 값을 바꿔 둔 곳에서는 3000 같은 다른 수가 나올 수 있습니다)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계에서 fib(20) 을 fib(25) 로 바꾸면 호출 횟수가 몇 번이 될까요? 2단계의 @lru_cache 줄을 지우면 어떻게 되나요?</p>
+      <details><summary>결과 확인</summary><p>fib(25) 는 75025 를 내고 호출은 242,785번입니다(fib(20)의 약 11배). n 이 5 늘었을 뿐인데 호출이 11배 늘어나는 것이 지수 증가입니다. 메모이제이션을 지우면 다시 단순 재귀가 되어 호출이 폭발적으로 늘어납니다. N-Queen 은 8에서 92개로 앞서 본 숫자와 같습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>재귀 = 기저 + 줄이기</b> 재귀 함수를 볼 때는 멈추는 조건이 있는지, 입력이 줄어드는지 두 가지를 먼저 확인하세요.</p><p><b>병합은 합치기가 일, 퀵은 나누기가 일</b> 병합 정렬은 합치는 단계에서, 퀵 정렬은 피벗으로 나누는 단계에서 값을 비교합니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">재귀 추적과 점화식</p>
+      <p>(1) 아래 함수에서 f(5) 의 값은? (2) T(n) = 4T(n/2) + n 이면 n^(log₂ 4) 는 얼마이고, 누가 더 큰가요?</p>
+<pre class="code"><code>def f(n):
+    if n == 0:
+        return 0
+    return n + f(n - 1)</code></pre>
+      <details><summary>힌트 1</summary><p>f(5) = 5 + f(4) = 5 + 4 + f(3) ... 기저 조건에서 0 이 돌아옵니다.</p></details>
+      <details><summary>힌트 2</summary><p>(2) log₂ 4 = 2 이므로 n²과 f(n) = n 을 비교합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) f(5) = 5+4+3+2+1+0 = <b>15</b> 입니다. 1부터 n 까지의 합입니다. (2) n^(log₂ 4) = <b>n²</b> 이고 f(n) = n 보다 훨씬 큽니다. 잎 쪽 일이 더 크므로 T(n) = <b>O(n²)</b>입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>재귀 함수에 반드시 있어야 하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="전역 변수는 필수가 아닙니다. 재귀는 인자와 반환값만으로 충분히 작성할 수 있습니다.">전역 변수</button>
+        <button class="opt" type="button" data-why="반복문은 재귀와 별개의 방법입니다. 재귀 함수에 반복문이 있어야 하는 것은 아닙니다.">반복문</button>
+        <button class="opt" type="button" data-ok>기저 조건</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>기저 조건이 있어야 재귀가 끝납니다. 없으면 스택이 넘칩니다. 기저 조건 + 더 작은 입력, 두 가지를 확인하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>T(n) = 2T(n/2) + n 으로 표현되는 알고리즘의 복잡도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="O(n)은 2T(n/2) + 1 처럼 합치는 비용이 상수일 때입니다. 여기서는 합치는 데 n이 들어 층마다 n씩 더해집니다.">O(n)</button>
+        <button class="opt" type="button" data-ok>O(n log n)</button>
+        <button class="opt" type="button" data-why="O(n²)은 T(n) = 4T(n/2) + n 처럼 하위 문제가 4개일 때입니다. 여기서는 2개로 쪼개 층 수가 log n 입니다.">O(n²)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>층이 log n 개이고 층마다 n 이므로 n log n, 병합 정렬의 점화식입니다. 외워 두세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>4-Queen 에서 2행의 모든 열이 막혔을 때 알고리즘이 하는 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>1행으로 돌아가 다른 열을 시도한다</button>
+        <button class="opt" type="button" data-why="막혔다고 판을 모두 지우고 처음부터 하는 것이 아닙니다. 백트래킹은 직전 선택 하나만 취소하고 다음 후보로 갑니다.">모든 퀸을 지우고 처음부터 다시 시작한다</button>
+        <button class="opt" type="button" data-why="규칙을 어기며 겹치게 놓으면 해가 아닙니다. 백트래킹은 불가능한 칸을 놓지 않고 되돌아가는 방식입니다.">겹치더라도 퀸을 억지로 놓는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>직전 단계로 되돌아와 다른 선택을 하는 것이 백트래킹입니다. 막다른 길에서 한 칸 뒤로.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 재귀 함수에서 g(3) 의 반환값은? (정보처리기사 유형)<br><code>def g(n): return 1 if n &lt;= 1 else g(n-1) + g(n-2)</code></p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1은 기저 조건인 g(0) 이나 g(1) 의 값입니다. g(3) 은 g(2) + g(1) = 2 + 1 이라 이보다 큽니다.">1</button>
+        <button class="opt" type="button" data-ok>3</button>
+        <button class="opt" type="button" data-why="2 는 g(3) = g(2) + g(1) 에서 g(2) = 2 라고만 계산한 값입니다. 여기에 g(1) = 1 을 더해야 합니다.">2</button>
+        <button class="opt" type="button" data-why="5 는 g(4) 의 값입니다. g(4) = g(3) + g(2) = 3 + 2 이니 한 단계 더 나간 계산입니다.">5</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>g(1)=1, g(0)=1 이므로 g(2) = g(1) + g(0) = 2, g(3) = g(2) + g(1) = 2 + 1 = 3 입니다. 기저 조건 값을 먼저 적고 아래에서 위로 채우세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span></div>
+    <p>정보처리기사는 재귀 함수가 돌려주는 값 따라가기, 분할 정복 알고리즘의 예(병합·퀵·이진 탐색), 백트래킹의 뜻과 N-Queen 을 묻습니다. 마스터 정리를 직접 계산하는 문제는 드물지만 점화식을 읽는 문제는 나올 수 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>꼬리 재귀(tail recursion)</b> 맨 마지막에 자기 자신을 부르는 재귀입니다. 스택을 아낄 수 있는 형태인데 파이썬은 이를 최적화하지 않는다는 점을 확인해 보세요.</li>
+      <li><b>마스터 정리 3가지 경우</b> 위의 기본 생각을 f(n)과의 크기 비교로 정확하게 정리한 공식입니다.</li>
+      <li><b>분기 한정(branch and bound)</b> 백트래킹에 "지금까지 찾은 최고 값"으로 가지를 더 자르는 기법을 더한 방법입니다.</li>
+      <li><b>스도쿠·순열·조합 생성</b> 백트래킹으로 풀 수 있는 대표 문제를 직접 구현해 보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>재귀와 백트래킹은 "모든 가능성의 트리"를 훑는 일입니다. 다음 레슨 6의 그래프 탐색(DFS, BFS)이 바로 그 일반형이고, 레슨 8의 minimax 도 같은 구조입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

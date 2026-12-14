@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 완전 정복 학습서</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&family=IBM+Plex+Mono:wght@600&display=swap">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--ink:#152231;--muted:#566578;--line:#d6dee8;
+--math:#1c5aa0;--python:#2c6a1e;--algo:#8a4b00;--ml:#0d6a6a;--dl:#7437a6;--llm:#a3361d;--apps:#4a55a8;--mlops:#4d5b66;--cert:#9a1f5a;--onto:#5f6b12;--robot:#0f5f86;--basic:#9c4a12;--defect:#1d6b4a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151d;--surface:#17202b;--ink:#e4ebf3;--muted:#9aa9ba;--line:#2a3644;
+--math:#6aa5ec;--python:#8fcf7a;--algo:#e3b062;--ml:#55c4bd;--dl:#c79bf0;--llm:#f09a85;--apps:#a9b2f2;--mlops:#a9bccb;--cert:#f08fc0;--onto:#c9d46a;--robot:#6cc3ea;--basic:#f0a06a;--defect:#6fd3a6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f151d;--surface:#17202b;--ink:#e4ebf3;--muted:#9aa9ba;--line:#2a3644;
+--math:#6aa5ec;--python:#8fcf7a;--algo:#e3b062;--ml:#55c4bd;--dl:#c79bf0;--llm:#f09a85;--apps:#a9b2f2;--mlops:#a9bccb;--cert:#f08fc0;--onto:#c9d46a;--robot:#6cc3ea;--basic:#f0a06a;--defect:#6fd3a6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.65;word-break:keep-all}
+main{max-width:640px;margin:0 auto;padding-block:36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:15px;margin:28px 0 4px;letter-spacing:.02em}
+p{color:var(--muted);margin:0 0 12px;font-size:15px}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 4px;font-size:14.5px}
+.path b{display:block;margin-bottom:4px}
+.path ol{margin:0;padding-left:1.2em;color:var(--muted)}
+.path p{margin:8px 0 0;font-size:14px}
+.path a{color:var(--ink);font-weight:700}
+a.card{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+a.card:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.k{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--c)}
+.t{font-size:19px;font-weight:700;margin:3px 0}
+.d{color:var(--muted);font-size:14.5px}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<h1>AI 완전 정복 학습서</h1>
+<p>입문(L1)부터 전문가(L6)까지 13권, 132레슨. 레슨마다 미션, 정답·오답 해설 퀴즈, 자격증 연결, 더 공부할 것이 들어 있습니다.</p>
+
+<div class="path"><b>추천 순서</b>
+<ol>
+<li>기초 체력: 기초 산수(수학이 두렵다면 여기부터) → 수학 → 파이썬 → 알고리즘 (L1~L3 먼저)</li>
+<li>핵심 이론: 머신러닝 → 딥러닝</li>
+<li>응용: LLM·생성형 AI, 비전·강화학습</li>
+<li>현장: MLOps·책임 AI → 자격증 실전</li>
+<li>몸을 가진 AI: 로봇 (수학·파이썬 뒤, 비전·강화학습과 함께 읽으면 좋음)</li>
+<li>지식 표현: 온톨로지 (파이썬 뒤 언제든, LLM의 RAG와 함께 읽으면 좋음)</li>
+</ol></div>
+
+<div class="path"><b>전문가 트랙: 모델 학습·결함 예측·튜닝</b>
+<ol>
+<li><a href="https://claude.ai/artifact/2i6S1pBLEPuamKghBAtM5i" target="_blank" rel="noopener">AI 활용 마스터</a> (선택): AI·LLM·에이전트 활용 전체 지도</li>
+<li><a href="ml.html">머신러닝</a>: 분류 평가, 불균형·SMOTE, 앙상블·XGBoost, 하이퍼파라미터 튜닝</li>
+<li><a href="llm.html#l7">LLM 7강 파인튜닝과 PEFT</a>: LoRA·QLoRA 이론</li>
+<li><a href="defect.html">결함 예측 실전</a>: 결함 예측 모델 제작·알고리즘 비교·튜닝·해석, LLM 직접 학습, 결합·배포</li>
+<li><a href="mlops.html">MLOps·책임 AI</a>: 배포한 모델의 감시·재학습·거버넌스</li>
+</ol>
+<p>준비물: 파이썬이 낯설면 <a href="python.html">AI 파이썬</a>부터. 기간 목표: 하루 1레슨이면 약 2~3개월.</p></div>
+
+<h2>1부 · 기초 체력</h2>
+<p>모델을 이해하고 직접 만들기 위한 바탕.</p>
+<a class="card" style="--c:var(--basic)" href="basic.html"><div class="k">00 · BASIC ARITHMETIC · 10 LESSONS</div><div class="t">AI 기초 산수</div><div class="d">자릿값·음수, 암산·검산, 분수·퍼센트, 거듭제곱·과학적 표기, 어림·부동소수점, 방정식, 기울기, 로그, 평균·표준편차, 손으로 뉴런 계산</div></a>
+<a class="card" style="--c:var(--math)" href="math.html"><div class="k">01 · MATH · 10 LESSONS</div><div class="t">AI 수학</div><div class="d">함수, 벡터·행렬, 미분·연쇄법칙, 경사하강법, 확률·베이즈, 통계·가설검정, SVD·PCA, 정보이론, 최적화</div></a>
+<a class="card" style="--c:var(--python)" href="python.html"><div class="k">02 · PYTHON · 10 LESSONS</div><div class="t">AI 파이썬</div><div class="d">문법, 컬렉션, 클래스, NumPy, Pandas, 시각화·EDA, 전처리·Pipeline, SQL, PyTorch, 성능·재현성</div></a>
+<a class="card" style="--c:var(--algo)" href="algo.html"><div class="k">03 · ALGORITHM · 10 LESSONS</div><div class="t">AI 알고리즘</div><div class="d">빅오, 자료구조, 정렬·탐색, 그래프, DP·그리디, A*·minimax·MCTS, 메타휴리스틱, 근사 최근접</div></a>
+
+<h2>2부 · 핵심 이론</h2>
+<p>자격증 필기의 중심. 가장 많이 출제되는 영역.</p>
+<a class="card" style="--c:var(--ml)" href="ml.html"><div class="k">04 · MACHINE LEARNING · 10 LESSONS</div><div class="t">머신러닝</div><div class="d">과적합·편향분산, 회귀·정규화, 분류 평가지표, SVM, 트리·앙상블, 군집·차원축소, 튜닝, 시계열, 해석가능성</div></a>
+<a class="card" style="--c:var(--dl)" href="dl.html"><div class="k">05 · DEEP LEARNING · 10 LESSONS</div><div class="t">딥러닝</div><div class="d">퍼셉트론, 역전파, 옵티마이저, 규제, CNN, RNN·LSTM, Transformer, 생성모델, 전이학습·경량화</div></a>
+
+<h2>3부 · 응용 분야</h2>
+<p>이론이 실제 제품이 되는 곳.</p>
+<a class="card" style="--c:var(--llm)" href="llm.html"><div class="k">06 · LLM · GEN AI · 10 LESSONS</div><div class="t">LLM·생성형 AI</div><div class="d">토큰화, 임베딩, 프롬프트, BERT·GPT, RAG, 파인튜닝·LoRA, 에이전트, 평가·안전, 서빙·비용</div></a>
+<a class="card" style="--c:var(--apps)" href="apps.html"><div class="k">07 · VISION · RL · 10 LESSONS</div><div class="t">비전·강화학습</div><div class="d">검출·분할, ViT·CLIP, MDP, Q-learning, DQN·PPO, 음성·추천, 자율주행 인지, sim2real, 안전 검증</div></a>
+
+<h2>4부 · 현장과 자격증</h2>
+<p>운영, 규제, 그리고 시험 준비.</p>
+<a class="card" style="--c:var(--mlops)" href="mlops.html"><div class="k">08 · MLOPS · RESPONSIBLE AI · 10 LESSONS</div><div class="t">MLOps·책임 AI</div><div class="d">생애주기, 데이터 거버넌스, 빅데이터, 클라우드, 배포, 드리프트, 공정성·프라이버시, 보안, 규제·표준</div></a>
+<a class="card" style="--c:var(--cert)" href="cert.html"><div class="k">09 · CERTIFICATION · 10 LESSONS</div><div class="t">AI 자격증</div><div class="d">자격별 인정도 평가(별점과 근거), ADsP, SQLD, 빅데이터분석기사, AICE, ADP, AWS·Azure·Google, Databricks·NVIDIA, AIGP·ISO 42001과 예상문제</div></a>
+
+<h2>5부 · 지식과 의미</h2>
+<p>데이터에 뜻을 붙여 기계가 추론하고, LLM이 근거로 쓰게 하는 기술.</p>
+<a class="card" style="--c:var(--onto)" href="ontology.html"><div class="k">10 · ONTOLOGY · KNOWLEDGE GRAPH · 10 LESSONS</div><div class="t">온톨로지</div><div class="d">트리플·RDF, RDFS, SPARQL, OWL, 추론기·기술 논리, 설계 방법론, SHACL 검증, 지식 그래프, LLM 결합·GraphRAG</div></a>
+
+<h2>6부 · 몸을 가진 AI</h2>
+<p>감지하고, 판단하고, 움직이는 AI. 피지컬 AI와 로봇.</p>
+<a class="card" style="--c:var(--robot)" href="robot.html"><div class="k">11 · ROBOTICS · PHYSICAL AI · 10 LESSONS</div><div class="t">AI 로봇</div><div class="d">센서·액추에이터, 운동학, PID 제어, SLAM, 경로 계획, ROS 2, 조작, 모방·강화학습·sim2real, VLA·휴머노이드·안전 규제</div></a>
+
+<h2>7부 · 실전 프로젝트</h2>
+<p>배운 이론을 처음부터 끝까지 직접 만들어 보는 책.</p>
+<a class="card" style="--c:var(--defect)" href="defect.html"><div class="k">12 · DEFECT PREDICTION · LLM TUNING · 12 LESSONS</div><div class="t">결함 예측 실전</div><div class="d">코드·프로세스 지표, 첫 모델, 평가 지표, 불균형, 알고리즘 비교, 튜닝, 해석, LLM 데이터 준비, LoRA·QLoRA, 텍스트 결합, 배포·캡스톤</div></a>
+
+<footer>학습용 요약 자료입니다. 작성일 2026-11-24. 사실 값은 2026년 11월 공식 자료로 확인했습니다. 자격증 시험 범위와 일정은 바뀔 수 있으니 공식 안내를 확인하세요. 진도는 책마다 이 기기 브라우저에 저장됩니다.</footer>
+</main>
+</body>
+</html>

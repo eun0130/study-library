@@ -1,0 +1,2114 @@
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html" aria-label="학습서 목록">←</a>
+    <span class="name">머신러닝 완전 정복</span>
+    <span class="prog"><span class="bar"><i id="prog-bar"></i></span><span id="prog-n">0/11</span></span>
+    <button class="btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  </div>
+  <nav id="toc" hidden>
+    <div class="wrap">
+      <ol>
+        <li><a href="#l1"><span class="lvd">L1</span>머신러닝 개요</a></li>
+        <li><a href="#l2"><span class="lvd">L1</span>과적합과 편향-분산</a></li>
+        <li><a href="#l3"><span class="lvd">L2</span>선형 회귀와 정규화</a></li>
+        <li><a href="#l4"><span class="lvd">L2</span>로지스틱 회귀와 분류 평가</a></li>
+        <li><a href="#l5"><span class="lvd">L3</span>kNN · 나이브 베이즈 · SVM</a></li>
+        <li><a href="#l6"><span class="lvd">L3</span>결정 트리와 앙상블</a></li>
+        <li><a href="#l7"><span class="lvd">L4</span>비지도 학습</a></li>
+        <li><a href="#l8"><span class="lvd">L4</span>특성 공학 · 불균형 · 튜닝</a></li>
+        <li><a href="#l9"><span class="lvd">L5</span>시계열 · 추천 · 이상 탐지</a></li>
+        <li><a href="#l10"><span class="lvd">L6</span>해석가능성과 실험 설계</a></li>
+        <li><a href="#glossary"><span class="lvd">+</span>용어집 · 한 장 요약</a></li>
+      </ol>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero" id="top">
+  <div class="eyebrow">Machine Learning · 자격증 필기 핵심 영역</div>
+  <h1>머신러닝 완전 정복</h1>
+  <p class="lede">데이터에서 규칙을 스스로 찾아내는 머신러닝을 기초부터 전문가 수준까지 10개 레슨으로 올라갑니다. 회귀, 분류, 앙상블, 군집, 평가 지표, 해석가능성을 다룹니다. ADsP, ADP, 빅데이터분석기사, AICE 필기에 자주 나오는 정의, 비교표, 공식, 계산 문제를 빠짐없이 담았습니다.</p>
+  <div class="how">
+    <div><b>공부 방법</b> 레슨 하나 = 약 15분. 왜 필요한지 → 비유 → 핵심 개념 → 깊이 보기 → 미션 → 퀴즈 순서입니다.</div>
+    <div><b>미션</b> 정답을 바로 열지 말고 힌트 1, 힌트 2 순서로 열어 보세요. 계산 문제는 종이에 직접 풀어 봅니다.</div>
+    <div><b>진도</b> 레슨 끝의 "완료 표시"를 누르면 이 기기 브라우저에 저장됩니다.</div>
+    <div><b>실습</b> 코드는 브라우저의 Google Colab 이나 내 PC 파이썬에서 그대로 실행합니다. 필요한 설치: pip install numpy scikit-learn</div>
+  </div>
+  <p class="lede"><b>이 책을 읽기 전에</b> 확률과 행렬이 낯설면 <a href="math.html">math.html</a>, 코드를 직접 돌려 보려면 <a href="python.html">python.html</a>을 먼저 보세요. <b>읽은 뒤에</b> <a href="dl.html">dl.html</a>(딥러닝)과 <a href="mlops.html">mlops.html</a>(운영)로 이어집니다.</p>
+  <div class="ladder" aria-hidden="true"><span class="lv1">L1</span><span class="lv2">L2</span><span class="lv3">L3</span><span class="lv4">L4</span><span class="lv5">L5</span><span class="lv6">L6</span></div>
+  <div class="ladder-cap"><span>입문</span><span>기초</span><span>중급</span><span>실무</span><span>심화</span><span>전문가</span></div>
+</section>
+
+
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>머신러닝 개요</h2>
+  <p class="hook">1959년 IBM의 아서 새뮤얼은 체커 두는 프로그램을 연구하며 논문 제목에 "머신러닝"이라는 말을 올렸습니다. 규칙을 일일이 가르치지 않았는데 어떻게 실력이 늘었을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>스팸 메일을 걸러내는 규칙을 사람이 직접 쓴다고 해 봅시다. "무료"가 들어가면 스팸, "회의"가 들어가면 정상... 규칙은 끝없이 늘어나고 스팸 제작자는 금방 피해 갑니다. 그래서 <b>예시를 많이 보여 주고 규칙은 컴퓨터가 찾게 하는</b> 방식이 필요해졌습니다. 이것이 머신러닝(Machine Learning, 기계학습)입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>아이에게 "고양이"를 가르칠 때 귀의 길이나 수염의 규칙을 설명하지 않고 고양이 사진을 여러 장 보여 줍니다. 아이는 스스로 고양이다움을 익힙니다. 머신러닝도 설명서 대신 <b>예시</b>로 배웁니다. 다만 아이와 달리 모델은 예시에 없던 상황에서 쉽게 틀립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">머신러닝</span>은 규칙을 하나하나 프로그래밍하지 않고 <b>데이터로부터 패턴(규칙)을 학습</b>해 예측하고 판단하는 기술입니다. 셋의 포함 관계는 인공지능(AI, 사람처럼 판단하는 기술) ⊃ 머신러닝(ML) ⊃ 딥러닝(DL, 여러 층의 신경망으로 배우는 기술)입니다.</li>
+      <li><span class="term">학습 방식</span>은 정답(라벨)이 있는지, 보상이 있는지로 나뉩니다. 지도, 비지도, 준지도, 자기지도, 강화 학습이 있습니다.</li>
+      <li><span class="term">파라미터 vs 하이퍼파라미터</span>. 파라미터는 학습으로 <b>모델이 찾는 값</b>(회귀 계수, 가중치: 입력이 결과에 미치는 영향의 크기), 하이퍼파라미터는 학습 전에 <b>사람이 정하는 값</b>(k, 학습률, 트리 깊이)입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 과일 가게에서 사과와 배를 구분하는 법을 아이에게 가르칩니다. "둥글고 빨가면 사과"라고 규칙을 말해 주는 대신, 사과와 배 사진 20장을 보여 주고 이름을 알려 줍니다.</p><p>그 뒤 새 과일을 보여 주면 아이는 "이건 사과 사진들과 더 닮았네"라고 답합니다. 사진이 <b>특성</b>(색, 모양)이고 이름이 <b>라벨</b>입니다. 사진을 많이 볼수록 정확해지는 과정이 <b>학습</b>, 새 과일을 맞히는 일이 <b>예측</b>입니다. 이것이 곧 <b>지도학습</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1950 · 앨런 튜링</b>논문 「Computing Machinery and Intelligence」에서 "기계가 생각할 수 있는가"를 물었습니다. <em>그런데</em> 기계를 어떻게 똑똑하게 만드는지는 열려 있었습니다.</li>
+      <li><b>1957 · 프랭크 로젠블랫의 퍼셉트론</b>데이터로 가중치를 조정해 분류하는 학습 기계(퍼셉트론)를 만들었습니다. <em>그런데</em> 1969년 민스키와 페퍼트가 한 층짜리는 XOR(둘 중 하나만 참일 때 참이 되는 논리) 같은 문제를 못 푼다고 지적했습니다.</li>
+      <li><b>1959 · 아서 새뮤얼의 체커 프로그램</b>스스로 대국하며 평가 방식을 고쳐 나가는 프로그램을 발표했습니다. <em>그런데</em> 몇몇 사례를 넘어 "새 데이터에서도 잘 맞는가"를 따지는 통계(데이터로 규칙을 찾는 수학)의 틀이 필요했습니다.</li>
+      <li><b>1990년대 이후 · 통계적 학습</b>SVM, 앙상블(여러 모델을 합치는 방법) 같은 방법과 평가 이론이 자리 잡았습니다. 데이터도 쌓이면서 머신러닝이 실제 업무로 퍼졌습니다. <em>그런데</em> 학습 데이터에만 잘 맞는 모델이 문제였습니다. 다음 레슨 과적합으로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">규칙 기반 vs 머신러닝</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>입력 → 출력</th></tr>
+      <tr><td class="id">규칙 기반</td><td>데이터 + <b>규칙</b> → 답. 규칙은 사람이 씀</td></tr>
+      <tr><td class="id">머신러닝</td><td>데이터 + <b>답</b> → 규칙(모델). 규칙은 학습으로 얻음</td></tr>
+    </table></div>
+    <div class="formula">AI ⊃ ML ⊃ DL<small>AI는 지능적 행동 전반, ML은 데이터로 학습하는 AI, DL은 여러 층의 신경망을 쓰는 ML</small></div>
+    <div class="note"><b>용어 정리</b> 특성(feature, 독립변수, 입력)은 모델이 보는 열이고, 라벨(label, 타깃, 종속변수, 정답)은 맞히려는 값입니다. 한 행은 샘플(sample, 관측치)입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">학습 방식 5가지</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>특징과 예</th></tr>
+      <tr><td class="id">지도학습</td><td>입력과 정답 쌍으로 배움. 회귀, 분류. 예: 집값 예측, 스팸 분류</td></tr>
+      <tr><td class="id">비지도학습</td><td>정답 없이 구조를 찾음. 군집(비슷한 것끼리 묶기), 차원 축소(특성 수 줄이기), 연관 규칙. 예: 고객 세분화</td></tr>
+      <tr><td class="id">준지도학습</td><td>정답 있는 데이터 조금 + 정답 없는 데이터 많이. 정답 달기가 비쌀 때</td></tr>
+      <tr><td class="id">자기지도학습</td><td>데이터에서 정답을 직접 만들어 배움(문장의 빈칸 맞히기). 대형 언어 모델의 사전학습(본격 학습 전의 기초 학습)에 씀</td></tr>
+      <tr><td class="id">강화학습</td><td>에이전트(행동하는 프로그램)가 행동하고 보상을 받으며, 보상 합계를 최대로 만듦. 예: 게임, 로봇</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>지도학습 종류</th><th>출력</th></tr>
+      <tr><td class="id">회귀(regression)</td><td>연속적인 숫자. 예: 집값 3억 2천만 원, 기온 21.5도</td></tr>
+      <tr><td class="id">분류(classification)</td><td>범주(클래스). 예: 스팸/정상, 고양이/개/새</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>로지스틱 회귀는 이름에 "회귀"가 있지만 <b>분류</b> 알고리즘입니다(확률을 회귀로 구한 뒤 임계값, 즉 가르는 기준선으로 나눕니다). 반대로 "군집"은 정답이 없으므로 분류가 아니라 비지도입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">학습 흐름과 데이터 용어</div>
+    <div class="chips"><span class="chip">1 수집</span><span class="chip">2 전처리</span><span class="chip">3 학습</span><span class="chip">4 평가</span><span class="chip">5 배포·모니터링</span></div>
+    <ul class="plain">
+      <li><b>수집</b> 풀 문제를 정하고 데이터를 모읍니다. 어떤 값을 맞힐지부터 정합니다.</li>
+      <li><b>전처리</b> 결측치(빠진 값) 처리, 이상치(유난히 튀는 값) 처리, 인코딩(글자를 숫자로 바꾸기), 스케일링(값의 크기 맞추기). 실무에서는 흔히 가장 많은 시간이 드는 단계입니다(정확한 비율은 조사마다 다릅니다).</li>
+      <li><b>학습</b> 손실(loss, 오차를 숫자로 나타낸 값)을 줄이도록 파라미터를 조정합니다.</li>
+      <li><b>평가</b> 학습에 쓰지 않은 데이터로 성능을 잽니다(다음 레슨).</li>
+      <li><b>배포</b> 완성한 모델을 서비스에 올리고, 성능이 떨어지지 않는지 계속 지켜봅니다(<a href="mlops.html#l7">mlops.html#l7</a>).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>파라미터와 하이퍼파라미터를 헷갈리기 쉽습니다. 선형 회귀의 기울기 계수와 신경망의 가중치는 <b>파라미터</b>, k-NN의 k와 랜덤 포레스트의 트리 개수는 <b>하이퍼파라미터</b>입니다. "누가 정하나?"로 구분하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>체커를 스스로 배운 프로그램</b>아서 새뮤얼은 IBM에서 체커 프로그램을 만들었습니다. 이 프로그램은 자기 자신과 대국하며 수의 가치를 평가하는 방식을 스스로 고쳐 나갔고, 1959년 논문에 실렸습니다. 사람이 모든 규칙을 쓰지 않아도 경험으로 실력이 는다는 점 때문에 머신러닝의 출발점으로 자주 언급됩니다.<small class="src">출처: A. L. Samuel, "Some Studies in Machine Learning Using the Game of Checkers", IBM Journal of Research and Development, 1959</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">붓꽃 데이터로 분류기 첫 학습</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>붓꽃(iris) 데이터를 불러오고 모양을 봅니다. 150송이, 특성 4개입니다.
+<pre class="code"><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+X, y = load_iris(return_X_y=True)
+print(X.shape, y.shape)</code></pre><span class="out">예상 결과: (150, 4) (150,)</span></li>
+        <li>학습용 70%와 시험용 30%로 나눕니다.
+<pre class="code"><code>Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, random_state=0)</code></pre></li>
+        <li>k-NN 분류기(이웃 3개)를 학습하고 시험 점수를 봅니다.
+<pre class="code"><code>from sklearn.neighbors import KNeighborsClassifier
+m = KNeighborsClassifier(n_neighbors=3)
+m.fit(Xtr, ytr)
+print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 0.978</span></li>
+        <li>하이퍼파라미터 k만 바꿔 점수를 비교합니다.
+<pre class="code"><code>for k in (1, 15, 100):
+    mk = KNeighborsClassifier(n_neighbors=k)
+    mk.fit(Xtr, ytr)
+    print(k, round(mk.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 1 0.978 / 15 0.978 / 100 0.6 (한 줄씩 출력)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> k = 100 은 학습 표본(105개)과 비슷합니다. 점수가 왜 급락했는지 생각해 보세요. random_state 를 1 로 바꾸면 점수가 조금 달라집니다.</p>
+      <details><summary>결과 확인</summary><p>k 가 너무 크면 거의 모든 점이 가장 많은 클래스(분류 결과의 종류)로 분류되어 과소적합(너무 단순해서 못 맞힘)이 됩니다. k 는 사람이 정하는 하이퍼파라미터입니다. 또 나누는 방식에 따라 점수가 흔들린다는 것도 확인할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>지도 · 비지도 · 강화</b> 정답을 주면 지도, 정답이 없으면 비지도, 점수(보상)만 주면 강화입니다.</p><p><b>마트료시카</b> AI 인형 안에 ML 인형, 그 안에 DL 인형이 들어 있습니다(AI ⊃ ML ⊃ DL).</p><p><b>하이퍼는 사람이</b> 학습 전에 사람이 위에서 정하면 하이퍼파라미터, 학습하며 모델이 구하면 파라미터입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">문제 유형 분류하기</p>
+      <p>다음 네 가지가 지도 회귀, 지도 분류, 비지도, 강화 중 무엇인지 각각 답하세요. (가) 내일 최고기온 예측 (나) 신용카드 거래의 사기 여부 판별 (다) 라벨 없는 고객 구매 기록을 비슷한 그룹으로 묶기 (라) 로봇이 걸음마를 시도하며 넘어지지 않으면 점수를 받는 학습</p>
+      <details><summary>힌트 1</summary><p>출력이 숫자인지, 범주인지 먼저 보세요. 정답 라벨이 없다는 말이 있는 것은?</p></details>
+      <details><summary>힌트 2</summary><p>"점수(보상)를 받는다"는 표현은 어느 학습의 핵심 단어일까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 지도 <b>회귀</b>(연속 숫자 출력). (나) 지도 <b>분류</b>(사기/정상 두 범주). (다) <b>비지도</b>(군집, 정답 없음). (라) <b>강화학습</b>(행동과 보상). 이 네 가지만 구분해도 필기시험의 첫 유형은 대부분 풀립니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>입력 데이터와 정답(라벨) 쌍으로 모델을 학습시키는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="비지도학습은 정답 라벨 없이 데이터의 구조(군집 등)만 찾습니다. 정답 쌍이 주어지는 방식이 아닙니다.">비지도학습</button>
+        <button class="opt" type="button" data-ok>지도학습</button>
+        <button class="opt" type="button" data-why="강화학습은 정답 대신 행동에 대한 보상을 받아 학습합니다. 입력과 정답 쌍을 쓰는 방식이 아닙니다.">강화학습</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 선생님(정답)이 감독한다고 해서 지도(supervised)입니다. 정답 유무 하나로 지도와 비지도를 가릅니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>다음 중 회귀 문제에 해당하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>아파트의 면적과 위치로 매매가격 예측</button>
+        <button class="opt" type="button" data-why="양성/음성처럼 범주를 맞히는 문제는 분류입니다. 출력이 연속 숫자가 아닙니다.">종양 사진이 양성인지 음성인지 판별</button>
+        <button class="opt" type="button" data-why="비슷한 고객끼리 묶는 일은 정답 없는 군집(비지도)이며 숫자를 예측하는 회귀가 아닙니다.">고객을 구매 패턴이 비슷한 그룹으로 묶기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 회귀는 연속된 숫자(가격, 온도, 매출)를 맞히는 문제입니다. 출력이 범주면 분류, 정답이 없으면 비지도입니다. 기억 한 줄: 숫자면 회귀, 이름표면 분류.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>다음 중 하이퍼파라미터에 해당하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="회귀 계수는 학습 과정에서 데이터로부터 모델이 찾아내는 파라미터입니다. 사람이 미리 정하는 값이 아닙니다.">선형 회귀의 기울기 계수</button>
+        <button class="opt" type="button" data-why="신경망의 가중치도 학습으로 갱신되는 파라미터입니다. 하이퍼파라미터는 학습 시작 전에 사람이 정하는 값입니다.">신경망의 가중치</button>
+        <button class="opt" type="button" data-ok>k-NN에서 이웃의 수 k</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. k는 학습 전에 사람이 정하고 튜닝하는 값입니다. 기억법: 학습으로 변하면 파라미터, 사람이 고르면 하이퍼파라미터.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 머신러닝 학습 방식에 대한 설명 중 옳지 않은 것은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 준지도학습은 라벨이 있는 소량 데이터와 라벨 없는 대량 데이터를 함께 사용합니다.">준지도학습은 소량의 라벨 데이터와 다량의 비라벨 데이터를 함께 사용한다</button>
+        <button class="opt" type="button" data-ok>비지도학습은 정답 라벨과 입력의 대응 관계를 학습하여 새 입력의 정답을 예측한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 강화학습은 에이전트가 환경과 상호작용하며 받는 보상의 누적을 최대화하도록 학습합니다.">강화학습은 보상을 최대화하는 행동 정책을 학습한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 자기지도학습은 데이터 일부를 가리고 맞히는 식으로 데이터 자체에서 정답을 만들어 냅니다.">자기지도학습은 데이터 자체에서 학습용 정답을 만들어 낸다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 입력-정답 대응을 학습하는 것은 지도학습입니다. 비지도는 정답 없이 구조를 찾습니다. 시험에서는 학습 방식 이름과 정의를 바꿔치기하는 보기가 단골입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">AWS AI Practitioner</span></div>
+    <p>학습 방식 분류, 회귀와 분류의 구분, AI·ML·DL 포함 관계, 파라미터와 하이퍼파라미터의 구분이 뜻을 묻는 문제로 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>No Free Lunch 정리</b> 모든 문제에서 가장 좋은 알고리즘은 없다는 원리입니다. 그래서 알고리즘을 여러 개 비교해 봐야 합니다.</li>
+      <li><b>머신러닝을 쓰지 않아도 되는 경우</b> 규칙 몇 줄로 풀리거나, 데이터가 거의 없거나, 틀렸을 때 이유를 반드시 설명해야 하는 문제는 규칙이나 단순한 통계가 더 낫습니다. 실무에서는 "평균으로 찍기" 같은 기준선(baseline)을 먼저 만들고, 모델이 그것을 이기는지부터 봅니다.</li>
+      <li><b>손실 함수</b> 학습의 목표를 숫자로 정한 것입니다. 회귀는 MSE(오차를 제곱해 평균한 값), 분류는 교차 엔트로피(확률이 정답과 얼마나 다른지 재는 값)를 많이 씁니다.</li>
+      <li><b>온라인 학습 vs 배치 학습</b> 데이터가 들어올 때마다 모델을 고치느냐, 모아 두었다가 한 번에 학습하느냐의 차이입니다.</li>
+      <li><b>인스턴스 기반 vs 모델 기반</b> 사례를 기억해 두고 비교하는 방식(k-NN)과 사례에서 규칙을 뽑아내는 방식(회귀)의 구분입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>배우는 방식을 알았으니, 다음 레슨 <a href="#l2">과적합과 편향-분산</a>에서 "잘 배웠는지"를 어떻게 믿을 수 있게 재는지 봅니다. 필요한 수학은 <a href="math.html#l6">math.html#l6</a>(확률)입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>과적합과 편향-분산</h2>
+  <p class="hook">학습 점수 100점, 시험 점수 40점. 시험이 어려웠던 걸까요, 문제를 통째로 외운 걸까요? 모델도 똑같이 속입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>학습 데이터에서 정확도 99%인 모델이 실제 서비스에서는 70%라면 쓸모가 없습니다. 모델은 <b>처음 보는 데이터</b>에서 잘해야 합니다. 이것을 일반화(generalization) 성능이라 합니다. 일반화를 믿을 수 있게 재고, 무너지는 원인을 진단하는 방법이 이 레슨입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>기출문제 답만 통째로 외운 학생은 기출에서 100점을 맞지만 새 문제에서 무너집니다(과적합). 아예 공부를 안 한 학생은 기출도 새 문제도 못 풉니다(과소적합). 좋은 학생은 원리를 이해합니다. 단, 모델은 "원리"를 이해하는 게 아니라 통계적 패턴을 잡는다는 점이 다릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">과적합(overfitting)</span>은 학습 데이터의 잡음(우연히 섞인 쓸모없는 값)까지 외워 <b>학습 오차는 낮고 검증·시험 오차는 높은</b> 상태입니다. <span class="term">과소적합(underfitting)</span>은 모델이 너무 단순해 <b>둘 다 높은</b> 상태입니다.</li>
+      <li><span class="term">데이터 분할</span>. 학습(train)은 모델을 가르치고, 검증(validation)은 하이퍼파라미터·모델을 고르고, 시험(test)은 <b>마지막에 한 번만</b> 최종 성능을 잽니다.</li>
+      <li><span class="term">편향-분산 절충(bias-variance tradeoff)</span>. 모델이 복잡해질수록 편향(예측이 한쪽으로 치우친 정도)은 줄고 분산(데이터가 바뀔 때 예측이 흔들리는 정도)은 늘어서, 전체 오차는 U자 모양이 됩니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 시험 전날 기출문제 20개의 답만 통째로 외운 학생이 있습니다. 같은 기출을 풀면 100점인데, 처음 보는 문제가 나오면 50점입니다. 원리를 이해한 학생은 기출 90점, 새 문제 85점입니다.</p><p>비교해 보면 외운 학생은 <b>학습 100, 시험 50</b>으로 격차가 큽니다. 기출에 지나치게 맞춘 상태이므로 이것이 곧 <b>과적합</b>이고, 격차를 보면 알아챌 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1974 · 스톤의 교차검증</b>교차검증(데이터를 나눠 돌려 가며 검증하는 방법)을 정리했습니다(Stone, 1974). <em>그런데</em> 매번 학습을 다시 해야 해서 계산이 많이 듭니다.</li>
+      <li><b>1979 · 브래들리 에프론의 부트스트랩</b>복원추출(뽑은 것을 도로 넣고 다시 뽑는 방식)로 만든 표본으로, 구한 값이 얼마나 흔들리는지 재는 방법을 내놨습니다. <em>그런데</em> 어느 방법이 더 믿을 만한지 기준이 없었습니다.</li>
+      <li><b>1995 · 로니 코하비의 비교 연구</b>교차검증과 부트스트랩을 비교한 뒤, k-겹 교차검증(데이터를 k조각으로 나누는 방식), 특히 10-겹을 기본으로 쓰라고 권했습니다. <em>그런데</em> 검증 방법이 좋아도 시험 데이터의 정보가 학습에 새어 들어가면 소용이 없습니다.</li>
+      <li><b>2012 · 카우프만 등의 데이터 누수 정리</b>「Leakage in data mining」에서 누수(시험 정보가 학습에 새는 일)가 평가를 망치는 경로를 차근차근 정리했습니다. <em>그런데</em> 과적합 자체를 줄이는 장치가 필요합니다. 다음 레슨 정규화로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">세 세트의 역할과 교차검증</div>
+    <div class="tbl"><table>
+      <tr><th>세트</th><th>용도</th></tr>
+      <tr><td class="id">학습</td><td>파라미터(가중치) 학습</td></tr>
+      <tr><td class="id">검증</td><td>하이퍼파라미터 조정, 모델 선택, 조기 종료(학습을 일찍 멈출 때) 판단</td></tr>
+      <tr><td class="id">시험</td><td>최종 성능을 알림. 선택 과정에는 쓰지 않음</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>검증 방법</th><th>특징</th></tr>
+      <tr><td class="id">홀드아웃</td><td>한 번만 나눔(예 7:3). 빠르지만 어떻게 나뉘느냐에 따라 결과가 흔들림</td></tr>
+      <tr><td class="id">k-겹 교차검증</td><td>데이터를 k조각으로 나눠 한 조각씩 검증, 나머지로 학습. k번의 점수 평균</td></tr>
+      <tr><td class="id">LOOCV</td><td>k = n. 샘플 하나만 빼고 학습하기를 n번 반복. 데이터를 거의 다 학습에 써서 편향이 작지만, 계산이 오래 걸리고 점수가 흔들리기 쉬움(분산이 큼)</td></tr>
+      <tr><td class="id">부트스트랩</td><td>복원추출로 표본을 만들고, 안 뽑힌 것(OOB)으로 평가</td></tr>
+      <tr><td class="id">그룹 k-겹</td><td>같은 사람·같은 설비의 행을 한 조각에만 넣음. 한 사람의 기록이 여러 줄일 때 필수(GroupKFold)</td></tr>
+      <tr><td class="id">시계열 분할</td><td>섞지 않고 과거로 학습, 미래로 검증(TimeSeriesSplit). <a href="#l9">레슨 9</a></td></tr>
+    </table></div>
+    <div class="note"><b>어떤 분할을 쓸까</b> 질문은 하나입니다. "운영에서 모델이 만날 데이터는 학습 데이터와 어떤 관계인가?" 새 환자를 만나면 환자 단위로(그룹), 내일을 맞히면 시간 순서로, 그 밖에는 층화 k-겹으로 나눕니다. 무작위 k-겹은 행들이 서로 독립일 때만 믿을 수 있습니다.</div>
+    <div class="note"><b>층화 k-겹</b> 분류에서 각 조각의 클래스(정답 종류) 비율을 전체와 같게 맞춥니다. 클래스 수가 한쪽으로 쏠린 불균형 데이터에서 꼭 필요합니다.</div>
+    <details class="proc"><summary><span class="pid">손계산</span><span class="pn">5-겹 교차검증 150개 표본</span></summary>
+      <div class="pbody"><p>n = 150, k = 5이면 한 조각은 150 ÷ 5 = <b>30개</b>. 매 회 검증 30개, 학습 120개이고 모델은 5번 학습합니다. 점수가 0.80, 0.84, 0.78, 0.82, 0.86이면 평균은 (0.80 + 0.84 + 0.78 + 0.82 + 0.86) ÷ 5 = <b>0.82</b>. LOOCV라면 학습 149개로 150번 학습합니다.</p></div>
+    </details>
+    <div class="formula">부트스트랩: 한 번도 뽑히지 않을 확률 = (1 − 1/n)ⁿ → 1/e ≈ 0.368<small>n이 크면 표본의 약 63.2%가 뽑히고 약 36.8%는 OOB(Out-Of-Bag)로 남음</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">과적합 진단과 편향-분산</div>
+    <div class="tbl"><table>
+      <tr><th>학습 / 검증 오차</th><th>진단</th></tr>
+      <tr><td class="id">낮음 / 높음 (격차 큼)</td><td>과적합. 고분산</td></tr>
+      <tr><td class="id">높음 / 높음 (둘 다 높고 비슷)</td><td>과소적합. 고편향</td></tr>
+      <tr><td class="id">낮음 / 낮음 (격차 작음)</td><td>적절</td></tr>
+    </table></div>
+    <div class="formula">기대 오차 = 편향² + 분산 + 잡음(줄일 수 없는 오차)<small>편향: 모델이 평균적으로 얼마나 빗나가는가. 분산: 학습 데이터가 바뀔 때 예측이 얼마나 흔들리는가</small></div>
+    <ul class="plain">
+      <li><b>학습 곡선</b>은 학습 데이터 양을 늘리며 오차를 그린 곡선입니다. 학습 오차와 검증 오차의 격차가 크면 데이터를 더 모으는 것이 도움이 되고, 둘 다 높게 붙어 있으면 모델을 키워야 합니다.</li>
+      <li><b>과적합 대처</b>는 이렇습니다. 데이터를 더 모으거나 증강(기존 데이터를 변형해 늘리기)합니다. 모델을 단순하게 만들고 정규화(L1·L2, 계수에 벌점을 주는 방법)를 씁니다. 드롭아웃(학습 중 일부 뉴런을 끄기), 조기 종료, 특성 수 줄이기, 앙상블(배깅), 가지치기(트리의 가지 자르기)도 있고, 교차검증으로 점검합니다.</li>
+      <li><b>과소적합 대처</b>는 더 복잡한 모델을 쓰고, 특성을 더하고, 정규화를 약하게 하고, 더 오래 학습하는 것입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>단순한 모델 = 고편향·저분산, 복잡한 모델 = 저편향·고분산입니다. "복잡하면 편향도 높다"는 틀린 말입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">데이터 누수(data leakage)</div>
+    <p>시험 때 알 수 없는 정보가 학습에 새어 들어가는 것입니다. 오프라인 점수는 높은데 운영에서 무너지는 대표 원인입니다.</p>
+    <ul class="plain">
+      <li><b>전처리 누수</b>: 전체 데이터로 평균·표준편차를 구해 스케일링(값의 크기 맞추기)한 뒤 나누는 경우입니다. 반드시 학습 세트로만 fit(평균 등을 계산)하고, 검증·시험에는 transform(그 값으로 변환)만 합니다.</li>
+      <li><b>타깃 누수</b>: 정답을 간접적으로 담은 특성을 쓰는 경우입니다(예: 대출 연체 예측에 "연체 후 독촉 횟수").</li>
+      <li><b>중복·시간 누수</b>: 같은 사람의 데이터가 학습·시험에 섞이는 경우입니다. 시계열(시간 순서 데이터)을 무작위로 섞어서, 미래 데이터로 과거를 맞히게 되는 경우도 있습니다.</li>
+      <li><b>선택 누수</b>: 전체 데이터에서 정답과 상관이 높은 특성을 먼저 고른 뒤 교차검증하는 경우입니다. 특성 선택, 결측치 채우기, 오버샘플링도 모두 "학습"이므로 조각마다 학습 쪽에서만 다시 해야 합니다. scikit-learn 에서는 전처리와 모델을 Pipeline 으로 묶어 통째로 cross_val_score 에 넣으면 자동으로 지켜집니다(<a href="python.html#l7">python.html#l7</a>).</li>
+    </ul>
+    <div class="note"><b>누수를 의심할 신호</b> 점수가 믿기 어려울 만큼 높다, 특성 하나가 중요도를 독차지한다, 오프라인 점수와 운영 성적이 크게 다르다. 이럴 때는 "이 값을 예측하는 시점에 정말 알 수 있었나?"를 특성마다 물어봅니다. 시간이 얽힌 누수는 <a href="dataeng.html#l9">dataeng.html#l9</a>에서 자세히 다룹니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>시험 세트로 여러 모델을 비교해 최고를 고르면 시험 세트가 사실상 검증 세트가 되어 성능이 실제보다 좋게 부풀려집니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>구글 독감 트렌드의 오차</b>구글은 검색어로 독감 유행을 알아맞히는 서비스를 운영했습니다. 2014년 레이저 등은 이 서비스가 미국 CDC 자료보다 여러 시즌 연속 높게 나왔다고 분석했습니다. 원인으로는 우연히 독감과 함께 움직인 검색어에 과적합한 점 등을 꼽았습니다. 아무리 큰 데이터라도 검증 없이 믿으면 안 된다는 교훈입니다.<small class="src">출처: D. Lazer 외, "The Parable of Google Flu: Traps in Big Data Analysis", Science, 2014</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">깊은 트리와 얕은 트리의 학습·시험 점수 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>유방암 데이터를 학습 70%, 시험 30%로 나눕니다.
+<pre class="code"><code>from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+X, y = load_breast_cancer(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, random_state=0)</code></pre></li>
+        <li>깊이 제한 없는 트리와 깊이 3인 트리의 두 점수를 비교합니다.
+<pre class="code"><code>from sklearn.tree import DecisionTreeClassifier
+for d in (None, 3):
+    t = DecisionTreeClassifier(max_depth=d, random_state=0)
+    t.fit(Xtr, ytr)
+    print(d, round(t.score(Xtr, ytr), 3),
+          round(t.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: None 1.0 0.912 / 3 0.967 0.947 (한 줄씩 출력)</span></li>
+        <li>5-겹 교차검증으로 깊이 3 트리의 점수를 5번 재고 평균을 냅니다.
+<pre class="code"><code>from sklearn.model_selection import cross_val_score
+t = DecisionTreeClassifier(max_depth=3, random_state=0)
+cv = cross_val_score(t, X, y, cv=5)
+print(cv.round(3), round(cv.mean(), 3))</code></pre><span class="out">예상 결과: [0.912 0.895 0.939 0.947 0.894] 0.917</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> max_depth 를 1, 2, 5, 10 으로 바꿔 학습 점수와 시험 점수의 격차가 어떻게 변하는지 표로 적어 보세요.</p>
+      <details><summary>결과 확인</summary><p>깊이 제한이 없으면 학습 점수가 1.0 이지만 시험 점수는 약 0.91 로 격차가 큽니다. 깊이 3 은 학습 약 0.97, 시험 약 0.95 로 격차가 줄어듭니다. 깊이가 너무 낮으면 둘 다 낮아지는 과소적합이 나타납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>외우면 과적합</b> 학습 높고 검증 낮다는 격차를 보면 "외웠다"고 읽습니다. 둘 다 낮으면 "안 배웠다"(과소적합)입니다.</p><p><b>과녁 그림</b> 편향은 화살이 과녁 중심에서 한쪽으로 치우쳐 맞는 것이고, 분산은 화살이 여기저기 흩어져 맞는 것입니다.</p><p><b>(k−1)/k</b> k-겹이면 학습에 쓰이는 비율은 (k−1)/k입니다. 5-겹이면 80%입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 누수는 몇 번째 줄?</p>
+      <p>한 팀이 "시험 정확도 97%!"라고 자랑합니다. 코드 네 줄 중 데이터 누수의 범인 한 줄을 찾으세요. 그 줄을 어떻게 고쳐야 하는지도 답하세요. 또 200개 표본을 10-겹 교차검증할 때 한 번 학습에 쓰이는 표본 수도 답하세요.</p>
+      <pre class="code"><code>1: X_s = scaler.fit_transform(X)
+2: X_tr, X_te, y_tr, y_te = split(X_s, y)
+3: model.fit(X_tr, y_tr)
+4: print(model.score(X_te, y_te))</code></pre>
+      <details><summary>힌트 1</summary><p>시험 세트의 정보가 학습 전에 어디로 새어 들어갔는지, 분할은 몇 번째 줄에서 일어나는지 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>스케일러의 평균과 표준편차는 어떤 데이터로 계산해야 할까요? 10-겹은 검증 조각 1개, 나머지 9개가 학습입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 <b>1번 줄</b>입니다. 데이터를 나누기 전에 전체 데이터로 평균·표준편차를 구해서, 시험 세트의 정보가 학습에 스며듭니다. 고치는 방법은 먼저 split 으로 나눈 뒤 학습 세트로만 fit하고 시험 세트에는 transform만 하는 것입니다(Pipeline 사용). 표본 수는 한 조각 = 200 ÷ 10 = 20, 학습 = 200 − 20 = <b>180개</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>시험(test) 세트는 언제 사용해야 하는가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="학습 중에 시험 세트를 쓰면 모델이 그 데이터를 간접적으로 보게 되어 성능이 부풀려집니다. 학습에는 학습 세트만 씁니다.">매 에포크(학습 한 바퀴)마다 반복해서 성능 확인</button>
+        <button class="opt" type="button" data-why="하이퍼파라미터 조정은 검증 세트의 역할입니다. 시험 세트로 조정하면 시험 세트가 검증 세트처럼 쓰이게 됩니다.">하이퍼파라미터를 바꿀 때마다</button>
+        <button class="opt" type="button" data-ok>모델과 설정을 모두 정한 뒤 최종 성능을 한 번 보고할 때</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 시험 세트는 금고에 넣어 두었다가 마지막에 한 번만 엽니다. 선택 과정에 쓰면 일반화 성능이 실제보다 좋게 부풀려집니다. 기억 한 줄: 시험지는 한 번만 뜯는다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>학습 정확도 98%, 검증 정확도 70%인 모델의 상태는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>과적합</button>
+        <button class="opt" type="button" data-why="과소적합은 학습 정확도부터 낮은 상태입니다. 학습 98%는 학습 데이터를 아주 잘 맞히고 있다는 뜻입니다.">과소적합</button>
+        <button class="opt" type="button" data-why="적절한 적합은 학습과 검증 성능이 모두 높고 격차가 작은 상태입니다. 28%p 격차는 크므로 해당하지 않습니다.">적절한 적합</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 학습은 높고 검증은 낮은 큰 격차가 과적합의 신호입니다. 기억법: 격차가 크면 과적합, 둘 다 낮으면 과소적합.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>표본 100개를 5-겹 교차검증할 때, 한 번의 학습에 사용되는 표본 수와 모델 학습 횟수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="20개는 한 번의 검증에 쓰이는 조각의 크기입니다. 학습에는 그 조각을 제외한 나머지가 쓰입니다.">20개, 5회</button>
+        <button class="opt" type="button" data-ok>80개, 5회</button>
+        <button class="opt" type="button" data-why="100개를 전부 학습에 쓰면 검증할 데이터가 없습니다. 이런 방식은 교차검증이 아닙니다.">100개, 5회</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 조각 = 100 ÷ 5 = 20, 학습 = 100 − 20 = 80개이며 조각마다 한 번씩 5회 학습합니다. 검증 20, 학습 80으로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>과적합을 줄이기 위한 방법으로 옳지 않은 것은? (빅데이터분석기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 방법입니다. 데이터가 많거나 증강하면 모델이 잡음 대신 일반적인 패턴을 배울 가능성이 커집니다.">학습 데이터를 더 수집하거나 증강한다</button>
+        <button class="opt" type="button" data-why="옳은 방법입니다. L1·L2 정규화는 가중치 크기에 벌점을 주어 모델이 지나치게 복잡해지는 것을 막습니다.">L1·L2 정규화를 적용한다</button>
+        <button class="opt" type="button" data-why="옳은 방법입니다. 검증 오차가 오르기 시작하는 시점에 학습을 멈추는 조기 종료는 대표적인 과적합 방지법입니다.">검증 오차가 증가하면 학습을 멈춘다</button>
+        <button class="opt" type="button" data-ok>모델의 복잡도를 높이고 특성을 더 추가한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 복잡도를 높이면 과적합이 더 심해집니다. 이것은 과소적합일 때 쓰는 처방입니다. 과적합은 줄이고, 과소적합은 키운다로 정리하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">Google ML Engineer</span></div>
+    <p>학습·검증·시험 세트의 역할, k-겹 교차검증 계산, 과적합 대처법 고르기, 편향-분산 설명이 개념 문제와 계산 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>.632 부트스트랩</b> 학습 오차와 OOB 오차를 0.368 : 0.632로 섞어서 오차를 어림하는 방법입니다.</li>
+      <li><b>정규화 곡선</b> 정규화 세기를 바꿀 때의 검증 곡선(validation curve)을 그려 가장 좋은 지점을 찾습니다.</li>
+      <li><b>이중 하강(double descent)</b> 매우 큰 모델에서 오차가 다시 줄어드는 현상으로, 요즘 딥러닝에서 나타납니다.</li>
+      <li><b>그룹 k-겹 실습</b> scikit-learn 의 GroupKFold, 클래스 비율까지 맞추는 StratifiedGroupKFold 를 groups 인자와 함께 써 보세요. 알고리즘을 비교하는 교차검증은 <a href="defect.html#l6">defect.html#l6</a>에 실습이 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 평가 방법을 알았으니 <a href="#l3">선형 회귀와 정규화</a>에서 정규화가 실제로 과적합을 어떻게 줄이는지 봅니다. 딥러닝의 규제는 <a href="dl.html#l5">dl.html#l5</a>를 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>선형 회귀와 정규화</h2>
+  <p class="hook">키 큰 부모의 자녀는 대체로 부모만큼 크지 않습니다. 1880년대 한 영국 학자가 이 현상에 붙인 이름이 오늘 "회귀"라는 말의 기원입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>"공부 시간이 1시간 늘면 점수가 몇 점 오를까?" "방이 하나 늘면 집값은 얼마나 오를까?" 이런 질문에 숫자로 답하는 가장 기본적인 도구가 선형 회귀(linear regression)입니다. 가장 단순하지만 결과를 풀어 말하기 쉬워서, 지금도 실무와 시험에서 가장 많이 나옵니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>점들이 흩어져 있는 종이에 자를 놓고 점들에 최대한 가깝게 직선을 긋는 일입니다. "가깝다"의 기준은 이렇습니다. 각 점에서 직선까지 세로 거리(잔차)를 제곱해 모두 더합니다. 이 값이 가장 작은 직선이 가장 가까운 직선입니다. 다만 실제 세상이 직선이 아니면 아무리 잘 그어도 틀린다는 한계가 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">최소제곱법(OLS, Ordinary Least Squares)</span>. 잔차(실제값 − 예측값)를 제곱해 더한 값(SSE)이 가장 작아지는 계수(직선의 기울기 같은 값)를 찾습니다.</li>
+      <li><span class="term">결정계수 R²</span>는 모델이 설명해 내는 y의 들쭉날쭉함(변동)의 비율입니다. 학습 데이터에서는 0~1이며 클수록 잘 맞습니다. 처음 보는 시험 데이터에서는 평균으로 찍는 것보다 못하면 음수도 나옵니다.</li>
+      <li><span class="term">정규화(regularization)</span>는 계수가 커지면 벌점을 주어 과적합(학습 데이터에만 지나치게 맞는 일)을 막습니다. Ridge는 L2, Lasso는 L1 벌점입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 카페에서 기온에 따라 아이스 음료가 팔리는 양을 기록했습니다. 기온이 1도 오를 때마다 대략 6잔씩 더 팔린다면, 그 "6"이 <b>기울기</b>이고 기온 0도일 때 팔리는 기본 양이 <b>절편</b>입니다.</p><p>직선으로 예측하면 실제와 조금씩 어긋나는데, 이 어긋남(잔차)을 제곱해 모두 더한 값이 가장 작은 직선을 고릅니다. 이것이 곧 <b>최소제곱법</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1805~1809 · 르장드르와 가우스</b>천문 관측의 오차를 줄이려고 최소제곱법을 발표했습니다. <em>그런데</em> 이 직선이 변수 사이의 어떤 관계를 뜻하는지는 설명하지 못했습니다.</li>
+      <li><b>1886 · 프랜시스 골턴</b>부모와 자녀의 키를 분석해 "평균으로의 회귀"를 설명했고, 여기서 회귀(regression)라는 이름이 나왔습니다. <em>그런데</em> 변수가 여럿이고 서로 닮은 움직임(상관)을 보이면 계수가 불안정했습니다.</li>
+      <li><b>1970 · 후얼과 케너드의 릿지 회귀</b>L2 벌점(계수의 제곱에 매기는 벌점)으로 계수를 안정시켰습니다. <em>그런데</em> 변수를 골라내지는 못했습니다.</li>
+      <li><b>1996 · 티브시라니의 라쏘</b>L1 벌점(계수의 절댓값에 매기는 벌점)으로 일부 계수를 0으로 만들어 변수 선택까지 해냈습니다. <em>그런데</em> 서로 매우 닮은 변수 묶음에서는 불안정했습니다.</li>
+      <li><b>2005 · 저우와 헤이스티의 엘라스틱넷</b>L1과 L2를 섞어 둘의 장단점을 맞췄습니다. 이제 숫자가 아니라 범주를 맞히는 다음 레슨 분류로 넘어갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">공식과 손계산</div>
+    <div class="formula">ŷ = b₀ + b₁x     b₁ = Σ(x−x̄)(y−ȳ) ÷ Σ(x−x̄)²     b₀ = ȳ − b₁x̄<small>기울기 = x와 y의 공변동 ÷ x의 변동. 직선은 항상 평균점 (x̄, ȳ)를 지납니다</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">x = 1~5, y = 2, 4, 5, 4, 5</span></summary>
+      <div class="pbody"><p>x̄ = 3, ȳ = 4. Σ(x−x̄)(y−ȳ) = (−2)(−2) + (−1)(0) + (0)(1) + (1)(0) + (2)(1) = <b>6</b>. Σ(x−x̄)² = 4 + 1 + 0 + 1 + 4 = <b>10</b>.</p>
+      <p>b₁ = 6 ÷ 10 = <b>0.6</b>, b₀ = 4 − 0.6 × 3 = <b>2.2</b>. 예측값은 2.8, 3.4, 4.0, 4.6, 5.2이고 잔차는 −0.8, 0.6, 1.0, −0.6, −0.2입니다.</p>
+      <p>SSE = 0.64 + 0.36 + 1 + 0.36 + 0.04 = <b>2.4</b>. SST = Σ(y−ȳ)² = 4 + 0 + 1 + 0 + 1 = <b>6</b>. R² = 1 − 2.4 ÷ 6 = <b>0.6</b>.</p></div>
+    </details>
+    <div class="formula">R² = 1 − SSE/SST = SSR/SST     수정 R² = 1 − (1−R²)(n−1)/(n−p−1)<small>SST 총변동 = SSR 설명된 변동 + SSE 설명 안 된 변동. 변수 개수 p에 벌점을 주는 것이 수정 R²</small></div>
+    <p>위 예에서 n = 5, p = 1이면 수정 R² = 1 − 0.4 × 4 ÷ 3 = <b>0.467</b>입니다. 쓸모없는 변수를 넣으면 R²는 늘어도 수정 R²는 오히려 줄 수 있습니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>R²는 변수를 추가하면 절대 줄지 않습니다. 그래서 변수 개수가 다른 모델을 비교할 때는 수정 R²를 씁니다. 또 변수가 하나뿐인 단순 회귀에서는 R² = (상관계수 r)²입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">회귀 가정과 다중공선성</div>
+    <div class="tbl"><table>
+      <tr><th>가정</th><th>의미 · 진단</th></tr>
+      <tr><td class="id">선형성</td><td>x와 y가 직선 관계. 잔차 그림에 곡선 모양이 없어야 함</td></tr>
+      <tr><td class="id">독립성</td><td>잔차끼리 서로 무관. 시계열은 더빈-왓슨(Durbin-Watson) 검정으로 보며, 2 근처가 정상</td></tr>
+      <tr><td class="id">등분산성</td><td>잔차의 퍼짐이 일정. 부채꼴이면 이분산성(퍼짐이 들쭉날쭉)</td></tr>
+      <tr><td class="id">정규성</td><td>잔차가 정규분포. Q-Q 그림, 샤피로-윌크 검정</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>다중공선성(multicollinearity)</b>: 독립변수(결과를 설명하는 입력)끼리 강하게 닮은 움직임(상관)을 보이는 상태입니다. 계수가 불안정하고 뜻을 읽기 어렵습니다. 예측 성능 자체는 크게 안 변할 수 있습니다.</li>
+      <li><b>VIF(분산팽창계수)</b> = 1 ÷ (1 − R²ⱼ). 변수 j를 나머지 변수로 회귀한 R²ⱼ가 0.8이면 VIF = 1 ÷ 0.2 = <b>5</b>. 보통 10 이상(엄격하게는 5 이상)이면 다중공선성을 의심합니다.</li>
+      <li><b>대처</b>는 변수를 빼거나, 변수를 합치거나, PCA(변수를 적은 수로 요약하는 방법)나 Ridge 정규화를 쓰는 것입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>다중공선성은 독립변수끼리의 문제입니다. 독립변수와 종속변수(맞히려는 값)의 상관이 높은 것은 오히려 좋은 일입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">회귀 평가 지표</div>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>공식 · 특징</th></tr>
+      <tr><td class="id">MSE</td><td>Σ(y−ŷ)² ÷ n. 큰 오차에 민감</td></tr>
+      <tr><td class="id">RMSE</td><td>√MSE. 원래 단위로 되돌림, 이상치(튀는 값)에 민감</td></tr>
+      <tr><td class="id">MAE</td><td>Σ|y−ŷ| ÷ n. 이상치에 덜 민감</td></tr>
+      <tr><td class="id">MAPE</td><td>Σ|y−ŷ|/|y| ÷ n × 100%. 비율로 본 오차, y = 0이면 계산 못 함</td></tr>
+    </table></div>
+    <p>위 예: MSE = 2.4 ÷ 5 = <b>0.48</b>, RMSE = √0.48 ≈ <b>0.693</b>, MAE = (0.8 + 0.6 + 1.0 + 0.6 + 0.2) ÷ 5 = <b>0.64</b>. MAPE 예: 실제 100, 200에 예측 110, 180이면 (10% + 10%) ÷ 2 = <b>10%</b>.</p>
+  </div>
+
+  <div class="blk"><div class="lab">정규화, 변수 선택, 정보 기준</div>
+    <div class="formula">Ridge: SSE + λΣβⱼ²     Lasso: SSE + λΣ|βⱼ|     ElasticNet: SSE + λ₁Σ|βⱼ| + λ₂Σβⱼ²<small>λ(벌점의 세기)가 클수록 벌점이 강해져 계수가 작아짐. λ = 0이면 일반 OLS</small></div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>특징</th></tr>
+      <tr><td class="id">Ridge (L2)</td><td>계수를 0 근처로 줄이지만 정확히 0은 거의 안 됨. 다중공선성에 잘 버팀</td></tr>
+      <tr><td class="id">Lasso (L1)</td><td>일부 계수를 정확히 0으로 만들어 <b>변수 선택</b> 효과. 서로 닮은 변수 중 하나만 남기는 경향</td></tr>
+      <tr><td class="id">ElasticNet</td><td>L1 + L2 혼합. 서로 닮은 변수 묶음을 함께 다룸</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>변수 선택</b>에는 세 가지가 있습니다. 전진 선택은 빈 모델에서 변수를 하나씩 추가하고, 후진 제거는 전체에서 하나씩 뺍니다. 단계적 선택은 추가와 제거를 번갈아 합니다. 시험에는 그대로 나오지만 실무에서는 주의합니다. 같은 데이터로 고르고 같은 데이터로 평가하면 계수와 p값이 실제보다 좋아 보이므로, 교차검증 안에서 고르거나 Lasso 를 씁니다.</li>
+      <li><b>AIC</b> = 2k − 2lnL, <b>BIC</b> = k·ln(n) − 2lnL. k는 파라미터 수, L은 우도(모델이 이 데이터를 만들어 낼 가능성)입니다. 둘 다 모델을 비교하는 정보 기준이며 <b>작을수록 좋은 모델</b>입니다.</li>
+      <li>n ≥ 8이면 ln(n) &gt; 2이므로 BIC가 변수 개수에 더 강한 벌점을 주어 더 단순한 모델을 고릅니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>정규화 전에는 반드시 특성을 표준화(평균 0, 표준편차 1로 맞추기)해야 합니다. 단위가 큰 변수는 계수가 작아서 벌점을 덜 받으니 불공정해지기 때문입니다. 표준화의 평균·표준편차도 학습 세트로만 구합니다(<a href="#l2">레슨 2</a>의 누수).</div>
+    <div class="note"><b>scikit-learn 에서는</b> λ를 alpha 라고 부릅니다. Ridge 는 SSE + alpha·Σβ², Lasso 는 SSE ÷ (2n) + alpha·Σ|β| 를 줄이므로 두 모델의 alpha 는 눈금이 다릅니다. 같은 숫자를 넣고 "어느 쪽이 더 세다"고 비교하면 안 되고, 각각 교차검증(RidgeCV, LassoCV)으로 고릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>골턴의 키 연구</b>골턴은 부모와 성인 자녀의 키 자료를 분석했습니다. 키가 큰 부모의 자녀는 평균적으로 부모보다 덜 크고, 작은 부모의 자녀는 덜 작다는 경향이 나왔습니다. 그는 이를 "평균으로의 회귀"라고 불렀습니다. 이것은 한 사람 한 사람이 아니라 집단 전체의 평균 경향이라는 점에 주의해야 합니다.<small class="src">출처: F. Galton, "Regression towards mediocrity in hereditary stature", Journal of the Anthropological Institute, 1886</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">손계산 결과를 코드로 확인하고 Ridge·Lasso 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>레슨의 손계산 데이터(x = 1~5, y = 2, 4, 5, 4, 5)를 회귀시킵니다.
+<pre class="code"><code>import numpy as np
+from sklearn.linear_model import LinearRegression
+x = np.array([[1], [2], [3], [4], [5]])
+y = np.array([2, 4, 5, 4, 5])
+lr = LinearRegression().fit(x, y)
+print(round(lr.intercept_, 2), round(lr.coef_[0], 2))
+print(round(lr.score(x, y), 2))</code></pre><span class="out">예상 결과: 2.2 0.6 / 0.6 (절편 2.2, 기울기 0.6, R² 0.6)</span></li>
+        <li>당뇨병 데이터를 표준화(평균 0, 표준편차 1로 맞추기)합니다. 정규화 전에는 반드시 표준화합니다.
+<pre class="code"><code>from sklearn.datasets import load_diabetes
+from sklearn.preprocessing import StandardScaler
+Xd, yd = load_diabetes(return_X_y=True)
+Xs = StandardScaler().fit_transform(Xd)</code></pre></li>
+        <li>보통 회귀, Ridge, Lasso를 학습하고 계수가 0인 개수와 계수 절댓값 합을 봅니다.
+<pre class="code"><code>from sklearn.linear_model import Ridge, Lasso
+for M in (LinearRegression(), Ridge(alpha=10),
+          Lasso(alpha=1.0)):
+    M.fit(Xs, yd)
+    print(type(M).__name__, int((M.coef_ == 0).sum()),
+          round(np.abs(M.coef_).sum(), 1))</code></pre><span class="out">예상 결과: LinearRegression 0 164.6 / Ridge 0 105.0 / Lasso 3 90.7</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> Lasso 의 alpha 를 0.1, 1, 5 로 바꿔 계수가 0 인 개수가 어떻게 변하는지 보세요.</p>
+      <details><summary>결과 확인</summary><p>1단계는 손계산(b₀ = 2.2, b₁ = 0.6, R² = 0.6)과 같습니다. Ridge 는 계수를 줄이되 0 으로 만들지 않고, Lasso 는 3개를 정확히 0 으로 만들어 변수 선택 효과를 냅니다. alpha 를 키우면 0 이 되는 계수가 늘어납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>릿지는 능선, 라쏘는 올가미</b> 릿지(L2)는 계수를 전체적으로 낮추고, 라쏘(L1)는 올가미로 일부를 0으로 솎아 냅니다.</p><p><b>R²는 1에서 뺀다</b> R² = 1 − SSE/SST. 설명하지 못한 비율을 1에서 빼면 설명한 비율입니다.</p><p><b>AIC · BIC는 작을수록</b> 둘 다 작을수록 좋고, 표본이 8개 이상이면 BIC가 변수에 더 엄격합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">회귀식과 R² 직접 구하기</p>
+      <p>데이터 (x, y) = (1, 3), (2, 5), (3, 6)에 대해 최소제곱 직선 ŷ = b₀ + b₁x를 구하고 R²를 계산하세요.</p>
+      <details><summary>힌트 1</summary><p>x̄ = 2, ȳ = 14/3 ≈ 4.667. Σ(x−x̄)(y−ȳ)와 Σ(x−x̄)²를 먼저 구하세요.</p></details>
+      <details><summary>힌트 2</summary><p>x−x̄ = −1, 0, 1이므로 Σ(x−x̄)(y−ȳ) = −(3−4.667) + (6−4.667) = 3, Σ(x−x̄)² = 2.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>b₁ = 3 ÷ 2 = <b>1.5</b>, b₀ = 4.667 − 1.5 × 2 = <b>1.667</b>. 예측값 3.167, 4.667, 6.167, 잔차 −0.167, 0.333, −0.167. SSE = 0.0278 + 0.1111 + 0.0278 = 0.1667. SST = 2.778 + 0.111 + 1.778 = 4.667. R² = 1 − 0.1667 ÷ 4.667 ≈ <b>0.964</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>최소제곱법이 최소화하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>잔차(실제값 − 예측값)의 제곱합</button>
+        <button class="opt" type="button" data-why="잔차를 그냥 더하면 양수와 음수가 서로 지워져 0에 가까워집니다. 그래서 제곱해서 더하는 것이 최소제곱법입니다.">잔차의 단순 합</button>
+        <button class="opt" type="button" data-why="독립변수 개수는 모델이 얼마나 복잡한지를 보여 줄 뿐입니다. 최소제곱법은 오차가 가장 작아지는 계수를 찾는 방법입니다.">독립변수의 개수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. SSE = Σ(y − ŷ)²를 가장 작게 만듭니다. 제곱하는 이유는 양수와 음수가 서로 지워지는 것을 막고, 큰 오차에 더 큰 벌을 주기 위해서입니다. 기억 한 줄: 잔차는 제곱해서 더한다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>일부 회귀 계수를 정확히 0으로 만들어 변수 선택 효과를 내는 정규화는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="Ridge(L2)는 계수를 0 근처로 줄이지만 정확히 0으로 만들지는 못합니다. 변수 선택 효과는 Lasso의 특징입니다.">Ridge 회귀</button>
+        <button class="opt" type="button" data-why="OLS는 벌점이 없는 기본 최소제곱입니다. 정규화가 아니라서 계수를 0으로 만드는 효과가 없습니다.">보통 최소제곱(OLS)</button>
+        <button class="opt" type="button" data-ok>Lasso 회귀</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. L1 벌점(절댓값)은 그래프에 뾰족한 꼭짓점이 있어서 일부 계수가 0이 됩니다. 기억법: Lasso는 올가미로 변수를 솎아 낸다, Ridge는 능선처럼 전체를 낮춘다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>SST = 50, SSE = 10일 때 결정계수 R²는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.2는 SSE ÷ SST로 설명되지 않은 비율입니다. R²는 1에서 이 값을 뺀 설명된 비율을 뜻합니다.">0.2</button>
+        <button class="opt" type="button" data-ok>0.8</button>
+        <button class="opt" type="button" data-why="5는 SST ÷ SSE를 계산한 값입니다. R²는 1을 넘을 수 없으므로 5라는 값은 나올 수 없습니다.">5.0</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. R² = 1 − 10/50 = 0.8. 총변동의 80%를 모델이 설명합니다. 공식은 1 − SSE/SST 하나만 외우면 됩니다. 기억 한 줄: R²는 설명한 비율, 1에서 SSE 비율을 뺀다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다중공선성에 대한 설명으로 옳지 않은 것은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 다중공선성은 독립변수끼리 강한 상관이 있을 때 생기며 계수 추정이 불안정해집니다.">독립변수들 사이에 강한 상관관계가 있을 때 발생한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. VIF가 10 이상이면 다중공선성을 의심하는 것이 일반적인 기준입니다.">VIF가 10 이상이면 다중공선성을 의심한다</button>
+        <button class="opt" type="button" data-ok>독립변수와 종속변수 사이의 상관이 높을 때 발생한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 상관 높은 변수 제거, 변수 결합, PCA, Ridge 모두 다중공선성에 대한 대표적 대처입니다.">변수 제거, PCA, Ridge 등으로 완화할 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 독립변수와 종속변수의 높은 상관은 좋은 설명변수의 조건이고 문제가 아닙니다. 다중공선성은 독립변수끼리의 문제입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span></div>
+    <p>회귀 계수와 R² 계산, 회귀 가정, VIF, Ridge·Lasso 비교, 변수 선택법, AIC·BIC 읽는 법이 자주 나오는 주제입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>정규방정식</b> β = (XᵀX)⁻¹Xᵀy라는 식으로 계수를 한 번에 구하는 방법입니다. <a href="math.html#l2">math.html#l2</a>의 행렬을 참고하세요.</li>
+      <li><b>쿡의 거리·레버리지</b> 한두 개의 튀는 값(이상치)이 회귀선을 얼마나 끌어당기는지 재는 점검 값입니다.</li>
+      <li><b>다항 회귀</b> x², x³ 항을 더해 곡선을 맞추는 방법입니다. 차수가 오르면 과적합이 됩니다.</li>
+      <li><b>일반화 선형 모형(GLM)</b> 포아송 회귀 등, 맞히려는 값의 분포가 정규분포(종 모양)가 아닐 때 쓰는 확장입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>회귀가 숫자를 예측했다면, 다음 <a href="#l4">로지스틱 회귀와 분류 평가</a>는 확률을 예측해 범주로 바꿉니다. 정규화 수학은 <a href="math.html#l10">math.html#l10</a>입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>로지스틱 회귀와 분류 평가</h2>
+  <p class="hook">정확도 99%인 암 검사에서 양성이 나왔는데 실제로 암일 확률은 의외로 낮을 수 있습니다. 병이 드물면 정확도는 거짓말을 합니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>"이 환자는 질병이 있다/없다", "이 거래는 사기다/아니다" 같은 예/아니오 문제에서 직선 회귀를 쓰면 예측값이 −3이나 2.5처럼 확률로 말이 안 되는 값이 나옵니다. 결과를 0~1 사이 확률로 바꿔 주는 장치가 필요하고, 그 확률을 평가하는 지표도 필요합니다. 분류 평가 지표는 자격증 시험에서 계산 문제로 가장 많이 나옵니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>직선 점수에 시그모이드(S자 곡선)라는 "압축기"를 달아 점수를 0~1 확률로 눌러 담습니다. 점수가 크게 올라도 확률은 1을 넘지 않습니다. 분류 평가는 병원의 검진과 같습니다. 환자를 놓치는 것(재현율)과 건강한 사람을 환자로 부르는 것(정밀도) 중 무엇이 더 무서운지에 따라 보는 지표가 달라집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">로지스틱 회귀(logistic regression)</span>는 선형식 z = b₀ + b₁x₁ + ... 을 시그모이드에 넣어 확률 p를 만들고 임계값(양성과 음성을 가르는 기준값, 보통 0.5)으로 분류합니다. 분류 알고리즘입니다.</li>
+      <li><span class="term">오즈(odds)와 로짓(logit)</span>. 오즈 = p ÷ (1 − p), 로짓 = ln(오즈) = z. 오즈는 일어날 확률과 안 일어날 확률의 비입니다. 로짓이 선형식과 같습니다.</li>
+      <li><span class="term">혼동행렬(confusion matrix)</span>은 맞힘과 틀림을 네 칸(TP 진짜 양성, FP 가짜 양성, FN 놓친 양성, TN 진짜 음성)으로 센 표입니다. 이 네 칸에서 정확도, 정밀도, 재현율, 특이도, F1을 모두 계산합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 병원에서 환자 10명 중 4명이 실제로 병이 있다고 합시다. 검사가 병이 있다고 한 5명 중 3명이 진짜 환자이고, 병이 있는데 놓친 사람이 1명입니다.</p><p>검사가 "있다"고 한 5명 중 맞은 것이 3명이므로 정밀도는 3/5, 진짜 환자 4명 중 찾은 것이 3명이므로 재현율은 3/4입니다. 놓치면 안 되는 병일수록 <b>재현율</b>을 더 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1838 · 베르휼스트의 로지스틱 곡선</b>인구 성장을 S자 곡선으로 설명했습니다. <em>그런데</em> 이 곡선을 분류에 쓰는 통계 틀은 아직 없었습니다.</li>
+      <li><b>1958 · 데이비드 콕스</b>예/아니오 두 가지 결과를 다루는 로지스틱 회귀를 통계 모형으로 정리했습니다. <em>그런데</em> 확률을 어떤 기준으로 양성/음성으로 자르고 평가할지가 남았습니다.</li>
+      <li><b>1940년대 이후 · ROC 곡선</b>신호 탐지 연구에서 출발한 ROC(기준값을 바꿔 가며 성능을 그린 곡선)가 임계값에 따른 성능을 한눈에 보게 했다고 알려져 있습니다. <em>그런데</em> 양성이 매우 드문 데이터에서는 ROC가 실제보다 좋아 보일 수 있습니다.</li>
+      <li><b>2015 · 사이토와 렘스마이어</b>불균형 데이터(한쪽 클래스가 아주 적은 데이터)에서는 PR 곡선이 ROC보다 더 쓸모 있다는 논문을 냈습니다. 이제 다른 철학의 분류기들을 보러 다음 레슨으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">시그모이드·오즈·오즈비</div>
+    <div class="formula">p = 1 ÷ (1 + e⁻ᶻ)     오즈 = p ÷ (1−p)     ln(오즈) = z = b₀ + b₁x<small>z = 0이면 p = 0.5. z가 커질수록 p는 1에 가까워지지만 넘지 않음</small></div>
+    <ul class="plain">
+      <li>예: z = 2이면 p = 1 ÷ (1 + e⁻²) = 1 ÷ 1.1353 ≈ <b>0.881</b>. p = 0.8이면 오즈 = 0.8 ÷ 0.2 = <b>4</b>, 로짓 = ln 4 ≈ 1.386.</li>
+      <li><b>계수 해석</b>: x가 1 증가하면 로짓이 b만큼, <b>오즈가 eᵇ배</b>로 변합니다. b = 0.693이면 eᵇ = 2이므로 오즈비(odds ratio)가 2입니다. 확률이 2배가 되는 것이 아닙니다.</li>
+      <li><b>임계값(threshold)</b>은 기본이 0.5입니다. 낮추면 양성으로 더 많이 판정해서 재현율이 오르고 정밀도는 떨어지는 경향이 있습니다. 0.5는 관례일 뿐이므로, 놓치는 비용과 헛짚는 비용을 따져 <b>검증 데이터로</b> 고릅니다(시험 세트로 고르면 누수). scikit-learn 1.5부터는 TunedThresholdClassifierCV 가 교차검증으로 임계값을 골라 줍니다.</li>
+      <li>손실(오차)은 <b>로그 손실(교차 엔트로피)</b>로 재고, 최대우도법(데이터가 가장 잘 나오는 계수를 고르는 방법)으로 계수를 찾습니다. 한 번에 푸는 공식(닫힌 해)이 없습니다. 그래서 경사하강법(오차가 줄어드는 쪽으로 계수를 조금씩 옮기는 방법) 등으로 고쳐 가며 계산합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>오즈비 2는 "확률이 2배"가 아니라 "오즈가 2배"입니다. 또 로지스틱 회귀의 결정 경계(두 클래스를 가르는 선)는 직선 모양(선형)입니다.</div>
+    <div class="note"><b>scikit-learn 의 기본값 함정</b> LogisticRegression 은 아무 설정을 안 해도 L2 정규화(C = 1.0)가 걸려 있습니다. C 는 벌점 세기의 역수라서 작을수록 규제가 셉니다. 그래서 계수가 통계 프로그램(R, statsmodels)의 결과보다 작게 나오고, 오즈비로 해석할 때 차이가 납니다. 해석이 목적이면 C 를 아주 크게 주거나 statsmodels 를 쓰고, 특성은 표준화합니다. 또 1.8 판부터 penalty 인자는 없어질 예정(deprecated)이라 l1_ratio 와 C 로 조절합니다(scikit-learn 1.9.1 에서 확인, 2026-12).</div>
+  </div>
+
+  <div class="blk"><div class="lab">혼동행렬과 지표 손계산</div>
+    <div class="tbl"><table>
+      <tr><th></th><th>예측 양성</th><th>예측 음성</th></tr>
+      <tr><td class="id">실제 양성</td><td>TP 40</td><td>FN 10</td></tr>
+      <tr><td class="id">실제 음성</td><td>FP 20</td><td>TN 130</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>공식 → 값 (N = 200)</th></tr>
+      <tr><td class="id">정확도</td><td>(TP+TN)/N = 170/200 = <b>0.85</b></td></tr>
+      <tr><td class="id">정밀도</td><td>TP/(TP+FP) = 40/60 ≈ <b>0.667</b></td></tr>
+      <tr><td class="id">재현율(민감도, TPR)</td><td>TP/(TP+FN) = 40/50 = <b>0.80</b></td></tr>
+      <tr><td class="id">특이도(TNR)</td><td>TN/(TN+FP) = 130/150 ≈ <b>0.867</b></td></tr>
+      <tr><td class="id">FPR</td><td>FP/(FP+TN) = 20/150 ≈ <b>0.133</b> (= 1 − 특이도)</td></tr>
+      <tr><td class="id">F1</td><td>2PR/(P+R) = 2TP/(2TP+FP+FN) = 80/110 ≈ <b>0.727</b></td></tr>
+    </table></div>
+    <div class="formula">F1 = 2 × 정밀도 × 재현율 ÷ (정밀도 + 재현율)<small>정밀도와 재현율의 조화평균(낮은 쪽에 끌려가는 평균). 둘 중 하나가 낮으면 F1도 크게 낮아짐</small></div>
+    <div class="trap"><b>자주 틀리는 함정</b>정밀도는 "양성이라고 한 것 중 진짜 양성"(분모가 예측 양성), 재현율은 "진짜 양성 중 찾아낸 것"(분모가 실제 양성)입니다. 암 진단은 재현율, 스팸 필터는 정밀도를 더 중시합니다. 특이도는 진짜 음성 중에서 음성이라고 맞힌 비율입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">ROC·AUC·PR 곡선</div>
+    <ul class="plain">
+      <li><b>ROC 곡선</b>은 임계값을 바꿔 가며 FPR(가로)에 대한 TPR(세로)을 그린 곡선입니다. FPR은 실제 음성을 양성이라고 잘못 말한 비율이고, TPR은 재현율과 같습니다. 곡선이 왼쪽 위로 붙을수록 좋습니다.</li>
+      <li><b>AUC</b>는 ROC 곡선 아래의 넓이입니다. 0.5는 무작위, 1.0은 완벽입니다. 뜻은 "무작위 양성이 무작위 음성보다 높은 점수를 받을 확률"입니다.</li>
+      <li><b>PR 곡선</b>은 재현율(가로)에 대한 정밀도(세로)를 그린 곡선입니다. 양성이 매우 적은 불균형 데이터에서 ROC보다 성능 차이를 더 잘 드러냅니다. 무작위 모델의 기준선이 ROC-AUC 는 0.5이지만 PR-AUC 는 <b>양성 비율</b>입니다. 양성이 1%인 데이터에서 PR-AUC 0.30은 기준선 0.01의 30배입니다.</li>
+    </ul>
+    <details class="proc"><summary><span class="pid">손계산</span><span class="pn">AUC 쌍 세기</span></summary>
+      <div class="pbody"><p>양성 점수 0.9, 0.6, 음성 점수 0.7, 0.3, 0.2. 양성 × 음성 = 6쌍. 0.9는 세 음성을 모두 이기고(3), 0.6은 0.3과 0.2를 이기고 0.7에는 집니다(2). AUC = 5 ÷ 6 ≈ <b>0.833</b>.</p></div>
+    </details>
+  </div>
+
+  <div class="blk"><div class="lab">다중 분류와 불균형의 함정</div>
+    <p>소프트맥스(softmax)는 여러 점수를 합이 1인 확률로 바꿉니다. 확률 = e^(zᵢ) ÷ Σe^(zⱼ). 예: z = (2, 1, 0)이면 e² = 7.389, e¹ = 2.718, e⁰ = 1, 합 11.107이므로 확률은 <b>0.665, 0.245, 0.090</b>이며 합은 1입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>평균 방식</th><th>계산</th></tr>
+      <tr><td class="id">마이크로(micro)</td><td>모든 클래스의 TP·FP·FN을 합쳐서 한 번에 계산. 샘플 많은 클래스가 결과를 좌우</td></tr>
+      <tr><td class="id">매크로(macro)</td><td>클래스별 지표를 구한 뒤 그냥 평균. 수가 적은 클래스도 똑같이 반영</td></tr>
+    </table></div>
+    <p>예: A(TP 8, FP 2), B(TP 6, FP 4), C(TP 1, FP 1)의 정밀도는 0.8, 0.6, 0.5. 매크로 = 1.9 ÷ 3 ≈ <b>0.633</b>, 마이크로 = (8+6+1) ÷ (10+10+2) = 15 ÷ 22 ≈ <b>0.682</b>. 샘플마다 정답이 하나뿐인 다중 분류에서는 마이크로 정밀도 = 마이크로 재현율 = 정확도가 됩니다. 그래서 소수 클래스가 중요하면 매크로를 봅니다.</p>
+    <div class="note"><b>정확도의 함정</b> 환자 10명, 정상 990명에서 전부 "정상"이라 답하면 정확도 99%이지만 재현율은 0%입니다. 불균형 데이터에서는 정확도 대신 재현율, F1, PR-AUC를 봅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>재범 예측 도구 COMPAS 논쟁</b>2016년 프로퍼블리카는 미국의 재범 위험 예측 도구 COMPAS를 분석했습니다. 재범하지 않은 사람 중 고위험으로 잘못 분류된 비율(FPR)이 흑인 피고인 약 45%, 백인 약 23%라고 보도했습니다. 개발사는 고위험으로 분류된 사람이 실제로 재범한 비율(정밀도에 해당)이 집단 간 비슷하다고 반박했습니다. 같은 모델도 어떤 지표를 보느냐에 따라 공정한지 아닌지의 판단이 갈립니다. 두 기준을 한꺼번에 맞출 수 없는 이유는 <a href="mlops.html#l8">mlops.html#l8</a>에서 다룹니다.<small class="src">출처: J. Angwin 외, "Machine Bias", ProPublica, 2016</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">임계값을 바꿀 때 정밀도와 재현율이 어떻게 변하는가</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>유방암 데이터를 층화 분할(클래스 비율을 맞춰 나누기)하고, 표준화(값의 크기 맞추기)와 로지스틱 회귀로 학습합니다.
+<pre class="code"><code>from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+X, y = load_breast_cancer(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, random_state=0, stratify=y)
+clf = make_pipeline(StandardScaler(), LogisticRegression())
+clf.fit(Xtr, ytr)
+p = clf.predict_proba(Xte)[:, 1]</code></pre></li>
+        <li>임계값 0.5와 0.9로 혼동행렬(TN FP FN TP 순서)과 지표를 비교합니다.
+<pre class="code"><code>from sklearn.metrics import confusion_matrix as cm
+from sklearn.metrics import precision_score as ps
+from sklearn.metrics import recall_score as rs
+for th in (0.5, 0.9):
+    pred = (p &gt;= th).astype(int)
+    print(th, cm(yte, pred).ravel(),
+          round(ps(yte, pred), 3), round(rs(yte, pred), 3))</code></pre><span class="out">예상 결과: 0.5 [ 61 3 4 103] 0.972 0.963 / 0.9 [ 63 1 11 96] 0.99 0.897</span></li>
+        <li>AUC 를 구합니다.
+<pre class="code"><code>from sklearn.metrics import roc_auc_score
+print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결과: 0.996</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 임계값을 0.1 로 낮추면 재현율과 정밀도가 각각 어떻게 변할지 먼저 예상하고 실행해 보세요.</p>
+      <details><summary>결과 확인</summary><p>임계값을 0.5 에서 0.9 로 올리자 FP 가 3 에서 1 로 줄어 정밀도는 0.972 에서 0.99 로 올랐고, FN 이 4 에서 11 로 늘어 재현율은 0.963 에서 0.897 로 내려갔습니다. 임계값을 낮추면 반대로 재현율은 오르고 정밀도는 내려가는 경향입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>정밀은 예측, 재현은 실제</b> 정밀도의 분모는 예측 양성, 재현율의 분모는 실제 양성입니다.</p><p><b>F1은 조화평균</b> F1 = 2TP/(2TP+FP+FN). 하나라도 낮으면 같이 낮아집니다.</p><p><b>AUC는 쌍 세기</b> 무작위 양성이 무작위 음성보다 점수가 높을 확률입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 정확도 98%를 이겨라</p>
+      <p>친구가 "내 스팸 필터는 정확도 98%야"라고 자랑합니다. (가상 예시) 실제 메일 1000통 중 스팸은 20통입니다. 내기 규칙은 이렇습니다. 친구 필터와 같은 정확도를 내면서 스팸을 한 통도 못 잡는 "게으른 모델"을 설명해 이기세요. 그다음 실제 필터의 결과 TP = 30, FP = 10, FN = 20, TN = 40으로 정확도, 정밀도, 재현율, 특이도, F1을 구하세요.</p>
+      <details><summary>힌트 1</summary><p>전부 "정상"이라고 답하면 맞히는 개수는? 그때 TP는 몇 개일까요?</p></details>
+      <details><summary>힌트 2</summary><p>두 번째 계산에서 N = 100, 실제 양성 = TP + FN, 예측 양성 = TP + FP입니다. F1 = 2TP ÷ (2TP + FP + FN).</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>전부 정상으로 답하면 980통이 맞아 정확도 <b>98%</b>이지만 TP = 0이라 재현율은 <b>0%</b>입니다. 내기는 정확도가 아니라 재현율로 이깁니다. 실제 필터의 결과는 정확도 70/100 = <b>0.70</b>, 정밀도 30/40 = <b>0.75</b>, 재현율 30/50 = <b>0.60</b>, 특이도 40/50 = <b>0.80</b>, F1 = 60/90 ≈ <b>0.667</b>. 검산: 2 × 0.75 × 0.6 ÷ 1.35 ≈ 0.667.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>로지스틱 회귀의 시그모이드 함수 출력값의 범위는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="−1에서 1은 tanh 함수의 출력 범위입니다. 시그모이드는 음수가 나오지 않으며 확률로 해석되는 0~1 값을 냅니다.">−1 이상 1 이하</button>
+        <button class="opt" type="button" data-why="0 이상 무한대는 ReLU 같은 함수의 범위입니다. 시그모이드는 1을 넘지 않도록 값을 눌러 담습니다.">0 이상 무한대</button>
+        <button class="opt" type="button" data-ok>0과 1 사이</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 시그모이드는 어떤 실수든 0과 1 사이로 바꾸어 확률처럼 쓰게 해 줍니다. z = 0일 때 정확히 0.5입니다. 기억 한 줄: 시그모이드는 아무 숫자나 0과 1 사이로 꾹 누른다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>로지스틱 회귀에서 어떤 변수의 계수가 0.693(= ln 2)일 때의 올바른 해석은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>변수가 1 증가하면 오즈(odds)가 약 2배가 된다</button>
+        <button class="opt" type="button" data-why="오즈가 2배이지 확률이 2배가 아닙니다. 확률 p = 0.5이면 오즈 2배는 p ≈ 0.667이므로 확률은 2배가 되지 않습니다.">변수가 1 증가하면 확률이 2배가 된다</button>
+        <button class="opt" type="button" data-why="0.693은 로짓(log-odds)의 변화량입니다. 확률의 변화량이 아니라 e를 씌워 오즈비로 읽어야 합니다.">변수가 1 증가하면 확률이 0.693만큼 증가한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 오즈비 = e^0.693 ≈ 2. 계수는 로짓의 변화이고, e를 씌우면 오즈의 배수입니다. 확률로 바로 읽지 않는 것이 핵심입니다. 기억 한 줄: 계수는 로그 값이고, 오즈비는 e를 계수만큼 거듭제곱한 값.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>TP = 30, FP = 10, FN = 20, TN = 40일 때 정밀도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.70은 (TP+TN)/전체로 구한 정확도입니다. 정밀도는 예측 양성(TP+FP) 중 맞은 비율입니다.">0.70</button>
+        <button class="opt" type="button" data-ok>0.75</button>
+        <button class="opt" type="button" data-why="0.60은 TP/(TP+FN)인 재현율입니다. 분모가 실제 양성인 경우로 정밀도와 헷갈리기 쉽습니다.">0.60</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 정밀도 = 30/(30+10) = 0.75. 분모는 모델이 양성이라 부른 개수입니다. 정밀도는 예측 기준, 재현율은 실제 기준으로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>정상 990건, 이상 10건의 데이터에서 모든 샘플을 정상으로 예측한 모델에 대한 설명으로 옳은 것은? (빅데이터분석기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>정확도는 99%이지만 재현율은 0%이다</button>
+        <button class="opt" type="button" data-why="정확도가 높아도 이상을 하나도 못 찾는 모델은 쓸모가 없습니다. 불균형 데이터에서는 정확도만으로 우수하다고 판단할 수 없습니다.">정확도가 99%이므로 매우 우수한 모델이다</button>
+        <button class="opt" type="button" data-why="이 모델은 양성을 하나도 예측하지 않아 TP가 0이고 정밀도의 분모도 0입니다. 정밀도가 100%라고 말할 수 없는 경우입니다.">이상 탐지의 정밀도가 100%이다</button>
+        <button class="opt" type="button" data-why="모든 정상을 맞혔으므로 특이도는 오히려 100%입니다. 문제가 되는 것은 이상을 놓치는 재현율이지 특이도가 아닙니다.">특이도가 0%이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 정확도 = 990/1000 = 99%, 재현율 = 0/10 = 0%, 특이도 = 990/990 = 100%입니다. 한쪽이 아주 적은 불균형 데이터에서는 정확도의 함정을 항상 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">AWS AI Practitioner</span></div>
+    <p>혼동행렬 지표 손계산, ROC·AUC 해석, 오즈비, 민감도·특이도 구분, 불균형 데이터에 알맞은 지표 고르기가 거의 매 시험에 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Fβ 점수</b> 재현율을 β배 중시하는 F 점수입니다. F2는 재현율을 더 중시합니다.</li>
+      <li><b>MCC·코헨의 카파</b> 클래스 수가 크게 다른(불균형) 데이터에서 정확도 대신 씁니다. 쏠림에 덜 흔들리면서 예측과 정답이 얼마나 맞는지 재는 값입니다.</li>
+      <li><b>비용 민감 학습</b> FN과 FP의 비용이 다를 때 임계값을 비용에 맞춰 고르는 방법입니다.</li>
+      <li><b>One-vs-Rest·One-vs-One</b> 둘로 나누는 분류기(이진 분류기)를 여러 갈래 분류(다중 분류)로 넓히는 두 방식의 차이입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>로지스틱은 선형 경계를 만듭니다. 다음 <a href="#l5">kNN · 나이브 베이즈 · SVM</a>에서 다른 방식의 분류기를 봅니다. 확률의 보정은 <a href="#l10">레슨 10</a>입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>kNN · 나이브 베이즈 · SVM</h2>
+  <p class="hook">스팸 메일 필터의 뿌리 중 하나가 18세기 목사 토머스 베이즈가 남긴 정리라면 믿기시나요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>로지스틱 회귀는 직선(평면)으로만 경계를 긋습니다. 데이터가 복잡하게 얽혀 있으면 다른 생각이 필요합니다. "가까운 이웃을 따라가자"(kNN), "확률로 따져 보자"(나이브 베이즈), "두 집단 사이를 가장 넓게 벌리자"(SVM)는 서로 아주 다른 생각에서 나온 대표 분류기들입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>새 동네로 이사 와서 어느 마트가 좋은지 모를 때 kNN은 가장 가까운 이웃 k명에게 물어 다수결을 따릅니다. 나이브 베이즈는 "비싼 집, 큰 차, 큰 개"가 각각 부자일 확률을 따로 계산해 곱합니다. SVM은 부자 동네와 서민 동네 사이에 가장 넓은 완충 도로를 냅니다. 다만 어느 방식이든 데이터를 나타내는 방법이 나쁘면 소용없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">k-NN(k-Nearest Neighbors)</span>. 학습 단계가 없는 <b>게으른 학습(lazy learning)</b>입니다. 예측할 때 가장 가까운 k개를 찾아, 분류는 다수결로, 회귀는 평균으로 답합니다.</li>
+      <li><span class="term">나이브 베이즈(Naive Bayes)</span>. 베이즈 정리(새 증거를 보고 확률을 고치는 공식)에 "클래스가 정해지면 특성들은 서로 영향을 주지 않는다(조건부 독립)"는 순진한(naive) 가정을 더한 확률 분류기입니다.</li>
+      <li><span class="term">SVM(Support Vector Machine)</span>. 두 클래스 사이 <b>마진(margin, 경계와 가장 가까운 점 사이의 간격)</b>을 최대로 만드는 결정 경계를 찾습니다. 커널 트릭(곧 설명합니다)으로 곡선 모양의 경계도 만들 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 새 동네에서 맛집을 고르는데 키(cm)와 월급(만 원)이 다른 두 사람을 비교하려 합니다. 키 차이 10cm와 월급 차이 100만 원을 그대로 더하면 월급 차이가 훨씬 커서 거리가 월급에 지배됩니다.</p><p>그래서 모든 특성을 같은 눈금(표준화)으로 맞춘 뒤 이웃을 찾습니다. 거리를 쓰는 <b>k-NN</b>과 <b>SVM</b>에 스케일링이 필수인 이유입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1763 · 베이즈 정리</b>토머스 베이즈의 유고를 리처드 프라이스가 발표했습니다. 증거를 보고 믿음을 고치는 공식입니다. <em>그런데</em> 특성이 많으면 결합확률(여러 일이 한꺼번에 일어날 확률)을 구하기 어렵습니다. 그래서 조건부 독립이라는 순진한 가정을 씁니다.</li>
+      <li><b>1967 · 코버와 하트의 최근접 이웃</b>"가까운 사례를 따르라"는 단순한 규칙이 어떤 성질을 가지는지 분석했습니다. <em>그런데</em> 특성(차원)이 많아지면 거리가 의미를 잃고 예측도 느립니다.</li>
+      <li><b>1992~1995 · 보저·기옹·바프닉, 코르테스·바프닉</b>커널 SVM(1992)과 소프트 마진 SVM(1995)이 마진을 최대로 만드는 생각을 직선으로 못 나누는(비선형) 문제까지 넓혔습니다. <em>그런데</em> 데이터가 아주 크면 느리고 설정값(하이퍼파라미터)을 맞추기도 까다롭습니다. 다음 레슨에서 트리와 앙상블이 이를 잇습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">k-NN</div>
+    <div class="tbl"><table>
+      <tr><th>거리 척도</th><th>공식 · 특징</th></tr>
+      <tr><td class="id">유클리드</td><td>√Σ(xᵢ−yᵢ)². 직선거리. (0,0)에서 (3,4)까지 5</td></tr>
+      <tr><td class="id">맨해튼</td><td>Σ|xᵢ−yᵢ|. 격자 길을 따른 거리. 같은 두 점에서 7</td></tr>
+      <tr><td class="id">마할라노비스</td><td>공분산(두 변수가 함께 움직이는 정도)을 반영해 변수 크기와 상관을 맞춘 거리. 변수끼리 닮아 있을 때 유용</td></tr>
+    </table></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">k에 따라 결과가 바뀐다</span></summary>
+      <div class="pbody"><p>빨강(R): A(1,1), B(2,1). 파랑(B): C(4,4), D(5,4), E(4,5). 새 점 Q(3,2)의 거리는 B = √2 ≈ 1.41, A = √5 ≈ 2.24, C = √5 ≈ 2.24, D = √8 ≈ 2.83, E = √10 ≈ 3.16입니다.</p>
+      <p>k = 1: B → <b>빨강</b>. k = 3: B, A, C → 빨강 2 : 파랑 1 → <b>빨강</b>. k = 5: 빨강 2 : 파랑 3 → <b>파랑</b>. k가 바뀌면 결과가 뒤집힙니다.</p></div>
+    </details>
+    <ul class="plain">
+      <li><b>k 고르기</b>: k가 작으면 잡음(쓸모없는 우연한 값)에 민감해져 과적합이 되고 경계가 복잡해집니다. k가 크면 경계가 뭉개져 과소적합이 됩니다. 두 갈래 분류에서는 동률을 막으려고 홀수 k를 씁니다. k는 교차검증으로 고릅니다.</li>
+      <li><b>스케일링 필수</b>: 나이(20~60)와 연봉(3000만~1억)을 그대로 쓰면 연봉 차이가 거리를 좌우합니다. 그래서 표준화나 정규화(값의 크기를 맞추는 일)를 먼저 합니다.</li>
+      <li><b>차원의 저주</b>는 특성이 많아지면 모든 점이 비슷하게 멀어져서 "가까운 이웃"이라는 개념이 무너지는 일입니다. 모든 데이터와 거리를 계산해야 해서 예측이 느린 것도 약점입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>k-NN의 k와 k-평균(k-means)의 k는 전혀 다릅니다. 앞은 이웃 수(정답이 있는 지도학습, 분류)이고, 뒤는 군집 수(정답이 없는 비지도학습)입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">나이브 베이즈</div>
+    <div class="formula">P(C|x₁,x₂) ∝ P(C) × P(x₁|C) × P(x₂|C)<small>사후확률(증거를 본 뒤의 확률) ∝ 사전확률(증거 보기 전의 확률) × 각 특성의 우도(그 클래스에서 그 특성이 나올 가능성). 분모 P(x)는 클래스와 무관하므로 비교할 때 생략</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">스팸 필터</span></summary>
+      <div class="pbody"><p>메일 10통 중 스팸 4, 정상 6. 단어 "무료"는 스팸 4통 중 3통, 정상 6통 중 1통에 있고, "회의"는 스팸 1통, 정상 4통에 있습니다. 두 단어가 모두 든 새 메일은?</p>
+      <p>스팸 ∝ 0.4 × (3/4) × (1/4) = <b>0.075</b>. 정상 ∝ 0.6 × (1/6) × (4/6) = <b>0.0667</b>. 합 0.1417로 나누면 스팸 확률 = 0.075 ÷ 0.1417 ≈ <b>0.529</b>이므로 근소하게 스팸입니다.</p></div>
+    </details>
+    <ul class="plain">
+      <li><b>라플라스 스무딩</b>은 확률이 0이 되는 것을 막는 방법입니다. 학습에서 한 번도 못 본 단어의 확률이 0이면 곱 전체가 0이 됩니다(제로 확률 문제). 그래서 모든 횟수에 1을 더합니다. 예: "당첨"이 정상 6통에 0번이면 (0+1) ÷ (6+2) = <b>0.125</b>(단어 있음/없음 두 경우 기준).</li>
+      <li><b>종류</b>는 세 가지입니다. 가우시안은 연속된 숫자 값에, 베르누이는 단어가 있는지 없는지에, 다항은 단어가 나온 횟수에 씁니다.</li>
+      <li>가정이 현실과 달라도 텍스트 분류에서 의외로 잘 맞고 매우 빠릅니다. 다만 확률값 자체는 믿기 어렵습니다. 닮은 단어들의 증거를 겹쳐 세기 때문에 확률이 0이나 1 쪽으로 치우칩니다. 순위는 쓸 만하므로, 확률이 필요하면 보정합니다(<a href="#l10">레슨 10</a>).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>"조건부 독립"은 특성들이 클래스가 주어졌을 때 서로 독립이라는 뜻입니다. 특성끼리 아예 무관하다는 뜻(주변 독립)이 아닙니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">SVM</div>
+    <div class="formula">결정 경계 w·x + b = 0     마진 폭 = 2 ÷ ‖w‖<small>‖w‖를 작게 하면 마진이 넓어짐. 목적은 마진 최대화 = ‖w‖ 최소화</small></div>
+    <ul class="plain">
+      <li><b>서포트 벡터</b>는 경계에서 가장 가까워 마진 경계 위에 놓인 샘플입니다. 경계는 이 샘플들만으로 정해지므로 나머지를 빼도 바뀌지 않습니다. 오분류를 허용하는 소프트 마진에서는 마진 안쪽에 들어온 샘플과 잘못 분류된 샘플도 서포트 벡터에 들어갑니다. 그래서 C 가 작을수록 서포트 벡터가 많아집니다.</li>
+      <li>손계산: w = (3, 4), b = −2이면 ‖w‖ = 5, 마진 폭 = 2/5 = <b>0.4</b>. 점 (1, 1)의 경계까지 거리 = |3 + 4 − 2| ÷ 5 = <b>1</b>.</li>
+      <li><b>소프트 마진과 C</b>: 완벽하게 나눌 수 없을 때 일부 오분류(잘못 나눔)를 허용합니다. <b>C가 크면</b> 오분류를 엄격히 막아서 마진이 좁아지고 과적합 위험이 있습니다. <b>C가 작으면</b> 마진이 넓고 단순해져서 과소적합 위험이 있습니다.</li>
+      <li><b>커널 트릭</b>: 데이터를 높은 차원으로 직접 옮기지 않고, 내적(두 점이 얼마나 비슷한지 나타내는 값)만 커널 함수로 계산해 비선형 경계를 만듭니다. 커널은 선형, 다항, <b>RBF(가우시안)</b>, 시그모이드가 있습니다.</li>
+      <li><b>RBF 커널</b> K(x, x′) = exp(−γ‖x−x′‖²). 거리 제곱 4, γ = 0.5이면 e⁻² ≈ <b>0.135</b>. γ가 크면 영향 범위가 좁아서 경계가 복잡해지고(과적합), 작으면 단순해집니다(과소적합).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>C는 "오분류에 주는 벌점의 세기"이므로 클수록 규제(제한)가 약합니다(Ridge의 λ와 방향이 반대). SVM도 스케일링이 필수입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">세 알고리즘 비교</div>
+    <div class="tbl"><table>
+      <tr><th>알고리즘</th><th>장점 / 단점</th></tr>
+      <tr><td class="id">k-NN</td><td>단순, 학습 없음 / 예측 느림, 값의 크기·특성 수에 민감</td></tr>
+      <tr><td class="id">나이브 베이즈</td><td>빠르고 적은 데이터에도 잘 맞음 / 독립 가정이 현실과 다름</td></tr>
+      <tr><td class="id">SVM</td><td>특성이 많아도 잘 맞고 마진을 활용 / 큰 데이터에 느림, 확률이 바로 안 나옴, 설정값 조정 필요</td></tr>
+    </table></div>
+    <div class="note"><b>지금 실무에서의 자리(2026-12 기준)</b> 표 데이터의 첫 후보는 보통 트리 앙상블입니다(<a href="#l6">레슨 6</a>). 그래도 셋은 살아 있습니다. k-NN 의 "가까운 것 찾기"는 임베딩 검색과 추천의 바탕입니다(<a href="llm.html#l3">llm.html#l3</a>). 나이브 베이즈는 몇 초 만에 만드는 텍스트 분류 기준선으로 씁니다. 커널 SVM 은 표본 수만 건 이하의 중소 데이터에서 여전히 강하지만, 학습 시간이 표본 수의 제곱 이상으로 늘어 큰 데이터에는 선형 모델(LinearSVC)을 씁니다. SVM 에서 확률이 필요하면 CalibratedClassifierCV 로 감쌉니다. SVC(probability=True) 는 scikit-learn 1.9 에서 없어질 예정(deprecated)으로 바뀌었습니다(1.9.1 에서 확인).</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>베이지안 스팸 필터</b>프로그래머 폴 그레이엄은 2002년 글 「A Plan for Spam」에서 단어별 스팸 확률을 베이즈 방식으로 합쳐 메일을 거르는 방법을 제안했습니다. 이후 많은 스팸 필터가 비슷한 생각을 썼습니다. 독립 가정은 거칠지만 빠르고 잘 작동한다는 대표적인 예입니다.<small class="src">출처: P. Graham, "A Plan for Spam", 2002</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">스케일링 유무와 SVM의 C 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>와인 데이터를 층화 분할(클래스 비율을 맞춰 나누기)합니다. 특성 13개의 단위가 서로 많이 다릅니다.
+<pre class="code"><code>from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+X, y = load_wine(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, random_state=0, stratify=y)</code></pre></li>
+        <li>스케일링 없이 k-NN, 스케일링 후 k-NN의 점수를 비교합니다.
+<pre class="code"><code>from sklearn.neighbors import KNeighborsClassifier as KNN
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+raw = KNN(5).fit(Xtr, ytr)
+print(round(raw.score(Xte, yte), 3))
+sc = make_pipeline(StandardScaler(), KNN(5))
+print(round(sc.fit(Xtr, ytr).score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 0.722 / 0.963</span></li>
+        <li>SVM의 C 를 바꿔 점수와 서포트 벡터 개수를 봅니다.
+<pre class="code"><code>from sklearn.svm import SVC
+for C in (0.01, 1, 100):
+    s = make_pipeline(StandardScaler(), SVC(C=C))
+    s.fit(Xtr, ytr)
+    print(C, round(s.score(Xte, yte), 3),
+          s[-1].n_support_.sum())</code></pre><span class="out">예상 결과: 0.01 0.389 119 / 1 1.0 59 / 100 1.0 50</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> SVC(kernel="linear") 로 바꾸거나 gamma 를 0.001, 1 로 바꿔 점수 변화를 확인해 보세요.</p>
+      <details><summary>결과 확인</summary><p>스케일링만으로 점수가 약 0.72 에서 약 0.96 으로 올랐습니다. C 가 아주 작으면(0.01) 마진이 너무 넓어 과소적합이 되고 서포트 벡터가 119개로 많아집니다. C 가 커질수록 서포트 벡터가 59개, 50개로 줄어드는데, 이는 마진이 좁아진다는 신호입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>k-NN은 물어보기</b> 이웃 k명에게 묻고 다수결입니다. 단위가 다르면 먼저 스케일링합니다.</p><p><b>큰 C는 빡빡</b> C가 크면 오분류를 못 참아서 마진이 좁아지고 과적합이 되며, 작으면 느슨해서 마진이 넓습니다.</p><p><b>나이브 = 순진</b> "특성들은 클래스가 주어지면 서로 독립"이라고 순진하게 믿는 모델입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">나이브 베이즈 한 번 더</p>
+      <p>스팸 4통·정상 6통은 같습니다. 이번에는 단어 "당첨"만 든 메일입니다. "당첨"은 스팸 4통 중 2통, 정상 6통 중 0통에 있습니다. (1) 스무딩 없이 정상 확률은? (2) (횟수+1) ÷ (통수+2)의 라플라스 스무딩을 쓰고 단어 하나만 보면 스팸 확률은?</p>
+      <details><summary>힌트 1</summary><p>스무딩 없이는 P(당첨|정상) = 0/6 = 0이므로 곱이 어떻게 되는지 생각하세요.</p></details>
+      <details><summary>힌트 2</summary><p>스무딩 후 P(당첨|스팸) = (2+1)/(4+2) = 0.5, P(당첨|정상) = (0+1)/(6+2) = 0.125.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 정상 ∝ 0.6 × 0 = <b>0</b>이므로 스팸 확률이 100%가 됩니다(극단적). (2) 스팸 ∝ 0.4 × 0.5 = 0.2, 정상 ∝ 0.6 × 0.125 = 0.075. 스팸 확률 = 0.2 ÷ 0.275 ≈ <b>0.727</b>. 스무딩 덕분에 한 번도 본 적 없는 단어가 확률을 완전히 좌우하지 않습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>k-NN이 새 데이터를 분류하는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="경계선을 긋는 방식은 SVM이나 로지스틱 회귀가 쓰는 방법입니다. k-NN은 경계를 학습하지 않고 이웃을 직접 찾아봅니다.">마진을 최대화하는 직선을 학습해 나눈다</button>
+        <button class="opt" type="button" data-ok>가장 가까운 k개 이웃의 다수결로 정한다</button>
+        <button class="opt" type="button" data-why="클래스별 확률을 곱하는 방식은 나이브 베이즈입니다. k-NN은 확률 모델이 아니라 거리 기반 방법입니다.">클래스별 확률을 곱해 가장 큰 클래스를 고른다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 가까운 k개를 뽑아 다수결을 하고, 학습 단계에서는 데이터를 저장만 합니다. 그래서 게으른 학습이라고 부릅니다. 기억 한 줄: k-NN은 외워 두었다가 물어본다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>k-NN에서 k를 매우 크게 하면 나타나는 현상은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="잡음과 이상치에 민감해지는 것은 k가 너무 작을 때입니다. k가 크면 오히려 여러 이웃이 잡음을 서로 지워 줍니다.">이상치에 민감해져 과적합된다</button>
+        <button class="opt" type="button" data-why="경계가 복잡해지는 것은 k가 작을 때의 현상입니다. k가 크면 다수 클래스에 끌려 경계가 단순해집니다.">결정 경계가 매우 복잡해진다</button>
+        <button class="opt" type="button" data-ok>경계가 지나치게 단순해져 과소적합 위험이 커진다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. k = n이면 항상 다수 클래스로만 예측합니다. k가 작으면 과적합, 크면 과소적합이 되므로 교차검증으로 알맞은 균형점을 찾습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>사전확률 P(스팸) = 0.4, P(무료|스팸) = 0.75, P(회의|스팸) = 0.25, P(정상) = 0.6, P(무료|정상) = 1/6, P(회의|정상) = 4/6일 때 두 단어가 모두 든 메일의 스팸 사후확률은? (나이브 베이즈)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>약 0.53</button>
+        <button class="opt" type="button" data-why="0.075는 스팸 쪽의 값을 아직 합 1로 맞추기 전(0.4 × 0.75 × 0.25)의 수입니다. 정상 쪽 0.0667과 더한 합으로 나눠야 확률이 됩니다.">0.075</button>
+        <button class="opt" type="button" data-why="0.75는 스팸 안에서 무료가 나올 확률 P(무료|스팸)일 뿐 스팸 사후확률이 아닙니다. 사전확률과 다른 단어도 반영해야 합니다.">0.75</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 스팸 0.075, 정상 0.0667이므로 0.075 ÷ 0.1417 ≈ 0.529. 곱을 구한 뒤 합으로 나누는 단계(정규화)를 잊지 마세요. 기억 한 줄: 곱한 뒤 합으로 나눈다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>SVM에 대한 설명으로 옳지 않은 것은? (ADP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 서포트 벡터는 결정 경계에 가장 가까운 샘플이고, 경계는 이들만으로 정해집니다.">서포트 벡터는 마진 경계에 가장 가까운 샘플이다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 커널 트릭은 고차원 변환 없이 내적만 커널 함수로 계산해 비선형 분류를 가능하게 합니다.">커널 트릭으로 비선형 경계를 만들 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. RBF 커널에서 gamma가 크면 개별 샘플의 영향 범위가 좁아져 경계가 복잡해지고 과적합되기 쉽습니다.">RBF 커널에서 gamma가 클수록 과적합 위험이 커진다</button>
+        <button class="opt" type="button" data-ok>C가 클수록 오분류를 더 허용하여 마진이 넓어진다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). C가 크면 오분류를 엄격히 막아 마진이 좁아집니다. 오분류를 허용하고 마진이 넓어지는 쪽은 C가 작을 때입니다. 큰 C = 빡빡함으로 기억하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span></div>
+    <p>k-NN의 k 영향과 스케일링, 나이브 베이즈의 독립 가정과 계산, SVM의 서포트 벡터·마진·커널·C 설명이 개념 문제로 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>가중 k-NN</b> 가까운 이웃일수록 더 큰 표를 주는 변형입니다. 동률과 경계 문제를 줄여 줍니다.</li>
+      <li><b>KD-트리·Ball-트리</b> 이웃을 빨리 찾게 해 주는 자료구조(데이터를 담는 방식)입니다.<a href="algo.html#l10">algo.html#l10</a>의 근사 최근접과 이어집니다.</li>
+      <li><b>쌍대 문제와 KKT</b> SVM을 라그랑주 승수법(조건이 있는 최솟값 문제를 푸는 방법)으로 푸는 수학의 바탕입니다. <a href="math.html#l10">math.html#l10</a>을 참고하세요.</li>
+      <li><b>SVR</b> 마진 개념을 회귀로 확장한 서포트 벡터 회귀입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>다음 <a href="#l6">결정 트리와 앙상블</a>에서는 값의 크기를 맞출 필요가 없고 결과를 설명하기 쉬운 트리와, 이를 여러 개 묶어 성능을 끌어올리는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>결정 트리와 앙상블</h2>
+  <p class="hook">1907년 프랜시스 골턴은 장터에서 소 무게를 어림한 사람들의 값을 모았더니 군중의 중앙값이 전문가 못지않게 정확했다고 보고했습니다. 모델도 모으면 강해질까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>표 형태(정형) 데이터 대회와 실무에서 오랫동안 가장 강한 기본 선택은 트리 기반 앙상블(여러 모델을 합친 모델)이었고, 지금도 운영에서 가장 널리 씁니다. 랜덤 포레스트, XGBoost, LightGBM이 여기에 들어갑니다. (2025년부터 등장한 경쟁자는 아래 "표 데이터 모델의 현재 위치"에서 봅니다.) 값의 크기를 맞추는 스케일링이 필요 없고, 곧은 직선이 아닌 관계도 알아서 잡습니다. 한 그루의 트리는 약하지만 여러 그루를 모으면 강해집니다. 이 원리를 이해하면 자격증 문제 대부분이 풀립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>스무고개입니다. "크기가 1m보다 큰가요?" 같은 질문으로 정답 후보를 계속 쪼갭니다. 한 사람보다 여러 사람이 각자 다른 경험으로 푼 뒤 다수결을 하면(배깅) 더 정확합니다. 앞사람이 틀린 문제를 뒷사람이 집중해서 고쳐 나가도(부스팅) 더 정확해집니다. 단, 모두가 같은 편견을 가지면 모아 봐야 소용이 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">결정 트리(decision tree)</span>는 특성에 대한 질문으로 데이터를 계속 나눕니다. 나눌 때마다 <b>불순도(impurity, 클래스가 섞여 있는 정도)가 가장 많이 줄어드는</b> 질문을 고릅니다.</li>
+      <li><span class="term">배깅(bagging)</span>은 부트스트랩 표본(복원추출로 만든 표본)으로 모델을 서로 따로 여러 개 학습합니다. 그 결과를 평균 내거나 다수결로 정해서 <b>분산</b>(데이터가 바뀔 때 예측이 흔들리는 정도)을 줄입니다. 랜덤 포레스트가 대표입니다.</li>
+      <li><span class="term">부스팅(boosting)</span>은 모델을 <b>차례차례</b> 학습하며 앞 모델의 실수를 고쳐 <b>편향</b>(예측이 한쪽으로 치우친 정도)을 줄입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 영화를 볼지 고민할 때 친구 한 명에게 물으면 그 친구 취향에 치우칩니다. 친구 100명에게 각자 다른 일부 정보를 주고 물어 다수결을 내면 훨씬 믿을 만합니다.</p><p>트리 한 그루가 한 친구이고 여러 그루의 다수결이 <b>랜덤 포레스트</b>입니다. 각자 다른 표본과 특성으로 보기 때문에 서로의 실수가 지워집니다. 이것이 곧 <b>배깅</b>의 효과인 분산 감소입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1984 · 브레이먼 등의 CART</b>분류 트리와 회귀 트리를 체계적으로 정리했습니다. <em>그런데</em> 한 그루의 트리는 데이터가 조금만 바뀌어도 모양이 크게 달라집니다.</li>
+      <li><b>1996 · 브레이먼의 배깅</b>부트스트랩 표본마다 트리를 만들어 평균을 내서 분산을 줄였습니다. <em>그런데</em> 트리들이 서로 비슷해서 효과가 크지 않았습니다.</li>
+      <li><b>2001 · 브레이먼의 랜덤 포레스트</b>노드(트리에서 질문이 놓인 자리)마다 특성 일부만 후보로 써서 트리들이 서로 닮은 정도를 낮췄습니다. <em>그런데</em> 편향이 큰 약한 모델은 어떻게 강하게 만들까요?</li>
+      <li><b>1997~2001 · 프로인트·샤피레의 AdaBoost, 프리드먼의 GBM</b>틀린 것에 집중하며 차례로 학습하는 AdaBoost(1997)와, 오차가 줄어드는 방향(기울기)으로 모델을 더해 가는 기울기 부스팅(GBM, 2001)이 나왔습니다. <em>그런데</em> 느리고 과적합하기 쉬웠습니다.</li>
+      <li><b>2016~2017 · XGBoost, LightGBM</b>정규화, 병렬 계산, 히스토그램(값을 구간으로 묶는 방법) 기법으로 빠르고 강하게 만들었습니다(CatBoost도 같은 시기). 이제 정답 없는 데이터를 다루는 다음 레슨으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">불순도와 정보 이득 손계산</div>
+    <div class="formula">지니 = 1 − Σpᵢ²     엔트로피 = −Σpᵢ log₂pᵢ     정보 이득 = 부모 불순도 − Σ(nₖ/n)·자식 불순도<small>불순도는 클래스가 섞인 정도. 한 클래스뿐이면 0이고, 이진에서 5:5일 때 최대(지니 0.5, 엔트로피 1). 정보 이득은 나눈 뒤 불순도가 줄어든 양</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">부모 노드: 예 6, 아니오 4</span></summary>
+      <div class="pbody"><p>부모 지니 = 1 − (0.6² + 0.4²) = 1 − 0.52 = <b>0.48</b>. 엔트로피 = −0.6 log₂0.6 − 0.4 log₂0.4 = 0.442 + 0.529 ≈ <b>0.971</b>.</p>
+      <p>어떤 질문으로 왼쪽 4개(예 4, 아니오 0)와 오른쪽 6개(예 2, 아니오 4)로 나눴습니다. 왼쪽 지니 = 0. 오른쪽 지니 = 1 − (1/9 + 4/9) = <b>0.444</b>. 가중 평균 = 0.4 × 0 + 0.6 × 0.444 = <b>0.267</b>. 지니 감소 = 0.48 − 0.267 = <b>0.213</b>.</p>
+      <p>엔트로피로는 오른쪽 = 0.918, 가중 = 0.6 × 0.918 = 0.551, <b>정보 이득</b> = 0.971 − 0.551 = <b>0.420</b>.</p></div>
+    </details>
+    <div class="tbl"><table>
+      <tr><th>알고리즘</th><th>분리 기준 · 특징</th></tr>
+      <tr><td class="id">CART</td><td>지니(분류), 분산 감소(회귀). <b>항상 둘로 나눔(이진 분할)</b>. 가지치기에 비용복잡도 사용</td></tr>
+      <tr><td class="id">C4.5</td><td>정보 이득비(gain ratio). 여러 갈래로 나눌 수 있고, 연속형·결측(빠진 값)도 다룸</td></tr>
+      <tr><td class="id">CHAID</td><td>카이제곱 검정(범주형 타깃) 또는 F 검정. 여러 갈래 분할, 통계 검정으로 나눔</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>가지치기(pruning)</b>는 너무 깊어진 트리를 줄여 과적합을 막는 일입니다. 사전 가지치기(max_depth, min_samples_leaf로 미리 제한)와 사후 가지치기(다 키운 뒤 잘라 냄)가 있습니다.</li>
+      <li>장점은 결과를 설명하기 쉽고, 스케일링이 필요 없고, 범주와 수치를 섞어 다룰 수 있다는 점입니다. 단점은 데이터가 조금만 바뀌어도 모양이 크게 변하고(불안정) 깊으면 과적합된다는 점입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>정보 이득비는 정보 이득을 분할 정보량으로 나눈 값이며 C4.5가 씁니다. 값의 종류가 많은 변수(예: ID)가 유리해지는 쏠림을 줄이려는 것입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">배깅과 랜덤 포레스트</div>
+    <ul class="plain">
+      <li><b>랜덤 포레스트</b>는 배깅에 <b>노드마다 특성 일부만 무작위로 후보로 쓰는 방법</b>을 더한 것입니다. 그러면 트리들이 서로 덜 닮아서 분산이 더 줄어듭니다.</li>
+      <li><b>OOB(Out-Of-Bag)</b>는 부트스트랩에 뽑히지 않은 약 36.8% 표본입니다. 이것으로 별도 검증 세트 없이 성능을 어림해 볼 수 있습니다. n = 10이면 한 번도 안 뽑힐 확률은 0.9¹⁰ ≈ 0.349.</li>
+      <li><b>특성 중요도</b>는 특성이 분할에서 불순도를 줄인 양의 합입니다. 값의 종류가 많은 변수가 유리하게 나올 수 있습니다(레슨 10).</li>
+      <li>주요 하이퍼파라미터는 트리 수(n_estimators), 최대 깊이, 후보 특성 수(max_features)입니다. scikit-learn 의 max_features 기본값은 분류가 "sqrt"(특성 수의 제곱근), 회귀가 1.0(전부)입니다. 즉 RandomForestRegressor 를 기본값으로 쓰면 특성을 고르지 않는 단순 배깅이 됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">부스팅과 비교</div>
+    <div class="formula">AdaBoost: α = ½ ln((1−ε)/ε)     오분류 가중치 × eᵅ, 정분류 × e⁻ᵅ<small>ε는 가중 오류율(틀린 표본의 가중치 합). 오류가 작을수록 그 모델의 투표권 α가 커짐</small></div>
+    <p>손계산: 표본 5개 가중치 각 0.2, 약한 모델이 1개 틀리면 ε = 0.2, α = ½ ln 4 = <b>0.693</b>(eᵅ = 2). 틀린 표본 0.2 × 2 = 0.4, 맞힌 4개는 0.2 × 0.5 = 0.1씩 = 0.4. 합 0.8로 나누어 가중치의 합을 1로 맞추면(정규화) 틀린 표본 <b>0.5</b>, 맞힌 표본 각 <b>0.125</b>입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>핵심 특징</th></tr>
+      <tr><td class="id">AdaBoost</td><td>틀린 표본의 가중치를 올려 다음 약한 학습기가 집중하게 함</td></tr>
+      <tr><td class="id">GBM</td><td>이전 모델이 남긴 <b>잔차(음의 기울기)</b>를 다음 트리가 학습</td></tr>
+      <tr><td class="id">XGBoost</td><td>GBM + 정규화 항, 2차 근사, 병렬 분할 탐색, 결측값 자동 처리</td></tr>
+      <tr><td class="id">LightGBM</td><td>히스토그램, <b>leaf-wise</b>(잎 하나씩 키움) 성장, 큰 데이터에 빠름. 작은 데이터에서는 과적합 주의</td></tr>
+      <tr><td class="id">CatBoost</td><td><b>범주형 변수 자동 처리</b>, ordered boosting으로 정답 정보가 새는 것(타깃 누수)을 줄임</td></tr>
+      <tr><td class="id">HistGradientBoosting</td><td>scikit-learn 에 들어 있는 히스토그램 부스팅. 결측값과 범주형을 직접 다루고 조기 종료가 내장. 따로 설치하지 않고 쓰는 첫 선택(<a href="defect.html#l6">defect.html#l6</a>)</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>배깅 vs 부스팅</th></tr>
+      <tr><td class="id">학습 방식</td><td>병렬(서로 독립) vs 순차(앞 모델에 기댐)</td></tr>
+      <tr><td class="id">줄이는 것</td><td>분산 vs 편향(분산도 일부)</td></tr>
+      <tr><td class="id">기본 학습기</td><td>깊은 트리(저편향·고분산) vs 얕은 트리(고편향)</td></tr>
+      <tr><td class="id">과적합</td><td>비교적 안전 vs 반복이 많으면 주의, 이상치(튀는 값)에 민감</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>보팅(voting)</b>은 서로 다른 모델의 결과를 합치는 방법입니다. 하드(다수결)와 소프트(확률 평균)가 있습니다. 예를 들어 세 모델이 A, A, B라고 답하면 하드 보팅의 답은 A입니다.</li>
+      <li><b>스태킹(stacking)</b>은 여러 모델의 예측을 새 특성으로 삼고, 메타 모델(그 예측을 입력으로 받는 모델)이 최종 예측을 내는 방법입니다. 누수를 막으려고 교차 예측(out-of-fold, 학습에 안 쓴 조각으로 낸 예측)을 씁니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>랜덤 포레스트는 "병렬 + 분산 감소", 부스팅은 "순차 + 편향 감소"입니다. 둘을 반대로 쓴 보기가 시험에 자주 나옵니다.</div>
+    <details class="proc"><summary><span class="pid">현황</span><span class="pn">표 데이터 모델의 현재 위치 (2026-12 기준)</span></summary>
+      <div class="pbody"><p><b>부스팅 트리(GBDT)</b> 2022년 그린슈타인 등은 표본 약 1만 건 규모의 표 데이터 45개에서 트리 모델이 당시 딥러닝보다 여전히 낫다고 보고했습니다(NeurIPS 2022). 지금도 운영의 기본입니다. 무료이고, CPU 로 빠르게 예측하며, 수백만 행도 다루고, 도구가 잘 갖춰져 있기 때문입니다.</p>
+      <p><b>표 데이터 기초 모델</b> 수많은 가상 표로 미리 학습해 둔 신경망에 내 학습 데이터를 "예시"로 통째로 넣어, 추가 학습 없이 바로 예측하는 방식입니다. TabPFN v2 가 2025년 1월 네이처에 실리며(표본 1만 건 이하에서 튜닝한 트리보다 좋았다는 보고) 판이 바뀌기 시작했습니다. 개발사는 2026년 5월 TabPFN-3 기술 보고서에서 100만 행 × 200 특성 규모까지 8시간 튜닝한 부스팅 트리를 앞섰다고 밝혔습니다. 이 수치는 개발사 자체 보고이며, 9월의 3.5 판은 2차 자료(위키백과)로만 확인했습니다.</p>
+      <p><b>고르는 법</b> ① 먼저 기본값 GBDT 로 기준선을 만듭니다. ② 데이터가 작거나 중간 크기이고 GPU 가 있으면 기초 모델도 같은 교차검증으로 비교합니다. ③ 쓰기 전에 사용 조건을 확인합니다. TabPFN 2.5 판 이후의 가중치는 비상업 라이선스이고 상업 이용은 별도 계약이나 API 가 필요하다고 알려져 있습니다(공식 라이선스 문서 확인 필요). ④ 예측 속도, 설명 요구, 데이터를 밖으로 내보내도 되는지를 함께 따집니다. 벤치마크 순위가 내 데이터의 순위를 보장하지는 않습니다.</p>
+      <p><small>출처: L. Grinsztajn 외, NeurIPS 2022 · N. Hollmann 외, Nature 2025 · "TabPFN-3: Technical Report", arXiv 2605.13986 (2026-05) · 위키백과 TabPFN 항목(2026-12 열람)</small></p></div>
+    </details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>키넥트의 몸 부위 인식</b>마이크로소프트 연구진은 2011년 깊이 영상(거리를 담은 영상)의 각 픽셀(점)이 몸의 어느 부위인지 결정 트리 숲으로 가려냈습니다. 이렇게 한 장의 깊이 영상만으로 사람의 자세를 실시간으로 알아맞혔습니다. 단순한 트리를 많이 모으면 빠르고 정확한 시스템이 된다는 사례입니다.<small class="src">출처: J. Shotton 외, "Real-time human pose recognition in parts from single depth images", CVPR, 2011</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">트리 한 그루, 랜덤 포레스트, 부스팅 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>유방암 데이터를 층화 분할(클래스 비율을 맞춰 나누기)합니다.
+<pre class="code"><code>from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+X, y = load_breast_cancer(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, random_state=0, stratify=y)</code></pre></li>
+        <li>세 모델을 학습하고 시험 점수를 비교합니다. OOB 점수도 봅니다.
+<pre class="code"><code>from sklearn.tree import DecisionTreeClassifier as DT
+from sklearn.ensemble import RandomForestClassifier as RF
+from sklearn.ensemble import GradientBoostingClassifier
+GB = GradientBoostingClassifier
+t = DT(random_state=0).fit(Xtr, ytr)
+rf = RF(n_estimators=200, oob_score=True,
+        random_state=0).fit(Xtr, ytr)
+gb = GB(random_state=0).fit(Xtr, ytr)
+for m in (t, rf, gb):
+    print(round(m.score(Xte, yte), 3))
+print(round(rf.oob_score_, 3))</code></pre><span class="out">예상 결과: 0.906, 0.953, 0.936, 그리고 OOB 0.97 (한 줄씩 출력)</span></li>
+        <li>레슨의 지니 손계산(예 6, 아니오 4)을 코드로 확인합니다.
+<pre class="code"><code>import numpy as np
+def gini(a, b):
+    p = np.array([a, b]) / (a + b)
+    return 1 - (p ** 2).sum()
+print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">예상 결과: 0.48 0.444</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> n_estimators 를 10, 50, 500 으로 바꿔 RF 점수가 어떻게 변하는지 보세요. 트리 수가 늘어도 과적합이 심해지지 않는 편입니다.</p>
+      <details><summary>결과 확인</summary><p>트리 한 그루는 약 0.906 인데 랜덤 포레스트는 약 0.953 으로 올라 분산 감소 효과가 보입니다. OOB 점수는 별도 검증 세트 없이 얻은 어림값입니다(학습 세트 안에서 구한 값이라 시험 점수와 다를 수 있습니다). 지니 값은 손계산 0.48, 0.444 와 같습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>배깅은 병렬, 부스팅은 순차</b> 배깅은 분산을, 부스팅은 편향을 줄입니다.</p><p><b>CART · C4.5 · CHAID</b> CART는 지니와 이진 분할, C4.5는 정보 이득비, CHAID는 카이제곱의 순서로 외웁니다.</p><p><b>지니는 1에서 뺀다</b> 지니 = 1 − Σp². 이진 5:5이면 최대 0.5입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">분할 선택</p>
+      <p>부모 노드는 예 8, 아니오 8(총 16)입니다. 분할 X는 왼쪽(예 6, 아니오 2)과 오른쪽(예 2, 아니오 6), 분할 Y는 왼쪽(예 8, 아니오 4)과 오른쪽(예 0, 아니오 4)입니다. 지니로 계산해서 어느 분할이 더 좋은지 구하세요.</p>
+      <details><summary>힌트 1</summary><p>부모 지니 = 1 − (0.5² + 0.5²) = 0.5. 자식 지니는 각각 계산해 크기로 가중합니다.</p></details>
+      <details><summary>힌트 2</summary><p>X: 두 자식 모두 (6,2) 구성으로 지니 = 1 − (0.75² + 0.25²). Y: 왼쪽 크기 12, 오른쪽 크기 4.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>X: 자식 지니 = 1 − (0.5625 + 0.0625) = 0.375, 가중 평균 = 0.375, 감소 = 0.5 − 0.375 = <b>0.125</b>. Y: 왼쪽(8,4) 지니 = 1 − (4/9 + 1/9) = 0.444, 오른쪽 순수 = 0. 가중 = (12/16) × 0.444 = 0.333, 감소 = 0.5 − 0.333 = <b>0.167</b>. 따라서 <b>Y</b>가 더 좋은 분할입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>부트스트랩 표본으로 여러 트리를 독립적으로 학습해 결과를 평균·다수결하는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>배깅(랜덤 포레스트)</button>
+        <button class="opt" type="button" data-why="부스팅은 모델을 차례차례 학습하며 앞 모델의 오류를 고쳐 나갑니다. 서로 따로 나란히 학습하는 방식이 아닙니다.">부스팅</button>
+        <button class="opt" type="button" data-why="가지치기는 한 트리가 과적합되지 않도록 가지를 줄이는 방법입니다. 여러 모델을 합치는 앙상블 방식이 아닙니다.">가지치기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 배깅은 복원추출한 표본마다 따로 모델을 만들어 모읍니다. 랜덤 포레스트는 여기에 노드마다 특성을 무작위로 고르는 방법을 더한 것입니다. 기억 한 줄: 배깅은 각자 풀고 다수결.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>AdaBoost에서 이번 약한 학습기가 틀린 표본의 가중치는 다음 단계에서 어떻게 되는가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="가중치가 줄면 틀린 표본이 더 무시됩니다. 부스팅은 틀린 표본에 더 집중하도록 가중치를 올려 줍니다.">감소한다</button>
+        <button class="opt" type="button" data-why="모든 표본의 가중치가 그대로면 앞 모델의 오류를 고치지 못합니다. AdaBoost는 매 단계 가중치를 새로 계산합니다.">변하지 않는다</button>
+        <button class="opt" type="button" data-ok>증가한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 틀린 표본은 eᵅ배로 커져서 다음 학습기가 집중합니다. 부스팅은 틀린 것에 집중한다고 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>노드에 예 6개, 아니오 4개가 있을 때 지니 불순도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.52는 pᵢ²의 합(0.36 + 0.16)입니다. 지니 불순도는 1에서 이 값을 빼야 하므로 0.48입니다.">0.52</button>
+        <button class="opt" type="button" data-ok>0.48</button>
+        <button class="opt" type="button" data-why="0.24는 0.6 × 0.4 하나만 계산한 값입니다. 지니는 1 − Σp²이며 이진에서는 2p(1−p) = 0.48입니다.">0.24</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 1 − (0.36 + 0.16) = 0.48. 이진 분류에서는 2p(1−p)로 빠르게 계산할 수 있고, 5:5일 때 가장 커서 0.5입니다. 기억 한 줄: 5:5가 가장 섞인 상태, 지니 0.5.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>의사결정나무 알고리즘에 대한 설명으로 옳지 않은 것은? (빅데이터분석기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. CART는 분류에서 지니 지수, 회귀에서 분산 감소를 쓰며 항상 이진 분할을 합니다.">CART는 지니 지수를 사용하고 이진 분할을 한다</button>
+        <button class="opt" type="button" data-ok>CHAID는 지니 지수로 이진 분할만 수행한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. C4.5는 정보 이득을 분할 정보량으로 나눈 정보 이득비를 분리 기준으로 사용합니다.">C4.5는 정보 이득비를 분리 기준으로 사용한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 가지치기는 과적합을 줄이기 위해 지나치게 깊은 트리의 가지를 제거하는 과정입니다.">가지치기는 과적합을 줄이기 위한 과정이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). CHAID는 카이제곱 통계량으로 여러 갈래 분할을 하며 지니와 관계가 없습니다. CART는 지니와 이진, C4.5는 정보 이득비, CHAID는 카이제곱으로 짝지어 외우세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">Databricks ML</span></div>
+    <p>지니·엔트로피 계산, CART·C4.5·CHAID 구분, 배깅과 부스팅 비교, 랜덤 포레스트의 OOB와 XGBoost 계열의 특징이 시험에 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>비용복잡도 가지치기</b> 오류와 잎(트리의 맨 끝 칸) 개수에 α 벌점을 주어 트리를 줄이는 CART의 방식입니다.</li>
+      <li><b>극단 랜덤 트리(Extra Trees)</b> 나누는 기준값(임계값)까지 무작위로 골라서 분산을 더 줄입니다.</li>
+      <li><b>XGBoost 주요 하이퍼파라미터</b> learning_rate, max_depth, subsample, colsample_bytree, early_stopping_rounds 입니다. 학습률을 낮추면 트리가 더 많이 필요하므로, 트리 수는 넉넉히 주고 검증 점수가 멈추면 끊는 조기 종료로 정합니다. 튜닝 실습은 <a href="defect.html#l7">defect.html#l7</a>에 있습니다.</li>
+      <li><b>히스토그램 기반 분할</b> 연속값을 구간으로 묶어서 나눌 지점을 빨리 찾게 하는, LightGBM의 핵심 기술입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>지금까지는 정답이 있는 지도학습이었습니다. 다음 <a href="#l7">비지도 학습</a>에서는 정답 없이 구조를 찾습니다. 딥러닝 쪽 앙상블 감각은 <a href="dl.html#l5">dl.html#l5</a>에서 만납니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>비지도 학습</h2>
+  <p class="hook">1854년 런던 콜레라 때 한 의사가 사망자 위치를 지도에 점으로 찍었더니 한 우물 주변에 몰려 있었습니다. 점들을 묶는 눈이 군집화의 시작입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>현실의 데이터는 대부분 정답 라벨이 없습니다. 고객 100만 명을 사람이 일일이 "VIP, 일반, 이탈 위험"으로 표시할 수는 없습니다. 정답 없이 데이터가 스스로 보여 주는 구조(그룹, 패턴, 핵심 축)를 찾아내는 것이 비지도 학습입니다. 고객을 나누는 마케팅, 이상 탐지(보통과 다른 것 찾기), 추천, 시각화의 출발점입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>잡동사니 서랍을 정리하는 일입니다. 정해진 분류표는 없지만 비슷한 것끼리 모으다 보면 "문구류, 충전기, 열쇠" 그룹이 생깁니다. 그룹의 개수와 기준은 사람이 정해야 합니다. 다른 기준으로 모으면 다른 그룹이 생긴다는 점이 정답 있는 분류와 다릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">군집화(clustering)</span>는 비슷한 샘플끼리 묶는 일입니다. 방법으로는 k-평균, 계층적, DBSCAN, GMM, SOM이 있습니다.</li>
+      <li><span class="term">차원 축소(dimensionality reduction)</span>는 특성 수를 줄이면서 핵심 정보는 남기는 일입니다. PCA, t-SNE, UMAP이 대표 방법입니다.</li>
+      <li><span class="term">연관 규칙(association rule)</span>은 "A를 사면 B도 산다" 같이 함께 나타나는 패턴을 찾는 일입니다. 지지도(얼마나 자주 나오나), 신뢰도(A를 산 사람 중 B도 산 비율), 향상도(우연보다 몇 배 더 같이 나오나)라는 세 숫자로 평가합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 학교 운동장에 학생 300명이 흩어져 서 있습니다. 선생님이 "깃발 3개를 꽂고 각자 가장 가까운 깃발 밑으로 모이세요"라고 합니다. 모인 뒤 각 무리의 한가운데로 깃발을 옮기고 다시 가까운 깃발로 모이게 합니다.</p><p>깃발이 더는 안 움직일 때까지 반복하면 무리가 완성됩니다. 깃발이 <b>중심</b>이고 이 반복이 <b>k-평균</b>입니다. 깃발을 몇 개 꽂을지(k)는 사람이 고릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1901 · 칼 피어슨의 PCA</b>PCA(주성분 분석)는 분산(퍼진 정도)이 큰 방향으로 데이터를 요약했습니다. <em>그런데</em> 직선 방향(선형)으로만 요약해서 휘어진 구조는 놓칩니다.</li>
+      <li><b>1957~1967 · 로이드와 맥퀸의 k-평균</b>로이드가 1957년 알고리즘을 만들었고(1982년 공개), 맥퀸이 1967년 "k-means"라는 이름을 썼습니다. <em>그런데</em> k를 미리 정해야 하고, 공처럼 둥근 군집만 잘 찾습니다.</li>
+      <li><b>1994 · 아그라왈과 스리칸트의 Apriori</b>연관 규칙(함께 나타나는 패턴)을 빠르게 찾는 알고리즘을 냈습니다. <em>그런데</em> 모양이 제멋대로인 군집은 여전히 찾기 어려웠습니다.</li>
+      <li><b>1996 · 에스터 등의 DBSCAN</b>점이 빽빽한 정도(밀도)로 아무 모양의 군집과 노이즈(어느 군집에도 못 끼는 점)를 찾았습니다. <em>그런데</em> 특성이 많은 데이터(고차원)를 눈으로 보기는 어려웠습니다.</li>
+      <li><b>2008 · 반데르마텐과 힌턴의 t-SNE</b>특성이 많은 데이터를 2차원 지도로 그려 주었습니다(UMAP은 2018). 이제 모델에 넣을 데이터를 다듬는 다음 레슨으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">k-평균 손추적과 평가</div>
+    <ol>
+      <li>중심(centroid, 군집의 한가운데) k개를 처음 위치에 놓습니다.</li>
+      <li>각 점을 가장 가까운 중심의 군집에 넣습니다.</li>
+      <li>각 군집의 평균으로 중심을 다시 계산합니다.</li>
+      <li>배정이 안 바뀔 때까지 2~3을 반복합니다.</li>
+    </ol>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">1차원 점 1, 2, 6, 7, 12 / k = 2</span></summary>
+      <div class="pbody"><p>초기 중심 1, 7. 거리로 배정: 1, 2 → 중심 1, 그리고 6, 7, 12 → 중심 7. 새 중심 = (1+2)/2 = <b>1.5</b>, (6+7+12)/3 = <b>8.33</b>.</p>
+      <p>재배정: 6은 |6−1.5| = 4.5 대 |6−8.33| = 2.33이므로 그대로 오른쪽. 바뀐 점이 없어 <b>수렴</b>(더는 변하지 않고 멈춤)합니다. 군집 안에서 중심과의 거리 제곱을 더한 값(SSE, inertia) =(0.25 + 0.25) + (5.44 + 1.78 + 13.44) ≈ <b>21.17</b>.</p></div>
+    </details>
+    <ul class="plain">
+      <li><b>엘보(elbow) 방법</b>은 k를 늘려 가며 SSE를 그렸을 때 팔꿈치처럼 꺾이는 지점을 적당한 k로 고르는 방법입니다. k가 늘수록 SSE는 항상 줄어들기 때문에, 줄어드는 폭이 확 꺾이는 곳을 봅니다. 실제 데이터에서는 꺾이는 곳이 뚜렷하지 않을 때가 많아, 실루엣 점수와 "이 묶음으로 업무에서 다르게 행동할 수 있는가"를 함께 봅니다.</li>
+      <li><b>실루엣 계수</b>는 s = (b − a) ÷ max(a, b)입니다. a는 같은 군집 안의 평균 거리, b는 가장 가까운 다른 군집까지의 평균 거리입니다. −1~1이며 1에 가까울수록 좋습니다. 위 예에서 점 2: a = 1, b = (4 + 5 + 10)/3 = 6.33이므로 s = 5.33 ÷ 6.33 ≈ <b>0.84</b>.</li>
+      <li><b>한계</b>는 이렇습니다. 처음 중심을 어디에 두느냐에 따라 결과가 달라집니다(k-means++로 줄임). 둥근 군집만 가정하고, 이상치(튀는 값)와 스케일(값의 크기)에 민감하며, k를 미리 정해야 합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>k-평균은 군집 중심을 평균으로 잡으므로 이상치에 약합니다. 중심을 실제 데이터 점으로 잡는 변형이 k-메도이드(k-medoids)입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">계층적 군집, DBSCAN, GMM, SOM</div>
+    <p><b>계층적 군집</b>은 가까운 군집을 차례로 합치며(응집형) 덴드로그램(dendrogram, 나무 그림)을 만듭니다. 원하는 높이에서 자르면 군집 수가 정해지므로 k를 미리 정할 필요가 없습니다. 군집 {1, 2}와 {6, 7} 사이의 거리는 연결법(군집 사이 거리를 재는 방식)에 따라 다릅니다.</p>
+    <div class="tbl"><table>
+      <tr><th>연결법</th><th>기준 · 위 예의 값</th></tr>
+      <tr><td class="id">단일(single)</td><td>가장 가까운 쌍. 2↔6 = <b>4</b>. 긴 사슬 모양이 생기기 쉬움</td></tr>
+      <tr><td class="id">완전(complete)</td><td>가장 먼 쌍. 1↔7 = <b>6</b>. 조밀한 군집</td></tr>
+      <tr><td class="id">평균(average)</td><td>모든 쌍의 평균. (5+6+4+5)/4 = <b>5</b></td></tr>
+      <tr><td class="id">와드(Ward)</td><td>합쳤을 때 군집 안 퍼짐이 가장 적게 늘어나는 쌍. 비슷한 크기의 군집이 생김</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>특징</th></tr>
+      <tr><td class="id">DBSCAN</td><td>밀도 기반. <b>eps</b>(반경)와 <b>minPts</b>(최소 이웃 수). 군집 수를 안 정해도 됨, 아무 모양, 노이즈 분리</td></tr>
+      <tr><td class="id">GMM</td><td>가우시안(종 모양 분포) 혼합 모형. 각 샘플이 군집에 속할 <b>확률</b>을 구함(소프트 군집). EM 알고리즘으로 학습</td></tr>
+      <tr><td class="id">SOM</td><td>자기조직화지도(Kohonen). 격자로 놓인 뉴런이 입력 분포를 닮도록 학습하며, 이웃 관계를 지켜 특성 많은 데이터를 낮은 차원의 지도로 바꿈</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>DBSCAN 점 종류</b>는 세 가지입니다. 핵심점은 eps 안에 자신을 포함해 minPts개 이상이 있는 점입니다. 경계점은 핵심점 근처에 있지만 스스로는 이웃이 부족한 점입니다. 노이즈는 어디에도 못 끼는 점입니다. 예: eps = 1.5, minPts = 3이고 점 {1, 2, 3, 10}이면 2는 핵심(1, 2, 3), 1과 3은 경계, 10은 <b>노이즈</b>.</li>
+      <li><b>EM 알고리즘</b>은 두 단계를 반복합니다. E단계는 현재 모수(모델의 값)로 각 샘플이 군집에 속하는 정도를 계산하고, M단계는 그 정도로 평균, 공분산, 가중치를 새로 구합니다. 군집 수는 AIC·BIC로 고릅니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>k-평균은 하드 군집(하나에만 소속), GMM은 소프트 군집(확률 소속)입니다. DBSCAN은 밀도가 서로 다른 군집과 특성이 아주 많은 데이터(고차원)에 약합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">차원 축소 비교</div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>특징</th></tr>
+      <tr><td class="id">PCA</td><td>선형, 비지도. 분산이 가장 큰 방향의 직교(서로 수직) 축. 설명 분산 비율로 축 개수를 고름(고유값 6, 3, 1이면 60%, 30%, 10%). 스케일링 필수</td></tr>
+      <tr><td class="id">t-SNE</td><td>비선형, 시각화용. 가까운 이웃 구조를 지키며 perplexity(이웃 범위) 조정. 군집 사이 거리와 크기는 믿을 수 없고, 새 데이터 변환이 어려움</td></tr>
+      <tr><td class="id">UMAP</td><td>비선형. t-SNE보다 빠르고 새 데이터 변환 가능. 전체 구조를 더 잘 지킨다고 흔히 말하지만, 처음 배치(초기화)를 같게 주면 t-SNE와 차이가 크지 않다는 연구도 있음(Kobak·Linderman, 2021)</td></tr>
+      <tr><td class="id">LDA</td><td>선형, <b>지도</b>. 클래스 사이 분산 ÷ 클래스 안 분산이 가장 커지는 축. 분류 전에 쓰는 전처리용</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>PCA는 라벨을 보지 않는 비지도(분산 최대), LDA는 라벨을 쓰는 지도(분리 최대)입니다. 선형판별분석 LDA와 토픽 모델(글의 주제를 찾는 방법) Latent Dirichlet Allocation은 약어만 같습니다. PCA의 수학은 <a href="math.html#l8">math.html#l8</a>입니다.</div>
+    <div class="note"><b>그림을 믿기 전에</b> t-SNE 와 UMAP 그림에서 덩어리의 크기와 덩어리 사이 거리는 설정값(perplexity, n_neighbors)과 난수에 따라 달라집니다. 잡음뿐인 데이터에서도 덩어리가 보일 수 있습니다. 그래서 그림은 "살펴보기"에만 쓰고, 군집 수 같은 결론은 원래 데이터(또는 PCA 결과)에서 군집화하고 실루엣 같은 지표로 확인해 내립니다. 설정을 두세 가지로 바꿔 그려도 남는 구조만 믿습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">연관 규칙과 Apriori</div>
+    <div class="formula">지지도(A→B) = P(A∩B)     신뢰도 = P(B|A)     향상도 = 신뢰도 ÷ P(B)<small>향상도 &gt; 1이면 양의 연관, = 1이면 독립, &lt; 1이면 음의 연관</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">장바구니 5건</span></summary>
+      <div class="pbody"><p>T1 {빵, 우유}, T2 {빵, 버터}, T3 {빵, 우유, 버터}, T4 {우유}, T5 {빵, 우유}. 빵 4건, 우유 4건, 버터 2건, 빵+우유 3건, 빵+버터 2건.</p>
+      <p><b>빵 → 우유</b>: 지지도 3/5 = 0.6, 신뢰도 3/4 = 0.75, 향상도 0.75 ÷ (4/5) = <b>0.9375</b>(1 미만, 음의 연관). <b>버터 → 빵</b>: 지지도 2/5 = 0.4, 신뢰도 2/2 = 1.0, 향상도 1.0 ÷ 0.8 = <b>1.25</b>(양의 연관).</p></div>
+    </details>
+    <ul class="plain">
+      <li><b>Apriori</b>는 "자주 나오는 항목 묶음의 일부만 뽑은 묶음도 자주 나온다"는 성질을 씁니다. 그래서 지지도가 최소 기준에 못 미치는 묶음은, 그것을 포함하는 더 큰 묶음과 함께 후보에서 뺍니다(가지치기). 데이터를 여러 번 훑어야 하는 것이 단점입니다. FP-Growth는 트리를 써서 이 단점을 줄였습니다.</li>
+      <li>높은 신뢰도만으로는 부족합니다. 우유가 어차피 흔하면 신뢰도가 높아도 향상도는 1에 가깝습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>존 스노의 콜레라 지도</b>1854년 런던 소호 지역에서 콜레라가 퍼졌을 때, 의사 존 스노는 사망 지점을 지도에 표시했습니다. 그 결과 사망 지점이 브로드 스트리트 공동 우물 근처에 몰려 있음을 보였고, 우물 펌프 손잡이를 떼도록 설득했습니다. 위치 데이터를 묶어 보는 군집 분석의 옛날 대표 사례로 자주 언급됩니다.<small class="src">출처: J. Snow, "On the Mode of Communication of Cholera", 2판, 1855</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">k-평균의 k 고르기와 연관 규칙 손계산 확인</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>점 300개로 이루어진 3개 덩어리 데이터를 만듭니다.
+<pre class="code"><code>from sklearn.datasets import make_blobs
+X, _ = make_blobs(n_samples=300, centers=3,
+                  random_state=0)</code></pre></li>
+        <li>k = 2~5 로 군집화하고 SSE(inertia, 군집 안 거리 제곱의 합)와 실루엣 점수를 봅니다.
+<pre class="code"><code>from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+for k in (2, 3, 4, 5):
+    km = KMeans(n_clusters=k, n_init=10, random_state=0)
+    km.fit(X)
+    print(k, round(km.inertia_, 1),
+          round(silhouette_score(X, km.labels_), 3))</code></pre><span class="out">예상 결과: 2 1010.1 0.446 / 3 536.4 0.484 / 4 448.6 0.411 / 5 372.2 0.39 (한 줄씩 출력)</span></li>
+        <li>레슨의 장바구니 5건으로 버터 → 빵의 지지도, 신뢰도, 향상도를 계산합니다.
+<pre class="code"><code>T = [{"빵","우유"}, {"빵","버터"}, {"빵","우유","버터"},
+     {"우유"}, {"빵","우유"}]
+n = len(T)
+c = lambda s: sum(s &lt;= t for t in T)
+a, b = {"버터"}, {"빵"}
+sup = c(a | b) / n
+conf = c(a | b) / c(a)
+print(sup, conf, conf / (c(b) / n))</code></pre><span class="out">예상 결과: 0.4 1.0 1.25</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> make_blobs 의 centers 를 4 로 바꾸고 같은 실행을 해서 실루엣 점수가 가장 높은 k 가 무엇인지 확인하세요.</p>
+      <details><summary>결과 확인</summary><p>SSE 는 k 가 늘수록 항상 줄지만 실루엣 점수는 k = 3 에서 약 0.484 로 가장 높습니다. 데이터를 3개 덩어리로 만들었으니 맞는 결과입니다. 연관 규칙 값 0.4, 1.0, 1.25 는 레슨의 손계산과 같습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>지지 · 신뢰 · 향상</b> 지지도는 전체 거래가 기준이고, 신뢰도는 A를 산 거래가 기준입니다. 향상도는 B가 평소 나오는 비율보다 몇 배인지 나타냅니다.</p><p><b>PCA는 분산, LDA는 라벨</b> PCA는 라벨을 안 보고 분산을 최대로 만들고, LDA는 라벨을 보고 클래스 분리를 최대로 만듭니다.</p><p><b>eps와 minPts</b> DBSCAN은 반경(eps)과 최소 이웃 수(minPts), 이 둘만 정하면 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">연관 규칙 계산</p>
+      <p>거래 10건 중 A 구매 5건, B 구매 4건, A와 B 동시 구매 3건입니다. 규칙 A → B의 지지도, 신뢰도, 향상도를 구하고 그 뜻을 설명하세요.</p>
+      <details><summary>힌트 1</summary><p>지지도는 전체 대비 동시 구매 비율, 신뢰도는 A를 산 사람 중 B도 산 비율입니다.</p></details>
+      <details><summary>힌트 2</summary><p>향상도 = 신뢰도 ÷ P(B). P(B) = 4/10입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>지지도 = 3/10 = <b>0.3</b>. 신뢰도 = 3/5 = <b>0.6</b>. 향상도 = 0.6 ÷ 0.4 = <b>1.5</b>. 향상도가 1보다 크므로 A를 산 사람이 B를 살 가능성이 일반 고객보다 1.5배 높은 <b>양의 연관</b>입니다. 검산: 독립이면 동시 구매는 10 × 0.5 × 0.4 = 2건이고 관측 3건은 그 1.5배입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>k-평균에서 엘보(elbow) 방법으로 정하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>군집의 수 k</button>
+        <button class="opt" type="button" data-why="학습률은 경사하강법 계열의 하이퍼파라미터입니다. 엘보 방법은 군집 수를 늘리며 SSE가 꺾이는 곳을 보는 방법입니다.">학습률</button>
+        <button class="opt" type="button" data-why="좋은 초기 중심을 고르는 일은 k-means++ 같은 방법이 맡습니다. 엘보는 군집의 개수를 고르는 방법입니다.">최적의 초기 중심점</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. k별 SSE 곡선이 팔꿈치처럼 꺾이는 지점을 k로 고릅니다. 실루엣 계수도 k를 고르는 대표 방법입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>연관 규칙에서 신뢰도(confidence)의 정의는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="전체 거래 중 A와 B가 함께 나온 비율은 지지도입니다. 신뢰도는 A가 나온 거래만을 기준으로 삼습니다.">전체 거래 중 A와 B가 함께 포함된 비율</button>
+        <button class="opt" type="button" data-ok>A가 포함된 거래 중 B도 포함된 비율</button>
+        <button class="opt" type="button" data-why="신뢰도를 B의 독립 구매 확률로 나눈 것은 향상도입니다. 향상도는 우연히 같이 나올 때보다 몇 배인지를 나타냅니다.">신뢰도를 B의 전체 구매 비율로 나눈 값</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 신뢰도 = P(B|A) = 지지도(A∩B) ÷ 지지도(A). 지지도는 전체 기준, 신뢰도는 A 기준, 향상도는 신뢰도 ÷ P(B)입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>전체 5건 중 빵 4건, 버터 2건, 빵과 버터 동시 2건일 때 규칙 버터 → 빵의 향상도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1.0은 신뢰도입니다(버터를 산 2건 모두 빵도 삼). 향상도는 여기에 P(빵) = 0.8을 나눠야 합니다.">1.0</button>
+        <button class="opt" type="button" data-why="0.4는 지지도(2/5)입니다. 향상도는 신뢰도와 P(빵)의 비로 구하며 지지도만으로는 계산하지 않습니다.">0.4</button>
+        <button class="opt" type="button" data-ok>1.25</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 신뢰도 2/2 = 1.0, P(빵) = 4/5 = 0.8, 향상도 = 1.0 ÷ 0.8 = 1.25로 양의 연관입니다. 지지도, 신뢰도, 향상도를 순서대로 계산하세요. 기억 한 줄: 향상도 1이 기준선, 넘으면 짝꿍.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>DBSCAN에 대한 설명으로 옳지 않은 것은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. DBSCAN은 eps와 minPts로 정의한 밀도가 높은 영역을 군집으로 봅니다.">밀도가 높은 영역을 군집으로 정의한다</button>
+        <button class="opt" type="button" data-ok>군집의 수를 사전에 반드시 지정해야 한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 어느 군집에도 속하지 않는 점을 노이즈(이상치)로 분리하는 것이 DBSCAN의 장점입니다.">노이즈 점을 따로 구분해 낼 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 거리가 아니라 밀도의 연결로 군집을 만들기 때문에 초승달처럼 임의 모양의 군집도 찾습니다.">원형이 아닌 임의 모양의 군집도 찾을 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 군집 수를 미리 정하는 것은 k-평균의 특징입니다. DBSCAN은 eps와 minPts만 정하면 군집 수가 자동으로 나옵니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span></div>
+    <p>k-평균 절차와 한계, 연결법 비교, DBSCAN 용어, 연관 규칙 세 지표의 계산, PCA와 LDA의 차이가 개념 문제와 계산 문제로 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>k-means++</b> 서로 멀리 떨어진 곳에 처음 중심을 놓는 방법입니다. 그러면 더 빨리 멈추고 결과도 좋아집니다. scikit-learn KMeans 의 기본 초기화이며, 반복 횟수 n_init 기본값은 "auto"(k-means++ 이면 1회)입니다. 결과가 흔들리면 실습처럼 n_init=10 을 직접 줍니다.</li>
+      <li><b>HDBSCAN·OPTICS</b> 밀도가 다른 군집을 다루는 DBSCAN의 확장입니다. HDBSCAN 은 scikit-learn 에 들어 있습니다(sklearn.cluster.HDBSCAN). 문장을 임베딩으로 바꾼 뒤 UMAP 으로 줄이고 HDBSCAN 으로 묶는 흐름이 문서 주제 묶기에 자주 쓰입니다.</li>
+      <li><b>오토인코더</b> 신경망으로 하는, 직선이 아닌(비선형) 차원 축소입니다. <a href="dl.html#l9">dl.html#l9</a>를 참고하세요.</li>
+      <li><b>군집 평가</b> 정답 라벨이 있을 때 쓰는 조정 랜드 지수(ARI)와, 라벨 없이 쓰는 Davies-Bouldin 지수를 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>다음 <a href="#l8">특성 공학 · 불균형 · 튜닝</a>에서 모델에 넣을 데이터를 고르고 가공하고, 알맞은 설정을 찾는 실무 기술로 넘어갑니다. 추천 시스템 확장은 <a href="#l9">레슨 9</a>입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>특성 공학 · 불균형 · 튜닝</h2>
+  <p class="hook">신용카드 거래 약 28만 건 중 사기는 492건(약 0.17%). 전부 "정상"이라고 답해도 정확도가 약 99.8%입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>실무에서 모델 성능을 가장 크게 바꾸는 것은 알고리즘 선택이 아니라 데이터를 어떻게 다듬느냐입니다. "쓰레기를 넣으면 쓰레기가 나온다(garbage in, garbage out)"는 말 그대로입니다. 이 레슨의 주제는 세 가지입니다. 어떤 특성을 넣을지, 수가 적은 클래스(소수 클래스)를 어떻게 다룰지, 설정값을 어떻게 찾을지입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>요리에서 레시피(알고리즘)가 같아도 재료 손질(특성 공학)이 맛을 좌우합니다. 불균형 데이터는 반 학생 100명 중 지각생 2명을 찾는 일과 같습니다. "전원 정시 출석"이라고 답하면 98점이지만 쓸모없습니다. 튜닝은 오븐 온도와 시간을 조금씩 바꿔 가며 맛을 보는 일입니다. 다만 맛 평가(검증)가 부정확하면 엉뚱한 설정을 고르게 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">특성 선택(feature selection)</span>은 쓸모 있는 특성만 고르는 일입니다. 필터, 래퍼, 임베디드 세 방식이 있습니다. 특성 공학은 이렇게 특성을 고르고 새로 만드는 작업 전체를 말합니다.</li>
+      <li><span class="term">불균형 데이터(imbalanced data)</span>는 클래스 비율이 크게 치우친 데이터입니다. 샘플링(데이터를 뽑거나 늘리는 일), 가중치, 임계값(양성과 음성을 가르는 기준값), 평가 지표로 다룹니다.</li>
+      <li><span class="term">하이퍼파라미터 튜닝</span>은 그리드, 랜덤, 베이지안 탐색으로 알맞은 설정을 찾는 일입니다. 설정은 검증으로 평가합니다. 이때 성능이 실제보다 좋게 나오는 쏠림은 <b>중첩 교차검증</b>으로 막습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 사과 97개와 썩은 사과 3개가 섞인 상자에서 썩은 것을 찾습니다. "전부 멀쩡하다"고 답하면 정확도가 97%지만 썩은 사과를 하나도 못 찾았습니다.</p><p>썩은 사과를 놓칠 때 벌점을 크게 주면(클래스 가중치) 모델이 썩은 쪽에 더 신경 씁니다. 정확도는 조금 내려가도 <b>재현율</b>이 크게 오릅니다. 이것이 곧 <b>불균형 대처</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1997 · 코하비와 존의 래퍼 방식</b>모델 성능으로 특성 묶음(부분집합)을 평가하는 방법을 정리했습니다. <em>그런데</em> 만들 수 있는 조합이 많아 계산이 오래 걸립니다.</li>
+      <li><b>2002 · 차울라 등의 SMOTE</b>소수 클래스의 합성 샘플(인공으로 만든 샘플)을 만들어 불균형을 줄였습니다. <em>그런데</em> 데이터를 다듬어도 모델의 설정값을 잘못 고르면 소용이 없었고, 모든 조합을 다 해 보기에는 경우가 너무 많았습니다.</li>
+      <li><b>2012 · 버그스트라와 벤지오의 랜덤 탐색</b>그리드(모든 조합을 해 보는 방식)보다 무작위 탐색이 같은 시간으로 더 효율적임을 보였습니다. <em>그런데</em> 한 번 평가하는 데 드는 비용이 크면 무작위도 낭비입니다.</li>
+      <li><b>2012 · 스눅 등의 베이지안 최적화</b>지금까지의 결과를 보고 잘될 것 같은 설정을 골라 시도하는 방식을 소개했습니다. <em>그런데</em> 나쁜 시도를 일찍 버리는 방법이 더 필요했습니다.</li>
+      <li><b>2017 · 리 등의 Hyperband</b>성과가 나쁜 시도를 일찍 멈춰 시간과 계산 자원을 아낍니다. 이제 시간 순서가 있는 데이터를 다루는 다음 레슨으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">특성 선택과 변환</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>원리 · 예</th></tr>
+      <tr><td class="id">필터(filter)</td><td>모델과 상관없이 통계로 점수를 매김. 상관계수, 카이제곱, ANOVA F, 상호정보량, 분산 임계. 빠름</td></tr>
+      <tr><td class="id">래퍼(wrapper)</td><td>모델을 실제로 학습해 특성 조합을 평가. 전진·후진 선택, RFE(특성을 하나씩 빼 가며 반복). 정확하지만 느림</td></tr>
+      <tr><td class="id">임베디드(embedded)</td><td>학습하는 중에 선택이 함께 일어남. Lasso, 트리 기반 중요도, 엘라스틱넷. 필터와 래퍼의 중간</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>파생 변수</b>는 기존 변수를 조합해 새 의미를 가진 변수를 만든 것입니다. 예로 몸무게 ÷ 키²(BMI), 날짜에서 뽑은 요일·월·공휴일 여부, 구매 횟수 ÷ 방문 횟수(전환율)가 있습니다.</li>
+      <li><b>구간화(binning)</b>는 연속된 값을 구간으로 묶는 일입니다. 등폭(0~100을 4구간이면 폭 25)과 등빈도(8개 값을 4구간이면 구간당 2개)가 있습니다. 이상치(튀는 값)의 영향을 줄이고 곡선 같은 관계도 나타낼 수 있지만, 세부 정보가 사라집니다.</li>
+      <li><b>인코딩</b>은 글자로 된 범주를 숫자로 바꾸는 일입니다. 원-핫은 범주를 0/1 열로, 레이블은 정수로 바꾸고, 타깃 인코딩은 범주별 정답 평균으로 바꿉니다(누수 주의). 종류가 수백 개인 범주(우편번호 등)에 원-핫을 쓰면 열이 폭발하므로 타깃 인코딩이나 범주형을 직접 받는 부스팅 모델을 씁니다. scikit-learn 의 TargetEncoder 는 fit_transform 때 조각을 나눠 계산해(교차 적합) 자기 정답이 자기 값에 새는 것을 막아 줍니다.</li>
+      <li><b>스케일링</b>은 값의 크기를 맞추는 일입니다. 표준화는 z = (x − μ) ÷ σ, 정규화(min-max)는 (x − min) ÷ (max − min)로 계산합니다. 예: 범위 10~60에서 x = 20은 (20−10)/50 = <b>0.2</b>, 평균 60·표준편차 5에서 x = 70은 z = <b>2</b>. 이상치가 많으면 중앙값과 IQR(중간 50%가 퍼진 폭)을 쓰는 RobustScaler를 씁니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>트리 기반 모델은 스케일링이 필요 없지만, k-NN·SVM·로지스틱(정규화)·신경망은 필요합니다. 결측치(빠진 값)를 평균으로 채울 때도 학습 세트의 평균만 써야 누수가 생기지 않습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">불균형 데이터 대처</div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>내용 · 주의</th></tr>
+      <tr><td class="id">언더샘플링</td><td>다수 클래스를 줄임. 빠르지만 정보를 잃음</td></tr>
+      <tr><td class="id">오버샘플링</td><td>소수 클래스를 복제. 과적합 위험</td></tr>
+      <tr><td class="id">SMOTE</td><td>소수 샘플과 이웃 사이 <b>선분 위에 합성 샘플</b>을 만듦</td></tr>
+      <tr><td class="id">클래스 가중치</td><td>소수 클래스 오류에 큰 벌점. 데이터는 그대로</td></tr>
+      <tr><td class="id">임계값 이동</td><td>확률 임계값을 0.5보다 낮춰 재현율을 높임</td></tr>
+    </table></div>
+    <div class="formula">SMOTE: x_new = x + λ(x_neighbor − x),  0 ≤ λ ≤ 1<small>예: x = (2, 3), 이웃 (4, 7), λ = 0.5이면 새 점 (3, 5)</small></div>
+    <p>클래스 가중치는 보통 w = n ÷ (클래스 수 × 클래스별 개수)로 정합니다. n = 1000, 소수 50, 다수 950이면 소수 가중치 = 1000 ÷ (2 × 50) = <b>10</b>, 다수 = 1000 ÷ (2 × 950) ≈ <b>0.526</b>입니다.</p>
+    <ul class="plain">
+      <li>평가는 정확도 대신 재현율, 정밀도, F1, PR-AUC를 쓰고, 층화 분할(클래스 비율을 맞춰 나누기)을 합니다.</li>
+      <li><b>샘플링은 학습 세트에만</b> 적용합니다. 나누기 전에 하면 합성 샘플이 검증 세트로 새어 나가 성능이 부풀려집니다. 교차검증에서는 각 학습 폴드(나눈 조각)에만 적용하세요(파이프라인).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>SMOTE는 소수 데이터 사이에 새 점을 끼워 넣는 것(보간)이지 복제가 아닙니다. 단순 복제는 랜덤 오버샘플링입니다. 또 검증·시험 세트의 비율은 실제 분포 그대로 둬야 합니다.</div>
+    <div class="note"><b>샘플링부터 하지 않습니다</b> 불균형은 그 자체가 병이 아닙니다. 순서는 ① 지표를 바꾸고(PR-AUC, 재현율) ② 임계값을 검증 데이터로 고르고(<a href="#l4">레슨 4</a>) ③ 그래도 부족하면 가중치, 마지막으로 샘플링입니다. 부스팅 같은 강한 모델에서는 임계값만 잘 골라도 SMOTE 와 비슷하다는 비교 연구가 있습니다(Elor·Averbuch-Elor, 2022). 또 가중치와 샘플링은 예측 확률을 실제보다 부풀립니다(van den Goorbergh 외, JAMIA 2022). 확률을 비용 계산에 쓸 거라면 가중치 없이 학습하거나 보정합니다(<a href="#l10">레슨 10</a>). 결함 데이터의 비교는 <a href="defect.html#l5">defect.html#l5</a>에 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">하이퍼파라미터 탐색과 중첩 교차검증</div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>특징</th></tr>
+      <tr><td class="id">그리드 탐색</td><td>모든 조합을 하나도 빠짐없이 시도. 파라미터가 늘면 조합이 폭발적으로 늘어남</td></tr>
+      <tr><td class="id">랜덤 탐색</td><td>범위에서 무작위로 뽑음. 같은 시간으로 중요한 파라미터를 더 다양하게 살피며, 보통 그리드보다 효율적</td></tr>
+      <tr><td class="id">베이지안 탐색</td><td>지금까지의 결과로 대리 모델(결과를 어림해 주는 모델, GP·TPE)을 만들고 잘될 곳을 골라 시도. 평가가 비쌀 때 유리</td></tr>
+    </table></div>
+    <p>손계산: 파라미터 3개의 후보가 4, 5, 3개이면 조합 4 × 5 × 3 = <b>60</b>, 5-겹 교차검증이면 모델 학습 60 × 5 = <b>300</b>회입니다. (합 4 + 5 + 3 = 12가 아닙니다.)</p>
+    <ul class="plain">
+      <li><b>조기 종료(early stopping)</b>는 검증 오차가 정해 둔 횟수(patience) 동안 나아지지 않으면 학습을 멈추는 방법입니다. 과적합과 시간을 함께 줄이며, 부스팅의 트리 수를 정할 때도 씁니다.</li>
+      <li><b>중첩 교차검증(nested CV)</b>은 안쪽 반복에서 튜닝하고 바깥쪽 반복에서 성능을 재는 방법입니다. 튜닝에 쓴 검증 점수를 최종 성능으로 말하면 실제보다 좋게 나오므로 둘을 나눕니다. 바깥 5, 안쪽 3, 후보 10이면 약 5 × 3 × 10 = <b>150</b>회 학습합니다.</li>
+      <li><b>튜닝의 분할도 데이터 구조를 따릅니다.</b> GridSearchCV 의 cv 에 숫자만 주면 무작위(층화) k-겹입니다. 한 사람의 행이 여러 줄이면 GroupKFold, 시간 순서가 있으면 TimeSeriesSplit 을 cv 에 넘깁니다. 그렇지 않으면 누수된 점수로 설정을 고르게 됩니다. 전처리는 Pipeline 에 넣어 통째로 탐색에 넘깁니다(SMOTE 같은 샘플링은 imbalanced-learn 의 Pipeline 을 써야 들어갑니다).</li>
+    </ul>
+    <div class="note"><b>실무 순서</b> 먼저 기준선 모델(baseline, 비교의 기준이 되는 단순한 모델)을 만들고, 특성 공학, 알고리즘 비교, 튜닝을 거쳐 마지막에 시험 세트로 최종 평가합니다. 튜닝부터 시작하지 않습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>신용카드 사기 탐지 공개 데이터</b>ULB 머신러닝 그룹이 공개한 데이터는 2013년 9월 유럽 카드 거래 이틀 치 284,807건 중 사기가 492건(0.172%)입니다. 이 정도로 치우치면 정확도는 의미가 없습니다. 그래서 PR 곡선, 재현율, 클래스 가중치, 샘플링이 꼭 필요하다는 것을 보여 주는, 교육에 자주 쓰이는 대표 사례입니다.<small class="src">출처: ULB Machine Learning Group 공개 데이터와 A. Dal Pozzolo 등의 연구, 2015</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">불균형 데이터에서 정확도, 클래스 가중치, 임계값 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>양성이 약 3%인 5000건 데이터를 만들고 층화 분할(클래스 비율을 맞춰 나누기)합니다.
+<pre class="code"><code>from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+X, y = make_classification(n_samples=5000, weights=[0.97],
+    flip_y=0, class_sep=1.0, random_state=0)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, stratify=y, random_state=0)
+print(y.mean().round(3))</code></pre><span class="out">예상 결과: 0.03</span></li>
+        <li>전부 0(정상)으로 예측할 때의 정확도를 봅니다.
+<pre class="code"><code>import numpy as np
+from sklearn.metrics import accuracy_score
+print(round(accuracy_score(yte, np.zeros_like(yte)), 3))</code></pre><span class="out">예상 결과: 0.97</span></li>
+        <li>클래스 가중치 없음과 balanced 의 정확도와 재현율을 비교합니다.
+<pre class="code"><code>from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import recall_score
+for cw in (None, "balanced"):
+    m = LogisticRegression(class_weight=cw).fit(Xtr, ytr)
+    p = m.predict(Xte)
+    print(cw, round(accuracy_score(yte, p), 3),
+          round(recall_score(yte, p), 3))</code></pre><span class="out">예상 결과: None 0.993 0.867 / balanced 0.963 0.978</span></li>
+        <li>가중치 없는 모델에서 임계값만 낮춰 재현율을 봅니다.
+<pre class="code"><code>m = LogisticRegression().fit(Xtr, ytr)
+pp = m.predict_proba(Xte)[:, 1]
+for th in (0.5, 0.2, 0.1):
+    print(th, round(recall_score(yte, pp &gt;= th), 3))</code></pre><span class="out">예상 결과: 0.5 0.867 / 0.2 0.956 / 0.1 0.978</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> weights=[0.99] 로 더 불균형하게 만들어 같은 실행을 하고, 재현율이 어떻게 변하는지 보세요. 또 3단계의 두 모델에서 m.predict_proba(Xte)[:, 1].mean() 을 찍어 실제 양성 비율 0.03과 비교해 보세요.</p>
+      <details><summary>결과 확인</summary><p>전부 정상으로 답해도 정확도가 약 0.97 이라 정확도는 믿을 수 없습니다. 클래스 가중치를 주면 재현율이 약 0.87 에서 약 0.98 로 오르고 정확도는 약 0.96 으로 내려갑니다. 임계값만 낮춰도 비슷한 효과가 납니다. 평균 예측 확률은 가중치 없는 모델이 약 0.03 으로 실제 비율과 맞고, balanced 모델은 약 0.08 로 부풀어 있습니다. 가중치는 순위는 살리지만 확률 값은 틀어 놓는다는 뜻입니다. SMOTE 는 imbalanced-learn 라이브러리가 필요해 이 실습에서 쓰지 않았습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>필터 · 래퍼 · 임베디드</b> 체(통계)로 거르면 필터, 직접 먹어 보면(모델 학습) 래퍼, 반죽에 섞여 있으면 임베디드입니다.</p><p><b>샘플링은 학습에만</b> SMOTE와 스케일링의 fit은 항상 데이터를 나눈 뒤 학습 세트에서만 합니다.</p><p><b>그리드는 곱셈</b> 조합 수는 후보 수를 곱한 값이고, 학습 횟수는 거기에 폴드 수를 또 곱한 값입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 파이프라인의 세 가지 실수</p>
+      <p>신입이 사기 탐지(사기 0.2%) 실험 계획서를 냈습니다. (가상 예시) 틀린 곳 세 군데를 찾아 고치세요. 또 계획대로 그리드 탐색(learning_rate 3개, max_depth 4개, n_estimators 5개)을 3-겹 교차검증하면 모델을 몇 번 학습하게 되는지 답하세요.</p>
+      <ul class="plain">
+        <li>(가) 전체 데이터에 SMOTE를 적용한 뒤 학습·시험 세트로 나눕니다.</li>
+        <li>(나) 시험 세트 점수가 가장 높은 하이퍼파라미터 조합을 최종으로 고릅니다.</li>
+        <li>(다) 평가는 정확도 하나로 합니다.</li>
+      </ul>
+      <details><summary>힌트 1</summary><p>(가)는 합성 샘플이 어디로 새는지, (나)는 시험 세트의 역할이 무엇인지 떠올리세요.</p></details>
+      <details><summary>힌트 2</summary><p>사기가 0.2%이면 전부 정상이라 답해도 정확도는 몇 %일까요? 조합 수는 곱셈입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 나눈 뒤 <b>학습 세트에만</b> SMOTE를 적용합니다(교차검증이면 각 학습 폴드 안에서). (나) 조합은 <b>검증 세트·교차검증</b>으로 고르고, 시험 세트는 마지막에 한 번만 씁니다. (다) 전부 정상이라고 답해도 99.8%이므로 재현율, 정밀도, F1, PR-AUC를 씁니다. 학습 횟수 = 3 × 4 × 5 = 60조합, × 3 = <b>180회</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>SMOTE의 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="다수 클래스를 줄이는 것은 언더샘플링입니다. SMOTE는 데이터를 줄이지 않고 소수 클래스를 늘립니다.">다수 클래스 샘플을 무작위로 제거한다</button>
+        <button class="opt" type="button" data-why="소수 샘플을 그대로 복사하는 것은 랜덤 오버샘플링입니다. SMOTE는 복사가 아니라 새로 합성합니다.">소수 클래스 샘플을 그대로 복제한다</button>
+        <button class="opt" type="button" data-ok>소수 클래스 샘플과 이웃 사이에 합성 샘플을 만든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. x + λ(이웃 − x)로 두 소수 샘플을 잇는 선분 위에 새 점을 만듭니다. 복제가 아니라 사이에 끼워 넣는 것(보간)이라고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>Lasso 회귀로 계수가 0인 특성을 제거하는 방식은 특성 선택의 어느 유형인가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="필터는 모델 학습 없이 통계 점수로 거릅니다. Lasso는 모델 학습 과정 안에서 선택이 일어나므로 필터가 아닙니다.">필터(filter) 방식</button>
+        <button class="opt" type="button" data-ok>임베디드(embedded) 방식</button>
+        <button class="opt" type="button" data-why="래퍼는 특성 조합마다 모델을 반복 학습해 비교하는 방식(RFE, 전진 선택)입니다. Lasso는 한 번의 학습으로 선택이 끝납니다.">래퍼(wrapper) 방식</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 학습 중 L1 벌점이 선택을 내장하므로 임베디드입니다. 필터는 통계 점수, 래퍼는 조합 시도, 임베디드는 학습에 섞여 있음으로 정리하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>후보 수가 각각 4, 5, 3개인 하이퍼파라미터 3개를 그리드 탐색하며 5-겹 교차검증할 때 모델 학습 총 횟수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>300회</button>
+        <button class="opt" type="button" data-why="60은 조합 수 4 × 5 × 3만 계산한 값입니다. 각 조합을 5-겹으로 검증하므로 5를 더 곱해야 합니다.">60회</button>
+        <button class="opt" type="button" data-why="12는 후보 수를 더한 값입니다. 그리드 탐색은 모든 조합을 시도하므로 합이 아니라 곱을 씁니다.">12회</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 조합 4 × 5 × 3 = 60, 각각 5-겹이므로 60 × 5 = 300회. 그리드 탐색은 곱, 폴드 수도 곱입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>불균형 데이터 처리에 대한 설명으로 옳지 않은 것은? (AICE 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 클래스 가중치는 데이터를 건드리지 않고 소수 클래스 오류에 더 큰 손실을 주어 학습을 바로잡습니다.">클래스 가중치로 소수 클래스 오류에 더 큰 손실을 준다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 분류 임계값을 0.5보다 낮추면 양성으로 더 많이 판정해 재현율을 높일 수 있습니다.">임계값을 낮춰 소수 클래스의 재현율을 높일 수 있다</button>
+        <button class="opt" type="button" data-ok>전체 데이터에 SMOTE를 적용한 뒤 학습·검증 세트로 나눈다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 언더샘플링은 다수 클래스를 줄여 균형을 맞추지만 정보가 손실될 수 있습니다.">언더샘플링은 다수 클래스의 일부를 제거한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 분할 전에 SMOTE를 적용하면 합성 샘플이 검증 세트에 들어가 데이터 누수가 생깁니다. 샘플링은 반드시 학습 세트에만 적용하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">Google ML Engineer</span></div>
+    <p>필터·래퍼·임베디드 구분, 스케일링과 인코딩 고르기, 오버·언더샘플링과 SMOTE, 그리드·랜덤 탐색 비교가 시험에 나옵니다. AICE는 직접 코드를 짜는 실습이 중심이므로 파이프라인 순서가 핵심입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Pipeline과 ColumnTransformer</b> 전처리와 모델을 한 줄로 묶어 두어 누수가 생기지 않게 막습니다. <a href="python.html#l7">python.html#l7</a>을 참고하세요.</li>
+      <li><b>Hyperband·Optuna</b> 성과가 나쁜 시도를 일찍 버려 계산 자원을 아끼는 요즘 튜닝 도구입니다.</li>
+      <li><b>Borderline-SMOTE·ADASYN</b> 경계 근처의 소수 샘플에 집중하는 SMOTE 변형입니다.</li>
+      <li><b>피처 스토어</b> 학습할 때와 서비스에서 예측할 때(서빙) 같은 방식으로 특성을 계산하도록 해 주는 시스템입니다. <a href="mlops.html#l5">mlops.html#l5</a>를 참고하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 표 형태 데이터를 다루는 전 과정을 배웠습니다. 다음 <a href="#l9">시계열 · 추천 · 이상 탐지</a>에서는 순서가 있는 데이터와 특별한 과제를 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>시계열 · 추천 · 이상 탐지</h2>
+  <p class="hook">2006년 한 회사가 추천 정확도를 10% 높이면 100만 달러를 주겠다며 공개 대회를 열었고, 우승팀은 2009년에야 나왔습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>지금까지 배운 모델은 표의 각 행이 서로 독립이라고 가정했습니다. 그러나 매출, 기온, 주가는 어제가 오늘에 영향을 주는 시간 순서 데이터입니다. 넷플릭스는 사용자와 영상의 관계를 다루고, 카드사는 수억 건 중 드문 사기를 찾아야 합니다. 이 세 가지는 각각 특별한 도구가 필요한, 실무에서 자주 만나는 과제입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>시계열(시간 순서대로 모은 데이터)은 일기 예보와 같습니다. 어제와 그제 날씨가 내일을 알려 주고, 계절 흐름과 오랜 기간의 추세가 겹쳐 있습니다. 추천은 취향이 비슷한 친구에게 "이거 봤어?"라고 묻는 일이고, 이상 탐지는 군중 속에서 혼자 튀는 사람을 찾는 일입니다. 다만 과거 패턴이 미래에도 이어진다는 보장은 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">정상성(stationarity)</span>. 평균과 분산(퍼진 정도)이 시간이 지나도 일정한 성질입니다. 자기상관(자기 자신의 과거 값과의 상관)도 시차(몇 칸 떨어졌는지)에 따라서만 달라집니다. ARIMA(시계열 예측 모형)는 정상 시계열을 가정합니다. 정상이 아니면 <b>차분(differencing, 이웃한 값끼리 빼기)</b>으로 맞춥니다.</li>
+      <li><span class="term">협업 필터링(collaborative filtering)</span>. 비슷한 사용자나 아이템의 행동 패턴을 보고 추천합니다. 콜드 스타트(새 사용자나 새 아이템은 기록이 없어 추천하기 어려운 문제)가 약점입니다.</li>
+      <li><span class="term">이상 탐지(anomaly detection)</span>. 보통(정상)과 다른 드문 샘플을 찾는 일입니다. Isolation Forest, One-Class SVM, LOF가 대표 방법입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 한 주 동안 아침 기온이 10, 12, 15, 19, 24도로 매일 오릅니다. 이대로는 평균이 계속 변하는 "정상이 아닌" 자료입니다. 하루씩 차이(오늘 − 어제)를 구하면 2, 3, 4, 5로 변화 폭만 남습니다.</p><p>그 폭의 차이를 한 번 더 구하면 1, 1, 1로 일정해집니다. 이렇게 차이를 구하는 것이 <b>차분</b>이고, 추세를 없애 <b>정상성</b>을 만드는 방법입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1957~1960 · 홀트와 윈터스의 지수평활</b>최근 값에 더 큰 비중을 주는 단순하고 빠른 예측법을 만들었습니다. <em>그런데</em> 통계적인 근거가 약했고, 값끼리의 자기상관 구조도 다루지 못했습니다.</li>
+      <li><b>1970 · 박스와 젠킨스의 ARIMA</b>자기회귀(과거 값으로 예측), 차분, 이동평균(과거 오차로 예측)을 합친 체계적인 방법을 책으로 정리했습니다. <em>그런데</em> 시간이 아니라 사용자와 아이템의 관계를 다루는 문제에는 다른 도구가 필요했습니다.</li>
+      <li><b>1992 · 골드버그 등의 협업 필터링</b>비슷한 사용자의 평가로 추천하는 아이디어를 "Tapestry" 시스템으로 소개했습니다. <em>그런데</em> 신규 사용자와 희소한 평점이 약점이었습니다.</li>
+      <li><b>2006~2009 · 넷플릭스 프라이즈</b>행렬 분해(큰 표를 작은 두 표의 곱으로 나누는 방법) 계열이 큰 성과를 냈습니다. <em>그런데</em> 보통 패턴이 아닌 드문 이상을 찾는 문제는 따로 풀어야 했습니다.</li>
+      <li><b>2000 · LOF, 2008 · Isolation Forest</b>이웃과 빽빽한 정도를 비교하는 LOF와, 무작위로 쪼개 혼자 떨어지는 점을 찾는 Isolation Forest라는 이상 탐지법이 나왔습니다. 이제 이런 모델이 왜 그렇게 판단했는지 묻는 다음 레슨으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">시계열: 정상성, 차분, ACF·PACF</div>
+    <ul class="plain">
+      <li><b>구성 요소</b>는 추세(trend, 길게 오르내리는 흐름), 계절성(seasonality, 일정 주기로 반복), 순환, 불규칙(잡음)으로 나눕니다. 가법 모형은 y = T + S + R이고, 승법 모형은 y = T × S × R입니다(계절의 오르내림 폭이 수준에 비례할 때).</li>
+      <li><b>정상성 검정</b>에서 ADF 검정의 귀무가설(일단 맞다고 두고 반박해 보는 가설)은 "단위근 존재(비정상)"입니다. 그래서 p &lt; 0.05이면 정상으로 봅니다. KPSS는 반대로 귀무가설이 정상입니다.</li>
+      <li><b>차분</b>에서 1차 차분 yₜ − yₜ₋₁은 추세를, 계절 차분 yₜ − yₜ₋ₘ은 계절성을 없앱니다. 예: 10, 12, 15, 19, 24 → 1차 차분 <b>2, 3, 4, 5</b> → 2차 차분 <b>1, 1, 1</b>.</li>
+      <li><b>ACF</b>(자기상관)는 시차 k만큼 떨어진 값끼리의 상관입니다. <b>PACF</b>(편자기상관)는 중간 시차의 영향을 뺀 직접 상관입니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>모형</th><th>ACF / PACF 모양</th></tr>
+      <tr><td class="id">AR(p)</td><td>ACF는 서서히 감소, <b>PACF는 p 시차 뒤 뚝 끊김(절단)</b></td></tr>
+      <tr><td class="id">MA(q)</td><td><b>ACF는 q 시차 뒤 뚝 끊김(절단)</b>, PACF는 서서히 감소</td></tr>
+      <tr><td class="id">ARMA(p,q)</td><td>둘 다 서서히 감소</td></tr>
+    </table></div>
+    <div class="formula">AR(1): yₜ = c + φyₜ₋₁ + εₜ     MA(1): yₜ = μ + εₜ + θεₜ₋₁     ARIMA(p, d, q)<small>p: 과거 값을 쓰는 개수(AR), d: 차분 횟수, q: 과거 오차를 쓰는 개수(MA). 계절 모형은 SARIMA</small></div>
+    <div class="trap"><b>자주 틀리는 함정</b>AR은 PACF로 차수를, MA는 ACF로 차수를 읽습니다. 절단(cut-off)과 서서히 감소(tail-off)를 서로 바꿔 묻는 문제가 자주 나옵니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">지수평활과 시계열 교차검증</div>
+    <div class="formula">sₜ = αyₜ + (1 − α)sₜ₋₁     0 &lt; α ≤ 1<small>α가 크면 최근 값에 민감하고, 작으면 부드러움. 평활은 들쭉날쭉한 값을 매끄럽게 만드는 일. 다음 시점 예측은 마지막 평활값 sₜ</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">α = 0.5, y = 10, 12, 15</span></summary>
+      <div class="pbody"><p>s₁ = y₁ = 10. s₂ = 0.5 × 12 + 0.5 × 10 = <b>11</b>. s₃ = 0.5 × 15 + 0.5 × 11 = <b>13</b>. 다음 값의 예측은 <b>13</b>입니다.</p></div>
+    </details>
+    <ul class="plain">
+      <li>지수평활에는 세 가지가 있습니다. 단순 지수평활은 수준(평균 높이)만 보고, Holt는 수준과 추세를, Holt-Winters는 수준과 추세와 계절성을 봅니다.</li>
+      <li><b>시계열 교차검증</b>은 무작위로 섞으면 안 됩니다. 미래 데이터로 과거를 맞히는 누수가 생기기 때문입니다. 확장 창(학습 구간을 점점 늘림) 또는 이동 창(같은 길이의 구간을 옮김)으로 항상 <b>과거로 학습, 미래로 검증</b>합니다. 예: [1~3 → 4], [1~4 → 5], [1~5 → 6]. 7일 뒤를 맞히는 모델이라면 학습 끝과 검증 시작 사이도 그만큼 띄웁니다(TimeSeriesSplit 의 gap). 어제 값 같은 지연(lag) 특성과 이동 평균은 예측 시점에 이미 아는 값으로만 만듭니다. 실습은 <a href="forecast.html#l3">forecast.html#l3</a>, 시간 누수 점검은 <a href="dataeng.html#l9">dataeng.html#l9</a>에 있습니다.</li>
+      <li>비교 기준으로, 직전 값을 그대로 예측값으로 쓰는 단순 예측(naive)을 먼저 둡니다. 복잡한 모델이 이것을 못 이기면 쓸 이유가 없습니다.</li>
+    </ul>
+    <div class="note"><b>요즘 실무의 선택지(2026-12 기준)</b> 시계열이 몇 개뿐이면 지수평활·ARIMA 가 여전히 좋은 출발점입니다. 상품 수천 개처럼 시계열이 많으면 지연 특성과 달력 특성을 만들어 부스팅 트리 하나로 한꺼번에 학습하는 방식이 표준입니다(M5 대회 사례는 <a href="forecast.html#l3">forecast.html#l3</a>). 2024년부터는 여러 시계열로 미리 학습해 두어 추가 학습 없이 예측하는 시계열 기초 모델(아마존 Chronos, 구글 TimesFM 등)도 나왔습니다. 어느 쪽이든 내 데이터의 백테스트(과거 시점으로 돌아가 예측해 보기)에서 단순 예측을 이기는지로 고릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">추천 시스템</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>원리 · 약점</th></tr>
+      <tr><td class="id">협업 필터링</td><td>사용자 기반(비슷한 사용자가 좋아한 것) 또는 아이템 기반. 아이템 정보가 필요 없음 / 콜드 스타트, 희소성(평점이 거의 비어 있음)</td></tr>
+      <tr><td class="id">콘텐츠 기반</td><td>아이템 속성(장르, 텍스트)이 내가 좋아한 것과 비슷한지 봄. 새 아이템에 강함 / 다양성 부족(비슷한 것만 보게 되는 필터 버블)</td></tr>
+      <tr><td class="id">행렬 분해</td><td>평점 행렬 R ≈ P·Qᵀ. 사용자와 아이템을 눈에 안 보이는 특징(잠재 요인) 묶음으로 줄여 나타냄</td></tr>
+      <tr><td class="id">하이브리드</td><td>위 방식들을 섞어 씀</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>유사도</b>는 얼마나 비슷한지 나타내는 값이며, 코사인 유사도(두 벡터의 방향이 비슷한 정도)를 씁니다. 사용자 u = (1, 0, 1), v = (1, 1, 0)이면 내적 1 ÷ (√2 × √2) = <b>0.5</b>. <a href="math.html#l3">math.html#l3</a> 참고.</li>
+      <li><b>행렬 분해 예측</b>은 두 벡터를 곱해 점수를 냅니다. 사용자 벡터 (1, 2), 아이템 벡터 (3, 0.5)이면 예측 점수 = 1 × 3 + 2 × 0.5 = <b>4</b>.</li>
+      <li><b>콜드 스타트</b>는 신규 사용자나 아이템이 이력이 없어 협업 필터링이 어려운 문제입니다. 콘텐츠 정보, 인기 순위, 처음 받는 설문으로 줄입니다.</li>
+      <li><b>평가</b>는 이렇게 합니다. 평점 예측은 RMSE(오차의 크기)로 재고, 상위 N개 추천은 Precision@K, Recall@K, NDCG처럼 순서까지 반영하는 지표로 잽니다. 학습과 시험은 시간 기준으로 나눕니다(무작위로 나누면 미래 행동으로 과거를 맞히는 누수). 기록만으로 재는 오프라인 점수는 인기 상품 쪽으로 쏠리기 쉬워서, 최종 판단은 A/B 테스트로 합니다(<a href="#l10">레슨 10</a>).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">이상 탐지</div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>원리</th></tr>
+      <tr><td class="id">Isolation Forest</td><td>무작위로 특성과 나눌 값을 골라 계속 쪼갬. 이상치는 <b>적은 횟수로 혼자 남음</b>(짧은 경로). 빠르고 특성이 많은 데이터에 알맞음</td></tr>
+      <tr><td class="id">One-Class SVM</td><td>정상 데이터만으로 정상 영역의 경계를 학습하고, 벗어나면 이상. ν는 이상 비율의 상한(넘을 수 없는 한도)</td></tr>
+      <tr><td class="id">LOF</td><td>이웃과 비교한 <b>지역 밀도</b>(주변이 빽빽한 정도)의 비율. 값이 1 근처면 정상, 1보다 훨씬 크면 이상. 밀도가 다른 군집이 섞여 있어도 잘 동작</td></tr>
+    </table></div>
+    <div class="formula">Isolation Forest 점수 s = 2^(−E(h)/c(n))<small>E(h)는 평균 경로 길이, c(n)은 값을 맞추는 정규화 상수. 경로가 평균과 같으면 0.5, 짧으면 1에 가까워 이상, 0.5보다 작으면 정상</small></div>
+    <p>E(h) ÷ c(n) = 1이면 s = 2⁻¹ = <b>0.5</b>(애매), 0.25이면 s = 2^(−0.25) ≈ <b>0.84</b>(이상 의심)입니다. scikit-learn 의 score_samples 는 이 점수의 부호를 뒤집어 돌려주므로 <b>낮을수록 이상</b>입니다. 논문 식과 방향이 반대라는 점에 주의하세요.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>이상 탐지는 정답 라벨이 거의 없는 비지도·준지도 방식으로 하는 경우가 많고, 정확도는 의미가 없습니다. 이상 비율(contamination)이 점수 기준을 좌우합니다. Isolation Forest의 핵심은 군집화나 거리 계산이 아닙니다. 라벨이 조금이라도 있으면 그것으로 PR-AUC 나 "점수 상위 100건 중 진짜 이상 수"를 재어 방법을 고릅니다. 라벨이 충분하면 불균형 분류(<a href="#l8">레슨 8</a>)로 푸는 쪽이 대개 더 정확합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>넷플릭스 프라이즈</b>넷플릭스는 2006년 자사 추천 알고리즘 Cinematch보다 예측 오차를 10% 줄이는 팀에 100만 달러를 걸었습니다. 2009년 BellKor's Pragmatic Chaos 팀이 이를 달성했습니다. 이후 넷플릭스는 우승 방식 전체가 아니라 일부 알고리즘만 서비스에 썼다고 밝혔습니다. 시험용 데이터에서 점수가 좋아지는 것과 실제 서비스에서 가치가 있는 것은 다르다는 교훈입니다.<small class="src">출처: Netflix Tech Blog, "Netflix Recommendations: Beyond the 5 stars", 2012</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">차분, 지수평활, 시계열 분할, 이상치 탐지</p>
+      <p class="pm">준비물: 파이썬 + numpy + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>기온 자료를 1차, 2차 차분합니다.
+<pre class="code"><code>import numpy as np
+y = np.array([10, 12, 15, 19, 24])
+print(np.diff(y), np.diff(y, n=2))</code></pre><span class="out">예상 결과: [2 3 4 5] [1 1 1]</span></li>
+        <li>지수평활(α = 0.5)로 마지막 평활값을 구합니다.
+<pre class="code"><code>s = y[0]
+for v in y[1:]:
+    s = 0.5 * v + 0.5 * s
+print(s)</code></pre><span class="out">예상 결과: 20.0 (손계산 10 → 11 → 13 → 16 → 20)</span></li>
+        <li>시계열 교차검증은 항상 과거로 학습하고 미래로 검증합니다.
+<pre class="code"><code>from sklearn.model_selection import TimeSeriesSplit
+tss = TimeSeriesSplit(n_splits=3)
+for tr, te in tss.split(np.arange(8)):
+    print(tr, te)</code></pre><span class="out">예상 결과: [0 1] [2 3] / [0 1 2 3] [4 5] / [0 1 2 3 4 5] [6 7]</span></li>
+        <li>정상 점 200개에 일부러 이상한 점 2개를 섞고, 이상 탐지법인 Isolation Forest 로 찾습니다.
+<pre class="code"><code>from sklearn.ensemble import IsolationForest
+rng = np.random.RandomState(0)
+Xn = np.r_[rng.normal(0, 1, (200, 2)),
+           [[6, 6], [-7, 5]]]
+iso = IsolationForest(random_state=0,
+                      contamination=0.01).fit(Xn)
+print(np.where(iso.predict(Xn) == -1)[0])</code></pre><span class="out">예상 결과: [135 200 201] (200, 201 이 섞은 이상 점입니다)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> contamination 을 0.05 로 바꾸면 더 많은 점이 이상으로 판정됩니다. 정상 구석 점이 같이 잡히는 이유를 생각해 보세요.</p>
+      <details><summary>결과 확인</summary><p>1차 차분 2 3 4 5, 2차 차분 1 1 1 은 레슨의 손계산과 같습니다. TimeSeriesSplit 은 학습 구간이 점점 늘고 검증 구간은 항상 그 뒤에 있습니다. Isolation Forest 는 섞은 이상 점(200, 201)을 잡아내지만, 정상 분포 가장자리의 135번 점도 함께 이상으로 판정했습니다. 이상 비율(contamination) 설정이 판정 기준을 좌우합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>p는 PACF, q는 ACF</b> AR의 차수 p는 PACF가 끊기는 곳에서, MA의 차수 q는 ACF가 끊기는 곳에서 읽습니다.</p><p><b>ARIMA = AR, I, MA</b> (p, d, q)는 자기회귀, 차분, 이동평균의 순서입니다.</p><p><b>시계열은 섞지 않는다</b> 검증은 항상 과거로 학습하고 미래로 확인합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">차분과 평활 직접 계산</p>
+      <p>시계열 y = 20, 23, 27, 32, 38에서 (1) 1차 차분과 2차 차분을 구하고, (2) α = 0.6인 단순 지수평활로 s₃까지 구하세요. (3) 이 시계열은 어떤 추세를 가졌다고 말할 수 있나요?</p>
+      <details><summary>힌트 1</summary><p>1차 차분은 인접한 두 값의 차이, 2차 차분은 그 차분들의 차이입니다.</p></details>
+      <details><summary>힌트 2</summary><p>s₁ = 20. s₂ = 0.6 × 23 + 0.4 × s₁입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 1차 차분 = 3, 4, 5, 6. 2차 차분 = <b>1, 1, 1</b>. (2) s₂ = 0.6 × 23 + 0.4 × 20 = 21.8, s₃ = 0.6 × 27 + 0.4 × 21.8 = 16.2 + 8.72 = <b>24.92</b>. (3) 1차 차분이 계속 커지고 2차 차분이 일정하므로, 직선이 아니라 점점 빨라지는(2차) 추세입니다. 2번 차분해야 정상이 되므로 ARIMA에서는 d = 2를 의심합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>정상 시계열(stationary)의 성질로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="평균이 계속 커지는 것은 추세가 있는 비정상 시계열의 특징입니다. 정상 시계열은 평균이 일정합니다.">평균이 시간에 따라 꾸준히 증가한다</button>
+        <button class="opt" type="button" data-why="분산이 점점 커지는 것도 비정상의 징후입니다. 정상 시계열은 분산이 시간에 따라 변하지 않습니다.">분산이 시간이 갈수록 커진다</button>
+        <button class="opt" type="button" data-ok>평균과 분산이 시간에 따라 일정하다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 평균, 분산이 일정하고 자기공분산(과거 값과 함께 움직이는 정도)이 시차에만 달라지면 정상입니다. 추세나 계절성이 있으면 차분으로 정상으로 만듭니다. 기억 한 줄: 정상은 평균과 분산이 가만히 있는 것.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>ARIMA(p, d, q)에서 d의 의미는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="과거 값을 몇 개 쓰는지는 AR의 차수인 p입니다. d는 정상으로 만들려고 차분을 몇 번 했는지를 뜻합니다.">자기회귀(AR) 항의 개수</button>
+        <button class="opt" type="button" data-ok>정상성을 얻기 위한 차분 횟수</button>
+        <button class="opt" type="button" data-why="과거 예측 오차를 몇 개 쓰는지는 MA 차수인 q입니다. d는 오차 항과 무관한 차분 횟수입니다.">이동평균(MA) 항의 개수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. ARIMA(1,1,0)은 1번 차분한 뒤 AR(1)을 쓴다는 뜻입니다. p는 AR, d는 차분(Integrated), q는 MA로 순서대로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>단순 지수평활에서 α = 0.5, y = 10, 12, 15이고 s₁ = 10일 때 s₃(다음 시점 예측값)은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>13</button>
+        <button class="opt" type="button" data-why="15는 마지막으로 관찰한 값 그대로입니다. 지수평활은 과거 평활값을 (1−α)만큼 섞으므로 마지막 값보다 작아집니다.">15</button>
+        <button class="opt" type="button" data-why="12.33은 세 값의 단순 평균입니다. 지수평활은 최근 값에 더 큰 비중을 두는 방식이라 평균과 다릅니다.">12.33</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. s₂ = 0.5 × 12 + 0.5 × 10 = 11, s₃ = 0.5 × 15 + 0.5 × 11 = 13. 한 단계씩 순서대로 계산합니다. 기억 한 줄: 새 값 절반, 옛 평활값 절반.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>시계열 분석에 대한 설명으로 옳지 않은 것은? (ADP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. AR(p) 모형의 PACF는 p 시차 이후에 절단되고 ACF는 서서히 감소합니다.">AR(p) 모형의 PACF는 p 시차 이후 절단된다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 1차 차분은 추세를 없애 정상으로 만드는 가장 기본적인 방법입니다.">1차 차분은 추세를 제거하는 데 쓰인다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 지수평활은 최근 관측값에 더 큰 가중치를 주고, 과거로 갈수록 가중치를 급격히(지수적으로) 줄입니다.">지수평활은 최근 관측치에 더 큰 가중치를 준다</button>
+        <button class="opt" type="button" data-ok>시계열 교차검증은 데이터를 무작위로 섞어 k-겹으로 나눈다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 무작위로 섞으면 미래 데이터로 과거를 예측하는 누수가 생깁니다. 시계열은 항상 시간 순서를 지켜서 과거로 학습하고 미래로 검증합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AWS ML Engineer</span></div>
+    <p>정상성과 차분, ACF·PACF 읽는 법, ARIMA 차수의 뜻, 지수평활 계산, 협업 필터링과 콜드 스타트, 이상 탐지 알고리즘 구분이 시험에 나옵니다. ADP는 글로 풀어 쓰는 서술형으로도 묻습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Prophet·STL 분해</b> 추세, 계절, 휴일 효과를 자동으로 나누어 주는 실무 도구입니다.</li>
+      <li><b>잔차 진단</b> 모형을 맞춘 뒤 남은 오차(잔차)가 백색잡음(규칙 없는 순수한 잡음)인지 Ljung-Box 검정으로 확인합니다.</li>
+      <li><b>암시적 피드백과 ALS</b> 별점이 아니라 클릭·구매 기록(로그)으로 행렬 분해를 하는 방식입니다. <a href="apps.html#l7">apps.html#l7</a>의 딥러닝 추천과 이어집니다.</li>
+      <li><b>자기부호기 이상 탐지</b> 신경망이 입력을 다시 만들어 낼 때 차이(복원 오차)가 큰 샘플을 이상으로 보는 방식입니다. <a href="dl.html#l9">dl.html#l9</a>를 참고하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>마지막 <a href="#l10">해석가능성과 실험 설계</a>에서는 모델이 왜 그렇게 예측했는지 설명하고, 어떤 일이 원인이 되어 효과가 났는지(인과) 확인하는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>해석가능성과 실험 설계</h2>
+  <p class="hook">두 치료 중 A가 모든 환자 그룹에서 더 잘 낫는데, 전체 평균으로는 B가 더 잘 낫는 것으로 나옵니다. 어떻게 가능할까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>정확한 모델만으로는 부족합니다. 은행은 대출을 거절한 이유를 설명해야 하고, 병원은 모델이 무엇을 보고 판단했는지 알아야 합니다. 또 "새 추천 모델이 매출을 올렸다"는 주장은 그냥 비교해서는 안 되고, 미리 짜 둔 실험으로 확인해야 합니다. 이 레슨은 현실 세계에서 모델을 믿을 수 있게 만드는 기술을 다룹니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>입시 상담 후 "왜 이 학교가 합격 가능성이 높나요?"라고 물으면 점수, 내신, 면접 같은 항목이 각각 얼마나 보탬이 됐는지 설명해 주어야 믿음이 갑니다(해석). 새 학습법이 효과 있는지는 학생을 무작위로 두 반으로 나눠 비교해야 알 수 있습니다(실험). 다만 설명이 그럴듯하다고 해서 원인과 결과(인과)가 증명된 것은 아닙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">해석가능성(interpretability)</span>. 모델이 왜 그렇게 예측했는지 설명할 수 있는 정도입니다. 전역 설명은 모델 전체가 무엇에 민감한지(특성 중요도, PDP)를 말하고, 지역 설명은 예측 하나의 이유(LIME, SHAP)를 말합니다.</li>
+      <li><span class="term">보정(calibration)</span>. 모델이 "80%"라고 말한 사례의 약 80%가 실제로 양성이어야 그 확률을 믿을 수 있습니다. 이렇게 확률이 실제와 맞는 정도를 보정이라고 합니다.</li>
+      <li><span class="term">인과와 실험</span>. 함께 움직이는 것(상관)이 원인과 결과(인과)는 아닙니다. 무작위로 나눠 비교하는 A/B 테스트가 인과 효과를 재는 가장 믿을 만한 방법입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 두 친구 철수와 영희가 함께 밥을 먹고 3만 원이 나왔습니다. 철수만 먹었다면 1만 원, 영희만 먹었다면 1만 원이었는데 둘이 함께 먹으니 3만 원입니다. 누가 얼마씩 내는 게 공평할까요?</p><p>철수가 먼저 온 경우와 나중에 온 경우를 모두 따져 평균을 내면 각자의 기여를 정할 수 있습니다. 철수가 먼저 오면 1만 원, 나중에 오면 3만 − 1만 = 2만 원을 보탠 셈이니 평균 1만 5천 원이고, 영희도 같습니다. 이렇게 들어오는 순서를 모두 평균 내어 몫을 나누는 방식이 <b>섀플리 값</b>이고, 이것이 곧 <b>SHAP</b>의 아이디어입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1953 · 로이드 섀플리</b>여럿이 협력하는 게임에서 참가자의 기여를 공정하게 나누는 값(섀플리 값)을 정했습니다. <em>그런데</em> 머신러닝 모델에 쓰기에는 계산이 너무 무거웠습니다.</li>
+      <li><b>2001 · 브레이먼의 랜덤 포레스트 논문</b>특성을 섞었을 때 성능이 얼마나 떨어지는지로 중요도를 재는 방식을 소개했습니다. <em>그런데</em> 예측 하나하나의 이유는 설명하지 못했습니다.</li>
+      <li><b>2005 · 니큘레스쿠미질과 카루아나</b>모델마다 예측 확률이 실제 비율과 어긋나는 경향을 비교했습니다. <em>그런데</em> 점수가 높다는 것과 이유를 안다는 것은 다릅니다.</li>
+      <li><b>2016 · 히베이루 등의 LIME</b>한 예측 주변을 단순한 모델로 비슷하게 흉내 내어 이유를 설명했습니다. <em>그런데</em> 설명이 실행할 때마다 달라질 수 있었습니다.</li>
+      <li><b>2017 · 런드버그와 리의 SHAP</b>섀플리 값으로 여러 설명 방법을 하나의 틀로 묶었습니다. 이 책은 여기서 끝나고, 신경망은 <a href="dl.html">dl.html</a>, 운영은 <a href="mlops.html">mlops.html</a>이 이어받습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">특성 중요도와 설명 기법</div>
+    <div class="tbl"><table>
+      <tr><th>기법</th><th>핵심 · 주의</th></tr>
+      <tr><td class="id">트리 중요도</td><td>분할에서 줄인 불순도(클래스가 섞인 정도)의 합. 빠르지만 값 종류가 많은 변수에 쏠림</td></tr>
+      <tr><td class="id">순열 중요도</td><td>특성 하나를 섞어 성능이 얼마나 떨어지는지 봄. 어떤 모델에도 쓸 수 있고 시험 데이터로 계산. 닮은 특성끼리는 서로 가려 줌</td></tr>
+      <tr><td class="id">PDP</td><td>한 특성을 바꿀 때 예측 평균이 어떻게 변하는지(전역). 특성끼리의 영향과 개인차가 평균에 묻힘</td></tr>
+      <tr><td class="id">ICE</td><td>PDP를 개별 샘플마다 그린 곡선. PDP는 ICE의 평균</td></tr>
+      <tr><td class="id">LIME</td><td>한 예측 주변에서 설명용 직선 모델(선형 모델)을 학습(지역). 뽑은 표본과 설정에 따라 결과가 흔들릴 수 있음</td></tr>
+      <tr><td class="id">SHAP</td><td>섀플리 값으로 각 특성의 기여를 나눔. 합 = 예측 − 기준값</td></tr>
+    </table></div>
+    <p><b>순열 중요도 손계산</b>: 기준 정확도가 0.90이고 특성 X를 섞은 뒤 0.78이면 중요도 = 0.90 − 0.78 = <b>0.12</b>입니다. 섞어도 0.90이면 중요도는 0이고, 이는 모델이 X를 쓰지 않는다는 뜻입니다.</p>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">섀플리 값 2개 특성</span></summary>
+      <div class="pbody"><p>기준 예측(특성 없음)은 50입니다. 특성 A만 알면 60, B만 알면 55, 둘 다 알면 70입니다. 각 특성의 기여는 들어오는 순서를 모두 따져 평균을 냅니다.</p>
+      <p>A의 기여 = ½[(60 − 50) + (70 − 55)] = ½(10 + 15) = <b>12.5</b>. B의 기여 = ½[(55 − 50) + (70 − 60)] = ½(5 + 10) = <b>7.5</b>. 합 12.5 + 7.5 = 20 = 70 − 50이므로 예측과 기준값의 차이가 빠짐없이 나뉩니다.</p></div>
+    </details>
+    <div class="trap"><b>자주 틀리는 함정</b>특성 중요도는 "이 특성이 예측에 쓰인 정도"이지 "이 특성이 결과를 일으킨다"는 뜻이 아닙니다. 중요도가 높아도 인과는 아닙니다. 또 서로 닮은(상관된) 두 특성은 중요도가 나뉘어 둘 다 낮아 보일 수 있습니다.</div>
+    <details class="proc"><summary><span class="pid">한계</span><span class="pn">해석 도구를 믿기 전에 확인할 다섯 가지</span></summary>
+      <div class="pbody"><p><b>1. 설명 대상은 모델이지 세상이 아닙니다.</b> SHAP 값이 크다는 것은 "모델이 그 특성에 기댔다"는 뜻입니다. 모델이 누수나 엉뚱한 단서를 배웠다면 설명도 그것을 충실히 보여 줄 뿐입니다.</p>
+      <p><b>2. 닮은 특성이 있으면 흔들립니다.</b> 순열 중요도, PDP, SHAP 은 특성 하나만 바꿔 보는데, 키 190cm 에 몸무게 40kg 처럼 현실에 없는 조합을 모델에 넣게 됩니다. 닮은 특성은 묶어서 보거나, PDP 대신 ALE(누적 국소 효과) 그림을 씁니다.</p>
+      <p><b>3. 설정에 따라 값이 달라집니다.</b> SHAP 은 비교 기준이 되는 배경 데이터에 따라, LIME 은 표본과 이웃 범위에 따라 결과가 바뀝니다. 기준을 적어 두고 여러 번 돌려 순위가 유지되는지 봅니다.</p>
+      <p><b>4. 속일 수 있습니다.</b> 슬랙 등은 2020년, 차별적인 모델이 LIME 과 SHAP 앞에서는 무해해 보이도록 꾸밀 수 있음을 보였습니다. 설명 그림만으로 "공정하다"고 감사할 수 없습니다.</p>
+      <p><b>5. 처음부터 읽을 수 있는 모델이 나을 때가 있습니다.</b> 루딘은 2019년, 대출·의료·재판 같은 고위험 결정에는 검은 상자를 나중에 설명하지 말고 해석 가능한 모델(로지스틱 회귀, 얕은 트리, 점수표, EBM 같은 가법 모델)을 쓰라고 주장했습니다. 표 데이터에서는 성능 차이가 작은 경우가 많습니다.</p>
+      <p>실습은 <a href="defect.html#l8">defect.html#l8</a>, 법·규제와의 연결은 <a href="mlops.html#l8">mlops.html#l8</a>에 있습니다.<br><small>출처: D. Slack 외, "Fooling LIME and SHAP", AIES 2020 · C. Rudin, Nature Machine Intelligence, 2019</small></p></div>
+    </details>
+  </div>
+
+  <div class="blk"><div class="lab">확률 보정</div>
+    <ul class="plain">
+      <li><b>신뢰도 곡선(reliability diagram)</b>은 예측 확률 구간별로 실제 양성 비율을 그린 그래프입니다. 대각선에 붙으면 잘 보정된 것입니다.</li>
+      <li><b>Brier 점수</b> = 평균 (예측확률 − 실제)². 작을수록 좋습니다. 예: 예측 0.9(실제 1), 0.2(실제 0), 0.6(실제 1)이면 (0.01 + 0.04 + 0.16) ÷ 3 = <b>0.07</b>.</li>
+      <li><b>ECE</b>는 구간별로 (정확도와 평균 확신도의 차이)를 구한 뒤, 그 구간의 표본 비율만큼 비중을 주어 평균한 값입니다.</li>
+      <li><b>보정 방법</b>에는 Platt scaling(시그모이드 곡선 사용)과 등위 회귀(isotonic)가 있습니다. 시험 세트가 아니라 따로 둔 보정 세트로 학습합니다. 등위 회귀는 더 유연하지만 보정 데이터가 적으면(대략 1,000건 미만) 과적합하므로 그때는 시그모이드를 씁니다.</li>
+      <li><b>어떤 모델이 어긋나나</b>: 로지스틱 회귀는 대체로 잘 맞습니다. 나이브 베이즈는 0과 1 쪽으로 지나치게 확신하고, 랜덤 포레스트는 반대로 가운데로 몰리며, SVM 과 부스팅도 어긋나는 일이 흔합니다. 클래스 가중치나 오버샘플링을 쓴 모델은 양성 확률이 부풀려져 있습니다(<a href="#l8">레슨 8</a>).</li>
+      <li><b>scikit-learn 에서는</b> CalibratedClassifierCV(모델, method="sigmoid" 또는 "isotonic", cv=5)로 감쌉니다. 이미 학습한 모델을 보정만 하려면 FrozenEstimator(모델)로 감싸 넘깁니다. 예전 방식인 cv="prefit" 은 없어졌습니다(1.9.1 에서 오류 확인, 2026-12). 그리기는 CalibrationDisplay 가 맡습니다.</li>
+      <li><b>언제 다시 하나</b>: 보정은 양성 비율이 같을 때만 유지됩니다. 운영에서 양성 비율이 달라지면(레이블 이동) 순위는 그대로여도 확률은 다시 어긋나므로 보정을 새로 합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>정확도나 AUC가 높아도 확률 보정은 나쁠 수 있습니다. 순위만 맞으면 AUC는 높기 때문입니다. 보정은 확률 값을 비용 계산에 쓸 때 특히 중요합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">A/B 테스트, 인과, 분포 이동</div>
+    <ul class="plain">
+      <li><b>A/B 테스트</b>는 사용자를 무작위로 대조군(A, 기존 방식)과 실험군(B, 새 방식)에 나누어 지표를 비교하는 실험입니다. 무작위로 나누면 교란(결과에 섞여 드는 다른 원인)이 사라집니다. 지표, 기간, 표본 크기를 미리 정하고, 중간에 결과를 보고 멈추지 않습니다. 중간에 꼭 봐야 하면 그것을 허용하도록 설계된 순차 검정을 씁니다. 결과를 읽기 전에 두 그룹 인원이 계획한 비율(예 50:50)대로 들어왔는지도 확인합니다. 크게 어긋나면(표본 비율 불일치, SRM) 배정이나 기록에 고장이 있다는 신호이므로 결과를 버립니다.</li>
+      <li><b>표본 크기 근사식</b>(유의수준 5%, 검정력 80%)은 그룹당 n ≈ 16 × p(1−p) ÷ δ²입니다. 전환율 p = 0.10에서 δ = 0.01(1%p)을 알아내려면 n ≈ 16 × 0.09 ÷ 0.0001 = <b>14,400명</b>(그룹당)이 필요합니다.</li>
+      <li><b>상관 ≠ 인과</b>: 아이스크림 판매와 익사 사고는 함께 늘지만, 둘 다 더운 날씨(교란변수) 때문입니다.</li>
+      <li><b>심슨의 역설</b>은 전체 합산에서는 B가 앞서는데 모든 하위 그룹에서는 A가 앞서는 현상입니다. 그룹 크기가 서로 크게 다를 때 생기므로, 층(그룹)별로 나눠 보아야 합니다.</li>
+      <li><b>분포 이동</b>은 학습 때와 운영 때 데이터가 달라지는 일입니다. 공변량 이동(입력 분포 P(x) 변화), 레이블 이동(P(y) 변화), 개념 드리프트(P(y|x) 변화)가 있습니다. 이렇게 달라지면 성능이 무너집니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>모델 선택 체크리스트</th><th>질문</th></tr>
+      <tr><td class="id">문제</td><td>회귀·분류·군집 중 무엇인가, 성공을 재는 지표가 비용과 이어지는가</td></tr>
+      <tr><td class="id">데이터</td><td>누수 없이 나눴는가, 불균형·시간 순서를 반영했는가</td></tr>
+      <tr><td class="id">기준선</td><td>단순 모델(평균·로지스틱)보다 정말 나은가</td></tr>
+      <tr><td class="id">평가</td><td>목적에 맞는 지표와 교차검증, 시험 세트는 한 번만</td></tr>
+      <tr><td class="id">신뢰</td><td>해석과 확률 보정이 필요한가, 결과를 설명할 책임은 누구에게 있는가</td></tr>
+      <tr><td class="id">운영</td><td>분포 이동을 지켜보는가, 재학습 기준은, 응답 지연과 비용은</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>신장 결석 치료의 심슨의 역설</b>1986년 BMJ에 실린 비교 연구에서 치료 A는 작은 결석 87건 중 81건(93%), 큰 결석 263건 중 192건(73%)에서 성공했고, 치료 B는 작은 결석 270건 중 234건(87%), 큰 결석 80건 중 55건(69%)에서 성공했습니다. 두 그룹 모두 A가 앞서는데 전체 합산은 A 273/350(78%), B 289/350(83%)로 B가 앞섭니다. 치료하기 어려운 큰 결석 환자가 A에 몰려 있었기 때문입니다. 그룹을 합쳐서 비교하면 위험하다는 것을 보여 줍니다.<small class="src">출처: C. R. Charig 외, BMJ, 1986</small></div>
+    <div class="case"><b>눈 배경을 보고 늑대라고 답한 분류기</b>LIME 논문은 일부러 한쪽으로 치우친 데이터로 이미지 분류기를 학습시켰습니다. 이 분류기는 늑대 사진의 눈(雪) 배경을 보고 늑대와 허스키를 구분하고 있었는데, 설명 기법이 이 사실을 드러냈습니다. 정확도가 높아도 엉뚱한 이유로 맞힐 수 있고, 설명이 그것을 알아채게 해 준다는 교훈입니다.<small class="src">출처: M. T. Ribeiro 외, "Why Should I Trust You?", KDD, 2016</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">순열 중요도, Brier 점수, 심슨의 역설 확인</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>랜덤 포레스트를 학습하고, 순열 중요도가 가장 높은 특성 3개를 봅니다.
+<pre class="code"><code>from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier as RF
+from sklearn.inspection import permutation_importance
+d = load_breast_cancer()
+Xtr, Xte, ytr, yte = train_test_split(
+    d.data, d.target, test_size=0.3, random_state=0,
+    stratify=d.target)
+rf = RF(n_estimators=200, random_state=0).fit(Xtr, ytr)
+r = permutation_importance(rf, Xte, yte, n_repeats=10,
+                           random_state=0)
+for i in r.importances_mean.argsort()[::-1][:3]:
+    print(d.feature_names[i],
+          round(r.importances_mean[i], 3))</code></pre><span class="out">예상 결과: worst radius 0.021 / worst area 0.019 / worst texture 0.016</span></li>
+        <li>Brier 점수를 구하고 손계산 값 0.07 과 비교합니다.
+<pre class="code"><code>from sklearn.metrics import brier_score_loss as bs
+print(round(bs(yte, rf.predict_proba(Xte)[:, 1]), 3))
+print(round(bs([1, 0, 1], [0.9, 0.2, 0.6]), 3))</code></pre><span class="out">예상 결과: 0.04 / 0.07</span></li>
+        <li>치료 A, B 의 성공/전체 건수로 심슨의 역설을 확인합니다.
+<pre class="code"><code>a = {"작은": (81, 87), "큰": (192, 263)}
+b = {"작은": (234, 270), "큰": (55, 80)}
+for g in (a, b):
+    rate = {k: round(v[0] / v[1], 3) for k, v in g.items()}
+    tot = sum(v[0] for v in g.values()) / sum(
+        v[1] for v in g.values())
+    print(rate, round(tot, 3))</code></pre><span class="out">예상 결과: {작은: 0.931, 큰: 0.73} 0.78 / {작은: 0.867, 큰: 0.688} 0.826</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> n_repeats 를 3 으로 줄이면 중요도 순위가 흔들리는지 확인해 보세요.</p>
+      <details><summary>결과 확인</summary><p>순열 중요도는 섞었을 때 정확도가 떨어진 정도입니다. 값이 작아도(0.02 안팎) 순위로 보면 의미가 있습니다. 심슨의 역설은 이렇게 나타납니다. 두 그룹 모두 A 가 높은데(0.931 > 0.867, 0.73 > 0.688) 합산은 B 가 높습니다(0.826 > 0.78). 그룹 크기가 다르기 때문이며, 그룹별로 나눠 비교해야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>PDP는 평균, ICE는 개인</b> PDP = ICE 곡선들의 평균입니다. 평균 뒤에 숨은 개인차를 보려면 ICE입니다.</p><p><b>SHAP의 합</b> 기준값 + 모든 SHAP 값의 합 = 모델 예측입니다.</p><p><b>P(x), P(y), P(y|x)</b> 공변량 이동은 입력 분포가 변한 것, 레이블 이동은 정답 비율이 변한 것, 개념 드리프트는 입력과 정답의 관계가 변한 것입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">역할극: 사장님을 말려라</p>
+      <p>(가상 예시) 당신은 데이터 과학자입니다. 사장님이 "추천 B안 A/B 테스트를 3일 돌렸더니 전환율이 앞섰어, 바로 전체 적용하자"고 합니다. 기준 전환율은 10%이고 1%p 개선을 알아내려고 합니다. 그룹당 하루 2,000명이 들어온다면 (1) 필요한 그룹당 표본과 (2) 최소 일수를 구하세요. 그리고 (3) 사장님께 설명할 이유 두 가지를 말하세요.</p>
+      <details><summary>힌트 1</summary><p>n ≈ 16 × p(1−p) ÷ δ² 를 쓰세요. p(1−p) = 0.09, δ = 0.01.</p></details>
+      <details><summary>힌트 2</summary><p>일수 = 필요한 표본 ÷ 하루 표본. 요일 효과와 중간에 결과를 보고 멈추는 문제도 생각해 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) n ≈ 16 × 0.09 ÷ 0.0001 = <b>14,400명</b>. (2) 14,400 ÷ 2,000 = 7.2이므로 최소 <b>8일</b>이고, 요일 주기를 맞추려면 2주를 권합니다. (3) 3일은 표본이 약 6,000명으로 부족해 우연한 차이일 수 있고, 중간에 결과를 보고 멈추면 거짓 양성(효과가 없는데 있다고 잘못 판단)이 늘어납니다. 미리 정한 표본 크기까지 기다려야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>SHAP 값에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="전체 학습 데이터의 평균 정확도를 나타내는 값이 아닙니다. SHAP은 개별 예측에서 각 특성이 보탠 몫을 나눈 값입니다.">모델의 전체 정확도를 특성별로 나눈 값</button>
+        <button class="opt" type="button" data-ok>각 특성이 한 예측에 기여한 몫이며 기준값에 더하면 예측이 된다</button>
+        <button class="opt" type="button" data-why="인과 효과를 보장하는 값이 아닙니다. SHAP은 모델이 그 특성을 얼마나 썼는지를 보여 줄 뿐, 현실의 원인을 증명하지는 않습니다.">특성이 결과의 원인임을 증명하는 인과 효과</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 섀플리 값에서 왔으며, 기준값에 SHAP 값을 모두 더하면 예측이 됩니다. 기억법: SHAP은 공평한 몫 나누기일 뿐 인과 증명이 아닙니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>기준 정확도가 0.90인 모델에서 특성 X의 값을 무작위로 섞었더니 정확도가 0.78이 되었다. X의 순열 중요도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>0.12</button>
+        <button class="opt" type="button" data-why="0.78은 섞은 뒤의 정확도 자체입니다. 순열 중요도는 기준 성능에서 섞은 뒤 성능을 뺀, 떨어진 폭입니다.">0.78</button>
+        <button class="opt" type="button" data-why="0.90은 섞기 전의 기준 정확도입니다. 중요도는 떨어진 폭이므로 0.90에서 0.78을 뺀 값이어야 합니다.">0.90</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 0.90 − 0.78 = 0.12. 많이 떨어질수록 모델이 그 특성에 의존한다는 뜻입니다. 섞어도 안 떨어지면 중요도 0입니다. 기억 한 줄: 섞었더니 많이 떨어지면 그 특성을 많이 썼다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>기준 전환율 10%에서 1%p 차이를 감지하려는 A/B 테스트의 그룹당 표본 크기(근사식 16 × p(1−p) ÷ δ²)는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="3,600은 감지할 차이를 2%p(0.02)로 잘못 넣었을 때의 값입니다. 문제의 차이는 1%p이므로 δ = 0.01입니다.">3,600명</button>
+        <button class="opt" type="button" data-why="1,440은 자릿수를 잘못 계산한 값입니다. 16 × 0.09 = 1.44를 δ² = 0.0001로 나누면 14,400입니다.">1,440명</button>
+        <button class="opt" type="button" data-ok>14,400명</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 16 × 0.09 ÷ 0.0001 = 14,400. 감지할 차이를 절반으로 줄이면 표본은 4배가 됩니다(δ가 제곱으로 들어가므로).</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>모델 해석과 평가에 대한 설명으로 옳지 않은 것은? (ADP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. Brier 점수는 예측 확률과 실제 결과의 제곱 오차 평균이며 작을수록 확률 예측이 좋습니다.">Brier 점수는 작을수록 확률 예측이 좋다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. PDP는 한 특성을 바꿔 가며 예측의 평균 변화를 보는 전역 설명 기법입니다.">PDP는 한 특성에 따른 예측의 평균 변화를 보여 준다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 무작위 배정은 교란변수의 영향을 두 그룹에 고르게 나눠 주어 인과 효과를 어림해 볼 수 있게 해 줍니다.">무작위 배정 A/B 테스트는 인과 효과 추정에 유리하다</button>
+        <button class="opt" type="button" data-ok>정확도가 높은 모델은 예측 확률도 항상 잘 보정되어 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 정확도와 AUC는 순서와 분류만 보므로, 확률이 80%라고 했을 때 실제로 80%가 맞는지(보정)와는 별개입니다. 보정은 신뢰도 곡선과 Brier 점수로 따로 확인합니다. 기억 한 줄: 맞히는 것과 확률이 정직한 것은 다른 능력.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">Google ML Engineer</span><span class="chip">IAPP AIGP</span></div>
+    <p>특성 중요도 읽는 법, 설명가능 AI 기법 구분, A/B 테스트 설계, 상관과 인과, 데이터 드리프트 종류가 ADP 서술형과 클라우드 자격증의 모델 모니터링 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>반사실 설명</b> "대출이 승인되려면 무엇이 달라져야 했나"를 알려 주는 설명 방식입니다.</li>
+      <li><b>인과추론</b> 도구변수, 이중차분법, 성향 점수처럼 실험 없이 관찰만 한 데이터로 인과를 어림하는 방법을 찾아보세요.</li>
+      <li><b>PSI·KS 검정</b> 운영 데이터가 학습 때와 얼마나 달라졌는지 재는 지표입니다. <a href="mlops.html#l7">mlops.html#l7</a>을 참고하세요.</li>
+      <li><b>공정성과 설명 책임</b> 해석이 법과 규칙(규제)에 어떻게 이어지는지는 <a href="mlops.html#l8">mlops.html#l8</a>에서 봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>머신러닝의 전체 길을 마쳤습니다. 이어서 신경망으로 표현을 학습하는 <a href="dl.html">dl.html</a>, 모델을 운영하는 <a href="mlops.html">mlops.html</a>로 가세요. 필요하면 <a href="#l2">레슨 2</a>부터 복습하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>AI ⊃ ML ⊃ DL입니다. 학습 방식에는 지도(정답 있음), 비지도(정답 없음), 강화(보상), 준지도, 자기지도가 있습니다.</li>
+    <li>회귀는 연속된 숫자를, 분류는 범주를 맞힙니다. 파라미터는 학습으로 정해지고, 하이퍼파라미터는 사람이 정합니다.</li>
+    <li>학습·검증·시험은 역할이 다릅니다. 시험은 마지막에 한 번만 씁니다. k-겹에서 학습에 쓰이는 비율은 (k−1)/k입니다. 같은 사람의 행이 여러 줄이면 그룹 k-겹, 시간 순서가 있으면 시계열 분할을 씁니다.</li>
+    <li>과적합은 학습 오차가 낮고 검증 오차가 높은 상태(고분산)이고, 과소적합은 둘 다 높은 상태(고편향)입니다. 오차 = 편향² + 분산 + 잡음입니다.</li>
+    <li>선형 회귀는 SSE를 가장 작게 만듭니다. R² = 1 − SSE/SST입니다. Ridge는 L2, Lasso는 L1 벌점이며 Lasso는 변수 선택도 합니다.</li>
+    <li>로지스틱은 시그모이드로 확률을 만듭니다. 계수에 e를 씌운 값이 오즈비입니다.</li>
+    <li>정밀도 = TP/(TP+FP), 재현율 = TP/(TP+FN), F1 = 2TP/(2TP+FP+FN)입니다. 불균형 데이터에서는 정확도를 의심해야 합니다.</li>
+    <li>k-NN은 스케일링이 필수입니다. 나이브 베이즈는 조건부 독립과 라플라스 스무딩을 씁니다. SVM은 마진을 최대로 만들며 C와 커널이 중요합니다.</li>
+    <li>트리는 지니나 엔트로피로 데이터를 나눕니다. 배깅은 병렬로 분산을 줄이고, 부스팅은 차례로 편향을 줄입니다.</li>
+    <li>k-평균은 점 배정과 중심 갱신을 반복합니다. DBSCAN은 eps와 minPts를 정합니다. PCA는 분산을 보고, LDA는 라벨을 씁니다.</li>
+    <li>연관 규칙은 지지도, 신뢰도, 향상도로 평가합니다. 향상도가 1을 넘으면 양의 연관입니다.</li>
+    <li>불균형 데이터는 지표 바꾸기, 임계값 이동, 가중치, 샘플링(학습 세트에만) 순서로 다룹니다. 가중치와 샘플링은 확률을 부풀립니다. 튜닝에서 그리드는 곱셈으로 늘고, 랜덤·베이지안은 더 효율적입니다.</li>
+    <li>시계열은 정상성과 차분이 핵심입니다. AR은 PACF, MA는 ACF로 차수를 읽고, 검증은 시간 순서를 지킵니다.</li>
+    <li>모델 설명에는 순열 중요도·PDP·LIME·SHAP을 씁니다. 확률은 보정하고, 효과는 A/B 테스트로 확인합니다. 상관 ≠ 인과입니다.</li>
+  </ul>
+
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>이름</th><th>공식</th></tr>
+    <tr><td class="id">단순회귀</td><td>b₁ = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)², b₀ = ȳ − b₁x̄</td></tr>
+    <tr><td class="id">R², 수정 R²</td><td>1 − SSE/SST, 1 − (1−R²)(n−1)/(n−p−1)</td></tr>
+    <tr><td class="id">VIF</td><td>1/(1−R²ⱼ), 10 이상이면 의심</td></tr>
+    <tr><td class="id">AIC, BIC</td><td>2k − 2lnL, k·ln n − 2lnL (작을수록 좋음)</td></tr>
+    <tr><td class="id">시그모이드·오즈</td><td>1/(1+e⁻ᶻ), p/(1−p), 오즈비 = eᵇ</td></tr>
+    <tr><td class="id">정확도·정밀도·재현율</td><td>(TP+TN)/N, TP/(TP+FP), TP/(TP+FN)</td></tr>
+    <tr><td class="id">특이도, FPR</td><td>TN/(TN+FP), FP/(FP+TN)</td></tr>
+    <tr><td class="id">지니, 엔트로피</td><td>1 − Σp², −Σp log₂p</td></tr>
+    <tr><td class="id">SVM 마진</td><td>2/‖w‖, RBF = exp(−γ‖x−x′‖²)</td></tr>
+    <tr><td class="id">지지도·신뢰도·향상도</td><td>P(A∩B), P(B|A), 신뢰도/P(B)</td></tr>
+    <tr><td class="id">실루엣</td><td>(b − a)/max(a, b)</td></tr>
+    <tr><td class="id">지수평활</td><td>sₜ = αyₜ + (1−α)sₜ₋₁</td></tr>
+    <tr><td class="id">SMOTE</td><td>x + λ(이웃 − x)</td></tr>
+    <tr><td class="id">A/B 표본</td><td>n ≈ 16·p(1−p)/δ² (그룹당)</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>비교</th><th>핵심 차이</th></tr>
+    <tr><td class="id">Ridge vs Lasso</td><td>L2는 0 근처로 줄임, L1은 정확히 0으로 만듦(변수 선택)</td></tr>
+    <tr><td class="id">배깅 vs 부스팅</td><td>병렬·분산 감소 / 순차·편향 감소</td></tr>
+    <tr><td class="id">CART · C4.5 · CHAID</td><td>지니·이진 / 정보 이득비 / 카이제곱</td></tr>
+    <tr><td class="id">k-평균 vs GMM</td><td>하드 군집 / 소프트 군집(확률)</td></tr>
+    <tr><td class="id">PCA vs LDA</td><td>비지도 분산 최대 / 지도 클래스 분리 최대</td></tr>
+    <tr><td class="id">필터·래퍼·임베디드</td><td>통계 점수 / 모델 반복 평가 / 학습하며 함께 선택</td></tr>
+    <tr><td class="id">ROC vs PR</td><td>균형 데이터에 무난함 / 불균형 데이터에서 더 잘 드러남</td></tr>
+  </table></div>
+
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">Feature</span> 특성</dt><dd>모델이 입력으로 보는 변수(독립변수, 설명변수)</dd>
+    <dt><span class="mono">Label</span> 라벨</dt><dd>맞히려는 정답 값(타깃, 종속변수)</dd>
+    <dt><span class="mono">Hyperparameter</span></dt><dd>학습 전에 사람이 정하는 설정값(k, 학습률, 트리 깊이)</dd>
+    <dt><span class="mono">Overfitting</span> 과적합</dt><dd>학습 데이터에만 잘 맞고 새 데이터에서 성능이 떨어지는 상태</dd>
+    <dt><span class="mono">Bias</span> 편향</dt><dd>모델이 너무 단순해서 평균적으로 한쪽으로 빗나가는 오차</dd>
+    <dt><span class="mono">Variance</span> 분산</dt><dd>학습 데이터가 바뀔 때 예측이 크게 흔들리는 정도</dd>
+    <dt><span class="mono">Cross-validation</span></dt><dd>데이터를 나눠 돌려 가며 검증하고 그 점수를 평균 내는 평가법</dd>
+    <dt><span class="mono">Data leakage</span> 데이터 누수</dt><dd>시험 때 알 수 없는 정보가 학습에 새어 들어가는 것</dd>
+    <dt><span class="mono">Regularization</span> 정규화</dt><dd>계수 크기에 벌점을 주어 과적합을 막는 방법(L1, L2)</dd>
+    <dt><span class="mono">VIF</span></dt><dd>다중공선성(독립변수끼리 닮은 정도)을 재는 값. 분산팽창계수라고 부름</dd>
+    <dt><span class="mono">Odds</span> 오즈</dt><dd>p/(1−p). 성공 확률 대 실패 확률의 비</dd>
+    <dt><span class="mono">Confusion matrix</span> 혼동행렬</dt><dd>TP, FP, FN, TN으로 분류 결과를 정리한 표</dd>
+    <dt><span class="mono">Recall</span> 재현율</dt><dd>실제 양성 중 찾아낸 비율(민감도, TPR)</dd>
+    <dt><span class="mono">Precision</span> 정밀도</dt><dd>양성이라 예측한 것 중 진짜 양성인 비율</dd>
+    <dt><span class="mono">AUC</span></dt><dd>ROC 곡선 아래의 넓이. 0.5는 무작위, 1은 완벽</dd>
+    <dt><span class="mono">Softmax</span></dt><dd>여러 점수를 합이 1인 확률로 바꾸는 함수</dd>
+    <dt><span class="mono">Lazy learning</span> 게으른 학습</dt><dd>따로 학습하지 않고 예측할 때 계산하는 방식(k-NN)</dd>
+    <dt><span class="mono">Laplace smoothing</span></dt><dd>횟수에 1을 더해 확률이 0이 되는 것을 막는 방법</dd>
+    <dt><span class="mono">Support vector</span> 서포트 벡터</dt><dd>마진 경계에 놓여 결정 경계를 정하는 샘플</dd>
+    <dt><span class="mono">Kernel trick</span> 커널 트릭</dt><dd>차원을 직접 높이지 않고 내적(두 점이 얼마나 비슷한지)만 계산해 곡선 경계를 만드는 기법</dd>
+    <dt><span class="mono">Gini impurity</span> 지니 불순도</dt><dd>1 − Σp². 트리의 한 칸(노드)에 클래스가 섞인 정도</dd>
+    <dt><span class="mono">Information gain</span> 정보 이득</dt><dd>나눈 뒤에 줄어든 엔트로피(섞여 있는 정도)</dd>
+    <dt><span class="mono">Pruning</span> 가지치기</dt><dd>트리를 줄여 과적합을 막는 과정</dd>
+    <dt><span class="mono">OOB</span> Out-Of-Bag</dt><dd>부트스트랩에서 뽑히지 않은 표본(약 36.8%). 검증에 씀</dd>
+    <dt><span class="mono">Boosting</span> 부스팅</dt><dd>앞 모델의 실수를 고쳐 가며 차례로 학습하는 앙상블</dd>
+    <dt><span class="mono">GBDT</span> 기울기 부스팅 트리</dt><dd>앞 트리의 오차를 다음 트리가 고쳐 가는 부스팅. XGBoost, LightGBM, CatBoost, HistGradientBoosting 이 여기에 속함</dd>
+    <dt><span class="mono">Tabular foundation model</span> 표 데이터 기초 모델</dt><dd>수많은 표로 미리 학습해 두고, 내 데이터를 예시로 넣어 추가 학습 없이 예측하는 신경망(TabPFN 등)</dd>
+    <dt><span class="mono">Group k-fold</span> 그룹 k-겹</dt><dd>같은 사람·설비의 행을 학습과 검증에 갈라 넣지 않는 교차검증</dd>
+    <dt><span class="mono">Stacking</span> 스태킹</dt><dd>여러 모델의 예측을 모아 메타 모델이 다시 학습하는 방법</dd>
+    <dt><span class="mono">Elbow method</span> 엘보 방법</dt><dd>군집 수를 늘릴 때 SSE가 꺾이는 곳을 보고 k를 정하는 방법</dd>
+    <dt><span class="mono">Silhouette</span> 실루엣</dt><dd>군집이 얼마나 뭉쳐 있고 서로 떨어져 있는지를 −1~1로 재는 값</dd>
+    <dt><span class="mono">DBSCAN</span></dt><dd>점이 빽빽한 정도(밀도)로 묶는 군집 방법. eps와 minPts를 정하고, 노이즈도 가려냄</dd>
+    <dt><span class="mono">EM algorithm</span></dt><dd>군집에 속하는 정도를 계산하는 단계(E)와 모수를 새로 구하는 단계(M)를 반복해 GMM을 학습</dd>
+    <dt><span class="mono">PCA</span> 주성분분석</dt><dd>분산이 큰 직교(서로 수직) 축으로 차원을 줄이는 직선 방식(선형) 기법</dd>
+    <dt><span class="mono">Lift</span> 향상도</dt><dd>연관 규칙의 신뢰도를 결과(B)가 평소 나올 확률로 나눈 값</dd>
+    <dt><span class="mono">SMOTE</span></dt><dd>소수 클래스의 이웃 사이에 합성 샘플을 만들어 수를 늘리는 방법(오버샘플링)</dd>
+    <dt><span class="mono">Nested CV</span> 중첩 교차검증</dt><dd>안쪽에서는 튜닝하고 바깥쪽에서는 성능을 재는 검증</dd>
+    <dt><span class="mono">Stationarity</span> 정상성</dt><dd>평균·분산·자기공분산이 시간에 따라 변하지 않는 성질</dd>
+    <dt><span class="mono">ARIMA</span></dt><dd>자기회귀(p), 차분(d), 이동평균(q)을 합친 시계열 모형</dd>
+    <dt><span class="mono">Cold start</span> 콜드 스타트</dt><dd>새 사용자나 새 아이템은 기록이 없어 추천하기 어려운 문제</dd>
+    <dt><span class="mono">Isolation Forest</span></dt><dd>무작위로 쪼갰을 때 금방 혼자 남는 점을 이상으로 보는 방법</dd>
+    <dt><span class="mono">SHAP</span></dt><dd>섀플리 값을 바탕으로 각 특성의 기여를 나누는 설명 기법</dd>
+    <dt><span class="mono">Calibration</span> 보정</dt><dd>예측 확률이 실제로 일어나는 비율과 맞도록 고치는 일</dd>
+    <dt><span class="mono">Simpson's paradox</span> 심슨의 역설</dt><dd>전체를 합친 결과와 하위 그룹별 결과의 결론이 서로 뒤집히는 현상</dd>
+    <dt><span class="mono">Covariate shift</span> 공변량 이동</dt><dd>입력의 분포 P(x)가 학습 때와 달라지는 분포 이동</dd>
+  </dl>
+
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>코드로 직접 돌려 봅니다. <a href="python.html#l7">python.html#l7</a>의 전처리와 Pipeline으로 이 책의 모델을 실습하세요.</li>
+    <li>확률과 선형대수가 약한 부분은 <a href="math.html">math.html</a>에서 보충하세요.</li>
+    <li>신경망과 표현 학습은 <a href="dl.html">dl.html</a>에서 퍼셉트론부터 Transformer까지 이어서 배웁니다.</li>
+    <li>모델 운영, 모니터링, 책임 있는 AI는 <a href="mlops.html">mlops.html</a>에서 배웁니다.</li>
+    <li>한 문제를 처음부터 끝까지 풀어 보려면 <a href="defect.html">defect.html</a>(분류), <a href="forecast.html">forecast.html</a>(업무 예측), <a href="dataeng.html#l9">dataeng.html#l9</a>(시간 누수)로 이어 가세요.</li>
+    <li>혼동행렬, 지니, 지지도, k-겹 계산을 시간을 재면서 손으로 다시 풀어 보세요.</li>
+    <li>각 레슨의 "더 공부할 것" 키워드를 하나씩 검색해서 공식 문서(scikit-learn 등)에서 확인하세요.</li>
+  </ul>
+  <button class="btn done-btn" type="button">용어집 확인 완료</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 자격증 출제 범위와 유형은 바뀔 수 있으니 반드시 각 시험의 공식 안내를 확인하세요. 역사와 사례는 인용한 논문·자료를 기준으로 합니다. "가상 예시"로 표시한 것은 설명을 위해 만든 예입니다. 라이브러리 동작은 scikit-learn 1.9.1 에서 실행해 확인했고, 모델·제품 현황에는 기준 연월을 붙였습니다. 작성일 2026-11-24, 검토일 2026-12-13.</p>
+</footer>

@@ -1,0 +1,115 @@
+01 선형대수 | math#l3:57 math#l8:36 math#l2:27 robot#l3:15 llm#l7:15
+01 미적분 | math#l4:74 dl#l3:25 math#l10:16 math#l5:13 python#l9:4
+01 확률통계 | math#l6:37 mlops#l7:32 math#l9:22 math#l7:21 python#l6:15
+01 최적화 | math#l5:16 math#l10:7 cert#l9:7 basic#l7:6 algo#l9:6
+01 이산수학 | defect#l7:25 apps#l2:19 ml#l8:15 aitools#l11:11 mlops#l2:7
+02 Python | python#l3:22 python#l10:20 algo#l5:13 algo#l4:11 python#l2:10
+02 SQL | python#l8:63 cert#l3:44 ontology#l4:21 cert#l1:20 cert#l10:10
+02 자료구조알고리즘 | algo#l1:14 algo#l10:3 algo#l2:2 robot#l6:1 python#l2:1
+02 OOP | python#l3:33 ontology#l3:29 ontology#l7:28 ontology#l6:28 ml#l8:25
+02 Git | defect#l9:21 aitools#l7:19 defect#l2:18 defect#l11:15 aidlc#l4:10
+02 Linux | master#l7:5 master#l6:5 aitools#l7:5 aitools#l4:4 llm#l8:2
+03 NumPy | python#l4:20 python#l10:11 forecast#l7:10 defect#l5:9 math#l2:8
+03 Pandas | python#l5:15 python#l8:6 python#l6:5 python#l4:5 cert#l4:5
+03 Matplotlib | python#l6:10
+03 Scikit-learn | python#l7:17 defect#l6:12 cert#l4:12 ml#l4:10 defect#l8:10
+03 Jupyter | python#l10:14 defect#l10:7 master#l14:5 rag#l16:4 cuda#l1:3
+03 Python API | aitools#l6:47 aitools#l5:30 python#l3:25 defect#l9:15 aitools#l3:10
+04 수집 | defect#l12:3 cert#l4:3 mlops#l5:1 algo#l10:1
+04 정제 | python#l6:25 python#l5:18 cert#l5:16 python#l7:13 defect#l9:10
+04 전처리 | python#l7:26 cert#l5:12 ml#l5:9 ml#l8:8 defect#l2:6
+04 ETL | mlops#l3:15 mlops#l5:14 master#l8:5 defect#l12:5 cert#l9:5
+04 웨어하우스 | mlops#l3:16 mlops#l5:1 llm#l2:1 cert#l3:1 cert#l1:1
+04 피처 | mlops#l5:29 ml#l8:6 defect#l11:5 defect#l8:3 mlops#l6:2
+05 지도 | ml#l1:12 apps#l4:5 robot#l9:4 defect#l1:3 apps#l9:3
+05 비지도 | ml#l1:12 ml#l7:4 math#l8:2 cert#l6:2 ml#l9:1
+05 강화 | apps#l5:30 apps#l4:17 apps#l9:11 robot#l9:9 ml#l1:4
+05 회귀분류 | ml#l1:34 ml#l3:26 ml#l4:22 ml#l5:18 ontology#l6:16
+05 군집 | ml#l7:58 cert#l2:7 algo#l9:5 ml#l1:3 ml#l9:2
+05 평가 | ml#l4:63 defect#l4:62 defect#l7:48 defect#l5:42 apps#l2:39
+05 튜닝 | defect#l7:25 ml#l1:10 cuda#l3:9 ml#l8:6 cert#l4:4
+06 신경망 | dl#l2:17 dl#l1:15 math#l4:9 basic#l10:9 python#l9:6
+06 CNN | dl#l6:38 apps#l3:17 apps#l2:11 dl#l5:6 apps#l1:5
+06 RNN | dl#l7:51 dl#l8:4 apps#l7:3 dl#l6:2 dl#l5:2
+06 트랜스포머 | python#l7:10 dl#l7:8 dl#l8:7 apps#l3:7 master#l1:4
+06 PyTorch | python#l9:57 dl#l7:14 dl#l10:14 dl#l9:13 dl#l8:13
+06 TensorFlow | cert#l1:6 python#l9:2 mlops#l6:1 math#l2:1
+06 GPU | cuda#l1:62 cuda#l4:50 cuda#l10:36 cuda#l8:26 cuda#l9:25
+07 토큰화 | llm#l5:14 defect#l9:9 ontology#l9:3 llm#l1:3 llm#l7:1
+07 임베딩 | llm#l3:26 llm#l6:12 apps#l3:12 rag#l13:9 defect#l11:9
+07 어텐션 | dl#l8:41 dl#l7:23 llm#l10:7 apps#l3:5 llm#l2:3
+07 텍스트분류 | ml#l5:1 defect#l11:1
+07 NER | ontology#l5:34 ontology#l9:17 cert#l1:15 ontology#l8:13 ontology#l3:13
+07 시맨틱검색 | llm#l3:4 llm#l6:3 ontology#l2:1 ontology#l1:1
+08 GPT | dl#l8:29 llm#l5:22 master#l1:10 dl#l7:8 aitools#l2:8
+08 오픈소스LLM | aitools#l12:14 master#l5:9 aitools#l13:4 master#l1:3 defect#l10:3
+08 프롬프트 | master#l3:27 llm#l4:22 master#l14:21 aitools#l12:21 aitools#l9:17
+08 컨텍스트 | aitools#l2:6 master#l2:3 master#l8:2 rag#l14:1 master#l6:1
+08 파인튜닝 | defect#l10:66 llm#l7:38 master#l5:37 cert#l6:11 defect#l9:7
+08 양자화 | dl#l10:21 apps#l8:16 llm#l10:12 defect#l10:11 llm#l7:8
+09 텍스트생성 | defect#l5:31 master#l2:18 llm#l4:13 ml#l8:10 robot#l2:4
+09 이미지생성 | master#l13:8 master#l17:6 master#l18:5 master#l14:5 dl#l9:5
+09 오디오 | master#l11:18 master#l10:6 master#l9:2 master#l12:2 apps#l7:2
+09 비디오 | master#l10:10 master#l12:3
+09 확산 | dl#l9:27 master#l13:10 master#l17:5 aidlc#l10:4 llm#l10:3
+09 멀티모달 | rag#l10:3 llm#l10:3 aitools#l9:3 aitools#l12:3 rag#l15:2
+09 VLM | apps#l3:15 apps#l6:6 llm#l10:3 robot#l9:2 robot#l10:2
+10 문서처리 | rag#l15:8 aitools#l8:8 mlops#l9:2 rag#l13:1 master#l4:1
+10 청킹 | llm#l6:16 rag#l13:13 rag#l3:12 rag#l15:12 rag#l9:5
+10 벡터DB | algo#l10:6 cert#l8:4 llm#l6:3 rag#l17:1 master#l4:1
+10 리랭킹 | rag#l17:2 rag#l13:2 rag#l6:1 rag#l16:1 rag#l14:1
+10 하이브리드 | rag#l16:16 llm#l6:15 rag#l12:6 rag#l5:5 rag#l17:4
+10 평가 | rag#l17:14 rag#l8:3 llm#l6:3 rag#l7:1 llm#l9:1
+11 아키텍처 | master#l7:30 master#l8:24 llm#l8:21 master#l6:20 aitools#l7:18
+11 도구호출 | master#l6:12 aitools#l3:10 llm#l8:9 aitools#l4:3 rag#l14:2
+11 메모리 | cuda#l7:28 cuda#l4:24 llm#l10:14 python#l10:13 defect#l10:12
+11 계획추론 | ontology#l3:31 robot#l6:27 ontology#l6:26 forecast#l7:22 dl#l5:17
+11 멀티에이전트 | master#l8:25 aitools#l3:11 robot#l9:5 ml#l6:5 dl#l10:5
+11 MCP | aitools#l6:79 aitools#l4:36 rag#l14:19 aitools#l5:18 aitools#l11:15
+11 오케스트레이션 | master#l8:6 llm#l8:4 aidlc#l2:4 mlops#l5:3 cert#l8:3
+12 LangChain | NONE
+12 LangGraph | NONE
+12 LlamaIndex | NONE
+12 HuggingFace | master#l5:3 dl#l10:2 llm#l2:1 defect#l10:1
+12 Transformers | defect#l10:4 defect#l9:2
+12 vLLM | llm#l10:2
+12 Ollama | master#l5:3 aitools#l12:2 aitools#l13:1 aitools#l1:1
+13 Pinecone | NONE
+13 Weaviate | NONE
+13 Milvus | NONE
+13 Chroma | NONE
+13 Qdrant | NONE
+13 pgvector | NONE
+14 FastAPI | NONE
+14 Flask | NONE
+14 REST | ml#l9:10 forecast#l6:8 cert#l4:4 ontology#l5:3 defect#l8:3
+14 WebSocket | NONE
+14 인증 | aitools#l5:13 mlops#l10:11 cert#l1:8 cert#l8:6 cert#l10:6
+14 백그라운드 | algo#l2:31 algo#l6:15 robot#l9:4 apps#l9:4 cert#l10:3
+14 스트리밍 | ml#l3:13 ml#l7:6 forecast#l6:6 aitools#l5:6 aitools#l2:6
+15 실험추적 | mlops#l5:3 python#l10:1 mlops#l4:1 cert#l8:1
+15 버전 | mlops#l5:8 defect#l2:3 mlops#l6:1 master#l7:1 llm#l4:1
+15 MLflow | mlops#l5:9 python#l10:1 cert#l9:1 cert#l8:1
+15 DVC | mlops#l5:1
+15 모니터링 | mlops#l7:31 forecast#l11:17 cert#l8:11 defect#l12:10 mlops#l5:7
+15 CICD | mlops#l6:5 cert#l8:3 mlops#l5:2 aidlc#l4:2 aidlc#l3:2
+15 관측 | llm#l8:1
+16 Docker | mlops#l6:3 aitools#l4:3 python#l10:2 python#l3:1 ontology#l3:1
+16 K8s | mlops#l6:2
+16 클라우드 | cert#l1:64 mlops#l4:43 cert#l8:33 cert#l6:33 cert#l9:17
+16 GPU인프라 | mlops#l4:1
+16 서빙 | mlops#l6:31 mlops#l5:25 defect#l12:19 mlops#l1:16 cert#l9:16
+16 분산학습 | dl#l10:6 python#l9:2 cert#l9:2 cuda#l1:1
+16 Ray | python#l4:4 python#l3:1 python#l10:1 cuda#l4:1 cert#l3:1
+17 인젝션 | mlops#l9:19 llm#l9:18 aitools#l11:9 master#l12:8 rag#l9:4
+17 프라이버시 | mlops#l8:21 defect#l9:11 mlops#l2:8 forecast#l12:6 cert#l2:6
+17 모델보안 | mlops#l9:18 apps#l10:12 llm#l9:2 master#l8:1 forecast#l10:1
+17 레드팀 | mlops#l9:4 llm#l9:2
+17 가드레일 | ontology#l10:6 cert#l8:6 llm#l9:4 cert#l9:2 cert#l6:2
+17 책임AI | cert#l6:21 mlops#l8:20 mlops#l4:19 master#l9:8 mlops#l10:7
+17 거버넌스 | mlops#l10:20 cert#l10:18 cert#l1:12 cert#l9:9 robot#l10:5
+18 챗봇 | master#l4:9 aitools#l8:9 mlops#l10:7 master#l9:7 robot#l1:5
+18 RAG어시스턴트 | rag#l17:1 ontology#l10:1 mlops#l9:1 mlops#l4:1 llm#l6:1
+18 코딩어시스턴트 | aitools#l7:13 master#l7:10 aitools#l12:7 aitools#l6:6 aitools#l13:5
+18 추천 | apps#l7:23 ml#l9:10 aitools#l13:4 math#l8:3 llm#l2:3
+18 리서치에이전트 | aitools#l8:10 aitools#l1:6 master#l16:4 aitools#l12:3 aitools#l13:2

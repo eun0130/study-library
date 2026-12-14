@@ -1,0 +1,190 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>피지컬 AI·휴머노이드·안전과 규제</h2>
+  <p class="hook">로봇이 얼마나 똑똑한가는 시연 영상으로 보여 줄 수 있어도, 로봇이 사람 곁에서 얼마나 안전한가는 영상으로 증명할 수 없습니다. 이 책의 마지막 판단은 그래서 안전입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>앞 레슨에서 로봇은 보고, 알고, 계획하고, 집고, 학습했습니다. 이제 질문이 바뀝니다. 한 가지 일에 맞춘 정책이 아니라 <b>여러 로봇과 여러 일에 쓰는 하나의 모델</b>이 가능한가, 그리고 그런 로봇이 사람 가까이에서 일해도 되는가입니다.</p><p>시험과 실무 모두에서 이 레슨의 용어(VLA, 협동 운전 4방식, 위험성 평가)와 규제 날짜를 정확히 구별하는 능력이 요구됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>새 운전기사를 뽑는 경우를 떠올려 보세요. 면접에서 말을 잘하고 영상 속 운전이 멋져도(시연) 도로에서 안전하게 모는지는 별개의 면허 검사(안전 규정)로 봅니다. 한 번 배운 사람이 트럭도 버스도 몰 수 있으면 좋겠다는 기대가 파운데이션 모델입니다. 다만 사람은 몸이 한 개지만 로봇은 팔 개수와 관절이 모두 달라 그대로 옮겨 쓰기 어렵습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">VLA(Vision-Language-Action) 모델</span>. 카메라 이미지(Vision)와 말로 된 지시(Language)를 받아 로봇 행동(Action)을 출력하는 큰 모델입니다. 인터넷 규모의 사전학습 모델 위에 로봇 데이터를 얹습니다.</li>
+      <li><span class="term">크로스 임베디먼트(cross-embodiment)</span>. 몸(팔 수, 관절, 그리퍼)이 다른 여러 로봇의 데이터를 한 모델이 함께 학습하는 접근입니다.</li>
+      <li><span class="term">협동 운전과 위험성 평가</span>. 사람과 같은 공간에서 일하는 로봇은 ISO 10218 과 ISO/TS 15066 의 네 가지 방식(안전 정격 감시 정지, 핸드 가이딩, 속도·거리 감시, 동력·힘 제한)과 위험성 평가로 안전을 증명합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 창고 팔 아미가 선반 앞에서 일하는데 직원이 상자를 가지러 와서 팔 옆을 지나갑니다. 아미가 사람을 못 보고 평소 속도로 움직이면 위험합니다.</p><p>그래서 사람이 가까워지면 속도를 줄이고, 더 가까워지면 멈추고, 사람이 팔을 직접 밀며 가르칠 때는 작은 속도로만 움직이게 합니다. 이렇게 거리와 상황에 따라 로봇의 행동을 제한하는 약속이 곧 <b>협동 운전 방식</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2022-12 · RT-1 (Google)</b>실제 로봇이 모은 대규모 시범으로 언어 지시를 따르는 트랜스포머 정책을 학습했습니다. <em>그런데</em> 학습 데이터에 없던 개념(새 물건, 새 지시)은 약했습니다.</li>
+      <li><b>2023-07 · RT-2 (Google DeepMind)</b>웹 데이터로 학습한 비전-언어 모델을 로봇 데이터와 함께 학습시키고, 행동을 글자처럼 토큰으로 출력하게 했습니다. <em>그런데</em> 로봇마다 몸이 달라 데이터를 모으기 어려웠습니다.</li>
+      <li><b>2023-10 · Open X-Embodiment</b>21개 기관이 22개 로봇의 데이터를 모아 공개했고(527개 기술, 16만여 개 작업), 여러 로봇에서 성능이 오르는 양의 전이를 보고했습니다. <em>그런데</em> 대형 모델이 비공개였습니다.</li>
+      <li><b>2024 · OpenVLA(2024-06)와 π0(2024-10)</b>OpenVLA 는 70억 매개변수 공개 모델이고, Physical Intelligence 의 π0 는 행동을 flow matching 으로 연속값으로 내놓아 최대 50 Hz 제어를 내세웠습니다. <em>그런데</em> 더 많은 일반성과 사람 곁의 안전이 남았습니다.</li>
+      <li><b>2025-03 · Gemini Robotics(Google DeepMind)와 GR00T N1(NVIDIA)</b>DeepMind 는 Gemini 2.0 위에 행동 출력을 더한 VLA 와 공간 추론 모델(ER)을 발표했고, NVIDIA 는 휴머노이드용 개방 모델 GR00T N1 을 냈습니다. <em>그런데</em> 이들을 사람 곁에서 안전하게 쓰는 규정이 필요했습니다.</li>
+      <li><b>2025 · ISO 10218-1/-2 개정판</b>ISO 목록에는 2025년 2월 발행으로 적혀 있습니다. 로봇 본체(1부)와 로봇 시스템 통합(2부)의 안전을 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">로봇 파운데이션 모델과 VLA 한눈에</div>
+    <div class="tbl"><table>
+      <tr><th>모델(시점)</th><th>핵심 특징</th></tr>
+      <tr><td class="id">RT-1 (2022-12)</td><td>Google. 실로봇 시범으로 학습한 언어 조건 정책</td></tr>
+      <tr><td class="id">RT-2 (2023-07)</td><td>Google DeepMind. 웹 비전-언어 모델과 공동 학습, 행동을 토큰으로</td></tr>
+      <tr><td class="id">OpenVLA (2024-06)</td><td>7B 오픈소스 VLA. 크기가 작아도 RT-2 보다 여러 작업에서 낫다고 보고</td></tr>
+      <tr><td class="id">π0 (2024-10)</td><td>Physical Intelligence. flow matching 행동 전문가, 최대 50 Hz</td></tr>
+      <tr><td class="id">Gemini Robotics (2025-03)</td><td>Google DeepMind. Gemini 2.0 기반 VLA와 ER</td></tr>
+      <tr><td class="id">GR00T N1 (2025-03)</td><td>NVIDIA. 휴머노이드용. 추론 모듈(System 2)+행동 모듈(System 1)</td></tr>
+      <tr><td class="id">π0.5 (2025-04)</td><td>Physical Intelligence. 처음 가 본 집에서도 일하는 일반화를 내세움(회사 발표)</td></tr>
+      <tr><td class="id">후속판 (2026-12 확인)</td><td>GR00T 는 N1.7 이 공개 저장소의 최신판(코드 Apache 2.0, 가중치는 NVIDIA 전용 라이선스). Gemini Robotics 는 2.5, ER 2, On-Device 2 가 DeepMind 모델 페이지에 올라 있음. 출시일과 성능은 각 공식 페이지에서 확인 필요</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>평가의 어려움</b>: 같은 모델이라도 로봇, 조명, 물체, 작업이 조금만 달라지면 결과가 변합니다. 논문마다 시험 조건이 달라 숫자를 바로 비교하기 어렵습니다. 성공률을 볼 때는 시도 횟수, 작업 종류, 시험 환경이 훈련과 얼마나 다른지를 같이 확인합니다.</li>
+      <li><b>휴머노이드 현황</b>: 회사 발표는 시연과 시험 배치 소식이 많습니다. 판단 기준은 (1) 발표 기준인지 독립 검증인지 (2) 실제 반복 가동 시간 (3) 안전 인증 상태입니다. 이 책은 특정 회사의 판매 대수나 성능 주장을 인용하지 않습니다. 예를 들어 Agility Robotics 는 2024년 6월 물류 회사 GXO 의 현장에 Digit 을 투입했다고 발표했는데, 이것도 회사 발표이므로 대수와 가동 시간을 따로 확인해야 합니다.</li>
+      <li><b>모델 라이선스</b>: 공개 모델이라도 코드와 가중치의 조건이 다를 수 있습니다. 제품에 쓰기 전에 상업 이용 조건을 확인합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>VLA 는 로봇 하나의 문제를 푸는 마법이 아닙니다. 모델이 행동을 내놓아도 아래에는 여전히 제어(레슨 4)와 안전 감시가 있습니다. 학습된 모델 출력은 안전 정격(safety-rated) 기능을 대신하지 못하고, 그 뒤에 별도의 안전 계층이 필요합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">안전: 협동 운전 4방식과 위험성 평가</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>어떻게 안전한가</th></tr>
+      <tr><td class="id">안전 정격 감시 정지</td><td>사람이 구역에 있으면 멈춤. 전원은 유지, 움직임만 정지</td></tr>
+      <tr><td class="id">핸드 가이딩</td><td>사람이 장치로 직접 끌어 움직임. 작동 허가 스위치 필요</td></tr>
+      <tr><td class="id">속도·거리 감시(SSM)</td><td>거리에 따라 느려지다가 멈춤. 보호 이격 거리 유지</td></tr>
+      <tr><td class="id">동력·힘 제한(PFL)</td><td>부딪혀도 다치지 않을 힘·압력으로 제한. 상세한 위험성 평가 필요</td></tr>
+    </table></div>
+    <p>이 네 방식은 ISO/TS 15066:2016 에서 안내되고, 여러 방식을 섞어 쓸 수 있습니다. 2025 개정판 ISO 10218-2 는 ISO/TS 15066 의 내용(접촉 때 허용되는 힘·압력 한계와 그 측정 방법 포함)을 본문으로 흡수했습니다. 용어도 「협동 로봇」, 「협동 운전」 대신 <b>협동 응용(collaborative application)</b>을 씁니다. 협동은 로봇 한 대의 성질이 아니라 응용 전체의 성질이라는 뜻입니다(2026-12 기준, 출처: SICK 및 업계 해설 자료). 개정판이 감시 정지를 협동 방식 목록에서 빼고 세 가지로 정리했다는 해설도 있으나 원문으로 확인하지 못했습니다(확인 필요). 시험과 옛 자료는 아직 네 방식으로 묻습니다.</p>
+    <div class="formula">S ≈ v_h·(T_r + T_s) + v_r·T_r + S_s + C<small>속도·거리 감시의 보호 이격 거리를 단순화한 학습용 식. v_h 사람 속도, v_r 로봇 속도, T_r 반응 시간, T_s 정지 시간, S_s 로봇 정지 거리, C 여유. 실제 설계식은 규격을 따르세요.</small></div>
+    <details class="proc" open><summary><span class="pid">손 계산</span><span class="pn">아미의 보호 이격 거리</span></summary>
+      <div class="pbody"><p><b>가상 수치</b> 사람 속도 v_h = 1.6 m/s, 로봇 속도 v_r = 0.5 m/s, 반응 T_r = 0.1 s, 정지 T_s = 0.2 s, 로봇 정지 거리 S_s = 0.05 m, 여유 C = 0.1 m 라 합시다.</p>
+      <p>사람 이동: 1.6 × (0.1 + 0.2) = 0.48 m. 로봇 이동: 0.5 × 0.1 = 0.05 m. 합: 0.48 + 0.05 + 0.05 + 0.10 = <b>0.68 m</b>. 사람이 0.68 m 안에 들어오기 전에 속도를 줄이거나 멈추기 시작해야 합니다. 로봇이 빨라지거나 정지 시간이 길어질수록 필요한 거리가 늘어납니다.</p></div>
+    </details>
+    <p><b>위험성 평가</b>는 보통 (1) 사용 범위와 한계 정하기 (2) 위험원 찾기 (3) 위험의 크기 추정(피해 정도, 발생 가능성, 회피 가능성) (4) 위험 줄이는 대책(설계 → 방호 → 사용 정보 순) (5) 대책 확인의 순서로 되풀이합니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>협동로봇(cobot)이라는 이름이 그 로봇이 항상 안전하다는 뜻은 아닙니다. 안전은 로봇 한 대가 아니라 <b>로봇 + 그리퍼 + 작업물 + 작업 방식</b> 전체(응용)에 대해 평가합니다. 날카로운 공구를 든 협동로봇은 위험합니다. 협동로봇이라는 이름이 붙은 로봇도 공구나 작업물이 바뀌면 위험이 달라지므로 그때마다 응용을 다시 평가해야 하고, 별도 평가가 필요 없는 공구는 없습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">규제: 표준, EU, 한국</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>핵심</th></tr>
+      <tr><td class="id">ISO 10218-1 / -2</td><td>산업용 로봇 안전. 2025 개정판(1부 3판, 2부 2판), 2025-02 발행(ISO 목록)</td></tr>
+      <tr><td class="id">ISO/TS 15066:2016</td><td>협동 로봇 시스템 안내. 협동 운전 4방식. 내용은 ISO 10218-2:2025 에 흡수됨</td></tr>
+      <tr><td class="id">EU 기계 규정 2023/1230</td><td>2006/42/EC 지침을 대체. 2027-01-20 부터 적용(그 전에 출시한 기계는 구 지침)</td></tr>
+      <tr><td class="id">EU AI Act 2024/1689</td><td>AI 시스템 규제. 제품에 들어간 AI 안전 구성요소가 고위험이 될 수 있음</td></tr>
+      <tr><td class="id">한국 지능형로봇법</td><td>「지능형 로봇 개발 및 보급 촉진법」, 2008 제정. 2023 개정에서 실외이동로봇 정의 신설</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>EU AI Act 의 고위험 연결</b>: 원래 제품 안전 법령 대상 제품의 고위험 규정은 2027-08-02 였으나, 2026년 7월 27일 발효된 AI 옴니버스(AI Omnibus) 개정으로 제품 내장형(Annex I)은 2028-08-02, 용도 기반(Annex III)은 2027-12-02 로 미뤄졌습니다(2026-12 기준, 출처: 유럽연합 집행위원회 AI Act 안내 페이지). 같은 개정이 기계 규정과의 겹침을 정리했다고 안내되어 있으나, Annex I 안의 구역 이동 같은 세부는 EU 관보에서 확인 필요합니다.</li>
+      <li><b>한국 법의 정의</b>: 지능형 로봇은 외부 환경을 스스로 인식하고 상황을 판단해 자율적으로 동작하는 기계장치로 정의됩니다(제정 당시 조문). 현행 조문은 국가법령정보센터에서 확인하세요.</li>
+      <li><b>사람, 일자리, 책임</b>: 로봇이 사고를 내면 제조사, 통합 업체, 사용 기업 중 누가 책임지는지는 계약과 법에 따라 다릅니다. 일자리는 사라지는 일과 새로 생기는 일이 함께 있으므로, 변화를 단정하기보다 통계와 현장을 같이 봅니다. 규제와 AI 거버넌스 전반은 <a href="mlops.html#l10">mlops.html#l10</a>입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>EU 기계 규정이 2027-01-20 부터 <b>적용</b>된다는 말은 그날부터 시장에 내놓는 기계에 적용된다는 뜻이지, 이미 쓰고 있는 기계를 모두 불법으로 만든다는 뜻이 아닙니다. 시험에서는 적용일과 대체 대상(2006/42/EC)을 같이 묻습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Open X-Embodiment 협업(2023)</b>21개 기관이 22종 로봇의 데이터를 모아 527개 기술, 160,266개 작업이 담긴 데이터셋을 만들었습니다. 이 데이터로 학습한 RT-X 모델이 여러 로봇에서 양의 전이(다른 로봇 경험이 도움이 됨)를 보였습니다. 교훈은 로봇마다 몸이 달라도 데이터를 합치면 이득이 있을 수 있다는 점입니다.<small class="src">출처: Open X-Embodiment Collaboration, arXiv 2310.08864, 2023</small></div>
+    <div class="case"><b>국제로봇연맹(IFR) World Robotics 2026</b>2025년 전 세계 공장에 새로 설치된 산업용 로봇은 60만 대를 넘었고 가동 대수는 약 500만 대였습니다. 한국의 2025년 신규 설치는 약 3만 대(전년보다 1% 감소), 로봇 밀도는 직원 1만 명당 1,066대로 세계 1위였습니다. 전문 서비스 로봇 판매도 24% 늘어 약 25만 대였습니다. 교훈은 로봇이 이미 사람 가까이 있는 현장이라는 점입니다.<small class="src">출처: IFR 보도자료 2026-09-24, 2026-09-30, 2026-11-12</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">아미의 위험성 평가 점검표 만들기</p>
+      <p class="pm">준비물: 종이 또는 메모 앱 · 약 15분. 코드는 쓰지 않습니다.</p>
+      <ol class="steps">
+        <li>사용 범위를 한 줄로 적습니다. 예: 아미는 선반 앞에서 0.5 kg 이하 상자를 집어 옮기고 직원이 1 m 안까지 지나다닌다.</li>
+        <li>위험원 5개 이상을 적습니다. 힌트: 팔 끝 충돌, 손가락 끼임, 떨어지는 물건, 그리퍼 날카로운 부분, 전원 끊김.</li>
+        <li>위험마다 피해 정도, 발생 가능성, 회피 가능성을 각각 낮음·중간·높음 으로 매깁니다.<span class="out">관찰할 점: 점수가 높은 위험이 한두 개로 몰립니다</span></li>
+        <li>높은 위험에 대책을 적고 어느 협동 운전 방식으로 줄이는지 표시합니다. 예: 사람 접근 → SSM, 손가락 끼임 → PFL 로 힘 제한.</li>
+        <li>위의 이격 거리 식에 내 가정 값을 넣어 S 를 계산해 바닥 표시를 정합니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 그리퍼를 날카로운 공구로 바꾸었다고 가정하고 3단계 점수를 다시 매겨 보세요. 대책이 어떻게 달라지나요?</p>
+      <details><summary>결과 확인</summary><p>한 가지 예: 사람 접근은 피해 높음·가능성 중간·회피 중간으로 평가되어 SSM 을 쓰고, 공구로 바꾸면 피해 정도가 높아져 PFL 만으로는 부족하다고 판단됩니다. 그때는 방호 울타리나 공구에 덮개를 추가합니다. 이처럼 로봇이 아니라 응용 전체를 다시 평가한다는 점이 핵심입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>정(감시 정지), 핸(드 가이딩), 속(도·거리), 동(력·힘)</b> 협동 운전 4방식의 첫 글자입니다. 영어로는 SMS, HG, SSM, PFL 입니다.</p><p><b>V-L-A = 보고, 말 듣고, 움직인다</b> Vision, Language, Action 순서입니다.</p><p><b>2027-01-20 = 기계 규정 적용일, 대체는 2006/42/EC</b> 날짜와 대체 대상을 같이 외웁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">영상 속 주장 검증하기 (게임)</p>
+      <p>한 회사 영상에 이런 문구가 나옵니다. 우리 휴머노이드는 모든 가정 일을 스스로 하고 100% 안전합니다. 의심할 점을 3가지 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>모든, 100%, 영상. 각각 증명하려면 무엇이 필요할까요?</p></details>
+      <details><summary>힌트 2</summary><p>발표 기준과 독립 검증, 시험 조건, 안전 인증을 떠올려 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 모든 일이라는 일반성은 시험 조건과 시도 횟수 없이 확인할 수 없습니다. (2) 100% 안전은 위험성 평가와 인증으로 특정 응용에 대해 증명하는 것이고 영상으로는 안 됩니다. (3) 자체 발표이므로 독립적 검증과 장시간 반복 가동 자료가 필요합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">이격 거리 계산</p>
+      <p>사람 속도 1.6 m/s, 로봇 속도 1.0 m/s, 반응 시간 0.1 s, 정지 시간 0.3 s, 로봇 정지 거리 0.1 m, 여유 0.1 m 일 때 학습용 식으로 S 를 구하세요.</p>
+      <details><summary>힌트 1</summary><p>사람 이동 거리는 v_h 에 (T_r + T_s)를, 로봇 이동 거리는 v_r 에 T_r 만 곱합니다.</p></details>
+      <details><summary>힌트 2</summary><p>1.6 × 0.4 를 먼저 계산하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>사람: 1.6 × (0.1 + 0.3) = 0.64. 로봇: 1.0 × 0.1 = 0.10. 합 = 0.64 + 0.10 + 0.1 + 0.1 = <b>0.94 m</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>VLA 모델의 입력과 출력으로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="음성 합성 모델의 설명입니다. VLA 는 이미지와 지시를 받아 로봇 행동을 내는 모델이고 글자가 출력이 아닙니다.">입력은 텍스트, 출력은 음성</button>
+        <button class="opt" type="button" data-ok>입력은 이미지와 언어 지시, 출력은 로봇 행동</button>
+        <button class="opt" type="button" data-why="센서 융합이나 SLAM 의 설명에 가깝습니다. VLA 는 지도를 만드는 것이 아니라 행동을 직접 출력하는 점이 특징입니다.">입력은 LiDAR 점군, 출력은 지도</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. Vision, Language 가 입력이고 Action 이 출력입니다. 기억: 보고 듣고 움직인다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>ISO/TS 15066 이 안내하는 협동 운전 방식이 아닌 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="속도·거리 감시(SSM)는 협동 운전 4방식 중 하나입니다. 사람과의 거리에 따라 속도를 줄이거나 멈춥니다.">속도·거리 감시(SSM)</button>
+        <button class="opt" type="button" data-ok>도메인 랜덤화</button>
+        <button class="opt" type="button" data-why="동력·힘 제한(PFL)은 협동 운전 4방식 중 하나입니다. 접촉해도 다치지 않을 힘과 압력으로 제한합니다.">동력·힘 제한(PFL)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. 도메인 랜덤화는 레슨 9 의 sim2real 기법이고 안전 방식이 아닙니다. 기억: 정핸속동.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>사람 1.6 m/s, 로봇 0.5 m/s, T_r 0.1 s, T_s 0.2 s, S_s 0.05 m, C 0.1 m 일 때 S ≈ v_h(T_r+T_s) + v_r·T_r + S_s + C 는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="사람 이동 거리 1.6 × 0.3 = 0.48 m 만 계산한 값입니다. 로봇 이동 0.05, 정지 거리 0.05, 여유 0.1 을 더해야 합니다.">0.48 m</button>
+        <button class="opt" type="button" data-why="여유 C = 0.1 m 를 빠뜨린 값입니다. 0.48 + 0.05 + 0.05 = 0.58 에 여유를 더해야 합니다.">0.58 m</button>
+        <button class="opt" type="button" data-ok>0.68 m</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. 0.48 + 0.05 + 0.05 + 0.10 = 0.68 m. 기억: 사람 + 로봇 + 정지 + 여유 네 항을 모두 더한다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 실전 유형</small>로봇 안전과 규제에 대한 설명으로 옳지 않은 것은? (설계 리뷰 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 협동로봇 안전은 로봇만이 아니라 그리퍼, 작업물, 작업 방식을 포함한 응용 전체의 위험성 평가로 판단합니다.">안전은 로봇 하나가 아니라 응용 전체에 대해 평가한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. EU 기계 규정 2023/1230 은 2006/42/EC 지침을 대체하며 2027-01-20 부터 적용됩니다.">EU 기계 규정 2023/1230 은 2027-01-20 부터 적용된다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 협동 운전은 단독으로도, 여러 방식을 섞어서도 쓸 수 있으며 응용에 맞게 위험성 평가로 정합니다.">협동 운전 방식은 여러 개를 함께 쓸 수 있다</button>
+        <button class="opt" type="button" data-ok>협동로봇으로 인증된 로봇은 어떤 공구를 달아도 별도 평가가 필요 없다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것)입니다. 공구나 작업물이 바뀌면 위험이 바뀌므로 응용을 다시 평가해야 합니다. 기억: 협동로봇은 이름이지 면허가 아니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <p>로봇 국가기술자격(로봇소프트웨어개발기사, 로봇하드웨어개발기사, 로봇기구개발기사)과 메카트로닉스기사의 출제기준은 이번 검색으로 확인하지 못해 칩에 적지 않습니다. 확인 필요. Q-Net 출제기준을 확인하세요. 안전 표준과 규제는 필기시험보다 실무·면접·설계 리뷰에서 더 자주 쓰입니다. AI 거버넌스 자격은 <a href="mlops.html#l10">mlops.html#l10</a>과 자격증 책을 보세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>ISO 12100</b> 위험성 평가의 기본 틀을 다루는 기계 안전 표준입니다. 이름과 절차를 찾아보세요.</li>
+      <li><b>ISO 13482</b> 개인 돌봄 로봇 안전 표준(2014)입니다. 서비스 로봇 쪽을 찾아볼 때 필요합니다. 개정 진행 여부와 휴머노이드 전용 표준의 준비 상황은 iso.org 에서 확인 필요합니다.</li>
+      <li><b>EU AI Act 고위험 조항</b> 최신 적용 시점은 바뀌므로 EU 공식 문서로 다시 확인하세요.</li>
+      <li><b>자율주행과의 접점</b> 도로 위 로봇인 자율주행차의 안전 표준과 규제는 <a href="apps.html#l10">apps.html#l10</a> 에 있습니다.</li>
+      <li><b>평가 벤치마크</b> 로봇 모델 평가가 왜 어려운지, 논문마다 시험 조건이 어떻게 다른지 읽어 보세요.</li>
+      <li><b>LLM 에이전트</b> 말로 로봇에 일을 시키는 계획 쪽은 <a href="llm.html#l8">llm.html#l8</a>에 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>감지→판단→행동 루프를 열 겹 쌓아 올렸습니다. 이제 용어를 <a href="#glossary">용어집과 한 장 요약</a>으로 정리하세요. 센서와 비전은 <a href="apps.html#l8">apps.html#l8</a>(자율주행 인지), 로봇 학습 전반은 <a href="apps.html#l9">apps.html#l9</a>로 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

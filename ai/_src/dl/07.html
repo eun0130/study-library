@@ -1,0 +1,171 @@
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>RNN·LSTM·어텐션</h2>
+  <p class="hook">RNN에게 긴 문장을 주면 앞부분을 잊습니다. 이를 고치려고 1997년에 만든 LSTM은 지금도 쓰입니다. 그리고 어텐션(입력의 필요한 부분에 집중하는 방법)이 발전해 Transformer가 되었습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>문장, 음성, 주가처럼 <b>순서가 의미를 가지는 데이터</b>는 길이가 제각각이고 앞의 내용이 뒤에 영향을 줍니다. RNN은 이전 단계의 정보를 기억하며 읽도록 만든 구조입니다. 그 한계를 고친 것이 LSTM이고, 한계를 아예 피해 가는 것이 어텐션입니다. 이 흐름이 Transformer로 이어집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>소설을 한 줄씩 읽으며 메모장 하나에 줄거리를 계속 고쳐 쓰는 독자입니다. 메모장이 작으면 앞부분 내용이 지워집니다(장기 의존성 문제). 어텐션은 메모장 대신 필요할 때마다 책의 해당 쪽을 직접 펴 보는 방식입니다. 이 비유는 단순화한 것입니다. 실제 어텐션은 쪽을 하나만 펴는 것이 아니라 여러 쪽을 가중 평균(중요도에 따라 섞은 값)으로 섞어 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">RNN(순환 신경망, Recurrent Neural Network)</span>: hₜ = tanh(Wₓxₜ + Wₕhₜ₋₁ + b). 같은 가중치를 시간 단계마다 다시 쓰고, 은닉 상태 h가 기억 역할을 합니다.</li>
+      <li><span class="term">LSTM(장단기 메모리)</span>: 셀 상태(기억 통로)와 세 게이트(기억을 여닫는 문)로 기억을 조절해 장기 의존성(멀리 떨어진 정보의 관계) 문제를 줄입니다.</li>
+      <li><span class="term">어텐션(attention)</span>: 디코더(출력을 만드는 쪽)가 각 시점에 입력의 어느 위치를 볼지 가중치로 정해 병목(정보가 좁은 길목에 몰리는 문제)을 없앱니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 소설을 읽으며 「줄거리 메모」를 한 줄씩 고쳐 씁니다. 매번 이전 메모를 절반만 남기면 10번 뒤에는 0.5의 10제곱 ≈ 0.001, 즉 처음 내용이 거의 사라집니다.</p><p>「망각 게이트」가 0.99 에 가까우면 10번 뒤에도 약 0.90(0.99의 10제곱)이 남습니다. 이것이 곧 <b>LSTM이 장기 기억을 지키는 방법</b>입니다. 어텐션은 메모를 거치지 않고 필요한 쪽을 직접 펴 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1990 · 엘만의 단순 순환망</b>은닉 상태를 다시 입력으로 되먹여 시간 순서 정보를 다뤘습니다. <em>그런데</em> 긴 시퀀스(순서 있는 데이터)에서 기울기가 사라졌습니다.</li>
+      <li><b>1997 · 호크라이터와 슈미트후버의 LSTM</b>셀 상태와 게이트로 기억을 보존했습니다(지금 배우는 망각 게이트는 2000년 게르스 등이 더했습니다). <em>그런데</em> 구조가 복잡하고 계산이 무거웠습니다.</li>
+      <li><b>2014 · 조 등의 GRU, 서츠케버 등의 seq2seq</b>게이트를 줄인 GRU와 인코더-디코더 번역이 나왔습니다. <em>그런데</em> 긴 문장을 벡터(숫자 묶음) 하나로 압축하기는 어려웠습니다.</li>
+      <li><b>2014 · 바다나우 등의 어텐션</b>디코더가 입력 전체를 직접 참조하게 했습니다. <em>그런데</em> 여전히 RNN이라 차례대로 계산해야 했습니다. 다음 레슨의 Transformer가 순환을 없앱니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">RNN과 BPTT, 장기 의존성</div>
+    <p>시간 순서로 펼치면 시간 길이만큼 층이 깊은 망과 같아집니다. 학습은 이 펼친 그래프에 역전파를 적용하는 방식으로 하며, 이를 <span class="term">BPTT(시간 역전파, Backpropagation Through Time)</span>라고 합니다. 같은 Wₕ 가 T번 곱해지므로 레슨 3의 기울기 소실·폭주가 심해집니다. 그래서 먼 과거의 정보는 거의 학습되지 않고(소실), 폭주는 기울기 클리핑으로 막습니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>RNN의 기울기 소실은 층이 깊어서가 아니라 <b>시간 단계가 길어서</b> 생깁니다. 또 RNN은 시간 순서대로 계산해야 해서 병렬화(여러 계산을 동시에 하는 것)가 어렵습니다. 이것이 Transformer와의 큰 차이입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">LSTM 게이트</div>
+    <figure><div class="svgbox"><svg viewBox="0 0 320 170" role="img" aria-label="LSTM 셀 구조 개념도">
+      <line x1="20" y1="30" x2="300" y2="30" stroke="var(--accent)" stroke-width="3"/>
+      <polygon points="300,30 290,25 290,35" fill="var(--accent)"/>
+      <g fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5">
+        <rect x="55" y="90" width="50" height="32" rx="6"/><rect x="125" y="90" width="50" height="32" rx="6"/>
+        <rect x="195" y="90" width="50" height="32" rx="6"/>
+        <circle cx="80" cy="30" r="10"/><circle cx="150" cy="30" r="10"/>
+      </g>
+      <g stroke="var(--muted)" stroke-width="1.5"><line x1="80" y1="90" x2="80" y2="40"/><line x1="150" y1="90" x2="150" y2="40"/><line x1="220" y1="90" x2="220" y2="45"/></g>
+      <g fill="var(--ink)" font-size="12" text-anchor="middle">
+        <text x="80" y="110">망각 f</text><text x="150" y="110">입력 i</text><text x="220" y="110">출력 o</text>
+        <text x="80" y="34">×</text><text x="150" y="34">+</text>
+        <text x="40" y="22" fill="var(--accent)">셀 상태 c</text>
+        <text x="160" y="155" fill="var(--muted)">xₜ, hₜ₋₁ 이 세 게이트로 들어갑니다</text>
+      </g>
+    </svg></div><figcaption class="note">윗줄이 셀 상태(장기 기억 고속도로). 망각 게이트가 곱하고(×), 새 정보가 더해집니다(+).</figcaption></figure>
+    <div class="tbl"><table>
+      <tr><th>부품</th><th>역할</th></tr>
+      <tr><td class="id">망각 게이트 f</td><td>이전 셀 상태 c를 얼마나 남길지 (0~1)</td></tr>
+      <tr><td class="id">입력 게이트 i</td><td>새 후보 c̃ 를 얼마나 쓸지 (0~1)</td></tr>
+      <tr><td class="id">출력 게이트 o</td><td>셀 상태 중 얼마를 은닉 상태 h 로 내보낼지</td></tr>
+    </table></div>
+    <div class="formula">cₜ = f ⊙ cₜ₋₁ + i ⊙ c̃,   hₜ = o ⊙ tanh(cₜ)<small>⊙ 는 원소별 곱(같은 자리끼리 곱함). 셀 상태는 곱과 덧셈만 거치므로 기울기가 덜 줄어듭니다.</small></div>
+    <p>손계산: cₜ₋₁=2, f=0.5, i=0.8, c̃=0.5, o=0.9 이면 c = 0.5×2 + 0.8×0.5 = <b>1.4</b>, h = 0.9 × tanh(1.4) = 0.9 × 0.885 ≈ <b>0.797</b>.</p>
+    <p><b>GRU</b>: 게이트가 업데이트 z, 리셋 r 두 개뿐이고 셀 상태가 없어 LSTM보다 가볍습니다. hₜ = (1−z)hₜ₋₁ + z·h̃ (z 와 1−z 의 자리는 책과 라이브러리마다 반대로 쓰기도 합니다). 파라미터 비교(h=128, 입력 64): 단순 RNN 128×192+128 = 24,704, LSTM은 4배 = 98,816, GRU는 3배 = 74,112. <b>양방향(bidirectional)</b> RNN은 앞에서 뒤로, 뒤에서 앞으로 두 번 읽어 결과를 이어 붙입니다. 그래서 전체 문장이 필요한 작업(태깅, 단어마다 이름표를 붙이는 일)에는 좋지만, 한 글자씩 만들어 가는 작업에는 쓸 수 없습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">seq2seq와 어텐션</div>
+    <p><span class="term">seq2seq</span>는 인코더 RNN이 입력 문장 전체를 길이가 정해진 벡터 하나로 압축하고, 디코더 RNN이 그 벡터로 번역문을 만드는 구조입니다. 문장이 길수록 벡터 하나에 다 담기 어려워지는데, 이것이 <b>병목(bottleneck)</b>입니다.</p>
+    <p><b>어텐션</b>은 디코더가 한 시점을 계산할 때마다 인코더의 모든 은닉 상태에 점수를 매겨 가중 평균(문맥 벡터)을 만듭니다. 점수를 계산하는 방식이 <b>바다나우(Bahdanau, 가산·concat 방식)</b>와 <b>루옹(Luong, 내적·곱셈 방식)</b>의 차이입니다.</p>
+    <p>손계산: 점수 (2,1,0) → 소프트맥스 (0.665, 0.245, 0.090). 값 h₁=(1,0), h₂=(0,1), h₃=(1,1) 이면 문맥 = 0.665×(1,0) + 0.245×(0,1) + 0.090×(1,1) = <b>(0.755, 0.335)</b>. 점수가 높은 위치의 정보가 많이 섞입니다.</p>
+    <p><span class="term">교사 강요(teacher forcing)</span>: 학습 때 디코더 입력으로, 모델이 만든 이전 출력 대신 정답 이전 토큰(글자나 단어 조각)을 넣습니다. 학습이 빠르고 안정적입니다. 하지만 추론 때는 자기 출력을 써야 해서 학습과 어긋남(노출 편향)이 생깁니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>구글 번역의 신경망 전환</b>2016년 구글 연구진은 인코더·디코더 각 8층 LSTM에 어텐션을 쓴 신경 기계 번역 시스템(GNMT)을 논문으로 발표했습니다. 이 구조는 seq2seq와 어텐션을 대규모 서비스에 적용한 사례입니다.<small class="src">출처: Wu et al., Google Neural Machine Translation System, arXiv:1609.08144, 2016</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">PyTorch로 RNN, LSTM, GRU 크기와 어텐션 비교</p>
+      <p class="pm">준비물: Python과 PyTorch · 약 10분</p>
+      <ol class="steps">
+        <li>세 순환층의 파라미터 수를 셉니다(입력 32, 은닉 64).<pre class="code"><code>import torch, torch.nn as nn
+torch.manual_seed(0)
+count = lambda m: sum(p.numel() for p in m.parameters())
+print(count(nn.RNN(32, 64)), count(nn.LSTM(32, 64)),
+      count(nn.GRU(32, 64)))</code></pre><span class="out">예상 결과: 6272 25088 18816</span></li>
+        <li>길이 10 의 무작위 입력을 LSTM 에 넣고 출력 모양을 봅니다.<pre class="code"><code>lstm = nn.LSTM(input_size=32, hidden_size=64,
+               batch_first=True)
+out, (h, c) = lstm(torch.randn(1, 10, 32))
+print(out.shape, h.shape, c.shape)</code></pre><span class="out">예상 결과: torch.Size([1, 10, 64]) torch.Size([1, 1, 64]) torch.Size([1, 1, 64])</span></li>
+        <li>레슨의 어텐션 손계산을 코드로 확인합니다.<pre class="code"><code>scores = torch.tensor([2.0, 1.0, 0.0])
+w = torch.softmax(scores, dim=0)
+V = torch.tensor([[1., 0.], [0., 1.], [1., 1.]])
+print(w.round(decimals=3), (w @ V).round(decimals=3))</code></pre><span class="out">예상 결과: tensor([0.6650, 0.2450, 0.0900]) tensor([0.7550, 0.3350])</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> nn.LSTM(32, 64, bidirectional=True) 의 파라미터 수는 한 방향의 몇 배일까요?</p>
+      <p class="try"><b>바꿔 보기</b> scores 를 [5.0, 1.0, 0.0] 으로 바꾸면 가중치가 어떻게 쏠리나요?</p>
+      <details><summary>결과 확인</summary><p>RNN : GRU : LSTM 은 1 : 3 : 4 배입니다. 파이토치는 편향을 두 벌(bias_ih, bias_hh) 두기 때문에 레슨 공식(편향 한 벌, 24,832)보다 256 많은 25,088 이 나옵니다. 양방향은 정확히 2배이고, 점수를 키우면 가장 높은 위치에 가중치가 거의 몰립니다. 문맥 벡터 (0.755, 0.335) 는 손계산과 같습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>잊고, 쓰고, 내보낸다</b> 망각 f, 입력 i, 출력 o 게이트 순서.</p><p><b>LSTM 4세트, GRU 3세트, RNN 1세트</b> 파라미터 배수입니다. 게이트 3개와 후보를 합쳐 4입니다.</p><p><b>바다나우는 더하기, 루옹은 곱하기</b> 점수 계산 방식(가산 대 내적 계열)으로 구분.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 7</div>
+    <div class="mission">
+      <p class="mt">역할극: 내가 LSTM 셀이 되어 보기</p>
+      <p>당신은 LSTM 셀입니다. 게이트 값이 아래와 같을 때 기억을 고쳐 쓰고, 어텐션도 직접 계산해 보세요. (1) cₜ₋₁=4, f=0.25, i=0.5, c̃=1 일 때 cₜ 는? (2) 어텐션 가중치가 (0.5, 0.5) 이고 값 벡터가 (2,0), (0,4) 일 때 문맥 벡터는?</p>
+      <details><summary>힌트 1</summary><p>c = f·c이전 + i·c̃ 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>문맥 = 가중치 × 값 벡터를 각각 곱해 더합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 0.25×4 + 0.5×1 = 1 + 0.5 = <b>1.5</b>. (2) 0.5×(2,0) + 0.5×(0,4) = (1,0) + (0,2) = <b>(1, 2)</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>LSTM에서 이전 셀 상태를 얼마나 남길지 정하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="입력 게이트는 새 후보 정보를 얼마나 쓸지 정합니다. 이전 기억을 남기는 정도와는 다른 역할입니다.">입력 게이트</button>
+        <button class="opt" type="button" data-why="출력 게이트는 셀 상태 중 얼마를 은닉 상태로 내보낼지 정합니다. 기억을 지우는 역할이 아닙니다.">출력 게이트</button>
+        <button class="opt" type="button" data-ok>망각 게이트</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>망각(f)이 이전 기억, 입력(i)이 새 기억, 출력(o)이 내보낼 양입니다. 「잊고, 쓰고, 내보낸다」 순서로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>seq2seq 기본 구조의 병목 문제를 해결한 기법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>어텐션</button>
+        <button class="opt" type="button" data-why="드롭아웃은 과적합을 줄이는 규제입니다. 인코더 벡터 하나에 정보가 몰리는 병목과는 관계가 없습니다.">드롭아웃</button>
+        <button class="opt" type="button" data-why="교사 강요는 학습 때 정답 토큰을 디코더에 넣는 방식입니다. 병목 해결이 아니라 학습 속도와 안정성을 위한 것입니다.">교사 강요</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>어텐션은 입력 전체 상태를 직접 살펴보므로 길이가 고정된 벡터의 한계를 풉니다. 이 아이디어가 Transformer로 발전했습니다. 병목은 어텐션으로 풉니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>h=64, 입력 32 인 LSTM 한 층의 파라미터 수(편향 포함, 한 벌의 편향)는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="단순 RNN은 64×96+64 = 6,208 입니다. LSTM은 게이트 3개와 후보까지 4세트라서 4배입니다.">6,208</button>
+        <button class="opt" type="button" data-why="3배는 GRU의 값입니다(18,624). LSTM은 망각·입력·출력 게이트와 후보를 합쳐 4세트입니다.">18,624</button>
+        <button class="opt" type="button" data-ok>24,832</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>4×(64×(64+32) + 64) = 4×6,208 = 24,832. 「LSTM = 4배, GRU = 3배, RNN = 1배」입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>RNN 계열에 대한 설명으로 옳지 않은 것은? (필기시험 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="맞는 설명입니다. 긴 시퀀스에서 같은 가중치가 반복 곱해져 기울기가 소실되기 쉽습니다.">긴 시퀀스에서 기울기 소실이 생기기 쉽다</button>
+        <button class="opt" type="button" data-why="맞는 설명입니다. GRU는 게이트가 두 개이고 셀 상태가 없어 LSTM보다 파라미터가 적습니다.">GRU는 LSTM보다 파라미터가 적다</button>
+        <button class="opt" type="button" data-ok>RNN은 시간 단계를 모두 동시에 병렬로 계산할 수 있다</button>
+        <button class="opt" type="button" data-why="맞는 설명입니다. 학습 때 정답 이전 토큰을 입력해 빠르게 학습하지만 추론과의 불일치가 생길 수 있습니다.">교사 강요는 학습 때 정답 토큰을 디코더 입력에 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>RNN은 hₜ 가 hₜ₋₁ 에 의존해 순차 계산이 필수이고, 이 점이 Transformer가 병렬화에서 우위인 이유입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADP</span><span class="chip">정보처리기사</span><span class="chip">Azure AI-103</span><span class="chip">Google ML Engineer</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>LSTM 게이트 이름과 역할, RNN의 장기 의존성 한계, 어텐션의 필요성을 묻습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>CTC 손실</b> 음성 인식에서 소리와 글자의 위치를 맞추지 않고도 시퀀스를 학습하는 방법입니다. <a href="apps.html#l7">비전 강화학습 7</a>과 이어집니다.</li>
+      <li><b>빔 서치</b> 결과를 만들 때(디코딩) 후보를 여러 개 남겨 두며 찾는 방법입니다.</li>
+      <li><b>피프홀(peephole)·스택 RNN</b> LSTM의 변형 구조입니다.</li>
+      <li><b>상태 공간 모델(Mamba 등)</b> RNN의 효율을 되살린 흐름입니다. Mamba(Gu·Dao, 2023)는 입력에 따라 정보를 골라 기억하는 상태 공간 모델입니다. 계산량이 길이에 비례해 늘고, 같은 크기의 트랜스포머와 견줄 만하다고 보고되었습니다. 최신 성능 비교는 Mamba 논문(arXiv 2312.00752)과 그 논문을 인용한 후속 논문의 비교표에서 직접 확인하세요. 언어 모델의 주류는 여전히 Transformer 이고, RNN·LSTM 은 작은 시계열 예측이나 기기 안에서 한 조각씩 처리하는 음성처럼 가볍고 순차적인 일에 남아 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>어텐션이 그렇게 좋다면 RNN 없이 어텐션만으로 만들면 어떨까요? 다음 레슨 <a href="#l8">Transformer</a>가 그 답입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

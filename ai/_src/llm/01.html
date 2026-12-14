@@ -1,0 +1,161 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>텍스트를 숫자로: 전처리와 TF-IDF</h2>
+  <p class="hook">영어 글에서 가장 자주 나오는 단어 중 하나인 the를, 검색 엔진은 오히려 거의 무시합니다. 많이 나오는데 왜 쓸모가 없을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>컴퓨터는 글자를 이해하지 못합니다. 계산할 수 있는 것은 숫자뿐입니다. 그래서 문장을 <b>숫자 벡터</b>(숫자를 줄지어 놓은 목록)로 바꾸는 과정이 모든 자연어 처리(NLP, Natural Language Processing)의 출발점입니다.</p><p>요즘 LLM은 이 단계를 대부분 자동으로 하지만, 그 뿌리인 전통 방식을 알면 "왜 임베딩이 필요해졌는가"가 보입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>도서관 사서가 책마다 "자주 나오는 단어 목록"을 적어 둔다고 생각해 보세요. 어느 책에나 나오는 "그리고"는 책을 구분하는 데 쓸모가 없고, 한 책에만 자주 나오는 "인공위성"은 그 책을 알려 주는 좋은 단서입니다. TF-IDF는 이 감각을 숫자로 만든 것입니다. 한계도 있습니다. 사서는 단어를 세기만 할 뿐, 단어의 뜻이나 순서는 모릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">토큰화(tokenization)</span>: 문장을 처리 단위(토큰)로 자르는 일. 영어는 공백, 한국어는 형태소가 흔한 기준입니다.</li>
+      <li><span class="term">BoW(Bag of Words, 단어 가방)</span>: 순서를 버리고 단어가 몇 번 나왔는지만 세어 벡터로 만든 표현입니다.</li>
+      <li><span class="term">TF-IDF</span>: 한 문서에서 자주 나오되(TF) 다른 문서에는 드문(IDF) 단어에 큰 점수를 주는 가중치입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 반 친구 세 명의 자기소개 쪽지가 있습니다. 쪽지 A는 고양이 우유 마신다, B는 강아지 물 마신다, C는 고양이 강아지 쫓는다 입니다. 어느 쪽지에나 있는 마신다는 누구인지 알려 주지 않지만, 우유는 A 쪽지에만 있어서 A를 가리킵니다.</p><p>숫자로 보면 마신다는 3장 중 2장에 있어 ln(3/2)=0.405, 우유는 1장에만 있어 ln3=1.099 입니다. 쪽지 길이로 나눈 빈도 1/3을 곱하면 마신다 0.135, 우유 0.366 입니다. 이것이 곧 <b>TF-IDF</b>로, 흔한 말은 눌러 주고 드문 말은 키워 주는 점수입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>1948 · 클로드 섀넌</b>통신 이론 논문에서 영어를 흉내 내 보였습니다. 앞의 글자나 단어 몇 개를 보고 다음에 올 것을 확률로 맞히는 n-gram(이웃한 n개를 묶어 보는 방식)을 썼습니다. <em>그런데</em> 문맥이 길어지면 모든 경우를 표로 만들 수 없습니다.</li>
+      <li><b>1972 · 카렌 스파크 존스</b>흔한 단어가 같은 것보다 드문 단어가 같은 것에 더 큰 점수를 주자는 아이디어를 논문으로 발표했습니다. 이것이 나중에 IDF로 불렸습니다. <em>그런데</em> 단어가 글자 그대로 같아야만 일치로 칩니다.</li>
+      <li><b>1970년대 · 제라드 솔턴 연구진</b>문서를 단어 점수(가중치)를 모은 벡터로 보았습니다. 그리고 벡터 사이의 각도로 문서가 얼마나 비슷한지 재는 벡터 공간 모델을 발전시켰습니다. <em>그런데</em> 벡터가 어휘 수만큼 길고 대부분 0입니다.</li>
+      <li><b>1980 · 마틴 포터</b>영어 단어의 끝부분을 규칙으로 잘라 내는 어간 추출 알고리즘(포터 스테머)을 발표했습니다. <em>그런데</em> 규칙만으로는 better와 good 같은 불규칙을 잇지 못하고, 단어의 뜻도 모릅니다.</li>
+      <li><b>다음 고리</b>뜻을 모르는 단어 가방의 한계를 넘으려면 다음 단어를 예측하는 거대한 모델로 가야 했습니다. 그것이 다음 레슨 LLM입니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">NLP 과제 지도와 전처리</div>
+    <div class="tbl"><table>
+      <tr><th>과제</th><th>입력 → 출력</th></tr>
+      <tr><td class="id">분류</td><td>문서 → 라벨 (스팸, 감성)</td></tr>
+      <tr><td class="id">개체명 인식</td><td>문장 → 사람·장소·기관 태그</td></tr>
+      <tr><td class="id">요약·번역</td><td>글 → 다른 글 (생성)</td></tr>
+      <tr><td class="id">질의응답</td><td>질문 (+문서) → 답</td></tr>
+      <tr><td class="id">검색</td><td>질의 → 관련 문서 순위</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>전처리</th><th>하는 일 / 예</th></tr>
+      <tr><td class="id">정규화</td><td>대소문자 통일, 특수문자 제거</td></tr>
+      <tr><td class="id">불용어 제거</td><td>의미가 약한 단어(the, 은, 는) 제거</td></tr>
+      <tr><td class="id">어간 추출 stemming</td><td>규칙으로 끝을 자름: studies → studi</td></tr>
+      <tr><td class="id">표제어 추출 lemmatization</td><td>사전 기반 원형: better → good, ran → run</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>어간 추출은 빠르지만 사전에 없는 토막(studi)이 나올 수 있고, 표제어 추출은 느리지만 사전에 있는 올바른 단어를 냅니다. "품사 정보까지 쓰는 쪽"이 표제어 추출입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">BoW와 TF-IDF 손계산</div>
+    <p>문서 3개로 계산합니다. 단어는 6종입니다.</p>
+    <ul class="plain">
+      <li>D1 = cat drinks milk</li>
+      <li>D2 = dog drinks water</li>
+      <li>D3 = cat chases dog</li>
+    </ul>
+    <p>어휘 순서를 [cat, drinks, milk, dog, water, chases]로 두면 BoW 벡터는 다음과 같습니다.</p>
+    <pre class="code"><code>D1 = [1, 1, 1, 0, 0, 0]
+D2 = [0, 1, 0, 1, 1, 0]
+D3 = [1, 0, 0, 1, 0, 1]</code></pre>
+    <div class="formula">TF(t,d) = 개수 ÷ 문서 길이 , IDF(t) = ln(N ÷ df(t)) , 가중치 = TF × IDF<small>N은 전체 문서 수(3), df는 그 단어가 들어 있는 문서 수</small></div>
+    <details class="proc"><summary><span class="pid">1단계</span><span class="pn">IDF 구하기</span></summary><div class="pbody">cat, drinks, dog는 df=2 이므로 ln(3/2)=0.405. milk, water, chases는 df=1 이므로 ln(3)=1.099.</div></details>
+    <details class="proc"><summary><span class="pid">2단계</span><span class="pn">D1의 TF</span></summary><div class="pbody">길이 3, 각 단어 1번이라 TF=1/3=0.333.</div></details>
+    <details class="proc"><summary><span class="pid">3단계</span><span class="pn">곱하기</span></summary><div class="pbody">cat 0.333×0.405=0.135, drinks 0.135, milk 0.333×1.099=0.366. 희귀한 milk가 가장 높습니다.</div></details>
+    <div class="note"><b>라이브러리마다 다릅니다</b> 로그 밑, 평활(smoothing, 값이 극단으로 치우치지 않게 보정하는 일), 정규화(값의 크기를 맞추는 일)가 달라서 같은 문서도 값이 조금씩 다릅니다. 순위 경향이 같으면 정상입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">n-gram, 희소 표현의 한계, 한국어</div>
+    <div class="formula">n-gram 개수 = 토큰 수 − n + 1<small>"cat drinks milk"의 bigram은 3−2+1=2개: (cat drinks), (drinks milk)</small></div>
+    <ul class="plain">
+      <li><b>n-gram</b>은 이웃 단어를 묶어 약간의 순서 정보를 살립니다. 대신 어휘가 폭발합니다.</li>
+      <li><b>희소(sparse, 값이 든 칸이 아주 적다는 뜻)</b>: 어휘가 5만 개이고 문서에 100종이 나오면 0이 아닌 칸은 최대 0.2%입니다. 메모리 낭비입니다.</li>
+      <li><b>의미 부재</b>: "자동차"와 "차량"은 완전히 다른 칸이라 벡터가 겹치지 않습니다. 동의어를 모릅니다.</li>
+      <li><b>순서 부재</b>: "개가 사람을 문다"와 "사람이 개를 문다"의 BoW는 같습니다.</li>
+    </ul>
+    <p>한국어는 조사와 어미가 붙는 <b>교착어</b>라 공백 토큰화가 약합니다. "먹었습니다"는 먹(어간) + 었(과거) + 습니다(종결)로 쪼개는 <b>형태소 분석</b>이 필요합니다. 이 한계 때문에 서브워드(단어를 더 작은 조각으로 자르는 방식, 5강)가 쓰입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>TF-IDF가 높다는 것은 "그 문서를 구분하는 단어"라는 뜻이지 "중요한 의미"라는 뜻이 아닙니다. 모든 문서에 나오는 단어는 이 책의 식으로 IDF가 ln1=0 이라 점수도 0입니다. 다만 scikit-learn 같은 라이브러리는 평활 때문에 0이 아니라 가장 작은 값(1)을 줍니다. 그래서 0인지 묻는 문제는 어떤 식을 쓰는지 먼저 봅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>연구논문 추천 시스템의 단골 가중치</b>2016년 문헌 조사(Beel 등)는 연구논문 추천 시스템 연구 200여 편을 정리했습니다. 그 결과 단어 가중치 방식으로 TF-IDF가 가장 많이 쓰였다고 보고했습니다. 반세기 전 아이디어가 지금도 기본기로 살아 있다는 뜻입니다.<small class="src">출처: Beel, Gipp, Langer, Breitinger, Research-paper recommender systems: a literature survey, Int. J. on Digital Libraries, 2016</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">손으로 한 계산을 코드로 검산하기</p><p class="pm">준비물: 파이썬과 scikit-learn(pip install numpy scikit-learn) · 약 10분</p><ol class="steps">
+        <li>문서 세 개를 만들고 단어가 몇 개 문서에 있는지(df) 셉니다.<pre class="code"><code>import numpy as np
+docs = [d.split() for d in
+        ["cat drinks milk", "dog drinks water",
+         "cat chases dog"]]
+N = len(docs)
+vocab = sorted({w for d in docs for w in d})
+df = {w: sum(w in d for d in docs) for w in vocab}
+print(df)</code></pre><span class="out">예상 결과: {'cat': 2, 'chases': 1, 'dog': 2, 'drinks': 2, 'milk': 1, 'water': 1}</span></li>
+        <li>문서마다 TF-IDF를 계산합니다. 1강 본문 손계산과 같은지 봅니다.<pre class="code"><code>for d in docs:
+    print({w: round(float(d.count(w) / len(d)
+          * np.log(N / df[w])), 3) for w in d})</code></pre><span class="out">예상 결과: 첫 줄 {'cat': 0.135, 'drinks': 0.135, 'milk': 0.366}</span></li>
+        <li>라이브러리 결과의 모양을 확인합니다.<pre class="code"><code>from sklearn.feature_extraction.text import TfidfVectorizer
+X = TfidfVectorizer().fit_transform(
+    [" ".join(d) for d in docs])
+print(X.shape, X.nnz)</code></pre><span class="out">예상 결과: (3, 6) 9  (문서 3개, 단어 6종, 0이 아닌 칸 9개)</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> docs 끝에 네 번째 문서 dog chases cat 을 넣고 df와 점수가 어떻게 달라지는지 보세요. 또 라이브러리 값이 손계산과 다른 이유(평활, 정규화)를 찾아보세요.</p><details><summary>결과 확인</summary><p>chases의 df가 2가 되어 IDF가 ln(4/2)로 내려가고 N도 4가 되어 모든 IDF가 바뀝니다. 라이브러리는 기본으로 IDF에 1을 더하고 벡터 길이를 1로 맞추므로 값이 다릅니다. 그래도 점수가 큰 단어의 순위 경향은 같습니다. 위 세 단계 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>TF는 안, IDF는 밖</b> TF는 한 문서 안의 빈도, IDF는 문서 전체를 둘러본 희귀도입니다. 곱하면 이 문서만의 특징어가 뜹니다.</p><p><b>어간은 자르고, 표제어는 찾는다</b> stemming은 규칙으로 싹둑, lemmatization은 사전에서 원형 찾기입니다.</p><p><b>한계는 희소, 동의어, 순서</b> BoW의 약점을 시험에서 묻는 세 가지입니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">TF-IDF 직접 계산</p>
+      <p>위 D3 = cat chases dog 에서 chases의 TF-IDF를 구하세요. 그리고 cat과 비교해 어느 쪽이 큰지 말하세요.</p>
+      <details><summary>힌트 1</summary><p>D3의 길이는 3, 각 단어 TF=1/3 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>chases는 세 문서 중 몇 개에 있나요? df를 먼저 세세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>chases는 D3에만 있어 df=1, IDF=ln3=1.099. TF-IDF=0.333×1.099=0.366. cat은 df=2라 0.333×0.405=0.135. 따라서 chases가 약 2.7배 큽니다. 희귀한 단어일수록 문서를 구분하는 힘이 크다는 뜻입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>BoW 표현이 버리는 정보는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="단어의 등장 횟수는 BoW가 오히려 핵심으로 쓰는 정보입니다. 버려지는 것은 순서입니다.">단어가 나온 횟수</button>
+        <button class="opt" type="button" data-ok>단어의 순서</button>
+        <button class="opt" type="button" data-why="어떤 단어가 있는지는 어휘 사전의 각 칸으로 그대로 남습니다. 단어 존재 정보는 유지됩니다.">단어의 존재 여부</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>가방에 단어를 던져 넣으면 순서가 섞입니다. 그래서 이름이 Bag of Words 입니다. 순서 문제는 n-gram이나 이후의 Transformer가 다룹니다. 한 줄 정리: 가방에 던지면 줄이 사라진다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>IDF = ln(N÷df) 식에서, 모든 문서에 등장하는 단어의 IDF는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>ln(N/N)=ln1=0</button>
+        <button class="opt" type="button" data-why="IDF는 희귀할수록 커집니다. 모든 문서에 있는 단어는 가장 흔한 경우라 가장 작은 값을 얻습니다.">가장 큰 값</button>
+        <button class="opt" type="button" data-why="IDF는 문서 빈도에서 나오고 단어 길이와는 관계없습니다. 글자 수로 결정되는 값이 아닙니다.">단어 길이에 비례</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>df=N 이면 N/df=1 이고 ln1=0 입니다. 불용어가 자연스럽게 눌리는 이유입니다. 기억법: 흔하면 싱겁다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>"better"를 "good"으로 바꾸는 전처리는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="어간 추출은 규칙으로 끝을 자르기 때문에 better를 good으로 바꾸지 못합니다. 불규칙 변화는 사전이 필요합니다.">어간 추출(stemming)</button>
+        <button class="opt" type="button" data-why="불용어 제거는 단어를 바꾸지 않고 의미 약한 단어를 지웁니다. 변형이 아니라 삭제 작업입니다.">불용어 제거</button>
+        <button class="opt" type="button" data-ok>표제어 추출(lemmatization)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>사전과 품사 정보를 써서 원형을 찾는 것이 표제어 추출입니다. 불규칙 변화(better→good, ran→run)에 강합니다. 한 줄 정리: better를 good으로 잇는 것은 사전이다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 BoW/TF-IDF의 한계로 옳지 않은 것은? (AWS AI Practitioner 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="사실입니다. 어휘 전체 길이의 벡터에 대부분 0이 들어가는 희소 표현이라 비효율적입니다.">고차원이며 대부분 0인 희소 벡터가 된다</button>
+        <button class="opt" type="button" data-why="사실입니다. 동의어 자동차와 차량이 서로 다른 칸이라 유사하다는 것을 표현하지 못합니다.">동의어의 의미적 유사성을 반영하지 못한다</button>
+        <button class="opt" type="button" data-why="사실입니다. 단어 위치를 세지 않아 개가 사람을 문다와 사람이 개를 문다가 같은 벡터가 됩니다.">단어 순서 정보가 사라진다</button>
+        <button class="opt" type="button" data-ok>단어의 문맥에 따라 뜻이 다른 벡터를 자동으로 만든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>문맥에 따라 벡터가 달라지는 것은 BERT 같은 문맥 임베딩의 장점이지 BoW의 능력이 아닙니다. 한계 문제는 앞의 세 가지 키워드로 외우세요: 희소, 동의어, 순서.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS AI Practitioner</span><span class="chip">Azure AI-901</span><span class="chip">AICE</span><span class="chip">빅데이터분석기사</span></div>
+    <p>NLP 과제 종류와 토큰화·불용어 같은 용어의 뜻이 나옵니다. 텍스트 분석 서비스가 하는 일(핵심 구문, 개체명, 감성)을 짝짓는 문제도 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>BM25</b> TF-IDF를 개선한 검색 점수식입니다. 낡은 기술이 아니라 지금도 임베딩 검색과 섞어 쓰는 하이브리드 검색의 한 축입니다. 6강 RAG에서 다시 만납니다.</li>
+      <li><b>Okt·Mecab·Kiwi</b> 한국어 형태소 분석기의 종류와 정확도·속도 차이를 찾아보세요.</li>
+      <li><b>코사인 유사도</b> 벡터 두 개가 얼마나 같은 방향인지 재는 방법. 3강에서 손으로 계산합니다.</li>
+      <li><b>LSA·토픽 모델</b> 희소 표현을 줄이려던 옛 시도입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>단어 가방은 의미를 모른다는 한계가 분명했습니다. 다음 레슨에서는 이 한계를 넘어선 LLM이 무엇이고 어떻게 글을 만드는지 봅니다. 수학 기초는 <a href="math.html#l3">math.html#l3</a> 를 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

@@ -1,0 +1,259 @@
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 12</span></div>
+  <h2>콜센터와 인력 수요 예측</h2>
+  <p class="hook">전화는 누가 일부러 시간을 맞춰 걸지 않는데도 시간당 콜 수는 놀랄 만큼 규칙을 따릅니다. 그 규칙을 1909년 덴마크 전화 회사의 수학자 Erlang 이 논문으로 냈고, 그가 1917년에 낸 대기 공식은 지금도 콜센터 인력 계산의 출발점입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>콜센터 비용의 대부분은 사람입니다. 인력이 모자라면 고객이 오래 기다리고, 남으면 놀리는 시간에 임금을 줍니다. 그래서 순서는 둘입니다. 먼저 시간대별 콜 수를 예측하고(예측), 그 콜을 목표 시간 안에 받으려면 몇 명이 필요한지 계산합니다(결정). 이 레슨은 레슨 4 의 "예측을 결정으로" 원리를 인력 문제에 적용합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>편의점 계산대를 생각해 보세요. 손님은 제멋대로 오지만 점심 때 몰리는 것은 정해져 있습니다. 계산원이 평균 손님 수에 딱 맞춰 있으면 손님이 몰리는 순간 줄이 길어집니다. 평균보다 조금 더 두어야 줄이 짧게 유지됩니다. 얼마나 더 두느냐를 계산하는 것이 Erlang C 입니다. 한계: 현실의 고객은 오래 기다리면 끊어 버려서(포기) 이 식보다 줄이 덜 길어집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">포아송 도착(Poisson arrival)</span>: 같은 시간대의 콜 수가 평균 λ 의 포아송 분포를 따른다는 모형입니다. 포아송에서는 분산도 λ 라서 평균 100콜이면 표준편차가 약 10콜(10%)로, 예측이 완벽해도 이만큼은 흔들립니다.</li>
+      <li><span class="term">요일×시간 계절성</span>: 월요일 아침이 가장 바쁘고 금요일 오후가 한가한 식으로 요일과 시간 조합마다 평균이 다릅니다. 기본 예측은 같은 요일, 같은 시간의 과거 평균입니다.</li>
+      <li><span class="term">서비스 수준 80/20</span>: 전화의 80%를 20초 안에 받는다는 목표입니다. 이 목표와 콜 수, 평균 통화 시간(AHT)이 있으면 필요한 상담원 수가 Erlang C 로 정해집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 한 시간에 120콜이 오고 통화 한 건이 평균 180초(3분)라고 합시다. 상담원 한 명은 1시간에 3600 ÷ 180 = 20콜을 받을 수 있으니 120콜을 받으려면 120 ÷ 20 = 6명이 "딱 필요한 최소"입니다.</p>
+    <p>6명이면 줄이 끝없이 늘어서(포화) 아무도 쉬지 못합니다. 그래서 7명, 8명, 9명으로 늘려 보면 20초 안에 받는 비율이 각각 약 45%, 71%, 86%가 됩니다(아래 실습에서 계산). 80%를 넘기려면 9명이 필요합니다. 이것이 곧 <b>서비스 수준 계산</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1837 · Poisson</b>드문 사건의 횟수를 다루는 확률분포가 정리되었습니다. <em>그런데</em> 실제 데이터에 맞는지 아무도 확인하지 않았습니다.</li>
+      <li><b>1898 · Bortkiewicz</b>프로이센 군대에서 말에 차여 숨진 병사 수가 포아송 분포와 잘 맞는다는 것을 보여 『작은 수의 법칙』이라는 소책자로 냈습니다. <em>그런데</em> 이 분포를 설비 설계에 쓸 사람이 필요했습니다.</li>
+      <li><b>1909 · A. K. Erlang</b>코펜하겐 전화 회사에서 일하던 Erlang 이 전화가 무작위로 오면 일정 시간 안의 통화 수가 포아송 법칙을 따른다는 논문을 발표했습니다. <em>그런데</em> 통화가 몰리면 기다리는 사람은 얼마나 될까요?</li>
+      <li><b>1917 · Erlang 의 대기 이론</b>교환기 회선이 R 개이고 통화 시간이 지수분포일 때 대기 시간 분포와 통화 손실 확률을 계산했습니다. 이 공식은 여러 나라 전화 회사에서 쓰였습니다. <em>그런데</em> 시간대마다 콜 수가 변하면 어떻게 할까요?</li>
+      <li><b>이 레슨 · 예측 + Erlang C</b>시간대별 콜 수를 예측하고 Erlang C 로 인력을 계산합니다. 다음 레슨에서는 불량과 이상 거래처럼 아주 드문 사건으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">Erlang C 공식</div>
+    <div class="formula">트래픽 A = 콜 수/시간 × AHT(초) ÷ 3600  (단위: 얼랑)<small>동시에 통화 중인 상담원 수의 평균입니다. 상담원 수 N 은 반드시 A 보다 커야 합니다.</small></div>
+    <div class="formula">P(대기) = [Aᴺ/N! × N/(N−A)] ÷ [Σₖ₌₀ᴺ⁻¹ Aᵏ/k! + Aᴺ/N! × N/(N−A)]<small>들어온 콜이 바로 받아지지 못하고 기다릴 확률(Erlang C).</small></div>
+    <div class="formula">서비스 수준 SL = 1 − P(대기) × e^(−(N−A) × T / AHT)<small>T 는 목표 대기 시간(20초). 대기하게 된 콜이 T 안에 받아질 확률을 곱해 뺍니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td class="id">AHT</td><td>평균 처리 시간(통화 + 후처리)</td></tr>
+      <tr><td class="id">점유율</td><td>A ÷ N. 상담원이 바쁜 비율</td></tr>
+      <tr><td class="id">쉬링키지</td><td>휴식·교육·휴가로 실제 근무 불가한 비율</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>Erlang B 는 "통화 중 신호로 끊기는(손실) 확률"이고 Erlang C 는 "줄 서서 기다리는 확률"입니다. 콜센터 대기열은 Erlang C 입니다. 또 평균 콜 수로만 인력을 계산하면 서비스 수준이 목표에 못 미칩니다.</div>
+    <div class="note"><b>실제 콜은 포아송보다 더 흔들립니다</b> 장애 공지, 청구서 발송일, 날씨처럼 그날 전체를 밀어 올리는 요인 때문에 같은 요일·시간대의 분산이 평균보다 큰 과산포(overdispersion)가 흔합니다. 내 데이터에서 시간대별 분산 ÷ 평균이 1을 크게 넘으면 포아송 가정의 구간은 너무 좁으니, 음이항 분포나 분위수 예측(<a href="forecast.html#l4">레슨 4</a>)으로 여유를 잡습니다. 반대로 Erlang C 는 기다리다 끊는 고객을 무시해 인원을 조금 넉넉하게 계산하는 편입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Erlang 과 전화 교환기</b>Erlang 은 1908년 코펜하겐 전화 회사에 들어가 실험실 책임을 맡았고, 1909년 전화 호출이 포아송 법칙을 따른다는 논문을, 1917년 대기와 손실 확률 공식을 담은 논문을 발표했습니다. 이 공식은 여러 나라 전화 회사가 쓴 것으로 알려져 있습니다. 교훈은 "무작위로 보이는 도착도 평균과 분산이 정해져 있어 계획할 수 있다"는 것입니다. 확인 필요: 1917년 논문과 Erlang C 라는 이름이 붙은 시점의 관계는 자료마다 설명이 달라 구체적으로 적지 않았습니다.<small class="src">출처: MacTutor(University of St Andrews) Biography of Agner Krarup Erlang; Encyclopedia of Mathematics, Erlang, Agner Krarup.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">콜 수 예측에서 인력표까지</p>
+      <p class="pm">준비물: Google Colab 또는 <code>pip install numpy pandas</code> · 약 20분 · 데이터는 <b>가상 예시 데이터</b>(평일 5일 × 9~20시 12시간 × 8주)이고 Erlang C 는 파이썬 표준 라이브러리 <code>math</code> 로 직접 구현합니다.</p>
+      <ol class="steps">
+        <li>콜 수 데이터를 만들고 요일별 평균을 봅니다.
+<pre class="code">import numpy as np
+import pandas as pd
+
+def make_calls(weeks=8, seed=5):
+    """가상 예시: 평일 9~20시 시간대별 콜 수(포아송)."""
+    rng = np.random.default_rng(seed)
+    dow_f = np.array([1.3, 1.1, 1.0, 1.0, 0.9])
+    hour_f = np.array([0.6, 1.2, 1.4, 1.0, 0.8, 1.1,
+                       1.3, 1.2, 1.0, 0.8, 0.6, 0.5])
+    rows = []
+    for w in range(weeks):
+        for d in range(5):
+            for h in range(12):
+                lam = 100 * dow_f[d] * hour_f[h]
+                rows.append((w, d, h + 9, lam, rng.poisson(lam)))
+    return pd.DataFrame(rows, columns=["week", "dow", "hour",
+                                       "lam", "calls"])
+
+df = make_calls()
+print(df.shape)
+print(df.groupby("dow")["calls"].mean().round(1).to_dict())</pre>
+        <span class="out">예상 결과: (480, 5) / {0: 125.4, 1: 106.6, 2: 95.6, 3: 96.3, 4: 86.1} (0 이 월요일)</span></li>
+        <li>앞 6주로 요일×시간 평균 예측을 만들고 뒤 2주에서 평가합니다. 전체 평균 하나로 예측한 값과 비교합니다.
+<pre class="code">tr, te = df[df.week &lt; 6], df[df.week &gt;= 6]
+prof = tr.groupby(["dow", "hour"])["calls"].mean()
+f = np.array(te.set_index(["dow", "hour"]).index.map(prof))
+a = te["calls"].to_numpy()
+print("MAE 요일x시간 평균:", round(np.abs(a - f).mean(), 2))
+print("MAE 전체 평균:", round(np.abs(a - tr["calls"].mean()).mean(), 2))
+print("MAE 참 평균(최선):", round(np.abs(a - te["lam"]).mean(), 2))</pre>
+        <span class="out">예상 결과: MAE 요일x시간 평균: 8.99 / MAE 전체 평균: 28.72 / MAE 참 평균(최선): 8.3</span></li>
+        <li>Erlang C 를 직접 구현합니다. <code>erlang_c</code>(대기 확률), <code>service_level</code>(SL), <code>agents_needed</code>(목표를 넘는 최소 인원)입니다.
+<pre class="code">import math
+
+def erlang_c(a, n):
+    """대기 확률. a=트래픽(얼랑), n=상담원 수."""
+    if n &lt;= a:
+        return 1.0
+    term, s = 1.0, 1.0
+    for k in range(1, n):
+        term *= a / k
+        s += term
+    last = term * a / n * n / (n - a)
+    return last / (s + last)
+
+def service_level(calls, n, aht=240, t=20):
+    a = calls * aht / 3600
+    if n &lt;= a:
+        return 0.0
+    return 1 - erlang_c(a, n) * math.exp(-(n - a) * t / aht)
+
+def agents_needed(calls, aht=240, target=0.8, t=20):
+    n = int(calls * aht / 3600) + 1
+    while service_level(calls, n, aht, t) &lt; target:
+        n += 1
+    return n</pre>
+        <span class="out">예상 결과: 출력 없음(함수 정의)</span></li>
+        <li>손으로 계산한 값과 맞는지 두 방법으로 검산하고, 예시 인력을 구합니다. 손 계산(A=6, N=7)은 아래 "손 검산"에 있습니다.
+<pre class="code">print("a=6, n=7 대기확률:", round(erlang_c(6, 7), 4))
+B = 1.0
+for k in range(1, 8):          # 얼랑 B 재귀로 검산
+    B = 6 * B / (k + 6 * B)
+print("얼랑 B 로 검산:", round(B / (1 - (6 / 7) * (1 - B)), 4))
+print([(n, round(service_level(120, n, 180), 3)) for n in (7, 8, 9)])
+print("필요 인원 100, 120, 200콜:",
+      [agents_needed(c) for c in (100, 120, 200)])</pre>
+        <span class="out">예상 결과: 대기확률 0.6138 / 얼랑 B 검산 0.6138 / [(7, 0.451), (8, 0.714), (9, 0.86)] / 필요 인원 100, 120, 200콜: [10, 11, 17]</span></li>
+        <li>예측 오차가 인력에 미치는 영향을 봅니다. 시험 2주(120시간대)의 시간대별 필요 인원을 예측값으로 정해 인력을 두고, 실제 콜에서 서비스 수준을 잽니다.
+<pre class="code">def run(scale=1.0, base=f):
+    need = np.array([agents_needed(x * scale) for x in base])
+    sl = np.array([service_level(c, n) for c, n in zip(a, need)])
+    return int(need.sum()), round(float((sl * a).sum() / a.sum()), 3)
+
+print("예측 기반(상담원-시간, SL):", run())
+print("참 평균 기반:", run(1.0, te["lam"].to_numpy()))
+for s in (0.8, 1.1, 1.2):
+    print("예측 x", s, run(s))
+flat = int(np.ceil(run()[0] / len(a)))
+sfl = [service_level(c, flat) for c in a]
+print("고정 인력", flat, flat * len(a),
+      round((np.array(sfl) * a).sum() / a.sum(), 3))</pre>
+        <span class="out">예상 결과: 예측 기반 (1194, 0.818) / 참 평균 기반 (1190, 0.818) / 예측 x 0.8 (1014, 0.54) / x 1.1 (1288, 0.891) / x 1.2 (1394, 0.941) / 고정 인력 10 1200 0.612</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>agents_needed</code> 의 <code>target=0.8</code> 을 0.9 로 바꾸고, 쉬링키지 30%를 반영해 필요 인원을 ÷0.7 한 근사를 해 보세요. 평균 통화 시간 <code>aht</code> 를 240에서 300으로 바꾸면 인원이 어떻게 변하나요?</p>
+      <details><summary>결과 확인</summary><p>목표나 AHT 가 커지면 인원이 늘고, 늘어나는 폭은 콜이 많은 시간대일수록 큽니다. 비용으로 보면, 상담원 1명이 1시간에 2만 5천 원(가상 값)이라면 예측 기반(1194 시간)과 고정 인력(1200 시간)은 비용이 비슷한데 서비스 수준은 0.818 대 0.612 입니다. 예측으로 같은 비용에 약 20%포인트 더 좋아집니다. 예측을 20% 낮게 잡으면 약 180시간(약 450만 원)을 아끼지만 서비스 수준이 0.54 까지 떨어집니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">필요 인원과 예측 오차 읽기</p>
+      <p class="pm">Erlang 계산은 반복문이 있어 PC 에서 돌리는 것이 편합니다. 위 실습 3단계 함수를 정의한 뒤 아래를 붙여 넣으세요.</p>
+      <pre class="code">for n in (7, 8, 9):
+    print(n, round(service_level(120, n, 180), 3))</pre>
+      <ol class="walk">
+        <li><code>service_level(120, n, 180)</code> 시간당 120콜, AHT 180초일 때 n 명의 20초 내 응답률입니다.</li>
+        <li>트래픽 A 는 120×180/3600 = 6 이라 n=6 이하는 계산 불가(줄이 끝없이 늘어남)입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 7명에서 8명으로 늘 때와 8명에서 9명으로 늘 때 중 어느 쪽이 서비스 수준이 더 크게 오를까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">7 0.451
+8 0.714
+9 0.86</pre></div><p>해설: 7→8 은 +0.263, 8→9 는 +0.146 입니다. 한 명을 더할 때의 효과는 점점 작아집니다(수확 체감). 그래서 80%를 넘기는 최소 인원은 9명입니다.</p></details>
+      <pre class="code">for s in (0.8, 1.2):
+    print("예측 x", s, run(s))</pre>
+      <ol class="walk">
+        <li><code>run(s)</code> 예측에 s 를 곱해 인력을 정하고, 실제 콜로 (상담원-시간, 서비스 수준)을 돌려줍니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 20% 낮게 예측할 때와 20% 높게 예측할 때 중 서비스 수준이 더 큰 폭으로 변하는 쪽은?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">예측 x 0.8 (1014, 0.54)
+예측 x 1.2 (1394, 0.941)</pre></div><p>해설: 기준 0.818 에서 낮게 잡으면 −0.278, 높게 잡으면 +0.123 입니다. 부족한 쪽의 손해가 훨씬 가파릅니다. 그래서 예측이 불확실하면 조금 높게 잡는 것이 안전합니다. 다만 인력 비용이 늘어납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">손 검산</div>
+    <div class="ex"><p>A=6, N=7 로 직접 계산합니다. 6⁷ / 7! = 279,936 ÷ 5,040 = 55.54. 여기에 N/(N−A) = 7/1 을 곱해 55.54 × 7 = 388.8. 합 Σₖ₌₀⁶ 6ᵏ/k! = 1 + 6 + 18 + 36 + 54 + 64.8 + 64.8 = 244.6. 따라서 P(대기) = 388.8 ÷ (244.6 + 388.8) = 0.6138 입니다. 서비스 수준은 1 − 0.6138 × e^(−(7−6) × 20/180) = 1 − 0.6138 × 0.8948 = 0.451 입니다. 코드 출력과 같습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>얼랑 = 콜 × 시간</b> A = 콜/시 × AHT(초) ÷ 3600. 동시에 바쁜 상담원 수의 평균입니다.</p><p><b>B 는 끊김(Blocked), C 는 줄(Call waiting queue)</b> 줄 서는 콜센터는 C 입니다. B 와 C 는 원래 약자가 아니라 붙은 이름이고, 이 풀이는 기억용입니다.</p><p><b>모자란 쪽이 더 아프다</b> 예측이 20% 낮으면 −0.28, 20% 높으면 +0.12.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">트래픽과 최소 인원 (내기)</p>
+      <p>시간당 120콜, AHT 240초입니다. 트래픽 A 는? 상담원이 10명일 때 서비스 수준은 0.8 을 넘을까요? 계산 전에 내기를 하세요.</p>
+      <details><summary>힌트 1</summary><p>A = 120 × 240 ÷ 3600</p></details>
+      <details><summary>힌트 2</summary><p><code>service_level(120, 10)</code> 으로 확인합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>A = 8 얼랑. 10명의 서비스 수준은 약 0.654 로 0.8 에 못 미칩니다. 11명이어야 약 0.809 로 넘습니다. 점유율 8÷10 = 80%여도 대기가 생깁니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">범인 찾기 (게임)</p>
+      <p>팀장이 "시간당 평균 120콜이고 상담원 한 명이 시간당 15콜을 받으니 8명이면 정확히 맞다"고 합니다. 문제 두 가지를 찾으세요.</p>
+      <details><summary>힌트 1</summary><p>8명이면 모든 상담원이 쉬지 않고 통화한다는 뜻입니다.</p></details>
+      <details><summary>힌트 2</summary><p>콜 도착은 매 시간 평균 120이 아니라 포아송으로 흔들립니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>첫째, 8명이면 점유율 100%라 대기열이 끝없이 길어집니다(N이 A 보다 커야 함). 둘째, 도착은 포아송이라 평균 120콜이어도 어떤 시간은 130콜이 오고 평균만으로 짜면 서비스 수준이 목표에 못 미칩니다. Erlang C 로 11명 정도가 필요합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 3</div>
+    <div class="mission">
+      <p class="mt">예측 편향의 비용</p>
+      <p>상담원 시간당 2만 5천 원(가상)일 때, 예측을 10% 높게 잡으면 얼마가 더 들고 서비스 수준은 얼마나 오르나요? 기준은 1194 시간, 0.818 입니다.</p>
+      <details><summary>힌트 1</summary><p>실습 5단계 결과 x 1.1 의 인원 합계는 1288 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(1288 − 1194) × 25,000</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>94시간 × 25,000원 = 235만 원이 더 듭니다(2주 기준). 서비스 수준은 0.818 에서 0.891 로 약 7%포인트 오릅니다. 7%포인트가 235만 원의 가치가 있는지는 고객 이탈과 불만 비용으로 판단합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>시간당 평균 100콜이 포아송으로 오면 시간마다 콜 수의 표준편차는 대략?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>약 10콜</button>
+        <button class="opt" type="button" data-why="표준편차가 평균과 같다고 본 값입니다. 포아송에서 같은 것은 평균과 분산이고 표준편차는 분산의 제곱근입니다.">약 100콜</button>
+        <button class="opt" type="button" data-why="포아송 도착은 평균에 맞춰 오더라도 매 시간 똑같은 수가 오지 않습니다. 표준편차 0 은 흔들림이 없다는 가정이라 틀립니다.">0콜(항상 100콜)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>포아송은 분산 = 평균이라 표준편차는 √100 = 10 입니다. 예측이 완벽해도 약 10%는 흔들립니다. 기억법: 포아송의 분산은 평균, 폭은 제곱근.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>시간당 120콜, AHT 240초일 때 트래픽(얼랑)은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="120콜을 240으로 나눈 값입니다. 단위가 초이므로 3600초(1시간)로 나누어 시간 단위를 맞춰야 합니다.">0.5</button>
+        <button class="opt" type="button" data-why="120 × 240 ÷ 3600 이 아니라 콜 수를 그대로 쓴 값입니다. 트래픽은 동시에 통화 중인 평균 인원이라 콜 수와 단위가 다릅니다.">120</button>
+        <button class="opt" type="button" data-ok>8</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>120 × 240 ÷ 3600 = 8 얼랑. 평균 8명이 동시에 통화 중이라는 뜻이라 8명으로는 모자라고 11명쯤 필요합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>인력 계획에서 예측을 20% 낮게 잡을 때와 20% 높게 잡을 때를 비교한 설명으로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 레슨의 실험에서는 낮게 잡으면 서비스 수준이 0.54 로 크게 떨어졌고 높게 잡으면 0.94 로 올랐습니다. 대칭이라는 보기는 사실과 다릅니다.">변화 폭이 같아 대칭이다</button>
+        <button class="opt" type="button" data-ok>낮게 잡을 때 서비스 수준 하락이 더 가파르다</button>
+        <button class="opt" type="button" data-why="높게 잡으면 인원이 늘어 서비스 수준이 오르는 방향입니다. 낮아진다는 것은 방향이 반대입니다.">높게 잡으면 서비스 수준이 내려간다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>×0.8 은 −0.28, ×1.2 는 +0.12 였습니다. 상담원이 부족하면 대기가 폭증하기 때문입니다. 비대칭이라 불확실하면 약간 높게 잡습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>Erlang 모형에 관한 설명으로 옳지 않은 것은? (ADP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 도착이 포아송 과정이라는 가정이 Erlang 모형의 기본이므로 옳지 않은 보기가 아닙니다.">호의 도착을 포아송 과정으로 가정한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 상담원 수가 트래픽 A 보다 커야 대기열이 안정되므로 정답이 아닙니다.">상담원 수 N 이 트래픽 A 보다 커야 안정적이다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 통화 시간은 보통 지수분포로 가정합니다. 이 보기는 정답이 아닙니다.">통화 시간은 지수분포를 가정한다</button>
+        <button class="opt" type="button" data-ok>Erlang C 는 통화 중 신호로 끊기는 호의 확률을 구하는 식이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>끊기는(손실) 확률은 Erlang B 이고 Erlang C 는 줄 서서 기다릴 확률입니다. 기억법: B 는 Blocked, C 는 대기열(Call queue).</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">ADsP</span><span class="chip">AWS ML Engineer</span></div><p>ADsP 와 빅데이터분석기사에서는 포아송 분포(평균과 분산이 같음)와 이산 확률분포 계산이 나옵니다. ADP 실기와 AWS ML Engineer 의 예측 문제에서는 시계열 예측 지표(MAE 등)와 수요 예측 적용을 묻습니다. Erlang C 자체가 시험에 나오는 것은 확인 필요입니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>Erlang A</b> 기다리다 포기하는 고객까지 반영한 확장 모형입니다. 현실의 줄이 덜 길어지는 이유를 설명합니다.</li>
+    <li><b>인력 스케줄링(WFM)</b> 시간대별 필요 인원을 교대·휴게와 맞추는 최적화 문제입니다.</li>
+    <li><b>시뮬레이션</b> 공식이 안 맞는 복잡한 규칙은 이산 사건 시뮬레이션으로 확인합니다.</li>
+    <li><b>일 단위 예측 + 시간대 배분</b> 하루 총 콜은 시계열 모델로, 시간대별 비율은 과거 비율로 나누는 방법을 찾아보세요.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>콜 수 예측이 인력이라는 결정으로 이어지는 것을 봤습니다. 다음 레슨 10 에서는 불량과 이상 거래처럼 극단적으로 드문 사건을 비용으로 판단합니다. 예측을 결정으로 잇는 원리는 레슨 4 와 같습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

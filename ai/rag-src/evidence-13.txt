@@ -1,0 +1,33 @@
+B Track lesson 13 evidence — 2026-11-28
+Read-only code inspection. No source import/run, API trial, environment values, uploaded data, DB, .git or live state inspection.
+Root: D:/1.AI/AI_Agent_BTrack/ai-agent
+Paths below are root-relative; line numbers are the inspected source version.
+
+1. rag-sim/lab/chunking.py:71–139; chunk_fixed, chunk_structure, chunk_paragraph
+fixed slices characters; structure detects _HEADING boundaries then merges short blocks and splits long ones; paragraph splits blank-line units but oversized paragraphs invoke _split_long.
+Mismatch: module docstring :2 says three methods, but _FN at :236–237 registers four. Paragraph docstring :6 says no mid-paragraph cut, but :122–129 does cut oversized paragraphs.
+
+2. rag-sim/lab/chunking.py:168–199, 211–245; _sentence_vectors, chunk_semantic, chunk_with_info
+Missing cache calls llm.embed_many :175; same spans reuse cached vectors :170–177. Adjacent similarities use percentile threshold <= :196–199. Limits are clamped :244–245. config.py:42–54 constants: default500, range100..2000, percentile20.
+Mismatch: README.md:31 broadly says parsing/chunking local, but :37–38 correctly discloses semantic embedding API. No overlap implementation; module :2 says without overlap. _split_long :47–50 merges short tail, so size not guaranteed strict maximum. Parent–Child appears in study/261127_summary.md:208 as design teaching, not implemented in inspected path.
+
+3. rag-sim/lab/hyde.py:15–32; hypothetical
+English 3..5 sentence hypothetical passage prompt, MAX_TOKENS300, llm.generate. web.py:292–304 generates hypothetical, embeds it and queries actual store; original question search :266–272 remains separate. web.py:322–336 passes retrieved hits to answer generator, not hypothetical passage as evidence.
+Concept correction: summary.md:231–233 labels multiple simple subquestions as expansion; distinguish rewrite / expansion / decomposition. No claim all implemented.
+
+4. rag-sim/lab/web.py:252–290; Handler._api_search
+K default from config, clamped max20; rerank mode candidate choice validated; initial store.query uses n; default reranker decisions; ranked[:k] becomes rerank.hits. config.py:57–62: webK5,max20,candidates15/20/25/30,default20. config.py:14–32 constants:127.0.0.1:8765,embedding text-embedding-3-small dim1536,GEN gpt-5.6-luna,Decisions gpt-6-luna,Jev jev-latest,timeout30.0. These are local string settings, not independently verified availability.
+retrieve.py:14–28; search default K3 differs from webK5. No HyDE/reranking/key sentence in this helper.
+
+5. rag-sim/lab/rerank.py:22–45,73–88; _score_decisions, _score_jev
+Each candidate judged for direct relevance to question. Decisions predicate probability vs Jev Noul.noul. Jev TypeSafeClient.system_one request bundles questions with shared question state. typesafe-ai skill read first. Live official Python docs URL unavailable through web; no claim of version-specific SDK correctness or live operation.
+Mismatch: CLAUDE.md:28 external calls only llm.py is a broad rule; :34 documents Jev direct SDK exception, visible in rerank.py:79–85. Key presence not inspected.
+
+6. rag-sim/lab/rerank.py:94–116; rerank
+Missing candidate probability defaults0 with rerank_refused flag :111–112. Sort descending score then vector rank :113. No relevance minimum/no-evidence gate here; threshold refusal is recommended design, not implemented fact. Missing judgment must be distinguished from valid negative decision.
+
+7. rag-sim/lab/rerank.py:48–87; jev_status,_jev_error,_score_jev; web.py:95–127 do_POST and :309–318 _api_search; keysent.py:48–73 annotate
+Jev availability checks SDK/key in code, not executed. TypeSafeError converts to LLMError with differentiated messages. do_POST generic exception -> JSON500. Sentence embedding failure -> key_error and still returns search hits; annotate calls embed_many :62 and uses query vector cosine :65. No claim answer-off means zero API calls.
+
+8. study/261127_summary.md:237; historical/generalization correction
+Course notes say HyDE recognition after2025 and small local model deterioration; do not generalize those claims. Gao et al. arxiv:2212.10496 submitted2022-12-20 already reports favorable experiments. Primary source opened https://arxiv.org/abs/2212.10496; hypothetical text may have false details and is grounded by retrieval of real documents. RAG primary https://arxiv.org/abs/2005.11401 submitted2020-05-22 previously verified. History chain2020RAG ->2022HyDE ->2026 supplied repo extension is learning narrative, not proof of direct invention lineage.

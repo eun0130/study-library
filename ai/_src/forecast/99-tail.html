@@ -1,0 +1,111 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>예측은 질문 유형(분류, 회귀, 시계열, 생존)으로 나누고, 그 숫자로 바뀌는 결정이 있을 때만 가치가 있습니다.</li>
+    <li>무엇이든 기준선(지난주 같은 요일, 나이브)부터 재고, 모델은 기준선을 이길 때만 의미가 있습니다.</li>
+    <li>시계열은 추세, 계절성, 노이즈로 읽습니다. 오차는 MAE, RMSE, MAPE(0 근처 함정), sMAPE 로 재고, 실무 비교에는 WAPE, MASE, 편향을 함께 봅니다.</li>
+    <li>평가는 시간 순서대로 자릅니다. 롤링 백테스트를 쓰고, 미래 정보가 섞이는 누수를 막습니다.</li>
+    <li>재고와 발주에서는 평균이 아니라 분위수를 예측합니다. 최적 분위수 = 부족 비용 ÷ (부족 비용 + 여유 비용).</li>
+    <li>고객 이탈은 확률 순위(리프트)가 아니라 기대이익(이탈 확률 × 쿠폰 효과 × 지킨 고객 가치 - 쿠폰 비용)으로 대상을 고릅니다.</li>
+    <li>설비 고장은 센서의 롤링 특성과 "고장 N일 전" 라벨로 만들고, 오경보와 놓침 비용을 비교합니다.</li>
+    <li>납기와 일정은 중도절단이 있는 생존 분석(Kaplan-Meier)으로 보고, 사람의 낙관 편향을 경계합니다.</li>
+    <li>가격 효과는 상관이 아니라 인과입니다. 교란 변수를 의심하고 A/B 테스트로 확인합니다.</li>
+    <li>인력 수요는 포아송 도착과 Erlang C 로 필요한 상담원 수를 계산하며, 예측 오차가 곧 인력 비용입니다.</li>
+    <li>극단적 불균형(불량 0.5%)에서는 정확도를 버리고 비용으로 임계값을 정합니다. 사기는 적대적으로 변합니다.</li>
+    <li>운영에서는 PSI 와 오차를 함께 감시하고, 구간으로 보고하며, 모델 카드를 남기고, 비용으로 재학습을 결정합니다.</li>
+    <li>사람에 관한 예측(채용, 평가)은 편향, 개인정보, 이의 제기 경로를 설계에 넣습니다.</li>
+  </ul>
+
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>이름</th><th>식과 뜻</th></tr>
+    <tr><td>MAE</td><td>평균(|실제 - 예측|). 단위가 같아 해석이 쉽습니다</td></tr>
+    <tr><td>RMSE</td><td>√평균((실제 - 예측)²). 큰 오차를 더 크게 벌줍니다</td></tr>
+    <tr><td>MAPE</td><td>평균(|실제 - 예측| ÷ |실제|) × 100. 실제가 0 근처면 폭발합니다</td></tr>
+    <tr><td>sMAPE</td><td>실제와 예측의 크기 평균으로 나눈 비율 오차. 정의가 여러 가지라 식을 확인합니다</td></tr>
+    <tr><td>WAPE</td><td>Σ|실제 - 예측| ÷ Σ|실제| × 100. 0이 섞여도 계산됩니다</td></tr>
+    <tr><td>MASE</td><td>MAE ÷ 학습 구간 (계절) 나이브의 MAE. 1 미만이면 나이브보다 낫습니다</td></tr>
+    <tr><td>핀볼 손실</td><td>모자라면 α × 오차, 넘치면 (1 - α) × 오차. 분위수 예측의 채점 기준</td></tr>
+    <tr><td>안전재고</td><td>z × (수요 오차의 표준편차) × √(리드타임). z 는 서비스 수준에서 옵니다</td></tr>
+    <tr><td>최적 분위수</td><td>부족 비용 ÷ (부족 비용 + 여유 비용)</td></tr>
+    <tr><td>비용 임계값 p*</td><td>재검사 비용 ÷ (재검사 비용 + 놓침 비용)</td></tr>
+    <tr><td>가격 탄력성</td><td>로그-로그 회귀의 가격 계수. 가격 1% 변화에 수요 몇 % 변화</td></tr>
+    <tr><td>PSI</td><td>Σ (현재 비율 - 기준 비율) × ln(현재 ÷ 기준). 0.1 주의, 0.25 경보</td></tr>
+    <tr><td>기대이익(이탈 개입)</td><td>이탈 확률 × 쿠폰 효과 × 지킨 고객 가치 - 쿠폰 비용</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>상황</th><th>알맞은 방법</th></tr>
+    <tr><td>비용이 대칭</td><td>평균 예측, 임계값 0.5</td></tr>
+    <tr><td>부족이 더 비쌈</td><td>높은 분위수, 낮은 임계값</td></tr>
+    <tr><td>사건이 끝나지 않은 데이터</td><td>생존 분석(중도절단 고려)</td></tr>
+    <tr><td>정답 없이 이상 탐지</td><td>IsolationForest 등 비지도</td></tr>
+  </table></div>
+
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">Baseline</span> 기준선</dt><dd>모델을 비교할 단순한 방법(지난주 값 등). 이기지 못하면 모델은 쓸모가 없습니다</dd>
+    <dt><span class="mono">Time series</span> 시계열</dt><dd>시간 순서가 있는 데이터. 순서를 섞으면 의미가 사라집니다</dd>
+    <dt><span class="mono">Trend / Seasonality</span> 추세 / 계절성</dt><dd>장기적 증가·감소 방향 / 일정한 주기로 반복되는 패턴(요일, 계절)</dd>
+    <dt><span class="mono">Naive / Seasonal naive</span> 나이브 / 계절 나이브</dt><dd>직전 값을 그대로 / 지난 주기의 같은 시점 값을 그대로 쓰는 예측</dd>
+    <dt><span class="mono">Moving average</span> 이동평균</dt><dd>최근 몇 개 값의 평균으로 잡음을 줄이는 방법</dd>
+    <dt><span class="mono">MAE / RMSE</span></dt><dd>평균 절대 오차 / 제곱 평균 제곱근 오차. 후자는 큰 오차에 민감합니다</dd>
+    <dt><span class="mono">MAPE / sMAPE</span></dt><dd>퍼센트 오차. MAPE 는 실제가 0 에 가까우면 불안정해 sMAPE 로 보완합니다</dd>
+    <dt><span class="mono">WAPE / MASE</span></dt><dd>합계 기준 백분율 오차 / 나이브 오차로 나눈 척도 없는 오차. 0이 섞인 수요에도 쓸 수 있습니다</dd>
+    <dt><span class="mono">Intermittent demand</span> 간헐 수요</dt><dd>0이 대부분인 수요. Croston 계열 방법과 분위수 발주로 다룹니다</dd>
+    <dt><span class="mono">Hierarchical forecasting</span> 계층 예측</dt><dd>상품, 카테고리, 전사처럼 합계 관계가 있는 예측을 서로 맞게 조정하는 일</dd>
+    <dt><span class="mono">Foundation model</span> 시계열 기초 모델</dt><dd>많은 시계열로 미리 학습해 내 데이터 학습 없이 예측하는 모델(Chronos, TimesFM 등)</dd>
+    <dt><span class="mono">Pinball loss</span> 핀볼 손실</dt><dd>분위수 예측을 학습하고 채점하는 비대칭 손실</dd>
+    <dt><span class="mono">Exponential smoothing</span> 지수평활</dt><dd>최근 값에 큰 가중치, 과거에 점점 작은 가중치를 주는 평균</dd>
+    <dt><span class="mono">Holt-Winters</span></dt><dd>수준, 추세, 계절성을 각각 지수평활로 추정해 합치는 방법</dd>
+    <dt><span class="mono">Backtest</span> 백테스트</dt><dd>과거 시점에 서서 "그때 이 방법을 썼다면"을 시간순으로 되풀이해 평가하는 방법</dd>
+    <dt><span class="mono">Data leakage</span> 데이터 누수</dt><dd>예측 시점에 알 수 없는 정보가 학습에 섞이는 실수</dd>
+    <dt><span class="mono">Lag feature</span> 지연 특성</dt><dd>며칠 전 값처럼 과거의 값을 입력 열로 쓰는 특성</dd>
+    <dt><span class="mono">Safety stock</span> 안전재고</dt><dd>수요 예측 오차에 대비해 더 쌓아 두는 재고</dd>
+    <dt><span class="mono">Service level</span> 서비스 수준</dt><dd>품절 없이 수요를 채우는 확률 목표(예: 95%)</dd>
+    <dt><span class="mono">Quantile forecast</span> 분위수 예측</dt><dd>평균 대신 "70% 확률로 이 값 이하" 같은 지점을 예측</dd>
+    <dt><span class="mono">Prediction interval</span> 예측 구간</dt><dd>미래 값이 들어올 범위. 점 예측과 함께 보고합니다</dd>
+    <dt><span class="mono">Newsvendor</span> 뉴스벤더 문제</dt><dd>남으면 손해, 모자라면 손해인 한 번 주문의 최적 수량 문제</dd>
+    <dt><span class="mono">Churn</span> 이탈</dt><dd>고객이 정해진 기간 안에 떠나거나 구매를 멈추는 일. 정의가 먼저입니다</dd>
+    <dt><span class="mono">RFM</span></dt><dd>최근성(Recency), 빈도(Frequency), 금액(Monetary). 고객 특성의 기본 틀</dd>
+    <dt><span class="mono">Lift</span> 리프트</dt><dd>모델 상위 집단의 적중률이 전체 평균의 몇 배인지</dd>
+    <dt><span class="mono">Predictive maintenance</span> 예지보전</dt><dd>고장 징후를 미리 감지해 정비 시점을 정하는 방식</dd>
+    <dt><span class="mono">RUL</span> 잔여 수명</dt><dd>Remaining Useful Life. 고장까지 남은 시간(주기)의 예측</dd>
+    <dt><span class="mono">IsolationForest</span></dt><dd>이상한 점은 무작위 분할로 빨리 고립된다는 성질을 쓰는 이상 탐지</dd>
+    <dt><span class="mono">C-MAPSS</span></dt><dd>NASA 의 터보팬 엔진 열화 시뮬레이션 공개 데이터. 잔여 수명 연구에 쓰입니다</dd>
+    <dt><span class="mono">Survival analysis</span> 생존 분석</dt><dd>사건(완료, 고장)이 일어날 때까지의 시간을 분석하는 방법</dd>
+    <dt><span class="mono">Kaplan-Meier</span> 카플란-마이어</dt><dd>중도절단 데이터에서 시간별 생존 비율을 계산하는 추정법</dd>
+    <dt><span class="mono">Censoring</span> 중도절단</dt><dd>관찰이 끝날 때까지 사건이 안 일어나 정확한 시점을 모르는 데이터</dd>
+    <dt><span class="mono">COCOMO</span></dt><dd>1981년 Boehm 이 제안한 소프트웨어 공수 추정 모델. 규모에서 공수를 계산합니다</dd>
+    <dt><span class="mono">Planning fallacy</span> 계획 오류</dt><dd>일정과 비용을 습관적으로 낙관하는 인간의 경향</dd>
+    <dt><span class="mono">Price elasticity</span> 가격 탄력성</dt><dd>가격이 1% 변할 때 수요가 몇 % 변하는지</dd>
+    <dt><span class="mono">Confounder</span> 교란 변수</dt><dd>원인과 결과 둘 다에 영향을 줘 가짜 상관을 만드는 변수</dd>
+    <dt><span class="mono">A/B test</span> A/B 테스트</dt><dd>무작위로 두 집단을 나눠 처치 효과를 비교하는 실험</dd>
+    <dt><span class="mono">Poisson arrival</span> 포아송 도착</dt><dd>콜이 서로 독립적으로 무작위 도착하는 모형. 평균 도착률로 설명합니다</dd>
+    <dt><span class="mono">Erlang C</span> 어랭 C</dt><dd>대기가 생기는 콜센터에서 필요한 상담원 수와 대기 확률을 계산하는 공식</dd>
+    <dt><span class="mono">Extreme imbalance</span> 극단적 불균형</dt><dd>불량이나 사기가 1% 미만으로 드문 상태. 정확도가 의미 없어집니다</dd>
+    <dt><span class="mono">Cost-sensitive threshold</span> 비용 민감 임계값</dt><dd>두 오류의 비용 비율로 정한 결정 경계</dd>
+    <dt><span class="mono">PSI</span> 모집단 안정성 지수</dt><dd>두 분포의 구간별 비율 차이를 하나의 숫자로 만든 드리프트 지표</dd>
+    <dt><span class="mono">Data / Concept drift</span> 데이터 / 개념 드리프트</dt><dd>입력 분포가 변함 / 입력과 정답의 관계가 변함</dd>
+    <dt><span class="mono">Model card</span> 모델 카드</dt><dd>모델의 목적, 평가, 한계를 한 장에 적은 문서</dd>
+    <dt><span class="mono">Proxy variable</span> 대리 변수</dt><dd>민감 정보를 직접 쓰지 않아도 그 정보를 간접적으로 담고 있는 변수</dd>
+    <dt><span class="mono">Problem statement</span> 주제 정의서</dt><dd>결정, 대상, 데이터, 비용, 성공 기준을 한 장에 적은 프로젝트 출발 문서</dd>
+  </dl>
+
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>내 업무에서 "그 숫자로 바뀌는 결정"을 하나 골라 주제 정의서 한 장을 썼는지 확인합니다.</li>
+    <li>가상 데이터로 기준선과 모델을 비교하고 비용으로 환산한 노트북을 하나 저장해 둡니다.</li>
+    <li>시계열 심화는 <a href="ml.html#l9">ml.html#l9</a>, 해석과 실험 설계는 <a href="ml.html#l10">ml.html#l10</a>로 이어갑니다.</li>
+    <li>운영과 책임 있는 AI는 <a href="mlops.html#l7">mlops.html#l7</a>, <a href="mlops.html#l8">mlops.html#l8</a>에서 계속합니다.</li>
+    <li>결함 예측과 LLM 파인튜닝은 <a href="defect.html">defect.html</a>, 자격증 준비는 <a href="cert.html">cert.html</a>을 보세요.</li>
+  </ul>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 작성일 2026-11-29, 검수 2026-12. 실습 데이터는 설명용으로 만든 가상 예시이며 실제 업무 성능이나 금액을 뜻하지 않습니다. 사례와 수치는 각 출처의 값이고, 법과 규정, 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
+</footer>

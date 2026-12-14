@@ -1,0 +1,164 @@
+<section class="lesson" id="l13">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 13 / 18</span></div>
+  <h2>AI 디자인 지도</h2>
+  <p class="hook">AI가 그린 그림 한 장이 경매에서 약 43만 달러에 팔린 적이 있습니다. 그런데 AI는 오랫동안 그림은 잘 그려도 "글자 한 줄"을 제대로 못 썼고, 지금도 긴 문장이나 작은 한글에서는 틀릴 때가 있습니다. 왜 그럴까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>직장인은 보고서 표지, 카드뉴스, 포스터, 발표자료 배경을 늘 만듭니다. 예전에는 디자이너에게 맡기거나 직접 템플릿을 찾아 헤맸습니다. 지금은 글 몇 줄로 시안을 몇 장씩 뽑을 수 있습니다. 하지만 <b>어떤 일은 AI가 잘하고, 어떤 일은 사람이 해야 하는지</b> 모르면 시간만 낭비합니다. 이 레슨은 디자인 분야 전체 지도와 AI 그림의 원리, 그리고 결과를 평가하는 눈(디자인 4원칙)을 줍니다. 이 책의 앞 레슨(글쓰기 프롬프트는 <a href="#l3">레슨 3</a>, 영상은 <a href="#l10">레슨 10</a>)과 겹치는 내용은 다시 풀지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>AI 그림 생성은 <b>안개 낀 유리창 닦기</b>와 비슷합니다. 처음엔 하얀 눈보라(노이즈)만 보이는데, "고양이 그림"이라는 힌트를 받아 조금씩 닦아 내면 모양이 드러납니다. 한 번에 그리는 것이 아니라 여러 번에 걸쳐 흐림을 걷어 내는 방식입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">확산 모델(diffusion model)</span>은 그림에 노이즈(잡음, TV 지직거림 같은 무늬)를 단계적으로 섞는 법을 배운 뒤, 거꾸로 노이즈를 걷어 내며 그림을 만들어 내는 방식입니다. 이 책의 이미지 도구 대부분이 이 계열의 아이디어를 씁니다(도구마다 세부 구조는 다르고 비공개인 경우도 많습니다).</li>
+      <li><span class="term">도구 군</span>은 비슷한 일을 하는 도구 묶음입니다: 이미지 생성·편집 도구, 디자인 플랫폼에 들어간 AI 기능, 화면(UI) 시안 생성 도구. 이름과 버전은 몇 달마다 바뀌므로 "군"으로 기억합니다.</li>
+      <li><span class="term">디자인 4원칙(CRAP)</span>은 대비(Contrast), 반복(Repetition), 정렬(Alignment), 근접(Proximity)입니다. AI가 만든 결과가 "그럴듯한데 어딘가 어설프다"고 느껴질 때, 이 네 가지로 어디가 문제인지 짚을 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 숫자 8칸짜리 "그림" [0, 0, 1, 1, 1, 1, 0, 0] (1은 밝은 칸)이 있습니다. 여기에 노이즈를 섞어 갑니다. 원래 그림을 90% 남기면 [-0.08, 0.16, 0.88, 0.85, 0.65, 0.88, 0.35, 0.13]처럼 아직 모양이 보이고, 10%만 남기면 거의 알아볼 수 없습니다.</p><p>확산 모델은 이 과정을 거꾸로 되돌리는 연습을 수없이 한 모델입니다. "10% 남은 흐린 값"을 받으면 "원래는 이런 모양이었겠지"를 한 걸음씩 추정합니다. 이것이 곧 <b>노이즈에서 그림을 되살리기</b>입니다. 아래 실습에서 이 숫자를 직접 만들어 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2014년 · 이언 굿펠로 등의 GAN 논문</b>두 AI(그림을 만드는 쪽과 가려내는 쪽)가 경쟁하며 그림을 배우는 방식이 제안됐습니다(arXiv 2014-06). <em>그런데</em> 학습이 불안정했고 글로 지시하기는 어려웠습니다.</li>
+      <li><b>2018년 · 파리 모임 Obvious의 GAN 초상화</b>GAN으로 만든 「Edmond de Belamy」가 크리스티 경매에서 팔렸습니다. 예술 시장이 AI 그림을 처음 크게 주목한 사건이었습니다. <em>그런데</em> 이 그림은 글로 주문해서 만든 것이 아니라 초상화 모음을 흉내 낸 것이었습니다.</li>
+      <li><b>2020년 · 조너선 호 등의 DDPM 논문</b>노이즈를 걷어 내는 확산 방식이 품질을 크게 끌어올릴 수 있음을 보였습니다(NeurIPS 2020). <em>그런데</em> 연산이 무거워 일반인이 쓰기 어려웠습니다.</li>
+      <li><b>2022년 8월 22일 · Stable Diffusion 공개</b>Stability AI가 뮌헨대·Runway 연구진 등과 함께 모델을 공개해, 일반 소비자용 컴퓨터에서도 돌릴 수 있게 됐습니다. <em>그런데</em> 누구나 만들 수 있게 되자 "이게 예술인가, 누구 것인가"라는 논쟁이 커졌습니다.</li>
+      <li><b>2022년 · 콜로라도 주 박람회 디지털 아트 부문 1위</b>제이슨 앨런이 Midjourney로 만든 작품이 1위를 했고 논란이 일었습니다. <em>그런데</em> 원하는 그림을 얻으려면 요령이 필요했습니다. 다음 레슨(<a href="#l14">레슨 14</a>)에서 그 요령, 곧 이미지 프롬프트 문법을 배웁니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">심화 1: 디자인 분야 지도</div>
+    <div class="tbl"><table>
+      <tr><th>분야</th><th>하는 일</th><th>직장인 장면</th></tr>
+      <tr><td class="id">그래픽</td><td>포스터, 표지, 카드뉴스, 썸네일</td><td>보고서 표지, 행사 포스터</td></tr>
+      <tr><td class="id">브랜드</td><td>로고, 색, 서체, 말투의 약속</td><td>팀·동아리·소규모 사업 이름표</td></tr>
+      <tr><td class="id">UI/UX</td><td>앱·웹 화면과 사용 흐름</td><td>업무 앱 첫 화면 시안</td></tr>
+      <tr><td class="id">제품</td><td>물건의 모양과 쓰임</td><td>굿즈, 포장 아이디어</td></tr>
+      <tr><td class="id">공간</td><td>방, 매장, 전시 배치</td><td>사무실·팝업 스토어 분위기 시안</td></tr>
+      <tr><td class="id">모션</td><td>움직이는 그래픽, 짧은 영상</td><td>인트로 애니메이션(영상은 <a href="#l10">레슨 10</a>)</td></tr>
+    </table></div>
+    <p>이 책 18개 레슨 중 디자인 트랙(13~18)은 그래픽, 브랜드, UI/UX 위주로 가고, 나머지 분야는 "AI로 분위기 시안 얻기" 정도로 다룹니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">심화 2: 도구 군 (2026년 11월 기준)</div>
+    <div class="tbl"><table>
+      <tr><th>도구 군</th><th>대표 이름 예</th><th>잘 맞는 일</th></tr>
+      <tr><td class="id">이미지 생성</td><td>ChatGPT의 이미지 기능(GPT Image 계열), Midjourney, Flux 계열, Ideogram, Seedream 계열, Gemini의 이미지 기능</td><td>표지·일러스트·분위기 시안</td></tr>
+      <tr><td class="id">이미지 편집</td><td>위 도구의 편집 기능, Midjourney 웹 편집기</td><td>일부 수정, 배경 바꾸기</td></tr>
+      <tr><td class="id">디자인 플랫폼의 AI 기능</td><td>Adobe Firefly, Canva, Figma 등</td><td>템플릿 안에서 바로 쓰기</td></tr>
+      <tr><td class="id">UI 생성</td><td>화면 시안을 코드나 목업으로 뽑는 도구</td><td>앱 화면 초안 (레슨 16)</td></tr>
+    </table></div>
+    <div class="note"><b>2026년 11월 기준 확인 결과</b> OpenAI는 2026-11-04에 이미지 기능 업데이트(Images 2.6)를 발표했고, Midjourney의 기본 버전은 V8.2(2026-07-24)로 확인됩니다(둘 다 2026-12-13 재확인). Flux 3 계열(Black Forest Labs, 2026-07), Ideogram, Seedream 계열도 새 버전이 나온 것으로 보도됩니다. 다만 순위표·가격·무료 범위는 날짜가 섞여 있어 쓰지 않았습니다. Adobe Firefly·Canva·Figma의 현재 AI 기능 목록은 이번 조사에서 확인하지 못했으니 <b>각 공식 페이지에서 직접 확인 필요</b>입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">심화 3: AI가 잘하는 것과 못하는 것</div>
+    <div class="tbl"><table>
+      <tr><th>잘하는 것</th><th>못하거나 위험한 것</th></tr>
+      <tr><td>분위기·스타일 시안 빠르게 여러 장</td><td>긴 문장, 작은 글씨, 드문 한글을 한 글자도 안 틀리게 쓰기</td></tr>
+      <tr><td>배경·일러스트·질감</td><td>손가락·소품 같은 복잡한 세부</td></tr>
+      <tr><td>아이디어 발산, 구도 비교</td><td>정확한 수치·비율이 필요한 도표</td></tr>
+      <tr><td>일부 영역 고쳐 그리기</td><td>브랜드 규정(정확한 로고 모양, 정해진 색값)</td></tr>
+    </table></div>
+    <div class="note">글자와 손가락은 오래 지적돼 온 약점입니다. 2024년 PetaPixel 기사도 "글자 렌더링이 나아졌지만 여전히 틀린다"고 했습니다. 2026년에는 크게 나아졌습니다. OpenAI가 2026년 4월 21일 낸 이미지 모델은 한글이 깨지지 않는다는 점을 내세웠다고 보도됐고(아시아경제 2026-04), Google의 이미지 모델도 한글 표현이 좋아졌다는 사용자 평가가 있습니다. 다만 독립된 측정값은 찾지 못했고, 짧은 제목은 잘 나와도 긴 문장·작은 글씨·드문 글자는 여전히 틀릴 수 있다는 안내가 많습니다. 그러니 <b>지금 쓰는 도구로 직접 시험</b>하고, 이미지 속 글자는 한 글자씩 소리 내어 읽어 확인하세요. 숫자·날짜·회사 이름처럼 틀리면 안 되는 글자는 지금도 나중에 슬라이드·편집기에서 사람이 얹는 것이 안전하고, 고치기도 쉽습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">심화 4: 디자인 4원칙으로 AI 결과 평가하기</div>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">대비(Contrast)</span></summary><div class="pbody">다른 것은 확실히 다르게. 제목과 본문 크기·굵기 차이가 분명한가, 글자가 배경에서 잘 떨어지는가를 봅니다. 애매하게 비슷하면 약해 보입니다.</div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">반복(Repetition)</span></summary><div class="pbody">같은 요소는 같은 모양으로. 카드뉴스 5장이 같은 색·서체·여백을 쓰는지 봅니다. AI가 장마다 다르게 그려 버리는 부분입니다(레슨 15).</div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">정렬(Alignment)</span></summary><div class="pbody">모든 요소는 보이지 않는 선에 맞춰 앉아야 합니다. 이미지 안의 글자·도형이 삐뚤게 놓였다면 사람이 편집기에서 다시 맞춥니다.</div></details>
+    <details class="proc"><summary><span class="pid">4</span><span class="pn">근접(Proximity)</span></summary><div class="pbody">관련된 것은 가까이, 관련 없는 것은 멀리. 제목과 부제 사이가 제목과 날짜 사이보다 멀다면 묶음이 틀어진 것입니다.</div></details>
+    <p>이 네 가지(CRAP)는 로빈 윌리엄스의 책 《The Non-Designer's Design Book》(초판은 도서관 목록 기준 1994년, 책 판권에는 1993년으로도 적힘)으로 알려진 비전문가용 원칙입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>AI(GAN) 초상화 「Edmond de Belamy」 경매</b>2018년 10월 25일 뉴욕 크리스티 경매에서 파리의 예술 모임 Obvious가 GAN으로 만든 초상화가 수수료 포함 432,500달러에 낙찰됐습니다. 추정가는 7,000~10,000달러였습니다. 이 모임은 약 15,000점의 초상화를 학습시켰다고 알려졌고, 다만 코드를 쓴 개발자 로비 배럿이 기여 몫을 두고 문제를 제기해 "누가 만들었나" 논쟁도 있었습니다(일부 매체는 가격을 432,000달러로 표기). 교훈: 값이 높아도 그림의 "누구 것인가"는 따로 따져야 하고, 이 문제는 레슨 18에서 다시 다룹니다.<small class="src">출처: Bloomberg 2018-10-25; Artnet News 2018-10; Fortune 2018-10-26; TechCrunch 2018-10-26</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">그림에 노이즈를 섞어 보는 파이썬 (확산의 앞 절반)</p>
+      <p class="pm">준비물: Python 3 (Google Colab 가능), 외부 설치 없음 · 약 10분</p>
+      <ol class="steps">
+        <li>아래 코드를 복사해 실행합니다. 8칸짜리 작은 "그림"에 노이즈를 점점 더 섞습니다.
+<pre class="code">import random, math
+random.seed(7)
+img = [0, 0, 1, 1, 1, 1, 0, 0]   # 1 = 밝은 칸, 0 = 어두운 칸
+noise = [round(random.gauss(0, 1), 2) for _ in img]
+print("원본  ", img)
+print("노이즈", noise)
+for keep in (0.9, 0.5, 0.1):
+    mixed = [round(math.sqrt(keep) * p + math.sqrt(1 - keep) * n, 2) for p, n in zip(img, noise)]
+    print(f"남긴 비율 {keep}:", mixed)</pre>
+          <span class="out">예상 결과: 원본 [0, 0, 1, 1, 1, 1, 0, 0] / 노이즈 [-0.26, 0.51, -0.23, -0.32, -0.93, -0.21, 1.11, 0.42] / 남긴 비율 0.9: [-0.08, 0.16, 0.88, 0.85, 0.65, 0.88, 0.35, 0.13] / 남긴 비율 0.5: [-0.18, 0.36, 0.54, 0.48, 0.05, 0.56, 0.78, 0.3] / 남긴 비율 0.1: [-0.25, 0.48, 0.1, 0.01, -0.57, 0.12, 1.05, 0.4] (실행 확인함)</span></li>
+        <li>세 줄을 비교하며 "원래 밝은 칸 네 개가 어디쯤인지" 눈으로 찾아봅니다. 0.9에서는 쉽고 0.1에서는 거의 불가능합니다.</li>
+        <li>이미지 생성 도구(ChatGPT, Gemini 등 쓰는 것)에 "책상 위 노트북과 커피잔, 플랫 일러스트"를 입력해 같은 문장으로 3번 생성합니다.<span class="out">관찰할 점: 세 장이 서로 다른지(노이즈 시작점이 다르기 때문), 화면 속 글자나 손이 있다면 틀린 곳이 있는지 적어 보세요.</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> keep 값을 (0.99, 0.01)로 바꾸면 거의 원본과 거의 노이즈 중 어느 쪽이 어떻게 나올지 예상해 보세요.</p>
+      <details><summary>결과 확인</summary><p>0.99면 원본 값에 거의 붙어 있고, 0.01이면 노이즈 값과 거의 같아집니다. 확산 모델은 이 반대 방향, 곧 0.01 같은 흐린 상태에서 0.99 같은 선명한 상태로 가는 길을 배웁니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>대-반-정-근 (CRAP)</b> 대비, 반복, 정렬, 근접. 영어 앞글자를 이어 읽으면 CRAP이라, "이게 CRAP이면 고치자"로 기억합니다.</p><p><b>흐림 걷기</b> 확산 모델 = 노이즈로 흐려진 유리창을 힌트(프롬프트)를 보며 조금씩 닦는 일.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (게임)</p>
+      <p>아래는 어떤 팀의 행사 포스터 시안 설명입니다(가상 예시). 4원칙 중 어긋난 곳 세 가지를 찾아 보세요.</p>
+      <pre class="code">제목 "가을 워크숍"은 본문과 같은 크기, 같은 회색
+날짜는 제목 바로 위, 장소는 화면 맨 아래 구석
+참가 신청 문구는 왼쪽 정렬, 연락처는 오른쪽에 비스듬히
+카드 3장의 제목 서체가 각각 다름</pre>
+      <details><summary>힌트 1</summary><p>"같은 크기, 같은 회색"과 "서체가 각각 다름"은 각각 어떤 원칙의 반대일까요?</p></details>
+      <details><summary>힌트 2</summary><p>날짜와 장소처럼 함께 읽을 정보가 멀리 떨어져 있습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 대비 부족: 제목과 본문이 같은 크기·색. (2) 근접 문제: 날짜와 장소를 멀리 떼어 놓음. (3) 반복 문제: 카드 제목 서체가 제각각. 덧붙여 정렬도 왼쪽/오른쪽이 섞여 어긋났습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">내 일에 지도 대입하기</p>
+      <p>이번 달에 만들어야 하는 디자인 결과물 1개를 골라, 위 분야 지도에서 어느 분야인지, AI가 잘하는 부분과 사람이 직접 해야 할 부분을 각각 한 줄로 적어 보세요.</p>
+      <details><summary>힌트 1</summary><p>글자와 정확한 수치가 들어가는 부분은 사람 몫입니다.</p></details>
+      <details><summary>힌트 2</summary><p>배경·분위기 그림은 AI 몫이 되기 쉽습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>예(가상 예시): 보고서 표지(그래픽). AI: 배경 일러스트 시안 5장. 사람: 제목·부서명 글자 입력, 로고 배치, 최종 한 장 고르기.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>확산 모델이 그림을 만드는 방식을 가장 잘 설명한 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="사진을 검색해 오려 붙이는 방식이 아닙니다. 노이즈에서 새로 만들어 냅니다.">인터넷의 사진을 검색해 오려 붙인다</button>
+        <button class="opt" type="button" data-ok>노이즈를 단계적으로 걷어 내며 그림을 만들어 낸다</button>
+        <button class="opt" type="button" data-why="정해진 도형을 규칙대로 그리는 방식이 아닙니다.">정해진 도형 규칙을 한 번에 그린다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>확산 모델은 그림에 노이즈를 섞는 과정을 거꾸로 되돌리도록 배웁니다. 기억하세요: 흐린 유리창을 조금씩 닦는 일입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>AI가 만든 포스터에서 제목 글자가 이상한 철자로 나왔습니다. 가장 알맞은 대처는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="운에 맡기는 방법입니다. 맞게 나와도 다음에 글자를 바꿀 때 또 처음부터 뽑아야 합니다.">같은 문장으로 글자가 맞을 때까지 계속 다시 생성한다</button>
+        <button class="opt" type="button" data-why="글자 오류를 그대로 쓰면 신뢰가 무너집니다.">그대로 인쇄한다</button>
+        <button class="opt" type="button" data-ok>글자 없는 그림만 받고, 제목은 편집기에서 사람이 직접 넣는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>요즘 도구는 글자를 꽤 잘 쓰지만, 틀리면 안 되는 제목·수치는 사람이 얹는 것이 안전하고 나중에 고치기도 쉽습니다. AI는 그림, 사람은 글자.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>카드뉴스 5장을 AI로 따로 뽑았더니 장마다 느낌이 달랐습니다. 4원칙 중 어긋난 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="대비는 요소 사이의 차이입니다. 여기서는 장 사이의 통일이 문제입니다.">대비</button>
+        <button class="opt" type="button" data-why="근접은 관련 요소의 거리입니다. 장 사이 통일의 문제와 다릅니다.">근접</button>
+        <button class="opt" type="button" data-ok>반복</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>같은 요소는 같은 모양으로 반복되어야 한 묶음으로 보입니다. 일관성은 레슨 15의 주제입니다. 한 줄 요약: 시리즈는 반복으로 통일합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>지도를 봤으니 이제 길을 묻는 법입니다. 같은 도구도 어떻게 주문하느냐에 따라 결과가 크게 달라집니다. 다음 레슨(<a href="#l14">레슨 14</a>)에서 이미지 프롬프트 문법을 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

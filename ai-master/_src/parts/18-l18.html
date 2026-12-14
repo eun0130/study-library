@@ -1,0 +1,151 @@
+<section class="lesson" id="l18">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 18 / 18</span></div>
+  <h2>디자인 전문가처럼 운영하기</h2>
+  <p class="hook">AI에게 600번이 넘게 프롬프트를 고쳐 가며 만든 그림이 미국 저작권청에서 등록을 거절당했고, 그 판단을 두고 지금도 법정에서 다투고 있습니다. 쟁점은 횟수가 아니라 사람이 무엇을 했느냐입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>잘 만드는 것과 <b>안전하게 쓰는 것</b>은 다른 기술입니다. 회사 포스터에 AI 이미지를 썼다가 "저작권이 없어 남이 베껴도 막기 어렵다", "약관상 상업 이용이 안 된다", "닮은 상표가 이미 있다" 같은 문제가 뒤늦게 나올 수 있습니다. 이 레슨은 저작권과 소송의 현황, 약관 읽는 법, 사내 운영 규칙, 품질 평가, 그리고 캡스톤(종합 실습)까지 정리합니다. 법과 소송은 날짜가 계속 바뀌므로 아래 표에 기준일(2026년 11월)과 확인하지 못한 부분을 적었습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>AI 디자인 운영은 <b>식품 공장의 위생 관리</b>와 같습니다. 맛있게 만드는 레시피(프롬프트)도 중요하지만, 원재료 출처 기록(어떤 도구·약관), 검수 라인(체크리스트), 문제가 생겼을 때 회수 절차(수정·철회)가 있어야 가게를 오래 열 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">사람의 기여가 있어야 저작권이 생긴다(미국 기준)</span>: 미국에서는 사람의 창작적 기여가 없는 AI 단독 결과물은 저작권 등록이 안 됩니다. 프롬프트만으로는 부족하다는 것이 저작권청의 2025년 입장입니다. 한국도 사람의 창작적 기여가 핵심이라는 안내가 있습니다(아래).</li>
+      <li><span class="term">약관(이용 조건) 확인</span>: 같은 결과물도 <b>어느 서비스, 어느 요금제</b>로 만들었는지에 따라 상업 이용 가능 여부가 달라집니다. 확인한 날짜와 약관 위치를 기록해 둡니다.</li>
+      <li><span class="term">검수와 기록</span>: 사람이 확인하는 체크리스트와 출처 기록(도구, 날짜, 프롬프트, 사람이 고친 부분)이 사고를 막고, 나중에 사람의 기여를 입증하는 자료도 됩니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 디자이너 하나 씨는 AI로 포스터 배경 100장을 뽑아 1장을 골랐고, 그 위에 직접 글자와 레이아웃을 올렸습니다. 한 달 뒤 경쟁사가 포스터를 통째로 복사했습니다.</p>
+      <p>하나 씨가 주장할 수 있는 것은 <b>(가) 직접 만든 글자와 배치 같은 사람의 부분</b>입니다. AI가 만든 배경 그림 자체는 사람의 기여가 부족하면 보호가 약할 수 있습니다. 미국 저작권청은 이런 경우 AI 부분을 빼고 사람이 만든 부분만 등록하도록 안내합니다(Zarya of the Dawn 결정 참고).</p>
+      <p>그래서 하나 씨는 작업 기록(선택 이유, 직접 고친 레이어 파일)을 남겨 둬야 했습니다. 이것이 곧 <b>사람의 기여를 남기는 운영</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2023년 2월 · Zarya of the Dawn 결정</b>미국 저작권청이 AI 이미지(Midjourney)와 사람이 쓴 글이 섞인 만화책에 대해 AI 이미지 자체는 제외하고, 사람의 글과 이미지의 선택·배열만 보호 대상으로 판단했습니다. <em>그런데</em> "프롬프트를 아주 많이 다듬은 경우"는 어디까지인지 불분명했습니다.</li>
+      <li><b>2025년 1월 29일 · 저작권청 AI 보고서 2부(저작권성)</b>프롬프트만으로는 사용자가 저자가 되기에 충분한 통제를 갖지 못한다는 결론을 냈습니다. <em>그런데</em> AI 단독 창작은 별도로 법원에서 다퉈졌습니다.</li>
+      <li><b>2025년 3월 18일 · Thaler v. Perlmutter</b>워싱턴 D.C. 연방항소법원이 AI가 스스로 만든 작품은 사람 저자가 없어 등록 거절이 맞다고 판단했습니다. <em>그런데</em> 대법원이 다시 판단할지가 남았습니다.</li>
+      <li><b>2026년 3월 2일 · 미국 대법원 상고 기각</b>대법원이 이 사건을 다루지 않기로(상고 불허) 하여 항소법원 판단이 유지됐습니다. 이는 본안 판결이 아니라 심리를 하지 않는다는 결정입니다. <em>그런데</em> 사람이 얼마나 개입해야 충분한지는 여전히 남았습니다.</li>
+      <li><b>이 책의 끝</b>글, 영상, 음악, 이미지까지 AI가 만든 결과의 책임은 결국 사람에게 돌아옵니다. 마지막으로 <a href="#glossary">용어집</a>에서 책 전체의 용어를 정리합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">저작권과 소송 현황 (기준일 2026년 11월)</div>
+    <div class="tbl"><table>
+      <tr><th>사건·문서</th><th>내용과 현황</th></tr>
+      <tr><td class="id">Zarya of the Dawn (미국 저작권청, 2023년 2월)</td><td>Kristina Kashtanova의 만화책. 처음 등록된 뒤 저작권청이 재검토해, 사람이 쓴 글과 AI 이미지의 선택·배열만 보호 대상으로 좁혔습니다. 매체마다 "취소 후 재등록"과 "범위 축소"로 표현이 다름</td></tr>
+      <tr><td class="id">저작권청 보고서 2부 (2025년 1월 29일)</td><td>AI 저작권 3부작 중 저작권성 편. 프롬프트만으로는 저자성이 부족하고, AI 결과물을 사람이 수정·배열한 부분은 보호될 수 있다고 정리</td></tr>
+      <tr><td class="id">Thaler v. Perlmutter</td><td>D.C. 연방항소법원 2025년 3월 18일 사람 저자가 필요하다고 판단. 2026년 3월 2일 대법원 상고 기각(사건번호 25-449, 무설명). 이 결정은 본안 판단이 아님</td></tr>
+      <tr><td class="id">Allen v. Perlmutter (콜로라도 연방지방법원)</td><td>Midjourney로 600번 넘는 프롬프트 수정을 거친 "Théâtre D'opéra Spatial"의 등록 거절을 다투는 사건. 2025년 8월 약식판결 신청, 2026년 1월까지 서면 공방이 이어졌고(사건번호 1:24-cv-02665), 2026-12-13 검색으로는 판결을 찾지 못함(확인 필요)</td></tr>
+      <tr><td class="id">Getty Images v Stability AI (영국 고등법원)</td><td>2025년 11월 4일 판결([2025] EWHC 2863 (Ch)). 모델이 침해 복제본을 저장하지 않는다는 이유로 2차 침해 주장은 기각, 상표는 일부(워터마크가 나온 특정 버전)만 인정. 항소심인 잉글랜드·웨일스 항소법원은 2026년 12월 10일 Getty의 항소를 전원일치로 기각했습니다([2026] EWCA Civ 1599, 모델 가중치는 사진의 침해 복제물이 아니라는 취지, 2026-12-13 확인). 대법원 상고 여부는 확인 필요</td></tr>
+      <tr><td class="id">Andersen v. Stability AI 등 (미국 캘리포니아 북부 연방지방법원)</td><td>화가들이 Stability AI, Midjourney, Runway, DeviantArt를 상대로 낸 집단소송. 2026년 8월 자료 기준 재판일은 2027년 4월 5일, 그 전 약식판결 심리는 2027년 2월 17일로 소개되나 일정이 여러 번 미뤄져 왔음(2026-12 재확인, 법원 기록으로 확인 필요)</td></tr>
+      <tr><td class="id">한국 저작권위원회 안내</td><td>2023년 12월 「생성형 AI 저작권 안내서」 발간, 2025년 6월 30일자로 「생성형 인공지능 활용 저작물의 저작권 등록 안내서」 별도 등록. 사람의 창작적 기여가 핵심. 세부 문구는 위원회 원문 확인 필요</td></tr>
+    </table></div>
+    <div class="note"><b>좁은 결론</b> 위 사건들은 대부분 "AI 단독 결과물의 저작권"과 "학습 데이터 사용의 책임" 두 질문을 다룹니다. 두 질문은 서로 다릅니다. 앞은 내가 만든 결과물을 보호받을 수 있는가, 뒤는 AI 회사가 남의 작품으로 학습한 것이 침해인가입니다. 여기에 세 번째 질문이 따로 있습니다. 내 결과물이 남의 작품과 너무 닮았을 때의 책임입니다. AI가 만들었다고 해서 면제되지 않고, 쓴 사람이 책임질 수 있습니다. 그래서 프롬프트에 작가 이름·작품 제목·캐릭터 이름을 넣어 흉내 내게 하지 않고, 공개 전에 이미지 검색으로 닮은 작품이 없는지 한 번 봅니다. 소송 결과는 나라마다 달라서 한 나라의 판결을 다른 나라에 그대로 적용하면 안 됩니다.</div>
+    <div class="note"><b>법률 자문이 아닙니다.</b> 이 표는 학습용 요약이며 소송은 진행되면서 바뀝니다. 중요한 상업 이용 전에는 해당 나라의 변호사나 변리사에게 확인하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">약관, 상표, 초상권, 사내 운영 규칙</div>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">서비스별 상업 이용 약관 확인법</span></summary><div class="pbody"><p>① 서비스의 이용약관(Terms of Service)과 요금제 안내 페이지를 찾습니다. ② "commercial use(상업 이용)", "ownership(소유)", "revenue(매출)" 단어를 검색합니다. ③ 요금제, 회사 규모, 개인 계정 여부에 따라 조건이 다른지 봅니다. ④ 확인한 날짜와 주소를 기록합니다. 예: 공식 Midjourney 요금제 안내는 연 매출이 100만 달러를 넘는 회사는 Pro나 Mega 요금제를 써야 한다고 밝힙니다(2026년 11월 기준 확인, 약관 최신 판은 직접 확인). 어도비는 Firefly 모델이 Adobe Stock 등 허가된 콘텐츠로 학습되었다고 설명하고, 일부 기업 계약에 한해 출력물에 대한 법적 보호(IP 면책)를 제공한다고 안내합니다(2024년 문서 기준, 조건·제외 항목은 계약서 확인 필요).</p></div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">상표와 초상권</span></summary><div class="pbody"><p><b>상표</b>: AI가 만든 로고 시안이 이미 등록된 상표와 닮았을 수 있습니다. 사용 전에 KIPRIS(한국 특허정보 검색서비스) 등에서 비슷한 상표를 검색하고, 등록은 변리사와 상의합니다(<a href="#l15">레슨 15</a>). <b>초상권</b>: 실존 인물의 얼굴과 닮은 이미지, 연예인 사진 편집은 사람의 동의 없이 상업적으로 쓰면 문제가 될 수 있습니다. 어떤 경우가 위법인지는 나라와 사안마다 달라 전문가 확인이 필요합니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">사내 디자인 AI 운영 규칙(템플릿)</span></summary><div class="pbody"><p>작게 시작해도 아래 네 가지는 문서로 둡니다. ① <b>허용 도구 목록</b>(약관 확인일 포함) ② <b>입력 금지</b>(미공개 제품 정보, 고객 개인정보, 타사 기밀) ③ <b>출처 기록</b>(도구, 날짜, 프롬프트, 사람이 고친 부분) ④ <b>검수 체크리스트</b>와 최종 승인자. 사용 사실을 외부에 알려야 하는 업종이나 매체 규정이 있으면 따릅니다. 한국 AI 기본법과 유럽연합 AI법의 표시 의무, 플랫폼의 AI 표시 설정은 <a href="#l10">레슨 10</a>에 정리했습니다. 광고·선거·실존 인물이 걸리면 표시만으로 끝나지 않으니 전문가 확인을 거칩니다.</p></div></details>
+    <p><b>검수 체크리스트(복사해 쓰기)</b></p>
+<pre class="code">[ ] 도구와 요금제의 상업 이용 약관을 확인했다 (확인일: ____)
+[ ] 실존 인물, 타사 로고, 유명 캐릭터와 닮지 않았다
+[ ] 글자 오류, 손가락, 이상한 물체가 없다
+[ ] 브랜드 색 대비 4.5:1 이상 확인했다 (레슨 15)
+[ ] 사람이 직접 만든 부분(글자, 배치, 보정)을 기록했다
+[ ] 프롬프트와 원본 파일을 보관했다
+[ ] 최종 승인자: ____</pre>
+    <p><b>품질 평가 루브릭(각 항목 1~5점)</b></p>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>5점의 모습</th></tr>
+      <tr><td class="id">목적 적합</td><td>보는 사람이 첫눈에 용도를 이해</td></tr>
+      <tr><td class="id">시각 4원칙</td><td>대비, 반복, 정렬, 근접이 지켜짐</td></tr>
+      <tr><td class="id">브랜드 일관</td><td>색, 서체, 톤이 가이드와 같음</td></tr>
+      <tr><td class="id">접근성</td><td>대비 4.5:1 이상, 터치 영역 충분</td></tr>
+      <tr><td class="id">권리 안전</td><td>약관, 닮음, 초상권 확인 완료</td></tr>
+    </table></div>
+    <div class="note"><b>디자이너의 역할 변화와 포트폴리오</b> AI가 시안을 빠르게 만드는 만큼 사람의 몫은 "무엇을 만들지 정하고, 고르고, 책임지는 일"로 이동합니다. 포트폴리오에는 결과물만이 아니라 <b>문제 정의, 선택 이유, AI가 한 일과 내가 고친 일, 검수 기록</b>을 함께 보여 주면 설득력이 커집니다(지어낸 시장 통계는 쓰지 않습니다).</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Zarya of the Dawn: 처음 받은 등록이 좁혀지다</b>Kristina Kashtanova가 Midjourney 이미지와 직접 쓴 글로 만든 만화책 "Zarya of the Dawn"은 미국 저작권청에 등록되었으나 2023년 2월 저작권청이 이를 재검토해, 사람의 글과 AI 이미지의 선택·배열만 보호하도록 등록 범위를 정리했습니다. 2025년 1월 보고서도 이 사례를 근거로 들었습니다. 교훈: AI 이미지를 쓴 작품은 "AI가 만든 부분"과 "사람이 만든 부분"을 구분해 두어야 합니다. 매체마다 "취소 후 재등록"과 "범위 축소"로 표현이 달라 원문 확인이 필요합니다.<small class="src">출처: U.S. Copyright Office, Copyright and Artificial Intelligence Part 2: Copyrightability, 2025-01-29 (법률사무소 요약과 보도 기준, 결정문 원문은 확인 필요)</small></div>
+    <div class="case"><b>Thaler v. Perlmutter: AI 단독 작품 등록 거절</b>Stephen Thaler는 자신의 AI 시스템 DABUS가 스스로 만들었다는 그림 "A Recent Entrance to Paradise"의 저작권 등록을 2018년 신청했으나 거절당했습니다. D.C. 연방항소법원은 2025년 3월 18일 저작권법이 최초에는 사람이 저자일 것을 요구한다며 거절이 맞다고 판단했고, 미국 대법원은 2026년 3월 2일 상고를 기각했습니다. 교훈: AI 단독 결과물은 미국에서 등록이 어렵고, 이 결정이 사람이 AI를 도구로 쓴 경우를 막는 것은 아닙니다.<small class="src">출처: U.S. Court of Appeals for the D.C. Circuit, 2025-03-18; U.S. Supreme Court docket No. 25-449, 2026-03-02</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">약관 읽고 한 장짜리 운영 규칙 만들기</p>
+      <p class="pm">준비물: 브라우저, 내가 쓰는 이미지 AI 서비스 하나, 메모장 · 약 20분 (코드 없음, 결과는 서비스마다 다름)</p>
+      <ol class="steps">
+        <li>내가 쓰는 이미지 AI 서비스의 이용약관 또는 요금제 안내를 엽니다. "commercial", "ownership", "revenue" 등을 찾습니다.<span class="out">관찰할 점: 개인 요금제와 회사용 조건이 다른지, 매출 기준이 있는지</span></li>
+        <li>찾은 내용을 3줄로 적습니다: 상업 이용 가능 여부 / 조건 / 확인한 날짜와 주소.</li>
+        <li>위의 검수 체크리스트를 복사해 내 작업에 맞게 한두 줄 고칩니다.</li>
+        <li>최근에 만든 AI 이미지 1장을 골라 체크리스트와 5항목 루브릭으로 점수를 매깁니다.<span class="out">관찰할 점: 어느 항목이 가장 낮은지(대개 권리 안전이나 접근성이 빠집니다)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 같은 이미지를 "회사 공식 홍보물"이라고 가정하고 다시 평가하면 점수가 어떻게 달라질까요?</p>
+      <p class="try"><b>바꿔 보기</b> 서비스를 하나 더 골라 약관 3줄 요약을 비교해 보세요.</p>
+      <details><summary>결과 확인</summary><p>약관은 서비스, 요금제, 시점에 따라 다르며 비교해 보면 "확인 날짜 기록"이 왜 필요한지 알게 됩니다. 이 실습은 외부 서비스 약관을 읽는 일이라 코드 실행 확인 대상이 아닙니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>사람, 약관, 기록</b> 저작권은 사람의 기여가, 상업 이용은 약관이, 증명은 기록이 만듭니다.</p><p><b>프롬프트 횟수가 아니라 사람의 손</b> 저작권청은 프롬프트만으로는 저자성이 부족하다고 봅니다.</p><p><b>결과물 권리와 학습 책임은 다른 질문</b> 내 결과물을 보호받는 문제와 AI 회사의 학습 문제를 헷갈리지 마세요.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1 (캡스톤)</div>
+    <div class="mission">
+      <p class="mt">한 브랜드 만들고 사람이 검수하기</p>
+      <p>가상의 브랜드("동네 로스터리 카페", 가상 예시) 하나를 정해 아래 네 가지를 AI로 만들고, 마지막에 사람이 검수 기록을 남기세요. ① 로고 시안 3개(<a href="#l15">레슨 15</a> 방식) ② 색 체계(대비 4.5:1 확인, <a href="#l16">레슨 16</a> 코드) ③ 포스터 1장(<a href="#l14">레슨 14</a> 템플릿, 필요하면 <a href="#l17">레슨 17</a>의 편집) ④ 앱 첫 화면(<a href="#l16">레슨 16</a>). 마지막에 검수 체크리스트와 루브릭을 채워 한 장으로 제출합니다.</p>
+      <details><summary>힌트 1</summary><p>로고는 AI 시안을 고른 뒤 사람이 벡터로 다듬는 계획과 상표 검색 계획까지 적습니다.</p></details>
+      <details><summary>힌트 2</summary><p>사람이 직접 한 일(선택 이유, 고친 부분)을 표로 남기면 기여 기록이 됩니다.</p></details>
+      <details class="ans"><summary>모범 답안(구조 예시)</summary><p>① 시안 3개 중 1개 선택 이유 2줄, 벡터 수정 계획, 상표 검색 계획 ② 토큰 4색과 대비 계산 결과(미달 색은 교체) ③ 포스터: 사용 도구, 약관 확인일, 글자는 직접 입력 ④ 앱 첫 화면: 토큰 변수 사용, 터치 영역 44px 이상 ⑤ 체크리스트 7항목 체크와 루브릭 점수 ⑥ 사람이 한 일과 AI가 한 일 비교표</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2 (틀린 곳 찾기)</div>
+    <div class="mission">
+      <p class="mt">사내 공지에서 틀린 문장은?</p>
+      <p>(가) "AI로 만든 이미지는 어느 서비스든 상업 이용이 자유로우니 약관은 볼 필요 없다." (나) "AI 결과물의 저작권 문제는 한 나라의 판결이 전 세계에 똑같이 적용된다." (다) "작업마다 도구, 날짜, 프롬프트, 사람이 고친 부분을 기록한다." 틀린 문장과 이유를 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>이 레슨의 핵심 개념 3개를 하나씩 대조해 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>(다)는 이 레슨이 권하는 행동입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가)와 (나)가 틀렸습니다. (가) 약관은 서비스와 요금제마다 다르므로 확인하고 확인일을 기록해야 합니다. (나) 저작권과 소송 결과는 나라마다 다릅니다. (다)는 올바른 운영 규칙입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>미국 저작권청이 2025년 1월 보고서에서 밝힌 입장에 가장 가까운 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>프롬프트만으로는 부족하고, 사람이 고치거나 배열한 부분은 보호될 수 있다</button>
+        <button class="opt" type="button" data-why="프롬프트만으로는 저자성이 충분하지 않다는 것이 보고서의 결론입니다.">프롬프트만 길게 쓰면 누구나 저자가 된다</button>
+        <button class="opt" type="button" data-why="사람이 수정·배열한 부분은 보호될 수 있다고 보았으므로 전면 금지가 아닙니다.">AI를 쓴 작품은 어떤 경우에도 등록할 수 없다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 한 줄 기억: 횟수가 아니라 사람의 손.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>Thaler v. Perlmutter에 대한 설명으로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="대법원은 본안을 판단하지 않고 상고를 받지 않았습니다.">대법원이 AI도 저자가 될 수 있다고 판결했다</button>
+        <button class="opt" type="button" data-ok>AI가 단독으로 만든 작품은 사람 저자가 없어 등록이 안 된다는 항소법원 판단이 유지됐다</button>
+        <button class="opt" type="button" data-why="이 사건은 AI를 도구로 쓴 사람의 작품이 아니라 AI 단독 창작을 주장한 사건입니다.">AI를 도구로 쓴 모든 작품이 보호받지 못한다고 정했다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 한 줄 기억: 단독은 안 되지만 도구는 다른 문제.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>회사가 처음 쓰는 이미지 AI 서비스로 만든 광고 이미지를 내보내기 전, 가장 먼저 할 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="요금제와 회사 규모에 따라 조건이 다르므로 검수 없이 올리면 위험합니다.">디자인이 좋으면 바로 게시한다</button>
+        <button class="opt" type="button" data-why="소송 결과는 나라와 시점에 따라 달라 하나만 보고 판단할 수 없고, 약관 확인이 먼저입니다.">미국 소송 결과만 확인하고 약관은 생략한다</button>
+        <button class="opt" type="button" data-ok>서비스 약관의 상업 이용 조건과 확인일을 기록하고 체크리스트로 검수한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 한 줄 기억: 약관은 날짜와 함께 남긴다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>18개 레슨이 모두 끝났습니다. 책 전체에서 만난 용어를 한 장으로 되짚어 보고 싶다면 <a href="#glossary">용어집</a>으로 가세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

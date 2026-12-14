@@ -1,0 +1,182 @@
+<section class="lesson" id="l9">
+<div class="lhead"><span class="lv lv5">L5 고급</span><span class="lnum">레슨 9 / 12</span></div>
+<h2>LLM 학습 1: 데이터 준비</h2>
+<p class="hook">LLM 학습의 대부분은 학습 버튼을 누르기 전에 끝납니다. 버그 수정으로 표시된 이슈 3개 중 1개 꼴로 틀렸다면 어떻게 될까요?</p>
+<div class="blk"><div class="lab">왜 필요할까?</div>
+<div class="why-box"><p>LLM 학습에서 시간과 돈이 가장 많이 드는 곳은 학습 버튼이 아니라 <b>데이터 준비</b>입니다. 모델은 준 데이터를 그대로 닮습니다. 라벨이 틀린 예제를 주면 틀린 습관을, 이메일과 토큰이 섞인 예제를 주면 비밀을 내뱉는 습관을 배울 수 있습니다. 결함 예측의 LLM 학습도 <a href="llm.html">llm.html</a> 의 파인튜닝 레슨에서 본 것처럼 <b>좋은 지시-응답 예제 모음</b>에서 출발합니다.</p></div>
+</div>
+<div class="blk"><div class="lab">비유</div>
+<div class="analogy"><p>요리 전의 재료 손질입니다. 흙 묻은 채소(개인정보 섞인 로그), 똑같은 재료를 두 번 담은 바구니(중복), 이름표가 바뀐 통(틀린 라벨)을 그대로 냄비에 넣으면 맛은 요리사 실력이 아니라 재료 상태가 정합니다. 그리고 손님에게 낼 접시(시험 데이터)에 쓸 재료를 연습 냄비에 미리 넣으면 안 됩니다.</p></div>
+</div>
+<div class="blk"><div class="lab">핵심 개념 3가지</div>
+<ol class="key">
+<li><span class="term">지시-응답 형식</span>은 한 줄에 JSON 하나인 JSONL 로 만듭니다. 흔한 예로 Stanford Alpaca 데이터셋은 <code>instruction</code>(할 일), <code>input</code>(자료), <code>output</code>(정답) 세 칸을 썼습니다. 학습 도구마다 칸 이름이 다를 수 있으니 쓸 도구 문서를 확인하세요.</li>
+<li><span class="term">토큰(token)</span>은 모델이 글자를 잘라 읽는 단위입니다. 비용, 속도, 최대 길이 모두 토큰 수로 계산합니다. 같은 문장도 모델의 토크나이저에 따라 토큰 수가 다릅니다.</li>
+<li><span class="term">분리와 정제</span>: 학습/검증/시험을 겹치지 않게 나누고, 정제(중복 제거, 라벨 검수, 개인정보·비밀 제거)는 <b>분리 전에</b> 해서 같은 예제가 양쪽에 걸치지 않게 합니다.</li></ol>
+</div>
+<div class="blk"><div class="lab">쉬운 예시</div>
+<div class="ex"><p><b>가상 예시</b> 커밋 메시지 4개가 있습니다. (1) "Fix crash on timeout in parser" (2) "fix crash on timeout in parser" (3) "Add tests for cache" (4) "Fix crash on timeout in parser (token=abc123)".</p>
+<p>(1)(2)(4)는 대소문자와 비밀 토큰만 다른 <b>같은 예제</b>입니다. 정제하면 토큰은 가리고 하나만 남아 예제는 2개가 됩니다. 이걸 그냥 학습/시험에 흩뿌리면 (1)로 배우고 (2)로 시험을 보는 꼴이 되어 점수가 후하게 나옵니다.</p>
+<p>이것이 곧 <b>중복 제거와 누수 방지</b>가 데이터 준비의 핵심인 이유입니다.</p></div>
+</div>
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+<ol class="chain"><li><b>2013 · Herzig, Just, Zeller, 라벨이 틀린다</b>버그 추적 시스템의 "버그" 표시를 그대로 정답으로 쓰는 연구가 많았습니다. 5개 오픈소스 프로젝트의 이슈 7,000건 넘게를 사람이 직접 확인했더니 버그 리포트의 33.8%가 잘못 분류되어 있었습니다(ICSE 2013). <em>그런데</em> 글자를 모델에 넣으려면 먼저 숫자로 쪼개야 했습니다.</li><li><b>2016 · Sennrich 등, 하위 단어(BPE)</b>희귀한 단어를 더 작은 조각 단위로 쪼개 표현하는 방법을 번역 모델에 적용했습니다(ACL 2016). 오늘날 LLM 의 토크나이저가 이 계열의 아이디어를 씁니다(각 모델의 정확한 방식은 모델 문서 확인). <em>그런데</em> 쪼개 읽는 만큼 코드 저장소 데이터 속의 비밀도 그대로 읽힙니다.</li><li><b>2019 · Meli 등, GitHub 비밀 유출</b>공개 저장소에 올라간 API 키 등 비밀이 10만 개가 넘는 저장소에 영향을 준다는 대규모 연구(NDSS 2019). 나중 커밋에서 지워도 git 이력에서 복구된다고도 지적했습니다. <em>그런데</em> 그런 데이터가 학습에 들어가면 모델이 외울 수 있습니다.</li><li><b>2021 · Carlini 등, 학습 데이터 추출</b>GPT-2 에서 이름, 전화번호, 이메일 같은 학습 데이터를 그대로 뽑아냈습니다(USENIX Security 2021). <em>그런데</em> 중복이 많은 데이터일수록 더 잘 외운다는 의심이 이어졌습니다.</li><li><b>2022 · Lee 등, 중복 제거</b>학습 데이터에서 중복을 지우면 외운 문장을 그대로 내놓는 비율이 약 10분의 1로 줄고 정확도는 떨어지지 않는다고 보였습니다(ACL 2022). <em>그런데</em> 이제 이 깨끗한 데이터로 작은 모델을 싸게 학습시킬 방법이 필요합니다. 다음 레슨 LoRA·QLoRA 로 이어집니다.</li></ol>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 데이터 준비 단계표</div>
+<div class="tbl"><table>
+<tr><th>단계</th><th>하는 일</th><th>놓치면</th></tr>
+<tr><td class="id">1 수집</td><td>커밋, 이슈, 리뷰 코멘트와 메타데이터</td><td>출처·라이선스 불명</td></tr>
+<tr><td class="id">2 비식별</td><td>이메일·키·내부 URL 가리기</td><td>모델이 비밀을 외움</td></tr>
+<tr><td class="id">3 중복 제거</td><td>정규화 후 해시, 유사 중복 검사</td><td>시험 점수 부풀림</td></tr>
+<tr><td class="id">4 라벨 검수</td><td>표본을 사람이 확인, 충돌 찾기</td><td>틀린 정답을 학습</td></tr>
+<tr><td class="id">5 형식화</td><td>지시-응답 JSONL, 칸 이름 통일</td><td>학습 도구 오류</td></tr>
+<tr><td class="id">6 분리</td><td>학습/검증/시험, 시간·저장소 단위로</td><td>누수</td></tr>
+</table></div>
+<div class="note"><b>헷갈리기 쉬운 점</b> 이 실습의 개인정보 정규식은 아주 단순한 예시입니다. 실제 서비스에서는 전용 비밀 탐지 도구와 사람의 확인을 함께 쓰고, 정규식만 믿지 마세요. 아울러 학습/검증/시험을 <b>무작위</b>로 나누면 같은 사건을 다룬 비슷한 커밋이 양쪽에 걸칠 수 있으므로 시간순이나 저장소 단위 분리도 고려하세요.</div>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 토큰 수 세기</div>
+<p>이 레슨 실습의 토큰 수는 단어와 기호를 센 <b>어림값</b>입니다. 실제 값은 학습할 모델의 토크나이저로 세야 합니다.</p>
+<pre class="code"># 실행 확인 못 함(transformers 설치와 모델 내려받기 필요, 선택)
+from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B")   # 쓸 모델의 토크나이저를 쓴다
+ids = tok("Fix null pointer in parser when timeout")["input_ids"]
+print(len(ids))                                            # 이 모델 기준 토큰 수</pre>
+<ul class="plain"><li>토큰 수는 <b>최대 길이 설정, 학습 시간, 비용</b>을 정합니다. 가장 긴 예제 기준으로 상한을 잡고 넘는 예제는 줄입니다.</li><li>한국어와 영어는 같은 뜻이어도 토큰 수가 다를 수 있으니 직접 세어 보세요.</li></ul>
+</div>
+<div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>"버그" 라벨 3개 중 1개 꼴로 틀렸다</b>Herzig, Just, Zeller 는 5개 오픈소스 프로젝트에서 이슈 리포트 7,000건 넘게를 직접 분류했습니다. 그 결과 버그 리포트의 33.8%가 잘못 분류된(기능 요청, 문서 수정, 리팩터링 등) 것이었고, 이 오류가 결함 예측 모델에 편향을 준다고 보고했습니다. 교훈: 라벨은 정답이 아니라 "사람이 남긴 기록"이므로 표본 검수가 필요합니다.<small class="src">출처: Herzig, Just, Zeller, It's not a bug, it's a feature: how misclassification impacts bug prediction, ICSE 2013</small></div><div class="case"><b>학습 데이터에서 개인정보가 나왔다</b>Carlini 등은 GPT-2 에 질의만 해서 학습 데이터 문장을 되살렸습니다. 1,800개 후보 중 600개 넘는 것이 학습 데이터와 글자 그대로 일치했고, 그중에는 이름, 전화번호, 이메일 주소 같은 개인정보와 코드가 포함되어 있었습니다. 또 큰 모델일수록 더 취약했습니다. 교훈: 학습 전에 지우는 것이 가장 확실한 방어입니다.<small class="src">출처: Carlini 등, Extracting Training Data from Large Language Models, USENIX Security 2021</small></div>
+</div>
+<div class="blk"><div class="lab">따라 하는 실습</div>
+<div class="practice"><p class="pt">가상 커밋 메시지로 정제부터 JSONL 분리까지 해 보기</p><p class="pm">준비물: Python 3 (표준 라이브러리만) · 약 15분</p><ol class="steps"><li>아래 코드를 <code>prep.py</code> 로 저장합니다. 커밋 메시지는 템플릿과 고정 시드로 만든 <b>가상 예시 데이터</b>이고, 일부러 개인정보·비밀·중복·라벨 오류를 섞어 둡니다.<pre class="code">import json, re, random, hashlib
+from collections import Counter
+
+random.seed(0)
+# 1) 가상 커밋 메시지 만들기 (템플릿 + 고정 시드). 라벨 1 = 버그 수정 커밋
+BUG = ["Fix null pointer in {m} when {c}", "Fix crash on {c} in {m}", "Resolve off-by-one error in {m}",
+       "Fix race condition in {m} under {c}", "Handle empty input in {m} (fixes #{n})"]
+FEAT = ["Add {m} support for {c}", "Refactor {m} to simplify {c}", "Update docs for {m}",
+        "Bump version of {m}", "Add unit tests for {m}"]
+MODS = ["parser", "login", "cache", "scheduler", "exporter"]
+CASES = ["empty list", "timeout", "large file", "retry", "missing config"]
+rows = []
+for i in range(60):
+    is_bug = random.random() &lt; 0.4
+    t = random.choice(BUG if is_bug else FEAT)
+    msg = t.format(m=random.choice(MODS), c=random.choice(CASES), n=random.randint(100, 999))
+    if i % 10 == 0:                      # 오염: 개인정보와 비밀을 일부러 섞는다
+        msg += f" (reported by dev{i}@example.com, token=sk-test-{i:04d}abcd)"
+    rows.append({"msg": msg, "label": int(is_bug)})
+rows += rows[:6]                         # 오염: 완전 중복 6개
+rows[3]["label"] = 1 - rows[3]["label"]  # 오염: 라벨 오류 1개
+print("원본", len(rows), "건")
+
+# 2) 정제: 개인정보·비밀 마스킹 -&gt; 정규화 -&gt; 중복 제거
+def scrub(s):
+    s = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "&lt;EMAIL&gt;", s)
+    s = re.sub(r"\b(?:sk|ghp|AKIA)[-_A-Za-z0-9]{8,}\b", "&lt;SECRET&gt;", s)
+    return re.sub(r"(token|password)=[^\s)]+", r"\1=&lt;SECRET&gt;", s)
+
+seen, clean = set(), []
+for r in rows:
+    m = scrub(r["msg"])
+    key = hashlib.md5(re.sub(r"\W+", " ", m.lower()).strip().encode()).hexdigest()
+    if key in seen:
+        continue
+    seen.add(key); clean.append({"msg": m, "label": r["label"]})
+print("중복 제거 후", len(clean), "건")
+print("마스킹 예:", [c["msg"] for c in clean if "&lt;EMAIL&gt;" in c["msg"]][0])
+
+# 3) 라벨 검수: 같은 문장 템플릿이 서로 다른 라벨을 가지면 의심
+def shape(s):
+    return re.sub(r"#\d+", "#N", re.sub(r"\b(" + "|".join(MODS + CASES) + r")\b", "X", s))
+bylabel = {}
+for c in clean:
+    bylabel.setdefault(shape(c["msg"].split(" (")[0]), set()).add(c["label"])
+print("라벨이 엇갈리는 유형:", [k for k, v in bylabel.items() if len(v) &gt; 1])
+
+# 4) 지시-응답 JSONL
+inst = "다음 커밋 메시지가 버그 수정 커밋인지 판단하세요. 'bug' 또는 'other' 로만 답하세요."
+recs = [{"instruction": inst, "input": c["msg"], "output": "bug" if c["label"] else "other"} for c in clean]
+random.Random(1).shuffle(recs)
+n = len(recs); a, b = int(n * 0.7), int(n * 0.85)
+split = {"train": recs[:a], "valid": recs[a:b], "test": recs[b:]}
+for k, v in split.items():
+    print(k, len(v), dict(Counter(r["output"] for r in v)))
+print(json.dumps(split["train"][0], ensure_ascii=False))
+jsonl = "\n".join(json.dumps(r, ensure_ascii=False) for r in split["train"])
+print("train.jsonl 줄 수", len(jsonl.splitlines()))
+
+# 5) 토큰 수 어림: 실제 토크나이저 없이 단어+기호 수와 글자수/4 로 근사
+def approx_tokens(s):
+    return len(re.findall(r"\w+|[^\w\s]", s))
+toks = [approx_tokens(r["instruction"] + r["input"] + r["output"]) for r in split["train"]]
+print("예제당 근사 토큰 평균", round(sum(toks) / len(toks), 1), "최대", max(toks))
+print("학습 전체 근사 토큰", sum(toks))
+
+# 6) 누수 점검: 시험 입력이 학습 입력과 겹치는지
+tr = {r["input"] for r in split["train"]}
+print("시험 중 학습과 같은 문장", sum(r["input"] in tr for r in split["test"]), "건")</pre></li><li><code>python prep.py</code> 로 실행합니다.<span class="out">예상 결과 (Python 3.14 기준. 표준 라이브러리만 쓰고 시드를 고정해 대체로 같은 값이 나옵니다)</span><pre class="code">원본 66 건
+중복 제거 후 46 건
+마스킹 예: Bump version of parser (reported by &lt;EMAIL&gt;, token=&lt;SECRET&gt;)
+라벨이 엇갈리는 유형: ['Fix null pointer in X when X']
+train 32 {'other': 19, 'bug': 13}
+valid 7 {'bug': 1, 'other': 6}
+test 7 {'other': 5, 'bug': 2}
+{"instruction": "다음 커밋 메시지가 버그 수정 커밋인지 판단하세요. 'bug' 또는 'other' 로만 답하세요.", "input": "Refactor exporter to simplify timeout", "output": "other"}
+train.jsonl 줄 수 32
+예제당 근사 토큰 평균 27.1 최대 42
+학습 전체 근사 토큰 868
+시험 중 학습과 같은 문장 0 건</pre></li><li>숫자를 읽습니다. 원본 66건 중 정제 후 46건이 남았습니다. 6건은 일부러 넣은 완전 중복이고 나머지는 템플릿 조합이 우연히 겹친 것(가상 데이터라 조합 수가 적음)입니다. 이메일·비밀은 <code>&lt;EMAIL&gt;</code>, <code>&lt;SECRET&gt;</code> 로 바뀌었습니다.</li><li>라벨 검수 줄을 읽습니다. 같은 유형인데 라벨이 엇갈리는 것이 "Fix null pointer in X when X" 로 잡혔습니다. 일부러 뒤집어 둔 오류를 찾아낸 것이고, 실제 작업에서는 이런 후보를 사람이 확인합니다.</li><li>분리와 토큰 줄을 읽습니다. 32/7/7 건으로 나뉘고 클래스 비율이 학습/검증/시험에서 조금씩 다릅니다(데이터가 작아서). 토큰 수는 어림값이고 마지막 줄에서 시험 입력이 학습과 겹치는 것이 0건임을 확인합니다.</li></ol><p class="try"><b>바꿔 보기</b> <code>rows += rows[:6]</code> 를 <code>rows[:20]</code> 로 바꿔 중복을 늘리면 정제 후 건수가 어떻게 변하는지 보세요.</p><p class="try"><b>바꿔 보기</b> 중복 제거를 <b>분리 뒤</b>로 옮기면 마지막 누수 점검이 0이 아닐 수 있는지 시도해 보세요.</p><details><summary>결과 확인</summary><p>작은 데이터에서도 정제 순서가 중요합니다. 비밀 마스킹을 먼저 해야 "토큰값만 다른 같은 문장"이 중복으로 잡히고, 중복 제거는 분리 전에 해야 시험 데이터가 학습과 겹치지 않습니다. 분리 비율 70/15/15 는 정해진 규칙이 아니라 흔한 선택입니다. 데이터가 많아지면 검증·시험 비율을 줄여도 됩니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">외우는 법</div>
+<div class="memo"><p><b>지-중-라-분: 지우고, 중복 빼고, 라벨 보고, 나눈다</b> 비밀 지우기, 중복 제거, 라벨 검수, 분리 순서입니다(4단계 압축 구호).</p><p><b>분리는 마지막, 정제는 먼저</b> 같은 예제가 양쪽에 걸치지 않게 합니다.</p><p><b>라벨은 기록이지 진실이 아니다</b> 표본을 직접 눈으로 확인하세요.</p></div>
+</div>
+<div class="blk"><div class="lab">미션 1</div>
+<div class="mission"><p class="mt">범인 찾기 게임: JSONL 5줄 중 문제 있는 줄</p><pre class="code">(1) {"input":"Fix crash on login (reported by kim@corp.com)","output":"bug"}
+(2) {"input":"Add tests for cache","output":"other"}
+(3) {"input":"Fix crash on login","output":"bug"}
+(4) {"input":"Bump version of parser","output":"bug"}
+(5) {"input":"Deploy key AKIAABCDEFGH1234","output":"other"}</pre><p>각 줄의 문제를 찾아보세요. 정상인 줄도 있습니다.</p><details><summary>힌트 1</summary><p>이메일과 키 모양을 찾아보세요. 그리고 같은 문장이 두 번 나오나요?</p></details><details><summary>힌트 2</summary><p>버전 올리기(Bump version) 커밋은 보통 버그 수정일까요?</p></details><details class="ans"><summary>모범 답안</summary><p>(1) 개인정보(이메일)가 있고, 이메일을 가리면 (3)과 같은 문장이 되어 중복입니다. (4) 라벨 오류 의심(버전 올리기를 bug 로 표시). (5) 비밀(키)이 들어 있으므로 마스킹하거나 제외해야 합니다. (2)는 정상입니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">미션 2</div>
+<div class="mission"><p class="mt">설계 미션: 분리 방식 정하기</p><p>같은 버그 수정이 여러 브랜치에 체리픽(cherry-pick, 커밋을 다른 브랜치에 복사)되어 메시지가 거의 같은 커밋이 여러 개입니다. 커밋을 무작위로 섞어 학습/시험으로 나누면 어떤 문제가 생기고 어떻게 나누면 좋을까요?</p><details><summary>힌트 1</summary><p>거의 같은 커밋이 양쪽에 들어가면 시험이 어떻게 될까요?</p></details><details><summary>힌트 2</summary><p>시간순이나 묶음 단위로 나누는 방법이 있습니다.</p></details><details class="ans"><summary>모범 답안</summary><p>거의 같은 커밋이 학습과 시험에 걸쳐 시험이 쉬워져 점수가 부풀려집니다. 같은 수정 묶음(체리픽 그룹, 같은 이슈 번호, 같은 저장소)은 통째로 한쪽에 두고, 가능하면 시간순으로 과거는 학습, 최근은 시험으로 나눕니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>JSONL 형식의 특징은?</p>
+<div class="opts">
+<button class="opt" type="button" data-ok>한 줄에 JSON 객체 하나씩</button>
+<button class="opt" type="button" data-why="전체가 하나의 배열인 것은 일반 JSON 입니다. JSONL 은 줄 단위입니다.">파일 전체가 하나의 큰 배열</button>
+<button class="opt" type="button" data-why="압축 여부와 관계없이 줄 단위 JSON 이면 JSONL 입니다.">반드시 압축 파일</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 줄 단위라 한 줄씩 읽고 이어 붙이기 쉽고 큰 파일도 스트리밍으로 다룹니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>정제 순서로 가장 알맞은 것은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="분리 후에 지우면 같은 예제가 학습과 시험에 이미 걸쳐 있을 수 있습니다.">분리 후에 각 묶음에서 중복 제거</button>
+<button class="opt" type="button" data-ok>비밀 마스킹, 중복 제거, 분리</button>
+<button class="opt" type="button" data-why="마스킹보다 분리를 먼저 하면 가리기 전 정보가 흩어지고 중복 검출도 어려워집니다.">분리, 라벨 검수, 비밀 마스킹</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 가리고 나면 토큰만 다른 중복이 드러나고, 분리는 맨 마지막에 해야 누수가 없습니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q3 응용</small>토큰 수를 어림값으로 센 이유와 실제 학습 때 해야 할 일은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="어림값은 모델의 토크나이저 결과와 다를 수 있어 그대로 쓰면 오차가 납니다.">어림값이 정확하니 그대로 쓴다</button>
+<button class="opt" type="button" data-why="토큰 수는 길이 제한, 비용, 학습 시간을 정하는 핵심 숫자입니다.">토큰 수는 중요하지 않다</button>
+<button class="opt" type="button" data-ok>쓸 모델의 토크나이저로 다시 세어 최대 길이를 정한다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 모델마다 토크나이저가 다르므로 최종 설정 전에 실제 토크나이저로 확인합니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q4 함정</small>비밀 키가 들어 있던 커밋을 저장소에서 지웠으니 학습 데이터로 써도 안전하다는 말은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="git 이력에는 남아 있어서 지운 뒤에도 복구될 수 있습니다.">맞다. 지웠으면 흔적이 없다</button>
+<button class="opt" type="button" data-ok>틀리다. 이력에서 복구될 수 있으니 학습 전에 직접 찾아 가리거나 제외하고, 키는 폐기해야 한다</button>
+<button class="opt" type="button" data-why="키가 짧아도 길이와 무관하게 유효한 비밀이면 위험합니다.">키 모양이 짧으면 괜찮다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. Meli 등의 연구도 나중에 지워도 이력에서 되찾을 수 있다고 지적했습니다. 유출된 키는 폐기하는 것이 기본입니다.</p></div></div>
+</div>
+<div class="blk"><div class="lab">자격증 연결</div>
+<div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">AWS ML Engineer Associate</span><span class="chip">Google Professional ML Engineer</span><span class="chip">정보처리기사</span></div><p>데이터 전처리, 라벨 품질, 개인정보 비식별, 데이터 분할과 누수는 데이터·ML 자격의 범위 안내에서 확인할 만한 주제입니다. 정보처리기사에서는 개인정보 보호와 보안 관련 내용이 관련될 수 있습니다. 최신 출제 범위는 공식 안내로 확인하세요.</p>
+</div>
+<div class="blk"><div class="lab">더 공부할 것</div>
+<ul class="more"><li><b>비밀 탐지 도구</b> 저장소와 이력에서 키를 찾는 전용 스캐너. 이 책에서는 정규식 예시만 다뤘습니다.</li><li><b>유사 중복 검사</b> MinHash 같은 근사 방법. 이 레슨에서는 정규화 후 해시 비교만 했습니다.</li><li><b>파인튜닝 개념 복습</b> <a href="llm.html">llm.html</a> 의 파인튜닝 레슨과 <a href="python.html">python.html</a> 의 파일 다루기</li></ul>
+</div>
+<div class="blk"><div class="link"><b>연결 고리</b><span>데이터가 깨끗해졌습니다. 이제 이 데이터로 작은 LLM 을 싸게 학습시키는 방법, LoRA 와 QLoRA 를 다음 레슨에서 직접 해 봅니다.</span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

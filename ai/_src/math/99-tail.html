@@ -1,0 +1,115 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>모델은 함수입니다. y = wx + b 에서 w 는 기울기(가중치), b 는 절편(편향)입니다. 층을 쌓는 일은 합성함수이고, 비선형 활성함수가 있어야 복잡한 모양을 나타낼 수 있습니다.</li>
+    <li>데이터 표는 행렬입니다. 행은 샘플, 열은 특성입니다. shape (m, n) 은 (행, 열) 순서이고, 전치하면 (n, m) 이 됩니다.</li>
+    <li>내적은 a·b = Σaᵢbᵢ 이고, 코사인 유사도는 a·b / (‖a‖‖b‖) 입니다. 행렬곱은 (m,n)@(n,p) = (m,p) 이고 교환법칙이 성립하지 않습니다.</li>
+    <li>det = 0 이면 역행렬이 없고 랭크가 최댓값보다 작습니다. 2×2 역행렬은 (1/det)[[d,-b],[-c,a]] 입니다.</li>
+    <li>미분은 순간 변화율입니다. 편미분을 모은 것이 그래디언트(가장 가파르게 증가하는 방향)입니다. 연쇄법칙은 겉 미분 × 속 미분이며 역전파의 바탕입니다.</li>
+    <li>시그모이드 미분 σ(1-σ) 의 최댓값은 0.25 라서 깊이 쌓으면 기울기 소실이 생깁니다. ReLU 미분은 0 또는 1 입니다.</li>
+    <li>경사하강법의 갱신식은 w ← w - η∇L 입니다. 학습률이 너무 작으면 느리고 너무 크면 진동하거나 발산합니다. 에폭은 데이터 한 바퀴, 이터레이션은 갱신 한 번입니다.</li>
+    <li>베이즈 정리는 P(A|B) = P(B|A)P(A)/P(B) 입니다. P(A|B) 와 P(B|A) 는 서로 다릅니다. 기저율이 낮으면 양성예측도가 낮습니다.</li>
+    <li>표본분산은 n-1 로 나눕니다. p값은 H₀ 가 참일 확률이 아닙니다. 1종 오류는 α(위양성), 2종 오류는 β(위음성), 검정력은 1-β 입니다.</li>
+    <li>고유값과 고유벡터는 Av = λv 를 만족합니다. 고윳값의 합은 trace, 곱은 det 입니다. PCA 는 중심화 → 공분산 → 고유분해 → 투영 순서이며 설명분산비율은 λᵢ/Σλ 입니다.</li>
+    <li>엔트로피는 H = -Σp log p 이고, 교차 엔트로피는 H + KL 입니다. KL 은 0 이상이며 비대칭입니다. 균등한 n가지의 엔트로피는 log₂n 입니다.</li>
+    <li>손실과 가정은 짝이 있습니다. MSE ↔ 가우시안 잡음의 MLE, 이진 교차 엔트로피 ↔ 베르누이 MLE, L2 규제 ↔ 가우시안 사전분포의 MAP 입니다.</li>
+    <li>볼록함수에서는 지역 최솟값이 곧 전역 최솟값입니다. 라그랑주 승수와 KKT 는 제약이 있는 최적화에 쓰이며 SVM 의 서포트 벡터와 이어집니다.</li>
+    <li>Adam 은 모멘텀 + RMSProp 입니다. softmax 는 최댓값을 빼서 오버플로를 막습니다. 딥러닝은 역방향 자동미분을 씁니다.</li>
+  </ul>
+
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>공식</th><th>의미</th></tr>
+    <tr><td>σ(x) = 1/(1+e⁻ˣ)</td><td>출력 0~1, σ(0)=0.5</td></tr>
+    <tr><td>‖x‖₂ = √Σx², ‖x‖₁ = Σ|x|</td><td>L2 직선거리, L1 절댓값 합</td></tr>
+    <tr><td>cos θ = a·b/(‖a‖‖b‖)</td><td>방향 유사도 -1~1</td></tr>
+    <tr><td>E[X], Var = E[X²]-(E[X])²</td><td>평균, 분산</td></tr>
+    <tr><td>SE = σ/√n, CI = x̄ ± 1.96·SE</td><td>표준오차, 95% 신뢰구간</td></tr>
+    <tr><td>H(p,q) = H(p) + KL(p‖q)</td><td>교차 엔트로피 분해</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>비교</th><th>구분 포인트</th></tr>
+    <tr><td>L1 vs L2 노름</td><td>L1 은 희소(라쏘), L2 는 전체 축소(릿지)</td></tr>
+    <tr><td>배치 vs SGD vs 미니배치</td><td>전체, 1개, 일부로 그래디언트 계산</td></tr>
+    <tr><td>독립 vs 배반</td><td>독립은 곱, 배반은 동시 불가</td></tr>
+    <tr><td>1종 vs 2종 오류</td><td>오경보(α) vs 놓침(β)</td></tr>
+    <tr><td>피어슨 vs 스피어만</td><td>값의 직선 관계 vs 순위의 단조 관계</td></tr>
+    <tr><td>t 검정 vs 카이제곱 vs ANOVA</td><td>두 평균 vs 범주형 vs 세 집단 이상</td></tr>
+    <tr><td>고윳값 vs 특이값</td><td>σ² = AᵀA 의 고윳값. 특이값은 모든 행렬에 존재</td></tr>
+    <tr><td>MLE vs MAP</td><td>우도만 vs 우도 × 사전분포</td></tr>
+    <tr><td>순방향 vs 역방향 자동미분</td><td>입력 적을 때 vs 출력(손실) 하나일 때</td></tr>
+  </table></div>
+
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt>함수 <span class="mono">function</span></dt><dd>입력 하나에 출력 하나를 짝짓는 규칙</dd>
+    <dt>가중치 · 편향 <span class="mono">weight, bias</span></dt><dd>y = wx + b 의 기울기 w 와 절편 b</dd>
+    <dt>활성함수 <span class="mono">activation function</span></dt><dd>층 사이에 끼우는 비선형 함수(시그모이드, ReLU, tanh)</dd>
+    <dt>합성함수 <span class="mono">composite function</span></dt><dd>g(f(x)). 신경망의 층 쌓기</dd>
+    <dt>스칼라 · 벡터 · 행렬 · 텐서</dt><dd>숫자 하나, 한 줄, 표, 3차원 이상 배열</dd>
+    <dt><span class="mono">shape</span></dt><dd>배열의 각 방향(축)의 칸 수. (행, 열) 순서</dd>
+    <dt>전치 <span class="mono">transpose</span></dt><dd>행과 열을 맞바꿈. (m,n) → (n,m)</dd>
+    <dt>내적 <span class="mono">dot product</span></dt><dd>같은 자리끼리 곱해 합한 스칼라</dd>
+    <dt>노름 <span class="mono">norm</span></dt><dd>벡터의 길이. L1, L2</dd>
+    <dt>코사인 유사도 <span class="mono">cosine similarity</span></dt><dd>두 벡터의 각도로 방향이 같은 정도를 재는 값</dd>
+    <dt>행렬식 <span class="mono">determinant</span></dt><dd>정사각행렬이 부피를 몇 배로 바꾸는지 나타내는 값. 0 이면 역행렬이 없습니다</dd>
+    <dt>랭크 <span class="mono">rank</span></dt><dd>선형독립인 행(열)의 최대 개수</dd>
+    <dt>선형독립 <span class="mono">linear independence</span></dt><dd>어느 벡터도 나머지의 조합으로 만들 수 없는 상태</dd>
+    <dt>미분 · 도함수 <span class="mono">derivative</span></dt><dd>순간 변화율, 접선의 기울기</dd>
+    <dt>편미분 <span class="mono">partial derivative</span></dt><dd>다른 변수를 상수로 보고 한 변수만 미분</dd>
+    <dt>그래디언트 <span class="mono">gradient</span></dt><dd>편미분을 모은 벡터. 가장 가파르게 증가하는 방향</dd>
+    <dt>연쇄법칙 <span class="mono">chain rule</span></dt><dd>합성함수 미분은 각 단계 미분의 곱</dd>
+    <dt>역전파 <span class="mono">backpropagation</span></dt><dd>연쇄법칙으로 출력 쪽에서 입력 쪽으로 기울기를 전달하는 계산</dd>
+    <dt>기울기 소실 <span class="mono">vanishing gradient</span></dt><dd>작은 미분이 곱해져 앞쪽 층의 기울기가 0 에 가까워지는 현상</dd>
+    <dt>손실함수 <span class="mono">loss function</span></dt><dd>예측이 얼마나 틀렸는지를 나타내는 값</dd>
+    <dt>학습률 <span class="mono">learning rate</span></dt><dd>갱신식에서 기울기에 곱하는 한 걸음의 크기 η</dd>
+    <dt>에폭 · 이터레이션 · 배치</dt><dd>데이터 한 바퀴, 갱신 한 번, 한 번에 쓰는 샘플 묶음</dd>
+    <dt>안장점 <span class="mono">saddle point</span></dt><dd>기울기가 0 이지만 어떤 방향은 오르고 어떤 방향은 내리는 점</dd>
+    <dt>야코비안 · 헤시안 <span class="mono">Jacobian, Hessian</span></dt><dd>1차 편미분 행렬, 2차 편미분 행렬</dd>
+    <dt>조건부확률 <span class="mono">conditional probability</span></dt><dd>B 가 일어났을 때 A 의 확률 P(A|B)</dd>
+    <dt>베이즈 정리 <span class="mono">Bayes' theorem</span></dt><dd>결과로부터 원인의 확률을 거꾸로 구하는 공식</dd>
+    <dt>기댓값 · 분산 <span class="mono">expectation, variance</span></dt><dd>확률 가중 평균, 평균에서 퍼진 정도</dd>
+    <dt>정규분포 <span class="mono">normal distribution</span></dt><dd>종 모양 분포 N(μ, σ²). ±2σ 안에 약 95%</dd>
+    <dt>중심극한정리 <span class="mono">CLT</span></dt><dd>표본이 크면 표본평균이 정규분포에 가까워진다는 정리</dd>
+    <dt>신뢰구간 <span class="mono">confidence interval</span></dt><dd>모수(모집단의 참값)가 들어 있을 것으로 보고 정한 구간</dd>
+    <dt>p값 <span class="mono">p-value</span></dt><dd>H₀ 가 참일 때 관측 이상으로 극단적인 결과가 나올 확률</dd>
+    <dt>검정력 <span class="mono">power</span></dt><dd>거짓인 H₀ 를 올바르게 기각할 확률 1-β</dd>
+    <dt>공분산 · 상관계수 <span class="mono">covariance, correlation</span></dt><dd>함께 변하는 정도, 단위를 없앤 -1~1 값</dd>
+    <dt>고유값 · 고유벡터 <span class="mono">eigenvalue, eigenvector</span></dt><dd>Av = λv 를 만족하는 λ 와 v</dd>
+    <dt>특이값 분해 <span class="mono">SVD</span></dt><dd>A = UΣVᵀ 꼴로 모든 행렬을 나누는 방법</dd>
+    <dt>주성분분석 <span class="mono">PCA</span></dt><dd>분산이 큰 방향으로 데이터를 옮겨 놓아(투영) 차원을 줄이는 방법</dd>
+    <dt>엔트로피 <span class="mono">entropy</span></dt><dd>정보량의 평균, 불확실성</dd>
+    <dt>교차 엔트로피 <span class="mono">cross entropy</span></dt><dd>-Σp log q. 분류에서 쓰는 손실</dd>
+    <dt>KL 발산 <span class="mono">KL divergence</span></dt><dd>두 분포가 다른 정도. 0 이상이고 비대칭</dd>
+    <dt>상호정보량 <span class="mono">mutual information</span></dt><dd>한 변수를 알 때 줄어드는 다른 변수의 불확실성</dd>
+    <dt>최대우도추정 <span class="mono">MLE</span></dt><dd>데이터가 나올 확률을 최대로 하는 파라미터</dd>
+    <dt>최대사후확률 <span class="mono">MAP</span></dt><dd>우도에 사전분포를 곱해 최대로 하는 파라미터</dd>
+    <dt>볼록함수 <span class="mono">convex function</span></dt><dd>그릇 모양의 함수. 지역 최솟값이 곧 전역 최솟값</dd>
+    <dt>라그랑주 승수 · KKT <span class="mono">Lagrange multiplier</span></dt><dd>제약이 있는 최적화를 풀 때 쓰는 방법과 조건</dd>
+    <dt>모멘텀 · Adam <span class="mono">momentum, Adam</span></dt><dd>기울기의 이동평균으로 방향과 보폭을 조절하는 옵티마이저(가중치를 고치는 방법)</dd>
+    <dt>조건수 <span class="mono">condition number</span></dt><dd>σmax/σmin. 클수록 최적화와 수치 계산이 어려워집니다</dd>
+    <dt>자동미분 <span class="mono">automatic differentiation</span></dt><dd>연산 그래프에 연쇄법칙을 적용해 정확한 미분을 구하는 방법</dd>
+    <dt>log-sum-exp</dt><dd>최댓값을 빼서 지수 오버플로를 막는 계산</dd>
+  </dl>
+
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>2×2 행렬의 곱, 역행렬, 고윳값을 연필로 풀 수 있습니다</li>
+    <li>경사하강법 3스텝을 손으로 계산할 수 있습니다</li>
+    <li>베이즈 정리로 양성예측도를 계산하고 기저율의 영향을 설명할 수 있습니다</li>
+    <li>p값과 1종·2종 오류를 정확히 설명할 수 있습니다</li>
+    <li>엔트로피, 교차 엔트로피, KL 을 계산하고 비교할 수 있습니다</li>
+    <li>다음 책: <a href="python.html">python.html</a> 에서 NumPy 로 이 계산을 코드로 옮겨 봅니다</li>
+    <li>다음 책: <a href="ml.html">ml.html</a> 에서 회귀, 분류, 정규화에 수학을 적용해 봅니다</li>
+    <li>이어서 <a href="dl.html">dl.html</a> 에서 역전파와 옵티마이저를 실전으로 만나 봅니다</li>
+  </ul>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 작성일 2026-11-24. 자격증 출제 범위와 형식은 바뀔 수 있으니 반드시 공식 안내를 확인하세요. 역사와 사례는 본문에 적은 출처 기준입니다.</p>
+</footer>

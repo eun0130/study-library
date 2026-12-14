@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-Native KPI 시뮬레이터</title>
+<meta name="claude:search" content="AI-Native KPI 시뮬레이터. 추적성과 KPI를 값으로 바꿔 보며 연습하는 시뮬레이터입니다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: 위에 결론 표, 가운데 작은 그래프 4개, 아래 가정 입력. 세 시나리오는 항상 같은 색 */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152231; --muted:#566578; --line:#d6dee8;
+  --accent:#0d6a6a; --accent-ink:#ffffff; --accent-soft:#dff0ef;
+  --amber:#9a5b00; --amber-soft:#fcefd7; --ok:#1b7443; --bad:#a8271f; --code:#ebf0f5;
+  --s0:#2a78d6; --s1:#eb6834; --s2:#1baf7a;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151d; --surface:#17202b; --ink:#e4ebf3; --muted:#9aa9ba; --line:#2a3644;
+  --accent:#55c4bd; --accent-ink:#0b1420; --accent-soft:#16302f;
+  --amber:#f0b45a; --amber-soft:#33281a; --ok:#5fcf8f; --bad:#f08a80; --code:#1f2a37;
+  --s0:#3987e5; --s1:#d95926; --s2:#199e70; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f151d; --surface:#17202b; --ink:#e4ebf3; --muted:#9aa9ba; --line:#2a3644;
+  --accent:#55c4bd; --accent-ink:#0b1420; --accent-soft:#16302f;
+  --amber:#f0b45a; --amber-soft:#33281a; --ok:#5fcf8f; --bad:#f08a80; --code:#1f2a37;
+  --s0:#3987e5; --s1:#d95926; --s2:#199e70; color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.25;margin:.2em 0 .3em;text-wrap:balance}
+h2{font-size:18px;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 12px;max-width:65ch}
+.warn{background:var(--amber-soft);border-radius:10px;padding:10px 14px;margin:12px 0}
+.warn b{color:var(--amber)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;min-width:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin:6px 0 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:3px;border-radius:2px;display:inline-block}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:150px}
+th{background:var(--bg);font-weight:600}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--muted);font-size:12px}
+.up{color:var(--ok);font-weight:600}.down{color:var(--bad);font-weight:600}
+.read{margin:12px 0 0;padding-left:1.2em}
+.read li{margin:.25em 0}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.chart{min-width:0;position:relative}
+.chart h3{font-size:14.5px;margin:0}
+.chart p{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.gridl{stroke:var(--line);stroke-width:1}
+.axt{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
+.endl{fill:var(--ink);font-family:var(--f-mono);font-size:10px;font-weight:600}
+.cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:5;min-width:120px}
+.tip b{font-family:var(--f-mono)}
+.tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.tip .wk{color:var(--muted);font-size:11.5px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.grp{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.grp h3{font-size:14px;margin:0 0 6px;color:var(--accent)}
+.fld{margin:8px 0}
+.fld label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.fld output{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.fld input{width:100%;accent-color:var(--accent);margin:2px 0 0}
+.fld small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+details.eq summary{cursor:pointer;font-weight:600;color:var(--accent)}
+pre{background:var(--code);border-radius:10px;padding:10px 12px;overflow-x:auto;font-family:var(--f-mono);font-size:12.5px;line-height:1.55}
+footer{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="trace-kpi.html">← 학습서로 돌아가기</a>
+  <div class="eyebrow">AI-Native 추적성 · KPI 학습서 부록</div>
+  <h1>AI-Native KPI 시뮬레이터</h1>
+  <p class="lede">같은 팀을 세 가지 방식으로 26주 돌려 봅니다. AI 없이, 개발자의 코드 agent만 쓸 때(inner loop), 독립된 검사 agent까지 붙일 때(inner + outer loop). 가정을 바꾸면 결과가 바로 바뀝니다.</p>
+  <div class="warn"><b>읽기 전에</b> 여기 나오는 숫자는 예측이 아닙니다. 아래 입력값(가정)에서 계산된 결과입니다. 기본값은 설명용으로 고른 값이며 어느 회사의 측정값도 아닙니다. 우리 과제의 실제 값을 넣어야 의미가 생깁니다.</div>
+
+  <div class="card">
+    <h2>가정 묶음 고르기</h2>
+    <div class="presets" id="presets"></div>
+    <p class="lede" id="preset-note" style="font-size:13.5px;margin:0"></p>
+  </div>
+
+  <div class="card">
+    <h2>결과 한눈에 보기 <small style="font-weight:400;color:var(--muted)">(마지막 4주 평균, 괄호는 AI 없음 대비)</small></h2>
+    <div class="legend" id="legend"></div>
+    <div class="tbl"><table id="sum"></table></div>
+    <ul class="read" id="read"></ul>
+  </div>
+
+  <div class="card">
+    <h2>주별 흐름</h2>
+    <div class="charts" id="charts"></div>
+    <details class="eq" style="margin-top:10px"><summary>표로 보기</summary><div class="tbl" style="margin-top:8px"><table id="weekly"></table></div></details>
+  </div>
+
+  <div class="card">
+    <h2>가정 바꾸기</h2>
+    <div class="groups" id="groups"></div>
+    <p style="margin:12px 0 0"><button class="btn" id="reset" type="button">기본값으로 되돌리기</button></p>
+  </div>
+
+  <div class="card">
+    <h2>계산식</h2>
+    <details class="eq" open><summary>한 주 동안 일어나는 일</summary>
+<pre>코딩 시간   A = A0 × ((1−a) + a/s)
+비코딩 시간 O = O0 × (1 − outer × 절감율)
+리뷰 시간   R = R0 × (1 + a×k) × (1 − outer × 절감율)
+
+작성 가능 건수 = (N×H×(1−ρ) − 지난주 재작업 시간) ÷ (A + O)
+리뷰 가능 건수 = N×H×ρ ÷ R
+merge 건수    = min(대기열 + 작성 건수, 리뷰 가능 건수)
+리드타임(주)  = 1 + 남은 대기열 ÷ merge 건수
+
+결함 = merge × d0 × ((1−a) + a×q)
+  → 리뷰 검출 → outer loop 검출 → 시험 검출 → 나머지는 유출
+재작업 시간 = 내부 검출 × w + 유출 × we + 링크 수정 + 오탐 확인
+
+링크: 새 변경의 존재율 ex, 정확율 va 는 사람·AI 값의 가중 평균
+  outer 없음: 정확 va / 있지만 틀림 ex−va / 없음 1−ex
+  outer 있음: 없거나 틀린 것 중 g 만큼 잡아 고침. 존재는 100% 강제
+매주 정확한 링크의 c 가 낡음
+  outer 없음: 아무도 모름 → "숨은 불일치"로 쌓임
+  outer 있음: hash 비교로 suspect 표시 → 주간 해소율만큼 처리
+
+링크 존재율 = 링크 있는 항목 ÷ 전체   (지금 보고하는 추적성)
+유효 추적율 = 지금도 내용이 맞는 링크 ÷ 전체
+검증 완료 처리량 = merge × 새 링크 유효율 × (1 − 유출 결함/건)</pre>
+    </details>
+    <p style="font-size:13.5px;color:var(--muted)">모델이 빼놓은 것: 사람마다 다른 숙련도, 학습 곡선, 리뷰 품질이 과부하 때 떨어지는 현상, HW 의존 시험 대기, 토큰 비용. 방향을 보는 용도이고 정밀 예측에는 쓰지 않습니다.</p>
+  </div>
+  <footer>가정 기반 계산 도구입니다. 2026-11-24 작성. 프리셋의 속도 배수는 학습서 레슨 8의 공개 연구 수치에서 가져왔고 나머지 계수는 설명용입니다.</footer>
+</div>
+<script>
+/* AI-Native KPI 시뮬레이터 모델 — 주 단위 결정론적 흐름 모델.
+   세 시나리오를 같은 입력으로 돌린다: 0 = AI 없음, 1 = inner loop 만, 2 = inner + outer loop.
+   모든 계수는 사용자가 넣는 가정이다. 측정값이 아니다. */
+var PARAMS = [
+  // key, 그룹, 이름, 최소, 최대, 간격, 기본값, 단위, 설명
+  ['N', 'team', '개발자 수', 2, 60, 1, 10, '명', '한 과제에서 코드를 쓰는 사람 수'],
+  ['H', 'team', '1인당 주간 실작업 시간', 15, 40, 1, 30, '시간', '회의·휴가를 뺀 시간'],
+  ['A0', 'team', '변경 1건 코딩 시간', 1, 30, 0.5, 8, '시간', '코드와 단위시험 작성. AI 없이 걸리는 시간'],
+  ['O0', 'team', '변경 1건 비코딩 시간', 0, 30, 0.5, 6, '시간', '요구 분석·설계·추적 링크·문서'],
+  ['R0', 'team', '변경 1건 리뷰 시간', 0.25, 10, 0.25, 2, '시간', '사람이 리뷰하는 데 드는 시간'],
+  ['rho', 'team', '리뷰에 쓰는 시간 비율', 5, 50, 1, 15, '%', '전체 실작업 시간 중 리뷰 몫'],
+  ['a', 'inner', 'AI 사용 비율', 0, 100, 5, 70, '%', '전체 변경 중 코드 agent로 만든 비율'],
+  ['s', 'inner', 'AI 코딩 속도 배수', 0.6, 3, 0.05, 1.3, '배', '1보다 작으면 AI를 쓸 때 오히려 느린 경우'],
+  ['k', 'inner', 'AI 변경의 리뷰 부담 증가', 0, 150, 5, 30, '%', 'PR이 커지고 낯선 코드가 늘어 리뷰가 길어지는 정도'],
+  ['q', 'inner', 'AI 변경의 결함 배수', 0.5, 3, 0.05, 1.3, '배', '사람이 쓴 변경 대비 결함이 들어가는 비율'],
+  ['d0', 'quality', '변경 1건당 결함 수', 0, 1, 0.01, 0.2, '개', '사람이 쓴 변경 기준'],
+  ['cr', 'quality', '리뷰 결함 검출율', 0, 95, 5, 40, '%', ''],
+  ['ct', 'quality', '시험 결함 검출율', 0, 95, 5, 60, '%', ''],
+  ['w', 'quality', '내부 검출 결함 수정 시간', 0.5, 20, 0.5, 4, '시간', ''],
+  ['we', 'quality', '유출 결함 수정 시간', 1, 80, 1, 16, '시간', '시험을 빠져나간 결함 1건의 처리 비용'],
+  ['eh', 'trace', '사람 링크 존재율', 50, 100, 1, 92, '%', '사람이 만든 변경에 링크가 달려 있을 확률'],
+  ['ph', 'trace', '사람 링크 정확율', 30, 100, 1, 85, '%', '링크가 있고 내용도 맞을 확률'],
+  ['ea', 'trace', 'AI 링크 존재율', 50, 100, 1, 98, '%', 'agent가 만든 변경에 링크가 달려 있을 확률'],
+  ['pa', 'trace', 'AI 링크 정확율', 30, 100, 1, 75, '%', '링크가 있고 내용도 맞을 확률'],
+  ['c', 'trace', '주간 요구 변경율', 0, 15, 0.5, 3, '%', '매주 연결된 항목 중 상위가 바뀌는 비율'],
+  ['hf', 'trace', '사람이 낡은 링크를 찾아 고치는 비율', 0, 60, 5, 10, '%/주', '도구 없이 눈으로 찾는 경우'],
+  ['g', 'outer', '게이트의 링크 오류 검출율', 0, 100, 5, 80, '%', 'outer loop agent가 틀린 링크를 잡는 비율'],
+  ['co', 'outer', 'outer loop 결함 검출율', 0, 80, 5, 30, '%', '리뷰 뒤, 시험 앞에서 추가로 잡는 비율'],
+  ['os', 'outer', '비코딩 시간 절감', 0, 70, 5, 30, '%', '추적표·보고 자동화로 줄어드는 몫'],
+  ['rs', 'outer', '리뷰 시간 절감', 0, 60, 5, 20, '%', 'agent 사전 리뷰로 줄어드는 몫'],
+  ['fp', 'outer', '게이트 오탐율', 0, 50, 1, 10, '%', '문제없는 변경을 막는 비율. 건당 30분 확인'],
+  ['u', 'outer', 'suspect 주간 해소율', 10, 100, 5, 80, '%', '표시된 suspect 중 그 주에 처리하는 비율'],
+  ['weeks', 'team', '기간', 8, 52, 1, 26, '주', '']
+];
+
+var PRESETS = {
+  mid: { label: '기본', set: {} },
+  slow: { label: '느려지는 경우', set: { s: 0.85, k: 40, q: 1.3 } },
+  fast: { label: '빨라지는 경우', set: { s: 2.25, k: 20, q: 1.0 } },
+  base100: { label: '현재 100% 기준선', set: { eh: 100, ea: 100 } },
+  flood: { label: '리뷰가 막히는 경우', set: { s: 2.25, k: 90, q: 1.5, a: 90 } }
+};
+
+function defaults() {
+  var p = {};
+  PARAMS.forEach(function (r) { p[r[0]] = r[6]; });
+  return p;
+}
+
+function simulate(p, scen) {
+  var a = scen === 0 ? 0 : p.a / 100;
+  var outer = scen === 2 ? 1 : 0;
+  var rho = p.rho / 100;
+  var A = p.A0 * ((1 - a) + a / p.s);
+  var O = p.O0 * (1 - outer * p.os / 100);
+  var R = p.R0 * (1 + a * p.k / 100) * (1 - outer * p.rs / 100);
+  var total = p.N * p.H;
+  var d = p.d0 * ((1 - a) + a * p.q);
+  var cr = p.cr / 100, ct = p.ct / 100, co = outer * p.co / 100;
+  var ex = (1 - a) * p.eh / 100 + a * p.ea / 100;
+  var va = Math.min(ex, (1 - a) * p.ph / 100 + a * p.pa / 100);
+  var g = p.g / 100, c = p.c / 100, hf = p.hf / 100, u = p.u / 100, fp = p.fp / 100;
+
+  var queue = 0, overhead = 0;
+  var T = 0, V = 0, E = 0, F = 0, M = 0, escCum = 0;
+  var rows = [];
+  for (var t = 1; t <= p.weeks; t++) {
+    var authCap = Math.max(0, total * (1 - rho) - overhead) / (A + O);
+    var revCap = total * rho / R;
+    queue += authCap;
+    var merged = Math.min(queue, revCap);
+    queue -= merged;
+    var lead = 1 + (merged > 0 ? queue / merged : 0);
+
+    // 결함 흐름: 리뷰 -> outer loop -> 시험 -> 유출
+    var inj = merged * d;
+    var byReview = inj * cr;
+    var rem = inj - byReview;
+    var byOuter = rem * co; rem -= byOuter;
+    var byTest = rem * ct; rem -= byTest;
+    var escaped = rem;
+    escCum += escaped;
+    var cost = (byReview + byOuter + byTest) * p.w + escaped * p.we;
+
+    // 추적 흐름
+    var newValid, newBad, newMissing;
+    if (outer) {
+      var bad = merged * (1 - va);           // 없거나 틀린 링크
+      var caught = bad * g;                  // 게이트가 잡아 고침 (건당 1시간)
+      newValid = merged * va + caught;
+      newBad = bad - caught;                 // 존재는 강제되지만 내용이 틀린 채 통과
+      newMissing = 0;
+      cost += caught * 1 + merged * fp * 0.5;
+    } else {
+      newValid = merged * va;
+      newBad = merged * (ex - va);
+      newMissing = merged * (1 - ex);
+    }
+    var stale = V * c;                       // 상위 요구가 바뀌어 낡은 링크
+    V -= stale;
+    if (outer) {
+      F += stale;                            // hash 비교로 전부 suspect 표시
+      var solved = F * u; F -= solved; V += solved; cost += solved * 0.5;
+    } else {
+      E += stale;                            // 아무도 모르는 채로 남음
+    }
+    var found = E * hf; E -= found; V += found; cost += found * 1;
+    V += newValid; E += newBad; M += newMissing; T += merged;
+
+    overhead = cost;                         // 다음 주 코딩 여력을 깎는다
+    var newValidRate = merged > 0 ? newValid / merged : 0;
+    rows.push({
+      week: t,
+      merged: merged,
+      lead: lead,
+      queue: queue,
+      escaped: escaped,
+      escCum: escCum,
+      rework: cost / total * 100,
+      exist: T > 0 ? (V + E + F) / T * 100 : 0,
+      valid: T > 0 ? V / T * 100 : 0,
+      suspect: F,
+      hidden: E,
+      verified: merged * newValidRate * (1 - (merged > 0 ? escaped / merged : 0))
+    });
+  }
+  return rows;
+}
+
+function summarize(rows) {
+  var n = Math.min(4, rows.length), tail = rows.slice(-n), o = {};
+  ['merged', 'lead', 'rework', 'verified', 'escaped'].forEach(function (k) {
+    o[k] = tail.reduce(function (s, r) { return s + r[k]; }, 0) / n;
+  });
+  var last = rows[rows.length - 1];
+  o.exist = last.exist; o.valid = last.valid; o.suspect = last.suspect; o.hidden = last.hidden;
+  o.escCum = last.escCum; o.queue = last.queue;
+  return o;
+}
+
+(function () {
+  var SCEN = [
+    { name: 'AI 없음', v: '--s0' },
+    { name: 'inner loop만', v: '--s1' },
+    { name: 'inner + outer loop', v: '--s2' }
+  ];
+  var GROUPS = [['team', '팀과 작업량'], ['inner', 'Inner loop (개발자 코드 agent)'], ['quality', '결함'],
+    ['trace', '추적 링크'], ['outer', 'Outer loop (독립 검사 agent)']];
+  var CHARTS = [
+    ['verified', '검증 완료 처리량', '건/주. 링크가 맞고 결함이 새지 않은 변경', 1],
+    ['lead', '리드타임', '주. 리뷰 대기열이 쌓이면 늘어납니다', 1],
+    ['valid', '유효 추적율', '%. 지금도 내용이 맞는 링크의 비율', 0],
+    ['escCum', '유출 결함 누적', '건. 시험을 빠져나간 결함', 1]
+  ];
+  var NOTES = {
+    mid: '설명용 중간값입니다. 속도 배수 1.3.',
+    slow: '속도 배수 0.85. METR 2025 무작위 대조 실험에서 숙련 개발자가 AI를 쓸 때 19% 더 걸린 결과를 옮긴 값입니다.',
+    fast: '속도 배수 2.25. Peng 외 2023 실험에서 Copilot 사용 집단이 과제를 55.8% 빨리 끝낸 결과를 옮긴 값입니다. 단일 과제 실험이라 실제 과제 전체에는 그대로 맞지 않습니다.',
+    base100: '추적성 KPI가 이미 100%인 조직을 옮긴 값입니다. 링크 존재율만 100%로 두었고, 링크 정확율은 아직 잰 적이 없어 가정값 그대로입니다. 존재율 100%와 유효 추적율의 차이를 보세요.',
+    flood: '코딩은 빨라졌는데 PR이 커지고 리뷰 부담이 90% 늘어난 경우입니다. 리뷰 부담 값은 설명용입니다.'
+  };
+  var KEY = 'ai-native-kpi-sim-v1';
+  var p = defaults(), preset = 'mid';
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && sv.p) { Object.keys(p).forEach(function (k) { if (typeof sv.p[k] === 'number') p[k] = sv.p[k]; }); preset = sv.preset || ''; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ p: p, preset: preset })); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var NS = 'http://www.w3.org/2000/svg';
+  function sv_(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function fmt(x, d) { return x.toFixed(d == null ? 1 : d); }
+
+  // 범례
+  SCEN.forEach(function (s) { var sp = el('span'); var sw = el('i', 'sw'); sw.style.background = 'var(' + s.v + ')'; sp.appendChild(sw); sp.appendChild(document.createTextNode(s.name)); $('legend').appendChild(sp); });
+
+  // 프리셋
+  Object.keys(PRESETS).forEach(function (k) {
+    var b = el('button', 'btn', PRESETS[k].label); b.type = 'button'; b.id = 'preset-' + k;
+    b.addEventListener('click', function () { p = defaults(); Object.keys(PRESETS[k].set).forEach(function (x) { p[x] = PRESETS[k].set[x]; }); preset = k; syncInputs(); run(); });
+    $('presets').appendChild(b);
+  });
+
+  // 입력
+  var inputs = {};
+  GROUPS.forEach(function (g) {
+    var box = el('div', 'grp'); box.appendChild(el('h3', '', g[1]));
+    PARAMS.filter(function (r) { return r[1] === g[0]; }).forEach(function (r) {
+      var f = el('div', 'fld'), lab = el('label'), out = el('output');
+      lab.htmlFor = 'in-' + r[0]; lab.appendChild(el('span', '', r[2])); lab.appendChild(out);
+      var inp = el('input'); inp.type = 'range'; inp.id = 'in-' + r[0]; inp.min = r[3]; inp.max = r[4]; inp.step = r[5];
+      inp.addEventListener('input', function () { p[r[0]] = parseFloat(inp.value); preset = ''; out.textContent = inp.value + ' ' + r[7]; run(); });
+      f.appendChild(lab); f.appendChild(inp); if (r[8]) f.appendChild(el('small', '', r[8]));
+      box.appendChild(f); inputs[r[0]] = { inp: inp, out: out, unit: r[7] };
+    });
+    $('groups').appendChild(box);
+  });
+  function syncInputs() { Object.keys(inputs).forEach(function (k) { inputs[k].inp.value = p[k]; inputs[k].out.textContent = p[k] + ' ' + inputs[k].unit; }); }
+  $('reset').addEventListener('click', function () { p = defaults(); preset = 'mid'; syncInputs(); run(); });
+
+  function delta(v, base, goodUp) {
+    if (!base) return null;
+    var pc = (v - base) / base * 100, s = el('small', '', (pc >= 0 ? '+' : '') + fmt(pc, 0) + '%');
+    if (Math.abs(pc) >= 1) s.className = (pc > 0) === goodUp ? 'up' : 'down';
+    return s;
+  }
+
+  function drawChart(host, def, runs) {
+    host.textContent = '';
+    host.appendChild(el('h3', '', def[1])); host.appendChild(el('p', '', def[2]));
+    var W = 320, Hh = 190, L = 34, Rr = 44, T = 10, B = 22, n = runs[0].length;
+    var max = 0; runs.forEach(function (r) { r.forEach(function (x) { if (x[def[0]] > max) max = x[def[0]]; }); });
+    if (def[0] === 'valid') max = 100;
+    if (max <= 0) max = 1;
+    var step = Math.pow(10, Math.floor(Math.log10(max))); if (max / step < 2) step /= 5; else if (max / step < 5) step /= 2;
+    var top = Math.ceil(max / step - 1e-9) * step;
+    var X = function (i) { return L + (W - L - Rr) * (n > 1 ? i / (n - 1) : 0); };
+    var Y = function (v) { return T + (Hh - T - B) * (1 - v / top); };
+    var svg = sv_('svg', { viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', 'aria-label': def[1] + ' 주별 그래프' });
+    for (var v = 0; v <= top + 1e-9; v += step) {
+      svg.appendChild(sv_('line', { x1: L, x2: W - Rr, y1: Y(v), y2: Y(v), 'class': 'gridl' }));
+      var t = sv_('text', { x: L - 5, y: Y(v) + 3, 'text-anchor': 'end', 'class': 'axt' }); t.textContent = +v.toFixed(2); svg.appendChild(t);
+    }
+    [0, Math.floor((n - 1) / 2), n - 1].forEach(function (i) { var t = sv_('text', { x: X(i), y: Hh - 6, 'text-anchor': 'middle', 'class': 'axt' }); t.textContent = (i + 1) + '주'; svg.appendChild(t); });
+    var ends = [];
+    runs.forEach(function (r, si) {
+      var d = r.map(function (x, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x[def[0]]).toFixed(1); }).join(' ');
+      svg.appendChild(sv_('path', { d: d, fill: 'none', stroke: 'var(' + SCEN[si].v + ')', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      ends.push({ si: si, v: r[n - 1][def[0]], y: Y(r[n - 1][def[0]]) });
+    });
+    // 끝 라벨이 겹치지 않게 벌린다
+    ends.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 11) ends[i].y = ends[i - 1].y + 11;
+    var over = ends[ends.length - 1].y - (Hh - B); if (over > 0) ends.forEach(function (e) { e.y -= over; });
+    ends.forEach(function (e) {
+      svg.appendChild(sv_('circle', { cx: W - Rr + 6, cy: e.y, r: 3, fill: 'var(' + SCEN[e.si].v + ')' }));
+      var t = sv_('text', { x: W - Rr + 12, y: e.y + 3.5, 'class': 'endl' }); t.textContent = fmt(e.v, def[3]); svg.appendChild(t);
+    });
+    var cross = sv_('line', { y1: T, y2: Hh - B, 'class': 'cross', visibility: 'hidden' }); svg.appendChild(cross);
+    host.appendChild(svg);
+    var tip = el('div', 'tip'); tip.hidden = true; host.appendChild(tip);
+    function move(ev) {
+      var bb = svg.getBoundingClientRect(), x = (ev.clientX - bb.left) / bb.width * W;
+      var i = Math.max(0, Math.min(n - 1, Math.round((x - L) / (W - L - Rr) * (n - 1))));
+      cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
+      tip.textContent = ''; tip.appendChild(el('div', 'wk', (i + 1) + '주차'));
+      runs.forEach(function (r, si) { var row = el('div'), nm = el('span'), sw = el('i', 'sw'); sw.style.background = 'var(' + SCEN[si].v + ')'; nm.appendChild(sw); nm.appendChild(document.createTextNode(' ' + SCEN[si].name)); row.appendChild(nm); row.appendChild(el('b', '', fmt(r[i][def[0]], def[3]))); tip.appendChild(row); });
+      tip.hidden = false;
+      var px = X(i) / W * bb.width; tip.style.top = (svg.offsetTop + 8) + 'px';
+      if (px > bb.width / 2) { tip.style.left = 'auto'; tip.style.right = (bb.width - px + 10) + 'px'; } else { tip.style.right = 'auto'; tip.style.left = (px + 10) + 'px'; }
+    }
+    svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+    svg.addEventListener('pointerleave', function () { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); });
+  }
+
+  var chartHosts = CHARTS.map(function () { var h = el('div', 'chart'); $('charts').appendChild(h); return h; });
+
+  function run() {
+    save();
+    Object.keys(PRESETS).forEach(function (k) { $('preset-' + k).setAttribute('aria-pressed', preset === k ? 'true' : 'false'); });
+    $('preset-note').textContent = preset ? NOTES[preset] : '직접 고른 가정입니다.';
+    var runs = [0, 1, 2].map(function (s) { return simulate(p, s); });
+    var S = runs.map(summarize);
+    var rowsDef = [
+      ['merge 건수', '건/주', 'merged', 1, true],
+      ['검증 완료 처리량', '건/주. 링크가 맞고 결함이 새지 않은 것', 'verified', 1, true],
+      ['리드타임', '주', 'lead', 1, false],
+      ['재작업 비율', '전체 시간 중 %', 'rework', 1, false],
+      ['유출 결함 누적', '건', 'escCum', 1, false],
+      ['링크 존재율', '%. 지금 보고하는 추적성', 'exist', 1, true],
+      ['유효 추적율', '%. 지금도 내용이 맞는 링크', 'valid', 1, true],
+      ['숨은 불일치', '건. 있지만 틀리거나 낡은 링크', 'hidden', 0, false],
+      ['열린 suspect', '건. 표시되어 처리 대기 중', 'suspect', 0, null]
+    ];
+    var tb = $('sum'); tb.textContent = '';
+    var hr = el('tr'); hr.appendChild(el('th', '', '지표')); SCEN.forEach(function (s) { var th = el('th'); var sw = el('i', 'sw'); sw.style.background = 'var(' + s.v + ')'; sw.style.marginRight = '6px'; th.appendChild(sw); th.appendChild(document.createTextNode(s.name)); hr.appendChild(th); }); tb.appendChild(hr);
+    rowsDef.forEach(function (rd) {
+      var tr = el('tr'), td0 = el('td', '', rd[0]); td0.appendChild(el('small', '', rd[1])); tr.appendChild(td0);
+      S.forEach(function (s, i) { var td = el('td', '', fmt(s[rd[2]], rd[3])); if (i > 0 && rd[4] !== null) { var d = delta(s[rd[2]], S[0][rd[2]], rd[4]); if (d) td.appendChild(d); } tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    // 읽는 법
+    var rd = $('read'); rd.textContent = '';
+    var g1 = (S[1].merged / S[0].merged - 1) * 100, gv1 = (S[1].verified / S[0].verified - 1) * 100, gv2 = (S[2].verified / S[0].verified - 1) * 100;
+    var lines = [];
+    lines.push('inner loop만 쓰면 merge 건수는 ' + (g1 >= 0 ? '+' : '') + fmt(g1, 0) + '%, 검증 완료 처리량은 ' + (gv1 >= 0 ? '+' : '') + fmt(gv1, 0) + '% 입니다. 두 숫자의 차이가 "겉보기 생산성"과 "쓸 수 있는 결과"의 차이입니다.');
+    lines.push('링크 존재율은 ' + fmt(S[1].exist, 0) + '% 로 보이지만 유효 추적율은 ' + fmt(S[1].valid, 0) + '% 입니다. 숨은 불일치 ' + fmt(S[1].hidden, 0) + '건은 기존 "추적성 100%" KPI로는 보이지 않습니다.');
+    lines.push('outer loop를 붙이면 검증 완료 처리량이 AI 없음 대비 ' + (gv2 >= 0 ? '+' : '') + fmt(gv2, 0) + '%, 유효 추적율 ' + fmt(S[2].valid, 0) + '% 가 됩니다. 이 차이는 게이트 검출율 ' + p.g + '% 와 절감율 가정에서 나옵니다.');
+    if (S[1].lead > 1.5 || S[2].lead > 1.5) lines.push('리드타임이 늘고 있습니다. 코딩이 빨라져도 리뷰 가능 건수가 그대로면 대기열만 쌓입니다. "리뷰에 쓰는 시간 비율"을 올려 보세요.');
+    if (p.s < 1) lines.push('속도 배수가 1보다 작습니다. 이 경우 inner loop만으로는 처리량이 줄어듭니다.');
+    lines.forEach(function (t) { rd.appendChild(el('li', '', t)); });
+
+    CHARTS.forEach(function (c, i) { drawChart(chartHosts[i], c, runs); });
+
+    var wt = $('weekly'); wt.textContent = '';
+    var h = el('tr'); h.appendChild(el('th', '', '주'));
+    CHARTS.forEach(function (c) { SCEN.forEach(function (s, si) { h.appendChild(el('th', '', c[1] + ' ' + (si + 1))); }); }); wt.appendChild(h);
+    for (var i = 0; i < runs[0].length; i++) {
+      var tr = el('tr'); tr.appendChild(el('td', '', (i + 1) + '주'));
+      CHARTS.forEach(function (c) { runs.forEach(function (r) { tr.appendChild(el('td', '', fmt(r[i][c[0]], c[3]))); }); });
+      wt.appendChild(tr);
+    }
+    var cap = el('tr'), ctd = el('td', '', '열 번호: 1 = AI 없음, 2 = inner loop만, 3 = inner + outer loop'); ctd.colSpan = 13; ctd.style.textAlign = 'left'; cap.appendChild(ctd); wt.appendChild(cap);
+  }
+  syncInputs(); run();
+})();
+</script>
+</body>
+</html>

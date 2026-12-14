@@ -1,0 +1,121 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>HTTP: 요청(메서드, 경로, 헤더, 본문)과 응답(상태 코드, 헤더, 본문). 2xx 성공, 4xx 호출한 쪽, 5xx 서버. 401 은 인증, 403 은 인가</li>
+    <li>REST: 자원은 명사 URL, 동작은 메서드, 서버는 무상태. 멱등은 GET, PUT, DELETE. POST 는 멱등 아님. 재시도는 Idempotency-Key 로 안전하게</li>
+    <li>FastAPI: 타입 힌트로 검증, 변환, OpenAPI 문서를 한꺼번에. 검증 실패는 422. response_model 은 응답 필드를 걸러 줌. 막는 호출은 def, 모델은 lifespan 에서 한 번 로드</li>
+    <li>스트리밍: 총 시간은 같고 TTFT 가 줄어듦. SSE 는 서버에서 클라이언트로 일방향(text/event-stream, 빈 줄이 이벤트 끝), WebSocket 은 양방향. 프록시 버퍼링 주의</li>
+    <li>인증: API 키는 해시로 저장, JWT 는 서명(무결성)이지 암호화가 아님, OAuth 2.0 은 위임이며 PKCE 와 scope. 속도 제한은 토큰 버킷, 429 와 Retry-After, 지수 백오프와 지터</li>
+    <li>작업 큐: 202 와 job_id 로 즉시 응답, 워커가 처리. 대체로 at-least-once 이므로 멱등으로 설계. 재시도는 일시 오류만, 실패는 DLQ. 대기열 길이 = (도착률 − 처리율) × 시간</li>
+    <li>Docker: 이미지는 읽기 전용 층, 컨테이너는 실행 중 프로세스, 커널은 공유. 변하는 줄을 뒤에 두어 캐시 활용. 비밀은 이미지에 넣지 않음. GPU 드라이버는 호스트, CUDA 런타임은 이미지</li>
+    <li>Kubernetes: 선언한 상태를 조정 루프가 유지. Pod, Deployment, Service. readiness 는 트래픽 제외, liveness 는 재시작, startup 은 느린 시작 유예. GPU 는 정수 단위(nvidia.com/gpu)</li>
+    <li>HPA: ⌈현재 복제본 × 현재 지표 ÷ 목표 지표⌉. 허용 오차 10%, 축소는 기본 5분 안정화. GPU 서버는 스케일 아웃이 느려 여유분이 필요</li>
+    <li>분산 학습: 학습 메모리는 파라미터당 약 16바이트(2 + 2 + 12). 복제는 시간, 샤딩(ZeRO, FSDP)은 메모리를 줄임. 링 all-reduce 전송량 2(N−1)/N × 크기. Ray 는 태스크와 액터</li>
+    <li>실험 추적: 실행마다 코드, 데이터, 환경, 설정, 시드, 점수를 기록. MLflow 는 추적 서버, 아티팩트, 레지스트리 별칭. DVC 는 Git 에 해시 포인터, 데이터는 원격 저장소</li>
+    <li>CI/CD: 코드 시험에 평가 게이트(골든셋 점수 기준)를 더함. 관측 가능성은 로그, 메트릭, 트레이스. 200 OK 와 품질 정상은 다름</li>
+    <li>OpenTelemetry: trace 안에 span 들의 부모-자식 나무. traceparent 헤더로 서비스 간 전파. gen_ai 속성은 아직 개발 단계</li>
+  </ul>
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>이름</th><th>식 또는 기준</th></tr>
+    <tr><td class="id">대기열 길이</td><td>(도착률 − 처리율) × 시간</td></tr>
+    <tr><td class="id">토큰 버킷</td><td>토큰 = min(용량, 기존 + 경과 시간 × 보충 속도), 요청마다 소비</td></tr>
+    <tr><td class="id">지수 백오프</td><td>대기 = min(상한, 시작 × 2의 거듭제곱) + 지터</td></tr>
+    <tr><td class="id">HPA</td><td>⌈현재 복제본 × 현재 지표 ÷ 목표 지표⌉</td></tr>
+    <tr><td class="id">startup 허용 시간</td><td>failureThreshold × periodSeconds</td></tr>
+    <tr><td class="id">학습 메모리</td><td>(2 + 2 + 12) × 파라미터 수 바이트(활성값 제외)</td></tr>
+    <tr><td class="id">링 all-reduce</td><td>GPU 당 전송량 2(N−1)/N × 데이터 크기</td></tr>
+    <tr><td class="id">게이트 통과선</td><td>⌈문항 수 × (기준 − 허용 하락)⌉</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>구분</th><th>핵심 차이</th></tr>
+    <tr><td class="id">401 / 403</td><td>누구인지 모름 / 알지만 권한 없음</td></tr>
+    <tr><td class="id">PUT / POST</td><td>멱등, 덮어쓰기 / 멱등 아님, 새로 만들기</td></tr>
+    <tr><td class="id">SSE / WebSocket</td><td>서버에서 클라이언트로 / 양방향</td></tr>
+    <tr><td class="id">readiness / liveness / startup</td><td>트래픽 제외 / 재시작 / 느린 시작 유예</td></tr>
+    <tr><td class="id">DDP / FSDP</td><td>모델 전체 복제 / 상태를 GPU 들이 나눠 보관</td></tr>
+    <tr><td class="id">로그 / 메트릭 / 트레이스</td><td>사건 기록 / 집계 수치 / 요청 한 건의 경로</td></tr>
+  </table></div>
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">HTTP</span></dt><dd>웹에서 요청과 응답을 주고받는 통신 규약. 의미 규칙은 RFC 9110</dd>
+    <dt><span class="mono">REST</span></dt><dd>자원을 URL 로, 동작을 메서드로 표현하고 서버를 무상태로 두는 API 설계 스타일</dd>
+    <dt>멱등성 <span class="mono">idempotent</span></dt><dd>같은 요청을 여러 번 해도 서버 상태가 한 번 한 것과 같은 성질</dd>
+    <dt><span class="mono">Idempotency-Key</span></dt><dd>재시도해도 한 번만 처리되게 요청에 붙이는 고유 키 헤더(IETF 초안 단계)</dd>
+    <dt><span class="mono">RFC 9457</span></dt><dd>오류 응답의 표준 JSON 형식(Problem Details)</dd>
+    <dt><span class="mono">OpenAPI</span></dt><dd>API 구조를 기계가 읽는 형식으로 적은 개방 명세. FastAPI 가 자동 생성</dd>
+    <dt><span class="mono">Pydantic</span></dt><dd>타입 힌트로 데이터 검증과 변환을 하는 파이썬 라이브러리</dd>
+    <dt><span class="mono">ASGI</span></dt><dd>비동기와 WebSocket 을 다루는 파이썬 웹 서버 규격. WSGI 의 후속</dd>
+    <dt><span class="mono">lifespan</span></dt><dd>서버 시작과 종료 때 한 번 실행하는 자리. 모델 로드에 사용</dd>
+    <dt><span class="mono">TTFT</span></dt><dd>Time To First Token. 첫 토큰이 보이기까지의 시간</dd>
+    <dt><span class="mono">SSE</span> 서버 전송 이벤트</dt><dd>text/event-stream 형식으로 서버가 클라이언트에 일방향으로 보내는 스트림</dd>
+    <dt><span class="mono">WebSocket</span></dt><dd>연결 하나로 양방향 메시지를 주고받는 프로토콜(RFC 6455)</dd>
+    <dt>인증 <span class="mono">authentication</span></dt><dd>누구인지 확인하는 일</dd>
+    <dt>인가 <span class="mono">authorization</span></dt><dd>그 일을 해도 되는지 확인하는 일</dd>
+    <dt><span class="mono">JWT</span></dt><dd>서명된 JSON 토큰(RFC 7519). 본문은 인코딩일 뿐 암호화가 아님</dd>
+    <dt><span class="mono">OAuth 2.0</span></dt><dd>비밀번호를 주지 않고 접근 권한을 위임하는 프레임워크(RFC 6749)</dd>
+    <dt><span class="mono">PKCE</span></dt><dd>인가 코드 가로채기를 막는 OAuth 확장(RFC 7636)</dd>
+    <dt><span class="mono">scope</span></dt><dd>OAuth 토큰이 허용하는 권한의 범위</dd>
+    <dt><span class="mono">HMAC</span></dt><dd>비밀키와 해시로 만드는 메시지 인증 코드. HS256 서명의 바탕</dd>
+    <dt>토큰 버킷 <span class="mono">token bucket</span></dt><dd>일정 속도로 채워지는 요청권을 소비하는 속도 제한 방식. 순간 몰림 허용</dd>
+    <dt>지수 백오프 <span class="mono">backoff</span></dt><dd>재시도 대기를 1, 2, 4초처럼 두 배씩 늘리는 방법</dd>
+    <dt>지터 <span class="mono">jitter</span></dt><dd>재시도 시각이 한꺼번에 몰리지 않게 대기에 더하는 무작위 흔들림</dd>
+    <dt>작업 큐 <span class="mono">task queue</span></dt><dd>작업을 브로커에 넣고 워커가 꺼내 처리하는 구조</dd>
+    <dt>브로커 <span class="mono">broker</span></dt><dd>메시지를 보관하고 전달하는 중간 저장소(Redis, RabbitMQ 등)</dd>
+    <dt><span class="mono">at-least-once</span></dt><dd>최소 한 번 전달. 유실은 없지만 중복 가능</dd>
+    <dt>데드 레터 큐 <span class="mono">DLQ</span></dt><dd>반복 실패한 작업을 따로 모아 두는 큐</dd>
+    <dt><span class="mono">Celery / RQ</span></dt><dd>파이썬 작업 큐 도구. Celery 는 기능이 풍부, RQ 는 Redis 기반으로 단순</dd>
+    <dt>이미지 <span class="mono">image</span></dt><dd>컨테이너 실행에 필요한 것을 담은 읽기 전용 층의 묶음</dd>
+    <dt>컨테이너 <span class="mono">container</span></dt><dd>이미지를 실행한, 호스트 커널을 공유하는 격리된 프로세스</dd>
+    <dt><span class="mono">Dockerfile</span></dt><dd>이미지를 만드는 줄 단위 레시피. 줄마다 층이 되고 캐시됨</dd>
+    <dt><span class="mono">namespace / cgroup</span></dt><dd>보이는 범위를 나누는 격리 기능 / CPU 와 메모리 사용량 제한</dd>
+    <dt><span class="mono">OCI</span></dt><dd>Open Container Initiative. 컨테이너 이미지와 실행의 개방 표준</dd>
+    <dt><span class="mono">NVIDIA Container Toolkit</span></dt><dd>컨테이너가 호스트의 GPU 드라이버를 쓰게 연결하는 도구</dd>
+    <dt><span class="mono">Pod</span></dt><dd>쿠버네티스에서 컨테이너를 담는 가장 작은 배포 단위</dd>
+    <dt><span class="mono">Deployment</span></dt><dd>같은 파드를 N 개 유지하고 롤링 업데이트를 관리하는 객체</dd>
+    <dt><span class="mono">Service</span></dt><dd>바뀌는 파드들 앞의 고정된 접속 주소와 부하 분산</dd>
+    <dt><span class="mono">HPA</span></dt><dd>Horizontal Pod Autoscaler. 지표에 따라 파드 수를 늘리고 줄임</dd>
+    <dt><span class="mono">readiness / liveness / startup probe</span></dt><dd>트래픽 수신 준비 확인 / 생존 확인과 재시작 / 느린 시작 동안 다른 확인 유예</dd>
+    <dt><span class="mono">KServe</span></dt><dd>쿠버네티스 위에서 모델을 서빙하게 해 주는 도구(옛 이름 KFServing)</dd>
+    <dt><span class="mono">DDP</span></dt><dd>모델을 GPU 마다 복제하고 기울기를 all-reduce 로 평균하는 데이터 병렬</dd>
+    <dt><span class="mono">all-reduce</span></dt><dd>모든 참가자의 값을 합쳐 모두에게 같은 결과를 돌려주는 집합 통신</dd>
+    <dt><span class="mono">ZeRO / FSDP</span></dt><dd>학습 상태(파라미터, 기울기, 옵티마이저 상태)를 GPU 들에 나눠 보관해 메모리를 줄임</dd>
+    <dt>텐서 병렬 / 파이프라인 병렬</dt><dd>한 층의 행렬을 쪼갬 / 층 묶음을 GPU 단계로 나눔</dd>
+    <dt><span class="mono">NCCL</span></dt><dd>NVIDIA GPU 사이의 집합 통신 라이브러리</dd>
+    <dt><span class="mono">Ray</span></dt><dd>파이썬 분산 실행 프레임워크. 태스크(상태 없음)와 액터(상태 있음)</dd>
+    <dt>체크포인트 <span class="mono">checkpoint</span></dt><dd>학습 중간 상태를 저장해 장애 뒤 이어서 하게 하는 것</dd>
+    <dt><span class="mono">MLflow</span></dt><dd>실험 추적, 아티팩트, 모델 레지스트리를 갖춘 오픈 소스 플랫폼</dd>
+    <dt>아티팩트 <span class="mono">artifact</span></dt><dd>실행이 만든 결과물(모델 파일, 그림, 보고서)</dd>
+    <dt>모델 별칭 <span class="mono">alias</span></dt><dd>레지스트리에서 특정 모델 버전을 가리키는 이름(예: champion)</dd>
+    <dt><span class="mono">DVC</span></dt><dd>큰 데이터와 모델을 해시 포인터로 Git 과 함께 버전 관리하는 도구</dd>
+    <dt>골든셋 <span class="mono">golden set</span></dt><dd>정답이나 채점 기준이 있는 대표 질문 묶음. 평가 게이트의 기준</dd>
+    <dt>평가 게이트 <span class="mono">eval gate</span></dt><dd>평가 점수가 기준 미달이면 배포를 막는 CI 단계</dd>
+    <dt>관측 가능성 <span class="mono">observability</span></dt><dd>밖에서 본 신호(로그, 메트릭, 트레이스)로 안의 상태를 추론할 수 있는 정도</dd>
+    <dt><span class="mono">trace / span</span></dt><dd>요청 한 건의 전체 기록 / 그 안의 한 단계</dd>
+    <dt><span class="mono">OpenTelemetry</span></dt><dd>트레이스, 메트릭, 로그를 만들고 내보내는 벤더 중립 표준</dd>
+    <dt><span class="mono">traceparent</span></dt><dd>서비스 사이에 trace 를 잇는 W3C 표준 HTTP 헤더</dd>
+    <dt>표집 <span class="mono">sampling</span></dt><dd>모든 trace 를 저장하지 않고 일부만 남기는 방식</dd>
+  </dl>
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>FastAPI 로 작은 모델 서버를 만들고 /docs 에서 직접 호출해 본다 (레슨 2)</li>
+    <li>SSE 스트리밍 엔드포인트를 만들고 프록시 버퍼링 설정을 확인해 본다 (레슨 3)</li>
+    <li>API 키를 해시로 저장하고 키별 속도 제한을 붙여 본다 (레슨 4)</li>
+    <li>Redis 와 Celery 또는 RQ 로 작업 큐를 띄우고 재시도와 멱등 키를 시험한다 (레슨 5)</li>
+    <li>서버와 워커를 Dockerfile 로 포장하고 Compose 로 함께 띄운다 (레슨 6)</li>
+    <li>kind 나 minikube 에서 Deployment, Service, probe 를 적용하고 롤링 업데이트를 관찰한다 (레슨 7)</li>
+    <li>작은 모델로 DDP 를 CPU 에서 돌려 보고, FSDP 문서를 읽어 둔다 (레슨 8)</li>
+    <li>MLflow 서버를 띄워 실행 3개를 비교하고, DVC 로 데이터 한 파일을 버전 관리한다 (레슨 9)</li>
+    <li>평가 게이트가 있는 GitHub Actions 와 OpenTelemetry 트레이스를 작은 프로젝트에 붙인다 (레슨 10)</li>
+    <li>서빙 엔진은 <a href="llmeng.html#l9">llmeng.html#l9</a>, 보안은 <a href="aisec.html#l1">aisec.html#l1</a>, 에이전트 운영은 <a href="agenteng.html#l10">agenteng.html#l10</a>, 전체 지도는 <a href="roadmap.html">roadmap.html</a> 에서 이어 간다</li>
+  </ul>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 도구와 서비스의 이름, 옵션, 버전은 2026년 11~12월 공식 자료 확인 기준이며 FastAPI, MLflow, DVC, Kubernetes, OpenTelemetry 의 인터페이스는 자주 바뀌므로 사용 전에 공식 문서에서 다시 확인하세요. 작성일 2026-11-30. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
+</footer>

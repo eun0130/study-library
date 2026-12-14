@@ -1,0 +1,213 @@
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 12</span></div>
+  <h2>알고리즘 비교와 교차 검증</h2>
+  <p class="hook">가장 단순한 로지스틱 회귀가 랜덤 포레스트와 부스팅을 이긴다면 믿으시겠어요? 이 레슨의 가상 데이터에서는 정말 그렇습니다. 그리고 왜 그런지 따져 보는 것이 진짜 공부입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>"결함 예측에는 이 알고리즘이 최고다"라는 말은 대개 한 번의 시험으로 정해집니다. 하지만 시험 데이터를 나누는 방법이 조금만 달라져도 순위가 바뀔 수 있습니다. 그래서 <b>같은 조건</b>(같은 데이터 분할, 같은 지표, 같은 전처리)에서 여러 알고리즘을 <b>여러 번</b> 시험해 평균과 흔들림을 함께 봅니다. 이것이 교차 검증(cross-validation)이고, 이 레슨의 도구입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>달리기 선수 일곱 명을 뽑는다고 합시다. 한 번만 달리게 하면 그날 컨디션에 따라 순위가 바뀝니다. 같은 트랙에서 다섯 번 달리게 해서 평균 기록과 기록의 들쭉날쭉함을 봐야 합니다. 또 어떤 선수(kNN, SVM)는 신발 치수(특성의 단위)가 제각각이면 제대로 못 뛰어서 먼저 <b>치수를 맞춰 주는 장비(StandardScaler)</b>가 필요합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">StratifiedKFold</span>. 데이터를 K조각으로 나누되 각 조각의 결함 비율이 비슷하도록 층화합니다. K번 돌려 매번 다른 조각을 시험용으로 씁니다.</li>
+      <li><span class="term">파이프라인(Pipeline)</span>. 전처리(StandardScaler)와 모델을 한 묶음으로 만듭니다. 교차 검증 안에서 전처리가 학습 조각으로만 계산되어 누수가 막힙니다.</li>
+      <li><span class="term">기본값의 함정</span>. 하이퍼파라미터를 건드리지 않은 모델끼리의 비교는 "알고리즘의 우열"이 아니라 "기본값이 이 데이터에 맞는 정도"를 잽니다. 그래서 복잡한 모델이 항상 이기지 않습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 문제 20개짜리 시험지를 4묶음(5문제씩)으로 나눕니다. 1회차에는 묶음 1을 시험으로, 나머지 15문제로 공부합니다. 2회차에는 묶음 2를 시험으로... 이렇게 4번 보고 점수 4개를 평균 냅니다.</p>
+      <p>점수가 70, 74, 66, 70이면 평균은 70이고 흔들림(표준편차)은 약 3입니다. 다른 학생이 평균 71이고 흔들림이 6이면 두 학생의 차이는 운일 수 있습니다. 이것이 곧 교차 검증에서 "평균 ± 표준편차"를 같이 적는 이유입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>모델 선택의 고민</b>결함 예측에는 로지스틱, 트리, 신경망 등 수많은 알고리즘이 쓰여 왔습니다. 어느 것이 나은지 알고 싶습니다. <em>그런데</em> 데이터와 평가 방식이 연구마다 달라 결론이 엇갈렸습니다.</li>
+      <li><b>NASA 데이터 시기의 연구</b>NASA 데이터셋으로 한 연구에서는 분류 기법이 성능에 큰 영향을 주지 않는다는 결과가 나왔습니다. <em>그런데</em> 그 데이터는 잡음이 많고 한 환경의 소프트웨어만 담고 있었습니다(출처: 아래 Ghotra 등 논문 초록).</li>
+      <li><b>2015 · Ghotra, McIntosh, Hassan</b>ICSE 2015(이탈리아 피렌체)에서 그 연구를 정제한 NASA 데이터와 PROMISE 데이터로 다시 확인했습니다. 이번에는 기법들이 통계적으로 구분되는 그룹으로 나뉘었고, 어떤 기법은 꾸준히 다른 기법보다 나았습니다. <em>그런데</em> 그 연구 결과가 내 데이터에도 그대로 맞을까요?</li>
+      <li><b>교훈</b>"기법이 중요한가"는 데이터와 평가 설계에 따라 달라집니다. 그래서 내 데이터에서, 같은 조건으로, 여러 번 재 봐야 합니다. <em>그런데</em> 기본값만 비교했으니 튜닝하면 순위가 달라질 수 있습니다. 다음 레슨에서 튜닝과 시간 순서 분할을 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 일곱 알고리즘의 성격</div>
+    <div class="tbl"><table>
+      <tr><th>알고리즘</th><th>한 줄 성격</th><th>스케일러</th></tr>
+      <tr><td class="id">로지스틱</td><td>특성의 가중합을 확률로. 단순, 해석 쉬움</td><td>권장</td></tr>
+      <tr><td class="id">결정 트리</td><td>예/아니오 질문을 이어 분류. 깊게 자라 과적합</td><td>불필요</td></tr>
+      <tr><td class="id">랜덤 포레스트</td><td>트리 여러 그루의 다수결</td><td>불필요</td></tr>
+      <tr><td class="id">HistGB</td><td>이전 트리의 실수를 다음 트리가 고침(부스팅)</td><td>불필요</td></tr>
+      <tr><td class="id">SVM(RBF)</td><td>곡선 경계로 두 클래스를 가름</td><td>필수에 가까움</td></tr>
+      <tr><td class="id">kNN</td><td>가까운 이웃 k개의 다수결</td><td>필수에 가까움</td></tr>
+      <tr><td class="id">나이브 베이즈</td><td>특성이 서로 독립이라 가정하고 확률 곱</td><td>불필요</td></tr>
+    </table></div>
+    <div class="chips"><span class="chip">거리 기반은 스케일 필수</span><span class="chip">트리 계열은 스케일 불필요</span><span class="chip">기본값 비교는 출발점일 뿐</span></div>
+    <div class="note"><b>SVC(probability=True)</b> scikit-learn 1.9에서 이 인자는 폐기 예정이 되었고 1.11에서 제거된다는 경고가 나옵니다(1.9.1에서 실행해 확인). 확률이 필요하면 경고가 안내하는 대로 <code>CalibratedClassifierCV(SVC(), ensemble=False)</code>를 씁니다. 이 레슨은 probability를 쓰지 않고, roc_auc 점수를 SVM의 decision_function으로 계산하게 맡깁니다.</div>
+    <div class="note"><b>회사 데이터에서는 섞는 교차 검증을 그대로 쓰지 마세요</b> 이 레슨의 가상 데이터는 행끼리 독립이라 <code>shuffle=True</code>가 괜찮습니다. 실제 표에는 같은 파일이 릴리스마다 다시 나오고 시간 순서가 있습니다. 같은 파일을 한쪽에만 두는 <code>GroupKFold</code>나 과거로 학습해 미래로 시험하는 분할(<a href="#l7">레슨 7</a>)로 바꿔야 점수가 부풀지 않습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>"기법은 중요하지 않다"를 다시 시험하다</b>Ghotra, McIntosh, Hassan은 NASA 데이터에서 분류 기법이 결함 예측 성능에 큰 영향을 주지 않는다는 이전 연구를 다시 시험했습니다. 그 데이터가 잡음이 많고 한 환경에 치우쳤다고 지적하며, 정제한 NASA 데이터와 오픈소스 PROMISE 데이터에서 반복했더니 일부 기법이 다른 기법보다 꾸준히 좋은 모델을 만들었다고 보고합니다. 교훈: 한 데이터셋의 결론을 일반화하지 말고, 데이터 품질과 평가 설계를 함께 의심하세요. 이 레슨의 가상 데이터 결과는 이 논문의 결과가 아니며, 비교를 직접 해 보는 연습입니다.<small class="src">출처: Ghotra, McIntosh, Hassan, "Revisiting the Impact of Classification Techniques on the Performance of Defect Prediction Models," ICSE 2015, pp. 789-800, DOI 10.1109/ICSE.2015.91.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">일곱 알고리즘을 같은 조건에서 5겹 교차 검증으로 비교하기</p>
+      <p class="pm">준비물: Colab 또는 <code>pip install numpy pandas scikit-learn</code> · 약 15분(랜덤 포레스트 때문에 컴퓨터에 따라 수십 초 걸릴 수 있음). 데이터는 가상 예시 데이터입니다.</p>
+      <ol class="steps">
+        <li>아래 코드를 통째로 복사해 실행합니다(시드 고정, 모든 모델은 기본값).
+<pre class="code">import numpy as np
+import pandas as pd
+
+def make_defect_data(n=2000, seed=42):
+    """가상 예시: 파일 단위 코드 지표와 결함 여부(1=결함)."""
+    rng = np.random.default_rng(seed)
+    loc = np.round(rng.lognormal(5.0, 0.8, n)).astype(int) + 10      # 코드 줄 수
+    cc = np.round(loc / 25 + rng.poisson(2, n)).astype(int) + 1      # 순환 복잡도
+    churn = rng.poisson(loc * 0.08)                                  # 최근 3개월 바뀐 줄 수
+    devs = rng.integers(1, 9, n)                                     # 고친 개발자 수
+    age = rng.integers(1, 61, n)                                     # 파일 나이(개월)
+    past = rng.poisson(0.3 + churn / 150)                            # 과거 버그 수정 횟수
+    z = (-3.6 + 0.05 * cc + 0.006 * churn + 0.22 * devs + 0.7 * past
+         - 0.02 * age + 1.3 * ((churn &gt; 30) &amp; (devs &gt;= 6))      # 많이 바뀌고 여럿이 고친 파일
+         + rng.normal(0, 0.4, n))
+    defect = (rng.random(n) &lt; 1 / (1 + np.exp(-z))).astype(int)
+    return pd.DataFrame({"loc": loc, "cc": cc, "churn": churn, "devs": devs,
+                         "age": age, "past_bugs": past, "defect": defect})
+from sklearn.model_selection import StratifiedKFold, cross_validate
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
+from sklearn.svm import SVC
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
+
+df = make_defect_data()
+X = df.drop(columns="defect"); y = df["defect"]
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+models = {
+    "로지스틱":   make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+    "결정트리":   DecisionTreeClassifier(random_state=0),
+    "랜덤포레스트": RandomForestClassifier(random_state=0),
+    "HistGB":     HistGradientBoostingClassifier(random_state=0),
+    "SVM(RBF)":   make_pipeline(StandardScaler(), SVC()),
+    "kNN(k=5)":   make_pipeline(StandardScaler(), KNeighborsClassifier()),
+    "나이브베이즈": GaussianNB(),
+}
+scoring = {"auc": "roc_auc", "pr": "average_precision", "rec": "recall", "f1": "f1"}
+print("모델            AUC          PR-AUC     recall   F1")
+for name, m in models.items():
+    r = cross_validate(m, X, y, cv=cv, scoring=scoring)
+    print(f"{name:10s} {r['test_auc'].mean():.3f}±{r['test_auc'].std():.3f} "
+          f"{r['test_pr'].mean():.3f}±{r['test_pr'].std():.3f} "
+          f"{r['test_rec'].mean():.3f}  {r['test_f1'].mean():.3f}")
+
+# 스케일러 유무 (kNN은 거리 기반이라 단위에 민감)
+for nm, m in {"kNN 스케일 없음": KNeighborsClassifier(), "kNN 스케일 있음": models["kNN(k=5)"]}.items():
+    print(nm, round(cross_validate(m, X, y, cv=cv, scoring="roc_auc")["test_score"].mean(), 3))
+
+# 분할 시드를 바꿔도 순위가 유지되는가
+for s in (1, 2, 3):
+    cv2 = StratifiedKFold(5, shuffle=True, random_state=s)
+    res = {n: round(float(cross_validate(models[n], X, y, cv=cv2, scoring="roc_auc")["test_score"].mean()), 3)
+           for n in ("로지스틱", "랜덤포레스트", "HistGB")}
+    print("seed", s, res)</pre>
+          <span class="out">예상 결과(sklearn 버전에 따라 끝자리가 조금 다를 수 있습니다):</span>
+<pre class="code">모델            AUC          PR-AUC     recall   F1
+로지스틱       0.750±0.016 0.415±0.030 0.110  0.183
+결정트리       0.569±0.031 0.184±0.021 0.280  0.271
+랜덤포레스트     0.694±0.025 0.346±0.028 0.160  0.241
+HistGB     0.688±0.042 0.333±0.037 0.220  0.296
+SVM(RBF)   0.651±0.038 0.344±0.044 0.107  0.174
+kNN(k=5)   0.661±0.015 0.264±0.020 0.197  0.265
+나이브베이즈     0.735±0.017 0.368±0.035 0.307  0.362
+kNN 스케일 없음 0.609
+kNN 스케일 있음 0.661
+seed 1 {'로지스틱': 0.75, '랜덤포레스트': 0.703, 'HistGB': 0.683}
+seed 2 {'로지스틱': 0.752, '랜덤포레스트': 0.7, 'HistGB': 0.685}
+seed 3 {'로지스틱': 0.748, '랜덤포레스트': 0.698, 'HistGB': 0.692}</pre></li>
+        <li>AUC 열을 봅니다. 로지스틱 0.750이 1등이고 나이브 베이즈 0.735가 뒤를 잇습니다. 결정 트리는 0.569로 꼴찌입니다.<span class="out">관찰할 점: 랜덤 포레스트 0.694와 HistGB 0.688은 로지스틱보다 낮습니다. 표준편차(±)와 비교해 보세요. 로지스틱과의 차이(0.056, 0.062)는 표준편차 0.016~0.042와 비슷하거나 더 큽니다.</span></li>
+        <li>recall과 F1 열은 임계값 0.5 기준입니다. 로지스틱은 AUC가 가장 높은데 recall이 0.110으로 낮고, 나이브 베이즈는 recall 0.307, F1 0.362로 가장 높습니다.<span class="out">관찰할 점: AUC 순위와 F1 순위가 다릅니다. 지표마다 보는 것이 다르기 때문입니다(레슨 4).</span></li>
+        <li>kNN 두 줄을 봅니다. 스케일러가 없으면 0.609, 있으면 0.661입니다. 마지막 세 줄은 분할 시드를 바꿔도 로지스틱이 늘 가장 위라는 것을 보여 줍니다.<span class="out">관찰할 점: 로지스틱 0.748~0.752, 랜덤 포레스트 0.698~0.703, HistGB 0.683~0.692로 순위가 유지됩니다.</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>LogisticRegression(max_iter=1000)</code>을 <code>LogisticRegression(max_iter=1000, class_weight="balanced")</code>로 바꿔 recall이 어떻게 달라지는지 봅니다(레슨 5의 효과). 이 설정에서는 recall이 0.110에서 0.677로 오릅니다.</p>
+      <p class="try"><b>바꿔 보기</b> <code>DecisionTreeClassifier(random_state=0)</code>에 <code>max_depth=3</code>을 넣어 보세요. 가지를 제한하면 AUC가 오르는지 확인합니다. 이 설정에서는 0.569에서 0.670으로 오릅니다.</p>
+      <details><summary>결과 확인</summary><p>이 가상 데이터는 결함 확률이 특성의 가중합에 가까운 구조로 만들어졌기 때문에 단순한 선형 모델이 유리합니다. 그래서 "트리가 로지스틱을 못 이긴다"는 이 데이터의 성격과 기본값이 만든 결과이지, 일반적인 법칙이 아닙니다. 실제 프로젝트에서는 반대가 될 수 있으므로, 비교는 항상 내 데이터로 다시 해야 합니다. 또 튜닝 전의 결과입니다. 다음 레슨에서 튜닝합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>거리는 단위를 먹는다</b> kNN과 SVM은 거리를 쓰므로 StandardScaler가 필수입니다. 트리는 비교만 해서 필요 없습니다.</p><p><b>평균은 흔들림과 한 쌍</b> 교차 검증 결과는 항상 "평균 ± 표준편차"로 씁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기</p>
+      <p>한 동료가 이렇게 작업했습니다. "전체 데이터에 StandardScaler.fit_transform을 한 다음 5겹 교차 검증으로 kNN을 평가했어요." 어디가 문제이고 어떻게 고쳐야 할까요?</p>
+      <details><summary>힌트 1</summary><p>스케일러의 평균과 표준편차는 어느 데이터로 계산되었나요? 시험 조각의 정보가 들어 있지 않나요?</p></details>
+      <details><summary>힌트 2</summary><p>레슨의 핵심 개념 2번을 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>전체 데이터로 스케일러를 맞추면 시험 조각의 평균과 분산 정보가 학습에 새어 듭니다(가벼운 누수). make_pipeline(StandardScaler(), KNeighborsClassifier())처럼 묶어 cross_validate에 넣으면 매 겹마다 학습 조각으로만 스케일러가 계산됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">내기: 순위가 바뀔까?</p>
+      <p>실습 코드에서 랜덤 포레스트의 <code>n_estimators</code>를 100(기본)에서 500으로 올리면 AUC가 로지스틱(0.750)을 넘을까요? 예상을 먼저 적고 실행해서 확인한 뒤, 결과를 한 문장으로 설명해 보세요.</p>
+      <details><summary>힌트 1</summary><p>트리를 늘리면 흔들림이 줄어들지만, 구조적 한계(데이터의 성격)도 사라질까요?</p></details>
+      <details><summary>힌트 2</summary><p>실제로 실행해 보면 됩니다. 값만 바꾸면 됩니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>넘지 못합니다. 이 실습 설정에서 n_estimators=500의 AUC는 0.694(표준편차 0.032)로 100개일 때와 같았습니다. 트리를 늘리면 흔들림은 줄 수 있어도, 데이터의 성격 때문에 생긴 격차는 그대로입니다. 알고리즘을 더 복잡하게 바꾸기보다 특성, 불균형 처리, 튜닝을 보는 편이 낫다는 뜻입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>StratifiedKFold에서 "층화(stratified)"는 무엇을 뜻하나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>각 조각의 결함 비율을 전체와 비슷하게 맞춘다</button>
+        <button class="opt" type="button" data-why="데이터를 섞는 것은 shuffle 옵션의 역할이고, 층화는 클래스 비율을 맞추는 것입니다.">데이터를 무작위로 섞는다</button>
+        <button class="opt" type="button" data-why="조각의 크기가 같다는 점은 맞을 수 있지만 층화의 핵심은 클래스 비율 유지입니다.">조각의 크기를 모두 같게 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 결함이 15%뿐인 데이터에서 조각마다 결함이 0개가 되는 불상사를 막아 줍니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>다음 중 StandardScaler가 꼭 필요한(없으면 성능이 크게 흔들리는) 알고리즘은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="랜덤 포레스트는 값의 크기 비교만 하므로 단위가 달라도 결과가 거의 같습니다.">랜덤 포레스트</button>
+        <button class="opt" type="button" data-why="결정 트리는 한 특성씩 기준값으로 가르므로 단위 차이의 영향을 받지 않습니다.">결정 트리</button>
+        <button class="opt" type="button" data-ok>kNN</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 실습에서 kNN은 스케일 없음 0.609, 있음 0.661로 달라졌습니다. loc는 수백인데 devs는 1~8이니 거리를 loc가 독차지하기 때문입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>이 레슨의 가상 데이터 결과(로지스틱 0.750, 랜덤 포레스트 0.694)에서 올바른 해석은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="한 가상 데이터의 기본값 결과로 모든 프로젝트의 법칙을 말할 수 없습니다. 일반화가 지나칩니다.">결함 예측에서는 로지스틱이 항상 가장 좋다</button>
+        <button class="opt" type="button" data-ok>이 데이터에서 기본값끼리는 로지스틱이 낫다. 다른 데이터나 튜닝 후에는 달라질 수 있다</button>
+        <button class="opt" type="button" data-why="튜닝 전 기본값 결과일 뿐이라 랜덤 포레스트가 나쁜 알고리즘이라고 단정할 수는 없습니다.">랜덤 포레스트는 쓸모없는 알고리즘이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 결과에는 항상 "어떤 데이터에서, 어떤 설정으로"를 붙여 읽는 습관을 들이세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 함정</small>AUC가 가장 높은 로지스틱의 recall은 0.110이고, 나이브 베이즈는 AUC가 낮지만 recall 0.307입니다. 결함을 더 많이 찾고 싶다면 나이브 베이즈를 골라야 할까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="recall은 임계값 0.5에서의 값일 뿐이라 이 숫자만으로 모델을 갈아타는 것은 성급합니다.">그렇다. recall이 높으니 무조건 낫다</button>
+        <button class="opt" type="button" data-why="AUC가 높다고 해서 임계값 0.5에서의 recall까지 높은 것은 아닙니다. 둘은 다른 질문입니다.">그렇지 않다. AUC가 높으면 recall도 항상 높다</button>
+        <button class="opt" type="button" data-ok>아니다. 로지스틱의 임계값을 낮추거나 class_weight를 쓰면 recall을 올릴 수 있어 먼저 같은 조건으로 맞춰야 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 레슨 5에서 class_weight를 쓰면 로지스틱의 recall이 0.111에서 0.667로 올랐습니다. 조건을 맞춘 뒤에 비교해야 공정합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span></div><p>ADsP 데이터 마이닝 영역에서 의사결정나무, 로지스틱 회귀, 앙상블 기법의 특징을 구분하는 문제와 연결됩니다(커뮤니티 교본 기준, 공식 범위는 확인 필요). 빅데이터분석기사 실기에서는 여러 모델을 학습하고 교차 검증으로 성능을 비교하는 작업이 나올 수 있습니다(확인 필요).</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>통계적 비교</b> 두 모델의 차이가 운인지 판단하는 방법(반복 교차 검증, Wilcoxon 검정 등)을 찾아보세요.</li>
+    <li><b>하이퍼파라미터 튜닝</b> 기본값 비교의 한계를 넘는 방법은 <a href="#l7">레슨 7</a>에서 다룹니다.</li>
+    <li><b>알고리즘 이론</b> 트리, 앙상블, SVM의 원리는 <a href="ml.html">ml.html</a>에서 더 자세히 볼 수 있습니다.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>기본값으로 비교하니 단순한 모델이 이겼습니다. 하지만 모델마다 손볼 나사(하이퍼파라미터)가 있습니다. 다음 레슨에서는 격자 탐색과 중첩 교차 검증으로 나사를 조이고, 시간 순서 분할로 미래 정보 누수까지 막아 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

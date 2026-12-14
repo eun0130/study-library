@@ -1,0 +1,161 @@
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>PyTorch 기초</h2>
+  <p class="hook">신경망(뇌를 본뜬 AI 모델) 학습은 다섯 줄이 반복될 뿐입니다. 그중 한 줄만 빠져도 오류 메시지 없이 모델이 조용히 틀립니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>요즘 딥러닝 논문 코드, 오픈소스 모델, 대형 언어모델 튜닝(조금 고쳐 맞추기) 예제는 대부분 <b>PyTorch(파이토치)</b>로 쓰여 있습니다. 모델을 직접 만들거나 고치려면 텐서, 자동 미분, 학습 루프를 읽을 수 있어야 합니다.</p><p>다행히 구조는 단순합니다. NumPy 와 거의 같은 배열(텐서)에, 기울기(값이 바뀔 때 결과가 얼마나 바뀌는지)를 자동으로 계산해 주는 기능이 더해진 것입니다. 이 레슨은 PyTorch 가 설치되어 있다고 가정하고 설명합니다. 코드는 개념을 이해하기 위한 것입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>학습 루프는 <b>양궁 연습</b>입니다. 활을 쏴 보고(순전파, 입력에서 예측까지 계산), 과녁에서 얼마나 빗나갔는지 잽니다(손실, 틀린 정도). 어느 방향으로 얼마나 조준을 고쳐야 할지 계산하고(역전파, 거꾸로 거슬러 계산), 실제로 조준을 고칩니다(step). 이전 화살의 오차 메모를 지우지 않으면(zero_grad 생략) 오차가 겹쳐 엉뚱하게 고치게 됩니다. 한계: 선수는 한 발씩 쏘지만 모델은 데이터 묶음(배치)마다 한 번에 고칩니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key"><li><span class="term">텐서(tensor)와 autograd</span>: 텐서는 GPU(그래픽 카드, 계산을 빠르게 해 줌)에서도 계산되는 다차원 배열입니다. autograd 는 자동 미분 기능입니다. <code>requires_grad=True</code> 인 텐서의 연산을 기록해 두었다가 <code>.backward()</code> 를 부르면 기울기(미분값)가 <code>.grad</code> 에 쌓입니다.</li><li><span class="term">nn.Module</span>: 모델의 기본 클래스입니다. <code>__init__</code> 에서 층(layer)을 만들고 <code>forward</code> 에서 계산 흐름을 씁니다. <code>model(x)</code> 로 부르면 <code>forward</code> 가 실행됩니다(<code>__call__</code>).</li><li><span class="term">학습 루프 5단계</span>: <code>zero_grad</code> → <code>forward</code> → <code>loss</code> → <code>backward</code> → <code>step</code>. 데이터는 <code>Dataset</code> 과 <code>DataLoader</code> 가 배치(한 번에 쓰는 묶음)로 공급합니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 에어컨 온도를 맞추는 일을 생각해 보세요. 너무 더우면 온도를 조금 내리고, 이번에는 너무 추우면 조금 올립니다. 한 번에 확 바꾸면 계속 지나치니 조금씩 고칩니다.</p><p>모델도 똑같습니다. 예측해 보고(순전파), 얼마나 틀렸는지 재고(손실), 어느 쪽으로 고칠지 계산하고(역전파), 학습률(조금씩의 크기)만큼 고칩니다(step). 이것을 반복하면 점점 정답에 가까워집니다. 이것이 곧 <b>학습 루프 5단계</b> 입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain"><li><b>2002년 무렵 · Torch</b>스위스 IDIAP 연구자들이 만든 Torch 는 Lua 언어로 만든 머신러닝 라이브러리이며 PyTorch 의 뿌리입니다. <em>그런데</em> Lua 는 쓰는 사람이 적었고 데이터 과학의 중심은 파이썬이었습니다.</li><li><b>2015년 · TensorFlow 와 정적 그래프</b>Google 이 TensorFlow 를 공개했습니다. 계산 그래프(계산 순서를 그림처럼 나타낸 것)를 먼저 정의하고 나중에 실행하는 방식이라 오류를 찾기가 어려웠습니다. <em>그런데</em> 그래서 코드를 실행하는 즉시 그래프가 만들어지는 define-by-run 방식이 환영받았습니다.</li><li><b>2016~2017년 · PyTorch</b>Facebook 연구팀이 파이썬 중심의 PyTorch 를 공개했습니다(공개는 2017년 1월, PyTorch 공식 블로그 "a year in" 기준). 일반 파이썬처럼 디버깅(오류 원인 찾기)할 수 있어 연구자에게 퍼졌습니다. <em>그런데</em> 연구는 편해졌지만 큰 모델은 성능, 재현성(같은 결과를 다시 얻기), 품질 관리가 문제입니다. 다음이 레슨 10 입니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">텐서, device, autograd</div>
+    <pre class="code"><code>import torch
+x = torch.tensor([[1, 2], [3, 4]])
+print(x.shape, x.dtype)
+# torch.Size([2, 2]) torch.int64
+print(torch.tensor([1.0, 2.0]).dtype)
+# torch.float32          (기본 실수형은 32비트)
+device = "cuda" if torch.cuda.is_available() else "cpu"
+x = x.to(device)         # GPU 가 있으면 GPU 로 이동
+w = torch.tensor(2.0, requires_grad=True)
+y = w ** 2 + 3 * w       # y = w² + 3w
+y.backward()             # dy/dw = 2w + 3
+print(w.grad)
+# tensor(7.)</code></pre><ul class="plain"><li><b>NumPy 와의 관계</b>: <code>torch.from_numpy(a)</code> 와 <code>t.numpy()</code> 로 메모리를 공유하며 오갑니다(CPU 텐서). <code>t.shape</code>, <code>t.reshape</code>, 브로드캐스팅 규칙은 같습니다.</li><li><b>device</b>(계산이 일어나는 장치): 연산하는 텐서와 모델은 <b>같은 device</b> 에 있어야 합니다. 하나는 CPU 에, 하나는 GPU 에 있으면 RuntimeError 가 납니다.</li><li><b>dtype</b>: 정수 텐서는 <code>int64</code>, 실수는 <code>float32</code> 가 기본입니다. NumPy 의 float64 와 다릅니다.</li></ul><div class="trap"><b>자주 틀리는 함정</b>기울기는 <b>덮어쓰지 않고 더해집니다</b>. <code>backward()</code> 를 부를 때마다 <code>.grad</code> 에 쌓이므로, 반복마다 <code>optimizer.zero_grad()</code> 로 비워야 합니다. 빠뜨려도 오류는 나지 않고 학습만 조용히 이상해집니다.</div>
+  </div>
+  <div class="blk"><div class="lab">nn.Module, 손실, 옵티마이저</div>
+    <pre class="code"><code>import torch.nn as nn
+class Net(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.fc1 = nn.Linear(4, 8)
+        self.fc2 = nn.Linear(8, 1)
+    def forward(self, x):
+        return self.fc2(torch.relu(self.fc1(x)))
+net = Net()
+print(sum(p.numel() for p in net.parameters()))
+# 49    (4×8+8) + (8×1+1) = 40 + 9</code></pre><ul class="plain"><li><b>nn.Linear(입력, 출력)</b>: 가중치(입력에 곱하는 값, 출력×입력 개)와 편향(더하는 값, 출력 개)을 가집니다. 파라미터(학습으로 정해지는 값) 수 = 입력×출력 + 출력.</li><li><b>손실 함수</b>: 회귀(숫자 맞히기)는 <code>nn.MSELoss()</code>, 분류(종류 맞히기)는 <code>nn.CrossEntropyLoss()</code> 를 씁니다. 분류용 손실에는 소프트맥스(점수를 확률로 바꾸는 함수)가 안에 들어 있어서, 모델 끝에 소프트맥스를 따로 넣지 않습니다.</li><li><b>옵티마이저</b>(가중치를 고치는 도구): <code>torch.optim.SGD</code>, <code>Adam</code> 등입니다. 고칠 파라미터 <code>model.parameters()</code> 와 학습률 <code>lr</code>(한 번에 고치는 크기)을 줍니다.</li></ul><details class="proc"><summary><span class="pid">손으로 따라가기</span><span class="pn">가중치 하나가 한 번 학습되는 과정</span></summary><div class="pbody"><ol><li>모델 pred = w·x, 입력 x = 2, 정답 10, 시작 w = 1, 학습률 0.1</li><li>순전파: pred = 1×2 = 2</li><li>손실(MSE): (2-10)² = 64</li><li>역전파: dL/dw = 2(pred-정답)·x = 2×(-8)×2 = -32</li><li>step: w = 1 - 0.1×(-32) = <b>4.2</b></li><li>다시 순전파: pred = 8.4, 손실 = (8.4-10)² = 2.56. 손실이 64 에서 2.56 으로 줄었습니다.</li></ol></div></details>
+  </div>
+  <div class="blk"><div class="lab">학습 루프와 DataLoader</div>
+    <pre class="code"><code>model = Net().to(device)
+loss_fn = nn.MSELoss()
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+for epoch in range(10):
+    for xb, yb in loader:
+        xb, yb = xb.to(device), yb.to(device)
+        opt.zero_grad()            # 1 기울기 비우기
+        pred = model(xb)           # 2 순전파
+        loss = loss_fn(pred, yb)   # 3 손실
+        loss.backward()            # 4 역전파
+        opt.step()                 # 5 가중치 갱신</code></pre><pre class="code"><code>from torch.utils.data import Dataset, DataLoader
+class DS(Dataset):
+    def __init__(self, X, y):
+        self.X, self.y = X, y
+    def __len__(self):
+        return len(self.X)
+    def __getitem__(self, i):
+        return self.X[i], self.y[i]
+loader = DataLoader(DS(X, y), batch_size=32, shuffle=True)</code></pre><ul class="plain"><li><b>Dataset</b>: <code>__len__</code>(전체 개수)과 <code>__getitem__</code>(i 번째 샘플)만 구현하면 됩니다. 레슨 3 의 매직 메서드입니다.</li><li><b>DataLoader</b>: 데이터를 배치로 묶고(<code>batch_size</code>), 섞고(<code>shuffle=True</code>, 학습용만), 여러 일꾼이 나눠 읽습니다(<code>num_workers</code>).</li><li><b>epoch 와 batch</b>: epoch 는 전체 데이터를 한 바퀴 도는 것이고, batch 는 한 번 갱신에 쓰는 묶음입니다. 1000개 데이터, batch 32 면 한 epoch 에 32번(31.25 → 올림) 갱신합니다.</li></ul>
+  </div>
+  <div class="blk"><div class="lab">평가 모드, 저장과 로드</div>
+    <pre class="code"><code>model.eval()                     # 드롭아웃·배치정규화를 평가 모드로
+with torch.no_grad():            # 기울기 기록 끔 (메모리·속도 이득)
+    pred = model(x_test.to(device))
+model.train()                    # 다시 학습 모드로
+torch.save(model.state_dict(), "m.pt")
+model = Net()
+model.load_state_dict(torch.load("m.pt"))</code></pre><div class="tbl"><table><tr><th>항목</th><th>하는 일</th><th>헷갈림</th></tr><tr><td><code>model.train()</code></td><td>드롭아웃(일부 연결을 끔) 켬, 배치정규화는 배치 통계 사용</td><td>기울기와 무관</td></tr><tr><td><code>model.eval()</code></td><td>드롭아웃 끔, 배치정규화는 저장된 통계 사용</td><td>기울기 계산은 계속됨</td></tr><tr><td><code>torch.no_grad()</code></td><td>기울기 기록을 끔</td><td>드롭아웃 동작은 그대로</td></tr><tr><td><code>state_dict</code></td><td>가중치만 담은 딕셔너리(권장 저장 대상)</td><td>모델 구조(클래스 코드)는 따로 필요</td></tr></table></div><p class="note"><b>남이 준 모델 파일 주의</b> <code>.pt</code> 파일은 pickle(파이썬 객체를 통째로 저장하는 형식)이라 불러올 때 숨은 코드가 실행될 수 있습니다. PyTorch 2.6 부터 <code>torch.load</code> 의 기본값이 <code>weights_only=True</code>(가중치만 읽기)로 바뀌어 더 안전해졌지만, 옛 버전이나 <code>weights_only=False</code> 로는 믿을 수 있는 파일만 여세요. 공개 모델은 코드를 담지 못하는 safetensors 형식이 표준처럼 쓰입니다(<a href="mlops.html#l9">mlops.html 레슨 9</a>).</p><div class="trap"><b>자주 틀리는 함정</b>평가할 때는 <b><code>eval()</code> 과 <code>no_grad()</code> 를 둘 다</b> 씁니다. 하나만 쓰면 "드롭아웃이 켜져 점수가 흔들리거나", "메모리가 불필요하게 쓰이는" 문제가 생깁니다. 또 평가 뒤에 학습을 다시 하려면 <code>model.train()</code> 으로 되돌려야 합니다.</div>
+  </div>
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>OpenAI 의 PyTorch 표준화 (2020)</b>OpenAI 는 2020년 1월 30일 블로그에서 딥러닝 프레임워크(모델을 만드는 도구 모음)를 PyTorch 로 표준화한다고 밝혔습니다. 이유로 연구를 빨리 되풀이할 수 있다는 점과 대규모 GPU 를 쓰기 편하다는 점을 들었고, 이미 많은 팀이 옮겼다고 했습니다. 교훈: 연구 단계에서는 디버깅이 쉬운 방식이 속도를 좌우합니다.<small class="src">출처: OpenAI, OpenAI standardizes on PyTorch (블로그), 2020-01-30</small></div>
+  </div>
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice"><p class="pt">y = 3x + 1 을 배우는 작은 신경망</p><p class="pm">준비물: 파이썬 + PyTorch(CPU 로 충분) · 약 15분 · 2026-12 점검에서는 실행 확인 못 함(아래 값은 손 검산과 일치)</p><ol class="steps"><li>y = 3x + 1 인 가짜 데이터를 만듭니다. 시드를 고정합니다.<pre class="code"><code>import torch, torch.nn as nn
+torch.manual_seed(0)
+x = torch.linspace(-1, 1, 20).unsqueeze(1)
+y = 3 * x + 1
+print(x.shape, y.shape)</code></pre><span class="out">예상 결과: torch.Size([20, 1]) torch.Size([20, 1])</span></li><li>모델, 손실, 옵티마이저를 만듭니다. 파라미터는 w 와 b 두 개입니다.<pre class="code"><code>model = nn.Linear(1, 1)
+loss_fn = nn.MSELoss()
+opt = torch.optim.SGD(model.parameters(), lr=0.1)
+print(sum(p.numel() for p in model.parameters()))</code></pre><span class="out">예상 결과: 2</span></li><li>학습 루프 5단계를 100번 반복합니다.<pre class="code"><code>for epoch in range(100):
+    opt.zero_grad()
+    pred = model(x)
+    loss = loss_fn(pred, y)
+    loss.backward()
+    opt.step()
+print(round(loss.item(), 4))</code></pre><span class="out">예상 결과: 0.0</span></li><li>배운 w 와 b 를 확인합니다. 정답은 3 과 1 입니다.<pre class="code"><code>w, b = model.weight.item(), model.bias.item()
+print(round(w, 2), round(b, 2))</code></pre><span class="out">예상 결과: 3.0 1.0</span></li><li>평가 모드로 새 값 x = 2 를 예측합니다. 정답은 7 입니다.<pre class="code"><code>model.eval()
+with torch.no_grad():
+    print(round(model(torch.tensor([[2.0]])).item(), 2))</code></pre><span class="out">예상 결과: 7.0</span></li></ol><p class="try"><b>바꿔 보기</b> 학습률 <code>lr</code> 을 0.01 로 줄이면 100번 뒤 w 와 b 가 얼마가 되나요? <code>opt.zero_grad()</code> 줄을 지우면 무슨 일이 생기나요?</p><details><summary>결과 확인</summary><p>손실은 거의 0 이 되고 w ≈ 3.0, b ≈ 1.0 이며 x=2 의 예측은 7.0 입니다. 학습률을 0.01 로 줄이면 100번 뒤 w 는 약 1.56, b 는 약 0.94 로 정답에서 아직 멉니다(조금씩 고치니 더 많이 반복해야 합니다). zero_grad 를 빼면 기울기가 쌓여서 학습이 불안정해집니다.</p></details></div>
+  </div>
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>초순손역스</b> 초기화(zero_grad), 순전파(forward), 손실(loss), 역전파(backward), 스텝(step). 다섯 글자 순서 그대로 코드에 적습니다.</p><p><b>훈련은 train, 시험은 eval + no_grad</b> eval 은 드롭아웃·배치정규화 동작을 바꾸고, no_grad 는 기울기 기록을 끕니다. 둘은 별개이니 함께 씁니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 망가진 학습 루프</p>
+      <p>[틀린 곳 찾기] 아래 루프는 오류 메시지 없이 돌아가지만 학습이 이상합니다. 틀린 곳 두 가지를 찾고 올바른 순서로 다시 쓰세요.</p><pre class="code"><code>for xb, yb in loader:
+    pred = model(xb)
+    loss = loss_fn(pred, yb)
+    opt.step()
+    loss.backward()</code></pre>
+      <details><summary>힌트 1</summary><p>5단계 구호는 "초순손역스" 입니다. 이 루프에서 빠진 글자는 무엇일까요?</p></details>
+      <details><summary>힌트 2</summary><p>또 하나는 순서입니다. 기울기를 계산하기 전에 가중치를 갱신하면 무엇을 쓰게 되나요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>틀린 곳 ① <code>opt.zero_grad()</code> 가 없어 기울기가 누적됩니다. ② <code>step()</code> 이 <code>backward()</code> 보다 앞에 있어, 갱신할 기울기가 아직 계산되기 전(또는 이전 배치의 낡은 기울기)에 갱신합니다. 올바른 순서: <code>opt.zero_grad()</code> → <code>pred = model(xb)</code> → <code>loss = loss_fn(pred, yb)</code> → <code>loss.backward()</code> → <code>opt.step()</code>.</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>텐서를 만들 때 <code>requires_grad=True</code> 로 하는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="GPU 이동은 .to(device) 로 합니다. requires_grad 는 장치와 무관하게 기울기 추적 여부만 정합니다.">GPU 에서 계산하기 위해</button>
+        <button class="opt" type="button" data-ok>그 텐서에 대한 기울기를 자동으로 추적·계산하기 위해</button>
+        <button class="opt" type="button" data-why="값을 고정하는 기능이 아닙니다. 오히려 학습 중 값이 갱신될 파라미터에 켜서, 변화율(기울기)을 계산하게 합니다.">텐서의 값을 변경하지 못하게 고정하기 위해</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>requires_grad=True 는 "이 값에 대한 미분을 계산해 둬라"는 표시입니다. nn.Module 의 파라미터는 이미 켜져 있습니다. 기울기를 추적하라는 표시.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>학습 루프에서 올바른 순서는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok><code>zero_grad → forward → loss → backward → step</code></button>
+        <button class="opt" type="button" data-why="step 이 backward 보다 앞서 있어 기울기가 없는 상태로 갱신합니다. 또 zero_grad 가 맨 끝에 있어 의미가 약합니다."><code>forward → loss → step → backward → zero_grad</code></button>
+        <button class="opt" type="button" data-why="loss 를 계산하기 전에 backward 를 부를 수는 없습니다. backward 는 loss 에서 시작해 기울기를 거슬러 계산합니다."><code>forward → zero_grad → backward → loss → step</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>초순손역스. 비우고, 계산하고, 오차 재고, 거슬러 올라가고, 고칩니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>다음 코드의 출력은? <code>w = torch.tensor(1.0, requires_grad=True)</code> 다음 <code>for _ in range(2): (w * 3).backward()</code>, 그리고 <code>print(w.grad)</code></p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="반복마다 backward 가 기울기 3 을 .grad 에 더합니다. 덮어쓰지 않으므로 두 번이면 3 이 아니라 합쳐진 값입니다."><code>tensor(3.)</code></button>
+        <button class="opt" type="button" data-ok><code>tensor(6.)</code></button>
+        <button class="opt" type="button" data-why="1 은 w 의 값이지 기울기가 아닙니다. d(3w)/dw = 3 이고 그것이 두 번 누적됩니다."><code>tensor(1.)</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>기울기는 누적됩니다. d(3w)/dw = 3 을 두 번 더해 6 입니다. 그래서 반복마다 zero_grad 가 필요합니다. 기울기는 쌓이니 매번 비우고 시작.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>PyTorch 에 대한 설명으로 <b>옳지 않은 것</b>은? (Google ML Engineer 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok><code>model.eval()</code> 은 기울기 계산을 비활성화한다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 추론 때 no_grad 를 쓰면 계산 그래프를 만들지 않습니다. 옳지 않은 보기가 아닙니다."><code>torch.no_grad()</code> 블록 안에서는 기울기를 기록하지 않아 메모리를 절약한다</button>
+        <button class="opt" type="button" data-why="이 보기도 옳은 설명입니다. batch_size 와 shuffle 옵션으로 제어합니다. 정답 후보가 아닙니다."><code>DataLoader</code> 는 데이터를 배치로 묶고 섞어 공급한다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 파라미터 이름과 값의 딕셔너리라 저장·로드에 권장됩니다. 옳지 않은 보기가 아닙니다."><code>state_dict</code> 로 모델의 가중치를 저장할 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>eval() 은 드롭아웃·배치정규화 동작을 바꿀 뿐 기울기 계산은 끄지 않습니다. 기울기를 끄는 것은 no_grad(). 둘을 짝으로 외우세요.</p></div>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AICE</span><span class="chip">Google ML Engineer</span><span class="chip">Azure AI-300</span><span class="chip">NVIDIA Gen AI</span><span class="chip">Databricks ML</span></div>
+    <p>AICE 는 딥러닝 실습 기초, Google ML Engineer·Azure AI-300·Databricks ML 은 학습 루프와 GPU·분산 학습 개념, NVIDIA Gen AI 는 텐서와 GPU 연산 이해를 전제로 묻습니다. 프레임워크 이름보다 학습 단계와 평가 모드 구분이 핵심입니다.</p>
+  </div>
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more"><li><b>혼합 정밀도</b> 정밀도가 다른 숫자(float16/bfloat16)를 섞어 속도와 메모리를 아끼는 방법(<code>torch.autocast</code>)을 찾아보세요.</li><li><b>분산 학습</b> DDP(DistributedDataParallel)로 여러 GPU 에 나눠 학습하는 구조를 이해해 보세요.</li><li><b>체크포인트</b> 가중치와 옵티마이저 상태를 함께 저장해 학습을 중간부터 이어 가는 법입니다.</li><li><b>torch.compile</b> 모델을 미리 번역해 속도를 높이는 2.x 기능입니다. 레슨 10 의 프로파일링과 이어집니다.</li></ul>
+  </div>
+  <div class="blk"><div class="link"><b>연결 고리</b><span>학습 루프의 다섯 단계를 익혔습니다. 마지막 레슨에서는 이 코드를 <b>빠르고 재현 가능하고 깨지지 않게</b> 만드는 방법을 봅니다. 순전파와 역전파의 수학은 <a href="dl.html#l2">dl.html 레슨 2</a>, <a href="dl.html#l3">레슨 3</a> 에서 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

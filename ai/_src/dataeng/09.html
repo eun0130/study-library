@@ -1,0 +1,210 @@
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>피처 엔지니어링 심화: 시간 누수·윈도 집계·피처 스토어 실전</h2>
+  <p class="hook">검증 점수가 99점인 모델이 서비스에 올리자마자 60점이 되었습니다. 코드는 똑같은데 점수만 사라진 이유는 "미래를 훔쳐본 탓"인 경우가 많습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>예측 모델은 "예측하는 순간 알 수 있는 정보"만으로 맞혀야 합니다. 그런데 표를 만들 때 예측 시점 이후의 값이 입력에 섞이면 학습 점수는 높아도 실제 서비스에서는 그 값이 아직 없어 성능이 무너집니다. 이것이 <b>시간 누수</b>입니다. 피처를 시간 기준으로 정확히 만드는 일은 데이터 엔지니어와 ML 엔지니어의 공동 책임입니다.</p>
+    <p class="note">먼저 읽기: <a href="ml.html#l8">ml.html#l8</a> 에서 특성 공학을, <a href="mlops.html#l5">mlops.html#l5</a> 에서 피처 스토어와 학습-서빙 편향의 개념을 배웠습니다. 여기서는 시간 기준을 지키는 코드와 도구 사용을 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>경마 예측을 생각해 보세요. 출발 직전까지 알려진 정보(말의 최근 성적)로 우승마를 예측해야 합니다. 결승선 사진을 보고 "이 말이 이길 줄 알았다"고 하면 늘 100점입니다. 하지만 그것은 예측이 아니라 결과 베끼기입니다. 다만 현실의 누수는 이렇게 노골적이지 않고 합계·평균 속에 조용히 숨어 있다는 점이 어렵습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">시간 누수(temporal leakage)</span>. 예측 시점 이후에야 알 수 있는 정보가 피처에 들어가는 것입니다. 타깃 열에서 만든 값, 미래 기간의 집계, 전체 데이터로 계산한 통계가 흔한 원인입니다.</li>
+      <li><span class="term">윈도 집계(window aggregation)</span>. 최근 7일 구매 합계처럼 일정 기간의 값을 요약해 피처로 만드는 일입니다. 기준 시점을 포함·제외하는 경계가 중요합니다.</li>
+      <li><span class="term">시점 정합 조인(point-in-time join)</span>. 각 학습 행의 시점에 그때까지 알려진 가장 최근 값만 붙이는 조인입니다. pandas 의 merge_asof, 피처 스토어의 과거 피처 조회가 이것을 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 하루 구매액이 11-01 부터 10, 20, 30, 40, 50 입니다. "최근 3일 구매 합계"를 11-04 의 피처로 쓴다고 합시다. 오늘(11-04) 값 40 을 포함하면 20+30+40 = 90 이지만, 11-04 아침에 예측한다면 오늘 구매는 아직 모릅니다.</p>
+    <p>오늘을 빼면 앞 3일(11-01~11-03)의 10+20+30 = 60 이 옳은 피처입니다. 포함한 쪽이 90 으로 크게 나오고 구매 예측에서 부풀려진 점수를 만듭니다. 이것이 곧 <b>경계 한 칸의 누수</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>고전적 검증 분할</b>학습과 시험 데이터를 나눠 일반화 성능을 재는 방식이 자리 잡았습니다. <em>그런데</em> 데이터를 나누기 전에 가공하면 시험 정보가 학습에 새어 들어갔습니다.</li>
+      <li><b>2011 · Kaufman, Rosset, Perlich</b>KDD 학회에서 데이터 마이닝의 누수를 정의하고 찾고 피하는 법을 정리한 논문이 나왔습니다. <em>그런데</em> 시계열 서비스에서는 "언제 알 수 있었나"까지 관리해야 했습니다.</li>
+      <li><b>2010년대 · 학습-서빙 편향</b>학습용 피처 코드와 서비스용 코드를 따로 짜서 값이 어긋나는 문제가 널리 알려졌습니다(Google 의 Rules of Machine Learning 등). <em>그런데</em> 팀마다 피처를 중복 구현해 비용이 컸습니다.</li>
+      <li><b>2017년경 · 피처 스토어</b>Uber 의 Michelangelo 플랫폼이 피처 공유 저장소를 소개했고 이후 오픈소스 Feast 같은 도구가 나왔습니다. <em>그런데</em> LLM 시대에는 입력이 숫자 피처만이 아니라 긴 문서가 되었습니다. 마지막 레슨이 그 이야기입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">윈도 경계와 시점 정합 조인</div>
+    <div class="formula">피처(t) = 시점 t 보다 앞에서 알려진 값들의 요약<small>경계: [t−기간, t) 처럼 t 를 포함하지 않는 반열린 구간. 기준 시점은 "예측하는 순간"입니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>누수 유형</th><th>예</th></tr>
+      <tr><td>미래 집계</td><td>오늘 포함 7일 합계로 오늘 구매를 예측</td></tr>
+      <tr><td>타깃 파생</td><td>정답 평균(타깃 인코딩)을 전체 행으로 계산</td></tr>
+      <tr><td>최신 값 조인</td><td>과거 행에 "지금의 등급"을 붙임</td></tr>
+      <tr><td>전체 통계</td><td>분할 전 전체 평균으로 스케일링</td></tr>
+    </table></div>
+    <p>최신 값 조인은 가장 놓치기 쉽습니다. 고객 등급이 11-07 에 silver 에서 gold 로 바뀌었는데 11-05 의 학습 행에 gold 를 붙이면 미래를 쓴 것입니다. 그 행에는 11-05 이전에 기록된 등급(silver)만 붙여야 합니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>랜덤 분할로 시계열 모델을 검증하는 것입니다. 과거와 미래 행이 섞여 시험 행의 이웃이 학습에 들어갑니다. 시간 데이터는 시점 기준(과거로 학습, 이후로 시험)으로 나눕니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>학습-서빙 편향과 시간 누수의 혼동입니다. 편향은 학습과 서빙의 피처 계산이 달라서 생기고, 누수는 학습 시점에 예측 때 모를 정보가 섞여서 생깁니다. 원인도 대책도 다릅니다. 앞의 것은 같은 함수·스토어를 공유하고, 뒤의 것은 시점 경계를 지켜 해결합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">피처 스토어 실전 구성</div>
+    <ul class="plain">
+      <li><b>엔터티(entity)</b> 피처가 붙는 대상의 키입니다(고객 id, 상품 id).</li>
+      <li><b>피처 뷰(feature view)</b> 한 원천에서 만든 피처 묶음과 그 정의입니다.</li>
+      <li><b>오프라인 저장소</b> 학습용으로 과거 값을 시점별로 보관합니다. 웨어하우스나 Parquet 파일이 쓰입니다.</li>
+      <li><b>온라인 저장소</b> 서비스에서 최신 값을 빠르게 읽는 저장소입니다. 키-값 DB 가 흔합니다.</li>
+      <li><b>구체화(materialize)</b> 오프라인의 최신 값을 온라인으로 옮기는 작업입니다.</li>
+      <li><b>TTL(유효 기간)</b> 피처 값이 얼마나 오래 유효한지입니다. 너무 오래된 값은 신선하지 않다고 보고 쓰지 않습니다.</li>
+    </ul>
+    <p>핵심 이점은 학습할 때와 서빙할 때 같은 정의를 쓰고, 학습 데이터를 만들 때 시점 정합 조인을 자동으로 해 준다는 점입니다. 단 작은 팀에는 피처 스토어가 과할 수 있고, 한 개의 SQL 뷰와 시점 조인 함수로 충분한 경우가 많습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>누수를 체계적으로 정리한 논문</b>Shachar Kaufman, Saharon Rosset, Claudia Perlich 는 2011년 KDD 학회에서 데이터 마이닝의 누수(leakage)를 "예측 시점에 정당하게 쓸 수 없는 정보가 모델링 데이터에 들어가는 것"으로 정리하고, 찾는 방법과 피하는 방법을 제시했습니다. 교훈은 "점수가 이상하게 좋으면 먼저 누수를 의심하라"입니다. 논문은 KDD 2011 논문집 556~563쪽에 실렸습니다.<small class="src">출처: Kaufman, Rosset, Perlich, Leakage in Data Mining: Formulation, Detection, and Avoidance, KDD 2011 (ACM TKDD 2012 확장판)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">오늘을 포함한 윈도와 제외한 윈도, 시점 정합 조인</p>
+      <p class="pm">준비물: 파이썬, pandas · 약 15분</p>
+      <ol class="steps">
+        <li>하루 구매액 5일치를 만들고 최근 3일 합계를 두 방식으로 구합니다.
+<pre class="code"><code>import pandas as pd
+days = pd.to_datetime(["2026-11-01", "2026-11-02",
+                       "2026-11-03", "2026-11-04",
+                       "2026-11-05"])
+ev = pd.DataFrame({"day": days,
+                   "amt": [10, 20, 30, 40, 50]})
+ev = ev.set_index("day")
+leak = ev["amt"].rolling("3D").sum()
+safe = ev["amt"].rolling("3D", closed="left").sum()
+print(pd.DataFrame({"amt": ev["amt"],
+                    "포함": leak, "제외": safe}))</code></pre><span class="out">예상 결과: 포함 열은 10, 30, 60, 90, 120. 제외 열은 NaN, 10, 30, 60, 90</span></li>
+        <li>라벨 시점마다 그때까지 알려진 가장 최근 등급만 붙입니다.
+<pre class="code"><code>labels = pd.DataFrame({"uid": [1, 1], "t": pd.to_datetime(
+    ["2026-11-05", "2026-11-10"])})
+feat = pd.DataFrame({"uid": [1, 1, 1], "t": pd.to_datetime(
+    ["2026-11-01", "2026-11-07", "2026-11-12"]),
+    "grade": ["silver", "gold", "vip"]})
+out = pd.merge_asof(labels, feat, on="t", by="uid")
+print(out)</code></pre><span class="out">예상 결과: 11-05 행은 silver, 11-10 행은 gold. 11-12 의 vip 는 어느 행에도 붙지 않습니다</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> merge_asof 에 direction="forward" 를 넣으면 11-05 행에는 어떤 등급이 붙을까요? 왜 위험한가요?</p>
+      <details><summary>결과 확인</summary><p>forward 는 이후의 가장 가까운 값을 붙이므로 11-05 행에 11-07 의 gold 가 붙습니다. 예측 시점에는 아직 모르는 미래 정보라 누수입니다. 시점 정합 조인의 기본값(backward)이 안전한 이유입니다. 이 변형도 실제로 실행해 확인했습니다(11-05 행 gold, 11-10 행 vip). 하나 더 조심할 점은 같은 시각입니다. merge_asof 는 기본으로 시각이 정확히 같은 기록도 붙입니다. 라벨 시점이 11-07 이면 그날 기록된 gold 가 붙습니다. "그 시점보다 앞"만 쓰려면 allow_exact_matches=False 를 넣습니다(silver 가 붙는 것을 실행해 확인했습니다).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">타깃 인코딩의 누수와 Feast 코드 읽기</p>
+      <p class="pm">예시 1 은 PC 의 pandas 로 실행, 예시 2 는 Feast 설치와 설정 파일이 필요해 휴대폰에서는 읽고 예측만 합니다</p>
+      <p><b>예시 1</b> 사용자별 정답 평균(타깃 인코딩)을 전체 행으로 계산한 것과 지금까지의 값으로 계산한 것을 비교합니다.</p>
+<pre class="code">df = pd.DataFrame({"uid": [1,1,1,2,2], "y": [1,0,1,0,0],
+    "t": pd.date_range("2026-11-01", periods=5)})
+g = df.groupby("uid")["y"]
+df["mean_all"] = g.transform("mean")
+df["mean_past"] = g.transform(
+    lambda s: s.shift().expanding().mean())</pre>
+      <ol class="walk">
+        <li><code>transform("mean")</code> 사용자별 정답 평균을 모든 행에 똑같이 붙입니다(미래 행 포함).</li>
+        <li><code>s.shift()</code> 한 칸 뒤로 밀어 자기 자신의 정답을 가립니다.</li>
+        <li><code>expanding().mean()</code> 처음부터 지금까지 누적한 평균입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 사용자 1 의 둘째 행(y=0)에서 mean_past 는 얼마일까요? mean_all 은?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">uid y  mean_all  mean_past
+ 1  1  0.666667       NaN
+ 1  0  0.666667       1.0
+ 1  1  0.666667       0.5
+ 2  0  0.000000       NaN
+ 2  0  0.000000       0.0</pre></div><p>해설: mean_all 은 자기 자신과 미래 정답을 포함한 0.67 이라 정답 정보가 새어 들어갑니다. mean_past 는 첫 행이 NaN(이전 기록이 없음)이고 이후는 앞선 행만 사용합니다. 첫 행 NaN 은 평균 등으로 채우는 규칙을 따로 정합니다.</p></details>
+      <p><b>예시 2</b> Feast 스타일의 학습용 피처 조회 코드입니다(가상 저장소, 문법은 버전 확인).</p>
+<pre class="code">from feast import FeatureStore
+store = FeatureStore(repo_path=".")
+entity_df = pd.DataFrame({
+    "uid": [1, 1],
+    "event_timestamp": pd.to_datetime(
+        ["2026-11-05", "2026-11-10"])})
+train = store.get_historical_features(
+    entity_df=entity_df,
+    features=["user_stats:grade"]).to_df()</pre>
+      <ol class="walk">
+        <li><code>entity_df</code> 어느 대상(uid)의 어느 시점(event_timestamp)의 피처가 필요한지 적은 표입니다.</li>
+        <li><code>get_historical_features</code> 각 행의 시점 이전에 기록된 가장 최근 값을 붙입니다(시점 정합 조인).</li>
+        <li><code>user_stats:grade</code> 피처 뷰 이름과 피처 이름입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 11-05 행에는 어떤 등급이 붙을까요? 11-07 에 gold 로 바뀐 기록이 있다면 11-10 행은?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">uid  event_timestamp  grade
+1    2026-11-05       silver
+1    2026-11-10       gold</pre></div><p>해설: 앞 실습의 merge_asof 와 같은 규칙입니다. 값은 설명용으로 지은 가상 표입니다. 피처 뷰에 TTL 이 있으면 너무 오래된 값은 비어(NaN) 나올 수 있습니다. Feast 공식 문서는 TTL 을 과거 값을 얼마나 거슬러 찾을지 제한하는 설정이라고 설명합니다. 버전마다 다를 수 있으니 설치한 버전의 문서에서 확인하세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>예측하는 순간의 달력</b> 피처는 그 시점의 달력에 적혀 있는 것만 씁니다. 결승선 사진은 쓰지 않습니다.</p><p><b>왼쪽은 닫고 오른쪽은 연다</b> 윈도 구간 [t−기간, t) 처럼 t 는 포함하지 않습니다(closed="left").</p><p><b>asof 는 지난 것 중 가장 가까운 것</b> 기본(backward)은 과거 쪽, forward 는 미래 쪽이라 위험합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 미래를 훔쳐본 피처</p>
+      <p>이탈 예측 모델의 검증 AUC 가 0.99 인데 운영에서는 0.6 입니다. 피처 목록은 (가) 최근 30일 접속 횟수(오늘 포함) (나) 탈퇴 사유 코드 (다) 가입 후 경과일 (라) 고객 등급(조회 시점의 최신값). 누수 의심 피처를 고르고 이유와 고침을 말해 보세요.</p>
+      <details><summary>힌트 1</summary><p>예측하는 순간에 그 값이 존재하는지를 하나씩 물어보세요.</p></details>
+      <details><summary>힌트 2</summary><p>이탈한 사람만 값이 생기는 열은 정답을 알려 주는 열입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(나) 탈퇴 사유 코드는 이탈한 뒤에만 생기므로 정답을 직접 알려 주는 누수입니다(제거). (가) 오늘 포함 집계는 예측 시점 이후 접속을 일부 포함할 수 있으므로 closed 경계로 오늘을 제외합니다. (라) 최신 등급은 과거 행에 미래 정보를 붙이므로 시점 정합 조인으로 그때의 등급을 씁니다. (다) 경과일은 시점 기준으로 계산한 것이면 문제없습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>예측하는 시점에는 알 수 없는 정보가 학습 입력에 들어가는 문제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>데이터 누수</button>
+        <button class="opt" type="button" data-why="과소적합은 모델이 너무 단순해 학습 데이터조차 못 맞히는 문제입니다. 미래 정보가 섞이는 것과 다릅니다.">과소적합</button>
+        <button class="opt" type="button" data-why="정규화는 값의 척도를 맞추는 전처리입니다. 정보가 새어 들어가는 문제가 아닙니다.">정규화</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>데이터 누수(시간 누수)입니다. 결승선 사진을 보고 우승마를 맞히는 것과 같아 학습 점수만 높습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>시점 정합 조인(point-in-time join)이 각 행에 붙이는 값은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="최신값을 붙이면 과거 행에 미래 정보가 섞입니다. 시점 정합 조인은 반대로 그 시점까지의 값을 씁니다.">조회 시점의 가장 최신 값</button>
+        <button class="opt" type="button" data-ok>그 행의 시점 이전에 기록된 가장 가까운 값</button>
+        <button class="opt" type="button" data-why="전체 기간의 평균을 붙이면 미래 값이 평균에 들어가 누수가 됩니다.">전체 기간의 평균값</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>그 시점에 알려졌던 가장 최근 값만 붙입니다. pandas merge_asof 의 기본 방향(backward)이 이 동작입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>11-04 의 "최근 3일 구매 합계" 피처를 만드는 가장 안전한 방식은? (구매액 11-01 부터 10, 20, 30, 40)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="오늘(11-04)을 포함한 90 은 예측 시점에 아직 모르는 오늘 구매를 담고 있어 누수입니다.">20 + 30 + 40 = 90</button>
+        <button class="opt" type="button" data-why="전체 합 100 에는 오늘 값 40 이 들어 있어 예측 시점에 알 수 없는 정보가 포함됩니다.">10 + 20 + 30 + 40 = 100</button>
+        <button class="opt" type="button" data-ok>10 + 20 + 30 = 60</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>11-04 의 예측 시점에는 11-01~11-03 까지만 알 수 있으므로 60 입니다. rolling 의 closed="left" 가 이 경계를 만듭니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>피처 스토어와 피처 엔지니어링에 대한 설명으로 옳지 않은 것은? (ML 엔지니어 자격 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>피처 스토어를 쓰면 시간 누수를 신경 쓸 필요가 없다</button>
+        <button class="opt" type="button" data-why="학습과 서빙이 같은 피처 정의를 쓰게 해 편향을 줄인다는 설명은 옳습니다.">학습과 서빙이 같은 피처 정의를 쓰게 해 편향을 줄인다</button>
+        <button class="opt" type="button" data-why="오프라인 저장소가 학습용 과거 값을 보관한다는 설명은 옳습니다.">오프라인 저장소는 학습용 과거 피처 값을 보관한다</button>
+        <button class="opt" type="button" data-why="온라인 저장소가 서비스에서 최신 값을 빠르게 읽는 용도라는 설명은 옳습니다.">온라인 저장소는 서비스에서 최신 값을 빠르게 읽는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>피처 스토어는 시점 정합 조회를 돕지만 피처 정의와 윈도 경계, 타깃 파생을 잘못 쓰면 여전히 누수가 생깁니다. 도구가 모든 것을 해결한다는 단정 표현은 오답 신호입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">Databricks ML</span><span class="chip">ADP</span></div>
+    <p>피처 엔지니어링과 학습-서빙 편향, 피처 스토어의 오프라인·온라인 구분을 시나리오로 묻습니다. 데이터 누수 판별은 ADP 와 ML 계열 시험에서 보기 중 누수 사례 고르기로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>시계열 교차 검증</b> 시점 기준으로 접어 가며 검증하는 방법(예: scikit-learn 의 TimeSeriesSplit)을 찾아보세요.</li>
+      <li><b>피처 신선도와 TTL</b> 값이 얼마나 오래되면 쓰지 말아야 하는지 기준을 정해 보세요.</li>
+      <li><b>실시간 피처</b> 스트림에서 윈도 집계를 어떻게 계산하는지(텀블링·슬라이딩 윈도) 알아보세요.</li>
+      <li><b>타깃 인코딩의 안전한 구현</b> 교차 검증 접기 안에서만 평균을 계산하는 방법을 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>숫자 피처의 시간 규칙을 익혔습니다. 마지막 레슨에서는 입력이 긴 문서인 LLM 시대의 파이프라인(수집, 정제, 중복 제거, 청킹)을 조립하고 데이터 품질 보고서를 만드는 캡스톤으로 마무리합니다. 문서 청킹의 깊은 이야기는 <a href="rag.html#l3">rag.html#l3</a> 입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

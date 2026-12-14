@@ -1,0 +1,193 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>순전파·손실·역전파 직관</h2>
+  <p class="hook">신경망이 「학습한다」는 말은 사실 수만 개 숫자를 아주 조금씩 고쳐 쓴다는 뜻입니다. 그럼 어느 숫자를 얼마나 고칠지는 누가 알려 줄까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>신경망 학습은 세 동작의 반복입니다. 계산해 보고(순전파), 얼마나 틀렸는지 재고(손실), 누구 탓인지 따져 고칩니다(역전파). 이 순환을 알면 이후 모든 레슨이 「어디를 바꾸는가」를 달리 보는 이야기로 읽힙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>요리 경연을 떠올려 보세요. 레시피대로 만들고(순전파), 심사위원이 점수를 매기고(손실), 맛이 나쁜 원인을 재료별로 거슬러 올라가 간장은 줄이고 설탕은 늘립니다(역전파). 단, 실제 역전파는 감이 아니라 미분(변화의 정도를 구하는 계산)으로 책임 크기를 정확히 구합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">순전파(forward propagation)</span>는 입력을 층마다 차례로 통과시켜 예측값을 얻는 계산입니다.</li>
+      <li><span class="term">손실 함수(loss function)</span>는 예측과 정답의 차이를 숫자 하나로 만듭니다. 학습은 이 값을 줄이는 과정입니다.</li>
+      <li><span class="term">역전파(backpropagation)</span>는 손실이 각 가중치에 얼마나 민감한지(기울기)를 출력에서 입력 쪽으로 거슬러 가며 한 번에 구하는 방법입니다. 쉽게 말해 책임을 나누는 일입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 농구 자유투를 연습합니다. 던질 때 쓰는 힘 두 가지(손목 각도, 팔 힘)가 「가중치」이고, 공이 림에서 벗어난 거리가 「손실」입니다.</p><p>1) 던져 봅니다(순전파). 2) 림에서 20cm 오른쪽으로 벗어납니다(손실). 3) 손목이 15cm, 팔 힘이 5cm 탓이라고 나눠 따집니다(역전파). 4) 탓이 큰 쪽을 더 고칩니다(갱신). 이것이 곧 <b>순전파, 손실, 역전파, 갱신</b>의 한 바퀴입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1986 · 역전파의 확산</b>러멜하트, 힌턴, 윌리엄스가 Nature에 발표해 다층 망을 학습시키는 길을 열었습니다. <em>그런데</em> 층을 깊게 쌓으면 잘 안 된다는 경험이 이어졌습니다.</li>
+      <li><b>1989 · 보편 근사 정리</b>시벤코와 호닉 등이 은닉층 하나로도 연속 함수를 근사할 수 있음을 보였습니다. <em>그런데</em> 이론상 가능한 것과 실제로 학습되는 것은 별개였습니다.</li>
+      <li><b>2006 · 힌턴 등의 딥 빌리프 넷</b>층별 사전학습(층을 하나씩 미리 학습시키는 방법)으로 깊은 망을 학습시켜 딥러닝에 대한 관심을 되살렸습니다. <em>그런데</em> 더 간단한 방법이 필요했습니다.</li>
+      <li><b>2012 · AlexNet</b>GPU(계산을 빠르게 하는 장치)와 ReLU를 쓴 깊은 합성곱 망이 이미지 인식 대회에서 크게 앞섰습니다. 다음 레슨은 깊은 망에서 역전파가 어떻게 막히는지 계산으로 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">층, 가중치, 파라미터 수 세기</div>
+    <figure><div class="svgbox"><svg viewBox="0 0 320 150" role="img" aria-label="입력 2, 은닉 2, 출력 1의 신경망">
+      <g stroke="var(--line)" stroke-width="1.5">
+        <line x1="50" y1="45" x2="160" y2="45"/><line x1="50" y1="45" x2="160" y2="105"/>
+        <line x1="50" y1="105" x2="160" y2="45"/><line x1="50" y1="105" x2="160" y2="105"/>
+        <line x1="160" y1="45" x2="270" y2="75"/><line x1="160" y1="105" x2="270" y2="75"/>
+      </g>
+      <g fill="var(--bg)" stroke="var(--accent)" stroke-width="2">
+        <circle cx="50" cy="45" r="14"/><circle cx="50" cy="105" r="14"/>
+        <circle cx="160" cy="45" r="14"/><circle cx="160" cy="105" r="14"/>
+        <circle cx="270" cy="75" r="14"/>
+      </g>
+      <g fill="var(--muted)" font-size="12" text-anchor="middle">
+        <text x="50" y="140">입력층</text><text x="160" y="140">은닉층</text><text x="270" y="140">출력층</text>
+      </g>
+      <g fill="var(--ink)" font-size="12" text-anchor="middle">
+        <text x="50" y="49">x₁</text><text x="50" y="109">x₂</text>
+        <text x="160" y="49">h₁</text><text x="160" y="109">h₂</text><text x="270" y="79">ŷ</text>
+      </g>
+    </svg></div><figcaption class="note">2-2-1 망. 선은 가중치 6개, 은닉·출력 뉴런마다 편향 1개씩 3개, 합 9개.</figcaption></figure>
+    <div class="formula">완전연결층 파라미터 = (입력 수 × 출력 수) + 출력 수<small>앞 항은 가중치 수, 뒤 항은 편향 수입니다. 층마다 구해서 더합니다.</small></div>
+    <p>예: 784-128-10 망이면 (784×128+128) + (128×10+10) = 100,480 + 1,290 = <b>101,770</b>개입니다. 2-2-1 망은 (2×2+2) + (2×1+1) = 6 + 3 = 9개입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">순전파 손계산 (2-2-1 망)</div>
+    <p>입력 x=(1, 2). 은닉층은 ReLU, 출력층은 시그모이드를 씁니다.</p>
+    <div class="tbl"><table>
+      <tr><th>단계</th><th>계산</th></tr>
+      <tr><td class="id">h₁</td><td>w=(2,1), b=−1 → 2+2−1 = 3 → ReLU 3</td></tr>
+      <tr><td class="id">h₂</td><td>w=(−1,1), b=0.5 → −1+2+0.5 = 1.5 → ReLU 1.5</td></tr>
+      <tr><td class="id">z</td><td>w=(0.4,−0.2), b=0.1 → 1.2−0.3+0.1 = 1.0</td></tr>
+      <tr><td class="id">ŷ</td><td>σ(1.0) ≈ 0.731</td></tr>
+    </table></div>
+    <p>정답이 y=1 이면 이진 교차 엔트로피는 −ln(0.731) ≈ <b>0.313</b>, MSE는 (0.731−1)² ≈ <b>0.072</b> 입니다. 정답이 y=0 이었다면 −ln(1−0.731) ≈ 1.31 로 훨씬 크게 벌을 줍니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">손실 함수와 출력층 짝짓기</div>
+    <div class="formula">MSE = (1/N) Σ (y − ŷ)²<small>회귀(숫자를 맞히는 문제)의 기본 손실. 큰 오차를 제곱으로 크게 벌합니다.</small></div>
+    <div class="formula">BCE = −[ y·ln ŷ + (1−y)·ln(1−ŷ) ]<small>이진 교차 엔트로피(두 부류 중 하나를 고르는 문제의 손실). 확률 ŷ가 정답에서 멀수록 급격히 커집니다.</small></div>
+    <div class="formula">CCE = −Σₖ yₖ ln ŷₖ<small>범주형 교차 엔트로피. 원핫(정답 칸만 1인 표기) 정답이면 정답 클래스 확률의 −ln 값 하나만 남습니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>과제</th><th>출력층 + 손실</th></tr>
+      <tr><td class="id">회귀</td><td>선형(활성화 없음) + MSE</td></tr>
+      <tr><td class="id">이진 분류</td><td>시그모이드 1개 + BCE</td></tr>
+      <tr><td class="id">다중 클래스(하나만 정답)</td><td>소프트맥스 + CCE</td></tr>
+      <tr><td class="id">다중 라벨(여러 개 정답)</td><td>시그모이드 K개 + BCE</td></tr>
+    </table></div>
+    <p>소프트맥스(점수를 합이 1인 확률로 바꾸는 함수) 예: 로짓(소프트맥스 이전의 점수) (2,1,0) → e 값 (7.39, 2.72, 1) 합 11.11 → 확률 (0.665, 0.245, 0.090). 정답이 첫째면 CCE = −ln0.665 ≈ 0.408 입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>다중 클래스(소프트맥스, 확률 합 1)와 다중 라벨(시그모이드, 각자 독립)을 헷갈리지 마세요. 사진 한 장에 「개」와 「야외」가 동시에 맞을 수 있으면 다중 라벨입니다.</div>
+    <div class="note"><b>코드에서 자주 나는 실수</b> PyTorch 의 CrossEntropyLoss 와 BCEWithLogitsLoss 는 로짓을 그대로 받아 안에서 소프트맥스·시그모이드를 계산합니다. 모델 끝에 소프트맥스를 또 붙이면 두 번 적용되어 오류 없이 학습만 나빠집니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">에폭·배치·이터레이션</div>
+    <ul class="plain">
+      <li><b>에폭(epoch)</b>: 전체 데이터를 한 번 다 본 횟수</li>
+      <li><b>배치 크기(batch size)</b>: 한 번 갱신에 쓰는 샘플 수</li>
+      <li><b>이터레이션(iteration)</b>: 갱신 1회. 에폭당 이터레이션 = ⌈데이터 수 / 배치 크기⌉</li>
+    </ul>
+    <p>데이터 1,000개, 배치 32면 에폭당 ⌈31.25⌉ = 32회, 10에폭이면 320회 갱신합니다. 마지막 배치는 8개로 작습니다.</p>
+    <details class="proc"><summary><span class="pid">역전파</span><span class="pn">책임 나누기 한 줄 요약</span></summary><div class="pbody"><ol><li>순전파로 ŷ와 손실 L을 구한다.</li><li>출력층에서 「L이 ŷ에 얼마나 민감한가」를 구한다.</li><li>그 값을 한 층씩 거꾸로 전달하며 각 가중치의 책임(∂L/∂w)을 구한다.</li><li>가중치를 책임의 반대 방향으로 조금 옮긴다.</li></ol></div></details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>가상 예시: 스팸 필터의 손실</b>이메일이 스팸이면 y=1 이라 하고 모델이 스팸 확률 0.9 를 냈다면 BCE는 −ln0.9 ≈ 0.105, 0.1 을 냈다면 −ln0.1 ≈ 2.30 입니다. 같은 오류라도 자신 있게 틀릴수록 손실이 급격히 커지므로 학습 신호가 강해집니다.<small class="src">출처: 설명을 위해 만든 가상 예시입니다. 실제 서비스 데이터가 아닙니다.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">NumPy로 2-2-1 망 순전파 손으로 따라가기</p>
+      <p class="pm">준비물: Python과 NumPy · 약 10분</p>
+      <ol class="steps">
+        <li>레슨의 가중치를 그대로 배열로 만들고 은닉층을 계산합니다.<pre class="code"><code>import numpy as np
+x = np.array([1.0, 2.0])
+W1 = np.array([[2.0, 1.0], [-1.0, 1.0]])
+b1 = np.array([-1.0, 0.5])
+W2 = np.array([0.4, -0.2]); b2 = 0.1
+h = np.maximum(0, W1 @ x + b1)
+print(h)</code></pre><span class="out">예상 결과: [3. 1.5]</span></li>
+        <li>출력층과 시그모이드를 계산합니다.<pre class="code"><code>z = W2 @ h + b2
+y_hat = 1 / (1 + np.exp(-z))
+print(z, round(y_hat, 3))</code></pre><span class="out">예상 결과: 1.0000000000000002 0.731 (z 는 부동소수점 오차로 1.0 근처)</span></li>
+        <li>정답이 1 일 때와 0 일 때의 손실을 비교합니다.<pre class="code"><code>print(round(-np.log(y_hat), 3))
+print(round((y_hat - 1) ** 2, 3))
+print(round(-np.log(1 - y_hat), 3))</code></pre><span class="out">예상 결과: 0.313, 0.072, 1.313</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> x 를 [1.0, 2.0] 에서 [0.0, 0.0] 으로 바꿔 h 와 ŷ 가 어떻게 변하는지 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> ReLU 를 np.tanh 로 바꾸면 h 가 어떻게 바뀌나요?</p>
+      <details><summary>결과 확인</summary><p>정답 1 에 대한 BCE 는 0.313 이지만 정답이 0 이었다면 1.313 으로 훨씬 큽니다. 틀린 답을 자신 있게 말할수록 손실이 커진다는 뜻입니다. 손으로 푼 레슨의 값과 같습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>곱하고 편향 더하기</b> 완전연결층 파라미터 = 입력×출력 + 출력. 편향을 빼먹지 마세요.</p><p><b>이진은 시그, 다중은 소프트, 회귀는 선형</b> 출력층 활성화 짝짓기를 한 줄로.</p><p><b>올림이 이터레이션</b> 에폭당 갱신 횟수 = ⌈데이터/배치⌉. 마지막 남은 배치도 한 번으로 셉니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">파라미터와 이터레이션 세기</p>
+      <p>(1) 입력 10, 은닉 20, 출력 3 인 완전연결 망의 파라미터 수는? (2) 데이터 50,000개, 배치 128, 20에폭이면 총 이터레이션은?</p>
+      <details><summary>힌트 1</summary><p>층마다 (입력×출력 + 출력)을 계산해 더합니다.</p></details>
+      <details><summary>힌트 2</summary><p>에폭당 횟수는 올림(50000/128)입니다. 390.6...을 어떻게 처리할까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) (10×20+20) + (20×3+3) = 220 + 63 = <b>283</b>. (2) 50000/128 = 390.625 → 올림 391회/에폭, 391 × 20 = <b>7,820</b>회. 마지막 배치를 버리는 설정이면 390 × 20 = 7,800 입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>이진 분류 출력층에 가장 알맞은 조합은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="선형 출력과 MSE는 회귀 조합입니다. 확률로 해석되지 않아 이진 분류에는 보통 쓰지 않습니다.">선형 출력 + MSE</button>
+        <button class="opt" type="button" data-why="ReLU 는 음수를 0 으로 자르고 위로는 끝이 없어 0과 1 사이 확률이 되지 못합니다. 은닉층용 활성화이고 MSE 는 회귀용 손실입니다.">ReLU + MSE</button>
+        <button class="opt" type="button" data-ok>시그모이드 + 이진 교차 엔트로피</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>시그모이드가 (0,1) 확률을 만들고 BCE가 그 확률을 평가합니다. 「이진 = 시그모이드 + BCE」로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>입력 4, 출력 3 인 완전연결 층 하나(편향 포함)의 파라미터 수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>15</button>
+        <button class="opt" type="button" data-why="4×3=12는 가중치만 센 값입니다. 출력 뉴런마다 편향 1개씩 3개가 더 있어야 합니다.">12</button>
+        <button class="opt" type="button" data-why="4+3=7은 뉴런 수를 더한 값입니다. 가중치는 입력과 출력의 모든 쌍마다 하나씩이라 곱셈입니다.">7</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>4×3 + 3 = 15. 「곱하고 출력 수를 더한다」가 공식입니다. 편향을 빼먹는 실수가 흔합니다. 곱하고 편향 더하기.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>데이터 1,000개, 배치 크기 100, 5에폭이면 파라미터 갱신 횟수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="10은 에폭당 횟수입니다. 5에폭을 곱해야 총 갱신 횟수가 나옵니다.">10</button>
+        <button class="opt" type="button" data-why="1,000×5 = 5,000은 샘플을 본 총 횟수입니다. 갱신은 배치마다 한 번이라 배치 크기로 나눠야 합니다.">5,000</button>
+        <button class="opt" type="button" data-ok>50</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>에폭당 1000/100 = 10회, 5에폭이면 50회입니다. 에폭, 배치, 이터레이션의 단위를 구분하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>역전파(backpropagation)에 대한 설명으로 옳은 것은? (필기시험 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="입력에서 출력으로 가는 계산은 순전파입니다. 역전파는 반대 방향으로 기울기를 전달합니다.">입력층에서 출력층 방향으로 예측값을 계산한다</button>
+        <button class="opt" type="button" data-why="가중치 갱신은 옵티마이저가 합니다. 역전파는 기울기만 계산하고 갱신식은 별개입니다.">역전파가 직접 학습률을 조절한다</button>
+        <button class="opt" type="button" data-ok>손실에 대한 각 가중치의 기울기를 연쇄법칙으로 효율적으로 계산한다</button>
+        <button class="opt" type="button" data-why="활성화 함수는 사람이 고르는 설계 선택입니다. 역전파는 선택된 함수를 미분해 사용할 뿐 바꾸지 않습니다.">역전파가 최적의 활성화 함수를 자동으로 고른다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>역전파는 기울기 계산, 옵티마이저(기울기로 가중치를 고치는 도구)는 갱신을 맡습니다. 이 역할 나눔이 자주 출제됩니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADP</span><span class="chip">AICE</span><span class="chip">정보처리기사</span><span class="chip">AWS AI Practitioner</span><span class="chip">Azure AI-901</span></div>
+    <p>순전파·역전파의 방향, 손실 함수와 출력층 짝짓기, 배치·에폭 계산이 단골입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>로그 손실과 확률</b> 교차 엔트로피가 왜 로그 우도와 같은지 <a href="math.html#l9">AI 수학 9</a>에서 봅니다.</li>
+      <li><b>Huber 손실</b> 이상치(유난히 동떨어진 값)에 덜 민감한 회귀 손실입니다. MSE와 MAE의 절충입니다.</li>
+      <li><b>로짓(logit)</b> 소프트맥스에 넣기 전의 점수입니다. 프레임워크가 로짓과 손실을 합쳐 계산하는 이유를 찾아보세요.</li>
+      <li><b>미니배치 vs 전체 배치</b> 배치 크기가 학습 안정성에 미치는 영향은 레슨 4에서 다룹니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>역전파의 「책임 나누기」를 감으로만 봤습니다. 다음 레슨 <a href="#l3">역전파 계산과 기울기 문제</a>에서 연쇄법칙으로 숫자를 직접 계산합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

@@ -1,0 +1,185 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>분할·ViT·CLIP</h2>
+  <p class="hook">Vision Transformer 논문 제목은 「이미지는 16×16 단어의 가치가 있다」입니다. 사진을 문장처럼 읽으면 어떻게 될까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>주행 가능 영역은 네모 상자로는 표현이 안 됩니다. 도로, 차선, 연석은 모양이 제각각이라 <b>픽셀마다</b> 무엇인지 알아야 합니다. 한편 최근에는 CNN 대신 Transformer 를 이미지에 쓰는 ViT 가 흔해졌습니다. "학습하지 않은 클래스도 글로 설명하면 맞히는" CLIP 같은 모델도 나왔습니다. 이 레슨은 이 세 흐름을 한 번에 잇습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>분할은 색칠 공부입니다. 그림의 칸마다 "도로는 회색, 차는 파랑"으로 칠합니다. ViT 는 사진을 퍼즐 조각으로 잘라 조각들의 관계를 <b>문장의 단어처럼</b> 읽는 방식입니다. CLIP 은 사진과 사진 설명을 짝지어 가르쳐서 "이 사진에 가장 어울리는 설명"을 고르게 만든 학생입니다. 한계: 퍼즐 조각은 위치를 따로 알려 주지 않으면 순서를 모릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">의미 분할 네트워크</span>(FCN, U-Net)는 완전 연결층(모든 값을 서로 잇는 층) 없이 합성곱만 씁니다. 그래서 입력과 같은 크기의 라벨 지도를 냅니다. 작아진 특징을 다시 키우는 <span class="term">업샘플링</span>이 핵심입니다.</li>
+      <li><span class="term">ViT (Vision Transformer)</span>는 이미지를 작은 조각(패치)으로 잘라 단어(토큰)처럼 Transformer 에 넣습니다.</li>
+      <li><span class="term">CLIP</span>은 이미지와 글을 같은 임베딩 공간(뜻이 비슷하면 가까운 숫자 공간)에 맞추는 대조 학습 모델입니다. 덕분에 <span class="term">제로샷(zero-shot, 따로 배우지 않은 분류)</span>이 가능합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 6칸×6칸 포스터를 3칸×3칸 조각으로 자르면 한 줄에 2조각, 두 줄이라 (6/3)² = 4조각입니다. 조각 하나를 한 줄로 펴 읽으면 단어 하나처럼 쓸 수 있습니다. 이것이 곧 <b>ViT 의 패치 임베딩</b>입니다.</p><p>색칠 공부도 같습니다. 제가 6칸을 칠했고 정답은 8칸, 그중 4칸이 겹쳤다면 2×4/(6+8) = 8/14 ≈ 0.57 입니다. 이것이 곧 <b>Dice</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2015 · FCN(Long, Shelhamer, Darrell)</b>완전 연결층을 합성곱으로 바꿔 픽셀 단위 분할을 열었습니다. <em>그런데</em> 이미지를 거듭 줄이다 보니 경계가 뭉개졌습니다.</li>
+      <li><b>2015 · U-Net(Ronneberger 등)</b>스킵 연결(앞쪽 특징을 뒤로 바로 잇기)로 세부 위치를 되살려 적은 의료 영상으로도 잘 분할했습니다. <em>그런데</em> 합성곱은 가까운 곳만 보기 때문에 먼 부분의 관계를 보기 어렵습니다.</li>
+      <li><b>2017 · Transformer(Vaswani 등)</b>어텐션(어느 부분을 집중해 볼지 정하는 방식)으로 먼 관계를 직접 봅니다. 주로 언어에서 성공했습니다. <em>그런데</em> 픽셀 하나하나를 토큰으로 쓰면 계산 비용이 너무 큽니다.</li>
+      <li><b>2020 · ViT(Dosovitskiy 등)</b>패치로 잘라 토큰으로 만들어 이 문제를 풀었습니다. <em>그런데</em> 데이터가 많지 않으면 CNN 보다 불리합니다.</li>
+      <li><b>2021 · CLIP(Radford 등, OpenAI)</b>이미지와 글을 대조 학습(짝은 가깝게, 아닌 것은 멀게 배우기)해 클래스 이름만으로 분류합니다. <em>그런데</em> 픽셀 단위 마스크는 내지 못합니다.</li>
+      <li><b>2023 · SAM(Kirillov 등, Meta)</b>점·상자 프롬프트(물체를 가리키는 힌트)로 어떤 물체든 마스크를 냅니다. 여기까지가 비전입니다. 이제 행동하며 배우는 강화학습으로 넘어갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">FCN·U-Net·전치 합성곱</div>
+    <ul class="plain">
+      <li><b>FCN</b>: 분류용 CNN 의 마지막 완전 연결층을 1×1 합성곱으로 바꾼 모델입니다. 어떤 크기의 입력도 받을 수 있어 분할 모델의 시작이 되었습니다.</li>
+      <li><b>U-Net</b>: 인코더(줄이는 길)와 디코더(키우는 길)가 U 자 모양입니다. 인코더의 같은 해상도 특징을 디코더에 이어 붙이는 <span class="term">스킵 연결(skip connection)</span>이 경계를 선명하게 되살립니다. 원래 의료 영상용으로 제안됐습니다.</li>
+      <li><b>전치 합성곱(transposed convolution)</b>: 값을 배우면서 이미지를 키우는 업샘플링입니다. 줄이는 합성곱과 반대 방향의 연산입니다.</li>
+    </ul>
+    <div class="formula">출력 크기 = (n − 1)×s + k − 2p<small>n 입력, s 스트라이드(건너뛰는 칸 수), k 커널(필터 크기), p 패딩(가장자리 덧댄 칸) (output padding 0 일 때)</small></div>
+    <div class="note"><b>숫자 예제</b> 입력 4, 커널 3, 스트라이드 2, 패딩 1 이면 (4−1)×2 + 3 − 2 = 7. 일반 합성곱 공식 (n + 2p − k)/s + 1 과 방향이 반대입니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b> 전치 합성곱을 「역합성곱(deconvolution)이라 원본 값을 되살린다」고 생각하면 틀립니다. 크기만 되돌릴 뿐 값은 되살리지 않고, 가중치는 학습으로 정해집니다. 또 U-Net 의 스킵 연결은 ResNet 처럼 더하기가 아니라 보통 채널 이어 붙이기(concatenate)입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">Dice·mIoU 손계산</div>
+    <p>어느 클래스에서 예측 마스크가 6 픽셀, 정답 마스크가 8 픽셀, 겹침이 4 픽셀이라고 합시다.</p>
+    <div class="formula">Dice = 2|A∩B| / (|A| + |B|), IoU = |A∩B| / |A∪B|<small>Dice 는 겹침을 두 번 세는 식으로, F1(정밀도와 재현율의 균형 점수)과 같은 모양입니다</small></div>
+    <ul class="plain">
+      <li>Dice = 2×4 / (6+8) = 8/14 ≈ 0.571</li>
+      <li>IoU = 4 / (6+8−4) = 4/10 = 0.4</li>
+      <li>둘의 관계: Dice = 2·IoU/(1+IoU) = 0.8/1.4 ≈ 0.571 로 일치합니다. 같은 마스크라면 Dice 가 항상 IoU 이상입니다.</li>
+      <li><b>mIoU</b>는 클래스별 IoU 의 평균입니다. 도로 0.8, 차량 0.4 이면 mIoU = 0.6.</li>
+    </ul>
+    <p>Dice 손실(1 − Dice)은 배경이 압도적으로 큰 분할에서 픽셀 정확도보다 안정적입니다. 작은 병변이나 작은 균열이 그런 예입니다. 픽셀 정확도는 배경만 맞혀도 높게 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">ViT: 패치 임베딩과 귀납 편향</div>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">이미지를 패치로 자르기</span></summary><div class="pbody"><p>224×224 이미지를 16×16 패치로 자르면 (224/16)² = 14×14 = 196 개입니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">패치를 펼쳐 선형 투영</span></summary><div class="pbody"><p>패치 하나는 16×16×3 = 768 개 값입니다. 이것을 임베딩 차원 D 의 벡터(숫자 묶음)로 바꿉니다. ViT-Base 는 D = 768 입니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">CLS 토큰과 위치 임베딩 추가</span></summary><div class="pbody"><p>분류용 [CLS] 토큰 1개를 더해 토큰 197 개가 됩니다. 토큰에는 순서 정보가 없으므로 위치 임베딩(위치를 나타내는 숫자)을 더합니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">4</span><span class="pn">Transformer 인코더 통과</span></summary><div class="pbody"><p>셀프 어텐션(자기 자신 안에서 서로 보는 어텐션)이 모든 패치 쌍을 봅니다. 196개 패치끼리의 쌍은 196² = 38,416 개입니다. 해상도를 높이면 쌍의 수가 제곱으로 늘어납니다.</p></div></details>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>CNN</th><th>ViT</th></tr>
+      <tr><td class="id">귀납 편향</td><td>지역성·평행이동 불변이 구조에 내장</td><td>거의 없음, 데이터로 배움</td></tr>
+      <tr><td class="id">작은 데이터</td><td>유리</td><td>불리, 대규모 사전학습 필요</td></tr>
+      <tr><td class="id">시야</td><td>층을 쌓아야 넓어짐</td><td>첫 층부터 전역</td></tr>
+    </table></div>
+    <p><span class="term">귀납 편향(inductive bias)</span>은 모델 구조가 미리 가진 가정입니다. CNN 은 가까운 픽셀이 중요하다는 가정이 있어서 데이터가 적어도 잘 배웁니다. ViT 는 데이터가 많을수록 유리합니다. 자세한 구조는 <a href="dl.html#l8">dl.html#l8</a> 참고.</p>
+  </div>
+
+  <div class="blk"><div class="lab">CLIP 과 SAM</div>
+    <ul class="plain">
+      <li><b>CLIP 학습</b>: 이미지-글 쌍 N 개를 한 묶음(배치)에 넣습니다. 이미지 임베딩과 글 임베딩의 N×N 유사도 표에서 대각선(짝)은 크게, 나머지는 작게 되도록 학습합니다. 이것이 <span class="term">대조 학습(contrastive learning)</span>입니다.</li>
+      <li><b>제로샷 분류</b>: 클래스 이름을 「a photo of a {클래스}」 같은 문장으로 만들어 글 임베딩을 구합니다. 그리고 이미지 임베딩과 코사인 유사도(두 벡터가 가리키는 방향이 얼마나 같은지)가 가장 큰 문장의 클래스를 고릅니다. 그 클래스를 따로 학습하지 않아도 됩니다.</li>
+      <li><b>SAM (Segment Anything Model)</b>: 점·상자 같은 프롬프트를 주면 그 물체의 마스크를 내는 범용 분할 파운데이션 모델(여러 일에 두루 쓰는 큰 기본 모델)입니다. 클래스를 알려 주지 않는 것이 특징이어서 라벨 붙이는 일을 돕는 데 자주 쓰입니다.</li>
+      <li><b>SAM 의 후속판</b>: SAM 2(2024)는 영상에서 물체를 따라가며 분할합니다. SAM 3(2025년 11월)은 점·상자 대신 짧은 글이나 예시 그림으로 「이 개념에 해당하는 것 전부」를 찾아 분할합니다. SAM 3.1(2026년 3월)은 여러 물체를 한꺼번에 추적하는 속도를 높였습니다(2026-12 기준, 출처: Meta AI 공개 자료). 가중치는 전용 라이선스(SAM License)를 따르므로 쓰기 전에 조건을 확인하세요.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b> 제로샷은 「학습이 전혀 필요 없다」는 뜻이 아닙니다. 그 과제를 위한 추가 학습이 필요 없을 뿐입니다. CLIP 자체는 큰 규모의 이미지-글 쌍으로 미리 학습(사전학습)합니다. 프롬프트 문구에 따라 성능도 달라집니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>CLIP 의 이미지-글 데이터</b>CLIP 은 인터넷에서 모은 약 4억 개의 이미지-글 쌍으로 학습했다고 보고되었습니다. 그 결과 따로 학습하지 않아도 클래스 이름을 문장으로 만들어 이미지를 분류할 수 있었습니다. 교훈: 라벨 대신 자연어 설명을 학습의 정답 신호로 쓰면 클래스 목록을 미리 정해 두지 않아도 됩니다.<small class="src">출처: Radford 등, Learning Transferable Visual Models From Natural Language Supervision, ICML 2021</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">분할 마스크의 Dice·IoU 와 ViT 패치 나누기</p>
+      <p class="pm">준비물: Python, NumPy · 약 12분</p>
+      <ol class="steps">
+        <li>4×4 예측 마스크(6픽셀)와 정답 마스크(8픽셀)를 만듭니다.<pre class="code"><code>import numpy as np
+pred = np.zeros((4, 4), bool)
+gt = np.zeros((4, 4), bool)
+pred[0, :] = True
+pred[1, :2] = True
+gt[0, :] = True
+gt[2, :] = True
+inter = (pred &amp; gt).sum()
+print(pred.sum(), gt.sum(), inter)</code></pre><span class="out">예상 결과: 6 8 4</span></li>
+        <li>Dice 와 IoU 를 계산합니다.<pre class="code"><code>dice = 2 * inter / (pred.sum() + gt.sum())
+iou = inter / (pred | gt).sum()
+print(round(dice, 3), round(iou, 3))
+print(round(2 * iou / (1 + iou), 3))</code></pre><span class="out">예상 결과: 0.571 0.4<br>0.571</span></li>
+        <li>224×224 이미지를 16×16 패치로 잘라 토큰 모양으로 바꿉니다.<pre class="code"><code>img = np.zeros((224, 224, 3))
+p = 16
+g = 224 // p
+t = img.reshape(g, p, g, p, 3).transpose(0, 2, 1, 3, 4)
+patches = t.reshape(g * g, p * p * 3)
+print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상 결과: (196, 768) 38416</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 패치 크기 p 를 32 로 바꾸면 패치 수와 어텐션 쌍 수는 어떻게 될까요? 예측 마스크를 정답과 똑같이 만들면 Dice 는?</p>
+      <details><summary>결과 확인</summary><p>p = 32 이면 패치 49개, 쌍 2401개입니다. 마스크가 같으면 Dice 와 IoU 는 모두 1.0 입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>스킵 연결은 U 의 가로줄</b> 인코더 특징을 같은 높이의 디코더로 직접 보냅니다.</p><p><b>패치 수 = (H/P) × (W/P)</b> 224, 16 이면 14×14 = 196. CLS 토큰은 별도 +1.</p><p><b>Dice 는 분자에 2배, IoU 는 분모가 합집합</b> 같은 마스크라면 Dice ≥ IoU 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">패치 수와 분할 지표 계산</p>
+      <p>(a) 384×384 이미지를 16×16 패치로 자르면 패치 몇 개이고 패치 하나는 몇 개 값(RGB)인가요? (b) 예측 마스크 10 픽셀, 정답 마스크 12 픽셀, 겹침 6 픽셀의 IoU 와 Dice 를 구하세요.</p>
+      <details><summary>힌트 1</summary><p>(a) 한 변에 패치가 384/16 개 들어갑니다. (b) 합집합 = 10 + 12 − 6.</p></details>
+      <details><summary>힌트 2</summary><p>Dice 는 2×겹침 / (두 마스크 크기의 합).</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(a) 384/16 = 24, 패치 수 24×24 = 576, 패치 값 16×16×3 = 768. (b) 합집합 = 10+12−6 = 16, IoU = 6/16 = 0.375. Dice = 2×6/(10+12) = 12/22 ≈ 0.545. 검산: 2×0.375/1.375 ≈ 0.545 로 일치합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>U-Net 의 스킵 연결이 하는 일로 가장 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="스킵 연결은 모델을 줄이는 장치가 아닙니다. 인코더의 세밀한 특징을 디코더에 전달해 경계 복원에 쓰입니다.">파라미터 수를 줄인다</button>
+        <button class="opt" type="button" data-why="데이터 증강은 입력 이미지를 변형하는 전처리입니다. 스킵 연결은 네트워크 내부 구조입니다.">학습 데이터를 늘린다</button>
+        <button class="opt" type="button" data-ok>인코더의 세밀한 위치 정보를 디코더에 전달한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>다운샘플링 중 잃은 세부 위치 정보를 같은 해상도의 디코더에 이어 붙여 복원합니다. U 자 모양에서 가로 화살표가 스킵 연결입니다. 기억 한 줄: U 자의 가로줄이 스킵 연결입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>224×224 이미지를 32×32 패치로 나눈 ViT 의 패치 수는? (CLS 토큰 제외)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>49</button>
+        <button class="opt" type="button" data-why="196 은 패치 크기 16 일 때의 개수입니다. 패치가 32 이면 한 변에 224/32 = 7 개라서 7×7 입니다.">196</button>
+        <button class="opt" type="button" data-why="7 은 한 변의 패치 수일 뿐입니다. 전체는 가로×세로 이므로 7×7 = 49 입니다.">7</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>(224/32)² = 7² = 49. 패치가 클수록 토큰이 줄어 계산은 가볍지만 세밀함은 떨어집니다. 기억 한 줄: 패치가 커지면 토큰 수는 제곱으로 줄어듭니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>정답 마스크 8 픽셀, 예측 마스크 6 픽셀, 겹침 4 픽셀일 때 Dice 는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.4 는 같은 값의 IoU(4/10)입니다. Dice 는 2×겹침 / (두 크기의 합) 이라 2×4/14 ≈ 0.571 입니다.">0.4</button>
+        <button class="opt" type="button" data-ok>약 0.571</button>
+        <button class="opt" type="button" data-why="0.667 은 4/6 으로 예측 대비 겹침(정밀도)입니다. Dice 는 분자에 2 를 곱하고 분모에 두 크기의 합을 씁니다.">약 0.667</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>Dice = 8/14 ≈ 0.571. IoU 0.4 와 비교하면 Dice 가 더 큽니다. 같은 마스크에서 Dice ≥ IoU 입니다. 기억 한 줄: Dice 는 겹침을 두 번 세서 IoU 보다 큽니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>CLIP 에 대한 설명으로 옳은 것은? (AI 자격 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="CLIP 은 분류 라벨 하나가 아니라 이미지와 글을 짝지어 학습합니다. 라벨 분류만 하는 CNN 과 학습 방식이 다릅니다.">이미지에 단일 클래스 라벨만 붙여 지도학습한다</button>
+        <button class="opt" type="button" data-why="픽셀 단위 마스크를 내는 것은 분할 모델이고 SAM 이 대표적입니다. CLIP 은 이미지와 글의 임베딩을 정렬합니다.">픽셀마다 클래스를 예측하는 분할 모델이다</button>
+        <button class="opt" type="button" data-why="완전 연결층만 쓴다는 설명은 없습니다. CLIP 의 이미지 인코더는 ResNet 이나 ViT 이고 글 인코더는 Transformer 입니다.">CNN 이나 ViT 가 아닌 완전 연결층만으로 구성된다</button>
+        <button class="opt" type="button" data-ok>이미지와 글 임베딩을 대조 학습해 제로샷 분류에 활용할 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>CLIP 은 이미지-글 쌍의 대조 학습으로 두 임베딩 공간을 맞춥니다. 그래서 클래스 이름을 문장으로 만들어 유사도만 비교해도 분류가 됩니다. 기억 한 줄: CLIP 은 그림과 글을 짝지어 배웁니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AICE</span><span class="chip">Azure AI-901</span><span class="chip">Google ML Engineer</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>분할의 종류, U-Net 구조, ViT 의 패치 처리, CLIP 같은 멀티모달(이미지와 글을 함께 다루는) 모델의 개념을 묻습니다. 보기를 비교해 고르는 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>DeepLab·아트루스 합성곱</b> 해상도를 줄이지 않고 보는 범위를 넓히는 분할 기법입니다.</li>
+      <li><b>Swin Transformer</b> 작은 창(window) 안에서만 어텐션을 계산해 ViT 의 계산 비용을 줄인 모델입니다.</li>
+      <li><b>자기지도 학습 (DINO, MAE)</b> 라벨 없이 이미지의 특징을 배우는 사전학습 방법입니다.</li>
+      <li><b>SigLIP·DINOv2</b> SigLIP 은 CLIP 의 손실을 쌍마다 따로 계산하는 시그모이드로 바꾼 모델이고, DINOv2 는 라벨 없이 배운 범용 이미지 특징 모델입니다. 둘 다 비전-언어 모델(VLM)의 눈으로 자주 쓰입니다. VLM 의 구조와 비용은 <a href="llmeng.html#l10">llmeng.html#l10</a> 에서 다룹니다.</li>
+      <li><b>CLIP 의 한계</b> 정확한 개수 세기와 위치 관계에 약하다고 알려져 있습니다. 평가 논문을 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>비전 이야기를 마칩니다. 이제 방향을 바꿔 「행동하며 배우는」 강화학습을 시작합니다. 다음은 레슨 4 의 MDP 입니다. 확률 기초가 흐릿하면 <a href="math.html#l6">math.html#l6</a> 을 먼저 보세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

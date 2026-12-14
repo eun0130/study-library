@@ -1,0 +1,1478 @@
+{
+ "books": {
+  "basic": [
+   "basic.html",
+   "AI 기초 산수"
+  ],
+  "math": [
+   "math.html",
+   "AI 수학"
+  ],
+  "python": [
+   "python.html",
+   "AI 파이썬"
+  ],
+  "algo": [
+   "algo.html",
+   "AI 알고리즘"
+  ],
+  "ml": [
+   "ml.html",
+   "머신러닝"
+  ],
+  "dl": [
+   "dl.html",
+   "딥러닝"
+  ],
+  "llm": [
+   "llm.html",
+   "LLM·생성형 AI"
+  ],
+  "apps": [
+   "apps.html",
+   "비전·강화학습"
+  ],
+  "mlops": [
+   "mlops.html",
+   "MLOps·책임 AI"
+  ],
+  "cert": [
+   "cert.html",
+   "AI 자격증"
+  ],
+  "ontology": [
+   "ontology.html",
+   "온톨로지"
+  ],
+  "robot": [
+   "robot.html",
+   "AI 로봇"
+  ],
+  "defect": [
+   "defect.html",
+   "결함 예측 실전"
+  ],
+  "forecast": [
+   "forecast.html",
+   "업무 예측 실전"
+  ],
+  "rag": [
+   "rag.html",
+   "RAG"
+  ],
+  "aitools": [
+   "aitools.html",
+   "AI 도구·MCP"
+  ],
+  "devbase": [
+   "devbase.html",
+   "AI 개발 환경",
+   "new"
+  ],
+  "dataeng": [
+   "dataeng.html",
+   "데이터 엔지니어링",
+   "new"
+  ],
+  "llmeng": [
+   "llmeng.html",
+   "LLM 엔지니어링",
+   "new"
+  ],
+  "agenteng": [
+   "agenteng.html",
+   "에이전트 공학",
+   "new"
+  ],
+  "aiback": [
+   "aiback.html",
+   "AI 백엔드·인프라",
+   "new"
+  ],
+  "aisec": [
+   "aisec.html",
+   "AI 보안·실전 프로젝트",
+   "new"
+  ],
+  "master": [
+   "https://claude.ai/artifact/2i6S1pBLEPuamKghBAtM5i",
+   "AI 활용 마스터",
+   "ext"
+  ],
+  "cuda": [
+   "https://claude.ai/artifact/N2RimsSf9pcAmbjH8UEAUL",
+   "CUDA 프로그래밍",
+   "ext"
+  ],
+  "report": [
+   "report.html",
+   "데이터 보고서 실전",
+   "new"
+  ]
+ },
+ "chapters": [
+  {
+   "no": "00",
+   "title": "준비 운동 (선택)",
+   "items": [
+    {
+     "name": "기초 산수",
+     "main": [
+      "basic#l1",
+      "basic#l10"
+     ],
+     "note": "수학이 두려울 때만. 레슨 1~10 전부"
+    }
+   ],
+   "certs": []
+  },
+  {
+   "no": "01",
+   "title": "수학 및 기초",
+   "items": [
+    {
+     "name": "선형대수",
+     "main": [
+      "math#l2",
+      "math#l3",
+      "math#l8"
+     ]
+    },
+    {
+     "name": "미적분학",
+     "main": [
+      "math#l4"
+     ],
+     "more": [
+      "dl#l3"
+     ]
+    },
+    {
+     "name": "확률 및 통계",
+     "main": [
+      "math#l6",
+      "math#l7"
+     ],
+     "more": [
+      "math#l9"
+     ]
+    },
+    {
+     "name": "최적화",
+     "main": [
+      "math#l5",
+      "math#l10"
+     ]
+    },
+    {
+     "name": "이산수학",
+     "main": [
+      "devbase#l7",
+      "devbase#l8"
+     ],
+     "more": [
+      "algo#l6"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "math#l5",
+   "certs": [
+    [
+     "ADsP",
+     "cert#l2"
+    ],
+    [
+     "빅데이터분석기사",
+     "cert#l4"
+    ],
+    [
+     "ADP",
+     "cert#l7"
+    ]
+   ]
+  },
+  {
+   "no": "02",
+   "title": "프로그래밍 기초",
+   "items": [
+    {
+     "name": "Python",
+     "main": [
+      "python#l1",
+      "python#l2",
+      "python#l3"
+     ]
+    },
+    {
+     "name": "SQL",
+     "main": [
+      "python#l8"
+     ],
+     "more": [
+      "cert#l3"
+     ]
+    },
+    {
+     "name": "자료구조 및 알고리즘",
+     "main": [
+      "algo#l1",
+      "algo#l2",
+      "algo#l3",
+      "algo#l4",
+      "algo#l5",
+      "algo#l6",
+      "algo#l7"
+     ],
+     "more": [
+      "algo#l8",
+      "algo#l9",
+      "algo#l10"
+     ]
+    },
+    {
+     "name": "객체지향 프로그래밍",
+     "main": [
+      "python#l3",
+      "devbase#l9"
+     ],
+     "new": true,
+     "note": "클래스 문법은 python l3, 설계 원칙은 새 레슨"
+    },
+    {
+     "name": "Git 및 GitHub",
+     "main": [
+      "devbase#l3",
+      "devbase#l4"
+     ],
+     "more": [
+      "master#l8"
+     ],
+     "new": true
+    },
+    {
+     "name": "Linux 및 명령줄",
+     "main": [
+      "devbase#l1",
+      "devbase#l2"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "devbase#l10",
+   "certs": [
+    [
+     "SQLD",
+     "cert#l3"
+    ]
+   ]
+  },
+  {
+   "no": "03",
+   "title": "AI를 위한 Python",
+   "items": [
+    {
+     "name": "NumPy",
+     "main": [
+      "python#l4"
+     ]
+    },
+    {
+     "name": "Pandas",
+     "main": [
+      "python#l5"
+     ]
+    },
+    {
+     "name": "Matplotlib",
+     "main": [
+      "python#l6"
+     ]
+    },
+    {
+     "name": "Scikit-learn",
+     "main": [
+      "python#l7"
+     ],
+     "note": "알고리즘 자체는 05장 머신러닝"
+    },
+    {
+     "name": "Jupyter Notebook",
+     "main": [
+      "devbase#l5"
+     ],
+     "more": [
+      "python#l10"
+     ],
+     "new": true
+    },
+    {
+     "name": "Python API",
+     "main": [
+      "devbase#l6"
+     ],
+     "more": [
+      "aitools#l3"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "python#l7",
+   "certs": [
+    [
+     "빅데이터분석기사 실기",
+     "cert#l4"
+    ],
+    [
+     "AICE",
+     "cert#l5"
+    ]
+   ]
+  },
+  {
+   "no": "04",
+   "title": "데이터 엔지니어링",
+   "items": [
+    {
+     "name": "데이터 수집",
+     "main": [
+      "dataeng#l2",
+      "dataeng#l3"
+     ],
+     "new": true
+    },
+    {
+     "name": "데이터 정제",
+     "main": [
+      "python#l5",
+      "dataeng#l4"
+     ],
+     "more": [
+      "mlops#l2"
+     ],
+     "new": true
+    },
+    {
+     "name": "데이터 전처리",
+     "main": [
+      "python#l7",
+      "dataeng#l5"
+     ],
+     "new": true
+    },
+    {
+     "name": "ETL 및 ELT 파이프라인",
+     "main": [
+      "mlops#l3",
+      "dataeng#l6",
+      "dataeng#l7"
+     ],
+     "new": true,
+     "note": "개념은 mlops l3, 직접 짜기는 새 레슨"
+    },
+    {
+     "name": "데이터 웨어하우징",
+     "main": [
+      "dataeng#l8"
+     ],
+     "more": [
+      "mlops#l3"
+     ],
+     "new": true
+    },
+    {
+     "name": "피처 엔지니어링",
+     "main": [
+      "ml#l8",
+      "dataeng#l9"
+     ],
+     "more": [
+      "mlops#l5"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "dataeng#l10",
+   "certs": [
+    [
+     "빅데이터분석기사",
+     "cert#l4"
+    ],
+    [
+     "ADP",
+     "cert#l7"
+    ],
+    [
+     "Databricks",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "05",
+   "title": "머신러닝",
+   "items": [
+    {
+     "name": "지도 학습",
+     "main": [
+      "ml#l1"
+     ]
+    },
+    {
+     "name": "비지도 학습",
+     "main": [
+      "ml#l7"
+     ]
+    },
+    {
+     "name": "강화학습",
+     "main": [
+      "apps#l4",
+      "apps#l5",
+      "apps#l6"
+     ],
+     "more": [
+      "robot#l9"
+     ]
+    },
+    {
+     "name": "회귀 및 분류",
+     "main": [
+      "ml#l3",
+      "ml#l4",
+      "ml#l5",
+      "ml#l6"
+     ]
+    },
+    {
+     "name": "군집화",
+     "main": [
+      "ml#l7"
+     ],
+     "note": "비지도 학습과 같은 레슨. 한 번만 읽기"
+    },
+    {
+     "name": "모델 평가",
+     "main": [
+      "ml#l2",
+      "ml#l4"
+     ],
+     "more": [
+      "defect#l4",
+      "defect#l6"
+     ]
+    },
+    {
+     "name": "하이퍼파라미터 튜닝",
+     "main": [
+      "ml#l8"
+     ],
+     "more": [
+      "defect#l7"
+     ]
+    }
+   ],
+   "practice": "defect#l12",
+   "certs": [
+    [
+     "ADsP",
+     "cert#l2"
+    ],
+    [
+     "AICE",
+     "cert#l5"
+    ],
+    [
+     "ADP",
+     "cert#l7"
+    ],
+    [
+     "AWS ML Engineer",
+     "cert#l8"
+    ]
+   ]
+  },
+  {
+   "no": "06",
+   "title": "딥러닝",
+   "items": [
+    {
+     "name": "신경망",
+     "main": [
+      "dl#l1",
+      "dl#l2",
+      "dl#l3",
+      "dl#l4",
+      "dl#l5"
+     ]
+    },
+    {
+     "name": "CNN",
+     "main": [
+      "dl#l6"
+     ],
+     "more": [
+      "apps#l1",
+      "apps#l2",
+      "apps#l3"
+     ]
+    },
+    {
+     "name": "RNN 및 LSTM",
+     "main": [
+      "dl#l7"
+     ]
+    },
+    {
+     "name": "트랜스포머",
+     "main": [
+      "dl#l8"
+     ]
+    },
+    {
+     "name": "PyTorch",
+     "main": [
+      "python#l9"
+     ]
+    },
+    {
+     "name": "TensorFlow",
+     "main": [
+      "llmeng#l1"
+     ],
+     "new": true,
+     "note": "PyTorch와 비교해 배우기"
+    },
+    {
+     "name": "GPU 컴퓨팅",
+     "main": [
+      "cuda#l1",
+      "cuda#l3",
+      "cuda#l7"
+     ],
+     "more": [
+      "aiback#l8"
+     ]
+    }
+   ],
+   "practice": "dl#l10",
+   "certs": [
+    [
+     "AICE",
+     "cert#l5"
+    ],
+    [
+     "Google ML Engineer",
+     "cert#l9"
+    ],
+    [
+     "NVIDIA",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "07",
+   "title": "자연어 처리",
+   "items": [
+    {
+     "name": "토큰화",
+     "main": [
+      "llm#l1",
+      "llm#l5"
+     ]
+    },
+    {
+     "name": "단어 임베딩",
+     "main": [
+      "llm#l3"
+     ]
+    },
+    {
+     "name": "어텐션 메커니즘",
+     "main": [
+      "dl#l7",
+      "dl#l8"
+     ],
+     "note": "06장 트랜스포머와 같은 레슨"
+    },
+    {
+     "name": "트랜스포머 아키텍처",
+     "main": [
+      "dl#l8",
+      "llmeng#l2"
+     ],
+     "note": "dl l8 은 06장에서 읽음. 여기선 GPT 내부만"
+    },
+    {
+     "name": "텍스트 분류",
+     "main": [
+      "llmeng#l6"
+     ],
+     "more": [
+      "defect#l11"
+     ],
+     "new": true
+    },
+    {
+     "name": "개체명 인식",
+     "main": [
+      "llmeng#l6"
+     ],
+     "new": true
+    },
+    {
+     "name": "시맨틱 검색",
+     "main": [
+      "rag#l4"
+     ],
+     "more": [
+      "llmeng#l6"
+     ]
+    }
+   ],
+   "practice": "llmeng#l6",
+   "certs": [
+    [
+     "NVIDIA Gen AI",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "08",
+   "title": "대규모 언어 모델",
+   "items": [
+    {
+     "name": "LLM 기초",
+     "main": [
+      "llm#l2"
+     ],
+     "more": [
+      "master#l1",
+      "master#l2"
+     ],
+     "note": "활용 마스터 l1~2 는 쉬운 판. 둘 중 하나"
+    },
+    {
+     "name": "GPT 아키텍처",
+     "main": [
+      "llm#l5",
+      "llmeng#l2"
+     ],
+     "new": true
+    },
+    {
+     "name": "오픈소스 LLM",
+     "main": [
+      "llmeng#l4"
+     ],
+     "more": [
+      "aitools#l12"
+     ],
+     "new": true
+    },
+    {
+     "name": "프롬프트 엔지니어링",
+     "main": [
+      "llm#l4"
+     ],
+     "more": [
+      "master#l3"
+     ],
+     "note": "llm l4 이론, master l3 실전. 겹치면 master 쪽 사례만"
+    },
+    {
+     "name": "컨텍스트 윈도우",
+     "main": [
+      "llmeng#l3"
+     ],
+     "more": [
+      "aitools#l2"
+     ],
+     "new": true
+    },
+    {
+     "name": "토큰화",
+     "main": [
+      "llm#l5"
+     ],
+     "note": "07장과 같은 내용. 건너뛰기"
+    },
+    {
+     "name": "파인튜닝",
+     "main": [
+      "llm#l7",
+      "defect#l9",
+      "defect#l10"
+     ],
+     "more": [
+      "master#l5"
+     ]
+    },
+    {
+     "name": "모델 양자화",
+     "main": [
+      "dl#l10",
+      "llmeng#l7"
+     ],
+     "more": [
+      "llm#l10"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "defect#l10",
+   "certs": [
+    [
+     "AWS AI Practitioner",
+     "cert#l6"
+    ],
+    [
+     "Google Gen AI Leader",
+     "cert#l6"
+    ],
+    [
+     "AWS GenAI Pro",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "09",
+   "title": "생성형 AI",
+   "items": [
+    {
+     "name": "텍스트 생성",
+     "main": [
+      "master#l2",
+      "llmeng#l2"
+     ]
+    },
+    {
+     "name": "이미지 생성",
+     "main": [
+      "dl#l9"
+     ],
+     "more": [
+      "master#l13",
+      "master#l14",
+      "master#l17"
+     ]
+    },
+    {
+     "name": "오디오 생성",
+     "main": [
+      "llmeng#l10"
+     ],
+     "more": [
+      "master#l11",
+      "apps#l7"
+     ],
+     "new": true
+    },
+    {
+     "name": "비디오 생성",
+     "main": [
+      "llmeng#l10"
+     ],
+     "more": [
+      "master#l10"
+     ],
+     "new": true
+    },
+    {
+     "name": "확산 모델",
+     "main": [
+      "dl#l9",
+      "llmeng#l10"
+     ]
+    },
+    {
+     "name": "멀티모달 AI",
+     "main": [
+      "llm#l10"
+     ],
+     "more": [
+      "rag#l10"
+     ]
+    },
+    {
+     "name": "비전-언어 모델",
+     "main": [
+      "apps#l3",
+      "llmeng#l10"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "llmeng#l10",
+   "certs": [
+    [
+     "AWS AI Practitioner",
+     "cert#l6"
+    ],
+    [
+     "NVIDIA Gen AI",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "10",
+   "title": "RAG 시스템",
+   "items": [
+    {
+     "name": "문서 처리",
+     "main": [
+      "rag#l1",
+      "rag#l2",
+      "rag#l3"
+     ],
+     "more": [
+      "rag#l15"
+     ],
+     "note": "llm l6 은 RAG 맛보기. rag 책을 읽으면 생략"
+    },
+    {
+     "name": "임베딩",
+     "main": [
+      "rag#l4"
+     ],
+     "note": "기초는 07장 llm l3"
+    },
+    {
+     "name": "벡터 데이터베이스",
+     "main": [
+      "rag#l4"
+     ],
+     "more": [
+      "agenteng#l7"
+     ]
+    },
+    {
+     "name": "청킹 전략",
+     "main": [
+      "rag#l3",
+      "rag#l16"
+     ]
+    },
+    {
+     "name": "검색 전략",
+     "main": [
+      "rag#l6",
+      "rag#l10",
+      "rag#l11"
+     ]
+    },
+    {
+     "name": "리랭킹",
+     "main": [
+      "rag#l6"
+     ],
+     "more": [
+      "rag#l17"
+     ]
+    },
+    {
+     "name": "하이브리드 검색",
+     "main": [
+      "rag#l5"
+     ]
+    },
+    {
+     "name": "RAG 평가",
+     "main": [
+      "rag#l8",
+      "rag#l13"
+     ],
+     "more": [
+      "rag#l9",
+      "rag#l12",
+      "rag#l14"
+     ]
+    }
+   ],
+   "practice": "rag#l12",
+   "certs": [
+    [
+     "AWS GenAI Pro",
+     "cert#l9"
+    ],
+    [
+     "Azure AI-103",
+     "cert#l8"
+    ]
+   ]
+  },
+  {
+   "no": "11",
+   "title": "AI 에이전트",
+   "items": [
+    {
+     "name": "에이전트 아키텍처",
+     "main": [
+      "llm#l8",
+      "agenteng#l1"
+     ],
+     "more": [
+      "master#l6"
+     ],
+     "new": true
+    },
+    {
+     "name": "도구 호출",
+     "main": [
+      "aitools#l3"
+     ],
+     "more": [
+      "aitools#l2"
+     ]
+    },
+    {
+     "name": "함수 호출",
+     "main": [
+      "aitools#l3"
+     ],
+     "note": "도구 호출과 같은 것(이름만 다름). 한 번만 읽기"
+    },
+    {
+     "name": "에이전트 메모리",
+     "main": [
+      "agenteng#l3"
+     ],
+     "more": [
+      "master#l4"
+     ],
+     "new": true
+    },
+    {
+     "name": "계획 및 추론",
+     "main": [
+      "agenteng#l2"
+     ],
+     "new": true
+    },
+    {
+     "name": "멀티 에이전트 시스템",
+     "main": [
+      "master#l8",
+      "agenteng#l9"
+     ],
+     "more": [
+      "master#l7"
+     ]
+    },
+    {
+     "name": "MCP",
+     "main": [
+      "aitools#l4",
+      "aitools#l5",
+      "aitools#l6"
+     ],
+     "more": [
+      "rag#l14"
+     ]
+    },
+    {
+     "name": "에이전트 오케스트레이션",
+     "main": [
+      "agenteng#l9",
+      "agenteng#l10"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "agenteng#l10",
+   "certs": [
+    [
+     "Azure AI-103",
+     "cert#l8"
+    ],
+    [
+     "AWS GenAI Pro",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "12",
+   "title": "AI 프레임워크 및 라이브러리",
+   "items": [
+    {
+     "name": "LangChain",
+     "main": [
+      "agenteng#l4"
+     ],
+     "new": true
+    },
+    {
+     "name": "LangGraph",
+     "main": [
+      "agenteng#l5"
+     ],
+     "new": true
+    },
+    {
+     "name": "LlamaIndex",
+     "main": [
+      "agenteng#l6"
+     ],
+     "new": true
+    },
+    {
+     "name": "Hugging Face",
+     "main": [
+      "llmeng#l5"
+     ],
+     "new": true
+    },
+    {
+     "name": "Transformers",
+     "main": [
+      "llmeng#l5"
+     ],
+     "more": [
+      "defect#l10"
+     ],
+     "new": true,
+     "note": "Hugging Face 와 같은 레슨"
+    },
+    {
+     "name": "vLLM",
+     "main": [
+      "llmeng#l9"
+     ],
+     "new": true
+    },
+    {
+     "name": "Ollama",
+     "main": [
+      "llmeng#l8"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "agenteng#l5",
+   "certs": [
+    [
+     "NVIDIA Gen AI",
+     "cert#l9"
+    ],
+    [
+     "Databricks",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "13",
+   "title": "벡터 데이터베이스 및 스토리지",
+   "items": [
+    {
+     "name": "원리 (ANN·HNSW)",
+     "main": [
+      "algo#l10",
+      "agenteng#l7"
+     ],
+     "new": true
+    },
+    {
+     "name": "Chroma",
+     "main": [
+      "agenteng#l7"
+     ],
+     "new": true
+    },
+    {
+     "name": "Pinecone · Weaviate · Milvus · Qdrant",
+     "main": [
+      "agenteng#l8"
+     ],
+     "new": true
+    },
+    {
+     "name": "PostgreSQL + pgvector",
+     "main": [
+      "agenteng#l8"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "agenteng#l8",
+   "certs": [
+    [
+     "AWS GenAI Pro",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "14",
+   "title": "AI 백엔드 및 API 개발",
+   "items": [
+    {
+     "name": "REST API",
+     "main": [
+      "aiback#l1"
+     ],
+     "new": true
+    },
+    {
+     "name": "FastAPI · Flask",
+     "main": [
+      "aiback#l2"
+     ],
+     "new": true
+    },
+    {
+     "name": "스트리밍 응답 · WebSocket",
+     "main": [
+      "aiback#l3"
+     ],
+     "new": true
+    },
+    {
+     "name": "인증",
+     "main": [
+      "aiback#l4"
+     ],
+     "new": true
+    },
+    {
+     "name": "백그라운드 작업",
+     "main": [
+      "aiback#l5"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "aiback#l5",
+   "certs": [
+    [
+     "Azure AI-103",
+     "cert#l8"
+    ]
+   ]
+  },
+  {
+   "no": "15",
+   "title": "MLOps 및 LLMOps",
+   "items": [
+    {
+     "name": "실험 추적 · 모델 버전 관리",
+     "main": [
+      "mlops#l5",
+      "aiback#l9"
+     ],
+     "new": true
+    },
+    {
+     "name": "MLflow · DVC",
+     "main": [
+      "aiback#l9"
+     ],
+     "new": true
+    },
+    {
+     "name": "모델 모니터링",
+     "main": [
+      "mlops#l7"
+     ],
+     "more": [
+      "forecast#l11",
+      "defect#l12"
+     ]
+    },
+    {
+     "name": "CI/CD 파이프라인",
+     "main": [
+      "mlops#l6",
+      "aiback#l10"
+     ],
+     "new": true
+    },
+    {
+     "name": "모델 평가 (LLM)",
+     "main": [
+      "llm#l9",
+      "agenteng#l10"
+     ],
+     "more": [
+      "rag#l8"
+     ]
+    },
+    {
+     "name": "관측 가능성",
+     "main": [
+      "aiback#l10"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "aiback#l10",
+   "certs": [
+    [
+     "AWS ML Engineer",
+     "cert#l8"
+    ],
+    [
+     "Google ML Engineer",
+     "cert#l9"
+    ],
+    [
+     "Databricks",
+     "cert#l9"
+    ]
+   ]
+  },
+  {
+   "no": "16",
+   "title": "AI 인프라 및 배포",
+   "items": [
+    {
+     "name": "Docker",
+     "main": [
+      "aiback#l6"
+     ],
+     "new": true
+    },
+    {
+     "name": "Kubernetes · 모델 서빙",
+     "main": [
+      "mlops#l6",
+      "aiback#l7"
+     ],
+     "more": [
+      "llmeng#l9"
+     ],
+     "new": true
+    },
+    {
+     "name": "클라우드 컴퓨팅 · AWS / Azure / GCP",
+     "main": [
+      "mlops#l4"
+     ],
+     "more": [
+      "cert#l6",
+      "cert#l8",
+      "cert#l9"
+     ]
+    },
+    {
+     "name": "GPU 인프라 · 분산 학습 · Ray",
+     "main": [
+      "aiback#l8"
+     ],
+     "more": [
+      "cuda#l10"
+     ],
+     "new": true
+    }
+   ],
+   "practice": "aiback#l7",
+   "certs": [
+    [
+     "AWS AI Practitioner",
+     "cert#l6"
+    ],
+    [
+     "AWS ML Engineer",
+     "cert#l8"
+    ]
+   ]
+  },
+  {
+   "no": "17",
+   "title": "AI 보안 및 거버넌스",
+   "items": [
+    {
+     "name": "모델 보안",
+     "main": [
+      "mlops#l9",
+      "aisec#l1"
+     ],
+     "new": true
+    },
+    {
+     "name": "프롬프트 인젝션 방어",
+     "main": [
+      "aitools#l11",
+      "aisec#l2"
+     ],
+     "more": [
+      "llm#l9"
+     ],
+     "new": true
+    },
+    {
+     "name": "가드레일",
+     "main": [
+      "aisec#l3"
+     ],
+     "new": true
+    },
+    {
+     "name": "AI 레드팀 활동",
+     "main": [
+      "aisec#l4"
+     ],
+     "new": true
+    },
+    {
+     "name": "데이터 프라이버시",
+     "main": [
+      "mlops#l8",
+      "aisec#l5"
+     ],
+     "new": true
+    },
+    {
+     "name": "책임 있는 AI",
+     "main": [
+      "mlops#l8"
+     ],
+     "note": "프라이버시와 같은 레슨"
+    },
+    {
+     "name": "AI 거버넌스",
+     "main": [
+      "mlops#l10"
+     ],
+     "more": [
+      "cert#l10",
+      "aisec#l5"
+     ]
+    }
+   ],
+   "practice": "aisec#l4",
+   "certs": [
+    [
+     "AIGP",
+     "cert#l10"
+    ],
+    [
+     "ISO/IEC 42001",
+     "cert#l10"
+    ]
+   ]
+  },
+  {
+   "no": "18",
+   "title": "실전 AI 프로젝트",
+   "items": [
+    {
+     "name": "AI 챗봇",
+     "main": [
+      "aisec#l6"
+     ],
+     "new": true
+    },
+    {
+     "name": "RAG 지식 어시스턴트",
+     "main": [
+      "aisec#l7"
+     ],
+     "more": [
+      "rag#l12"
+     ],
+     "new": true
+    },
+    {
+     "name": "AI 코딩 어시스턴트",
+     "main": [
+      "aisec#l8"
+     ],
+     "more": [
+      "aitools#l7"
+     ],
+     "new": true
+    },
+    {
+     "name": "추천 엔진",
+     "main": [
+      "aisec#l9"
+     ],
+     "more": [
+      "ml#l9",
+      "apps#l7"
+     ],
+     "new": true
+    },
+    {
+     "name": "AI 리서치 에이전트",
+     "main": [
+      "aisec#l10"
+     ],
+     "new": true
+    },
+    {
+     "name": "더 해 볼 프로젝트",
+     "main": [
+      "defect#l12",
+      "forecast#l12"
+     ]
+    }
+   ],
+   "practice": "aisec#l10",
+   "certs": [
+    [
+     "학습 계획·시험장 전략",
+     "cert#l10"
+    ]
+   ]
+  }
+ ],
+ "electives": [
+  [
+   "ontology",
+   "지식 그래프 (10장 RAG 의 GraphRAG 와 함께)"
+  ],
+  [
+   "robot",
+   "피지컬 AI (05장 강화학습 뒤)"
+  ],
+  [
+   "forecast",
+   "업무 예측 실전 (05장 뒤)"
+  ],
+  [
+   "defect",
+   "결함 예측 실전 (05·08장 뒤)"
+  ],
+  [
+   "report",
+   "데이터 보고서 실전: Excel·Jira·Splunk 로 임원 보고서 (02장 Python 뒤, 결함·업무 예측과 함께)"
+  ],
+  [
+   "cert",
+   "자격증 대비 (언제든)"
+  ],
+  [
+   "master",
+   "AI 활용 마스터: 이미지·영상·음악 활용, 논문·특허 (09장과 함께)"
+  ]
+ ],
+ "phases": [
+  [
+   "1단계 · 기초 (01~05장)",
+   "ADsP → SQLD → 빅데이터분석기사 필기·실기",
+   "결과물: 재현 가능한 프로젝트 폴더, 결함 예측 모델"
+  ],
+  [
+   "2단계 · 딥러닝·LLM (06~10장)",
+   "AICE → AWS AI Practitioner 또는 Google Gen AI Leader",
+   "결과물: LoRA 미세조정, 작은 RAG"
+  ],
+  [
+   "3단계 · 엔지니어링 (11~16장)",
+   "AWS ML Engineer · AWS GenAI Pro · Azure AI-103 중 회사 클라우드 하나",
+   "결과물: 에이전트 평가, FastAPI 서빙, CI/CD"
+  ],
+  [
+   "4단계 · 보안·실전 (17~18장)",
+   "AIGP 또는 ISO/IEC 42001 (거버넌스 담당이면)",
+   "결과물: 레드팀 보고서, 캡스톤 5개 포트폴리오"
+  ]
+ ]
+}

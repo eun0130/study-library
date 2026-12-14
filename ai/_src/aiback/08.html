@@ -1,0 +1,255 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>GPU 인프라·분산 학습·Ray: 데이터 병렬·모델 병렬·FSDP</h2>
+  <p class="hook">파라미터 70억 개짜리 모델을 학습하려면, 모델 숫자 자체보다 "학습 도구가 옆에 붙여 두는 사본"이 훨씬 큰 메모리를 먹습니다. 80GB GPU 에도 안 들어가는 이유가 이 계산에 있습니다.</p>
+  <p class="note">먼저 읽기: <a href="https://claude.ai/artifact/N2RimsSf9pcAmbjH8UEAUL">CUDA 학습서</a>의 레슨 4 에서 데이터를 옮기는 비용이 계산보다 비싸다는 것을, <a href="dl.html#l10">dl.html#l10</a> 에서 양자화와 경량화로 메모리를 줄이는 법을 배웠습니다. 여기서는 GPU 여러 장과 여러 대에 걸쳐 <b>학습을 나누는 방법과 Ray</b> 입니다. 서버 배치는 <a href="#l7">레슨 7</a> 이었습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>모델과 데이터가 커지면 GPU 한 장으로는 두 가지가 모자랍니다. 하나는 <b>시간</b>(한 장으로는 몇 달), 다른 하나는 <b>메모리</b>(모델과 학습 상태가 한 장에 안 들어감). 시간 문제는 장수를 늘려 푸는 <b>데이터 병렬</b>, 메모리 문제는 상태를 쪼개 담는 <b>샤딩과 모델 병렬</b>이 풉니다.</p><p>나누면 장점만 있는 것이 아니라 GPU 끼리 값을 주고받는 <b>통신 비용</b>이 생깁니다. 분산 학습의 공학은 이 통신을 계산 뒤로 숨기는 싸움입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>대형 시험의 채점입니다. 모든 채점자가 같은 채점표를 들고 답안지를 나눠 채점한 뒤 결과를 합치는 것이 <b>데이터 병렬</b>입니다. 채점표가 너무 두꺼워 한 명이 들 수 없으면 채점표를 장별로 나눠 맡는 것이 <b>모델 병렬(샤딩)</b>입니다. 비유의 한계: 사람은 결과를 나중에 한 번 합치면 되지만 GPU 들은 매 학습 단계마다 기울기를 맞추므로 소통이 훨씬 잦습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">데이터 병렬(DP, DDP)</span>. 모델을 GPU 마다 <b>통째로 복사</b>하고 데이터를 나눠 학습합니다. 각 GPU 의 기울기를 <b>all-reduce</b>(전원의 값을 합쳐 모두에게 돌려주는 집합 통신)로 평균 내 같은 모델을 유지합니다.</li>
+      <li><span class="term">샤딩과 모델 병렬</span>. 모델이 한 장에 안 들어갈 때 쪼갭니다. <b>ZeRO/FSDP</b> 는 파라미터·기울기·옵티마이저 상태를 GPU 들이 나눠 보관하고 필요할 때만 모읍니다. <b>텐서 병렬</b>은 한 층의 행렬 곱을 쪼개고, <b>파이프라인 병렬</b>은 층 묶음을 GPU 별 단계로 나눕니다.</li>
+      <li><span class="term">Ray</span>. 파이썬 함수와 객체를 여러 컴퓨터에서 실행하게 해 주는 분산 실행 프레임워크입니다. <b>태스크(task, 상태 없는 함수)</b> 와 <b>액터(actor, 상태 있는 객체)</b> 가 기본 단위입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 숫자 40개의 평균 오차를 구합니다. 채점자 4명이 10개씩 맡습니다.</p>
+    <p>각자 자기 10개의 평균을 냅니다. 개수가 같으므로 4개의 평균을 다시 평균 내면 전체 40개 평균과 똑같습니다. GPU 들이 각자의 데이터 조각으로 기울기를 구하고 서로 평균을 맞춰도 한 장이 전체를 본 것과 같은 기울기가 나오는 원리입니다. 이것이 곧 <b>데이터 병렬이 수학적으로 성립하는 이유</b>입니다(아래 실습에서 확인).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2012 · AlexNet</b>이미지넷 우승 모델은 메모리 3GB 짜리 GPU 두 장에 모델을 나눠 올려 학습했습니다. <em>그런데</em> 이렇게 손으로 나누는 방식은 확장하기 어려웠습니다.</li>
+      <li><b>2017 · Goyal 외, ImageNet 1시간</b>페이스북 연구진이 배치 크기를 키우고 GPU 256장에 데이터 병렬로 학습해 1시간으로 줄였습니다. <em>그런데</em> GPU 수가 늘수록 기울기 교환이 병목이었습니다.</li>
+      <li><b>2017~2018 · 링 all-reduce, Horovod</b>GPU 들이 고리 모양으로 조각을 주고받아 통신량을 고르게 나누는 방식이 널리 쓰였습니다. <em>그런데</em> 모델이 GPU 한 장에 안 들어가면 소용이 없었습니다.</li>
+      <li><b>2019 · Megatron-LM, ZeRO</b>층 안을 쪼개는 텐서 병렬과, 중복 보관하던 학습 상태를 나눠 담는 ZeRO 가 나왔습니다. <em>그런데</em> 별도 라이브러리라 학습 코드에 통합하기 번거로웠습니다.</li>
+      <li><b>2022년 이후 · PyTorch FSDP</b>같은 아이디어가 PyTorch 본체에 들어왔고 최근에는 새 설계(FSDP2, <span class="mono">fully_shard</span>)가 권장됩니다(버전 확인). 학습을 돌릴 때마다 설정이 달라지니 다음 레슨은 실험을 기록하고 버전을 관리하는 법입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">메모리 손계산: 왜 16배인가</div>
+    <p>혼합 정밀도(fp16/bf16 + fp32 사본)와 Adam 옵티마이저로 학습할 때 파라미터 하나당 필요한 바이트는 이렇습니다(ZeRO 논문의 계산).</p>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>파라미터 1개당</th></tr>
+      <tr><td class="id">fp16 가중치</td><td>2바이트</td></tr>
+      <tr><td class="id">fp16 기울기</td><td>2바이트</td></tr>
+      <tr><td class="id">옵티마이저 상태</td><td>12바이트(fp32 가중치 사본 4 + 모멘텀 4 + 분산 4)</td></tr>
+    </table></div>
+    <div class="formula">메모리 ≈ (2 + 2 + 12) × 파라미터 수 = 16 × 파라미터 수<small>예: 70억 × 16 B = 112 GB. 활성값(activation, 중간 계산값)은 이 계산에 들어 있지 않아 실제는 더 큼</small></div>
+    <p>ZeRO 는 이 세 항목을 단계별로 N 개 GPU 에 나눕니다. N=8, 7B 일 때 GPU 한 장당 메모리는 다음과 같습니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>GPU 당 (활성값 제외)</th></tr>
+      <tr><td class="id">DDP(복제)</td><td>112 GB</td></tr>
+      <tr><td class="id">ZeRO-1</td><td>옵티마이저 상태만 분할: 14 + 14 + 84÷8 = 38.5 GB</td></tr>
+      <tr><td class="id">ZeRO-2</td><td>+ 기울기 분할: 14 + (14 + 84)÷8 = 26.25 GB</td></tr>
+      <tr><td class="id">ZeRO-3 / FSDP</td><td>+ 파라미터 분할: 112 ÷ 8 = 14 GB</td></tr>
+    </table></div>
+    <p>ZeRO 논문은 7.5B 모델을 64 GPU 에 놓는 경우를 120GB → 31.4GB(1단계) → 16.6GB(2단계) → 1.9GB(3단계)로 보여 줍니다. 대가는 통신입니다. 3단계는 계산할 때마다 층의 파라미터를 모으고(all-gather) 쓰고 버립니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>데이터 병렬은 GPU 를 늘려도 GPU 당 <b>모델 메모리를 줄이지 않습니다</b>(전부 복제). 줄어드는 것은 GPU 당 처리할 데이터입니다. 반대로 샤딩은 메모리를 줄이지만 통신이 늘어납니다. 또 "장수를 2배로 하면 속도도 2배"가 아닙니다. 통신과 배치 크기 한계 때문에 효율은 보통 1배 미만입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">병렬화 지도와 통신</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>나누는 것과 대가</th></tr>
+      <tr><td class="id">DDP</td><td>데이터. 통신은 기울기 all-reduce. 모델이 한 장에 들어갈 때</td></tr>
+      <tr><td class="id">FSDP / ZeRO-3</td><td>상태 전부. 파라미터 all-gather 가 잦음</td></tr>
+      <tr><td class="id">텐서 병렬</td><td>한 층의 행렬. 층마다 통신해 노드 안 고속 연결이 필요</td></tr>
+      <tr><td class="id">파이프라인 병렬</td><td>층 묶음. GPU 가 쉬는 "버블" 발생, 마이크로배치로 완화</td></tr>
+    </table></div>
+    <p>고르는 순서는 대체로 이렇습니다. 한 장에 들어가면 DDP, 안 들어가면 FSDP(ZeRO), 그래도 크면 텐서·파이프라인을 섞습니다(3D 병렬).</p>
+    <div class="formula">링 all-reduce 전송량 = 2 × (N − 1) ÷ N × 데이터 크기<small>예: 기울기 14GB, N=8 → 2 × 7 ÷ 8 × 14 = 24.5 GB 를 GPU 마다 보냄. N 이 커져도 거의 2배로 수렴</small></div>
+    <p>전송 시간은 양 ÷ 대역폭입니다. 같은 서버 안의 GPU 를 잇는 NVLink 는 서버 사이의 InfiniBand 나 이더넷보다 대체로 훨씬 빠르므로, 통신이 많은 텐서 병렬은 서버 안에, 통신이 적은 데이터 병렬은 서버 사이에 배치합니다. 구체적 대역폭 수치는 장비마다 달라 제조사 사양서에서 확인하세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">코드 모양과 Ray</div>
+    <pre class="code"><code># torchrun --nproc_per_node=4 train.py
+dist.init_process_group("nccl")
+rank = dist.get_rank()
+model = DDP(model.to(rank), device_ids=[rank])
+sampler = DistributedSampler(dataset)  # 데이터를 나눔
+loader = DataLoader(dataset, sampler=sampler, batch_size=8)</code></pre>
+    <p>위 코드는 실행 확인 못 함(GPU 필요). <span class="mono">torchrun</span> 이 GPU 마다 프로세스를 하나씩 띄우고, NCCL 이 GPU 간 통신을 맡고, DistributedSampler 가 각 프로세스에 서로 다른 데이터 조각을 줍니다. 메모리가 모자라면 같은 자리에 FSDP 를 씁니다.</p>
+    <pre class="code"><code>import ray
+ray.init()
+
+@ray.remote
+def square(x):
+    return x * x
+
+futures = [square.remote(i) for i in range(4)]
+print(ray.get(futures))   # [0, 1, 4, 9]</code></pre>
+    <p>이 Ray 코드도 실행 확인 못 함(Ray 설치 필요). <span class="mono">.remote()</span> 는 즉시 "미래의 값(future)"을 돌려주고, <span class="mono">ray.get</span> 이 결과를 기다려 받습니다. 자원은 <span class="mono">@ray.remote(num_gpus=1)</span> 처럼 지정합니다.</p>
+    <ul class="plain">
+      <li><b>Ray 라이브러리</b> Train(분산 학습), Tune(하이퍼파라미터 탐색), Data(데이터 처리), Serve(모델 서빙, 여러 모델을 엮는 데 강점), RLlib(강화학습).</li>
+      <li><b>K8s 와의 관계</b> 쿠버네티스는 컨테이너를 배치하고, Ray 는 그 위(또는 일반 서버 위)에서 파이썬 작업을 분산합니다. 쿠버네티스에서 Ray 를 돌릴 때는 KubeRay 같은 도구를 씁니다.</li>
+      <li><b>운영 습관</b> 학습 중 주기적으로 <b>체크포인트</b>(중간 저장)를 남겨 장애나 선점형 인스턴스(싸지만 회수될 수 있는 서버)에서 이어 합니다. GPU 사용률과 통신 대기 시간을 모니터링합니다. GPU 사용률이 낮게 출렁이면 GPU 를 늘리기 전에 데이터 읽기(디스크, 전처리, DataLoader 워커 수)가 병목인지부터 봅니다. 비싼 GPU 가 데이터를 기다리며 노는 것이 가장 흔한 낭비입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>ImageNet 을 1시간에</b>2017년 페이스북 연구진 Goyal 외는 ResNet-50 을 배치 크기 8192, GPU 256장으로 학습해 약 1시간에 마쳤고 정확도 손실이 없었다고 보고했습니다. 비결은 배치 크기에 비례해 학습률을 키우는 규칙과 초반에 학습률을 천천히 올리는 워밍업이었습니다. 교훈: 분산 학습은 하드웨어만 늘린다고 되지 않고 배치 크기와 학습률 같은 알고리즘도 함께 조정해야 합니다.<small class="src">출처: P. Goyal 외, Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour, 2017</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">분산 학습의 메모리와 통신을 손으로 계산하고, 데이터 병렬이 맞는지 확인하기</p>
+      <p class="pm">준비물: 파이썬 3 표준 라이브러리 · 약 20분. GPU 는 필요 없습니다.</p>
+      <ol class="steps">
+        <li>파라미터 수와 ZeRO 단계에 따른 GPU 당 메모리, 링 all-reduce 전송량을 계산하는 함수를 만듭니다.
+<pre class="code"><code>def mem_gb(params_b, n=1, stage=0):
+    p = params_b * 1e9
+    w, g, o = 2 * p, 2 * p, 12 * p   # weights, grads, Adam
+    if stage >= 1: o /= n
+    if stage >= 2: g /= n
+    if stage >= 3: w /= n
+    return (w + g + o) / 1e9
+
+print("7B, 1 GPU:", mem_gb(7))
+for s in (0, 1, 2, 3):
+    gb = round(mem_gb(7, 8, s), 2)
+    print("ZeRO", s, gb, "GB per GPU")
+z1, z2 = mem_gb(13, 8, 1), mem_gb(13, 8, 2)
+print(round(z1, 1), round(z2, 1))
+
+def ring_gb(size_gb, n):
+    return 2 * (n - 1) / n * size_gb
+
+print(round(ring_gb(14, 8), 1), "GB sent per GPU")</code></pre>
+        <span class="out">예상 결과(실제 실행): <code>7B, 1 GPU: 112.0</code>, <code>ZeRO 0 112.0</code>, <code>ZeRO 1 38.5</code>, <code>ZeRO 2 26.25</code>, <code>ZeRO 3 14.0</code>, 다음 줄 <code>71.5 48.8</code>(13B 일 때 ZeRO-1, 2), 마지막 <code>24.5 GB sent per GPU</code></span></li>
+        <li>작은 직선 맞춤 문제로 데이터 병렬을 흉내 냅니다. 전체 기울기와, 4개 조각의 기울기를 평균한 값을 비교합니다.
+<pre class="code"><code>import random
+
+random.seed(0)
+xs = [i / 10 for i in range(40)]
+data = [(x, 3 * x + 1 + random.gauss(0, 0.1)) for x in xs]
+
+def grad(batch, w, b):
+    gw = sum(2 * (w * x + b - y) * x for x, y in batch)
+    gb = sum(2 * (w * x + b - y) for x, y in batch)
+    return gw / len(batch), gb / len(batch)
+
+full = grad(data, 0.0, 0.0)
+shards = [data[i::4] for i in range(4)]   # 4 workers
+parts = [grad(s, 0.0, 0.0) for s in shards]
+avg = [sum(p[k] for p in parts) / 4 for k in (0, 1)]
+print([round(v, 6) for v in full])
+print([round(v, 6) for v in avg])</code></pre>
+        <span class="out">예상 결과(실제 실행): 두 줄이 똑같이 <code>[-34.672205, -13.677999]</code></span></li>
+        <li>매 단계마다 4명의 기울기를 평균해 모델을 갱신하며 학습합니다. 정답은 w=3, b=1 입니다.
+<pre class="code"><code>w = b = 0.0
+for _ in range(300):
+    gs = [grad(s, w, b) for s in shards]
+    gw = sum(g[0] for g in gs) / 4
+    gb = sum(g[1] for g in gs) / 4
+    w, b = w - 0.05 * gw, b - 0.05 * gb
+print(round(w, 2), round(b, 2))</code></pre>
+        <span class="out">예상 결과(실제 실행): <code>3.0 0.99</code></span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 조각 크기를 같지 않게 만들어(예: 첫 조각 25개, 나머지 세 조각은 5개씩) 단순 평균(÷4)을 하면 결과가 어떻게 될까요? 어떻게 고쳐야 할까요?</p>
+      <details><summary>결과 확인</summary><p>전체 기울기와 달라집니다. 조각 크기가 다르면 작은 조각의 기울기가 과대 반영되기 때문입니다. 조각 크기에 비례한 가중 평균을 써야 정확하며, 실제 DDP 는 보통 모든 GPU 가 같은 크기의 배치를 처리하도록 맞춰 이 문제를 피합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">torchrun 이 데이터를 나누는 방식과 Ray 의 병렬 효과</p>
+      <p class="pm">GPU 여러 장과 클러스터가 필요해 휴대폰으로는 불가능합니다 · PC 에서는 CPU 만으로도 gloo 백엔드로 흉내 낼 수 있고 Ray 는 <code>pip install ray</code></p>
+      <p><b>예시 1</b> 학습 데이터 1,000개, GPU 당 배치 8, GPU 4장으로 DDP 학습합니다(drop_last 를 쓰지 않음).</p>
+      <pre class="code">torchrun --nproc_per_node=4 train.py
+# 전체 배치 = 8 x 4, 한 에폭 = ? 스텝</pre>
+      <ol class="walk">
+        <li><code>--nproc_per_node=4</code> 컴퓨터 한 대에서 프로세스 4개(GPU 마다 1개)를 띄웁니다.</li>
+        <li><code>전체 배치</code> 모든 GPU 의 배치를 합친 크기입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 한 에폭에 필요한 스텝 수는 몇 개일까요? 각 GPU 는 데이터의 몇 개씩 보게 될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">전체 배치 8 x 4 = 32
+스텝 수 = 올림(1000 / 32) = 32 스텝
+GPU 당 데이터 = 1000 / 4 = 250개 (각자 다른 250개)</pre></div><p>해설: 1000 ÷ 32 = 31.25 이므로 올림해 32 스텝입니다. 같은 학습을 GPU 1장(배치 8)으로 하면 125스텝입니다. 스텝 수가 줄지만 한 스텝의 배치가 커졌으므로 학습률 조정(레슨 사례의 선형 비례 규칙)도 함께 생각해야 합니다.</p></details>
+      <p><b>예시 2</b> 각 호출이 1초 걸리는 함수 <code>work(i)</code> 를 Ray 태스크로 4번 호출합니다. 컴퓨터에는 CPU 코어가 4개 이상 있다고 가정합니다.</p>
+      <pre class="code">a = ray.get([work.remote(i) for i in range(4)])
+b = [ray.get(work.remote(i)) for i in range(4)]</pre>
+      <ol class="walk">
+        <li><code>a</code> 먼저 4개를 모두 던지고 한 번에 결과를 기다립니다.</li>
+        <li><code>b</code> 하나 던지고 곧바로 기다리기를 반복합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> a 와 b 는 각각 대략 몇 초가 걸릴까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">a: 약 1초 (4개가 동시에 실행)
+b: 약 4초 (순서대로 실행)</pre></div><p>해설: ray.get 은 결과가 올 때까지 막습니다. 반복문 안에서 get 을 부르면 병렬성이 사라집니다. 먼저 모두 remote 로 던지고 get 은 마지막에 한 번 부르는 것이 Ray 의 기본 습관입니다. 시작 비용 때문에 실제로는 조금 더 걸립니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>복제는 시간, 샤딩은 메모리</b> 데이터 병렬은 시간을 줄이고, ZeRO/FSDP 는 메모리를 줄입니다.</p><p><b>16 = 2 + 2 + 12</b> 가중치, 기울기, 옵티마이저 상태. 파라미터 하나가 학습 때는 16바이트가 됩니다.</p><p><b>던지고 나중에 받기</b> Ray 는 remote 를 모두 먼저 던지고 get 은 마지막에 한 번.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 130억 파라미터 모델은 GPU 8장에 들어갈까?</p>
+      <p>13B 모델을 혼합 정밀도 Adam(파라미터당 16바이트)으로 학습합니다. GPU 는 80GB 짜리 8장입니다. 활성값을 무시하고, DDP, ZeRO-1, ZeRO-2, ZeRO-3 중 어느 방식부터 GPU 한 장의 80GB 안에 들어가는지 먼저 내기해 보세요.</p>
+      <details><summary>힌트 1</summary><p>가중치 2, 기울기 2, 옵티마이저 12 바이트에 13 을 곱한 뒤 단계별로 나눕니다.</p></details>
+      <details><summary>힌트 2</summary><p>총 13 × 16 = 208GB. 단계별로 어느 항목이 8로 나뉘는지 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>DDP: 13 × 16 = <b>208GB</b> 로 80GB 를 크게 넘어 불가. ZeRO-1: 26 + 26 + 156÷8 = <b>71.5GB</b> (들어가지만 활성값을 넣으면 빠듯). ZeRO-2: 26 + (26 + 156)÷8 = <b>48.75GB</b>. ZeRO-3: 208÷8 = <b>26GB</b>. 따라서 ZeRO-2 정도부터 현실적이고, 활성값과 통신 여유를 생각하면 ZeRO-3(FSDP)가 가장 넉넉합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>데이터 병렬(DDP)에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>모델을 GPU 마다 복제하고 데이터를 나눈 뒤 기울기를 평균 낸다</button>
+        <button class="opt" type="button" data-why="모델을 층별로 나눠 GPU 에 올리는 것은 파이프라인 병렬이나 모델 병렬입니다. 데이터 병렬은 모델을 통째로 복제합니다.">모델의 층을 GPU 마다 나눠 올린다</button>
+        <button class="opt" type="button" data-why="옵티마이저 상태만 나누는 것은 ZeRO-1 에 해당합니다. DDP 는 모든 상태를 GPU 마다 전부 보관합니다.">옵티마이저 상태만 GPU 들이 나눠 가진다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>복제된 모델이 각자 다른 데이터로 기울기를 구하고 all-reduce 로 평균을 맞춥니다. 기억: 복제는 시간을 줄인다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>all-reduce 의 목적에 가장 가까운 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="데이터를 GPU 에 나눠 주는 것은 DistributedSampler 같은 데이터 분배의 역할입니다. all-reduce 는 계산된 값을 합치는 통신입니다.">학습 데이터를 GPU 들에게 나눠 준다</button>
+        <button class="opt" type="button" data-why="모델 저장은 체크포인트의 일이며 통신 연산이 아닙니다.">모델을 디스크에 저장한다</button>
+        <button class="opt" type="button" data-ok>각 GPU 의 값(기울기)을 합산·평균해 모두에게 같은 결과를 돌려준다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>all-reduce 는 모든 참가자의 값을 모아 연산한 뒤 모두가 같은 결과를 갖게 합니다. 이로써 복제된 모델들이 같은 상태를 유지합니다. 기억: 모두 모아 모두에게.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>70억 파라미터 모델을 혼합 정밀도 Adam(파라미터당 16바이트)으로 한 장의 GPU 에서 학습할 때 활성값을 제외한 메모리는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="14GB 는 fp16 가중치만 센 값(2바이트 × 70억)입니다. 기울기와 옵티마이저 상태가 빠져 있습니다.">약 14GB</button>
+        <button class="opt" type="button" data-why="28GB 는 가중치와 기울기(2 + 2바이트)만 센 값입니다. 옵티마이저 상태 12바이트가 빠져 있습니다.">약 28GB</button>
+        <button class="opt" type="button" data-ok>약 112GB</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>7 × 10⁹ × 16 B = 112 GB 입니다. 가중치 14 + 기울기 14 + 옵티마이저 84 입니다. 시험에서는 가중치만 보고 14GB 라고 답하는 실수가 흔합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>분산 학습 방식에 대한 설명으로 옳지 않은 것은? (NVIDIA Gen AI 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="FSDP 와 ZeRO-3 가 파라미터까지 샤딩해 GPU 당 메모리를 줄이는 것은 맞는 설명입니다.">FSDP 는 파라미터·기울기·옵티마이저 상태를 샤딩해 GPU 당 메모리를 줄인다</button>
+        <button class="opt" type="button" data-why="텐서 병렬이 층 내부의 행렬을 나눠 통신이 잦아 서버 안 고속 연결이 필요하다는 것은 맞는 설명입니다.">텐서 병렬은 층 안의 행렬을 나누므로 통신이 잦아 서버 안 고속 연결이 유리하다</button>
+        <button class="opt" type="button" data-why="Ray 의 태스크가 상태 없는 원격 함수, 액터가 상태 있는 원격 객체라는 설명은 맞습니다.">Ray 의 태스크는 상태 없는 원격 함수이고 액터는 상태를 가진 원격 객체이다</button>
+        <button class="opt" type="button" data-ok>DDP 는 GPU 수를 늘리면 GPU 한 장당 필요한 모델 메모리가 비례해 줄어든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>DDP 는 모델을 GPU 마다 통째로 복제하므로 장수를 늘려도 GPU 당 모델 메모리는 그대로입니다. 줄어드는 것은 GPU 당 처리 데이터입니다. 메모리를 줄이려면 FSDP/ZeRO 를 씁니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">NVIDIA Gen AI</span><span class="chip">Google ML Engineer</span><span class="chip">AWS ML Engineer</span><span class="chip">Databricks ML</span></div>
+    <p>NVIDIA 와 클라우드 ML 시험은 분산 학습 전략의 선택(데이터 병렬과 모델 병렬), GPU 간 통신, 학습 인프라의 비용·성능 균형을 상황 문제로 묻습니다. Databricks 계열은 분산 처리 프레임워크 개념과 닿아 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>활성값 체크포인팅</b> 중간 계산값을 저장하지 않고 다시 계산해 메모리를 아끼는 기법입니다.</li>
+      <li><b>DeepSpeed 와 Megatron-LM</b> ZeRO 와 3D 병렬을 구현한 대표 라이브러리의 설정 방식을 훑어보세요.</li>
+      <li><b>혼합 정밀도와 FP8</b> 정밀도를 낮춰 메모리와 속도를 얻는 방법과 손실 스케일링을 찾아보세요.</li>
+      <li><b>NCCL 과 네트워크 토폴로지</b> NVLink, InfiniBand 같은 연결 구조가 통신 시간을 어떻게 정하는지 알아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>학습을 여러 번, 여러 설정으로 돌리다 보면 어느 실행이 어떤 코드·데이터·설정이었는지 헷갈립니다. <a href="#l9">레슨 9 실험 추적과 버전</a>이 그 기록을 맡습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

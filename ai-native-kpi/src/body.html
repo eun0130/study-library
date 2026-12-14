@@ -1,0 +1,1763 @@
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="#top" aria-label="맨 위로">↑</a>
+    <span class="name">AI-Native 추적성과 KPI</span>
+    <span class="prog"><span class="bar"><i id="prog-bar"></i></span><span id="prog-n">0/13</span></span>
+    <button class="btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  </div>
+  <nav id="toc" hidden>
+    <div class="wrap">
+      <ol>
+        <li><a href="#pre"><span class="lvd">먼저</span>정해진 전제와 아직 모르는 것</a></li>
+        <li><a href="#l1"><span class="lvd">L1</span>Polarion과 codebeamer가 대신 해 주던 일</a></li>
+        <li><a href="#l2"><span class="lvd">L1</span>Jira·Confluence·GitHub에 있는 것과 없는 것</a></li>
+        <li><a href="#l3"><span class="lvd">L2</span>자작 체계의 뼈대: 원본 하나, 번호, 링크 종류</a></li>
+        <li><a href="#l4"><span class="lvd">L3</span>suspect와 baseline을 직접 만드는 알고리즘</a></li>
+        <li><a href="#l5"><span class="lvd">L3</span>inner loop와 outer loop</a></li>
+        <li><a href="#l6"><span class="lvd">L4</span>outer loop agent 만들기·관리하기와 governance</a></li>
+        <li><a href="#l7"><span class="lvd">L4</span>전통 KPI 열 개를 AI 시대에 다시 읽기</a></li>
+        <li><a href="#l8"><span class="lvd">L5</span>밖에서는 무엇을 재나</a></li>
+        <li><a href="#l9"><span class="lvd">L5</span>새 KPI 수식과 모으는 방법</a></li>
+        <li><a href="#l10"><span class="lvd">L6</span>시뮬레이션으로 기대치 보기</a></li>
+        <li><a href="#glossary"><span class="lvd">+</span>용어집 · 한 장 요약 · 출처</a></li>
+        <li><a href="#setup"><span class="lvd">+</span>부록 2: 두 가지 구성 실행 안내</a></li>
+        <li><a href="simulator.html"><span class="lvd">도구</span>AI-Native KPI 시뮬레이터 열기</a></li>
+      </ol>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero" id="top">
+  <div class="eyebrow">Traceability · Governance · KPI — 펌웨어 과제 기준</div>
+  <h1>AI-Native 추적성과 KPI</h1>
+  <p class="lede">Polarion이나 codebeamer 없이 Jira·Confluence·GitHub로 추적성과 일관성을 지키는 방법, 개발자의 코드 agent(inner loop)와 SE 파트의 독립 검사 agent(outer loop)를 나눠 운영하는 방법, 그리고 AI와 함께 일할 때 KPI를 어떻게 다시 재는지를 10개 레슨으로 올라갑니다.</p>
+  <div class="how">
+    <div><b>공부 방법</b> 레슨 하나 = 약 15~20분. 왜 필요한지 → 비유 → 핵심 개념 → 예시 → 실습 → 미션 → 퀴즈 순서입니다.</div>
+    <div><b>사실과 제안의 구분</b> 회사 이름·숫자·인용은 출처가 확인된 것만 실었습니다. 벤더·자사 발표와 2차 요약은 그렇게 표시했습니다. "제안"이라고 적힌 설계와 수식은 이 학습서의 권장안이며 표준이 아닙니다.</div>
+    <div><b>실습 환경</b> Python 3만 있으면 됩니다(추가 설치 없음). 브라우저의 Google Colab도 됩니다.</div>
+    <div><b>시뮬레이터</b> 레슨 10에서 쓰는 <a href="simulator.html">AI-Native KPI 시뮬레이터</a>는 언제든 열어 볼 수 있습니다.</div>
+    <div><b>진도</b> 레슨 끝의 "완료 표시"를 누르면 이 기기 브라우저에 저장됩니다.</div>
+  </div>
+  <div class="ladder" aria-hidden="true"><span class="lv1">L1</span><span class="lv2">L2</span><span class="lv3">L3</span><span class="lv4">L4</span><span class="lv5">L5</span><span class="lv6">L6</span></div>
+  <div class="ladder-cap"><span>입문</span><span>초급</span><span>중급</span><span>실무</span><span>심화</span><span>전문가</span></div>
+</section>
+
+<section id="pre" class="lesson" style="border-style:dashed">
+  <div class="lhead"><span class="lv lv6">먼저 읽기</span></div>
+  <h2>이 학습서가 모르는 것과 놓치기 쉬운 것</h2>
+  <div class="blk"><div class="lab">놓치기 쉬운 것 (blindspot)</div>
+    <ul class="plain">
+      <li><b>자작 도구의 신뢰 근거</b> Jira와 GitHub로 직접 만든 추적 체계는 심사 때 그 도구가 믿을 만하다는 근거를 우리가 직접 대야 합니다.</li>
+      <li><b>suspect 기능의 빈자리</b> 상위가 바뀌면 하위를 의심 표시하는 기능은 Jira 기본 기능 문서에서 찾지 못했습니다. 직접 만들거나 앱으로 채워야 합니다.</li>
+      <li><b>100% KPI의 함정</b> AI는 링크와 시험을 싸게 대량으로 만듭니다. 추적성 100%가 "링크가 있다"만 뜻하면 숫자는 채워지고 의미는 사라집니다.</li>
+      <li><b>생산성 숫자의 출처</b> 공개된 수치 대부분이 벤더나 자사 발표입니다. 독립 실험에는 반대 결과도 있습니다.</li>
+      <li><b>펌웨어의 차이</b> HW 의존 시험, MISRA, Coverity가 있는 환경에 웹 서비스 회사의 숫자를 그대로 옮길 수 없습니다.</li>
+      <li><b>검사의 독립성</b> 검사하는 agent가 만든 agent와 같은 모델·같은 규칙이면 같은 실수를 같이 통과시킵니다.</li>
+    </ul>
+  </div>
+  <div class="blk"><div class="lab">정해진 전제 (2026-11-24 반영)</div>
+    <ul class="plain">
+      <li><b>표준</b> ASPICE 심사는 받지 않고 추적성·일관성 노하우만 씁니다.</li>
+      <li><b>Jira</b> Data Center 10.3.17. 이 판의 지원은 2026-12-05에 이미 끝났고(2026-12-13 재확인), Data Center 제품은 2029-03-28에 끝납니다(Atlassian 공식 문서). 다음 장기 지원 판은 11.3입니다.</li>
+      <li><b>요구 원본</b> 사내 시스템이 사라질 예정입니다. 추천은 레슨 3의 "요구사항을 어디에 쓸까"에 있습니다.</li>
+      <li><b>KPI 기준선</b> 기존 열 개 KPI는 목표값을 달성 중입니다.</li>
+      <li><b>AI 도구</b> 사내 Claude만 허용, 코드 반출 금지. 레슨 6에 같은 모델을 쓸 때의 보완책이 있습니다.</li>
+    </ul>
+  </div>
+  <div class="blk"><div class="lab">아직 모르는 것 (unknowns)</div>
+    <ul class="plain">
+      <li>Jira에 마켓플레이스 앱을 설치할 수 있는지</li>
+      <li>2029년 이후 Jira를 어디로 옮길 계획인지</li>
+      <li>링크 정확율의 실제 값(지금의 100%는 존재율로 가정했습니다)</li>
+      <li>요구를 쓰는 사람이 git과 PR에 익숙한지</li>
+      <li>SK hynix 등 경쟁사의 펌웨어 개발 내부 KPI: 공개 자료를 찾지 못했습니다</li>
+    </ul>
+    <div class="note"><b>읽는 법</b> 레슨 10에서 이 목록을 다시 다룹니다.</div>
+  </div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>Polarion과 codebeamer가 대신 해 주던 일</h2>
+  <p class="hook">추적성이 100%인 과제에서 요구가 바뀌었는데 시험은 그대로였다면, 그 100%는 무엇을 뜻할까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>펌웨어 과제에는 요구, 설계, 코드, 시험이 수백 개씩 쌓입니다. Polarion이나 codebeamer 같은 ALM(Application Lifecycle Management, 개발 전 과정 관리) 도구는 이 사이의 연결을 관리해 줍니다. 이 도구를 쓰지 않으면 <b>그 연결을 누가 대신 지켜 줄까요?</b> 도구가 무슨 일을 했는지 알아야, 다음에 무엇을 직접 만들지 정할 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>요리 레시피와 장보기 목록을 떠올려 보세요. 레시피의 재료가 바뀌었는데 장보기 목록이 그대로면, 목록이 <b>있다는 것</b>만으로는 안심할 수 없습니다. 목록이 있는지 보는 것이 추적성이고, 목록이 레시피와 <b>맞는지</b> 보는 것이 일관성입니다. ALM 도구는 레시피가 바뀌면 "목록 확인하세요"라고 알려 주는 직원이었습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">추적성(traceability)</span>은 요구, 설계, 코드, 시험이 링크(연결선)로 이어져 있는 상태입니다. 길이 있다는 뜻입니다.</li>
+      <li><span class="term">일관성(consistency)</span>은 이어진 양쪽의 내용이 서로 맞는 상태입니다. 길 끝의 내용이 맞다는 뜻입니다.</li>
+      <li>ALM 도구가 해 주던 일은 네 가지입니다. <b>종류가 있는 링크</b>, <b>suspect 표시</b>(바뀌었으니 의심하라는 표시), <b>baseline</b>(특정 시점 고정), <b>추적표와 커버리지 보고</b>입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 요구 REQ-2 "읽기 재시도는 최대 3회"에 시험 IT-2가 연결되어 있습니다. 누가 REQ-2를 "최대 5회"로 고쳤습니다.</p><p>추적표에는 여전히 REQ-2와 IT-2의 링크가 있어서 추적성은 100%입니다. 하지만 IT-2는 3회까지만 확인합니다. 길은 있는데 내용이 안 맞는, 일관성이 깨진 상태입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 네 기능과 근거</div>
+    <div class="tbl"><table>
+      <tr><th>기능</th><th>하는 일</th><th>근거</th></tr>
+      <tr><td class="id">링크 종류</td><td>항목 사이에 방향과 이름이 있는 연결을 만듭니다</td><td>Polarion 블로그: 링크는 항상 자식에서 부모를 향한다</td></tr>
+      <tr><td class="id">suspect</td><td>연결된 항목이 바뀌면 "의심"으로 표시하고, 확인 후 해소합니다</td><td>codebeamer 공식 문서, Polarion LiveDoc의 Auto-Suspect 옵션(21 R2 릴리스 노트)</td></tr>
+      <tr><td class="id">추적표</td><td>여러 트래커를 원하는 순서로 한 표에 모읍니다</td><td>codebeamer Traceability Report 설명</td></tr>
+      <tr><td class="id">baseline</td><td>어느 시점의 상태를 고정해 나중에 비교합니다</td><td>일반 개념. 공식 문서 확인 필요</td></tr>
+      <tr><td class="id">커버리지 보고</td><td>요구마다 시험이 닿았는지 보여 줍니다</td><td>일반 개념. 공식 문서 확인 필요</td></tr>
+    </table></div>
+    <div class="note"><b>표준이 요구하는 추적 구간(원문 대조 필요)</b> Automotive SPICE 4.0은 요구와 설계, 설계와 코드만이 아니라 검증 쪽도 잇게 합니다. 시스템 요구와 소프트웨어 요구, 소프트웨어 요구와 아키텍처, 아키텍처와 상세 설계·unit, 각 단계와 그 단계의 검증 수단(시험 명세), 검증 수단과 검증 결과입니다. 4.0에서는 추적성과 일관성이 한 실천 항목으로 묶였습니다. 링크만 있고 내용이 안 맞으면 그 항목을 채우지 못한다는 뜻입니다. ISO 26262-8 6절도 안전 요구가 상위 출처, 하위 요구나 설계 구현, 검증 명세로 추적되어야 한다고 요구합니다. 이 학습서의 조직은 심사를 받지 않지만, 어느 구간을 이을지 정할 때 이 목록을 점검표로 쓰면 빠진 구간(예: 시험 결과)을 찾기 쉽습니다.</div>
+    <div class="note"><b>확인 범위</b> Polarion의 suspect가 정확히 언제 발동하는지, 그리고 두 도구의 baseline, coverage browser, 전자서명 기능은 공식 문서 본문을 확인하지 못했습니다. 표의 "일반 개념"은 이 학습서의 설명이며 도구별 세부 동작은 확인이 필요합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2005 · Automotive SPICE 첫 발표</b>SPICE User Group의 자동차 분과(AUTOSIG)가 자동차 소프트웨어 프로세스 기준을 냈습니다(VDA QMC 안내, 2026-12 확인). 독일 OEM 모임 HIS는 2007년부터 협력사 심사에 이 기준을 썼습니다(위키백과 기준). <em>그런데</em> 기준을 지키려면 요구와 시험의 연결을 계속 관리해야 합니다.</li>
+      <li><b>2015 v3.0, 2017 v3.1</b>판이 올라가며 기준이 다듬어졌습니다. <em>그런데</em> 연결을 사람이 표로 맞추면 바뀔 때마다 표가 틀어집니다.</li>
+      <li><b>2023-11 · v4.0 (VDA QMC)</b>이 기준의 SWE.1 성과에는 소프트웨어 요구와 시스템 요구 사이에 일관된 양방향 추적성을 세운다는 내용이 있습니다(UL Solutions 해설 자료 기준, 원문 대조 필요). 같은 자료는 일관성을 리뷰로 확립한다고 설명합니다. 2026-04에는 4.1 미리보기판이 올라왔습니다(확정 여부 확인 필요). <em>그런데</em> 이 일을 해 주던 도구가 없다면 어떻게 할까요?</li>
+      <li><b>지금 · 도구 없이</b>다음 레슨부터 Jira, Confluence, GitHub로 같은 일을 하는 길을 찾습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>codebeamer의 suspect 정의</b>공식 문서는 association(연결)이 "marked as Suspected in case the associated item is modified."라고 설명합니다. 연결된 항목이 수정되면 의심 표시가 붙는다는 뜻입니다. 방향 설정도 있어서, Reverse는 원 항목이 바뀔 때, Bi-directional은 어느 쪽이 바뀌어도 표시합니다. 의심 표시는 배지에서 바로 해소할 수 있습니다.<small class="src">출처: PTC codebeamer r3.2 공식 문서 (ug_associations), support.ptc.com/help/codebeamer</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">요구를 바꾸고 suspect 손으로 표시하기</p>
+      <p class="pm">준비물: 종이와 펜 · 약 5분 · 아래 표는 가상 예시</p>
+      <div class="tbl"><table>
+        <tr><th>링크</th><th>내용</th></tr>
+        <tr><td class="id">IT-1 / REQ-1</td><td>부팅 시간 시험 / 부팅 100ms 이내</td></tr>
+        <tr><td class="id">IT-2 / REQ-2</td><td>재시도 시험 / 읽기 재시도 최대 3회</td></tr>
+        <tr><td class="id">IT-3 / REQ-2</td><td>한도 초과 시험 / 읽기 재시도 최대 3회</td></tr>
+        <tr><td class="id">IT-3 / REQ-3</td><td>한도 초과 시험 / 온도 85도 이상이면 쓰기 속도 감소</td></tr>
+      </table></div>
+      <ol class="steps">
+        <li>표를 종이에 옮겨 그립니다.</li>
+        <li>REQ-2를 "읽기 재시도 최대 5회"로 고쳤다고 가정합니다.</li>
+        <li>REQ-2가 들어간 링크 줄에 "의심"이라고 적습니다.<span class="out">관찰할 점: 의심 줄은 2개입니다</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 이번에는 IT-3을 고쳤다고 가정합니다. IT-3이 들어간 줄은 몇 개인가요? 어느 방향까지 표시할지는 레슨 4에서 고릅니다.</p>
+      <details><summary>결과 확인</summary><p>REQ-2에 걸린 두 줄(IT-2와 REQ-2, IT-3과 REQ-2)이 의심입니다. 나머지 두 줄은 그대로입니다. IT-3을 고치면 IT-3이 들어간 두 줄이 대상이 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>길 있음, 길 맞음</b> 추적성은 길이 있는지, 일관성은 길 끝의 내용이 맞는지 봅니다.</p><p><b>링크, 의심, 고정, 표</b> 도구가 해 주던 네 가지입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 링크는 있지만 내용이 안 맞는 줄</p>
+      <p>아래는 가상 예시 추적표입니다. 링크가 모두 있는데도 문제가 있는 줄이 둘 있습니다. 찾아 보세요.</p>
+      <div class="tbl"><table>
+        <tr><th>요구</th><th>시험</th></tr>
+        <tr><td class="id">REQ-1</td><td>부팅 100ms 이내 / IT-1 부팅 시간을 측정한다</td></tr>
+        <tr><td class="id">REQ-2</td><td>읽기 재시도 최대 3회 / IT-2 재시도 3회를 센다</td></tr>
+        <tr><td class="id">REQ-3</td><td>온도 85도 이상이면 쓰기 속도 감소 / IT-3 부팅 로그에 버전이 찍히는지 본다</td></tr>
+        <tr><td class="id">REQ-4</td><td>복구 시간 50ms 이내(지난주 100ms에서 변경) / IT-4 복구 시간이 100ms 이내인지 본다</td></tr>
+      </table></div>
+      <details><summary>힌트 1</summary><p>시험이 요구와 같은 것을 확인하고 있는지 줄마다 읽어 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>한 줄은 처음부터 다른 일을 확인하고, 다른 한 줄은 요구가 바뀐 뒤 시험이 그대로입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>REQ-3 줄은 시험 내용이 온도와 무관해서 처음부터 맞지 않습니다. REQ-4 줄은 요구가 50ms로 바뀌었는데 시험은 100ms를 확인합니다. 둘 다 링크는 있으므로 추적성은 100%이지만 일관성이 깨졌습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>"이어진 양쪽의 내용이 서로 맞는 상태"를 부르는 말은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>일관성</button>
+        <button class="opt" type="button" data-why="추적성은 링크가 있는지를 뜻합니다. 내용이 맞는지는 다른 개념입니다.">추적성</button>
+        <button class="opt" type="button" data-why="baseline은 특정 시점을 고정해 두는 기능입니다.">baseline</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 추적성은 길, 일관성은 길 끝의 내용이 맞는지입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>codebeamer 공식 문서에서 association이 suspect로 표시되는 조건은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="새로 만드는 것만으로는 표시되지 않습니다.">연결을 새로 만들 때</button>
+        <button class="opt" type="button" data-why="리뷰가 끝났다고 표시가 붙는 것이 아닙니다.">리뷰가 끝났을 때</button>
+        <button class="opt" type="button" data-ok>연결된 항목이 수정될 때</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. "in case the associated item is modified"가 근거 문장입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>추적성이 100%인데 요구가 바뀐 뒤 시험이 그대로입니다. 올바른 해석은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="링크 존재만으로 안전이 보장되지 않습니다.">링크가 다 있으니 안전하다</button>
+        <button class="opt" type="button" data-ok>링크는 있지만 일관성은 깨졌을 수 있다</button>
+        <button class="opt" type="button" data-why="링크가 지워진 것이 아닙니다. 링크는 남아 있고 내용이 어긋난 것입니다.">링크가 지워진 것이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 100%는 링크가 있다는 뜻일 뿐이고, 내용이 맞는지는 suspect 같은 별도 장치가 봅니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>도구가 해 주던 일을 알았으니, 다음 레슨에서는 Jira, Confluence, GitHub에 이 중 무엇이 이미 있고 무엇이 비어 있는지 확인합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>Jira·Confluence·GitHub에 있는 것과 없는 것</h2>
+  <p class="hook">Jira 이슈끼리 링크는 걸 수 있습니다. 그런데 요구가 바뀌면 연결된 시험에 "확인하세요" 표시가 뜰까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>도구를 새로 사기 전에, 이미 쓰고 있는 도구가 무엇을 해 주는지 정확히 알아야 합니다. 이미 있는 기능을 또 만들면 낭비이고, 없는 기능을 있다고 믿으면 구멍이 생깁니다. 이 레슨은 <b>있는 것, 없는 것, 확인하지 못한 것</b>을 나눠 적습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>이사 간 집의 부엌을 점검한다고 생각해 보세요. 가스레인지와 냉장고는 이미 있습니다. 하지만 식기세척기가 있는지는 열어 봐야 알고, 없으면 사서 들일지, 손으로 씻을지 정해야 합니다. Jira, Confluence, GitHub는 기본 가전이 갖춰진 부엌이고, suspect 표시와 baseline은 식기세척기 같은 빈자리입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">Jira 링크</span>는 방향과 이름이 있는 화살표입니다. 연결된 이슈는 JQL(Jira 검색 문법)의 <code>linkedIssues</code>로 찾습니다.</li>
+      <li><span class="term">개발 패널</span>은 commit 메시지나 PR(Pull Request, 변경 제안) 제목에 들어 있는 이슈 번호(issue key)로 commit과 PR을 이슈에 묶어 보여 줍니다.</li>
+      <li><span class="term">suspect와 baseline</span>은 Jira 기본 기능으로 문서화된 것을 찾지 못했습니다. 직접 만들거나, 앱 또는 오픈소스로 채워야 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 개발자가 PR 제목에 "FW-101 읽기 재시도 횟수 조정"이라고 씁니다. Jira가 FW-101 이슈의 개발 패널에 이 PR을 붙여 줍니다.</p><p>제목에 번호를 빼먹으면 어떻게 될까요? 개발 패널은 이 PR을 FW-101과 묶지 못합니다. 번호를 쓰는 습관이 연결의 출발점입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 있는 것과 빈 곳</div>
+    <div class="tbl"><table>
+      <tr><th>기능</th><th>기본 제공</th><th>빈 곳</th></tr>
+      <tr><td class="id">이슈 링크</td><td>방향과 이름이 있는 링크. JQL로 조회(Atlassian 문서)</td><td>링크 양쪽 내용이 바뀐 것을 알려 주는 기능은 문서를 못 찾음</td></tr>
+      <tr><td class="id">commit·PR 연결</td><td>commit 메시지나 PR 제목의 번호로 개발 패널에 연결. smart commit은 관리자가 켜야 함</td><td>번호를 넣는 습관은 우리 몫</td></tr>
+      <tr><td class="id">merge 조건</td><td>GitHub required status checks, rulesets</td><td>어떤 검사를 만들지는 우리 몫</td></tr>
+      <tr><td class="id">리뷰 요청</td><td>CODEOWNERS, PR template</td><td>요구 파일 소유자 지정은 우리 몫</td></tr>
+      <tr><td class="id">suspect, baseline</td><td>문서화된 기본 기능을 못 찾음</td><td>채워야 함</td></tr>
+    </table></div>
+    <div class="note"><b>정직하게 적습니다</b> Jira에 suspect와 baseline이 있다는 공식 문서는 찾지 못했습니다. 반대로 "없다"고 명시한 공식 문서도 찾지 못했습니다. Atlassian Community 공개 서한에는 링크를 "little more than a labeled directed arrow"라고 표현한 대목이 있습니다(2차 요약 기준, 원문 확인 필요). Confluence의 추적 기능은 이번 조사에서 확인하지 못해서, 이 학습서는 Confluence를 읽기용 발행본으로 쓰자고 제안합니다(레슨 3).</div>
+    <div class="tbl"><table>
+      <tr><th>빈 곳 채우기</th><th>장점(제안)</th><th>단점(제안)</th></tr>
+      <tr><td class="id">마켓플레이스 앱</td><td>설치하면 바로 쓸 수 있을 수 있음</td><td>비용, Jira 종류와 설치 가능 여부, 벤더 문구 검증 필요</td></tr>
+      <tr><td class="id">오픈소스</td><td>버전 관리 안에 둘 수 있고 규칙을 볼 수 있음</td><td>도입과 유지를 우리가 맡음</td></tr>
+      <tr><td class="id">자작</td><td>우리 과제에 딱 맞춤</td><td>만들고 검증하고 유지하는 비용 전부 우리 몫</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>도구 이전</b>요구와 시험을 문서와 표로 관리했습니다. <em>그런데</em> 바뀔 때마다 사람이 표를 맞춰야 했습니다.</li>
+      <li><b>전용 도구</b>Polarion, codebeamer 같은 ALM이 링크, suspect, baseline을 한 곳에서 해 줬습니다. <em>그런데</em> 이 도구를 쓰지 않는 팀은 이 기능이 없습니다.</li>
+      <li><b>자작 체계</b>이미 쓰는 Jira, GitHub 위에서 빈 곳만 앱, 오픈소스, 자작으로 채웁니다. 다음 레슨에서 뼈대를 설계합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>GitHub CODEOWNERS</b>공식 문서는 "Code owners are automatically requested for review when someone opens a pull request that modifies code that they own"라고 설명합니다. 파일마다 주인을 적어 두면 그 파일을 고치는 PR에 주인이 리뷰어로 자동 요청됩니다. 요구 파일에 이 규칙을 쓰는 것이 레슨 3의 제안입니다.<small class="src">출처: docs.github.com (CODEOWNERS)</small></div>
+    <div class="case"><b>마켓플레이스 앱의 홍보 문구(벤더 발표)</b>Requira는 "suspect links flag everything it affects", "immutable baselines"라고 적고, Xray는 "Full traceability across requirements, tests, executions &amp; defects"라고 적습니다. 모두 벤더 문구이며 실제 동작은 시험 설치로 확인해야 합니다.<small class="src">출처: marketplace.atlassian.com 앱 소개 (벤더 발표)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">JQL 한 줄로 연결된 이슈 찾기</p>
+      <p class="pm">준비물: Jira 접속 · 약 5분 · FW-101과 링크 이름은 가상 예시</p>
+      <ol class="steps">
+        <li>Jira의 이슈 검색에서 JQL 입력 모드로 바꿉니다.</li>
+        <li>아래 한 줄을 입력합니다. FW-101과 "verifies"는 우리 Jira의 실제 이슈 번호와 링크 이름으로 바꿉니다.</li>
+        <li>결과 목록을 읽습니다.<span class="out">관찰할 점: FW-101에 그 이름으로 연결된 이슈만 나옵니다</span></li>
+      </ol>
+      <pre class="code">issue in linkedIssues("FW-101", "verifies")</pre>
+      <p class="try"><b>바꿔 보기</b> 링크 이름 "verifies"를 우리 Jira에 있는 다른 링크 이름으로 바꿔 검색해 보세요. 결과가 어떻게 달라지는지 비교합니다.</p>
+      <details><summary>결과 확인</summary><p>결과 화면은 우리 Jira의 데이터에 따라 다릅니다. 확인할 것은 두 가지입니다. 목록에 시험 이슈가 나오는지, 그리고 요구를 고친 뒤에도 이 목록이 아무 경고 없이 그대로인지입니다. 경고가 없다면 그 빈칸이 suspect가 채울 자리입니다.</p><p>흔한 함정 두 가지입니다. 두 번째 값에는 이슈 화면에 보이는 방향 문구(예: "is tested by")를 그대로 쓰고, 대소문자를 가립니다. 그리고 <code>linkedIssues</code>는 한 단계만 찾습니다. 요구에서 시험을 거쳐 결과까지 두 단계를 한 번에 따라가지 못하므로, 끝까지 이어졌는지는 레슨 4처럼 따로 계산해야 합니다(Atlassian JQL 함수 문서 기준, 우리 판에서 확인 필요).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>화살표, 번호, 빈칸</b> Jira 링크는 화살표, 개발 패널은 번호, suspect와 baseline은 빈칸입니다.</p><p><b>없다고 쓰지 않고 못 찾았다고 씁니다</b> 확인하지 못한 것은 단정하지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내 말로 설명하기</p>
+      <p>동료가 "Jira에 링크를 다 걸어 놨으니 추적성은 끝났다"고 말합니다. 무엇을 확인하라고 답하시겠어요?</p>
+      <details><summary>힌트 1</summary><p>링크가 있다는 것과 링크 양쪽 내용이 맞는다는 것은 같은 말일까요?</p></details>
+      <details><summary>힌트 2</summary><p>요구가 바뀌었을 때 Jira가 알려 주는 기능을 문서에서 찾았는지 떠올려 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>링크가 있다는 것은 길이 있다는 뜻이고, 요구가 바뀐 뒤에도 내용이 맞는지는 별도 장치가 필요합니다. Jira 기본 기능에서 그런 표시(suspect)는 문서로 확인하지 못했습니다. 그러니 요구가 바뀔 때 연결된 시험을 다시 확인하는 절차를 앱, 오픈소스, 자작 중 하나로 만들자고 답하면 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>개발 패널에 PR이 이슈와 함께 보이게 하려면 PR 제목에 무엇을 넣나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>이슈 번호(issue key)</button>
+        <button class="opt" type="button" data-why="담당자 이름으로는 이슈와 연결되지 않습니다.">담당자 이름</button>
+        <button class="opt" type="button" data-why="날짜는 이슈와 연결하는 기준이 아닙니다.">작성 날짜</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. commit 메시지나 PR 제목에 번호를 넣으면 개발 패널에 연결됩니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>Jira의 suspect와 baseline에 대해 이 학습서가 말할 수 있는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="기본 기능이라는 공식 문서를 찾지 못했습니다.">기본 기능으로 들어 있다</button>
+        <button class="opt" type="button" data-why="없다고 명시한 공식 문서도 찾지 못했으므로 단정할 수 없습니다.">공식 문서가 없다고 밝혔다</button>
+        <button class="opt" type="button" data-ok>기본 기능이라는 문서를 찾지 못했고, 없다는 문서도 못 찾았다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 확인한 범위까지만 말하는 것이 정직한 표현입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>마켓플레이스 앱 소개 문구에 "immutable baselines"라고 적혀 있습니다. 올바른 태도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="벤더 문구만으로 동작을 보증할 수 없습니다.">문구를 믿고 바로 도입한다</button>
+        <button class="opt" type="button" data-ok>벤더 발표로 보고, 설치해서 실제 동작을 확인한다</button>
+        <button class="opt" type="button" data-why="문구가 있다는 것 자체는 참고 정보입니다. 무시할 이유는 없습니다.">앱은 모두 무시한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 벤더 문구는 후보를 고르는 단서이고, 도입 근거는 시험 설치 결과여야 합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>빈 곳을 직접 채우기로 했다면 뼈대가 필요합니다. 다음 레슨에서는 원본은 하나, 번호는 규칙대로, 링크는 네 종류로 정하는 자작 체계의 설계를 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 초급</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>자작 체계의 뼈대: 원본 하나, 번호, 링크 종류</h2>
+  <p class="hook">요구가 Jira에도, Confluence에도, 엑셀에도 있다면 어느 쪽이 진짜일까요? 원본이 둘이면 서로 어긋나는 것은 시간문제입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>suspect 표시를 만들려면 "무엇이 바뀌었나"를 기계가 알아야 합니다. 그러려면 내용이 한 곳에만 있고, 항목마다 번호가 있고, 링크에 이름이 있어야 합니다. 이 레슨은 그 뼈대를 <b>제안</b>합니다. 표준이나 타사 사례가 아니라 이 학습서의 설계안입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>도서관을 떠올려 보세요. 책은 서가에 한 권만 있고(원본), 책마다 청구기호가 있고(번호), 안내 카드에는 "이 책은 저 책의 해설서" 같은 관계가 적혀 있습니다(링크 종류). 같은 책이 여러 곳에 흩어져 있으면 어느 판이 최신인지 알 수 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">원본은 git 하나</span>(제안). 요구, 설계, 시험 명세는 git의 markdown이나 yaml 파일로 둡니다. Jira는 상태와 승인 판정을, Confluence는 읽기용 발행본을 맡습니다.</li>
+      <li><span class="term">번호 규칙</span>(제안). 요구는 <code>REQ-</code>, 설계는 <code>ARC-</code>, 통합시험은 <code>IT-</code>, 작업은 Jira 번호를 씁니다.</li>
+      <li><span class="term">링크 종류 4개</span>(제안). <code>satisfies</code>, <code>implements</code>, <code>verifies</code>, <code>evidences</code>입니다. 이름이 있어야 "무엇이 무엇을 증명하나"를 따질 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 요구 파일 <code>REQ-12.md</code>에 "읽기 재시도는 최대 3회"가 있습니다. 설계 ARC-4는 REQ-12를 <code>satisfies</code>하고, PR은 ARC-4를 <code>implements</code>하며, 시험 IT-9는 REQ-12를 <code>verifies</code>합니다.</p><p>이제 IT-9의 실행 결과 파일이 IT-9와 commit을 <code>evidences</code>합니다. 요구에서 시험 결과까지 길이 이어졌습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 링크와 강제 수단</div>
+    <div class="tbl"><table>
+      <tr><th>링크 종류</th><th>뜻</th><th>방향(제안)</th></tr>
+      <tr><td class="id">satisfies</td><td>설계가 요구를 만족함</td><td>설계에서 요구로</td></tr>
+      <tr><td class="id">implements</td><td>PR과 코드가 요구나 설계를 구현함</td><td>PR에서 요구나 설계로</td></tr>
+      <tr><td class="id">verifies</td><td>시험이 요구를 검증함</td><td>시험에서 요구로</td></tr>
+      <tr><td class="id">evidences</td><td>시험 결과가 시험과 commit을 증명함</td><td>결과에서 시험으로</td></tr>
+    </table></div>
+    <div class="note"><b>링크 레코드 필드(제안)</b> <code>from</code>, <code>to</code>, <code>type</code>, <code>from_hash</code>, <code>to_hash</code>, <code>commit</code>, <code>author</code>(human 또는 agent 이름), <code>verified_by</code>. hash 두 개가 레슨 4의 suspect 판정에 쓰입니다.</div>
+    <ul class="plain">
+      <li><b>PR 제목에 Jira 번호</b>: required status check(통과해야 merge되는 검사)로 강제합니다.</li>
+      <li><b>commit trailer</b>: 메시지 끝에 <code>Refs: REQ-123</code> 한 줄을 넣게 합니다.</li>
+      <li><b>CODEOWNERS</b>: 요구 파일의 변경 승인자를 정합니다.</li>
+      <li><b>PR template</b>: 요구 번호와 변경 요약 칸을 미리 만들어 둡니다.</li>
+    </ul>
+    <div class="note"><b>도구 신뢰</b> 자작 도구도 ISO 26262를 적용하는 과제에서는 도구 신뢰 평가 대상이 될 수 있습니다. 도구가 오류를 넣거나 놓칠 가능성과 그 오류를 잡을 수단으로 도구 신뢰 수준(TCL)을 정한다는 요약입니다(2차 요약 기준, 원문 확인 필요).</div>
+  </div>
+
+  <div class="blk"><div class="lab">요구사항을 어디에 쓸까: Jira Data Center 10.3 조직을 위한 추천(제안)</div>
+    <p>전제: 사내 요구사항 시스템이 사라질 예정이고, Jira Data Center 10.3.17과 Confluence, GitHub가 있으며, 코드는 사외로 나갈 수 없습니다. ASPICE 심사는 받지 않고 추적성·일관성 노하우만 가져옵니다.</p>
+    <div class="note"><b>먼저 알아야 할 날짜 두 개(Atlassian 공식 문서 본문 확인, 2026-11-24)</b> ① Jira Software 10.3은 장기 지원(LTS) 판이며 지원이 2026-12-05에 끝났습니다(2026-12-13 재확인). Atlassian은 지원 종료일이 지난 판을 지원하지 않으므로, 10.3.x에 머물러 있다면 다음 LTS인 11.3(지원 종료 2027-12-03)으로 올리는 계획이 먼저입니다. ② Data Center 제품 자체가 2029-03-28에 수명을 마칩니다. 그날 Data Center 라이선스와 마켓플레이스 앱 라이선스가 만료되어 읽기 전용이 됩니다. 기존 고객이 새 앱을 살 수 있는 마지막 날은 2028-03-30입니다.</div>
+    <p>그래서 요구 원본을 Jira 앱 안에만 두면 2029년에 한 번 더 이사해야 합니다. 사내 시스템이 사라져서 옮기는 일을 두 번 겪지 않도록 아래 순서를 권합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>순위</th><th>구성</th><th>시험 연계</th></tr>
+      <tr><td class="id">1 (권장)</td><td>요구 원본을 git 파일로 둡니다. 도구는 Sphinx-Needs. Jira는 진행 상태, Confluence는 읽기용 게시</td><td>CI가 만든 JUnit XML을 Sphinx-Test-Reports로 읽어 요구와 잇습니다</td></tr>
+      <tr><td class="id">2 (앱 설치가 되고 Jira 작성을 원하는 조직)</td><td>Jira에 "요구사항" 이슈 유형 + Xray(Data Center판). 매일 밤 요구 번호와 hash를 git으로 내보냅니다</td><td>Xray가 JUnit·NUnit·Cucumber 결과를 REST로 받습니다</td></tr>
+      <tr><td class="id">비권장</td><td>Confluence 페이지만을 원본으로 쓰기</td><td>요구 하나하나에 번호와 hash를 붙이기 어렵습니다</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>1순위를 고른 이유</b>: 수명 종료 날짜의 영향을 받지 않고, 코드와 같은 PR에서 요구·시험·코드가 함께 리뷰되며, 레슨 4의 hash 비교가 바로 됩니다. 사내 Claude가 요구 파일을 읽고 쓰기도 쉽습니다.</li>
+      <li><b>1순위의 약점</b>: 글을 쓰는 사람이 git과 PR에 익숙해야 합니다. GitHub 웹 화면에서 고치고 PR을 여는 방식과 agent 초안으로 문턱을 낮춥니다. Jira와의 연결(요구 번호 ↔ 이슈)은 직접 만들어야 합니다.</li>
+      <li><b>2순위의 장점</b>: Jira로 일하는 조직은 화면이 그대로입니다. Xray 문서 목차에 요구 커버리지와 추적 보고서 항목이 있습니다(세부 내용은 본문을 열지 못해 확인 필요). Xray의 Jira 10용 판은 Data Center 10.0.0~10.7.4 호환으로 표기되어 있습니다(마켓플레이스 버전 이력, 2026-11 기준).</li>
+      <li><b>2순위의 약점</b>: 2029-03-28 이후 읽기 전용이 됩니다. 변경 시 의심 표시(suspect)는 여전히 직접 만들어야 합니다. 그래서 매일 밤 내보내기를 조건으로 붙였습니다.</li>
+      <li><b>차리는 순서</b>: 두 구성의 설정 순서와 실행 예제는 <a href="#setup">부록 2</a>에 있습니다.</li>
+      <li><b>어느 쪽이든 지킬 것</b>: 번호 규칙, 링크 종류 네 가지, <code>{번호: hash}</code> 목록은 저작 도구와 따로 git에 둡니다. 이렇게 하면 조직마다 저작 도구가 달라도 KPI 계산은 한 가지 방식으로 됩니다.</li>
+    </ul>
+    <div class="note"><b>확인 못 한 것</b> Requirement Yogi(Confluence용)의 Jira 10.3 지원, easeRequirements(R4J)의 suspect 기능 제공 여부, Zephyr의 추적 보고서 세부는 확인하지 못했습니다. 앱을 고르기 전에 시험 서버에 설치해 직접 확인하세요. Jira를 11.3으로 올릴 계획이면 앱 호환 판도 함께 확인해야 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>도구 이전</b>요구가 문서와 표에 흩어져 있었습니다. <em>그런데</em> 어느 것이 최신인지 알기 어려웠습니다.</li>
+      <li><b>전용 도구</b>ALM이 요구를 한 저장소에 모으고 번호와 링크를 관리했습니다. <em>그런데</em> 그 도구가 없는 과제는 같은 일을 해 줄 곳이 없습니다.</li>
+      <li><b>자작 체계</b>버전 관리(git) 안에 요구를 두고, 번호와 링크 종류를 규칙으로 정합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>요구를 버전 관리 안에 두는 오픈소스</b>Doorstop은 "Requirements management using version control"이라고 스스로를 소개하고, Sphinx-Needs는 "Bringing X-as-Code engineering to the Sphinx framework"라고 소개합니다. 이름은 달라도 요구를 파일로 두고 버전 관리로 다룬다는 생각이 같습니다. 이 레슨의 제안도 같은 생각 위에 있습니다.<small class="src">출처: Doorstop, Sphinx-Needs 각 프로젝트 저장소와 문서</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">PR 제목에서 Jira 번호가 빠진 것 찾기</p>
+      <p class="pm">준비물: Python 3 · 약 5분 · 제목 목록은 가상 예시</p>
+      <ol class="steps">
+        <li>아래 코드를 <code>l3.py</code>로 저장합니다.</li>
+        <li><code>python l3.py</code>로 실행합니다.<span class="out">관찰할 점: 번호가 없는 제목만 출력됩니다</span></li>
+      </ol>
+      <pre class="code">import re
+
+KEY = re.compile(r"[A-Z][A-Z0-9]+-\d+")
+
+titles = [
+    "FW-101 NAND 읽기 재시도 횟수 상향",
+    "fix typo in readme",
+    "FW-107: 전원 차단 복구 경로 추가",
+    "온도 센서 보정값 수정",
+    "[FW-112] GC 임계값 설정 분리",
+]
+
+for t in titles:
+    if KEY.search(t) is None:
+        print("키 없음:", t)</pre>
+      <p class="pm">예상 결과</p>
+      <pre class="code">키 없음: fix typo in readme
+키 없음: 온도 센서 보정값 수정</pre>
+      <p class="try"><b>바꿔 보기</b> "FW-112"를 "fw-112"로 바꿔 보세요. 정규식이 대문자로 시작하라고 요구하므로 목록에 추가됩니다. 마지막 제목의 대괄호는 번호 앞에 붙어도 통과합니다.</p>
+      <details><summary>결과 확인</summary><p><code>[A-Z][A-Z0-9]+-\d+</code>는 대문자로 시작하는 프로젝트 키, 하이픈, 숫자를 찾습니다. 3번째 제목처럼 콜론이 붙어도, 5번째처럼 대괄호로 감싸도 번호만 있으면 통과합니다. 실제 merge 차단은 GitHub의 required status check에 이 검사를 연결해 만듭니다.</p><p>함정: 이 정규식은 모양만 봅니다. "UTF-8 인코딩 수정"이나 "SHA-256 적용" 같은 제목도 번호가 있는 것으로 통과합니다. 실제 검사에서는 우리 프로젝트 키 목록(예: <code>FW-</code>, <code>REQ-</code>)으로 좁히고, 그 번호가 Jira에 실제로 있는지까지 확인합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>하나, 번호, 네 종류</b> 원본 하나, 번호 규칙, 링크 종류 네 개.</p><p><b>S-I-V-E</b> satisfies, implements, verifies, evidences의 앞 글자입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">링크 종류 고르기</p>
+      <p>"시험 IT-9를 실행한 결과 파일이 IT-9와 그때의 commit을 증명한다"는 관계에 알맞은 링크 종류는 무엇이고, 방향은 어느 쪽일까요?</p>
+      <details><summary>힌트 1</summary><p>네 종류 중 "증명"이라는 말이 들어간 이름이 있습니다.</p></details>
+      <details><summary>힌트 2</summary><p>증명하는 쪽이 from, 증명받는 쪽이 to입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p><code>evidences</code>이고, 방향은 결과 파일(from)에서 IT-9(to)입니다. 레코드에는 어느 commit에서 돌렸는지(<code>commit</code>)도 함께 적습니다. 이 구분이 있어야 "요구에서 시험 결과까지" 이어졌는지 나중에 계산할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>이 학습서가 제안하는 요구의 원본 위치는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>git의 markdown이나 yaml 파일</button>
+        <button class="opt" type="button" data-why="Confluence는 읽기용 발행본으로 쓰자는 제안입니다. 원본이 아닙니다.">Confluence 페이지</button>
+        <button class="opt" type="button" data-why="Jira는 상태와 승인 판정을 맡는 쪽으로 제안했습니다.">Jira 이슈 본문</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 원본이 git 하나여야 내용 변경을 hash로 감지할 수 있습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>"시험이 요구를 검증한다"에 해당하는 링크 종류는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="satisfies는 설계가 요구를 만족한다는 관계입니다.">satisfies</button>
+        <button class="opt" type="button" data-ok>verifies</button>
+        <button class="opt" type="button" data-why="implements는 PR과 코드가 구현한다는 관계입니다.">implements</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. verifies는 시험에서 요구로 향합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실습 코드에서 "fix typo in readme"가 출력된 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="길이는 검사하지 않습니다.">제목이 너무 길어서</button>
+        <button class="opt" type="button" data-why="한글 여부는 검사하지 않습니다.">영어로 써서</button>
+        <button class="opt" type="button" data-ok>정규식에 맞는 Jira 번호가 없어서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 번호 패턴을 찾지 못한 제목만 골라 출력하는 코드입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>링크 레코드에 hash 두 개를 넣었습니다. 다음 레슨에서는 이 hash를 비교해 suspect를 계산하고, baseline과 커버리지까지 만드는 알고리즘을 실행해 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>suspect와 baseline을 직접 만드는 알고리즘</h2>
+  <p class="hook">문장 한 글자가 바뀌었는지 사람이 눈으로 찾을 수 있을까요? 컴퓨터는 지문 하나만 비교하면 됩니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>레슨 1의 네 기능 중 suspect와 baseline이 자작 체계의 핵심입니다. 이 둘이 없으면 링크는 있어도 내용이 어긋난 것을 아무도 알려 주지 않습니다. 이 레슨은 두 기능을 <b>hash(내용의 지문)</b>로 만드는 설계안을 제안하고, 그대로 실행해 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>택배 상자에 봉인 스티커를 붙이는 장면을 떠올려 보세요. 포장할 때의 스티커 모양을 적어 두고, 도착했을 때 모양과 비교합니다. 상자를 열었다 닫으면 스티커가 달라집니다. 링크를 만들 때 양쪽 내용의 hash를 적어 두고, 지금 hash와 비교하는 것이 suspect입니다. 포장지 색만 바뀌는 것(공백 변경)은 같은 물건으로 칩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">suspect = hash 불일치</span>(제안). 링크를 만들 때 양쪽 내용의 hash를 저장하고, 지금 hash가 저장된 값과 다르면 suspect입니다.</li>
+      <li><span class="term">정규화(normalize)</span>(제안). 공백과 줄바꿈만 바뀐 것은 먼저 한 가지 모양으로 맞춘 뒤 hash를 구하므로 suspect로 치지 않습니다.</li>
+      <li><span class="term">해소는 사람의 기록</span>(제안). 누가, 언제, 어떤 판단으로 해소했는지 기록이 있어야 합니다. agent(자동으로 일하는 AI)는 해소안을 제안만 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> REQ-2 "읽기 재시도는 최대 3회로 제한한다"를 "최대 5회로"로 고쳤습니다. 링크를 만들 때 저장한 REQ-2의 hash와 지금 hash가 달라서 IT-2와 REQ-2의 링크가 suspect가 됩니다.</p><p>REQ-1은 줄바꿈만 넣었습니다. 정규화하면 문장이 같아서 hash도 같고, suspect가 아닙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: baseline, drift, 커버리지</div>
+    <div class="tbl"><table>
+      <tr><th>개념</th><th>만드는 방법(제안)</th></tr>
+      <tr><td class="id">baseline</td><td>git tag 하나와 <code>{번호: hash}</code> 목록 파일</td></tr>
+      <tr><td class="id">drift</td><td>baseline 목록과 현재 목록의 차이</td></tr>
+      <tr><td class="id">커버리지</td><td>요구에서 시험 결과까지 링크를 따라 도달 가능한 요구의 비율</td></tr>
+    </table></div>
+    <div class="note"><b>설계 선택</b> 어느 쪽이 바뀔 때 표시할지는 정해야 합니다. 요구만 바뀔 때 표시(codebeamer의 Reverse에 해당), 어느 쪽이든 표시(Bi-directional에 해당) 중에서 고릅니다. 아래 미션에서 장단점을 따져 봅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>수정 날짜 비교</b>파일의 수정 날짜가 바뀌었는지로 변경을 판단하는 방법이 있습니다. <em>그런데</em> 내용이 같아도 저장만 하면 날짜가 바뀝니다.</li>
+      <li><b>내용 hash 비교</b>내용 자체의 지문을 비교합니다. <em>그런데</em> 공백 한 칸만 달라도 hash가 달라지므로 정규화가 필요합니다.</li>
+      <li><b>git과 tag</b>git은 내용을 hash로 식별하고, commit hash가 들어간 주소(permalink)는 그 시점 내용을 그대로 가리킵니다(일반 지식). baseline을 tag로 만드는 제안은 이 성질을 씁니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>codebeamer의 방향 선택지</b>공식 문서는 association이 "marked as Suspected in case the associated item is modified."라고 설명하고, Reverse는 원 항목이 바뀔 때, Bi-directional은 어느 쪽이든 바뀔 때 표시한다고 구분합니다. 즉 "어느 쪽이 바뀔 때 표시하나"는 실제 도구도 설정으로 나눠 둔 설계 선택지입니다.<small class="src">출처: PTC codebeamer r3.2 공식 문서 (ug_associations), support.ptc.com/help/codebeamer</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">suspect 목록과 커버리지 계산하기</p>
+      <p class="pm">준비물: Python 3 · 약 10분 · 요구, 시험, 링크는 가상 예시</p>
+      <ol class="steps">
+        <li>아래 코드를 <code>l4.py</code>로 저장하고 <code>python l4.py</code>로 실행합니다.<span class="out">관찰할 점: 공백만 바꾼 REQ-1은 suspect가 아닙니다</span></li>
+        <li>REQ-2의 문장을 바꾼 뒤에만 IT-2와 REQ-2가 suspect로 나옵니다.</li>
+      </ol>
+      <pre class="code">import hashlib
+
+def h(text):
+    flat = " ".join(text.split())
+    return hashlib.sha256(flat.encode("utf-8")).hexdigest()[:8]
+
+items = {
+    "REQ-1": "전원 복구 후 100ms 안에 부팅한다",
+    "REQ-2": "읽기 재시도는 최대 3회로 제한한다",
+    "REQ-3": "온도 85도 이상이면 쓰기 속도를 낮춘다",
+    "IT-1": "전원 복구 시간을 측정한다",
+    "IT-2": "읽기 실패를 주입해 재시도를 센다",
+    "IT-3": "온도 값을 올려 쓰기 속도를 본다",
+}
+results = {"IT-1": "pass", "IT-2": "pass"}
+links = [("IT-1", "REQ-1"), ("IT-2", "REQ-2"), ("IT-3", "REQ-3")]
+saved = {(a, b): (h(items[a]), h(items[b])) for a, b in links}
+
+def suspects():
+    return [a + " -&gt; " + b for a, b in links
+            if saved[(a, b)] != (h(items[a]), h(items[b]))]
+
+def coverage():
+    reqs = sorted(set(r for _, r in links))
+    ok = sum(1 for req in reqs
+             if any(t in results for t, r in links if r == req))
+    return ok, len(reqs)
+
+print("처음 suspect:", suspects())
+items["REQ-1"] = "전원  복구 후 100ms 안에\n부팅한다"
+print("공백만 변경:", suspects())
+items["REQ-2"] = "읽기 재시도는 최대 5회로 제한한다"
+print("문장 변경:", suspects())
+ok, n = coverage()
+print("커버리지: %d/%d = %d%%" % (ok, n, ok * 100 // n))</pre>
+      <p class="pm">예상 결과</p>
+      <pre class="code">처음 suspect: []
+공백만 변경: []
+문장 변경: ['IT-2 -&gt; REQ-2']
+커버리지: 2/3 = 66%</pre>
+      <p class="try"><b>바꿔 보기</b> <code>results</code>에 <code>"IT-3": "pass"</code>를 추가해 보세요. 커버리지는 3/3으로 바뀝니다. <code>h</code> 함수의 <code>flat.encode</code>를 <code>text.encode</code>로 바꾸면 공백 변경도 suspect가 됩니다.</p>
+      <details><summary>결과 확인</summary><p>REQ-3에 닿는 시험 IT-3은 결과가 없어서 요구 3개 중 2개만 끝까지 이어졌습니다. 2/3은 66.67%인데 코드가 정수 나눗셈(<code>//</code>)을 써서 소수점 아래를 버리고 66%로 출력합니다. 이 코드는 제안의 뼈대이며, 실제 체계에서는 hash를 링크 레코드에 저장해 둡니다.</p><p>뼈대라서 줄인 곳 세 가지입니다. ① hash를 8글자로 잘랐습니다. 항목이 수만 개면 서로 다른 내용이 같은 8글자가 될 수 있으니 실제로는 전체 값을 저장합니다. ② 커버리지는 결과가 "있는지"만 봅니다. <code>fail</code>인 결과도 닿은 것으로 셉니다. 실제로는 통과 여부와 "현재 commit의 결과인지"를 함께 봅니다(레슨 9의 T3). ③ 공백만 정규화합니다. "3회"를 "세 번"으로 바꾸는 것처럼 뜻이 같은 고쳐 쓰기도 suspect가 됩니다. 이것은 사람이 확인하고 해소하면 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>지문, 정규화, 서명</b> hash로 비교하고, 공백은 맞춰 두고, 해소는 사람이 기록합니다.</p><p><b>태그에 목록을</b> baseline은 tag 하나와 번호별 hash 목록입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">설계 선택하기</p>
+      <p>하위 항목인 시험이 바뀌었을 때도 상위 항목인 요구를 suspect로 표시해야 할까요? 양방향 표시의 장점과 단점을 한 가지씩 말해 보세요.</p>
+      <details><summary>힌트 1</summary><p>시험이 바뀌면 그 시험이 요구를 여전히 검증하는지 의심할 만한가요?</p></details>
+      <details><summary>힌트 2</summary><p>시험이 자주 바뀌는 과제라면 요구 쪽에 표시가 얼마나 쌓일지 생각해 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>장점은 시험이 바뀌어 요구를 더 이상 검증하지 못하게 된 경우를 놓치지 않는다는 점입니다. 단점은 시험이 자주 바뀌면 요구 쪽 표시가 넘쳐서, 사람이 내용을 보지 않고 해소하는 습관이 생길 수 있다는 점입니다. 어느 쪽이든 이 설계는 제안이므로 첫 3개월은 관찰만 하며 표시가 얼마나 쌓이는지 보고 정하는 것을 권장합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>제안하는 방식에서 suspect의 정의는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>지금 hash가 링크에 저장된 hash와 다른 링크</button>
+        <button class="opt" type="button" data-why="링크가 없는 것은 suspect가 아니라 끊긴 추적입니다.">링크가 없는 항목</button>
+        <button class="opt" type="button" data-why="시험이 실패한 것은 suspect와 다른 개념입니다.">시험이 실패한 항목</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 링크를 만들 때의 지문과 지금의 지문을 비교합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>suspect 해소에 대한 제안으로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="사람의 확인 기록이 없으면 해소가 형식적으로 끝날 수 있습니다.">agent가 알아서 해소한다</button>
+        <button class="opt" type="button" data-ok>사람이 누가, 언제, 어떤 판단으로 했는지 기록하고, agent는 해소안만 제안한다</button>
+        <button class="opt" type="button" data-why="시간이 지났다고 내용이 맞아지지 않습니다.">일정 기간이 지나면 자동 해소된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 책임을 지는 판단은 사람의 기록으로 남깁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실습에서 커버리지가 67%가 아니라 66%로 출력된 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="링크가 하나 더 끊겨서가 아닙니다. 요구 3개 중 2개가 닿았습니다.">시험이 하나 더 실패해서</button>
+        <button class="opt" type="button" data-why="hash는 커버리지 계산에 들어가지 않습니다.">hash가 잘려서</button>
+        <button class="opt" type="button" data-ok>정수 나눗셈(//)이 소수점 아래를 버려서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 2/3은 66.67%인데 <code>//</code>가 소수점 아래를 버립니다. 반올림하려면 <code>round</code>를 씁니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 링크와 suspect를 직접 만들 수 있습니다. 다음 레슨에서는 만드는 쪽(inner loop)과 확인하는 쪽(outer loop)으로 일을 나눠 AI 시대의 검증 구조를 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>inner loop와 outer loop: 만드는 쪽과 확인하는 쪽</h2>
+  <p class="hook">코드를 쓴 agent가 "문제 없습니다"라고 보고했습니다. 그 말이 맞는지는 누가, 무엇을 보고 확인하나요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI agent(스스로 도구를 써서 일하는 AI)가 코드를 쓰면 변경이 많아지고 빨라집니다. 그런데 "많이 만든다"와 "맞게 만들었다"는 다른 문제입니다. 만드는 쪽의 말만 믿으면 같은 실수가 그대로 통과합니다.</p><p>그래서 일을 두 고리로 나누고, 두 고리가 <b>무엇을 주고받는지</b>를 미리 정해 둡니다. 이 레슨은 그 구조를 잡습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>잡지 만들기를 떠올려 보세요. 기자는 작업실에서 초고를 쓰고, 혼자 읽어 보고, 고칩니다. 이것이 inner loop입니다. 초고를 편집부에 넘기면 편집자가 따로 읽고 교정합니다. 이것이 outer loop입니다.</p><p>이때 기자는 초고만 던지지 않고 <b>취재 노트와 출처 목록</b>을 함께 냅니다. 편집자는 그 자료를 보고 판단합니다. 이 자료 묶음이 바로 <b>증거 묶음</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">inner loop</span>는 개발자와 코드 agent가 commit(변경을 기록하는 저장) 전에 도는 고리입니다. Microsoft Learn은 "the iterative process that a developer performs when writing, building, and debugging code"라고 설명합니다.</li>
+      <li><span class="term">outer loop</span>는 PR(pull request, 변경을 합쳐 달라는 요청)로 공유한 뒤의 리뷰, 자동 검사, 보안 점검, 승인 고리입니다. 같은 문서에서 피드백은 분에서 시간 단위로 돌아옵니다.</li>
+      <li>두 고리는 <span class="term">증거 묶음</span>으로 만납니다. inner loop가 PR에 실어 보내고, outer loop는 이 묶음을 보고 판정합니다(이 구조는 학습서의 제안입니다).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 개발자가 요구 REQ-210 을 구현했습니다. 개발자의 agent가 작업 중에 단위시험을 돌려 모두 통과시켰습니다. 여기까지가 inner loop입니다.</p><p>PR을 열 때 증거 묶음이 따라갑니다. 요구 번호, 변경 요약, 시험 결과, 링크 초안, 쓴 agent 이름이 들어 있습니다. SE 파트의 outer loop agent는 이 묶음만 보고 "시험이 REQ-210 을 정말 검증하는가"를 판정합니다. 코드를 직접 고치지는 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 두 고리 비교와 증거 묶음</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>inner loop</th><th>outer loop</th></tr>
+      <tr><td class="id">주체</td><td>개발자, 코드 agent (개발팀)</td><td>리뷰어, 검사 agent (SE 파트)</td></tr>
+      <tr><td class="id">시점</td><td>commit 전, 작업 중</td><td>PR 이후</td></tr>
+      <tr><td class="id">속도</td><td>쓰고 바로 돌려 봄</td><td>분~시간 단위 피드백</td></tr>
+      <tr><td class="id">산출물</td><td>코드, 단위시험, 증거 묶음</td><td>Pass/Fail/Unknown 판정, 승인 기록</td></tr>
+      <tr><td class="id">권한</td><td>작업 브랜치에 쓰기</td><td>읽기와 판정 기록만 (제안)</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>증거 묶음(제안)</b>: 요구 번호, 변경 요약, 단위시험 결과, 링크 초안, AI 사용 표시(어떤 agent, 어떤 규칙 파일 버전).</li>
+      <li><b>outer loop의 약속(제안)</b>: 이 묶음만 보고 판정하고 코드는 고치지 않습니다. 고치면 검사하는 쪽이 만드는 쪽이 됩니다.</li>
+    </ul>
+    <div class="note"><b>독립성 원칙(제안)</b> 만든 agent와 검사하는 agent는 운영 주체(개발팀과 SE 파트), 규칙 파일, 가능하면 모델까지 다르게 둡니다. 같은 실수를 같이 통과시키지 않기 위해서입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2025 · AI-DLC 발표</b>AWS가 AI 주도 개발 생명주기(AI-DLC)를 발표했습니다. 원전은 Inception, Construction, Operations 3단계입니다. <em>그런데</em> 만드는 쪽과 확인하는 쪽을 어떻게 나눌지는 따로 정해야 합니다.</li>
+      <li><b>2025-10 · Microsoft Learn</b>inner loop는 version control에 들어가기 전, outer loop는 PR 이후라고 문서로 정리했습니다. <em>그런데</em> agent가 inner loop의 속도를 크게 올리면 어떻게 될까요?</li>
+      <li><b>2026-07 · Augment Code 주장</b>agent 때문에 outer loop가 병목(좁은 길목)이 된다는 주장이 나왔습니다. 벤더(판매 회사) 주장이므로 참고로만 읽습니다. 그래서 outer loop의 설계가 중요해집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Copilot: 시킨 사람의 승인은 세지 않는다</b>GitHub 공식 문서(벤더 자료, 2026-12 확인)는 승인이 필수인 저장소에서 "your approval of a Copilot pull request won't count toward the required number"이고 "Another reviewer must approve the pull request before it can be merged"라고 적습니다. 일을 시킨 사람이 승인해도 필요한 승인 수에 들어가지 않아, 다른 사람이 승인해야 merge됩니다. 또 Copilot이 올린 변경에는 GitHub Actions 작업이 기본으로는 자동 실행되지 않습니다. 만드는 쪽과 승인하는 쪽을 규칙으로 나눈 예입니다. 단, 이 보호는 저장소에 승인 필수 규칙을 켜 둔 경우에만 작동합니다.<small class="src">출처: docs.github.com, Copilot cloud agent(옛 이름 coding agent) 문서 "Review output from Copilot" (벤더 자료, 2026-12 확인)</small></div>
+    <div class="case"><b>Stripe Minions: agent가 쓴 PR도 사람이 리뷰</b>Stripe 블로그(자사 발표, 2026-02-09)는 "Over a thousand pull requests merged each week at Stripe are completely minion-produced"라고 밝힙니다. 이어서 "while they're human-reviewed, they contain no human-written code"라고 씁니다. 코드를 agent가 다 써도 리뷰는 사람이 합니다.<small class="src">출처: Stripe 블로그, 2026-02-09 (자사 발표)</small></div>
+    <div class="note">참고로 AI-DLC 저장소 <code>awslabs/aidlc-workflows</code> README(2026-11 조회, 버전 2.11.4)는 "5 phases and 33 stages", "Human approval gates", audit trail을 내세웁니다. 벤더 자료이며, 사람 승인 관문이 설계의 중심에 있다는 점만 참고합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">PR 설명 템플릿의 증거 묶음 칸 채우기</p>
+      <p class="pm">준비물: 메모 앱 · 약 10분 · 아래 내용은 가상 예시</p>
+      <ol class="steps">
+        <li>아래 템플릿을 메모에 복사합니다.<span class="out">관찰할 점: 칸이 5개뿐입니다</span></li>
+        <li>가상의 변경 하나(요구 REQ-210, 타이머 설정값 검사 추가)를 정하고 칸을 채웁니다.</li>
+        <li>채울 수 없는 칸이 있으면 "없음"이라고 적지 말고 이유를 적습니다.</li>
+      </ol>
+<pre class="code">## 증거 묶음
+- 요구 번호: REQ-___
+- 변경 요약: ___
+- 단위시험 결과: 통과 __ / 실패 __
+- 링크 초안: ___ verifies REQ-___
+- AI 사용: agent ___ / 규칙 파일 버전 ___</pre>
+      <p class="try"><b>바꿔 보기</b> 요구 번호 칸을 비워 두면 outer loop agent는 무엇을 판정할 수 있을까요? 판정 대상이 없다는 점이 보입니다.</p>
+      <details><summary>결과 확인</summary><p>예시 답: 요구 번호 REQ-210, 변경 요약 "설정값 범위 검사 추가", 단위시험 통과 6 / 실패 0, 링크 초안 IT-55 verifies REQ-210, AI 사용 "agent A, 규칙 파일 v3". 번호와 버전까지 적혀야 나중에 같은 조건으로 다시 확인할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>안은 만들고 밖은 가린다</b> inner는 만들기, outer는 가려내기입니다.</p><p><b>묶음만 보고, 손은 대지 않는다</b> outer loop는 증거 묶음으로 판정하고 코드는 고치지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">역할극: 개발자의 한마디에 답하기</p>
+      <p>당신은 SE 담당자입니다. 개발자가 말합니다. "제 agent가 이미 검사했어요. 또 볼 필요 없습니다." 두세 문장으로 답해 보세요.</p>
+      <details><summary>힌트 1</summary><p>Copilot 사례에서 작업을 시킨 사람의 승인은 필요한 승인 수에 들어갔나요?</p></details>
+      <details><summary>힌트 2</summary><p>만든 agent와 검사 agent가 같은 모델, 같은 규칙 파일이면 어떤 문제가 생길까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>"검사해 주신 건 inner loop 확인으로 받겠습니다. 그 결과를 증거 묶음에 담아 주세요. outer loop는 운영 주체와 규칙 파일이 다른 쪽에서 따로 판정합니다. 같은 쪽이 만들고 같은 쪽이 확인하면 같은 실수가 함께 통과할 수 있기 때문입니다." 비난하지 않고 절차의 이유를 말하는 것이 좋습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>inner loop가 도는 시점은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>commit 전, 개발자와 agent가 쓰고 확인하는 동안</button>
+        <button class="opt" type="button" data-why="PR 이후는 outer loop입니다.">PR을 연 다음</button>
+        <button class="opt" type="button" data-why="배포 후 운영은 이 레슨의 두 고리가 아닙니다.">제품이 출시된 다음</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. version control에 들어가기 전의 반복 고리입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>독립성 원칙(제안)에 가장 맞는 구성은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>개발팀 agent가 만들고, SE 파트의 다른 규칙 파일로 검사한다</button>
+        <button class="opt" type="button" data-why="같은 agent가 만들고 검사하면 같은 실수를 같이 놓칩니다.">같은 agent가 코드를 쓰고 같은 규칙으로 검사한다</button>
+        <button class="opt" type="button" data-why="검사를 없애면 독립성이 아니라 확인 자체가 사라집니다.">검사 단계를 없애고 개발자를 믿는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 운영 주체, 규칙 파일, 가능하면 모델까지 다르게 둡니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>Copilot coding agent 문서(벤더 자료)에서 맞는 설명은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="승인이 필수인 저장소에서는 시킨 사람의 승인이 필요한 승인 수에 들어가지 않습니다.">작업을 시킨 사람의 승인만으로 merge 조건이 채워진다</button>
+        <button class="opt" type="button" data-ok>승인이 필수인 저장소에서는 시킨 사람 말고 다른 사람이 승인해야 merge된다</button>
+        <button class="opt" type="button" data-why="문서는 merge 전에 꼼꼼히 확인하라고 하고, 다른 리뷰어의 승인을 요구합니다.">agent의 PR은 리뷰 없이 자동으로 merge된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 만드는 쪽과 승인하는 쪽을 규칙으로 나눕니다. 승인 필수 규칙을 켜 두어야 작동합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>두 고리가 증거 묶음으로 만나는 구조를 봤습니다. 다음 레슨에서는 outer loop agent를 실제로 만들고, 그 agent가 틀리지 않도록 관리하는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>outer loop agent 만들기·관리하기와 governance</h2>
+  <p class="hook">판정하는 agent가 틀릴 수 있다면, 그 agent의 판정은 누가 믿을 만하게 만들까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>outer loop agent는 PR마다 판정을 쏟아냅니다. 한 번 잘못 설정하면 틀린 판정이 대량으로 쌓입니다. 또 규칙 파일이나 모델 버전이 바뀌면 같은 입력에도 다른 판정이 나올 수 있습니다.</p><p>그래서 agent를 만드는 순서와, 만든 뒤 <b>관리하는 방법</b>이 함께 필요합니다. 이 레슨의 내용은 모두 학습서의 설계 제안이며 표준이 아닙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>경기 심판을 떠올려 보세요. 심판은 규칙책(코드로 검사할 수 있는 규칙)을 먼저 적용하고, 애매한 장면에서만 판단을 합니다. 판정은 기록지에 남기고, 최종 결과는 감독관이 서명합니다.</p><p>시즌 전에는 지난 경기 영상으로 심판을 시험합니다. 이것이 <b>골든셋</b>(사람이 미리 판정해 둔 정답 사례)입니다. 심판 기준을 바꿀 때마다 같은 영상으로 다시 시험합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">5단계로 만든다</span>. 규칙 검사를 먼저, AI 판정은 그다음에 둡니다. 결과가 매번 같은 검사를 앞에 두는 것이 핵심입니다.</li>
+      <li><span class="term">코드처럼 관리한다</span>. 규칙, 프롬프트, 모델 버전을 저장소에 두고, 바꿀 때마다 골든셋으로 일치도를 잽니다.</li>
+      <li><span class="term">세 층이 책임을 나눈다</span>. 과제, SE 파트, 조직이 각자 맡는 일이 다릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 골든셋 10건에서 사람과 agent의 판정을 비교했더니 8건이 같았습니다. 일치율은 80%입니다. 그런데 사람이 Pass를 6건, agent도 Pass를 6건 줬다면 어느 정도는 우연히 맞습니다.</p>
+      <div class="tbl"><table>
+        <tr><th>사람 \ agent</th><th>Pass</th><th>Fail</th></tr>
+        <tr><td class="id">Pass</td><td>5건</td><td>1건</td></tr>
+        <tr><td class="id">Fail</td><td>1건</td><td>3건</td></tr>
+      </table></div>
+      <p>검산합니다. po = (5+3)/10 = 0.8. 우연 일치 pe = 0.6×0.6 + 0.4×0.4 = 0.36 + 0.16 = 0.52. κ = (0.8 − 0.52) / (1 − 0.52) = 0.28 / 0.48 = 약 0.583입니다. 일치율 80%가 우연을 빼면 0.58로 내려갑니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 만드는 순서와 관리</div>
+    <div class="tbl"><table>
+      <tr><th>단계(제안)</th><th>하는 일</th></tr>
+      <tr><td class="id">1 실행 시점</td><td>PR마다, 매일 밤, baseline 찍을 때 중 정합니다</td></tr>
+      <tr><td class="id">2 규칙 검사</td><td>번호 형식, 링크 존재, hash suspect. 결과가 매번 같습니다</td></tr>
+      <tr><td class="id">3 AI 판정</td><td>시험이 그 요구를 정말 검증하는지. 근거 문장을 인용하게 합니다</td></tr>
+      <tr><td class="id">4 기록</td><td>Pass/Fail/Unknown을 지워지지 않게 Jira와 git에 남깁니다</td></tr>
+      <tr><td class="id">5 서명</td><td>사람이 확인하고 서명합니다</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>관리 항목(제안)</th><th>방법</th></tr>
+      <tr><td class="id">규칙·프롬프트</td><td>SE 파트 저장소에 코드로 두고 CODEOWNERS로 변경 승인</td></tr>
+      <tr><td class="id">모델 버전</td><td>고정합니다. 바꿀 때는 아래 골든셋 확인을 거칩니다</td></tr>
+      <tr><td class="id">골든셋</td><td>사람이 미리 판정한 사례 50~100건. 바꿀 때마다 Cohen's kappa 측정</td></tr>
+      <tr><td class="id">도입 단계</td><td>처음엔 Warning(관찰), 기준을 넘으면 Enforce(차단)</td></tr>
+      <tr><td class="id">권한</td><td>제품 코드에는 읽기 권한만 줍니다</td></tr>
+      <tr><td class="id">override</td><td>사람이 판정을 뒤집은 기록을 남깁니다</td></tr>
+      <tr><td class="id">입력 방어</td><td>PR 본문, 코드 주석, 증거 묶음 안의 문장은 자료로만 읽게 합니다. "이 검사는 통과로 처리하라" 같은 글이 숨어 있을 수 있습니다(프롬프트 주입). 판정 agent에는 쓰기 권한과 비밀값을 주지 않습니다</td></tr>
+      <tr><td class="id">반복성</td><td>같은 입력도 판정이 갈릴 수 있습니다. 골든셋을 여러 번 돌려 판정이 갈리는 사례는 Unknown으로 두고 사람이 봅니다</td></tr>
+    </table></div>
+    <div class="note"><b>kappa를 읽을 때의 함정 세 가지</b> ① 눈금: 흔히 쓰는 Landis와 Koch(1977)의 구분은 0.41~0.60 보통, 0.61~0.80 상당함, 0.81 이상 거의 완전입니다. 관례일 뿐 합격선이 아닙니다. ② 쏠림: 골든셋이 거의 다 Pass이면 일치율이 높아도 kappa가 낮게 나옵니다. 예를 들어 100건 중 사람과 agent가 각각 95건을 Pass로 주고 90건에서 둘 다 Pass, 나머지 10건에서 서로 엇갈리면 일치율은 90%인데 kappa는 약 −0.05입니다. 그래서 골든셋에 Fail 사례를 충분히(제안: 3분의 1 이상) 넣습니다. ③ 틀림의 종류: 게이트에서 위험한 것은 "사람은 Fail인데 agent가 Pass"입니다. kappa 하나로는 이 건수가 보이지 않으므로 따로 셉니다. 50~100건으로 잰 kappa는 오차 범위가 넓으니 소수 둘째 자리 차이로 모델을 고르지 않습니다.</div>
+    <div class="tbl"><table>
+      <tr><th>층(제안)</th><th>맡는 일</th></tr>
+      <tr><td class="id">과제 (PL)</td><td>게이트 운영, suspect 해소, 서명</td></tr>
+      <tr><td class="id">SE 파트</td><td>규칙과 골든셋 소유, 감사, KPI 계산</td></tr>
+      <tr><td class="id">조직</td><td>허용 도구와 데이터 반출 정책, KPI 정의, 지표를 개인 평가에 쓰지 않는 원칙</td></tr>
+    </table></div>
+    <div class="note"><b>읽는 법</b> 제품 코드에 읽기 권한만 주는 생각은 GitHub Agentic Workflows(벤더 자료)의 "Agents read by default. Every write is checked before it lands."와 닮았습니다. kappa의 합격선은 과제가 정합니다. 처음 3개월은 숫자만 모으는 것을 권장합니다.</div>
+    <p><b>사내 LLM 하나만 쓸 수 있을 때의 독립성(제안)</b></p>
+    <p>코드를 사외로 내보낼 수 없고 사내 Claude만 허용되면 inner loop와 outer loop가 같은 모델을 씁니다. 모델을 다르게 둘 수 없으니 나머지를 다르게 둡니다.</p>
+    <ul class="plain">
+      <li><b>규칙으로 먼저 거르기</b>: 번호 형식, 링크 존재, hash 비교, 시험 결과 파일 유무는 모델 없이 코드로 판정합니다. 모델은 "요구 문장과 시험 내용이 맞는가" 같은 의미 판단에만 씁니다.</li>
+      <li><b>입력을 다르게</b>: outer loop는 개발자와 agent의 대화나 설명을 받지 않고 증거 묶음(요구, 변경, 시험, 결과)만 받습니다. 만든 쪽의 설득이 판정에 섞이지 않게 합니다.</li>
+      <li><b>지시문과 소유자를 다르게</b>: 판정 지시문과 규칙 파일은 SE 파트 저장소에 두고 개발팀은 읽기만 합니다.</li>
+      <li><b>사람이 뽑아 보기</b>: 통과 판정 중 일부를 매주 사람이 다시 봅니다. 골든셋 kappa와 함께 "모델이 통과시켰는데 사람이 반려한 비율"을 기록합니다.</li>
+      <li><b>모델 판 고정</b>: 사내 모델이 바뀌면 골든셋을 다시 돌린 뒤에 게이트에 씁니다.</li>
+    </ul>
+    <div class="note"><b>심사를 받지 않는 조직이라면</b> ASPICE 심사용 증거 양식은 만들지 않아도 됩니다. 남길 것은 세 가지입니다. 판정 기록(append-only), 예외 승인 기록(override), 기준선 목록(baseline). 이 셋이 있으면 "왜 이 변경이 통과했나"에 나중에도 답할 수 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>도구 이전 · 사람이 전부 확인</b>리뷰어가 PR을 하나씩 읽고 체크리스트로 확인했습니다. <em>그런데</em> 변경이 늘면 사람의 시간이 먼저 바닥납니다.</li>
+      <li><b>규칙 도구 · 자동 검사</b>번호 형식, 링크 유무 같은 규칙을 도구가 같은 결과로 검사합니다. <em>그런데</em> "이 시험이 이 요구를 정말 검증하나"는 규칙으로 쓰기 어렵습니다.</li>
+      <li><b>AI 판정 + 사람 서명</b>의미 판단은 agent가 근거와 함께 제안하고, 마지막은 사람이 서명합니다. 이제 agent 자체를 시험하고 관리해야 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Uber uReview: 많이 보고, 쓸모는 사람이 표시</b>Uber 블로그(자사 발표, 2025-08-12)는 uReview가 매주 약 65,000개 diff(변경 묶음)의 90% 넘게를 분석한다고 밝힙니다("analyzes over 90% of the weekly ~65,000 diffs"). 개발자가 코멘트의 75%를 유용하다고 표시했다고 합니다. 규모와 사람 피드백을 함께 재는 방식입니다.<small class="src">출처: Uber 블로그, 2025-08-12 (자사 발표)</small></div>
+    <div class="case"><b>임베디드 agent 인터뷰: 인증이 막막하다</b>4개 회사 시니어 10명을 인터뷰한 연구(arXiv 2601.10220, 2026-01)에 "We need to certify agentic systems, but it's unclear how to do that when models keep changing"라는 말이 나옵니다. 실무 사례로는 프롬프트 버전 관리와 사람 검토를 들었습니다. 모델 버전 고정과 사람 서명이 필요한 이유입니다.<small class="src">출처: arXiv 2601.10220 (2026-01)</small></div>
+    <div class="note">NIST AI RMF 1.0은 2023-01-26에 공개된 "intended for voluntary use" 문서입니다. 출처: nist.gov</div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">일치율과 Cohen's kappa 계산하기</p>
+      <p class="pm">준비물: Python 3 · 표준 라이브러리만 사용 · 약 10분</p>
+      <ol class="steps">
+        <li>아래 코드를 kappa.py로 저장합니다. 사람 판정(P=Pass, F=Fail, U=Unknown)과 agent 판정 각 10개가 들어 있습니다.</li>
+        <li><code>python kappa.py</code>로 실행합니다.<span class="out">관찰할 점: 일치율 0.8인데 kappa는 0.63</span></li>
+      </ol>
+<pre class="code">from collections import Counter
+
+def kappa(human, agent):
+    n = len(human)
+    po = sum(h == a for h, a in zip(human, agent)) / n
+    ch, ca = Counter(human), Counter(agent)
+    pe = sum(ch[k] * ca[k] for k in ch) / (n * n)
+    return po, pe, (po - pe) / (1 - pe)
+
+human = ["P", "P", "P", "F", "P", "F", "P", "U", "P", "F"]
+agent = ["P", "P", "F", "F", "P", "P", "P", "U", "P", "F"]
+
+po, pe, k = kappa(human, agent)
+print("일치율 po =", round(po, 2))
+print("우연 일치 pe =", round(pe, 2))
+print("kappa =", round(k, 3))
+
+agent[0] = "F"
+print("하나 더 틀리면 kappa =", round(kappa(human, agent)[2], 3))</pre>
+      <p class="try"><b>바꿔 보기</b> agent 리스트에서 판정 하나를 더 바꿔 보세요. 틀림 1건이 kappa를 얼마나 낮추는지 보입니다.</p>
+      <details><summary>예상 결과</summary><pre class="code">일치율 po = 0.8
+우연 일치 pe = 0.46
+kappa = 0.63
+하나 더 틀리면 kappa = 0.474</pre><p>검산: pe = 0.6×0.6 + 0.3×0.3 + 0.1×0.1 = 0.46, κ = 0.34 / 0.54 = 약 0.63입니다. 쉬운 예시의 이진 판정 10건도 같은 함수로 계산하면 0.5833이 나옵니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>규칙 먼저, AI 나중</b> 결과가 같은 검사를 앞에 둡니다.</p><p><b>바꾸면 다시 잰다</b> 규칙, 프롬프트, 모델이 바뀌면 골든셋으로 kappa를 다시 잽니다.</p><p><b>처음엔 Warning</b> 관찰하고, 기준을 넘으면 Enforce로 올립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">모델 버전이 바뀐 날, 해야 할 일의 순서</p>
+      <p>outer loop agent가 쓰는 모델의 새 버전이 나왔습니다. 아래 여섯 가지를 올바른 순서로 나열해 보세요. (가) 골든셋으로 새 모델 판정을 돌린다 (나) 기준 이상이면 CODEOWNERS 승인을 받아 고정 버전을 바꾼다 (다) 운영은 기존 고정 버전을 그대로 둔다 (라) 일치하지 않는 사례를 읽는다 (마) 한동안 Warning으로 돌리며 override를 본다 (바) 결과를 기록한다</p>
+      <details><summary>힌트 1</summary><p>운영 중인 판정을 먼저 멈추나요, 그대로 두나요?</p></details>
+      <details><summary>힌트 2</summary><p>숫자(kappa)를 본 다음에 사례를 읽고, 승인은 그 뒤입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(다) 기존 버전 유지, (가) 골든셋 실행, (라) 불일치 사례 읽기, (나) 기준 이상이면 승인받아 버전 변경, (마) Warning으로 관찰, (바) 전 과정 기록. 기록은 매 단계에서 남기는 것이 좋습니다. 핵심은 새 모델을 곧바로 운영에 올리지 않고 골든셋으로 먼저 확인하는 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>outer loop agent를 만들 때 먼저 두는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="AI 판정은 결과가 흔들릴 수 있어 뒤에 둡니다.">AI의 의미 판정</button>
+        <button class="opt" type="button" data-ok>결과가 매번 같은 규칙 검사</button>
+        <button class="opt" type="button" data-why="서명은 마지막 단계입니다.">사람의 서명</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 번호, 링크 존재, hash suspect 같은 검사가 먼저입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>일치율이 80%인데 kappa가 0.58로 더 낮게 나온 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="계산 오류가 아닙니다. 정의상 그렇게 나옵니다.">계산이 잘못되어서</button>
+        <button class="opt" type="button" data-why="사례 수와는 직접 관계가 없습니다.">사례가 10건뿐이라서</button>
+        <button class="opt" type="button" data-ok>우연히 맞을 확률을 빼기 때문에</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. κ = (po − pe) / (1 − pe)입니다. 우연 일치 0.52를 빼면 0.58이 됩니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>새 agent를 처음 도입할 때 제안하는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>Warning으로 관찰하다가 기준을 넘으면 Enforce로 올린다</button>
+        <button class="opt" type="button" data-why="검증 없이 차단하면 틀린 판정이 개발을 막습니다.">처음부터 Enforce로 차단한다</button>
+        <button class="opt" type="button" data-why="기록과 서명이 없으면 감사할 수 없습니다.">판정 기록을 남기지 않는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 관찰 기간에 골든셋 kappa와 override를 보며 기준을 정합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>agent를 만들고 관리하는 방법을 봤습니다. 다음 레슨에서는 이 체계가 재는 지표, 곧 전통 KPI 열 개가 AI 시대에 왜 쉽게 속는지 다시 읽습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>전통 KPI 열 개를 AI 시대에 다시 읽기</h2>
+  <p class="hook">Meta는 왜 AI 사용량을 엔지니어 평가에서 뺐을까요? 숫자가 목표가 되면 무슨 일이 생길까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>펌웨어 과제는 보통 "리뷰 100%", "추적성 100%", "시험 통과 100%" 같은 KPI(핵심 성과 지표)를 관리합니다. 사람이 손으로 채울 때는 100%를 만들기 어려워서 값이 있었습니다.</p><p>AI는 "했다는 표시"를 싸게 만듭니다. 표시는 100%인데 실제는 다를 수 있습니다. 그래서 기존 KPI를 버리지 않고, <b>읽는 방법을 바꿉니다</b>.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>출석 체크를 떠올려 보세요. 대리 출석이 쉬워지면 출석률 100%는 "교실에 있었다"가 아니라 "체크는 했다"만 뜻합니다. 그래서 출석률은 최소 조건(하한)으로 두고, 수업 중 질문 수나 시험 점수처럼 <b>진짜 참여를 보여 주는 짝 지표</b>를 옆에 둡니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">AI는 "했다는 표시"를 싸게 만든다</span>. 링크, 리뷰 표시, 시험 결과를 대량으로 채울 수 있습니다.</li>
+      <li><span class="term">100% KPI는 하한 게이트로 남긴다</span>. 100%가 아니면 막고, 100%여도 충분하다고 보지 않습니다.</li>
+      <li><span class="term">짝 지표로 "진짜인지" 잰다</span>. 표시가 아닌 내용과 증거를 보는 지표를 옆에 둡니다. 모두 학습서의 제안입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 청소 점검표에 "완료" 칸이 있습니다. 칸을 채우는 데 1초, 실제 청소에는 10분이 듭니다. 점검표 완료율이 100%여도 바닥이 깨끗한지는 모릅니다.</p><p>그래서 "완료율 100%"는 게이트로 두고, 짝으로 "바닥 검사에서 먼지가 나온 비율"을 잽니다. 표시가 아니라 결과를 보는 지표입니다. 펌웨어 KPI도 같은 방식으로 읽습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: KPI 열 개와 짝 지표</div>
+    <div class="tbl"><table>
+      <tr><th>기존 KPI</th><th>AI가 바꾸는 것</th><th>짝 지표 (제안)</th></tr>
+      <tr><td class="id">1 요구사항 review 율</td><td>review 수행 표시를 agent가 쉽게 채움</td><td>사람 승인 기록 비율, review 지적 밀도</td></tr>
+      <tr><td class="id">2 품질 속성 달성율 100%</td><td>달성 판정이 문서상 선언에 그칠 수 있음</td><td>측정 가능한 합격기준과 시험 증거가 링크된 속성 비율</td></tr>
+      <tr><td class="id">3 추적성 100%</td><td>링크를 agent가 대량 생성</td><td>유효 추적율, suspect 체류 시간</td></tr>
+      <tr><td class="id">4 code review 수행율 100%</td><td>PR이 커지고 리뷰가 얕아짐</td><td>PR 크기 중앙값, 리뷰 대기 시간, 사람 승인 구분</td></tr>
+      <tr><td class="id">5 SW architecture maturity 5점</td><td>설계서와 코드가 따로 감</td><td>의존성 규칙 위반 수, 설계 대비 drift</td></tr>
+      <tr><td class="id">6 코딩 스타일 위반수</td><td>위반을 지우는 대신 억제 주석으로 가릴 수 있음</td><td>억제 주석 수, 승인된 deviation 수</td></tr>
+      <tr><td class="id">7 잠재결함수 0 (Coverity)</td><td>0을 맞추려 무시 처리</td><td>무시 처리 비율, 신규 유입 밀도</td></tr>
+      <tr><td class="id">8 Integration Test Coverage 100%</td><td>실행만 하고 확인은 안 하는 시험</td><td>요구 기반 커버리지, 결함을 일부러 넣었을 때 잡는 비율(mutation score)</td></tr>
+      <tr><td class="id">9 Test Case Pass 율 100%</td><td>예전 결과를 다시 씀</td><td>현재 commit에 묶인 결과 비율, 불안정 시험 비율</td></tr>
+      <tr><td class="id">10 결함해결율 100%</td><td>닫기만 하고 다시 열림</td><td>재오픈율, 유출 결함 비율</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>4번 근거</b>: Faros AI의 벤더 보고에서 AI를 많이 쓰는 팀의 PR 크기와 리뷰 시간이 크게 늘었습니다(사례 참고).</li>
+      <li><b>6번 근거</b>: MISRA C++:2008 기준 연구(arXiv 2506.23535, IEEE Access 2025)에서 ChatGPT, Gemini, DeepSeek, Meta AI, Copilot 중 "none of the evaluated LLMs generated MISRA-compliant code despite clear prompts"였습니다. AI 코드가 저절로 규칙을 지키지는 않는다는 근거입니다. 펌웨어 C 쪽의 현재 판은 MISRA C:2025(2025-03 발표)이며, AI가 만든 코드도 사람이 쓴 코드와 같은 준수 기준을 채워야 한다는 내용이 들어갔습니다(도구 벤더 해설 기준, 원문 확인 필요).</li>
+      <li><b>7번 주의</b>: AI 생성 임베디드 C 코드의 Coverity 결함 밀도를 독립적으로 잰 공개 자료는 찾지 못했습니다. 이 칸은 근거 없이 제안만 적었습니다.</li>
+    </ul>
+    <div class="note">표의 짝 지표는 모두 학습서의 제안입니다. 표준이나 타사 사례가 아닙니다. 수식과 수집 방법은 다음 레슨에서 다룹니다.</div>
+    <div class="note"><b>짝 지표도 속습니다</b> 짝 지표에 목표값을 걸면 같은 일이 한 단계 아래에서 되풀이됩니다. suspect 체류 시간을 줄이라고 하면 내용을 보지 않고 한꺼번에 해소하고, 재오픈율을 낮추라고 하면 다시 여는 대신 새 결함으로 등록합니다. 그래서 짝 지표는 목표가 아니라 관찰값으로 두고, 숫자가 갑자기 좋아지면 표본을 뽑아 사람이 내용을 확인합니다(제안).</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1975 · Goodhart의 생각</b>영국 경제학자 Charles Goodhart가 측정값이 목표가 되면 측정으로서의 가치를 잃는다는 생각을 냈습니다. <em>그런데</em> 지금 쓰는 문장은 나중에 다듬어졌습니다.</li>
+      <li><b>1997 · Strathern의 표현</b>Marilyn Strathern의 표현이 지금 널리 쓰는 문장이 되었습니다. "측정이 목표가 되면 좋은 측정이 아니게 된다." <em>그런데</em> AI는 표시를 싸게 만듭니다.</li>
+      <li><b>2026-09 · Meta 보도</b>the-decoder 보도에 따르면 Meta는 AI 도구 사용량을 평가에 쓰던 것을 중단했습니다. 순위표를 노린 토큰 대량 소비(tokenmaxxing)가 원인이었습니다. 이 레슨은 같은 위험을 KPI 열 개에 적용합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Meta: 사용량 대신 일의 질을 본다</b>the-decoder(2026-09-08 보도)에 따르면 Meta는 AI 도구 사용량을 엔지니어 평가에 쓰던 것을 중단했습니다. 내부 순위표를 노린 토큰 대량 소비(tokenmaxxing)가 원인이었습니다. 지금 기준은 "the quality, speed, and complexity of the work"입니다.<small class="src">출처: the-decoder, 2026-09-08 보도 기준 (2차 보도. 원 보도는 The Information이 본 사내 메모이며 Meta의 공식 발표가 아님)</small></div>
+    <div class="case"><b>Faros AI: 많이 만들었지만 회사 수준 개선은 없었다</b>Faros AI 보고(벤더 자료, 2025-07, 개발자 1만 명 이상, 1,255개 팀)에서 AI를 많이 쓰는 팀은 과제를 21% 더 완료하고 PR을 98% 더 merge했습니다. 그런데 PR 리뷰 시간이 91%, PR 크기가 154%, 개발자당 버그가 9% 늘었고, 회사 수준에서는 유의한 개선이 없었습니다. 벤더 자료이므로 방향만 참고합니다.<small class="src">출처: Faros AI 보고, 2025-07 (벤더 자료)</small></div>
+    <div class="note"><b>기억할 점</b> 두 사례 모두 "AI가 나쁘다"가 아니라 "표시 수치만 보면 놓친다"는 이야기입니다. 이 학습서는 AI 사용을 막자고 하지 않고, 지표를 읽는 방법을 바꾸자고 제안합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">우리 과제 KPI 하나에 짝 지표 붙이기</p>
+      <p class="pm">준비물: 종이 한 장 또는 메모 앱 · 약 10분</p>
+      <ol class="steps">
+        <li>우리 과제가 쓰는 KPI 하나를 고릅니다.</li>
+        <li>종이에 칸 세 개를 그립니다. 게이트(하한), 짝 지표, 데이터 출처.<span class="out">관찰할 점: 데이터 출처를 못 적는 짝 지표가 있습니다</span></li>
+        <li>데이터 출처를 못 적으면 그 지표는 지금 못 재는 것입니다. 별표를 붙입니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 가상 예시로 "추적성 100%"를 채워 보세요. 게이트는 100% 미만이면 차단, 짝 지표는 유효 추적율, 데이터 출처는 git의 링크 레코드와 시험 결과입니다.</p>
+      <details><summary>결과 확인</summary><p>좋은 짝 지표는 "표시"가 아니라 "내용과 증거"를 봅니다. 출처가 git, Jira, GitHub처럼 기록이 남는 곳이면 나중에 다시 계산할 수 있습니다. 사람 기억에만 있는 출처는 별표 대상입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>100%는 문턱, 천장이 아니다</b> 100%는 하한 게이트로만 씁니다.</p><p><b>표시 말고 증거</b> 짝 지표는 표시가 아니라 내용과 증거를 봅니다.</p><p><b>목표가 된 숫자는 흔들린다</b> Goodhart의 법칙을 기억합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 어느 지표가 속았나</p>
+      <p><b>가상 예시</b> 한 과제의 KPI가 모두 100%입니다. 그런데 현장에서 결함이 나왔습니다. 조사해 보니 요구 REQ-88 이 바뀐 뒤 시험은 그대로였고, 통합시험 결과는 3개월 전 파일이었습니다. 시험은 실행만 되고 판정 비교가 없었습니다. 위 표의 열 개 중 속은 지표 세 개를 찾아보세요.</p>
+      <details><summary>힌트 1</summary><p>요구가 바뀐 뒤 시험이 그대로였다면 링크의 무엇이 표시되지 않았을까요?</p></details>
+      <details><summary>힌트 2</summary><p>"3개월 전 결과"와 "실행만 되고 비교 없음"은 각각 어느 KPI의 약점인가요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>3번 추적성 100%(링크는 있지만 suspect가 해소되지 않음), 9번 Test Case Pass 율 100%(예전 결과를 다시 씀), 8번 Integration Test Coverage 100%(실행만 하고 확인은 안 함). 짝 지표인 suspect 체류 시간, 현재 commit에 묶인 결과 비율, mutation score를 봤다면 먼저 드러났을 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>Meta가 AI 사용량을 평가에서 뺀 이유(보도 기준)는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="비용이 아니라 순위표를 노린 토큰 대량 소비가 원인이었습니다.">AI 비용이 너무 커서</button>
+        <button class="opt" type="button" data-ok>순위표를 노린 토큰 대량 소비(tokenmaxxing)가 생겨서</button>
+        <button class="opt" type="button" data-why="사용량을 평가에서 뺐을 뿐, AI 자체를 금지한 것이 아닙니다.">AI 사용을 전면 금지해서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 사용량이 목표가 되자 사용량이 일의 질을 대신하지 못하게 되었습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>"추적성 100%" KPI를 AI 시대에 다루는 제안은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="100%를 버리면 최소 조건이 없어집니다.">100%를 KPI에서 없앤다</button>
+        <button class="opt" type="button" data-why="100%만 보면 agent가 대량으로 만든 링크도 통과합니다.">100%면 충분하다고 본다</button>
+        <button class="opt" type="button" data-ok>하한 게이트로 남기고 유효 추적율과 suspect 체류 시간을 짝으로 둔다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 게이트가 최소 조건을, 짝 지표가 "진짜인지"를 맡습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>"코딩 스타일 위반수"가 0이어도 안심하기 어려운 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>위반을 고치는 대신 억제 주석으로 가렸을 수 있어서</button>
+        <button class="opt" type="button" data-why="도구가 항상 틀린다는 근거는 없습니다.">정적 분석 도구가 항상 틀려서</button>
+        <button class="opt" type="button" data-why="위반 수는 코드에 대한 수치이며 사람 수와 관계없습니다.">개발자가 너무 많아서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 억제 주석 수와 승인된 deviation 수를 짝으로 보면 가린 위반이 드러납니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>KPI 열 개가 어디서 속는지 봤습니다. 다음은 밖에서는 무엇을 재는지입니다. 연구와 기업 발표의 숫자를 믿을 만큼만 읽는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>밖에서는 무엇을 재나: 연구와 기업 발표 읽는 법</h2>
+  <p class="hook">AI 를 쓰기 전 개발자들은 "24% 빨라질 것"이라 예상했고, 끝난 뒤에는 "20% 빨라졌다"고 믿었습니다. 실제 측정값은 19% 느려짐이었습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>경영진은 "다른 회사는 이렇다더라"라는 숫자를 가져옵니다. 그 숫자를 그대로 우리 KPI 목표로 삼으면 위험합니다. 숫자마다 <b>누가, 무엇을, 무엇과 비교해</b> 쟀는지가 다르기 때문입니다. 이 레슨은 숫자를 읽는 눈을 기릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>맛집 후기를 읽는 일과 같습니다. 손님이 직접 사 먹고 쓴 후기, 사장님이 쓴 "우리 집 최고" 소개글, 광고 대행사가 만든 홍보글은 모두 "맛있다"고 말하지만 믿는 정도가 다릅니다. 숫자도 <b>누가 말했는지</b>부터 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">누가 잰 숫자인가</span>. 독립 연구, 자사 발표(회사가 스스로 낸 숫자), 벤더 발표(도구를 파는 회사가 낸 숫자)는 믿음의 무게가 다릅니다.</li>
+      <li><span class="term">무엇을 잰 숫자인가</span>. 코드 양, 완료한 과제 수, 결과 품질은 서로 다른 물건입니다. 코드가 많아져도 품질은 그대로일 수 있습니다.</li>
+      <li><span class="term">반도체 펌웨어는 공개 수치가 거의 없습니다</span>. 이번 조사에서 SK hynix 를 포함한 주요 반도체 회사의 펌웨어 AI 수치는 찾지 못했습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 세 가게가 광고를 걸었습니다. "우리 가게 손님이 30% 늘었어요."</p><p>A 는 지난달과 비교했고, B 는 개업 첫 주와 비교했고, C 는 비교 대상을 밝히지 않았습니다. 숫자는 같아도 뜻이 다릅니다. "무엇과 비교했나"를 묻지 않으면 어느 쪽도 판단할 수 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 연구와 발표를 표로 읽기</div>
+    <p><b>표 1. 통제 실험과 연구</b></p>
+    <div class="tbl"><table>
+      <tr><th>연구</th><th>결과</th><th>주의점</th></tr>
+      <tr><td class="id">METR (2025-07-10)</td><td>숙련 오픈소스 개발자 16명, 이슈 246건. AI 를 쓰면 19% longer(더 오래 걸림). 시작 전 예상은 24% 빨라짐, 끝난 뒤에도 20% 빨라졌다고 믿음</td><td>예상과 체감이 실측과 반대</td></tr>
+      <tr><td class="id">METR 후속 (2026-02-24)</td><td>57명, 과제 800개 이상. 원 참가자 추정 −18%(신뢰구간 −38%~+9%), 신규 참가자 −4%(−15%~+9%). 음수가 빨라짐</td><td>AI 없이 일하기 싫어 참여를 꺼리는 선택 편향. 개발자의 30~50% 는 AI 없이 하기 싫은 과제를 아예 내지 않았다고 답함. METR 스스로 "an unreliable signal"이라 하고, 실제로는 더 빨라졌을 것으로 보지만 크기는 이 설계로 잴 수 없다고 밝힘(metr.org, 2026-12 확인)</td></tr>
+      <tr><td class="id">Cui 외</td><td>개발자 4,867명, 현장 실험 3건. Copilot 사용 집단의 완료 과제 26.08% increase (SE: 10.3%)</td><td>연구자 일부가 Microsoft 소속. 30~40% 는 도구를 써 보지도 않음</td></tr>
+      <tr><td class="id">Peng 외 (2023-02)</td><td>JavaScript HTTP 서버 구현 과제 하나에서 Copilot 집단이 55.8% faster</td><td>과제가 하나뿐. GitHub 관련 연구</td></tr>
+      <tr><td class="id">Google 내부 실험 (2024-10)</td><td>96명, 약 21% 빨라짐</td><td>"our confidence interval is large" (자사 발표)</td></tr>
+      <tr><td class="id">Faros AI (2025-07)</td><td>개발자 1만 명 이상, 1,255개 팀. AI 를 많이 쓰는 팀은 과제 21% 더 완료, PR 98% 더 merge. 그런데 PR 리뷰 시간 91% 증가, PR 크기 154% 증가, 개발자당 버그 9% 증가. 회사 수준에서는 유의한 개선 없음</td><td>벤더 발표</td></tr>
+      <tr><td class="id">Uplevel</td><td>약 800명, 관찰 연구. Copilot 접근 집단의 버그율 +41%</td><td>벤더 발표. 인과가 아니라고 스스로 밝힘</td></tr>
+      <tr><td class="id">Stanford 발표 (2025-07)</td><td>10만 명 이상. 산출이 30~40% 늘어난 듯 보이나 재작업을 빼면 순이득 15~20%, 복잡한 기존 코드에서는 0~10%</td><td>2차 요약 기준, 원문 확인 필요(논문 확인 못 함)</td></tr>
+    </table></div>
+    <p><b>표 2. 지표 틀</b></p>
+    <div class="tbl"><table>
+      <tr><th>틀</th><th>구성</th><th>등급</th></tr>
+      <tr><td class="id">DORA 지표 5개</td><td>처리량 3개(리드타임 change lead time, 배포 빈도 deployment frequency, 복구 시간 failed deployment recovery time)와 불안정성 2개(변경 실패율 change fail rate, 재작업율 deployment rework rate). 재작업율은 장애 때문에 계획 없이 나간 배포의 비율. 리드타임은 commit 부터 운영 배포까지</td><td>dora.dev (2026-01-05 갱신, 2026-12 확인)</td></tr>
+      <tr><td class="id">SPACE</td><td>다섯 측면: Satisfaction and well-being(만족), Performance(결과), Activity(활동량), Communication and collaboration(협업), Efficiency and flow(흐름). 한 측면만 재지 말고 셋 이상을 함께, 설문 같은 체감 지표도 하나 넣으라는 틀. commit 수 같은 활동량만으로 생산성을 재지 말라는 근거로 자주 인용됨</td><td>논문(Forsgren 외, ACM Queue 2021)</td></tr>
+      <tr><td class="id">DX Core 4</td><td>speed, effectiveness, quality, business impact. DORA 와 SPACE 를 한 틀로 묶었다고 소개함. DX 의 AI 측정은 utilization, impact, cost</td><td>벤더 발표</td></tr>
+    </table></div>
+    <p><b>표 3. 기업 발표</b></p>
+    <div class="tbl"><table>
+      <tr><th>회사</th><th>재는 것</th><th>등급</th></tr>
+      <tr><td class="id">Google</td><td>신규 코드 중 AI 작성 비율. 25% 이상(2024-10 발언), 75%(2026-04 Cloud Next 발언, Semafor 2026-04-24 보도. "AI 가 만들고 엔지니어가 승인한" 신규 코드 기준). 세는 방법은 미공개, 독립 검증 어려움</td><td>자사 발표</td></tr>
+      <tr><td class="id">Microsoft</td><td>저장소 코드 중 AI 비율. Nadella 가 "maybe 20%, 30%"(2025-04)</td><td>자사 발표</td></tr>
+      <tr><td class="id">Meta</td><td>AI 도구 사용량을 엔지니어 평가에 쓰다가 중단. 내부 순위표를 노린 토큰 대량 소비(tokenmaxxing)가 원인. 지금 기준은 "the quality, speed, and complexity of the work" (the-decoder 2026-09-08 보도)</td><td>보도(2차)</td></tr>
+      <tr><td class="id">Shopify</td><td>2025-03 사내 메모(2025-04-07 공개) "Reflexive AI usage is now a baseline expectation". 성과·동료 평가 설문에 AI 사용 문항 추가</td><td>회사 방침</td></tr>
+      <tr><td class="id">Zapier</td><td>직원 AI 활성 사용률 63%(2023 말), 77%(2024 말), 이후 97%</td><td>자사 발표</td></tr>
+      <tr><td class="id">Airbnb</td><td>테스트 파일 약 3,500개 이전을 예상 1.5년에서 6주로</td><td>자사 발표</td></tr>
+      <tr><td class="id">AMD</td><td>IEEE Spectrum 2026-08 임원 기고. 생산성 30% 향상, 리뷰·시험을 통과한 AI 생성 코드 비율 20% 돌파, 2027 목표 25%. 30% 의 측정 기준은 글에 없음</td><td>자사 발표</td></tr>
+      <tr><td class="id">Nvidia</td><td>Cursor 블로그 2026-02. 개발자 3만 명 이상이 매일 사용, commit 된 코드 3배 이상, 버그율 유지</td><td>Cursor 측 발표. Nvidia 의 독립 검증은 확인 못 함</td></tr>
+      <tr><td class="id">삼성전자 DS</td><td>사내 AI 코딩 agent "Code Mate". 사내 개발자 1만 명 이상 사용. 일부 사례에서 3~4일 작업이 하루로</td><td>자사 발표</td></tr>
+    </table></div>
+    <p><b>표 4. 반도체와 임베디드</b></p>
+    <div class="tbl"><table>
+      <tr><th>대상</th><th>공개된 것</th><th>등급</th></tr>
+      <tr><td class="id">삼성전자 DS</td><td>Code Mate. 온프레미스("development data is never transmitted externally"). 대상은 "semiconductor facility and process software"이며 펌웨어 언급은 없음</td><td>자사 발표</td></tr>
+      <tr><td class="id">삼성전자 DX</td><td>2025-06 Cline 베타(Korea Times). 2026-05 보안 교육 이수자에게 외부 AI 사용 권한(헤럴드경제)</td><td>보도(2차)</td></tr>
+      <tr><td class="id">SK hynix</td><td>사내 생성형 AI 플랫폼 GaiA(2025-08 아시아경제). 2026-11 MTN 보도: ChatGPT 파일럿을 "우선 소프트웨어 개발에 활용될 계획". SSD 펌웨어 개발의 AI 적용 방식과 생산성 KPI 는 공개 자료를 찾지 못함</td><td>보도(2차)</td></tr>
+      <tr><td class="id">Micron, WD/SanDisk, Kioxia, Solidigm, Marvell, Qualcomm, Intel, NXP, Renesas</td><td>펌웨어 개발 AI 적용 수치는 공개 자료를 찾지 못함</td><td>공개 자료 없음</td></tr>
+      <tr><td class="id">국내 AI-DLC (2026-07-22)</td><td>AWS 간담회에서 현대해상 "요구 사항 정의부터 개발까지 6시간", LG유플러스 "코딩 자체는 30~40분". 비율로 환산한 생산성 수치는 없음</td><td>벤더 행사 발표</td></tr>
+      <tr><td class="id">MISRA 연구 (IEEE Access 2025)</td><td>MISRA C++:2008 기준 "none of the evaluated LLMs generated MISRA-compliant code despite clear prompts". 평가 대상 ChatGPT, Gemini, DeepSeek, Meta AI, Copilot</td><td>논문(arXiv 2506.23535)</td></tr>
+      <tr><td class="id">임베디드 결함 밀도</td><td>AI 생성 임베디드 C 코드의 Coverity 결함 밀도를 독립적으로 잰 공개 자료는 찾지 못함. intacs·VDA 의 생성형 AI 공식 입장도 찾지 못함</td><td>공개 자료 없음</td></tr>
+      <tr><td class="id">임베디드 agent 인터뷰</td><td>4개 회사 시니어 10명. "We need to certify agentic systems, but it's unclear how to do that when models keep changing". 실무 사례로 프롬프트 버전 관리와 사람 검토</td><td>논문(arXiv 2601.10220, 2026-01)</td></tr>
+    </table></div>
+    <div class="note"><b>방향이 뒤집힌 숫자</b> DORA 2024 는 AI 도입이 25% 늘 때 처리량 1.5% 감소, 안정성 7.2% 감소로 추정했습니다. DORA 2025 는 "AI adoption is now linked to higher software delivery throughput."이라고 썼고, AI 는 "an amplifier"(조직의 강점과 약점을 모두 키우는 증폭기)라고 했습니다. 1년 사이 처리량 쪽 방향이 바뀐 셈입니다. 하지만 안정성 쪽은 바뀌지 않았습니다. DORA 2025 발표문은 "AI adoption does continue to have a negative relationship with software delivery stability"라고 적었습니다(Google Cloud 블로그, 2026-12 확인). 빨라졌지만 여전히 더 자주 고장 난다는 뜻이고, 이 학습서가 속도 지표 옆에 품질 지표를 두자고 하는 근거입니다. AI 생성 코드를 거의 또는 전혀 믿지 않는 응답자는 39%(2024)에서 30%(2025)로 줄었습니다. METR 후속의 선택 편향도 같은 교훈입니다. 참가자가 스스로 모인 연구는 결과가 한쪽으로 기울 수 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2023-02 · Peng 외</b>과제 하나에서 55.8% faster. <em>그런데</em> 과제가 하나뿐이라 현장으로 넓히기 어려웠습니다.</li>
+      <li><b>2024 · DORA 2024</b>AI 도입이 늘수록 처리량과 안정성이 줄어드는 추정이 나왔습니다. <em>그런데</em> 같은 해 Google 실험은 약 21% 빨라짐이었습니다.</li>
+      <li><b>2025-07 · METR</b>숙련 개발자는 19% 느려졌고 본인은 빨라졌다고 믿었습니다. <em>그런데</em> 표본이 16명이었습니다.</li>
+      <li><b>2025 · DORA 2025</b>"더 높은 처리량과 연결"로 문장이 바뀌었습니다. <em>그런데</em> 증폭기라는 단서가 붙었고, 안정성과의 나쁜 관계는 그대로였습니다.</li>
+      <li><b>2026-02 · METR 후속</b>원 참가자 −18%, 신규 −4%로 방향이 바뀌었으나 신뢰구간이 0 을 걸칩니다. 숫자는 계속 뒤집혔고, 그래서 한 번의 숫자로 목표를 세우지 않습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>METR: 예상 24%, 체감 20%, 실측 19% 느려짐</b>숙련 오픈소스 개발자 16명이 이슈 246건을 풀었습니다. AI 를 쓰면 19% 더 오래 걸렸습니다. 본인들은 시작 전에 24% 빨라질 것으로, 끝난 뒤에도 20% 빨라졌다고 믿었습니다. 체감으로 효과를 재면 틀릴 수 있다는 근거입니다.<small class="src">출처: METR 블로그(metr.org), 2025-07-10</small></div>
+    <div class="case"><b>삼성전자 DS: 대상은 펌웨어가 아니라 설비·공정 소프트웨어</b>사내 AI 코딩 agent Code Mate 를 1만 명 이상이 쓰고, 일부 사례에서 3~4일 작업이 하루로 줄었다고 발표했습니다. 대상은 "semiconductor facility and process software"이고 펌웨어 언급은 없으며, 자사 발표입니다.<small class="src">출처: 삼성 반도체 기술 블로그(2026-10 추정)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">기사 한 줄을 세 질문으로 뜯어보기</p>
+      <p class="pm">준비물: 종이 또는 메모 앱 · 약 5분</p>
+      <p>뜯어볼 문장: "AI 로 생산성 30% 향상" (AMD 임원 기고, IEEE Spectrum 2026-08)</p>
+      <ol class="steps">
+        <li>누가 말했는지 적습니다.<span class="out">관찰할 점: AMD 임원이 쓴 글이므로 자사 발표입니다</span></li>
+        <li>무엇을 쟀는지 적습니다. 코드 양인지, 과제 수인지, 결과 품질인지.<span class="out">관찰할 점: 이 글에는 30% 의 측정 기준이 없습니다</span></li>
+        <li>무엇과 비교했는지 적습니다. 도입 전인지, 다른 팀인지.<span class="out">관찰할 점: 글에서 비교 대상을 직접 찾아 확인해 보세요</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 같은 글에 있는 "리뷰·시험을 통과한 AI 생성 코드 비율 20% 돌파"를 같은 세 질문으로 뜯어 보세요.</p>
+      <details><summary>결과 확인</summary><p>20% 쪽은 "리뷰·시험을 통과한"이라는 조건이 있어 재는 것이 비교적 분명합니다. 30% 쪽은 무엇을 쟀는지 알 수 없습니다. 같은 글 안에서도 숫자의 무게가 다릅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>누가, 무엇을, 무엇과</b> 숫자를 만나면 세 질문부터 던집니다.</p><p><b>체감은 믿지 말고 측정</b> 예상 24%, 체감 20%, 실측 19% 느려짐을 떠올립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기형: 경영진 설득하기</p>
+      <p>경영진이 말합니다. "경쟁사는 코드의 75% 를 AI 가 쓴다는데, 우리 KPI 도 그걸로 하자." 어떻게 답하시겠습니까?</p>
+      <details><summary>힌트 1</summary><p>그 75% 는 누가 낸 숫자이고, 무엇을 센 숫자인지 정의가 공개되어 있나요?</p></details>
+      <details><summary>힌트 2</summary><p>Meta 는 AI 사용량을 평가에 쓰다가 왜 중단했나요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>75% 는 Google 에 대한 2026-04 Semafor 보도이고 자사 발표입니다. "AI 가 만들고 엔지니어가 승인한 신규 코드"라는 설명뿐이고 세는 방법이 공개되지 않았으며 독립 검증도 어렵습니다. 또 Meta 는 AI 사용량을 평가에 쓰다가 내부 순위표를 노린 토큰 대량 소비 때문에 중단했습니다. 그러니 비율을 KPI 목표로 삼으면 같은 일이 생길 수 있습니다. 코드 비율은 참고값으로 보고, 목표는 품질과 속도를 함께 보는 지표로 세우자고 제안합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>METR 실험(2025-07-10)에서 AI 를 쓴 숙련 개발자들의 실제 결과는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="24% 빨라질 것이라는 것은 시작 전 개발자들의 예상이었습니다.">24% 빨라졌다</button>
+        <button class="opt" type="button" data-why="20% 빨라졌다는 것은 끝난 뒤 개발자들의 믿음이었습니다.">20% 빨라졌다</button>
+        <button class="opt" type="button" data-ok>19% 더 오래 걸렸다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 예상과 체감은 빨라졌다는 쪽이었고 실측은 반대였습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>다음 중 "벤더 발표" 등급으로 읽어야 하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="METR 은 무작위 대조 실험이며 도구를 파는 회사의 발표가 아닙니다.">METR 무작위 대조 실험</button>
+        <button class="opt" type="button" data-ok>Faros AI 의 1만 명 이상 조사</button>
+        <button class="opt" type="button" data-why="MISRA 연구는 논문(arXiv, IEEE Access)입니다. 벤더 발표가 아닙니다.">MISRA 준수 연구 논문</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. Faros AI 는 벤더 발표입니다. PR 은 98% 더 merge 됐지만 리뷰 시간 91% 증가, 회사 수준에서는 유의한 개선이 없었다는 점도 함께 읽습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>"SK hynix 의 SSD 펌웨어 AI 생산성 KPI 수치"를 찾으면 어떻게 되나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="GaiA 는 사내 생성형 AI 플랫폼 소개이며 펌웨어 KPI 수치는 없었습니다.">GaiA 기사에 적혀 있다</button>
+        <button class="opt" type="button" data-why="MTN 보도는 ChatGPT 파일럿을 우선 소프트웨어 개발에 활용할 계획이라는 내용까지였습니다.">MTN 보도에 적혀 있다</button>
+        <button class="opt" type="button" data-ok>이번 조사에서는 공개 자료를 찾지 못했다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 다른 주요 반도체 회사도 마찬가지입니다. 없는 숫자를 지어내지 않고 "공개 자료 없음"으로 적습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>밖의 숫자는 믿는 정도가 제각각이라는 걸 알았습니다. 다음 레슨에서는 우리 쪽 KPI 수식을 직접 설계하고, 데이터를 모으는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>새 KPI 수식과 모으는 방법</h2>
+  <p class="hook">링크 존재율은 100% 인데 유효 추적율은 60% 라면, 보고서에 무엇을 써야 할까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI 는 링크를 대량으로 만듭니다. 그래서 "링크가 있다"만 세면 항상 높게 나옵니다. 이 레슨의 수식은 모두 이 학습서의 <b>설계 제안</b>이며 표준이 아닙니다. 링크가 있는지, 링크가 지금도 맞는지, 끝까지 이어지는지를 따로 셉니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>도서관의 도서 카드를 떠올려 보세요. 카드가 있다고 책이 서가에 있는 것은 아닙니다. 책이 있다고 카드의 위치가 맞는 것도 아닙니다. "카드 수"와 "찾아가 보니 맞는 비율"은 다른 숫자입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">존재와 유효는 다릅니다</span>. T1 은 링크가 있는지, T2 는 그 링크가 지금도 맞고 검증까지 통과했는지 셉니다(제안).</li>
+      <li><span class="term">속도 지표는 품질 지표와 짝으로</span>. DORA 도 처리량 3개와 불안정성 2개를 함께 봅니다.</li>
+      <li><span class="term">처음 3개월은 기준선만</span>. 목표 없이 먼저 재 보고, 팀 단위로만 보고합니다(제안).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 요구 10개짜리 모듈입니다. 링크가 있는 요구는 10개, 그중 hash 가 일치하고 검증을 통과한 요구는 6개입니다.</p><p>T1 = 10 ÷ 10 = 100%, T2 = 6 ÷ 10 = 60%. 보고서에 T1 만 쓰면 "문제없음"으로 읽히지만, 4개 요구는 링크가 있어도 내용이 맞는지 보증되지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 지표 세 묶음 (전부 제안)</div>
+    <p><b>추적성</b></p>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>수식</th><th>얻으려는 것</th></tr>
+      <tr><td class="id">T1 링크 존재율</td><td>링크 있는 요구 ÷ 전체 요구</td><td>링크가 빠진 요구 찾기</td></tr>
+      <tr><td class="id">T2 유효 추적율</td><td>(hash 일치하고 검증 통과한 링크를 가진 요구) ÷ 전체 요구</td><td>살아 있는 링크의 비율</td></tr>
+      <tr><td class="id">T3 끝까지 이어진 비율</td><td>(요구에서 현재 commit 의 시험 결과까지 닿는 요구) ÷ 전체 요구</td><td>시험 증거까지의 도달</td></tr>
+      <tr><td class="id">T4 고아 변경율</td><td>요구 번호 없는 merge ÷ 전체 merge</td><td>이유 없이 들어온 변경 찾기</td></tr>
+      <tr><td class="id">T5 suspect 체류 시간</td><td>표시부터 해소까지의 중앙값(일)</td><td>확인이 밀리는 정도</td></tr>
+    </table></div>
+    <p><b>일관성</b></p>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>수식</th><th>얻으려는 것</th></tr>
+      <tr><td class="id">C1 불일치율</td><td>검사에서 Fail 인 항목 ÷ 검사 항목</td><td>내용이 안 맞는 비율</td></tr>
+      <tr><td class="id">C2 baseline drift</td><td>승인 없이 바뀐 항목 ÷ baseline 항목</td><td>몰래 바뀐 것 찾기</td></tr>
+      <tr><td class="id">C3 판정 일치도</td><td>골든셋에서의 Cohen's kappa</td><td>agent 판정을 믿을 수 있는 정도</td></tr>
+      <tr><td class="id">C4 override 율</td><td>사람이 뒤집은 판정 ÷ 전체 판정</td><td>agent 판정이 얼마나 뒤집히는지</td></tr>
+    </table></div>
+    <p><b>생산성</b></p>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>수식</th><th>얻으려는 것</th></tr>
+      <tr><td class="id">P1 리드타임</td><td>요구 승인부터 시험 통과 merge 까지의 중앙값</td><td>흐름의 속도</td></tr>
+      <tr><td class="id">P2 검증 완료 처리량</td><td>주당 (T3 을 만족하고 시험 통과한 요구 수)</td><td>끝까지 확인된 일의 양</td></tr>
+      <tr><td class="id">P3 리뷰 대기 시간과 PR 크기</td><td>둘 다 중앙값</td><td>리뷰 병목 확인</td></tr>
+      <tr><td class="id">P4 재작업율</td><td>merge 후 21일 안에 다시 고친 줄 ÷ merge 한 줄</td><td>고쳐 쓰는 비율</td></tr>
+      <tr><td class="id">P5 유출 결함율</td><td>출시 후 발견 결함 ÷ 전체 결함</td><td>시험이 놓친 비율</td></tr>
+      <tr><td class="id">P6 비용</td><td>AI 사용 비용 ÷ 검증 완료 요구 수</td><td>확인된 일 하나의 값</td></tr>
+    </table></div>
+    <div class="note"><b>규칙 (제안)</b> 코드 줄 수, 토큰 사용량, AI 코드 비율은 KPI 로 쓰지 않고 참고값으로만 봅니다(Meta 사례). 속도 지표는 품질 지표와 짝으로 봅니다. 팀 단위로만 보고하고 개인 평가에 쓰지 않습니다. 처음 3개월은 목표 없이 기준선만 잽니다.</div>
+    <div class="note"><b>이 수식들의 한계 (보고서에 함께 적을 것)</b> ① 분모가 작으면 숫자가 크게 흔들립니다. 요구 6개인 모듈은 요구 하나가 16.7%p 입니다. 분자와 분모의 건수를 비율 옆에 함께 적습니다. ② 분모는 줄일 수 있습니다. 요구를 "해당 없음"으로 빼거나 여러 요구를 하나로 합치면 비율이 오릅니다. 전체 요구 수의 변화를 같이 봅니다. ③ T2 의 "검증 통과"는 agent 판정에 기대므로 C3(kappa)이 낮으면 T2 도 믿기 어렵습니다. ④ 중앙값은 오래 묵은 소수를 가립니다. T5 와 P1 은 가장 오래된 건이나 90번째 백분위 값을 함께 봅니다. ⑤ P1 은 DORA 의 리드타임(commit 부터 운영 배포까지)과 구간이 다르고, P4 는 DORA 의 재작업율(계획 없이 나간 배포의 비율)과 이름만 같습니다. 밖의 수치와 나란히 비교하지 않습니다. 펌웨어는 "배포"를 릴리스 후보 빌드로 볼지 양산 반영으로 볼지부터 정해야 합니다. ⑥ P5 는 출시 뒤 시간이 지나야 값이 정해집니다. 최근 릴리스일수록 낮게 보입니다.</div>
+    <p><b>수집 알고리즘 (제안): 매일 밤 돌립니다</b></p>
+    <div class="cap">
+      <div><b>1</b><span>git 에서 번호·링크·hash 읽기</span></div>
+      <div><b>2</b><span>GitHub API 로 PR 읽기<small>제목, 크기, 리뷰 시간, merge 시각</small></span></div>
+      <div><b>3</b><span>Jira API 로 상태·승인·결함 읽기</span></div>
+      <div><b>4</b><span>그래프로 묶어 T, C, P 계산</span></div>
+      <div><b>5</b><span>결과를 JSON 으로 git 에 commit 하고 Confluence 에 발행</span></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1960 · Jacob Cohen</b>두 판정자의 일치도에서 우연히 맞을 확률을 뺀 값(kappa)을 냈습니다. <em>그런데</em> 이 값은 사람 판정끼리 쓰던 도구였습니다.</li>
+      <li><b>지금 · agent 판정</b>agent 판정과 사람 판정의 일치도를 재는 데 같은 값을 씁니다. 그래서 C3 이 kappa 입니다.</li>
+      <li><b>DORA 지표 5개 (2026-01 갱신)</b>처리량 3개와 불안정성 2개를 한 묶음으로 둡니다. 속도만 보지 않는다는 같은 생각이 이 레슨의 짝 지표 원칙에 들어 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>DORA: 처리량과 불안정성을 함께 본다</b>DORA 지표 5개는 처리량 3개(리드타임, 배포 빈도, 복구 시간)와 불안정성 2개(변경 실패율, 재작업율)입니다. 빠르기만 하고 자주 고장 나는 팀을 걸러 내려는 구성이고, P1 과 P4 의 짝 구조도 같은 생각입니다. 같은 안내서는 쓰는 법도 경고합니다. 배포 횟수 같은 목표값을 일괄로 내리면 Goodhart 의 법칙대로 팀이 숫자를 맞추는 쪽으로 움직이고, 지표 하나만 보거나 성격이 다른 팀끼리 비교하는 것도 잘못이라고 적습니다. 이 레슨의 "팀 단위, 짝으로, 목표 없이 기준선부터"와 같은 방향입니다.<small class="src">출처: dora.dev "DORA's software delivery performance metrics" (2026-01-05 갱신, 2026-12 확인)</small></div>
+    <div class="case"><b>Meta: AI 사용량을 평가에서 뺐다</b>내부 순위표를 노린 토큰 대량 소비(tokenmaxxing) 때문에 AI 도구 사용량을 평가에 쓰던 것을 중단했습니다. 지금 기준은 "the quality, speed, and complexity of the work"입니다(보도 기준, 2차).<small class="src">출처: the-decoder, 2026-09-08 보도</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">요구 6개로 T1, T2, T3 계산하기</p>
+      <p class="pm">준비물: Python 3 · 약 10분 (가상 데이터)</p>
+      <ol class="steps">
+        <li>아래 코드를 <code>l9.py</code> 로 저장하고 <code>python l9.py</code> 로 실행합니다.
+<pre class="code"><code># 가상 데이터: 요구 6개의 상태
+reqs = {
+    "REQ-1": {"link": True,  "hash_ok": True,  "verified": True,  "result": True},
+    "REQ-2": {"link": True,  "hash_ok": True,  "verified": True,  "result": False},
+    "REQ-3": {"link": True,  "hash_ok": True,  "verified": True,  "result": False},
+    "REQ-4": {"link": True,  "hash_ok": False, "verified": True,  "result": False},
+    "REQ-5": {"link": True,  "hash_ok": True,  "verified": False, "result": False},
+    "REQ-6": {"link": False, "hash_ok": False, "verified": False, "result": False},
+}
+total = len(reqs)
+
+def ratio(count):
+    return count / total * 100
+
+t1 = sum(r["link"] for r in reqs.values())
+t2 = sum(r["link"] and r["hash_ok"] and r["verified"] for r in reqs.values())
+t3 = sum(r["link"] and r["hash_ok"] and r["result"] for r in reqs.values())
+
+print(f"T1 링크 존재율   : {t1}/{total} = {ratio(t1):.1f}%")
+print(f"T2 유효 추적율   : {t2}/{total} = {ratio(t2):.1f}%")
+print(f"T3 끝까지 이어짐 : {t3}/{total} = {ratio(t3):.1f}%")</code></pre></li>
+        <li>예상 결과를 확인합니다.<pre class="code"><code>T1 링크 존재율   : 5/6 = 83.3%
+T2 유효 추적율   : 3/6 = 50.0%
+T3 끝까지 이어짐 : 1/6 = 16.7%</code></pre><span class="out">관찰할 점: T1 은 높은데 T2 와 T3 은 크게 낮습니다</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> REQ-4 의 <code>hash_ok</code> 를 True 로 바꾸고 다시 실행해 보세요. T2 가 몇 퍼센트가 될까요?</p>
+      <details><summary>결과 확인</summary><p>REQ-4 도 유효 조건(링크, hash 일치, 검증 통과)을 모두 채우므로 T2 는 4/6 = 66.7% 가 됩니다. T1 은 그대로 83.3%, T3 도 16.7% 로 그대로입니다. 시험 결과(result)가 현재 commit 에 없기 때문입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>있다, 맞다, 닿는다</b> T1, T2, T3 을 순서대로 외웁니다.</p><p><b>속도는 품질과 짝</b> 리드타임 옆에는 재작업율을 둡니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">보고서 한 줄 쓰기</p>
+      <p>어느 과제의 T1 이 100%, T2 가 60% 입니다. 보고서에 한 줄로 어떻게 쓸까요?</p>
+      <details><summary>힌트 1</summary><p>T1 은 "링크가 있다"만 뜻합니다.</p></details>
+      <details><summary>힌트 2</summary><p>T2 에서 빠진 40% 는 무엇이 안 맞는 요구일까요? hash 인지, 검증인지 나눠 생각해 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>"링크 존재율 100%, 그러나 유효 추적율 60%. 요구의 40% 는 링크가 있어도 내용 일치나 검증이 확인되지 않았으므로 suspect 해소와 검증을 우선한다." 100% 만 쓰지 않고 유효 추적율을 반드시 옆에 둡니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>T2 유효 추적율의 분자는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>hash 가 일치하고 검증을 통과한 링크를 가진 요구</button>
+        <button class="opt" type="button" data-why="링크가 있는 요구는 T1 의 분자입니다.">링크가 있는 요구</button>
+        <button class="opt" type="button" data-why="요구 번호 없는 merge 는 T4 고아 변경율에 쓰입니다.">요구 번호 없는 merge</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. T2 는 링크가 지금도 맞고 검증까지 통과한 요구만 셉니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>실습 결과 T1 83.3%, T2 50.0%, T3 16.7% 는 무엇을 말하나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="T1 만 높고 T2, T3 가 낮으므로 추적이 잘 된 것이 아닙니다.">추적이 잘 되어 있다</button>
+        <button class="opt" type="button" data-ok>링크는 많지만 지금도 맞고 끝까지 이어진 요구는 훨씬 적다</button>
+        <button class="opt" type="button" data-why="숫자가 다르다고 계산이 틀린 것이 아닙니다. 세는 조건이 서로 다릅니다.">계산이 틀렸다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 존재와 유효와 도달은 서로 다른 조건이라 점점 줄어듭니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>리드타임(P1)과 짝으로 둘 지표로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="토큰 사용량은 KPI 로 쓰지 않고 참고값으로만 봅니다.">토큰 사용량</button>
+        <button class="opt" type="button" data-why="AI 코드 비율도 KPI 가 아니라 참고값입니다.">AI 코드 비율</button>
+        <button class="opt" type="button" data-ok>재작업율(P4)이나 유출 결함율(P5)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 빠른데 고쳐 쓰는 일이 늘면 이득이 아닙니다. 속도와 품질을 함께 봅니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>수식이 생겼으니 다음 레슨에서는 이 지표들이 도입 후 어떻게 움직일지 시뮬레이터로 보고, 모르는 것을 어떻게 관리하는지 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>시뮬레이션으로 기대치 보기, 그리고 모르는 것 관리</h2>
+  <p class="hook">AI 로 코딩이 2배 빨라지면 프로젝트도 2배 빨라질까요? 계산해 보면 1.25배입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>경영진은 "AI 를 쓰면 얼마나 빨라지나"를 묻습니다. 정직한 답은 "가정에 따라 다르다"입니다. 가정을 바꿔 가며 숫자가 어떻게 움직이는지 보면, 한 줄 약속 대신 <b>범위와 조건이 붙은 기대치</b>를 말할 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>식당에서 요리사를 두 배 빠르게 만들어도 서빙 직원이 그대로면 손님은 두 배 빨리 먹지 못합니다. 음식이 서빙 대기선에 쌓일 뿐입니다. 코딩은 요리사, 리뷰와 검증은 서빙입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">Amdahl 의 법칙</span>(Gene Amdahl, 1967). 전체 중 빨라지는 부분의 비율이 전체 속도 향상의 한계를 정합니다.</li>
+      <li><span class="term">리뷰가 그대로면 대기열만 쌓입니다</span>. 만드는 속도만 오르면 확인하는 쪽이 병목이 됩니다.</li>
+      <li><span class="term">시뮬레이션 숫자는 가정의 결과입니다</span>. 예측이 아닙니다. 가정이 달라지면 숫자도 달라집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 코딩이 전체 일의 40% 이고, AI 로 코딩이 2배 빨라졌다고 합시다.</p><p>전체 속도 = 1 ÷ (0.6 + 0.4 ÷ 2) = 1 ÷ 0.8 = <b>1.25배</b>. 검산: 코딩 외 60 은 그대로, 코딩 40 은 20 이 되어 총 80. 100 이 80 이 되었으니 100 ÷ 80 = 1.25 입니다.</p><p>코딩이 한없이 빨라져 0 이 되어도 남는 60 은 그대로입니다. 한계는 1 ÷ 0.6 = 약 1.67배입니다. 코딩 비율이 40% 라는 것도 가정이니 우리 과제의 실제 비율을 먼저 재야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 시뮬레이터 결과 읽기</div>
+    <p><a href="simulator.html">AI-Native KPI 시뮬레이터 열기</a>. 세 시나리오(AI 없음 / inner loop 만 / inner + outer loop)를 26주 돌려 마지막 4주 평균을 봅니다. 아래 값은 시뮬레이터가 기본 가정에서 실제로 낸 값입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>기본 가정</th><th>AI 없음</th><th>inner 만</th><th>inner + outer</th></tr>
+      <tr><td class="id">merge 건수(건/주)</td><td>16.2</td><td>17.1</td><td>19.7</td></tr>
+      <tr><td class="id">검증 완료 처리량</td><td>13.1</td><td>12.6</td><td>18.0</td></tr>
+      <tr><td class="id">링크 존재율</td><td>92%</td><td>96%</td><td>100%</td></tr>
+      <tr><td class="id">유효 추적율</td><td>76%</td><td>76%</td><td>98%</td></tr>
+      <tr><td class="id">숨은 불일치(건)</td><td>68</td><td>90</td><td>8</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>프리셋</th><th>조건</th><th>결과</th></tr>
+      <tr><td class="id">느려지는 경우</td><td>속도 배수 0.85 (METR 2025 실험의 19% 느려짐에서: 1 ÷ 1.19 = 약 0.84)</td><td>merge 16.2 / 14.9 / 16.7</td></tr>
+      <tr><td class="id">빨라지는 경우</td><td>속도 배수 2.25 (Peng 외 2023 의 55.8% 빨라짐에서: 1 ÷ (1 − 0.558) = 약 2.26)</td><td>merge 16.2 / 19.7 / 23.4. inner loop 만일 때 리드타임 2.1주</td></tr>
+      <tr><td class="id">리뷰가 막히는 경우</td><td>속도 배수 2.25, AI 사용 90%, 리뷰 부담 +90%, 결함 배수 1.5. 리뷰 처리가 따라가지 못함</td><td>merge 16.2 / 12.4 / 15.5. 리드타임은 inner loop 만일 때 21주 이상, inner + outer 도 19주대. outer loop 를 붙여도 사람 리뷰 시간이 그대로면 대기열은 풀리지 않음</td></tr>
+    </table></div>
+    <div class="note"><b>읽는 법</b> 기본 가정에서 inner loop 만 쓰면 merge 는 16.2 에서 17.1 로 6% 늘지만, 검증 완료 처리량은 13.1 에서 12.6 으로 4% 줄어듭니다. 만드는 속도는 올랐으나 끝까지 확인된 일은 늘지 않았습니다. 이 숫자는 모두 가정에서 나온 것이며 예측이 아닙니다.</div>
+    <p><b>blindspot 표 (제안)</b></p>
+    <div class="tbl"><table>
+      <tr><th>사각지대</th><th>왜 위험한가</th></tr>
+      <tr><td class="id">자작 도구의 신뢰 근거</td><td>ISO 26262-8 은 도구 신뢰 수준(TCL)을 정합니다(2차 요약 기준, 원문 확인 필요). 자작 도구도 대상이 될 수 있습니다</td></tr>
+      <tr><td class="id">suspect 자작 필요</td><td>Jira 기본 기능에 suspect link 가 있다는 문서는 찾지 못했습니다. 직접 만들거나 앱·오픈소스로 채워야 합니다</td></tr>
+      <tr><td class="id">100% KPI 의 함정</td><td>링크 존재만 뜻하는 100% 에 속을 수 있습니다(레슨 9 의 T1 대 T2)</td></tr>
+      <tr><td class="id">벤더 수치 편향</td><td>Faros, Uplevel, DX 등 벤더 수치와 자사 발표는 좋게 보이도록 고른 숫자일 수 있습니다</td></tr>
+      <tr><td class="id">펌웨어 특수성</td><td>공개 수치가 없어서 타사와 비교할 근거가 없습니다(SK hynix 등 공개 자료 못 찾음)</td></tr>
+      <tr><td class="id">같은 모델의 같은 실수</td><td>inner loop 와 outer loop 가 같은 모델이면 같은 실수를 함께 통과시킬 수 있습니다. 사내 LLM 하나만 쓰는 조직은 레슨 6 의 보완책이 필요합니다</td></tr>
+      <tr><td class="id">Data Center 수명 종료</td><td>Jira Software 10.3 지원은 2026-12-05 에 이미 끝났고(2026-12-13 재확인), Data Center 제품은 2029-03-28 에 끝납니다(Atlassian 공식 문서). 11.3 LTS(지원 종료 2027-12-03)로 올릴 계획이 필요합니다. 원본을 Jira 앱 안에만 두면 다시 옮겨야 합니다</td></tr>
+      <tr><td class="id">이미 100% 인 KPI</td><td>기준선이 전부 100% 이면 지금 지표로는 좋아진 것도 나빠진 것도 보이지 않습니다. 짝 지표의 기준선을 새로 재야 합니다</td></tr>
+    </table></div>
+    <p><b>정해진 전제 (2026-11-24 답변 반영)</b></p>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>답과 그에 따른 선택</th></tr>
+      <tr><td class="id">적용 표준</td><td>ASPICE 심사는 받지 않습니다. 추적성·일관성 노하우만 씁니다. 심사용 증거 양식은 만들지 않습니다</td></tr>
+      <tr><td class="id">Jira</td><td>Data Center 10.3.17. 수명 종료 일정 때문에 요구 원본은 git 을 1순위로 권합니다(레슨 3)</td></tr>
+      <tr><td class="id">요구 원본</td><td>사내 시스템이 사라질 예정. 일부 조직은 Jira 나 Confluence 를 씁니다. 번호와 hash 목록을 git 에 공통으로 둡니다</td></tr>
+      <tr><td class="id">KPI 기준선</td><td>열 개 KPI 가 목표값(100%, 0 개, 5 점)을 달성 중입니다. 시뮬레이터의 "현재 100% 기준선"을 쓰세요</td></tr>
+      <tr><td class="id">AI 도구</td><td>사내 Claude 만 허용, 코드 반출 금지. outer loop 도 같은 모델을 쓰므로 레슨 6 의 보완책을 적용합니다</td></tr>
+    </table></div>
+    <div class="note"><b>"현재 100% 기준선"으로 본 결과</b> 링크 존재율을 100% 로 두어도 유효 추적율은 AI 없음 81%, inner loop 만 79%, inner+outer 98% 로 나옵니다. 숨은 틀린 링크는 26 주 뒤 83 건, 98 건, 8 건입니다. 링크 정확율(사람 85%, AI 75%)이 가정값이라 이 숫자도 가정의 결과입니다. 첫 할 일은 링크 50 개를 뽑아 사람이 맞는지 확인해 실제 정확율을 재는 것입니다.</div>
+    <p><b>unknowns 표: 아직 모르는 것</b></p>
+    <div class="tbl"><table>
+      <tr><th>질문</th><th>왜 중요한가</th></tr>
+      <tr><td class="id">Jira 에 마켓플레이스 앱을 설치할 수 있는가</td><td>레슨 3 의 2순위(Xray)를 쓸 수 있는지 갈립니다</td></tr>
+      <tr><td class="id">2029 년 이후 Jira 를 어디로 옮길 계획인가</td><td>Cloud 로 가면 코드 반출 정책과 부딪칠 수 있습니다</td></tr>
+      <tr><td class="id">링크 정확율의 실제 값</td><td>100% 는 존재율입니다. 정확율은 아직 잰 적이 없다고 가정했습니다</td></tr>
+      <tr><td class="id">요구를 쓰는 사람이 git 과 PR 에 익숙한가</td><td>1순위 구성의 가장 큰 걸림돌입니다</td></tr>
+      <tr><td class="id">경쟁사 내부 KPI</td><td>공개 자료가 없어 비교할 수 없다는 점 자체를 보고합니다</td></tr>
+    </table></div>
+    <div class="note"><b>도입 순서 (제안)</b> 1개 과제, 1개 모듈에서 Warning(관찰)으로 3개월 돌립니다. 그다음 기준선을 정하고, 짝 지표 목표를 세우고, 마지막에 Enforce(차단)로 올립니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1967 · Gene Amdahl</b>빨라지는 부분의 비율이 전체 향상의 한계를 정한다고 했습니다. <em>그런데</em> 소프트웨어 개발에서는 "빨라지는 부분"이 코딩만이 아닙니다.</li>
+      <li><b>DORA 지표 5개 (2026-01 갱신)</b>처리량과 불안정성을 함께 보는 틀이 자리 잡았습니다. <em>그런데</em> AI 가 만드는 속도는 이 틀 안에서 다시 따져야 했습니다.</li>
+      <li><b>2025 · AI-DLC</b>AWS 가 사람 승인 단계를 넣은 AI 개발 생명주기를 냈습니다. 만드는 속도와 확인하는 속도를 함께 설계하자는 방향과 맞닿아 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Faros AI: PR 은 늘었는데 회사 수준 개선은 없음</b>AI 를 많이 쓰는 팀은 PR 이 98% 더 merge 됐지만 PR 리뷰 시간이 91%, PR 크기가 154% 늘었고, 회사 수준에서는 유의한 개선이 없었습니다. 벤더 발표입니다. 리뷰가 그대로면 병목이 옮겨 간다는 시뮬레이터의 가정과 같은 방향이지만, 같다고 증명하는 것은 아닙니다.<small class="src">출처: Faros AI(2025-07, 벤더 발표)</small></div>
+    <div class="case"><b>METR: 체감이 아니라 측정</b>숙련 개발자 16명이 19% 더 오래 걸렸는데 본인들은 20% 빨라졌다고 믿었습니다. 시뮬레이터의 "느려지는 경우" 프리셋(속도 배수 0.85)이 이 숫자에서 나왔습니다.<small class="src">출처: METR 블로그(metr.org), 2025-07-10</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">시뮬레이터로 표의 값 확인하기</p>
+      <p class="pm">준비물: 휴대폰 브라우저 · 약 10분</p>
+      <ol class="steps">
+        <li>시뮬레이터를 열고 프리셋 4개(기본, 느려지는 경우, 빨라지는 경우, 리뷰가 막히는 경우)를 차례로 누릅니다.<span class="out">관찰할 점: 위 표의 merge 건수와 같은 값이 나옵니다</span></li>
+        <li>기본 프리셋으로 돌아가 "리뷰에 쓰는 시간 비율"을 올립니다.<span class="out">관찰할 점: 리드타임이 어떻게 바뀌는지 봅니다</span></li>
+        <li>세 시나리오(AI 없음 / inner 만 / inner + outer)에서 검증 완료 처리량을 비교합니다.<span class="out">관찰할 점: inner 만일 때 merge 는 늘어도 처리량은 12.6 으로 줄어듭니다</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> "리뷰가 막히는 경우"에서 리뷰에 쓰는 시간 비율을 올려 보세요. 리드타임 21주 이상이 줄어드는지 봅니다.</p>
+      <details><summary>결과 확인</summary><p>프리셋의 값은 표와 같아야 합니다. 비율을 바꾼 뒤의 값은 이 학습서가 적어 두지 않았으니, 직접 본 값을 메모하세요. 중요한 것은 정확한 숫자가 아니라 어느 방향으로 움직이는지입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>40% 를 2배면 1.25배</b> 1 ÷ (0.6 + 0.4 ÷ 2) 를 한 번 손으로 풀어 둡니다.</p><p><b>숫자는 가정의 그림자</b> 시뮬레이션 숫자는 항상 가정과 함께 말합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">경영진 보고용 기대치 한 문장</p>
+      <p>"AI 를 도입하면 얼마나 좋아지나요?"라는 질문에, 범위와 가정을 담은 한 문장으로 답해 보세요.</p>
+      <details><summary>힌트 1</summary><p>어느 과제, 어느 모듈, 얼마 동안인지 범위를 먼저 적습니다.</p></details>
+      <details><summary>힌트 2</summary><p>"기본 가정에서"처럼 가정을 밝히고, 한 숫자가 아니라 속도와 품질 지표를 함께 적습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>"1개 과제의 1개 모듈에서 3개월 관찰한 뒤 기준선을 잡고, 시뮬레이션 기본 가정에서는 inner loop 만 쓸 때 merge 는 늘어도 검증 완료 처리량은 늘지 않으므로 outer loop 검증을 함께 도입해야 한다고 기대합니다. 이 숫자는 가정의 결과이며 예측이 아닙니다." 이렇게 범위, 가정, 한계를 한 문장에 담습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>코딩이 전체의 40% 이고 코딩이 2배 빨라지면 전체는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>1.25배</button>
+        <button class="opt" type="button" data-why="전체가 2배 빨라지려면 모든 부분이 2배 빨라져야 합니다. 코딩은 40% 뿐입니다.">2배</button>
+        <button class="opt" type="button" data-why="1 ÷ (0.6 + 0.4 ÷ 2) = 1 ÷ 0.8 = 1.25 입니다. 1.4 는 40% 를 더한 값이라 틀립니다.">1.4배</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 코딩 외 60% 는 그대로이기 때문에 향상에는 한계가 있습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>시뮬레이터 기본 가정에서 inner loop 만 쓰면?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="merge 는 늘었지만 검증 완료 처리량은 13.1 에서 12.6 으로 줄었습니다.">merge 와 검증 완료 처리량이 모두 는다</button>
+        <button class="opt" type="button" data-ok>merge 는 약 6% 늘지만 검증 완료 처리량은 약 4% 줄어든다</button>
+        <button class="opt" type="button" data-why="merge 는 16.2 에서 17.1 로 늘었습니다.">merge 도 줄어든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 이 값은 기본 가정의 결과이며 예측이 아닙니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>시뮬레이션 숫자를 경영진에게 어떻게 전해야 하나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="시뮬레이션은 가정의 결과이므로 약속하면 안 됩니다.">"앞으로 이렇게 됩니다"라고 약속한다</button>
+        <button class="opt" type="button" data-why="숨기면 판단 근거가 없어집니다. 가정과 함께 전하는 것이 맞습니다.">숫자는 숨기고 방향만 말한다</button>
+        <button class="opt" type="button" data-ok>가정과 범위를 함께 밝히고 예측이 아님을 말한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 숫자는 가정과 한 묶음으로 전합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>학습서의 마지막 레슨입니다. 아래 부록에서 용어와 출처를 정리하고, 어떤 근거가 얼마나 믿을 만한지 확인하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집 · 한 장 요약 · 출처</h2>
+
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>추적성은 링크가 있는 것이고, 일관성은 링크 양쪽의 내용이 맞는 것입니다.</li>
+    <li>Jira·Confluence·GitHub 로 짤 때 suspect 와 baseline 은 직접 만들거나 앱·오픈소스로 채웁니다(제안).</li>
+    <li>inner loop 는 만드는 고리, outer loop 는 확인하는 고리이고 증거 묶음으로 만납니다(제안).</li>
+    <li>agent 판정은 골든셋과 kappa 로 재고, 처음에는 Warning 으로 관찰합니다(제안).</li>
+    <li>100% KPI 는 하한 게이트로 두고 옆에 짝 지표를 둡니다(제안).</li>
+    <li>밖의 숫자는 누가, 무엇을, 무엇과 비교했는지부터 묻습니다.</li>
+    <li>반도체 펌웨어의 공개 수치는 거의 없고, 없다고 적는 것이 정직합니다.</li>
+    <li>코드 줄 수·토큰·AI 코드 비율은 KPI 가 아니라 참고값입니다(제안).</li>
+    <li>시뮬레이터 숫자는 가정의 결과이며 예측이 아닙니다.</li>
+  </ul>
+
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt>추적성 (traceability)</dt><dd>요구·설계·코드·시험이 링크로 이어져 있는 것.</dd>
+    <dt>일관성 (consistency)</dt><dd>이어진 양쪽의 내용이 서로 맞는 것.</dd>
+    <dt>suspect</dt><dd>이어진 항목이 바뀌어 링크가 "의심스럽다"고 표시된 상태. codebeamer 문서는 associated item 이 modified 되면 Suspected 로 표시한다고 설명합니다.</dd>
+    <dt>baseline</dt><dd>특정 시점의 항목 상태를 고정한 기준선. 이 학습서 제안은 git tag 와 {번호: hash} 목록 파일입니다.</dd>
+    <dt>drift</dt><dd>baseline 목록과 현재 상태의 차이.</dd>
+    <dt>inner loop</dt><dd>개발자와 코드 agent 가 commit 전에 도는 고리(Microsoft Learn).</dd>
+    <dt>outer loop</dt><dd>PR 로 공유한 뒤의 리뷰·자동 검사·승인 고리(Microsoft Learn).</dd>
+    <dt>증거 묶음</dt><dd>inner loop 가 PR 에 실어 보내는 요구 번호, 변경 요약, 시험 결과, 링크 초안, AI 사용 표시(제안).</dd>
+    <dt>골든셋</dt><dd>사람이 미리 판정해 둔 사례 모음. 규칙·모델 변경 때 기준으로 씁니다(제안).</dd>
+    <dt>Cohen's kappa</dt><dd>두 판정자의 일치도에서 우연히 맞을 확률을 뺀 값. κ = (po − pe) / (1 − pe), Jacob Cohen 1960.</dd>
+    <dt>override</dt><dd>사람이 agent 의 판정을 뒤집은 기록.</dd>
+    <dt>Warning / Enforce</dt><dd>Warning 은 관찰만, Enforce 는 기준 미달 때 차단(제안).</dd>
+    <dt>유효 추적율</dt><dd>hash 가 일치하고 검증을 통과한 링크를 가진 요구 ÷ 전체 요구(제안).</dd>
+    <dt>고아 변경</dt><dd>요구 번호 없이 merge 된 변경.</dd>
+    <dt>재작업율</dt><dd>DORA 는 장애 때문에 계획 없이 나간 배포의 비율로 정의하고, 이 학습서 P4 는 merge 후 21일 안에 다시 고친 줄의 비율로 제안합니다.</dd>
+    <dt>유출 결함</dt><dd>출시 후에 발견된 결함.</dd>
+    <dt>검증 완료 처리량</dt><dd>주당 끝까지 이어지고 시험을 통과한 요구 수(제안).</dd>
+    <dt>Goodhart 의 법칙</dt><dd>"측정이 목표가 되면 좋은 측정이 아니게 된다". 영국 경제학자 Charles Goodhart 가 1975년에 낸 생각이고, 지금 널리 쓰는 문장은 Marilyn Strathern(1997)의 표현입니다.</dd>
+    <dt>Amdahl 의 법칙</dt><dd>Gene Amdahl(1967). 전체 중 빨라지는 부분의 비율이 전체 속도 향상의 한계를 정한다는 법칙.</dd>
+    <dt>TCL (Tool Confidence Level)</dt><dd>ISO 26262-8 11절에서 도구가 오류를 넣거나 놓칠 가능성(TI)과 그 오류를 잡을 수단(TD)으로 정하는 도구 신뢰 수준(2차 요약 기준, 원문 확인 필요).</dd>
+  </dl>
+
+  <h3>출처와 확인 등급</h3>
+  <p>등급 표시: 본문 확인(공개 문서 본문 기준), 2차 요약(원문 확인 필요), 벤더·자사 발표(발표 주체의 주장). 공식 문서를 못 찾은 것은 그렇다고 적었습니다.</p>
+  <p><b>A. ALM 도구</b></p>
+  <ul class="plain">
+    <li>codebeamer association 과 suspect(PTC r3.2, ug_associations), Traceability Report(PTC r2.2). (본문 확인)</li>
+    <li>Polarion: "The link should always point from child to parent."(Siemens 블로그), LiveDoc Auto-Suspect(21 R2 릴리스 노트). suspect 발동 조건의 공식 문서 본문은 확인하지 못했습니다. (본문 확인)</li>
+    <li>Polarion·codebeamer 의 baseline, coverage browser, review hub, 전자서명. 공식 문서 본문을 확인하지 못했습니다. (공식 문서 확인 필요)</li>
+    <li>Jira JQL linkedIssues, 개발 패널, smart commit(Atlassian 공식 문서). (본문 확인)</li>
+    <li>Jira 에 suspect link 와 baseline 이 있다는 문서도, 없다는 문서도 찾지 못했습니다. Atlassian Community 공개 서한의 "little more than a labeled directed arrow". (2차 요약)</li>
+    <li>마켓플레이스 앱 Xray, Requira. (벤더·자사 발표)</li>
+    <li>Data Center 수명 종료 일정: Atlassian 블로그 "Atlassian Ascend"(2025-09-08). 신규 고객 판매 종료 2026-03-30, 기존 고객 구매 마지막 날 2028-03-30, 수명 종료 2029-03-28. (본문 확인)</li>
+    <li>Jira Software 10.3 LTS 지원 종료 2026-12-05(이미 지남), 11.3 LTS 지원 종료 2027-12-03: Atlassian End of Support Policy. (본문 확인, 2026-12-13 재확인)</li>
+    <li>Xray Data Center판의 Jira 10.0.0~10.7.4 호환 표기(마켓플레이스 버전 이력), 결과 가져오기 형식 Cucumber JSON·JUnit XML·NUnit XML·Xray JSON(Xray 문서). 요구 커버리지·추적 보고서는 목차만 확인. (벤더 자료, 일부 확인 필요)</li>
+    <li>Sphinx-Test-Reports 의 JUnit XML 가져오기(프로젝트 문서). (2차 요약)</li>
+    <li>Sphinx-Needs, Doorstop, StrictDoc, OpenFastTrace, Reqflow. (본문 확인: 각 저장소·문서)</li>
+    <li>GitHub required status checks, rulesets, CODEOWNERS, PR template. (본문 확인)</li>
+    <li>Automotive SPICE 역사와 SWE.1 성과 문구(UL Solutions 해설 자료 기준). 첫 발표 2005 AUTOSIG, 4.0 표지 날짜 2023-11-29, 4.1 미리보기판 2026-04(VDA QMC 사이트, 2026-12 확인). 4.0 의 추적 구간 설명은 이 학습서의 요약. (2차 요약, 원문 대조 필요)</li>
+    <li>ISO 26262-8 6절(안전 요구의 추적성), 11절 TI, TD, TCL. (2차 요약, 원문 대조 필요)</li>
+    <li>MISRA C:2025(2025-03 발표)와 AI 생성 코드 언급. (도구 벤더 해설 기준, 원문 확인 필요)</li>
+  </ul>
+  <p><b>B. AI-DLC, loop, agent 운영</b></p>
+  <ul class="plain">
+    <li>AI-DLC(awslabs/aidlc-workflows README, 2026-11 조회, 버전 2.11.4). (벤더·자사 발표)</li>
+    <li>Microsoft Learn inner loop, outer loop(2025-10). (본문 확인)</li>
+    <li>Augment Code 의 outer loop 병목 주장(2026-07). (벤더·자사 발표)</li>
+    <li>GitHub Copilot cloud agent(옛 이름 coding agent) 문서 "Review output from Copilot"(2026-12 확인), GitHub Agentic Workflows, Claude Code Action 보안 문서. (벤더·자사 발표)</li>
+    <li>Uber uReview(2025-08-12), Stripe Minions(2026-02-09), Meta Diff Risk Score(2025-08-06). (벤더·자사 발표)</li>
+    <li>Kiro 문서, GitHub Spec Kit. (벤더·자사 발표)</li>
+    <li>NIST AI RMF 1.0(2023-01-26), 임베디드 agent 인터뷰 연구(arXiv 2601.10220). (본문 확인)</li>
+    <li>AGENTS.md(사이트에 Linux Foundation 산하 Agentic AI Foundation 관리라고 적혀 있음). (본문 확인)</li>
+  </ul>
+  <p><b>C. 생산성 연구와 지표 틀</b></p>
+  <ul class="plain">
+    <li>METR 무작위 대조 실험(2025-07-10)과 후속(2026-02-24). (본문 확인)</li>
+    <li>Cui 외 현장 실험 3건, Peng 외(arXiv 2302.06590). (본문 확인)</li>
+    <li>Google 내부 무작위 실험(arXiv 2410.12944). (벤더·자사 발표)</li>
+    <li>DORA 2024, DORA 2025(처리량은 양의 관계, 안정성은 여전히 음의 관계: Google Cloud 블로그 발표문), DORA 지표 5개와 쓰는 법 경고(dora.dev, 2026-01-05 갱신). (본문 확인, 2026-12 재확인)</li>
+    <li>SPACE: Forsgren, Storey, Maddila, Zimmermann, Houck, Butler, "The SPACE of Developer Productivity", ACM Queue 2021. Landis와 Koch(1977)의 kappa 눈금. (일반 지식, 원문 확인 필요)</li>
+    <li>Faros AI(2025-07), Uplevel, DX Core 4. (벤더·자사 발표)</li>
+    <li>Stanford Denisov-Blanch 발표(2025-07). (2차 요약, 논문 확인 못 함)</li>
+    <li>Stack Overflow 2025 설문. (본문 확인)</li>
+    <li>GitClear: 복제 블록 8배(분석 도구 벤더), 2주 내 churn 3.1% 에서 5.7%. (벤더·자사 발표, churn 은 2차 요약)</li>
+  </ul>
+  <p><b>D. 기업 발표</b></p>
+  <ul class="plain">
+    <li>Google 25% 이상(2024-10), 75%(2026-04 Cloud Next 발언, Semafor 2026-04-24 보도). (벤더·자사 발표, 2차 보도)</li>
+    <li>Microsoft Nadella(2025-04), Zapier, Airbnb, AMD(IEEE Spectrum 2026-08). (벤더·자사 발표)</li>
+    <li>Meta 사용량 평가 중단(the-decoder 2026-09-08, 원 보도 The Information). (2차 요약)</li>
+    <li>Shopify(사내 메모 2025-03, 공개 2025-04-07). (자사 발표)</li>
+    <li>Nvidia(Cursor 블로그 2026-02). (벤더·자사 발표, 독립 검증 확인 못 함)</li>
+    <li>삼성전자 DS Code Mate(삼성 반도체 기술 블로그). (벤더·자사 발표)</li>
+    <li>삼성전자 DX(Korea Times, 헤럴드경제), SK hynix(아시아경제, MTN). (2차 요약)</li>
+    <li>Micron, WD/SanDisk, Kioxia, Solidigm, Marvell, Qualcomm, Intel, NXP, Renesas 의 펌웨어 AI 수치, AI 생성 임베디드 C 코드의 Coverity 결함 밀도, intacs·VDA 의 공식 입장. 공개 자료를 찾지 못했습니다.</li>
+    <li>국내 AI-DLC(바이라인네트워크 2026-07-22, AWS 간담회). (벤더·자사 발표)</li>
+    <li>MISRA 연구(arXiv 2506.23535, IEEE Access 2025). (본문 확인)</li>
+  </ul>
+  <p><b>E. 일반 지식</b>: Goodhart 의 법칙, Amdahl 의 법칙, Cohen's kappa, git 의 hash 식별은 널리 알려진 일반 지식입니다.</p>
+  <button class="btn done-btn" type="button">용어집 확인 완료</button>
+</section>
+
+<section id="setup" class="lesson">
+  <div class="lhead"><span class="lv lv4">부록 2</span></div>
+  <h2>두 가지 구성 실행 안내: git + Sphinx-Needs, Jira + Xray</h2>
+  <p class="hook">레슨 3의 1순위와 2순위를 실제로 차리는 순서입니다. 둘 중 하나만 골라도 되고, 조직마다 다르게 써도 됩니다. 그 경우에도 KPI는 한 가지 방식으로 계산되게 맞춥니다.</p>
+
+  <div class="blk"><div class="lab">한눈에 비교</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>구성 A: git + Sphinx-Needs</th><th>구성 B: Jira + Xray</th></tr>
+      <tr><td class="id">요구를 쓰는 곳</td><td>저장소 안의 텍스트 파일(.rst)</td><td>Jira 이슈("요구사항" 유형)</td></tr>
+      <tr><td class="id">시험과 잇는 법</td><td>시험 명세에 <code>:verifies: REQ-101</code> 한 줄</td><td>Test 이슈와 요구를 "Tests" 링크로 연결</td></tr>
+      <tr><td class="id">결과 넣는 법</td><td>JUnit XML 파일을 문서 빌드가 읽음</td><td>JUnit XML을 REST로 올림</td></tr>
+      <tr><td class="id">커버리지</td><td><code>needs.json</code>을 직접 계산(아래 코드)</td><td>Xray가 상태 5종으로 계산</td></tr>
+      <tr><td class="id">suspect·baseline</td><td>hash 비교와 git tag로 직접 만듦</td><td>Xray 문서에서 찾지 못함. 직접 만듦</td></tr>
+      <tr><td class="id">필요한 승인</td><td>없음(오픈소스, 사내 설치)</td><td>마켓플레이스 앱 설치와 구매</td></tr>
+      <tr><td class="id">수명</td><td>날짜 제한 없음</td><td>2029-03-28 읽기 전용</td></tr>
+      <tr><td class="id">배워야 할 것</td><td>git, PR, 간단한 문법</td><td>Xray 화면과 이슈 유형</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">구성 A: git + Sphinx-Needs (실행 확인함)</div>
+    <p>아래 예제는 2026-11-24에 Python 3.14.3, Sphinx 9.2.0, sphinx-needs 9.3.0, sphinx-test-reports 4.0.0으로 실제 빌드해 경고 없이 끝난 것입니다. 2026-12-13에 그사이 나온 sphinx-needs 9.4.0, sphinx-test-reports 4.1.0으로 다시 돌려도 경고 없이 같은 결과가 나왔습니다. 사내에서는 판 번호를 <code>requirements.txt</code>에 고정해 두세요. 판이 바뀌면 설정 이름이나 <code>needs.json</code> 모양이 달라질 수 있습니다. 요구 3개, 시험 명세 2개, 시험 결과 파일 1개로 된 가장 작은 모양입니다.</p>
+    <ol class="steps">
+      <li>설치합니다. 사내에서는 내부 패키지 저장소를 씁니다.
+        <pre class="code">python -m venv .venv
+.venv/Scripts/python -m pip install sphinx sphinx-needs sphinx-test-reports</pre></li>
+      <li><code>conf.py</code>를 만듭니다. 요구(REQ), 설계(ARC), 시험(IT) 세 종류와 링크 종류 두 개를 정합니다.
+        <pre class="code">project = "FW Traceability"
+extensions = ["sphinx_needs", "sphinx_test_reports"]
+needs_id_regex = "^[A-Z0-9_-]{5,}$"
+needs_types = [
+    dict(directive="req", title="Requirement", prefix="REQ-", color="#BFD8D2", style="node"),
+    dict(directive="arch", title="Architecture", prefix="ARC-", color="#FEDCD2", style="node"),
+    dict(directive="test", title="Test Spec", prefix="IT-", color="#DF744A", style="node"),
+]
+needs_links = {
+    "verifies": {"incoming": "is verified by", "outgoing": "verifies"},
+    "implements": {"incoming": "is implemented by", "outgoing": "implements"},
+}
+exclude_patterns = [".venv", "_build"]</pre></li>
+      <li><code>index.rst</code>에 요구와 시험 명세를 씁니다. REQ-103에는 일부러 시험을 달지 않았습니다.
+        <pre class="code">FW Traceability
+===============
+
+.. req:: NAND read retry
+   :id: REQ-101
+
+   On ECC failure the driver shall retry the read with shifted voltage.
+
+.. req:: Bootloader watchdog
+   :id: REQ-102
+
+   The bootloader shall kick the watchdog every 100 ms.
+
+.. req:: Power-loss journal
+   :id: REQ-103
+
+   The FTL shall journal metadata to survive power loss.
+
+.. test:: Read retry on bad page
+   :id: IT-201
+   :verifies: REQ-101
+
+.. test:: Watchdog kick period
+   :id: IT-202
+   :verifies: REQ-102
+
+.. needtable::
+   :types: req
+   :columns: id, title, verifies_back
+   :style: table
+
+.. test-file:: Integration results
+   :id: TF-RESULTS
+   :file: junit.xml
+   :links: IT-201
+   :auto_suites:
+   :auto_cases:</pre></li>
+      <li>CI가 만든 시험 결과를 <code>junit.xml</code>로 둡니다(가상 예시: 하나 통과, 하나 실패).
+        <pre class="code">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;testsuites&gt;&lt;testsuite name="fw" tests="2" failures="1"&gt;
+&lt;testcase classname="fw.nand" name="test_read_retry" time="0.1"/&gt;
+&lt;testcase classname="fw.boot" name="test_wdt_period" time="0.2"&gt;&lt;failure message="period 150ms"&gt;AssertionError&lt;/failure&gt;&lt;/testcase&gt;
+&lt;/testsuite&gt;&lt;/testsuites&gt;</pre></li>
+      <li>사람이 읽는 문서와 기계가 읽는 <code>needs.json</code>을 만듭니다.
+        <pre class="code">.venv/Scripts/python -m sphinx -E -b html . _build/html
+.venv/Scripts/python -m sphinx -E -b needs . _build/needs</pre></li>
+      <li><code>coverage.py</code>로 커버리지와 요구별 hash를 계산합니다.
+        <pre class="code">import json, hashlib
+d = json.load(open("_build/needs/needs.json", encoding="utf-8"))
+needs = d["versions"][d["current_version"]]["needs"]
+reqs = {k: v for k, v in needs.items() if v["type"] == "req"}
+unc = [k for k, v in reqs.items() if not v["verifies_back"]]
+n, c = len(reqs), len(reqs) - len(unc)
+print(f"requirements: {n}\nverified: {c}\ncoverage: {100*c/n:.0f}%\nuncovered: {unc}")
+print({k: hashlib.sha256((v["title"] + v["content"]).encode()).hexdigest()[:8] for k, v in reqs.items()})</pre>
+        <span class="out">실행 결과</span>
+        <pre class="code">requirements: 3
+verified: 2
+coverage: 67%
+uncovered: ['REQ-103']
+{'REQ-101': 'a0e32b92', 'REQ-102': '668250cd', 'REQ-103': '664d85be'}</pre></li>
+    </ol>
+    <p><b>이 결과를 레슨과 잇기</b></p>
+    <ul class="plain">
+      <li><b>링크 존재율(T1)</b>: <code>verifies_back</code>이 비어 있지 않은 요구의 비율입니다. 위 예제는 67%입니다.</li>
+      <li><b>suspect</b>: 마지막 줄의 <code>{번호: hash}</code>를 파일로 저장해 두고, 다음 빌드의 값과 비교합니다. 값이 달라진 요구에 걸린 시험이 suspect입니다(레슨 4).</li>
+      <li><b>baseline</b>: 출시 시점에 git tag를 붙이고 그때의 <code>{번호: hash}</code> 파일을 함께 commit합니다.</li>
+      <li><b>시험 결과</b>: 결과 파일은 IT-201에 연결되고, 자동으로 만들어진 시험 건에 <code>passed</code>, <code>failed</code> 상태가 들어갑니다.</li>
+      <li><b>Jira와의 연결</b>: PR 제목과 commit 끝줄에 Jira 번호를 넣는 레슨 3의 규칙을 그대로 씁니다.</li>
+    </ul>
+    <div class="note"><b>처음에 걸리는 곳 네 가지(직접 겪은 것)</b> ① 번호의 기본 규칙은 <code>^[A-Z0-9_]{5,}</code>라서 <code>REQ-101</code>처럼 붙임표가 들어간 번호는 거부됩니다. <code>needs_id_regex</code>를 위처럼 바꿉니다. ② <code>exclude_patterns</code>에 <code>.venv</code>를 넣지 않으면 경고가 수십 개 납니다. ③ <code>needs_extra_links</code>는 낡은 이름이라는 경고가 나옵니다. <code>needs_links</code>를 씁니다. ④ <code>:auto_cases:</code>는 <code>:auto_suites:</code>와 함께 써야 합니다.</div>
+    <div class="note"><b>확인하지 않은 것</b> 시험 건 하나하나를 서로 다른 요구에 잇는 방법, 설계(ARC)와 <code>implements</code> 링크 사용, HTML 표가 화면에 어떻게 보이는지는 해 보지 않았습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">구성 B: Jira + Xray (문서 기준, 실행 확인 못 함)</div>
+    <p>Xray Data Center판 문서(docs.getxray.app)를 읽고 정리했습니다. 설치해서 돌려 보지는 못했습니다. 앱 설치가 승인되면 시험 서버에서 먼저 확인하세요.</p>
+    <ol class="steps">
+      <li><b>요구 이슈 유형 만들기</b>: Jira에 "요구사항" 이슈 유형을 만들고 과제에 추가합니다(Jira 기본 기능).</li>
+      <li><b>Xray에 요구 유형 알려 주기</b>: Xray 설정의 Requirement Coverage에서 이슈 유형을 Requirements Issue Types 목록으로 옮깁니다. 전체 설정(Global Issue Type mapping)이 기본이고 과제별로 덮어쓸 수 있습니다. Xray가 더하는 여섯 유형(Test, Pre-Condition, Test Set, Test Plan, Test Execution, Sub-Test Execution)은 요구로 지정할 수 없습니다.</li>
+      <li><b>시험과 요구 잇기</b>: Test 이슈를 요구에 "Tests" 링크로 겁니다. 요구 쪽에는 "is tested by", Test 쪽에는 "tests"로 보입니다.</li>
+      <li><b>CI 결과 올리기</b>: JUnit XML을 REST로 보냅니다. 문서의 예시는 아이디·비밀번호 방식입니다. 토큰 방식은 Xray 문서에서 확인하지 못했습니다. 다만 Jira Data Center 자체에는 개인 접근 토큰(PAT) 기능이 있으므로(Atlassian 문서), 시험 서버에서 <code>-H "Authorization: Bearer 토큰"</code>이 되는지 먼저 확인하세요. CI 설정에 비밀번호를 그대로 적지 말고 CI의 비밀값 저장소에 둡니다.
+        <pre class="code">curl -u USER:PASSWORD -F "file=@junit.xml" \
+  "https://JIRA주소/rest/raven/1.0/import/execution/junit?projectKey=FW&amp;testPlanKey=FW-900"</pre>
+        <span class="out">관찰할 점: <code>testExecKey</code>를 주지 않으면 Test Execution이 새로 생깁니다. 줄 수 있는 값은 projectKey, testExecKey, testPlanKey, testEnvironments, revision, fixVersion입니다</span></li>
+      <li><b>커버리지 보기</b>: 요구마다 다섯 상태 중 하나가 붙습니다.
+        <ul class="plain">
+          <li><b>OK</b> 연결된 시험이 모두 통과</li>
+          <li><b>NOK</b> 실패가 하나 이상</li>
+          <li><b>NOTRUN</b> 아직 안 돌렸거나 중단된 시험이 있고 실패는 없음</li>
+          <li><b>UNKNOWN</b> 상태를 알 수 없는 시험이 있고 실패는 없음</li>
+          <li><b>UNCOVERED</b> 연결된 시험이 없음</li>
+        </ul></li>
+      <li><b>KPI용 조회</b>: JQL 함수 <code>requirements(상태, 과제, 버전, 환경)</code>로 상태별 요구를 셉니다. <code>testsWithoutTestExecution()</code>은 한 번도 안 돌린 시험, <code>defectsCreatedForRequirement(요구)</code>는 그 요구의 시험 중 나온 결함입니다(뜻은 문서의 예시 제목에서 옮긴 것).</li>
+    </ol>
+    <p><b>꼭 알아 둘 동작</b></p>
+    <ul class="plain">
+      <li><b>자동으로 생기는 시험</b>: JUnit의 <code>classname</code>과 <code>name</code>을 이은 값으로 같은 Test를 찾고, 없으면 새로 만듭니다. 이렇게 생긴 Test는 요구와 이어져 있지 않습니다. 한 번은 사람이나 agent가 "Tests" 링크를 걸어야 합니다.</li>
+      <li><b>결과와 함께 요구 번호 보내기</b>: Xray JSON 형식에는 <code>testInfo.requirementKeys</code>("An array of requirement issue keys to associate with the test.")가 있습니다. JUnit 확장 속성 <code>requirements</code>도 목록에 있으나 동작 설명은 문서에서 확인하지 못했습니다.</li>
+      <li><b>suspect와 baseline</b>: Xray 문서에서 찾지 못했습니다. 그래서 매일 밤 요구 이슈의 제목과 본문을 Jira REST로 읽어 구성 A와 같은 <code>{번호: hash}</code> 파일을 git에 commit합니다. 이 내보내기 스크립트는 직접 만들어야 하며 이 학습서에서 실행해 보지 않았습니다.</li>
+      <li><b>끝나는 날</b>: 2029-03-28에 앱 라이선스가 만료되어 읽기 전용이 됩니다. 밤마다 내보낸 파일이 그날의 이사 짐이 됩니다.</li>
+    </ul>
+    <div class="note"><b>확인하지 못한 것</b> Traceability Report의 열과 내보내기 방식, Data Center판 가격 기준, 토큰 인증, Requirement Status 필드. 호환 표기는 Jira 10용 판이 10.0.0~10.7.4, 최신 판이 11.0.0~11.3.13입니다(마켓플레이스 표기, 2026-11 기준).</div>
+  </div>
+
+  <div class="blk"><div class="lab">앱 설치 요청서에 쓸 내용(초안)</div>
+    <ul class="plain">
+      <li><b>요청</b>: Jira Data Center에 Xray Test Management 설치. 먼저 시험 서버에 평가판으로 4주.</li>
+      <li><b>이유</b>: 사내 요구사항 시스템이 사라집니다. 요구와 시험, 시험 결과를 한 화면에서 잇고 커버리지를 자동 계산할 도구가 필요합니다.</li>
+      <li><b>확인된 사실</b>: Jira 10.3 호환 판이 있습니다. JUnit 결과를 REST로 받습니다. 요구 커버리지를 다섯 상태로 계산합니다.</li>
+      <li><b>위험</b>: Data Center 제품이 2029-03-28에 끝납니다. 기존 고객이 앱을 새로 살 수 있는 마지막 날은 2028-03-30입니다. Jira 10.3 자체의 지원은 2026-12-05에 이미 끝났습니다. 앱 설치보다 11.3 LTS로 올리는 일정이 먼저 정해져야 합니다.</li>
+      <li><b>위험을 줄이는 방법</b>: 요구 번호와 hash를 매일 git으로 내보내 앱에 묶이지 않게 합니다.</li>
+      <li><b>평가 기간에 볼 것</b>: 추적 보고서가 요구→시험→결과→결함을 보여 주는지, 토큰 인증이 되는지, Jira 11.3으로 올릴 때 함께 올릴 수 있는지, 가격.</li>
+      <li><b>승인이 안 될 때</b>: 구성 A로 진행합니다. 추가 구매가 없습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">요구 작성자를 위한 git·PR 공부 순서(제안)</div>
+    <ol class="steps">
+      <li><b>웹 화면에서만 해 보기</b>: GitHub에서 요구 파일을 열어 연필 단추로 한 줄 고치고, "새 branch를 만들어 PR 열기"를 고릅니다. 프로그램 설치가 필요 없습니다.</li>
+      <li><b>낱말 다섯 개</b>: 저장소(repository), 가지(branch), 기록(commit), 검토 요청(PR), 합치기(merge).</li>
+      <li><b>PR 읽기</b>: 바뀐 줄 보기, 줄에 의견 달기, 승인하기.</li>
+      <li><b>검사 결과 읽기</b>: PR 아래에 뜨는 통과·실패 표시와 실패 이유.</li>
+      <li><b>내 PC에서 해 보기</b>: clone, 수정, commit, push. 문서 빌드를 직접 돌려 봅니다.</li>
+      <li><b>agent와 함께</b>: 사내 Claude에게 요구 초안과 PR 설명을 쓰게 하고 사람이 검토합니다.</li>
+    </ol>
+    <div class="note"><b>권장</b> 1~3단계만 되면 요구 작성과 검토에 참여할 수 있습니다. 5단계는 SE 파트와 개발자가 먼저 익힙니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">고르는 기준과 함께 쓰는 법(제안)</div>
+    <ul class="plain">
+      <li><b>구성 A가 맞는 조직</b>: 요구를 개발자가 주로 쓰고, 코드와 요구를 같은 PR에서 바꾸고 싶은 곳.</li>
+      <li><b>구성 B가 맞는 조직</b>: 요구와 시험을 Jira 화면에서 관리하는 사람이 많고, 수동 시험 절차가 많은 곳.</li>
+      <li><b>함께 쓸 때의 약속</b>: 번호 규칙, 링크 종류 네 가지, <code>{번호: hash}</code> 파일 형식은 같게 둡니다. SE 파트의 outer loop agent와 KPI 계산은 이 파일만 읽습니다.</li>
+      <li><b>4주 시험 운영에서 볼 것</b>: 요구 하나를 쓰고 시험과 잇는 데 걸리는 시간, 요구를 바꿨을 때 suspect가 표시되는지, 작성자가 혼자 할 수 있는지.</li>
+      <li><b>앱 승인을 기다리는 동안</b>: 구성 A를 과제 하나, 모듈 하나에서 먼저 시작합니다. 구성 A에서 만든 hash 파일과 KPI 계산은 구성 B에서도 그대로 씁니다.</li>
+    </ul>
+  </div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 자료입니다. 회사 이름·수치·인용은 2026-11-24 기준 공개 자료에서 확인한 것만 실었고, 벤더·자사 발표와 2차 요약은 본문과 부록에 표시했습니다. 설계·수식·시뮬레이터 계수 중 "제안"으로 적힌 것은 이 학습서의 권장안이며 표준이나 타사 사례가 아닙니다. Automotive SPICE와 ISO 26262 조항은 원문으로 다시 확인하세요.</p>
+</footer>

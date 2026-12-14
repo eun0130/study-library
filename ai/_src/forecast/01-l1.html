@@ -1,0 +1,215 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 12</span></div>
+  <h2>업무 예측 지도</h2>
+  <p class="hook">회사에서 가장 흔한 예측은 어려운 모델이 아니라 "지난주와 똑같이 될 거야"라는 한 줄입니다. 그런데 이 한 줄을 이기지 못하는 모델이 의외로 많습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>예측 요청은 "내일 몇 개 팔릴까요?"부터 "이 고객이 떠날까요?", "이 설비가 언제 멈출까요?"까지 모양이 제각각입니다. 모양에 따라 쓰는 도구와 평가 방법이 다릅니다. 이 레슨에서 질문의 네 가지 유형, 예측이 돈이 되는 조건, 그리고 모든 예측의 출발점인 기준선(baseline, 비교용 가장 단순한 예측)을 먼저 잡습니다. 이 책 12개 레슨 전체가 이 지도 위의 한 칸씩입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>일기예보와 우산입니다. 예보가 "비 올 확률 70%"여도 우산을 들고 나갈지는 내가 정합니다. 우산이 무겁지 않으면 30%에도 들고 나가고, 중요한 면접이면 10%에도 들고 갑니다. 예측은 숫자 자체가 아니라 그 숫자로 <b>무엇을 바꾸는가</b>에서 값이 생깁니다. 한계가 있습니다. 날씨는 내 행동이 날씨를 바꾸지 않지만, 쿠폰을 보내면 고객의 행동이 바뀝니다(레슨 5).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">네 가지 질문 유형</span>: 분류(classification, 예/아니오 또는 종류), 회귀(regression, 얼마나), 시계열(time series, 시간 순서대로 쌓인 값의 앞날), 생존(survival, 언제 일어나나).</li>
+      <li><span class="term">예측의 가치</span>: 그 숫자로 바뀌는 결정이 있고, 그 결정의 실수 비용을 줄일 수 있을 때만 값이 있습니다. 결정이 안 바뀌면 정확해도 가치 0입니다.</li>
+      <li><span class="term">기준선(baseline)</span>: "어제와 같다", "지난주 같은 요일과 같다" 같은 가장 단순한 예측입니다. 새 모델은 기준선보다 얼마나 나은지로만 평가합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 도시락 가게 사장님이 내일 만들 도시락 수를 정합니다. 오늘 100개를 팔았습니다. 기준선 1은 "오늘과 같다"로 100개, 기준선 2는 "지난주 같은 요일과 같다"로 월요일이라면 지난 월요일 판매량입니다.</p><p>금요일은 원래 잘 팔리는 날이라 기준선 1은 자주 모자라고, 기준선 2는 요일 패턴을 잡아 덜 틀립니다. 새 모델이 기준선 2보다 나아지지 않는다면 만들 이유가 없습니다. 이것이 곧 <b>기준선 대비 개선</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1976 · George Box</b>통계학자 Box 가 논문 「Science and Statistics」(JASA 71권)에서 모든 모델은 틀렸다고 썼습니다. 흔히 인용되는 "그래도 쓸모 있는 것이 있다"까지 이어진 표현은 1979년 Box 의 글 「Robustness in the Strategy of Scientific Model Building」의 소제목에 처음 나오고, 1987년 Box와 Draper 의 책에도 실려 있습니다. <em>그런데</em> 어느 모델이 쓸모 있는지 어떻게 가릴까요?</li>
+      <li><b>2000 · M3 대회</b>Makridakis 와 Hibon 이 3,003개 시계열로 여러 방법을 겨뤘습니다. 저자들은 복잡한 방법이 단순한 방법보다 꼭 정확하지는 않다고 정리했습니다. <em>그런데</em> 그러면 최소한 비교할 단순한 방법이 항상 필요합니다.</li>
+      <li><b>2014 · Google Flu Trends 비판</b>검색어로 독감을 맞히던 시스템이 실제와 크게 어긋났다는 분석이 Science 에 실렸습니다. <em>그런데</em> 이런 실패는 기준선과 비용 관점이 없을 때 반복됩니다.</li>
+      <li><b>이 책의 출발</b>질문 유형을 고르고, 기준선을 세우고, 비용으로 평가하는 틀을 잡았습니다. 다음 레슨에서 가장 흔한 업무 예측인 수요 예측의 시계열부터 읽습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 질문 유형 한눈에</div>
+    <div class="tbl"><table>
+      <tr><th>유형</th><th>업무 질문 예</th></tr>
+      <tr><td class="id">분류</td><td>이 고객이 이탈할까(예/아니오), 이 거래가 사기일까</td></tr>
+      <tr><td class="id">회귀</td><td>이 프로젝트 공수는 몇 인일일까</td></tr>
+      <tr><td class="id">시계열</td><td>다음 주 일별 판매량, 시간대별 콜 수</td></tr>
+      <tr><td class="id">생존</td><td>이 설비는 얼마 뒤 고장 날까(아직 안 고장 난 것도 정보)</td></tr>
+    </table></div>
+    <p>같은 주제도 질문을 바꾸면 유형이 바뀝니다. "이 고객이 이탈하나?"는 분류, "이 고객이 몇 달 뒤 떠나나?"는 생존입니다. 평가 방법도 달라지니 질문을 먼저 정확히 씁니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 주제 고르기 캔버스</div>
+    <div class="tbl"><table>
+      <tr><th>칸</th><th>채울 질문</th></tr>
+      <tr><td class="id">결정</td><td>예측값을 보고 누가 무엇을 바꾸나</td></tr>
+      <tr><td class="id">데이터</td><td>과거 기록이 있고, 예측 시점에 이미 알 수 있나</td></tr>
+      <tr><td class="id">비용</td><td>모자랄 때와 남을 때, 놓칠 때와 헛걸음할 때 비용은</td></tr>
+      <tr><td class="id">주기</td><td>얼마나 자주, 얼마나 앞서 예측하나</td></tr>
+    </table></div>
+    <div class="formula">예측의 가치 = 예측 없이 쓰는 비용 − 예측으로 쓰는 비용<small>기준선 비용에서 새 방법 비용을 뺀 절감액입니다. 음수면 만들지 않습니다.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 이 책 전체 지도</div>
+    <div class="chips"><span class="chip">수요 읽기</span><span class="chip">모델·백테스트</span><span class="chip">재고·발주</span><span class="chip">이탈</span><span class="chip">설비 예지</span><span class="chip">납기</span><span class="chip">가격</span><span class="chip">인력</span><span class="chip">품질·이상</span><span class="chip">운영·캡스톤</span></div>
+    <p>결함 예측의 지표와 불균형 처리는 <a href="defect.html#l4">결함 예측 레슨 4</a>, 기본 분류 평가는 <a href="ml.html#l4">ml.html#l4</a>에서 다뤘으니 이 책에서는 다시 풀지 않습니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>시계열(미래 값을 시간 순서로 맞힘)과 회귀(특성으로 값을 맞힘)를 같다고 보면 안 됩니다. 시계열은 데이터를 무작위로 섞어 나누면 미래 정보가 학습에 새어 들어갑니다(레슨 3). 또 정확도가 높다는 말과 돈이 된다는 말도 다릅니다.</div>
+    <div class="note"><b>예측과 효과는 다른 질문</b> "내일 몇 개 팔릴까"(예측)와 "가격을 내리면 몇 개 더 팔릴까"(효과, 인과)는 다릅니다. 예측은 상관만으로 되지만 효과는 실험이나 교란 통제가 필요합니다. 잘 맞히는 예측 모델로 효과를 읽으면 틀립니다(<a href="#l8">레슨 8</a>).</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Google Flu Trends 의 어긋남</b>Google 은 검색어로 독감 유행을 추정하는 서비스를 운영했습니다. Lazer 등은 2014년 Science 에서 2012~2013 시즌에 이 추정이 미국 CDC 보고의 두 배를 넘었다는 Nature 보도를 소개하고, 약 5천만 개 검색어 중 우연히 맞는 것을 고르는 문제와 검색 환경이 바뀌는 문제를 원인으로 짚었습니다. 교훈은 단순한 기준선(CDC 의 직전 보고)과 늘 비교하고, 새 데이터가 기존 데이터를 대체한다고 믿지 말라는 것입니다.<small class="src">출처: Lazer, Kennedy, King, Vespignani, The Parable of Google Flu: Traps in Big Data Analysis, Science 343, 2014</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">기준선 3개와 비용으로 예측의 가치를 계산하기</p>
+      <p class="pm">준비물: Google Colab 또는 <code>pip install numpy</code> · 약 10분 · <b>가상 예시 데이터</b>(도시락 주문 140일)</p>
+      <ol class="steps">
+        <li>데이터를 만듭니다. 요일 패턴에 약한 증가와 잡음을 더했습니다.
+<pre class="code">import numpy as np
+
+def make_orders(days=140, seed=7):
+    """가상 예시: 도시락 일별 주문 수."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(days)
+    week = np.array([80, 90, 95, 100, 130, 160, 70])[t % 7]
+    base = week + 0.15 * t
+    noise = rng.normal(0, 8, days)
+    return np.round(base + noise).astype(int)
+
+y = make_orders()
+print(len(y), y[:7], y.mean().round(1))</pre>
+        <span class="out">예상 결과: 140 [ 80  93  93  93 127 153  71] 112.7</span></li>
+        <li>앞 112일을 학습, 뒤 28일을 시험으로 나누고 기준선 3개의 MAE(평균 절대 오차)를 잽니다.
+<pre class="code">train, test = y[:112], y[112:]
+f_mean = np.full(len(test), train.mean())
+f_last = np.full(len(test), train[-1])
+f_week = np.array([y[105 + (i % 7)] for i in range(28)])
+for name, f in [("평균", f_mean), ("어제 값", f_last),
+                ("지난주 같은 요일", f_week)]:
+    print(name, "MAE", np.abs(test - f).mean().round(1))</pre>
+        <span class="out">예상 결과: 평균 MAE 22.9 / 어제 값 MAE 30.8 / 지난주 같은 요일 MAE 6.1</span></li>
+        <li>비용으로 바꿉니다. 모자라면 1개당 30(가상, 놓친 매출), 남으면 1개당 6(가상, 폐기 비용)이라고 가정합니다.
+<pre class="code">c_short, c_over = 30, 6
+def cost(actual, f):
+    short = np.clip(actual - f, 0, None)
+    over = np.clip(f - actual, 0, None)
+    return (c_short * short + c_over * over).sum()
+for name, f in [("평균", f_mean), ("어제 값", f_last),
+                ("지난주 같은 요일", f_week)]:
+    print(name, "비용", int(cost(test, f)))</pre>
+        <span class="out">예상 결과: 평균 비용 14728 / 어제 값 비용 25332 / 지난주 같은 요일 비용 2796</span></li>
+        <li>절감액을 계산합니다: 평균 방식에서 지난주 방식으로 바꾸면 14728 − 2796 = 11932(28일, 가상 단위).</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>c_short, c_over = 10, 10</code>으로 바꿔 순위가 바뀌는지 보세요. 데이터 생성의 <code>seed</code>를 바꾸면 숫자가 어떻게 흔들리나요?</p>
+      <details><summary>결과 확인</summary><p>비용이 같아도 지난주 방식이 이깁니다(6424 대 1700). 이 데이터는 요일 패턴이 강하기 때문입니다. 어제 값 기준선이 가장 나쁜 이유는 일요일에서 월요일처럼 요일이 바뀌는 날 크게 틀리기 때문입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">비용 비율이 바뀌면 최선의 예측도 바뀐다</p>
+      <p class="pm">휴대폰에는 파이썬 실행 환경이 없어서 읽고 예측합니다 · PC에서는 위 실습 뒤에 이어 붙여 실행</p>
+      <p><b>예시 1</b> 비용을 모자람 10, 남음 10으로 같게 둡니다.</p>
+      <pre class="code">c_short, c_over = 10, 10
+for name, f in [("평균", f_mean), ("지난주", f_week)]:
+    print(name, int(cost(test, f)))</pre>
+      <ol class="walk">
+        <li><code>c_short, c_over = 10, 10</code> 모자람과 남음의 비용을 같게 놓습니다.</li>
+        <li><code>cost(test, f)</code> 28일 동안 틀린 개수에 비용을 곱해 더합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 평균 방식과 지난주 방식 중 어느 쪽 비용이 낮고, 대략 몇 배 차이일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">평균 6424
+지난주 1700</pre></div><p>해설: 지난주 방식이 약 3.8배 싸게 나옵니다. 비용이 같아도 순위는 오차 크기가 정하기 때문입니다.</p></details>
+      <p><b>예시 2</b> 지난주 예측에 여유를 곱해 봅니다. 비용은 모자람 30, 남음 6입니다.</p>
+      <pre class="code">c_short, c_over = 30, 6
+for k in (1.0, 1.1, 1.2):
+    print(k, int(cost(test, np.round(f_week * k))))</pre>
+      <ol class="walk">
+        <li><code>f_week * k</code> 지난주 값에 k 배를 곱해 일부러 넉넉히 준비합니다.</li>
+        <li><code>np.round</code> 개수는 정수여야 하므로 반올림합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> k 를 키우면 비용은 계속 줄까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">1.0 2796
+1.1 2232
+1.2 4188</pre></div><p>해설: 10% 여유까지는 놓치는 비용이 줄어 이득이지만 20%부터는 남는 비용이 더 커집니다. 모자람이 더 비싸도 무한정 늘리지는 못합니다. 이 최적점이 레슨 4의 주제입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>분회시생</b> 분류·회귀·시계열·생존 네 글자로 질문 유형을 순서대로 외웁니다(예/아니오, 얼마, 앞날, 언제).</p><p><b>결데비주</b> 캔버스 네 칸은 결정·데이터·비용·주기입니다. 이 중 결정이 비어 있으면 나머지를 채우지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">질문 유형 맞히기 (게임)</p>
+      <p>다음 업무 질문의 유형을 말해 보세요. (가) 내일 점심 매출이 얼마일까 (나) 이 쿠폰을 받으면 구매할까 (다) 이 노트북 배터리가 얼마 뒤 교체될까 (라) 다음 달 월요일 오전 9시 콜이 몇 통일까</p>
+      <details><summary>힌트 1</summary><p>답이 숫자인가, 예/아니오인가, 시간 길이인가를 먼저 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>(가)와 (라)는 둘 다 숫자지만 시간 순서가 핵심인 쪽이 있습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 시계열 또는 회귀 (나) 분류 (다) 생존(언제까지) (라) 시계열입니다. (가)는 과거 매출이 시간 순서로 쌓였으니 시계열로 접근합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">내 업무 캔버스 한 장</p>
+      <p>내 업무에서 예측하고 싶은 것 하나를 골라 결정·데이터·비용·주기 네 칸을 한 줄씩 적어 보세요. 결정 칸이 비면 주제를 바꿉니다.</p>
+      <details><summary>힌트 1</summary><p>"그 숫자를 보고 누가 무엇을 다르게 하나"를 먼저 쓰세요.</p></details>
+      <details><summary>힌트 2</summary><p>비용 칸은 틀렸을 때 모자라는 쪽과 남는 쪽을 따로 적습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>예: 결정은 주간 발주량 변경(점장), 데이터는 2년치 일별 판매(예측 시점에 이미 있음), 비용은 품절 1개 30·폐기 1개 6, 주기는 매주 월요일에 7일 앞 예측입니다. 네 칸이 다 채워지면 합격입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>"이 설비가 앞으로 며칠 뒤에 고장 날까"는 어느 유형에 가장 가깝나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="분류는 예/아니오나 종류를 맞히는 문제입니다. 며칠 뒤라는 시간 길이를 묻는 이 질문은 분류가 아닙니다.">분류</button>
+        <button class="opt" type="button" data-ok>생존(사건이 일어날 때까지의 시간)</button>
+        <button class="opt" type="button" data-why="회귀도 숫자를 맞히지만, 아직 고장 나지 않은 설비의 정보(중도절단)를 다루는 데는 생존 분석이 맞습니다.">단순 회귀</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>언제 일어나는지를 묻고 아직 안 일어난 것도 정보로 쓰므로 생존입니다. 기억법: 분회시생의 마지막 글자, 언제는 생존입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>새 예측 모델을 평가할 때 기준선을 먼저 만드는 가장 큰 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="기준선은 최종 모델이 아니라 비교 대상입니다. 기준선을 배포하려는 것이 아니라 새 모델이 그보다 나은지를 재려는 것입니다.">기준선을 그대로 최종 배포하려고</button>
+        <button class="opt" type="button" data-why="기준선이 학습 속도를 높여 주지는 않습니다. 기준선은 속도가 아니라 개선 정도를 재는 잣대입니다.">모델 학습 속도를 올리려고</button>
+        <button class="opt" type="button" data-ok>새 모델이 단순한 방법보다 얼마나 나은지 재려고</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>숫자 하나(MAE 6.1)는 비교 대상이 없으면 좋은지 나쁜지 알 수 없습니다. 항상 기준선 대비 몇 % 나아졌는지로 말하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>예측 방법을 바꿔 28일 비용이 14,728에서 2,796으로 줄었다면 절감액은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="17,524는 두 비용을 더한 값입니다. 절감액은 이전 비용에서 이후 비용을 뺀 값입니다.">17,524</button>
+        <button class="opt" type="button" data-why="약 5.3은 두 값의 비율(14728 나누기 2796)이지 금액이 아닙니다. 절감액은 뺄셈입니다.">약 5.3</button>
+        <button class="opt" type="button" data-ok>11,932</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>14,728 − 2,796 = 11,932. 예측의 가치는 이전 비용에서 이후 비용을 뺀 절감액입니다. 비율은 보조 설명용입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>예측 프로젝트에서 기준선과 가치 평가에 대한 설명으로 옳지 않은 것은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 결정이 바뀌지 않으면 정확도가 높아도 가치가 없습니다.">예측값으로 바뀌는 결정이 없으면 정확해도 가치가 작다</button>
+        <button class="opt" type="button" data-ok>복잡한 모델은 항상 단순한 기준선보다 정확하다</button>
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 모자람과 남음의 비용이 다르면 같은 오차도 가치가 다릅니다.">오류 종류별 비용이 다르면 비용으로 평가한다</button>
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 지난주 같은 요일 값은 대표적인 계절 기준선입니다.">지난주 같은 요일 값도 기준선이 될 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>복잡한 모델이 기준선을 못 이기는 경우는 흔합니다(M3 대회 결론의 요지). 시험 팁: "항상", "반드시"가 들어간 보기는 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">AWS ML Engineer</span></div><p>ADsP 와 빅데이터분석기사는 분류·회귀·시계열 같은 분석 유형을 구분하는 문제와 모델 평가의 기본 개념을 묻습니다. AWS ML Engineer 는 비즈니스 문제를 ML 문제로 바꾸는 단계를 시나리오로 묻습니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>비즈니스 문제의 ML 문제화</b> 업무 질문을 입력, 출력, 평가 지표로 바꾸는 습관을 찾아 보세요.</li>
+    <li><b>M 대회(M-competitions)</b> 여러 예측 방법을 같은 데이터로 겨루는 대회의 결과와 교훈을 읽어 보세요.</li>
+    <li><b>생존 분석</b> 중도절단 개념은 레슨 7에서 직접 계산합니다.</li>
+    <li><b>의사결정 이론</b> 기대 비용 계산은 레슨 4의 뉴스벤더 문제에서 이어집니다.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>질문 유형과 기준선을 잡았습니다. 다음 레슨에서는 편의점 생수 판매 같은 시계열을 추세, 계절성, 잡음으로 쪼개 읽고, 기준선 3개의 오차를 MAE·RMSE·MAPE로 재 봅니다.</span> <a href="#l2">레슨 2로</a></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

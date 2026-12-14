@@ -1,0 +1,217 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 12</span></div>
+  <h2>수요 예측 1: 시계열 읽기</h2>
+  <p class="hook">편의점 생수는 여름에 더 팔리는데, 사실 한 주 안에서는 토요일이 월요일보다 훨씬 더 팔립니다. 모델을 만들기 전에 이 두 가지 리듬부터 눈으로 분리해 봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>수요 예측은 발주, 인력, 생산 계획의 출발점이라 업무 예측 중 가장 흔합니다. 숫자를 한 줄로 늘어놓으면 오르내림만 보이지만, 추세(trend, 장기 흐름), 계절성(seasonality, 일정한 주기의 반복), 잡음(noise, 설명할 수 없는 흔들림)으로 나누면 무엇을 모델에 알려 줘야 하는지 보입니다. 또 오차를 MAE·RMSE·MAPE로 재는 법과 각각의 함정도 여기서 익힙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>바다 파도를 떠올려 보세요. 하루 두 번 오르내리는 밀물과 썰물이 계절성, 몇 달에 걸쳐 조금씩 오르는 해수면이 추세, 순간순간 튀는 물결이 잡음입니다. 파도 높이만 보면 뒤섞여 보여도 셋을 나누면 각각이 보입니다. 한계가 있습니다. 파도는 물리 법칙이 정하지만 판매는 휴일, 행사, 날씨처럼 예고 없는 사건이 끼어듭니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">시계열 분해(decomposition)</span>: 값 = 추세 + 계절성 + 잡음(덧셈형)으로 나눕니다. 계절 효과가 수준에 비례해 커지면 곱셈형을 씁니다.</li>
+      <li><span class="term">기준선 3종</span>: 나이브(naive, 마지막 값 그대로), 이동평균(moving average, 최근 k개 평균), 계절 나이브(seasonal naive, 지난 주기의 같은 시점 값).</li>
+      <li><span class="term">오차 지표</span>: MAE(평균 절대 오차), RMSE(제곱 평균 제곱근 오차), MAPE(평균 절대 백분율 오차), sMAPE(대칭 MAPE). 쓰임과 함정이 다릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 사흘 동안 실제 판매가 10, 12, 8개였고 예측이 11, 10, 9개였습니다. 오차는 −1, +2, −1입니다.</p><p>MAE 는 절댓값 평균이라 (1+2+1)/3 = 1.33, RMSE 는 제곱 평균의 제곱근이라 √((1+4+1)/3) = √2 = 1.41입니다. 큰 오차 2가 RMSE 를 조금 더 끌어올렸습니다. MAPE 는 (10% + 16.7% + 12.5%)/3 = 약 13.1%입니다. 이것이 곧 <b>오차 지표 손계산</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1970 · Box와 Jenkins</b>『Time Series Analysis: Forecasting and Control』이 시계열을 체계적으로 모델링하는 길을 열었습니다. <em>그런데</em> 정교한 모델이 실제로 더 잘 맞히는지는 따로 확인해야 했습니다.</li>
+      <li><b>2000 · M3 대회</b>Makridakis와 Hibon 은 3,003개 시계열로 방법들을 비교했고, 복잡한 방법이 단순한 방법보다 꼭 정확하지는 않다고 보고했습니다. <em>그런데</em> 오차를 재는 잣대 자체가 서로 달랐습니다.</li>
+      <li><b>2006 · Hyndman과 Koehler</b>논문 「Another look at measures of forecast accuracy」는 판매에 0이 섞이면 백분율 오차가 무한대나 정의 불가가 된다고 지적하고 MASE 를 제안했습니다. <em>그런데</em> 지표를 정했어도 모델이 아직 없습니다.</li>
+      <li><b>이 레슨 · 기준선과 지표</b>세 기준선을 세워 지표별로 재 봅니다. 다음 레슨에서 지수평활과 부스팅 모델로 이 기준선을 넘어 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 지표 비교</div>
+    <div class="formula">MAE = (1/n) Σ |yₜ − fₜ| , RMSE = √[(1/n) Σ (yₜ − fₜ)²]<small>y 는 실제값, f 는 예측값입니다. RMSE 는 큰 오차에 더 큰 벌을 줍니다.</small></div>
+    <div class="formula">MAPE = (100/n) Σ |yₜ − fₜ| / |yₜ| , sMAPE = (100/n) Σ 2|yₜ − fₜ| / (|yₜ| + |fₜ|)<small>MAPE 는 실제값이 0에 가까우면 폭발합니다. sMAPE 는 이를 누그러뜨리지만 다른 약점이 있습니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>한 줄 평</th></tr>
+      <tr><td class="id">MAE</td><td>단위가 개수라 설명하기 쉽다</td></tr>
+      <tr><td class="id">RMSE</td><td>큰 실수를 아프게 본다. 단위는 개수</td></tr>
+      <tr><td class="id">MAPE</td><td>백분율이라 상품 간 비교 쉬움, 0 근처 위험</td></tr>
+      <tr><td class="id">sMAPE</td><td>0 근처 완화, 과소·과대 예측을 다르게 벌함</td></tr>
+      <tr><td class="id">WAPE</td><td>Σ|오차| ÷ Σ|실제|. 합계로 나눠 0이 섞여도 계산됨. 실무 수요 예측의 기본 백분율 지표</td></tr>
+      <tr><td class="id">MASE</td><td>MAE ÷ 학습 구간 나이브의 MAE. 1보다 작으면 나이브보다 나음. 단위가 없어 상품 간 비교 가능</td></tr>
+      <tr><td class="id">편향(bias)</td><td>평균(예측 − 실제). 0에서 멀면 한쪽으로 치우친 예측. 오차 크기 지표와 꼭 같이 봄</td></tr>
+    </table></div>
+    <p>쉬운 예시의 숫자로 계산해 봅니다. 실제 10, 12, 8(합 30), 절대 오차 1, 2, 1(합 4)이므로 WAPE = 4 ÷ 30 = 13.3%입니다. 학습 구간에서 "어제 값" 예측의 MAE 가 2였다면 MASE = 1.33 ÷ 2 = 0.67로 나이브보다 낫습니다. 편향은 (+1 − 2 + 1) ÷ 3 = 0이라 치우침이 없습니다. 계절이 있는 데이터의 MASE 는 분모에 계절 나이브의 MAE 를 씁니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>MAPE 는 "실제값 분모"라서 판매가 2개인 날 12개로 예측하면 오차가 500%가 됩니다. 평균 안에 이런 날이 하나만 있어도 전체 MAPE 가 부풀어, 판매가 적은 상품에는 MAE 나 MASE 를 씁니다. 같은 자료(실제 100, 100, 100, 2 / 오차 모두 10)의 WAPE 는 30 ÷ 302 = 9.9%로 차분합니다. 또 MAPE 는 모자라게 예측하면 벌이 최대 100%인데 넘치게 예측하면 끝이 없어서, MAPE 로 모델을 고르면 낮게 예측하는 모델이 뽑히기 쉽습니다.</div>
+    <div class="note"><b>간헐 수요(intermittent demand)</b> 부품이나 느리게 팔리는 상품처럼 0이 대부분인 수요입니다. MAPE 는 계산할 수 없고, 나이브나 평균 예측은 "매일 0.3개" 같은 쓸모없는 값을 냅니다. 전용 방법은 수요가 생기는 간격과 생길 때의 크기를 따로 평활하는 Croston(1972)과 그 편향을 고친 SBA, 단종 위험을 반영하는 TSB 입니다. 평가는 MASE 와 분위수 손실(<a href="#l4">레슨 4</a>)로 하고, 발주는 평균이 아니라 "이번 주기에 몇 개까지 나갈 수 있나"(분위수)로 정합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>0이 섞인 데이터에서 무너진 MAPE</b>Hyndman 과 Koehler 는 2006년 논문에서 Disney 수익률 시계열과 윤활유 판매 시계열에 정확히 0인 관측이 있어 백분율 지표가 무한대나 정의 불가가 된다고 보였습니다. 그 표들에서는 MASE 만 계산할 수 있었습니다. 교훈은 지표를 고르기 전에 데이터에 0과 아주 작은 값이 있는지 먼저 확인하라는 것입니다.<small class="src">출처: Hyndman, Koehler, Another look at measures of forecast accuracy, International Journal of Forecasting 22(4), 679-688, 2006</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">생수 판매 2년치를 분해하고 기준선 3개를 지표로 재기</p>
+      <p class="pm">준비물: Google Colab 또는 <code>pip install numpy</code> · 약 15분 · <b>가상 예시 데이터</b>(편의점 일별 생수 판매 730일)</p>
+      <ol class="steps">
+        <li>데이터를 만듭니다. 요일 효과, 여름 효과, 완만한 증가, 잡음을 곱하고 더했습니다.
+<pre class="code">import numpy as np
+
+def make_water(days=730, seed=11):
+    """가상 예시: 편의점 일별 생수 판매량(2년)."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(days)
+    wk = [.92, .95, .97, 1.0, 1.10, 1.25, 1.15]
+    dow = np.array(wk)[t % 7]
+    summer = 1 + 0.35 * np.sin(2 * np.pi * (t - 80) / 365)
+    mu = (100 + 0.04 * t) * dow * summer
+    return np.round(mu + rng.normal(0, 7, days)).astype(int)
+
+y = make_water()
+print(y[:10], y.min(), y.max(), round(y.mean(), 1))</pre>
+        <span class="out">예상 결과: [61 72 73 63 71 79 81 61 69 52] 52 210 120.2</span></li>
+        <li>7일 이동평균으로 추세를 뽑고, 남은 부분에서 요일별 평균(계절성)과 잔차(잡음)를 구합니다.
+<pre class="code">k = 7
+trend = np.convolve(y, np.ones(k) / k, mode="valid")
+off = k // 2
+detr = y[off:off + len(trend)] - trend
+dow_idx = (np.arange(len(trend)) + off) % 7
+season = np.array([detr[dow_idx == d].mean()
+                   for d in range(7)])
+print("요일 효과:", season.round(1))
+resid = detr - season[dow_idx]
+print("잔차 표준편차:", resid.std().round(1))</pre>
+        <span class="out">예상 결과: 요일 효과: [-15.  -11.7  -8.8  -6.9   5.8  23.8  12.7] / 잔차 표준편차: 7.2</span></li>
+        <li>마지막 8주(56일)를 시험으로 떼어 놓고 기준선 3개를 만들고, 지표 4개를 정의합니다.
+<pre class="code">train, test = y[:-56], y[-56:]
+f_naive = np.full(56, train[-1])
+f_ma7 = np.full(56, train[-7:].mean())
+f_snaive = np.array([train[-7 + i % 7] for i in range(56)])
+
+def mae(a, f): return np.abs(a - f).mean()
+def rmse(a, f): return np.sqrt(((a - f) ** 2).mean())
+def mape(a, f):
+    return 100 * (np.abs(a - f) / np.abs(a)).mean()
+def smape(a, f):
+    d = np.abs(a) + np.abs(f)
+    return 100 * (2 * np.abs(a - f) / d).mean()</pre></li>
+        <li>세 기준선을 지표로 비교합니다.
+<pre class="code">for name, f in [("나이브", f_naive), ("이동평균7", f_ma7),
+                ("계절 나이브", f_snaive)]:
+    r = [g(test, f) for g in (mae, rmse, mape, smape)]
+    print(f"{name:8s} MAE {r[0]:5.2f} RMSE {r[1]:5.2f} "
+          f"MAPE {r[2]:5.2f}% sMAPE {r[3]:5.2f}%")</pre>
+        <span class="out">예상 결과: 나이브 MAE 11.96 RMSE 15.43 MAPE 12.15% sMAPE 12.95% / 이동평균7 MAE 13.43 RMSE 15.54 MAPE 15.71% sMAPE 14.39% / 계절 나이브 MAE 10.21 RMSE 12.31 MAPE 11.43% sMAPE 10.65%</span></li>
+        <li>비용으로 봅니다. 모자람 1개 30, 남음 1개 6(가상 단위)으로 56일 비용을 계산하면 나이브 17028, 계절 나이브 5184입니다. 절감은 17028 − 5184 = 11844입니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 이동평균 창을 3, 7, 14, 28로 바꿔 MAE 를 비교해 보세요. 시험 구간을 앞쪽으로 옮기면 순위가 바뀔까요?</p>
+      <details><summary>결과 확인</summary><p>창을 키울수록 MAE 가 오릅니다(3일 11.68, 7일 13.43, 14일 15.06, 28일 17.05). 창이 길수록 최근의 변화를 늦게 따라가기 때문입니다. 계절 나이브는 요일 패턴을 그대로 가져오므로 세 기준선 중 가장 낫습니다. 같은 예측의 WAPE 는 나이브 12.95%, 계절 나이브 11.06%이고, 편향은 나이브 −7.39(모자라게), 계절 나이브 +7.61(넘치게)입니다. 다음 레슨의 목표는 이 계절 나이브를 넘기는 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">MAPE 의 함정과 이동평균 창의 효과</p>
+      <p class="pm">휴대폰에는 파이썬이 없어 읽고 예측합니다 · PC에서는 위 실습 3단계 뒤에 이어 붙여 실행</p>
+      <p><b>예시 1</b> 실제값 중 하나가 2개로 작은 날입니다.</p>
+      <pre class="code">a = np.array([100, 100, 100, 2])
+f = np.array([90, 110, 100, 12])
+print("MAE", mae(a, f), "MAPE", round(mape(a, f), 1),
+      "sMAPE", round(smape(a, f), 1))</pre>
+      <ol class="walk">
+        <li><code>a</code> 마지막 값 2가 아주 작은 실제 판매입니다.</li>
+        <li><code>f</code> 모든 날 오차가 10개로 같습니다(마지막 날 포함).</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 오차가 똑같이 10인데 MAPE 는 MAE 와 달리 얼마나 커질까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">MAE 7.5 MAPE 130.0 sMAPE 40.7</pre></div><p>해설: 마지막 날의 백분율 오차가 10/2 = 500%이고 나머지가 10%, 10%, 0%라 평균은 130%입니다. sMAPE 는 40.7%로 눌러 주지만 여전히 큽니다.</p></details>
+      <p><b>예시 2</b> 이동평균 창 크기를 바꿉니다.</p>
+      <pre class="code">for k in (3, 14):
+    f = np.full(56, train[-k:].mean())
+    print(k, round(mae(test, f), 2))</pre>
+      <ol class="walk">
+        <li><code>train[-k:]</code> 학습 구간 끝의 k일만 평균에 씁니다.</li>
+        <li><code>np.full(56, …)</code> 56일 모두 같은 값으로 예측합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 창이 3일일 때와 14일일 때 중 MAE 가 낮은 쪽은?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">3 11.68
+14 15.06</pre></div><p>해설: 이 데이터는 판매 수준이 천천히 변하므로 최근 값에 가까울수록 유리합니다. 평평한 데이터라면 반대로 긴 창이 잡음을 지워 더 낫습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>추계잡</b> 추세, 계절, 잡음 순서로 분해합니다. 큰 흐름에서 작은 흔들림 순서입니다.</p><p><b>MAPE 는 분모가 실제값</b> 실제값이 0이면 분모가 0이라 터집니다. 분모에 실제와 예측의 평균을 쓰는 것이 sMAPE 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (게임)</p>
+      <p>신입이 "계절 나이브의 MAE 가 10.21이고 나이브는 11.96이니 계절 나이브가 17.1% 더 좋아요"라고 보고합니다. 계산이 맞는지 확인하고, 더 나은 표현 방법을 말해 보세요.</p>
+      <details><summary>힌트 1</summary><p>개선율 = (기준 − 새 방법) / 기준 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>나이브를 기준으로 두면 분모는 11.96입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(11.96 − 10.21) / 11.96 = 0.146이므로 약 14.6%입니다. 17.1%는 분모를 10.21로 잘못 쓴 값(1.75/10.21)입니다. 기준이 무엇인지 문장에 밝혀야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">손계산</p>
+      <p>실제 20, 30, 50개, 예측 25, 30, 40개일 때 MAE 와 RMSE 를 구하세요.</p>
+      <details><summary>힌트 1</summary><p>오차는 5, 0, 10입니다(절댓값).</p></details>
+      <details><summary>힌트 2</summary><p>RMSE 는 제곱 25, 0, 100의 평균을 먼저 구합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>MAE = (5+0+10)/3 = 5입니다. RMSE = √(125/3) = √41.67 = 약 6.45입니다. RMSE 가 MAE 보다 큰 것은 오차 10이 크기 때문입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>시계열에서 매주 토요일마다 판매가 오르는 패턴은 무엇에 해당하나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>계절성(주기가 고정된 반복)</button>
+        <button class="opt" type="button" data-why="추세는 몇 달 이상에 걸친 장기 방향입니다. 매주 반복되는 패턴은 추세가 아니라 계절성입니다.">추세</button>
+        <button class="opt" type="button" data-why="잡음은 반복되지 않는 임의의 흔들림입니다. 매주 같은 요일에 생기는 일은 규칙이 있으니 잡음이 아닙니다.">잡음</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>주기(여기서는 7일)에 맞춰 되풀이되면 계절성입니다. 계절이 꼭 봄여름가을겨울이라는 뜻은 아닙니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>MAE 와 비교해 RMSE 의 특징으로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="RMSE 는 오차를 제곱하므로 작은 오차보다 큰 오차에 더 민감합니다. 모든 오차를 똑같이 보는 것은 MAE 입니다.">모든 오차를 똑같은 무게로 본다</button>
+        <button class="opt" type="button" data-why="RMSE 의 단위는 원래 값과 같은 개수입니다. 백분율로 나오는 것은 MAPE 쪽입니다.">백분율로 표시된다</button>
+        <button class="opt" type="button" data-ok>큰 오차에 더 큰 벌을 준다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>제곱하면 10은 100, 2는 4로 큰 오차가 훨씬 커집니다. 한 번의 큰 실수가 치명적이면 RMSE 를 봅니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실제 [100, 100, 100, 2], 예측 [90, 110, 100, 12]일 때 MAPE 는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="7.5는 MAE 입니다. MAPE 는 오차를 실제값으로 나눈 백분율의 평균이라 마지막 날 500%가 크게 기여합니다.">7.5%</button>
+        <button class="opt" type="button" data-ok>130%</button>
+        <button class="opt" type="button" data-why="40.7%는 sMAPE 입니다. 분모를 실제와 예측의 평균으로 쓴 값이라 MAPE 보다 작게 나옵니다.">40.7%</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>(10% + 10% + 0% + 500%)/4 = 130%입니다. 오차 크기는 모두 10이지만 분모가 작으면 비율이 폭발합니다. 기억법: 분모가 작으면 MAPE 가 터진다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>시계열 기준선과 지표에 대한 설명 중 옳지 않은 것은? (빅데이터분석기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 계절 나이브는 지난 주기의 같은 시점 값을 그대로 씁니다.">계절 나이브는 지난 주기 같은 시점의 값을 예측으로 쓴다</button>
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 이동평균은 최근 k개 평균이라 창이 길수록 변화에 느립니다.">이동평균은 창이 길수록 최근 변화에 둔감하다</button>
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 분모의 실제값이 0이면 정의되지 않습니다.">실제값이 0이면 MAPE 를 계산할 수 없다</button>
+        <button class="opt" type="button" data-ok>RMSE 는 이상치의 영향을 MAE 보다 덜 받는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>RMSE 는 제곱하므로 이상치에 더 민감합니다. 시험에서 "덜 받는다"와 "더 받는다"를 바꿔 내는 것이 단골입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">Google ML Engineer</span></div><p>ADsP 와 빅데이터분석기사는 시계열의 추세·계절·불규칙 변동 구분, 이동평균, MAE·RMSE·MAPE 계산을 자주 묻습니다. AICE 는 예측 지표를 직접 계산해 해석하는 문제가 나올 수 있습니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>MASE 와 RMSSE</b> M5 대회는 MASE 의 제곱 버전(RMSSE)에 매출 가중치를 준 지표를 썼습니다. 여러 상품을 한 점수로 묶는 법을 찾아 보세요.</li>
+    <li><b>곱셈형 분해</b> 수준에 따라 계절 효과가 커지는 데이터는 로그를 씌워 덧셈형으로 바꿉니다.</li>
+    <li><b>STL 분해</b> 이동평균보다 정교한 분해 방법으로, 계절 효과가 천천히 변하는 데이터에 씁니다.</li>
+    <li><b>자기상관(ACF)</b> 며칠 전 값이 오늘과 얼마나 닮았는지 재서 주기를 찾는 도구입니다. 기본 시계열은 <a href="ml.html#l9">ml.html#l9</a>.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>기준선과 지표를 갖췄습니다. 다음 레슨에서는 지수평활과 Holt-Winters 를 직접 구현하고, 시간 순서를 지키는 롤링 백테스트로 부스팅 모델이 이 기준선을 넘는지 확인합니다.</span> <a href="#l3">레슨 3으로</a></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

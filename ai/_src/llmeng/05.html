@@ -1,0 +1,233 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>Hugging Face Hub 와 Transformers</h2>
+  <p class="hook">모델을 불러오는 코드는 겨우 두 줄입니다. 그 두 줄이 수 기가바이트를 내려받고, 설정에 따라서는 남이 쓴 파이썬 코드까지 내 컴퓨터에서 실행합니다.</p>
+
+  <p class="note">먼저 읽기: <a href="llm.html#l1">llm.html#l1</a> 과 <a href="llm.html#l5">llm.html#l5</a> 에서 토큰화와 서브워드 토크나이저, 사전학습 모델 구조를 배웠습니다. <a href="#l4">레슨 4</a> 에서는 모델을 고르는 기준을 봤습니다. 여기서는 고른 모델을 코드로 불러오고 부품(tokenizer, model, 후처리)을 직접 다룹니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>오픈 모델과 데이터셋 대부분이 Hugging Face Hub 에 올라 있고, 이를 부르는 표준 도구가 Transformers 와 datasets 라이브러리입니다. 한 줄 pipeline 으로 빠르게 시험하다가도, 서비스 단계에서는 부품을 따로 꺼내 쓰고 버전을 고정해야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>Hub 는 거대한 도서관입니다. 책(가중치 파일)과 번역 규칙표(tokenizer)와 책 소개(모델 카드)가 한 서가에 있습니다. pipeline 은 무인 안내 창구라서 질문을 넣으면 번역, 열람, 답변 정리를 한꺼번에 해 줍니다. 한계: 도서관 책은 읽기만 하지만, 일부 서가의 자료는 열람할 때 실행 코드까지 딸려 올 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">Hub 저장소(repository)</span>. 모델 하나는 가중치(safetensors), 설정(config.json), 토크나이저 파일, 모델 카드(README)가 든 저장소입니다. 버전은 git 커밋으로 관리됩니다.</li>
+      <li><span class="term">세 부품</span>. 글을 숫자로 바꾸는 <b>tokenizer</b>, 숫자를 계산하는 <b>model</b>, 출력을 사람이 읽을 값으로 바꾸는 <b>후처리</b>입니다. <span class="term">pipeline</span> 은 이 셋을 묶은 편의 함수입니다.</li>
+      <li><span class="term">Auto 클래스</span>. 모델 이름만 주면 알맞은 구조를 찾아 불러오는 클래스(<code>AutoTokenizer</code>, <code>AutoModelForCausalLM</code> 등)입니다. 같은 코드로 모델을 바꿔 끼울 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 어휘가 [PAD]=0, [UNK]=1, good=2, bad=3, movie=4 인 아주 작은 사전이 있다고 합시다. 「good movie」는 [2, 4] 입니다. 사전에 없는 「great」는 [UNK] 인 1 이 됩니다.</p><p>두 문장을 한 묶음(배치)으로 보내려고 짧은 쪽을 0 으로 채우면(패딩), 채운 자리는 계산에 넣지 말라고 알리는 표(attention mask)가 필요합니다. 이것이 곧 <b>input_ids 와 attention_mask</b> 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2016 · Hugging Face 설립</b>처음에는 10대를 위한 챗봇 앱을 만드는 회사였습니다. <em>그런데</em> BERT 가 나오자(2018) 그 모델을 PyTorch 로 쓰기가 번거로웠습니다.</li>
+      <li><b>2018~2019 · pytorch-pretrained-bert, transformers</b>BERT 를 PyTorch 로 옮긴 코드가 라이브러리로 커졌고, 여러 모델을 같은 인터페이스로 불러오게 되었습니다. <em>그런데</em> 모델 파일을 공유할 자리가 마땅치 않았습니다.</li>
+      <li><b>2020 · Hub 와 datasets</b>모델과 데이터셋을 올리고 내려받는 공용 저장소와 데이터 라이브러리가 자리잡았습니다. <em>그런데</em> 파이썬 pickle 기반 가중치 파일은 열 때 코드가 실행될 위험이 있었습니다.</li>
+      <li><b>2022 · safetensors</b>텐서만 담아 안전하고 빠르게 읽는 형식이 표준이 되었습니다. <em>그런데</em> 모델이 커지며 라이브러리도 무거워졌습니다.</li>
+      <li><b>2025-12 발표, 2026-01 정식 · Transformers v5</b>토크나이저 구조를 정리하고 PyTorch 만 남겨 단순화했습니다. <em>그런데</em> 모델이 크면 내 PC 메모리에 안 들어갑니다. 다음 주제는 양자화입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">pipeline 한 줄과 부품 분해</div>
+    <p>가장 짧은 사용법은 작업 이름만 주는 것입니다.</p>
+<pre class="code"><code>from transformers import pipeline
+clf = pipeline("sentiment-analysis")
+print(clf("good movie"))
+# 출력 형태: [{'label': ..., 'score': ...}]</code></pre>
+    <p>이 한 줄 뒤에서 일어나는 일을 풀면 세 단계입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>단계</th><th>하는 일</th></tr>
+      <tr><td class="id">전처리</td><td>tokenizer 가 글을 input_ids 와 attention_mask 로</td></tr>
+      <tr><td class="id">모델 순전파</td><td>model 이 숫자 점수(logits)를 계산</td></tr>
+      <tr><td class="id">후처리</td><td>softmax 로 확률을 만들고 가장 큰 라벨 선택</td></tr>
+    </table></div>
+    <p>pipeline 에 모델 이름을 주지 않으면 라이브러리가 정한 기본 모델을 내려받습니다. 서비스에서는 이름과 버전을 반드시 직접 지정합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">부품을 직접 쓰는 기본 틀</div>
+<pre class="code"><code>from transformers import AutoTokenizer
+from transformers import AutoModelForCausalLM
+name = "org-name/model-name"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForCausalLM.from_pretrained(name)
+x = tok("안녕하세요", return_tensors="pt")
+y = model.generate(**x, max_new_tokens=20)
+print(tok.decode(y[0], skip_special_tokens=True))</code></pre>
+    <ul class="plain">
+      <li><code>from_pretrained</code> 처음에는 Hub 에서 내려받아 캐시에 저장하고, 다음부터는 캐시를 씁니다. 캐시 위치는 환경 변수 <code>HF_HOME</code> 으로 바꿉니다.</li>
+      <li><code>return_tensors="pt"</code> 파이토치 텐서로 돌려받습니다. input_ids 와 attention_mask 가 함께 옵니다.</li>
+      <li><code>generate</code> 레슨 2 의 샘플링 인자(temperature, top_p 등)를 받는 생성 함수입니다.</li>
+      <li><b>정밀도(dtype) 함정</b> v4 까지는 따로 지정하지 않으면 float32 로 불러와 16비트로 저장된 모델이 메모리를 두 배 썼습니다. v5 부터는 저장된 정밀도 그대로 불러오는 것이 기본입니다(v5.0.0 릴리스 노트). 옛 코드의 <code>torch_dtype</code> 인자는 <code>dtype</code> 으로 이름이 바뀌었으니 쓰는 버전을 확인하세요.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>Auto 클래스</th><th>쓰임</th></tr>
+      <tr><td class="id">AutoModel</td><td>헤드 없는 본체. 은닉 벡터(임베딩) 추출</td></tr>
+      <tr><td class="id">...ForSequenceClassification</td><td>문장 분류(감성, 주제)</td></tr>
+      <tr><td class="id">...ForTokenClassification</td><td>토큰마다 라벨(개체명 인식)</td></tr>
+      <tr><td class="id">...ForCausalLM</td><td>다음 토큰 생성(GPT 계열)</td></tr>
+    </table></div>
+    <p>채팅 모델은 모델마다 대화 형식이 다릅니다. 직접 문자열을 이어 붙이지 말고 토크나이저의 <code>apply_chat_template</code> 로 대화 목록을 모델이 학습한 형식으로 바꿉니다. v5 부터는 토큰 id 만이 아니라 다른 토크나이저 호출처럼 input_ids 와 attention_mask 가 든 묶음(BatchEncoding)을 돌려주므로, v4 용 예제 코드는 그대로 안 돌 수 있습니다(v5.0.0 릴리스 노트).</p>
+    <div class="trap"><b>자주 틀리는 함정</b>토크나이저와 모델은 반드시 <b>같은 저장소(같은 어휘)</b> 의 것을 써야 합니다. 다른 모델의 토크나이저로 만든 id 를 넣으면 코드는 돌아가는데 엉뚱한 단어로 읽혀 결과가 망가집니다. 또 디코더 전용 모델로 배치 생성을 할 때는 왼쪽 패딩을 권장합니다(오른쪽 패딩이면 마지막 토큰 뒤에 빈칸이 붙어 이어 쓰기가 어긋납니다).</div>
+  </div>
+
+  <div class="blk"><div class="lab">데이터, 캐시, 안전</div>
+    <ul class="plain">
+      <li><b>datasets</b> <code>load_dataset(이름)</code> 으로 데이터를 불러오고 <code>.map</code> 으로 일괄 변환합니다. <code>streaming=True</code> 는 전부 내려받지 않고 조금씩 읽습니다.</li>
+      <li><b>버전 고정</b> <code>revision=커밋 해시</code> 를 주면 모델 저장소가 나중에 바뀌어도 같은 파일을 받습니다. 재현성의 핵심입니다.</li>
+      <li><b>gated 모델</b> 이용 조건에 동의해야 받는 모델이 있습니다. 계정 토큰(환경 변수 <code>HF_TOKEN</code>)으로 인증하며 토큰은 코드에 적지 않습니다.</li>
+      <li><b>trust_remote_code</b> 저장소의 파이썬 코드를 내려받아 실행하는 옵션입니다. 출처를 모르는 저장소에는 켜지 않습니다.</li>
+      <li><b>내려받기 도구</b> 명령줄에서는 <code>hf download</code> (구버전은 <code>huggingface-cli download</code>)를 씁니다. 버전 확인.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>모델 파일이 .safetensors 이면 안전하고 .bin(pickle 기반)이면 위험할 수 있습니다. 다만 safetensors 라도 <code>trust_remote_code=True</code> 로 부르면 저장소의 코드가 실행되므로 별개의 위험입니다. pickle 계열 파일을 꼭 열어야 하면 PyTorch 의 <code>weights_only</code> 방식으로 엽니다(<a href="aisec.html#l1">aisec.html#l1</a>).</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>가중치 파일 형식과 코드 실행 위험</b>파이썬의 pickle 형식은 파일을 열 때 임의 코드를 실행할 수 있습니다. 이 때문에 Hugging Face 는 텐서 데이터만 담는 safetensors 형식을 만들어 모델 저장의 기본 형식으로 쓰고 있습니다. 교훈: 모델 파일도 내려받은 실행 파일처럼 출처를 따져야 하고, 형식 선택이 보안 정책입니다.<small class="src">출처: Hugging Face, safetensors 문서</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">pipeline 의 세 단계를 넘파이로 손수 만들기</p>
+      <p class="pm">준비물: 파이썬, numpy · 약 12분. 가중치는 학습한 것이 아니라 무작위입니다.</p>
+      <ol class="steps">
+        <li>어휘표와 tokenize 함수를 만듭니다.
+<pre class="code"><code>import numpy as np
+vocab = {"[PAD]": 0, "[UNK]": 1, "good": 2,
+         "bad": 3, "movie": 4}
+def tokenize(text):
+    return [vocab.get(w, 1) for w in text.lower().split()]
+print(tokenize("Good movie great"))</code></pre><span class="out">예상 결과: [2, 4, 1]</span></li>
+        <li>모델(임베딩 평균 + 선형층)과 후처리를 만들고, 패딩이 결과를 바꾸지 않는지 봅니다.
+<pre class="code"><code>rng = np.random.default_rng(0)
+emb = rng.normal(size=(5, 4))
+W = rng.normal(size=(4, 2))
+def model(ids, mask):
+    h = emb[ids] * mask[:, None]
+    return (h.sum(0) / mask.sum()) @ W
+def run(text, pad_to=1):
+    ids = tokenize(text)
+    mask = [1] * len(ids)
+    n = max(pad_to - len(ids), 0)
+    ids, mask = ids + [0] * n, mask + [0] * n
+    z = model(np.array(ids), np.array(mask))
+    p = np.exp(z - z.max()); p /= p.sum()
+    return ids, mask, np.round(p, 3)</code></pre></li>
+        <li>같은 문장을 패딩 없이, 길이 5 로 패딩해서 돌립니다.
+<pre class="code"><code>print(run("good movie"))
+print(run("good movie", pad_to=5))</code></pre><span class="out">예상 결과: ([2, 4], [1, 1], array([0.852, 0.148])) 과 ([2, 4, 0, 0, 0], [1, 1, 0, 0, 0], array([0.852, 0.148]))</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>model</code> 안의 <code>* mask[:, None]</code> 과 나눗셈의 <code>mask.sum()</code> 을 <code>len(ids)</code> 방식(마스크 무시)으로 바꿔 보세요. 패딩 길이에 따라 확률이 달라집니다.</p>
+      <details><summary>결과 확인</summary><p>마스크를 쓰면 패딩이 있든 없든 확률이 같아 [0.852, 0.148] 입니다. 마스크를 무시하면 0 번 행(PAD)의 임베딩이 평균에 섞여 결과가 달라집니다. 확률 값이 한쪽으로 쏠린 것은 가중치가 무작위이기 때문입니다. 실제 pipeline 에서는 학습된 가중치가 이 자리에 들어갑니다. (실행 확인: numpy 2.x)</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">transformers 출력 모양 읽고 예측하기</p>
+      <p class="pm">transformers 설치와 모델 내려받기는 용량과 시간이 커 휴대폰에서 어렵습니다. PC 에서는 <code>pip install transformers torch</code> 후 실행합니다(버전 확인). 아래 값은 모두 가상입니다.</p>
+
+      <p><b>예시 1. pipeline 출력 읽기</b></p>
+<pre class="code"><code>clf = pipeline("sentiment-analysis")
+print(clf(["good movie", "bad movie"]))</code></pre>
+      <ol class="walk">
+        <li><code>pipeline("sentiment-analysis")</code> 기본 감성 모델과 토크나이저를 한 번에 불러옵니다.</li>
+        <li>리스트로 두 문장을 한 번에 넣으면 문장마다 결과가 하나씩 나옵니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 출력은 몇 개의 항목이고 각 항목에는 어떤 키가 있을까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">[{'label': 'POSITIVE', 'score': 0.99},
+ {'label': 'NEGATIVE', 'score': 0.99}]</pre></div><p>해설: 문장 수만큼 딕셔너리가 나오고 label 과 score 가 있습니다. score 는 softmax 확률 중 최대값입니다. 모델에 따라 라벨 이름과 값은 달라집니다.</p></details>
+
+      <p><b>예시 2. 배치 토크나이저 출력</b></p>
+<pre class="code"><code>b = tok(["good movie", "bad"], padding=True,
+        return_tensors="pt")
+print(b["input_ids"].shape)
+print(b["attention_mask"])</code></pre>
+      <ol class="walk">
+        <li><code>padding=True</code> 짧은 문장을 가장 긴 문장 길이에 맞춰 채웁니다.</li>
+        <li><code>attention_mask</code> 실제 토큰은 1, 채운 자리는 0 입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 두 번째 문장 「bad」의 마스크는 어떤 모양일까요? (특수 토큰이 앞뒤로 붙는 모델이라고 가정)</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">torch.Size([2, 4])
+tensor([[1, 1, 1, 1],
+        [1, 1, 1, 0]])</pre></div><p>해설: 첫 문장은 시작·끝 특수 토큰을 포함해 4칸이고, 둘째는 3칸이라 끝이 패딩입니다. 특수 토큰 유무와 길이는 모델의 토크나이저마다 다릅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>토 · 모 · 후</b> 토크나이저, 모델, 후처리. pipeline 은 이 세 부품을 한 줄로 묶은 것입니다.</p><p><b>한 집 한 쌍</b> 토크나이저와 모델은 같은 저장소 이름으로 한 쌍으로 부릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 5</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기</p>
+      <p>아래 코드는 오류 없이 돌아가지만 결과가 엉뚱합니다. 틀린 곳과 이유를 찾으세요.</p>
+<pre class="code"><code>tok = AutoTokenizer.from_pretrained("org/model-A")
+model = AutoModelForCausalLM.from_pretrained("org/model-B")
+x = tok("안녕하세요", return_tensors="pt")
+y = model.generate(**x, max_new_tokens=20)</code></pre>
+      <details><summary>힌트 1</summary><p>input_ids 의 숫자는 무엇을 기준으로 정해지나요?</p></details>
+      <details><summary>힌트 2</summary><p>model-B 의 어휘표에서 같은 숫자는 같은 단어일까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>토크나이저는 model-A 것이고 모델은 model-B 것입니다. 토크나이저의 어휘표가 만든 id 를 model-B 는 자기 어휘표 기준으로 읽으므로 같은 숫자가 다른 단어를 뜻하고, 임베딩 행이 어긋나 엉뚱한 출력이 나옵니다. 어휘 크기가 같으면 오류도 나지 않아 더 찾기 어렵습니다. 같은 저장소 이름으로 한 쌍으로 불러야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>attention_mask 의 역할은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="학습률이나 확률 분포를 조절하는 것은 attention_mask 가 아닙니다. temperature 같은 생성 설정의 역할입니다.">출력 확률을 낮추는 것</button>
+        <button class="opt" type="button" data-ok>패딩으로 채운 자리를 계산에서 무시하도록 알리는 것</button>
+        <button class="opt" type="button" data-why="어휘표 자체는 토크나이저가 가진 사전입니다. 마스크는 토큰 하나하나가 진짜인지 패딩인지를 표시하는 0 과 1 의 배열입니다.">어휘표를 줄이는 것</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 실제 토큰은 1, 패딩은 0 입니다. 「마스크 = 빈칸 표시」로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>pipeline 이 내부에서 하는 세 단계를 순서대로 고른 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="후처리를 먼저 할 수는 없습니다. 모델 출력이 있어야 라벨로 바꿀 수 있으므로 후처리는 마지막입니다.">후처리, 모델, 토크나이저</button>
+        <button class="opt" type="button" data-why="모델 학습은 pipeline 호출 때 일어나지 않습니다. pipeline 은 이미 학습된 모델로 추론만 합니다.">토크나이저, 학습, 평가</button>
+        <button class="opt" type="button" data-ok>토크나이저(전처리), 모델(순전파), 후처리</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 글을 숫자로, 숫자를 점수로, 점수를 라벨로 바꾸는 순서입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>출처가 불분명한 저장소의 모델을 시험하려 합니다. 가장 안전한 선택은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>safetensors 형식이고 trust_remote_code 를 켜지 않은 채 격리된 환경에서 연다</button>
+        <button class="opt" type="button" data-why="trust_remote_code=True 는 저장소의 파이썬 코드를 내 환경에서 실행합니다. 출처가 불분명하면 가장 피해야 하는 설정입니다.">trust_remote_code=True 로 한 번에 불러온다</button>
+        <button class="opt" type="button" data-why="pickle 기반 .bin 파일은 열 때 임의 코드가 실행될 수 있어 출처 불명 파일에는 위험합니다. 파일 크기와 안전성은 관계가 없습니다.">.bin 파일이 더 작으니 그것을 받는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 형식(safetensors)과 코드 실행 옵션을 모두 확인합니다. 둘 중 하나만 안전해서는 부족합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>Hugging Face 생태계에 대한 설명으로 옳지 않은 것은? (NVIDIA Gen AI 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. revision 에 커밋 해시를 주면 저장소가 나중에 바뀌어도 같은 파일을 받습니다.">revision 으로 특정 커밋의 모델 파일을 고정해 재현성을 높일 수 있다</button>
+        <button class="opt" type="button" data-ok>AutoTokenizer 로 불러온 토크나이저는 어떤 모델과 짝지어도 항상 올바른 결과를 낸다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. AutoModelForSequenceClassification 같은 헤드가 붙은 클래스가 분류 점수를 냅니다.">AutoModelFor... 클래스는 과제에 맞는 출력 헤드가 붙은 모델을 불러온다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. datasets 의 streaming 은 전체를 내려받지 않고 필요한 만큼 읽습니다.">datasets 의 streaming 모드는 전체를 내려받지 않고 읽을 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>토크나이저는 모델과 같은 어휘로 짝을 이뤄야 합니다. 「항상 올바른 결과」라는 단정 보기를 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">NVIDIA Gen AI</span><span class="chip">Google ML Engineer</span><span class="chip">Databricks ML</span><span class="chip">AWS ML Engineer</span></div>
+    <p>사전학습 모델 재사용, 토크나이저와 모델의 짝, 모델 레지스트리와 버전 고정을 묻는 개념과 시나리오 문제에서 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Trainer 와 PEFT</b> 작은 데이터로 미세조정하는 도구입니다. <a href="llm.html#l7">llm.html#l7</a> 과 이어집니다.</li>
+      <li><b>accelerate 와 device_map</b> 큰 모델을 여러 장치에 나눠 올리는 방법입니다.</li>
+      <li><b>Text Generation Inference(TGI)</b> Hub 모델을 서버로 띄우는 Hugging Face 의 도구입니다. 지금은 유지보수 모드라 새로 시작한다면 <a href="#l9">레슨 9</a> 의 엔진 표를 보고 고르세요.</li>
+      <li><b>모델 카드 작성</b> 내가 만든 모델을 Hub 에 올릴 때 쓰는 카드 항목입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>모델을 불러오는 법을 알았으니 이제 쓸모 있는 과제에 연결합니다. 다음 레슨은 분류, 개체명 인식, 의미 검색을 고전 방법과 LLM 으로 비교합니다. <a href="#l6">레슨 6</a></span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

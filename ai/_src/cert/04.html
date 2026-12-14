@@ -1,0 +1,116 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>빅데이터분석기사: 필기 4과목과 실기 코딩</h2>
+  <p class="hook">정확도 80%인 암 검진 모델이 실제 환자 60명 중 30명을 놓쳤습니다. 이 모델은 좋은 모델일까요? (가상 예시)</p>
+<div class="blk"><div class="lab">왜 필요할까?</div>
+<div class="why-box"><p>국내에서 데이터 직무 서류에 가장 많이 쓰이는 국가기술자격 중 하나입니다. 필기로 개념을 확인하고, 실기로 코드를 직접 짜야 해서 이론과 구현을 함께 점검할 수 있습니다.</p></div>
+</div><div class="blk"><div class="lab">비유</div>
+<div class="analogy"><p>요리 자격시험과 같습니다. 필기는 재료와 위생 이론을, 실기는 주어진 재료로 제한 시간 안에 요리를 완성하게 합니다. 한계: 시험 데이터는 깔끔한 편이라 실제 현장의 지저분한 데이터와 거리가 있습니다.</p></div>
+</div><div class="blk"><div class="lab">핵심 개념 3가지</div>
+<ol class="key"><li><span class="term">필기 + 실기 두 관문</span> 필기는 과목별 최저점이 있고, 실기는 코딩으로 100점 중 60점 이상이어야 합니다.</li><li><span class="term">분석 흐름이 시험 틀</span> 기획 → 탐색 → 모델링 → 해석의 4과목이 곧 분석 프로세스입니다.</li><li><span class="term">실기는 템플릿 싸움</span> 시간이 제한되므로 pandas·sklearn(파이썬의 데이터 처리·머신러닝 도구) 사용 흐름을 손에 익혀야 합니다.</li></ol>
+</div><div class="blk"><div class="lab">쉬운 예시</div>
+<div class="ex"><p><b>가상 예시</b> 메일 100통 중 스팸이 10통입니다. 스팸 필터가 8통을 잡고 2통을 놓쳤고, 멀쩡한 메일 4통을 스팸으로 잘못 걸렀습니다.</p><p>표로 보면 TP=8(스팸을 스팸으로), FN=2(놓침), FP=4(오탐, 잘못 잡음), TN=86(멀쩡한 메일을 멀쩡하다고 맞힘)입니다. 정확도 = (8 + 86) ÷ 100 = 0.94. 정밀도 = 8 ÷ (8 + 4) ≒ 0.67. 재현율 = 8 ÷ (8 + 2) = 0.8.</p><p>정확도는 전체 중 맞힌 비율, 정밀도는 스팸이라고 한 것 중 진짜 스팸의 비율, 재현율은 진짜 스팸 중 찾아낸 비율입니다. 정확도는 높은데 걸러 낸 스팸의 3분의 1은 오탐입니다. 이것이 곧 혼동행렬과 정밀도·재현율의 차이입니다.</p></div>
+</div><div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+<ol class="chain"><li><b>2020 · 빅데이터분석기사 첫 시행</b>빅데이터 분석 인력을 위한 국가기술자격이 시작됐습니다. 과기정통부와 통계청이 2020년 11월 23일 「첫 시행」 보도자료를 냈습니다. 다만 2020년 말로 잡혔던 제1회는 코로나19로 취소되어 실제 첫 필기는 제2회(2021년 4월 17일)였다고 전해집니다(IT위키·언론 보도 기준, 공식 공지는 확인 필요). <em>그런데</em> 필기만으로는 코드를 짤 줄 아는지 알 수 없습니다.</li><li><b>필기 + 실기 구조</b>필기에 합격한 뒤 코딩 실기를 보는 두 관문 구조입니다. <em>그런데</em> 실기 형식이 회차에 따라 다듬어지므로 접수 때 최신 안내를 확인해야 합니다.</li><li><b>2021 · 합격률</b>민간 정리 자료에 따르면 2021년 필기 43.70%, 실기 60.28%였습니다. <em>그런데</em> 이 수치는 응시자 수와 함께 해마다 변합니다.</li><li><b>2026 · 제12회, 제13회</b>제12회 필기 4월 4일, 실기 6월 20일, 제13회 필기 9월 5일, 실기 11월 28일로 안내되었습니다. 다음 레슨 AICE는 코딩을 온라인 실기 중심으로 묻습니다.</li></ol>
+</div><div class="blk"><div class="lab">시험 구조 표</div>
+<div class="tbl"><table><tr><th>항목</th><th>필기 / 실기</th></tr><tr><td class="id">주관</td><td>국가기술자격. 시행 기관은 한국데이터산업진흥원, 접수는 dataq.or.kr</td></tr><tr><td class="id">과목</td><td>필기 4과목: 빅데이터 분석 기획, 빅데이터 탐색, 빅데이터 모델링, 빅데이터 결과 해석. 실기 1과목(빅데이터 분석 실무)</td></tr><tr><td class="id">문항</td><td>필기 80문항(과목당 20문항, 과목마다 100점 만점으로 채점). 실기는 공식 표기가 통합형(필답형 + 작업형)이고, KDATA 실기 체험환경 안내(2023-10-24)의 구성은 작업형 6문항 100점: 제1유형 3문항(각 10점), 제2유형 1문항(40점), 제3유형 2문항(각 15점, 소문항 합산). 유형·문항 수·배점은 회차마다 다를 수 있다고 적혀 있음</td></tr><tr><td class="id">시간</td><td>필기 120분. 실기 180분(CBT)</td></tr><tr><td class="id">합격 기준</td><td>필기: 과목당 100점 만점으로 모든 과목 40점 이상(20문항 중 8문항 이상)이고 전 과목 평균 60점 이상(80문항 중 48문항 이상). 실기: 100점 만점 60점 이상</td></tr><tr><td class="id">응시 자격</td><td>대졸(예정), 전문대졸+경력, 기사 이상 자격, 4년 이상 경력 등 9가지 중 하나. 졸업·경력 증빙서류 제출</td></tr><tr><td class="id">유효 기간</td><td>필기 합격 발표일부터 2년간 필기 면제. 최종 취득한 기사 자격 자체에는 갱신 제도가 안내되어 있지 않음</td></tr><tr><td class="id">형식</td><td>필기 객관식, 실기는 CBT 통합형(필답형 + 코딩 작업형). 작업형 언어는 파이썬과 R 중 선택(KDATA 실기 체험환경 안내 2023-10-24 기준, 접수 때 최신 안내 확인). 계산기 사용 불가(필기)</td></tr><tr><td class="id">응시료</td><td>필기 17,800원, 실기 40,800원 (dataq.or.kr 검정수수료, 2026-11 기준, 변동 가능)</td></tr></table></div><div class="note"><b>확인 기준일</b> 2026-11. 공식 사이트: <a href="https://www.dataq.or.kr">dataq.or.kr</a>, <a href="https://www.q-net.or.kr">q-net.or.kr</a>. 응시료·일정은 변동 가능, 최종 값은 접수 전 공식 안내로 확인하세요. 정기 시행은 연 2회이며 2026년 제13회 실기는 11월 28일로 안내되었습니다. 2026-12-13 기준 dataq.or.kr 일정표에는 2026년 회차(제13회 실기 발표 12월 18일)까지만 올라 있고 2027년 일정은 아직 없습니다.</div>
+</div><div class="blk"><div class="lab">과목별 출제 영역과 책 대응</div>
+<div class="tbl"><table><tr><th>과목 출제 영역</th><th>이 묶음에서 공부할 곳</th></tr><tr><td class="id">분석 기획: 문제 정의, 데이터 수집·저장, 분석 계획</td><td><a href="mlops.html#l1">mlops l1</a>, <a href="mlops.html#l2">mlops l2</a>, <a href="mlops.html#l3">mlops l3</a></td></tr><tr><td class="id">탐색: EDA, 결측·이상치, 상관, 통계량</td><td><a href="python.html#l5">python l5</a>, <a href="python.html#l6">python l6</a>, <a href="math.html#l7">math l7</a></td></tr><tr><td class="id">탐색: 변수 선택, 불균형, 특성 공학</td><td><a href="ml.html#l8">ml l8</a>, <a href="python.html#l7">python l7</a></td></tr><tr><td class="id">모델링: 지도·비지도, 앙상블, 과적합</td><td><a href="ml.html#l2">ml l2</a>, <a href="ml.html#l3">ml l3</a>, <a href="ml.html#l6">ml l6</a>, <a href="ml.html#l7">ml l7</a></td></tr><tr><td class="id">결과 해석: 평가 지표, 모형 비교, 시각화</td><td><a href="ml.html#l4">ml l4</a>, <a href="ml.html#l10">ml l10</a>, <a href="mlops.html#l7">mlops l7</a></td></tr><tr><td class="id">실기: 전처리, 모델링, 통계 검정 코드</td><td><a href="python.html#l5">python l5</a>, <a href="python.html#l7">python l7</a>, <a href="math.html#l7">math l7</a></td></tr></table></div>
+</div><div class="blk"><div class="lab">빈출 개념 목록</div>
+<ul class="plain"><li><b>기획</b> 분석 프로세스, 데이터 수집 방식(크롤링은 웹에서 자료를 긁어 오는 일, API, 로그), 개인정보 비식별화, 분석 환경(하둡, 스파크: 큰 데이터를 여러 컴퓨터로 나눠 처리하는 도구).</li><li><b>탐색</b> 결측치(빈 값) 처리(삭제, 평균·중앙값 대체), 이상치(다른 값과 크게 동떨어진 값: IQR, Z점수). IQR(사분위 범위)은 Q3(위쪽 25% 경계)에서 Q1(아래쪽 25% 경계)을 뺀 값입니다. 일반적으로 Q1 − 1.5×IQR 미만이거나 Q3 + 1.5×IQR 초과인 값을 이상치로 봅니다(상자그림의 수염 바깥 점). 평균에서 표준편차 몇 배 떨어졌는지 보는 방식은 Z점수이고, 최댓값·최솟값이라고 모두 이상치는 아닙니다. 변수 변환, 상관분석, 표본·모수 검정(t검정, 카이제곱).</li><li><b>모델링</b> 회귀, 로지스틱, 의사결정나무, 랜덤 포레스트, 부스팅, SVM, K-means, 교차검증(데이터를 나눠 번갈아 검증하는 방법), 과적합(학습 데이터에만 잘 맞는 문제) 방지.</li><li><b>결과 해석</b> 혼동행렬, 정밀도, 재현율, F1, ROC-AUC, RMSE, 모형 비교, 결과 시각화.</li></ul>
+</div><div class="blk"><div class="lab">실기 대비: 파이썬 pandas·sklearn 흐름</div>
+<p>작업형은 데이터가 주어지고 코드를 직접 작성합니다. 공식 안내(dataq.or.kr)의 종목 표는 실기를 「통합형(필답형, 작업형) 100점 180분」으로 적습니다. 유형 구성은 KDATA 가 낸 실기 체험환경 안내(2023-10-24)에 나옵니다. 작업형 제1유형 3문항 30점, 제2유형 1문항 40점, 제3유형 2문항 30점으로 합계 100점이고, 회차마다 달라질 수 있다는 단서가 붙어 있습니다. 접수한 회차의 공지를 꼭 확인하세요.</p><ul class="plain"><li><b>유형1 데이터 처리</b> 결측·정렬·그룹 집계·조건 필터로 값 하나를 구합니다. pandas를 얼마나 잘 쓰는지가 승부입니다.</li><li><b>유형2 모델링</b> 분류 또는 회귀 모델을 만들고 예측 결과를 지정 형식의 CSV로 저장합니다.</li><li><b>유형3 통계 검정</b> t검정, 카이제곱, 회귀 계수 해석 같은 값을 구합니다.</li></ul><pre class="code"><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import roc_auc_score
+
+tr = pd.read_csv('train.csv')
+y = tr['target']
+X = pd.get_dummies(tr.drop(columns=['id', 'target']))
+Xt, Xv, yt, yv = train_test_split(
+    X, y, test_size=0.2, random_state=0, stratify=y)
+rf = RandomForestClassifier(random_state=0).fit(Xt, yt)
+print(roc_auc_score(yv, rf.predict_proba(Xv)[:, 1]))</code></pre><div class="note">실제 시험 환경의 라이브러리 버전, 제출 파일 이름·열 이름은 회차 안내를 따르세요. 위 코드는 흐름 예시입니다.</div><div class="note"><b>시험 환경의 제약 (KDATA 체험환경 안내 2023-10-24)</b> 코드를 한 줄씩 실행할 수 없고 전체를 한 번에 돌립니다. 자동완성·그래프·단축키가 없습니다. 한 번 실행은 1분을 넘기면 강제로 취소됩니다. 제공된 패키지만 쓰고 추가 설치는 못 합니다. 그래서 print 로 중간 값을 찍어 확인하는 습관, 함수 이름을 손으로 외우는 연습, 1분 안에 끝나는 가벼운 모델이 필요합니다. 제출은 여러 번 할 수 있고 마지막 제출이 채점됩니다. 체험환경은 dataq.or.kr 에서 미리 써 볼 수 있습니다.</div>
+</div><div class="blk"><div class="lab">손으로 따라가기: 혼동행렬 지표</div>
+<p>TP=40, FP=10, FN=20, TN=130 (합계 200)일 때를 계산합니다.</p><ul class="plain"><li>정확도 = (40 + 130) ÷ 200 = 0.85</li><li>정밀도 = 40 ÷ (40 + 10) = 0.8</li><li>재현율 = 40 ÷ (40 + 20) = 0.667</li><li>F1 = 2·40 ÷ (2·40 + 10 + 20) = 80 ÷ 110 = 0.727</li></ul><div class="formula">F1 = 2PR ÷ (P + R) = 2TP ÷ (2TP + FP + FN)<small>정밀도와 재현율의 조화평균. 둘 다 높아야 커집니다.</small></div>
+</div><div class="blk"><div class="lab">자주 틀리는 함정</div>
+<div class="trap"><b>자주 틀리는 함정</b><b>정밀도 vs 재현율</b> 정밀도는 예측한 양성 중 실제 양성, 재현율은 실제 양성 중 찾은 비율입니다. 분모가 TP+FP 인지 TP+FN 인지 확인하세요.</div><div class="trap"><b>자주 틀리는 함정</b><b>검증 vs 테스트 데이터</b> 하이퍼파라미터(사람이 미리 정하는 설정값) 조정은 검증(교차검증)으로, 최종 성능 보고는 한 번도 안 쓴 테스트로 합니다.</div><div class="trap"><b>자주 틀리는 함정</b><b>get_dummies 열 불일치</b> train 과 test 에 각각 적용하면 열이 달라 예측이 실패합니다. 합쳐서 인코딩하거나 reindex 로 맞춥니다.</div><div class="trap"><b>자주 틀리는 함정</b><b>필기 과락</b> 평균 60점이어도 한 과목이 40점 미만이면 불합격입니다.</div>
+</div><div class="blk"><div class="lab">준비 기간과 학습 순서</div>
+<ul class="plain"><li>필기 4~6주, 실기 4~6주를 따로 잡습니다 (개인차가 크니 내 하루 공부 시간으로 계산해 보세요). 파이썬 경험이 없으면 실기 전에 pandas부터 익히세요.</li><li>필기는 통계·모델링 개념과 평가 지표를 먼저 공부하고, 기획·수집은 마지막에 외웁니다.</li><li>실기는 유형1을 매일 한 문제씩 풉니다. 유형2는 코드 틀을 통째로 외우지 말고 흐름(분리 → 전처리 → 학습 → 평가 → 저장)을 외웁니다.</li></ul>
+</div><div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>2021년 합격률 한 번 보기</b>와우패스 통계를 인용한 민간 정리 자료는 2021년 필기 응시 14,920명 중 6,520명 합격(43.70%), 실기 4,683명 중 2,823명 합격(60.28%)이라고 전합니다. 필기에서 절반 가까이가 걸러지고 실기는 상대적으로 통과율이 높았다는 뜻입니다. 공식 통계와 다를 수 있습니다.<small class="src">출처: 민간 정리 자료가 인용한 와우패스 통계 (2026-11 검색 확인). 한국데이터산업진흥원과 Q-net 에서 이 종목의 연도별 공식 통계표를 찾지 못해 공식 값은 확인 필요</small></div>
+</div><div class="blk"><div class="lab">따라 하는 실습</div>
+<div class="practice"><p class="pt">sklearn 내장 데이터로 분류 흐름과 임계값 효과 따라 하기</p><p class="pm">준비물: Google Colab 또는 내 PC 파이썬(scikit-learn) · 약 15분</p><ol class="steps"><li>데이터를 불러와 학습·검증으로 나눕니다.<pre class="code"><code>from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+X, y = load_breast_cancer(return_X_y=True, as_frame=True)
+Xt, Xv, yt, yv = train_test_split(
+    X, y, test_size=0.2, random_state=0, stratify=y)
+print(Xt.shape, Xv.shape)</code></pre><span class="out">예상 결과: (455, 30) (114, 30)</span></li><li>랜덤 포레스트(결정나무 여러 개를 모은 모델)를 학습하고 확률로 예측합니다.<pre class="code"><code>from sklearn.ensemble import RandomForestClassifier
+rf = RandomForestClassifier(random_state=0).fit(Xt, yt)
+pr = rf.predict_proba(Xv)[:, 1]
+p = (pr &gt;= 0.5).astype(int)</code></pre><span class="out">예상 결과: 출력 없음</span></li><li>혼동행렬과 정밀도, 재현율을 봅니다. 이 데이터에서 1 은 양성(악성이 아닌 양성 종양)입니다.<pre class="code"><code>from sklearn.metrics import confusion_matrix
+from sklearn.metrics import precision_score, recall_score
+print(confusion_matrix(yv, p))
+print(round(precision_score(yv, p), 2),
+      round(recall_score(yv, p), 2))</code></pre><span class="out">예상 결과: [[40  2] [ 4 68]] 그리고 0.97 0.94</span></li><li>임계값(양성이라고 판단하는 기준 확률)을 0.9 로 높여 같은 지표를 다시 봅니다.<pre class="code"><code>p = (pr &gt;= 0.9).astype(int)
+print(round(precision_score(yv, p), 2),
+      round(recall_score(yv, p), 2))</code></pre><span class="out">예상 결과: 0.97 0.81</span></li></ol><p class="try"><b>바꿔 보기</b> 임계값을 0.1 로 낮추면 재현율은 어떻게 될까요? 먼저 예상한 뒤 실행하세요.</p><details><summary>결과 확인</summary><p>임계값을 높이면 양성이라고 부르기 까다로워져 정밀도는 유지되고 재현율이 0.94 에서 0.81 로 떨어졌습니다. 낮추면 반대로 재현율이 오르고 정밀도가 내려가는 것이 일반적입니다(이 데이터에서 임계값 0.1 은 정밀도 0.88, 재현율 1.0). 수치는 라이브러리 버전에 따라 조금 다를 수 있습니다.</p></details></div>
+</div><div class="blk"><div class="lab">외우는 법</div>
+<div class="memo"><p><b>기탐모해</b> 필기 4과목 순서입니다. 기획, 탐색, 모델링, 결과 해석.</p><p><b>정=예, 재=실</b> 정밀도는 예측한 양성이 기준(분모 TP+FP), 재현율은 실제 양성이 기준(분모 TP+FN).</p></div>
+</div><div class="blk"><div class="lab">미션 4</div>
+<div class="mission"><p class="mt">혼동행렬 계산 후 보완점 말하기</p><p>TP=30, FP=10, FN=30, TN=130 인 암 검진 모델이 있습니다. 정확도, 정밀도, 재현율, F1을 구하고, 의료 상황에서 어느 지표를 우선 올려야 할지 이유와 함께 쓰세요.</p>
+<details><summary>힌트 1</summary><p>합계는 30 + 10 + 30 + 130 = 200 입니다.</p></details>
+<details><summary>힌트 2</summary><p>재현율의 분모는 실제 양성 수(TP + FN)입니다. 놓친 환자(FN)가 몇 명인지 보세요.</p></details>
+<details class="ans"><summary>모범 답안</summary><p>정확도 = 160 ÷ 200 = 0.8, 정밀도 = 30 ÷ 40 = 0.75, 재현율 = 30 ÷ 60 = 0.5, F1 = 60 ÷ (60 + 10 + 30) = 0.6 입니다. 정확도는 높아 보여도 실제 환자 60명 중 30명을 놓쳤습니다. 의료 검진은 FN(놓침)이 위험하므로 재현율을 우선 올리고, 임계값을 낮추는 방법을 씁니다. 대신 정밀도(오경보)가 떨어지는 비용을 감수합니다.</p></details></div>
+</div><div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>다음 중 빅데이터분석기사 필기 과목이 아닌 것은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="이 과목은 실제 필기 과목입니다. EDA, 결측·이상치 처리, 통계 기초를 다룹니다. 아닌 것을 찾는 문제이므로 고르지 마세요.">빅데이터 탐색</button>
+<button class="opt" type="button" data-why="이 과목도 실제 필기 과목입니다. 평가 지표, 모형 비교, 시각화 해석을 다룹니다.">빅데이터 결과 해석</button>
+<button class="opt" type="button" data-ok>빅데이터 보안 관리</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 필기 4과목은 분석 기획, 탐색, 모델링, 결과 해석입니다. 흐름(기획 → 탐색 → 모델링 → 해석)과 함께 외우면 쉽습니다.</p></div>
+</div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>IQR 방법에서 일반적으로 이상치로 판단하는 기준은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="이는 Z점수 방식에 가까우며 기준도 흔히 2~3 표준편차를 씁니다. IQR 은 사분위 범위를 기반으로 하는 별개의 방식입니다.">평균에서 1 표준편차 이상 벗어난 값</button>
+<button class="opt" type="button" data-ok>Q1 - 1.5×IQR 미만 또는 Q3 + 1.5×IQR 초과인 값</button>
+<button class="opt" type="button" data-why="최댓값·최솟값은 이상치일 수도 있지만 항상 그렇지 않습니다. 정상 범위 안의 극값일 수 있으므로 기준이 될 수 없습니다.">최댓값과 최솟값</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. IQR = Q3 - Q1. 상자그림의 수염 바깥 점이 이상치입니다. 분포 가정이 약해 편향된 분포에도 쓰기 좋습니다.</p></div>
+</div>
+<div class="quiz"><p class="q"><small>Q3 응용</small>TP=40, FP=10, FN=20, TN=130 일 때 재현율은 약 얼마인가요?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="0.8 은 정밀도 40 ÷ 50 입니다. 분모가 예측 양성(TP+FP)이면 정밀도이고, 실제 양성(TP+FN)이면 재현율입니다.">0.8</button>
+<button class="opt" type="button" data-why="0.85 는 정확도 (40+130) ÷ 200 입니다. 전체 중 맞힌 비율이며 클래스 불균형에서 속기 쉬운 지표입니다.">0.85</button>
+<button class="opt" type="button" data-why="0.727 은 F1 점수입니다. 정밀도와 재현율의 조화평균으로, 재현율 하나만의 값이 아닙니다.">0.727</button>
+<button class="opt" type="button" data-ok>0.667</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 재현율 = TP ÷ (TP + FN) = 40 ÷ 60 ≒ 0.667. 「실제 양성 중 몇 개 찾았나」로 기억하세요.</p></div>
+</div>
+<div class="quiz"><p class="q"><small>Q4 자격증 유형</small>모형 평가에 관한 설명으로 옳지 않은 것은? (빅데이터분석기사 필기 유형)</p>
+<div class="opts">
+<button class="opt" type="button" data-why="이 설명은 옳습니다. 매번 다른 조각을 검증용으로 쓰고 평균을 냅니다. 옳은 보기는 정답이 아닙니다.">k-겹 교차검증은 데이터를 k개로 나누어 k번 학습·평가한다</button>
+<button class="opt" type="button" data-why="이 설명도 옳습니다. 학습 데이터의 잡음까지 외운 상태라 새 데이터에서 성능이 떨어집니다.">과적합은 학습 성능은 높지만 검증 성능이 낮은 상태이다</button>
+<button class="opt" type="button" data-ok>교차검증을 쓰면 별도의 테스트 데이터는 필요 없다</button>
+<button class="opt" type="button" data-why="이 설명도 옳습니다. 테스트 정보를 간접 학습해 일반화 성능이 과대평가됩니다.">하이퍼파라미터 조정에 테스트 데이터를 반복 사용하면 성능이 낙관적으로 나온다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 교차검증은 모델 선택·조정을 위한 것이고, 최종 일반화 성능은 한 번도 보지 않은 테스트로 확인합니다. 「필요 없다」 같은 단정에 주의.</p></div>
+</div>
+<div class="quiz"><p class="q"><small>Q5 자격증 유형</small>작업형 유형2에서 범주형 열을 train 과 test 에 각각 get_dummies 로 변환했더니 열 개수가 달라 예측 단계에서 오류가 났습니다. 가장 적절한 대응은? (실기 유형)</p>
+<div class="opts">
+<button class="opt" type="button" data-why="시드(난수를 만드는 시작값)는 결과를 똑같이 다시 얻는 일에만 영향을 줍니다. 열 개수가 다른 구조 문제는 시드와 무관해 같은 오류가 반복됩니다.">랜덤 시드를 바꿔 다시 실행한다</button>
+<button class="opt" type="button" data-ok>train 과 test 를 합쳐 인코딩하거나 reindex 로 열을 train 기준에 맞춘다</button>
+<button class="opt" type="button" data-why="정답이 test 에 미리 드러나는 데이터 누수(정답을 미리 보는 반칙)이며 평가가 무의미해집니다. 실기에서도 비정상 풀이입니다.">test 에 정답 열을 붙여 함께 학습한다</button>
+<button class="opt" type="button" data-why="열을 삭제하면 오류는 사라지지만 정보 손실로 성능이 떨어집니다. 열 불일치의 원인을 맞추는 것이 올바른 대응입니다.">범주형 열을 전부 삭제한다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 인코딩 열 집합은 train 기준으로 고정합니다. 실기에서는 X_test = X_test.reindex(columns=X_train.columns, fill_value=0) 형태가 자주 쓰입니다.</p></div>
+</div>
+</div><div class="blk"><div class="lab">자격증 연결</div>
+<div class="chips"><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">ADP</span><span class="chip">ADsP</span></div><p>필기는 ADsP·ADP와 통계 영역이 겹치고, 실기는 AICE Associate 의 코딩 분석 흐름과 가장 비슷합니다.</p>
+</div><div class="blk"><div class="lab">더 공부할 것</div>
+<ul class="more"><li><b>R 실기 선택지</b> 실기는 파이썬 외에 R도 쓸 수 있습니다(KDATA 실기 체험환경 안내 2023-10-24 기준). 최신 허용 언어는 회차 안내에서 확인하세요.</li><li><b>모델 하이퍼파라미터 튜닝</b> GridSearch, RandomSearch(설정값을 바꿔 가며 가장 좋은 조합을 찾는 방법)를 시간 제한 안에서 쓰는 요령은 ml 책 l8과 함께 보세요.</li><li><b>통계 검정 심화</b> t검정, 분산분석, 카이제곱의 가정과 해석은 math 책 l7에서 더 깊게 다룹니다.</li><li><b>빅데이터 처리 기술</b> 하둡, 스파크 같은 분산 처리는 필기에서 개념만 묻습니다. mlops 책 l3을 참고하세요.</li></ul>
+</div><div class="blk"><div class="link"><b>연결 고리</b><span>필기·실기를 모두 지나면 다음은 코딩 중심의 AICE입니다. 평가 지표는 <a href="ml.html#l4">ml.html l4</a>에서 더 깊게 복습하세요.</span></div></div>
+
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

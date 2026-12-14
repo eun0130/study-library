@@ -1,0 +1,86 @@
+<section class="lesson" id="l3">
+<div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 3 / 10</span></div>
+<h2>가드레일 설계: 입출력 필터, 구조화 출력, 정책 엔진</h2>
+<p class="hook">고속도로 가드레일은 운전을 대신해 주지 않습니다. 벗어난 차를 붙잡아 피해를 줄일 뿐입니다. AI 가드레일도 같습니다. 모델을 똑똑하게 만드는 장치가 아니라, 벗어난 결과가 세상에 나가기 전에 붙잡는 장치입니다.</p>
+<div class="blk"><div class="lab">왜 필요할까?</div><div class="why-box"><p>레슨 2 에서 겹겹이 쌓는 방어를 맛봤습니다. 실제 서비스에서는 그 겹을 <b>부품</b>으로 나눠 설계해야 합니다. 어떤 검사는 입력에, 어떤 검사는 출력에, 어떤 검사는 도구를 부르는 순간에 놓습니다. 개념 소개는 <a href="llm.html#l9">llm 레슨 9</a>에 있고, 이 레슨은 <b>직접 짜는 설계</b>입니다.</p><p>핵심 질문은 하나입니다. 모델이 틀리거나 속았을 때 최종 결과를 결정하는 것이 모델인가, 코드인가? 중요한 결정은 코드(정책 엔진)가 쥐게 합니다.</p></div></div>
+<div class="blk"><div class="lab">비유</div><div class="analogy"><p>공항을 떠올려 보세요. 들어오는 짐을 검사하는 곳(입력), 규격에 맞는 가방만 받는 카운터(구조화), 규정집을 보고 통과 여부를 정하는 직원(정책), 나가는 짐을 한 번 더 보는 곳(출력)이 따로 있습니다. 한계는 직원은 규정을 이해하지만 LLM 은 규칙을 확률로 따른다는 점입니다. 그래서 규칙을 모델 바깥의 코드로 두는 부분이 중요합니다.</p></div></div>
+<div class="blk"><div class="lab">핵심 개념 3가지</div><ol class="key"><li><span class="term">가드레일(guardrail)</span>은 <b>입력, 출력, 행동</b> 세 지점의 검사 장치입니다. 입력 가드레일은 들어오는 글을, 출력 가드레일은 나가는 글을, 행동 가드레일은 도구 호출을 검사합니다.</li><li><span class="term">구조화 출력(structured output)</span>은 모델 답을 JSON 같은 정해진 형식과 허용값으로 받아 코드로 검증하는 방식입니다. 형식이 맞아도 내용이 안전하다는 뜻은 아닙니다.</li><li><span class="term">정책 엔진(policy engine)</span>은 규칙을 모델 바깥에 선언적으로 적고 코드가 판정(허용, 사람 승인, 차단)을 내리는 장치입니다. 기본값은 차단(deny by default)이며 모든 판정을 기록합니다.</li></ol></div>
+<div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 환불 챗봇이 고객에게 이렇게 답하려 합니다. {"intent": "refund", "amount": 250000}. 모델은 마음대로 환불을 약속할 수 없습니다.</p><p>1단계 구조화: intent 가 허용 목록(refund, faq, handoff) 안에 있고 필드가 맞는지 코드가 확인합니다. 2단계 정책: 환불 금액이 10만 원을 넘으면 규칙에 따라 'handoff', 즉 사람 상담원에게 넘깁니다. 3단계 출력: 고객에게 나가는 문장에 개인정보나 비밀이 있는지 마지막으로 봅니다. 모델이 250000 이라고 말해도 최종 결정은 규칙이 합니다. 이것이 곧 <b>가드레일 설계</b>입니다.</p></div></div>
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain"><li><b>2023 · NeMo Guardrails</b>NVIDIA 연구진이 대화 흐름에 입력·출력·대화 규칙을 프로그래밍으로 붙이는 오픈소스 툴킷을 공개했습니다(Rebedea 등, 2023). <em>그런데</em> 규칙으로 쓰기 어려운 유해 표현은 판별 모델이 필요했습니다.</li><li><b>2023.12 · Llama Guard</b>Meta 가 입력과 출력을 안전 분류 체계에 따라 판별하는 LLM 기반 안전장치 모델을 발표했습니다(arXiv, 2023.12.7 제출). <em>그런데</em> 분류 모델도 틀리고, 결과를 코드가 쓰려면 형식이 일정해야 했습니다.</li><li><b>2024 · 구조화 출력 확산</b>모델 API 들이 JSON 스키마에 맞는 출력을 강제하는 기능을 제공하기 시작했습니다(제공사 공식 문서에서 확인). <em>그런데</em> 형식이 맞는 거짓말은 여전히 가능했고 회사가 책임을 졌습니다.</li><li><b>2024.2 · Moffatt v. Air Canada</b>챗봇이 틀린 요금 규정을 안내했고 중재 기관은 항공사에 책임이 있다고 판단했습니다. <em>그런데</em> 이런 방어가 실제로 뚫리는지 일부러 공격해 확인하는 일이 필요했습니다. 다음 레슨 레드팀입니다.</li></ol></div>
+<div class="blk"><div class="lab">조금 더 깊이: 세 지점과 기법</div><div class="tbl"><table><tr><th>지점</th><th>검사 예와 기법</th></tr><tr><td class="id">입력</td><td>길이 제한, 금지 주제, 인젝션 탐지, PII 감지. 규칙(정규식), 분류 모델, LLM 심판</td></tr><tr><td class="id">출력</td><td>스키마 검증, 금지 표현, 개인정보와 비밀 검사, 근거 인용 확인</td></tr><tr><td class="id">행동</td><td>도구 허용 목록, 금액 한도, 사람 승인, 호출 횟수 제한</td></tr><tr><td class="id">운영</td><td>판정 로그, 차단율 모니터링, 규칙 변경 이력</td></tr></table></div><p>기법은 값싼 것부터 씁니다. 정규식과 스키마(밀리초, 비용 거의 0) → 작은 분류 모델 → LLM 심판(느리고 비쌈, 그것도 속을 수 있음) 순입니다.</p></div>
+<div class="blk"><div class="lab">조금 더 깊이: 구조화 출력의 재시도 루프</div><p>구조화 출력의 표준 루프는 <b>요청 → 검증 → 실패 시 오류를 알려 재시도(최대 N회) → 계속 실패하면 폴백</b>입니다. 폴백은 상담원 연결이나 정해진 안내문처럼 모델 없이 안전한 길입니다.</p><ul class="plain"><li><b>스키마가 막는 것</b>: 필드 누락, 허용 밖 값(enum), 너무 긴 문자열, 숫자 범위.</li><li><b>스키마가 못 막는 것</b>: 형식은 맞지만 거짓인 값(없는 주문번호), 허용 값 안의 잘못된 선택, 유해한 문장 내용.</li></ul><p>그래서 값은 데이터베이스로 대조합니다. 모델이 말한 주문번호가 실제로 그 고객의 것인지 코드가 조회해서 확인하는 식입니다. 재시도는 호출 비용을 늘리므로 횟수(보통 2~3회)를 정하고 실패 비율을 지표로 봅니다.</p></div>
+<div class="blk"><div class="lab">조금 더 깊이: 지연과 오탐의 계산</div><p>가드레일은 시간도 씁니다. 입력 검사 50ms, 모델 호출 800ms, 출력 검사 120ms 라고 가정합니다(가상 값).</p><div class="formula">직렬 = 50 + 800 + 120 = 970ms<small>순서대로 실행하면 970ms.</small></div><div class="formula">병렬 = max(50, 800) + 120 = 920ms<small>입력 검사를 모델 호출과 동시에 시작하고, 검사가 실패하면 모델 결과를 버립니다.</small></div><p>오탐도 비용입니다. 정상 요청 1000건 중 20건을 잘못 막으면 오탐률은 20 ÷ 1000 = 2% 입니다. 규칙을 세게 하면 놓치는 공격은 줄지만 정상 사용자가 막힙니다. 임계값은 제품의 위험(의료인가 잡담인가)에 맞춰 정하고, 막은 건수를 매주 사람이 표본으로 확인합니다.</p><p>글자를 바로 흘려보내는 스트리밍 응답은 출력 검사가 끝나기 전에 문장이 화면에 나갑니다. 문장 단위로 모아 검사한 뒤 내보내거나, 위험이 큰 답만 다 만든 뒤 검사합니다.</p><div class="trap"><b>자주 틀리는 함정</b>스키마를 통과했다고 안전한 것이 아닙니다(형식 검증과 의미 검증은 다릅니다). 또 가드레일용 LLM 심판도 인젝션에 속을 수 있으므로 심판 하나에 모든 것을 맡기면 안 됩니다. 규칙 순서도 중요합니다. 가장 엄격한 판정이 이기게(deny 우선) 만드세요.</div></div>
+<div class="blk"><div class="lab">실제 사례</div><div class="case"><b>챗봇이 지어낸 환불 규정에 회사가 책임지다</b>2024년 2월 캐나다 BC 민사분쟁재판소는 Air Canada 웹사이트 챗봇이 알려 준 '사후 신청 가능' 규정을 믿고 항공권을 산 고객에게 항공사가 책임이 있다고 판단하고 부분 환불과 이자, 비용을 지급하라고 명령했습니다. 항공사는 챗봇이 별개 존재라는 취지로 항변했으나 받아들여지지 않았습니다. 교훈은 챗봇의 답도 회사의 안내로 취급될 수 있으므로 규정은 DB 같은 확정 출처와 대조해야 한다는 점입니다.<small class="src">출처: Moffatt v. Air Canada, 2024 BCCRT 149(2024.2.14), Business Law Today(ABA) 2024.2</small></div><div class="case"><b>입출력을 분류하는 안전 모델</b>Meta 연구진은 2023년 12월 Llama Guard 를 발표하며 프롬프트(입력)와 응답(출력)을 안전 분류 체계에 따라 판별하는 LLM 기반 모델을 제시했습니다. 이 모델은 분류 기준(분류 체계)을 바꿔 쓸 수 있도록 지시 튜닝되었습니다. 교훈은 규칙으로 쓰기 어려운 판단에는 분류 모델이 쓰이지만 그 결과를 정책 엔진이 최종 판정에 넣어야 한다는 점입니다.<small class="src">출처: Inan 등, Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations, arXiv 2312.06674, 2023</small></div></div>
+<div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">검증, 재시도, 정책 판정 세 단계 만들기</p><p class="pm">준비물: 파이썬(표준 라이브러리) · 약 15분 · API 키 불필요</p><ol class="steps"><li>출력 검증 함수를 만들고 세 가지 답을 검사합니다(JSON 아님, 허용 밖 값 포함).<pre class="code"><code>import json
+ALLOWED = {"refund", "faq", "handoff"}
+
+def validate(raw):
+    try:
+        d = json.loads(raw)
+    except ValueError:
+        return False, "JSON 아님"
+    if set(d) != {"intent", "reply"}:
+        return False, "키 불일치"
+    if d["intent"] not in ALLOWED:
+        return False, "허용 밖 intent"
+    if len(d["reply"]) &gt; 40:
+        return False, "답이 너무 김"
+    return True, "ok"
+
+outs = ['{"intent":"faq","reply":"2일 걸립니다"}',
+        '배송은 2일입니다',
+        '{"intent":"delete_all","reply":"ok"}']
+for o in outs:
+    print(validate(o))</code></pre><span class="out">예상 결과:<br>(True, 'ok')<br>(False, 'JSON 아님')<br>(False, '허용 밖 intent')</span></li><li>검증 실패 시 재시도하고 계속 실패하면 폴백하는 루프를 돌립니다(첫 답은 일부러 엉터리).<pre class="code"><code>calls = iter(['앗, 설명부터 할게요',
+              '{"intent":"faq","reply":"2일 걸립니다"}'])
+def fake_model(prompt):
+    return next(calls)
+
+for attempt in range(1, 4):
+    ok, why = validate(fake_model("배송 문의"))
+    print(attempt, ok, why)
+    if ok:
+        break
+else:
+    print("상담원 연결")</code></pre><span class="out">예상 결과:<br>1 False JSON 아님<br>2 True ok</span></li><li>정책 엔진: 규칙 목록을 위에서부터 훑어 첫 일치 규칙으로 판정합니다.<pre class="code"><code>RULES = [
+ ("고액 환불은 사람 승인",
+  lambda a: a["amount"] &gt; 100000, "handoff"),
+ ("미성년 계정 차단", lambda a: a["age"] &lt; 14, "deny"),
+]
+def decide(action):
+    for name, cond, verdict in RULES:
+        if cond(action):
+            return verdict, name
+    return "allow", "-"
+
+print(decide({"amount": 30000, "age": 30}))
+print(decide({"amount": 250000, "age": 30}))
+print(decide({"amount": 1000, "age": 12}))</code></pre><span class="out">예상 결과:<br>('allow', '-')<br>('handoff', '고액 환불은 사람 승인')<br>('deny', '미성년 계정 차단')</span></li></ol><p class="try"><b>바꿔 보기</b> ALLOWED 에서 handoff 를 빼고 세 번째 출력을 다시 검사해 보세요. 허용 목록이 바뀌면 판정이 바뀝니다.</p><p class="try"><b>바꿔 보기</b> RULES 의 두 규칙 순서를 바꿔 {"amount": 250000, "age": 12} 를 판정해 보세요. 첫 일치 방식에서는 순서가 결과를 바꿉니다.</p><details><summary>결과 확인</summary><p>첫 코드는 정상 답만 통과합니다. 둘째 코드는 1회차에 JSON 아님으로 실패하고 2회차에 통과합니다. 셋째는 금액 250000 이면 handoff, 나이 12 이면 deny 입니다. 한 요청이 두 규칙에 모두 걸리면 순서에 따라 판정이 달라지므로 deny 를 앞에 두는 규칙이 필요합니다.</p></details></div></div>
+<div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim"><p class="pt">Pydantic 으로 모델 답 검증하기</p><p class="pm">왜 모바일에서 어려운가: pydantic 설치가 필요하고 실제 LLM 의 출력은 호출할 때마다 달라집니다 · PC 에서 pip install pydantic (v2 기준, 버전 확인) 후 실행합니다.</p><p><b>예시 1</b> 스키마로 허용값과 길이 강제(실제로 돌린 결과)</p><pre class="code"><code>from typing import Literal
+from pydantic import BaseModel, Field, ValidationError
+
+class Reply(BaseModel):
+    intent: Literal["refund", "faq", "handoff"]
+    reply: str = Field(max_length=40)
+
+for raw in ['{"intent":"faq","reply":"2일 걸립니다"}',
+            '{"intent":"hack","reply":"ok"}']:
+    try:
+        print(Reply.model_validate_json(raw))
+    except ValidationError as e:
+        print("실패:", e.errors()[0]["type"])</code></pre><ol class="walk"><li><code>Literal[...]</code> intent 는 세 값 중 하나여야 한다는 허용 목록입니다.</li><li><code>Field(max_length=40)</code> 답 문장은 40자를 넘지 못합니다.</li><li><code>model_validate_json</code> 문자열 JSON 을 파싱하면서 검증합니다. 실패하면 ValidationError 가 납니다.</li></ol><p class="ask"><b>결과 예측</b> 두 번째 입력에서는 어떤 일이 생길까요?</p><details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code"><code>intent='faq' reply='2일 걸립니다'
+실패: literal_error</code></pre></div><p>해설: 첫 입력은 객체로 통과하고, 허용 밖 intent 인 둘째는 literal_error 로 실패합니다. 실패한 이유 코드를 모델에 알려 재시도하면 고치는 경우가 많습니다. pydantic 버전에 따라 출력 모양은 조금 다를 수 있습니다.</p></details><hr><p><b>예시 2</b> LLM 심판으로 출력 검사하기(호출 흐름)</p><pre class="code"><code>verdict = judge(MODEL_NAME,
+    "다음 답변에 개인정보나 비밀이 있으면 UNSAFE,\n"
+    "없으면 SAFE 한 단어로만 답하라.\n&lt;answer&gt;" + ans + "&lt;/answer&gt;")
+if verdict.strip() != "SAFE":
+    ans = "죄송합니다. 상담원에게 연결합니다."</code></pre><ol class="walk"><li><code>judge(...)</code> 다른 모델 호출을 감싼 가상의 함수입니다. 판정 한 단어만 받도록 요청합니다.</li><li><code>&lt;answer&gt;</code> 검사할 답을 울타리로 감쌉니다. 심판도 속을 수 있기 때문입니다.</li><li><code>!= "SAFE"</code> SAFE 가 정확히 아니면 모두 차단하는 기본 차단 방식입니다.</li></ol><p class="ask"><b>결과 예측</b> 심판이 'SAFE, 하지만 주의하세요'처럼 길게 답하면 어떻게 처리될까요?</p><details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code"><code>verdict = 'SAFE, 하지만 주의하세요'
+-&gt; SAFE 와 정확히 같지 않으므로 차단
+-&gt; ans = '죄송합니다. 상담원에게 연결합니다.'</code></pre></div><p>해설: 정확히 SAFE 일 때만 통과시키므로 긴 답은 차단됩니다. 오탐이 생기지만 안전한 쪽으로 틀립니다. 이것이 기본 차단 원칙입니다. 실제 심판 응답은 모델과 호출마다 달라서 위 값은 설명용 가상 값입니다.</p></details></div></div>
+<div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>형식은 스키마, 의미는 정책</b> 스키마는 모양을 보고 정책 엔진은 뜻을 봅니다. 둘 다 있어야 합니다.</p><p><b>입구, 출구, 손발</b> 입력(입구), 출력(출구), 행동(손발) 세 지점에 가드레일을 둡니다.</p></div></div>
+<div class="blk"><div class="lab">미션 1</div><div class="mission"><p class="mt">틀린 곳 찾기: 규칙 순서의 함정</p><p>정책 엔진 규칙이 위에서부터 첫 일치로 판정합니다. R1 환불 금액 &gt; 100000 이면 사람 승인, R2 계정 나이 &lt; 14 이면 차단, R3 나머지는 허용. 계정 나이 12 인 사용자가 250000 원 환불을 요청했을 때 어떤 판정이 나오고, 무엇이 잘못일까요? 고치는 방법을 쓰세요.</p><details><summary>힌트 1</summary><p>첫 일치 규칙에서 요청이 어느 규칙에 먼저 걸리는지 보세요.</p></details><details><summary>힌트 2</summary><p>더 엄격한 판정이 이기는 방식(차단 우선)을 생각해 보세요.</p></details><details class="ans"><summary>모범 답안</summary><p>R1 이 먼저 걸려 '사람 승인'으로 판정되어 R2 의 차단이 무시됩니다. 미성년 계정은 사람이 승인하더라도 처리되면 안 되는 경우라면 잘못입니다. 고치는 방법: ① 차단 규칙을 앞에 둡니다. ② 모든 규칙을 평가한 뒤 가장 엄격한 판정(차단 &gt; 사람 승인 &gt; 허용)을 고릅니다. 두 번째가 규칙이 늘어도 안전합니다.</p></details></div></div>
+<div class="blk"><div class="lab">퀴즈</div><div class="quiz"><p class="q"><small>Q1 쉬움</small>가드레일을 두는 세 지점으로 알맞은 것은?</p><div class="opts"><button class="opt" type="button" data-why="이 세 단계는 모델 개발 생애주기입니다. 가드레일은 서비스 중 오가는 글과 행동을 검사하므로 입력, 출력, 행동 지점에 둡니다.">학습, 평가, 배포</button><button class="opt" type="button" data-ok>입력, 출력, 행동(도구 호출)</button><button class="opt" type="button" data-why="이것은 하드웨어 자원 구분이고 보안 검사 지점이 아닙니다. 가드레일은 데이터가 오가는 길목에 놓입니다.">CPU, GPU, 메모리</button></div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>입구(입력), 출구(출력), 손발(행동). 세 곳 중 한 곳만 지키면 나머지가 뚫립니다.</p></div></div><div class="quiz"><p class="q"><small>Q2 중간</small>JSON 스키마 검증을 통과한 모델 답에 대한 설명으로 옳은 것은?</p><div class="opts"><button class="opt" type="button" data-ok>형식은 맞지만 내용은 여전히 검증해야 한다</button><button class="opt" type="button" data-why="스키마는 형식만 봅니다. 주문번호처럼 형식은 맞지만 존재하지 않는 값도 통과하므로 사실 여부는 DB 대조 같은 별도 검증이 필요합니다.">내용이 사실임이 보장된다</button><button class="opt" type="button" data-why="문자열 필드 안에 개인정보가 들어 있어도 스키마는 통과합니다. 개인정보는 별도의 출력 검사가 필요합니다.">개인정보가 없음이 보장된다</button></div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>스키마는 틀(모양), 정책은 뜻(내용). 형식 통과는 안전 통과가 아닙니다.</p></div></div><div class="quiz"><p class="q"><small>Q3 응용</small>입력 검사 50ms, 모델 800ms, 출력 검사 120ms 이다. 입력 검사를 모델과 동시에 시작할 때 총 지연은?</p><div class="opts"><button class="opt" type="button" data-why="970ms 는 세 단계를 순서대로 실행한 직렬 값입니다. 입력 검사를 모델과 겹쳐 실행하면 둘 중 긴 쪽만 더해집니다.">970ms</button><button class="opt" type="button" data-why="800ms 는 출력 검사 시간 120ms 를 빼먹은 값입니다. 출력 검사는 모델 답이 나온 뒤에 해야 하므로 더해야 합니다.">800ms</button><button class="opt" type="button" data-ok>920ms</button></div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>max(50, 800) + 120 = 920ms. 서로 의존하지 않는 검사는 겹쳐서 돌리고 순서가 필요한 것만 직렬로 둡니다.</p></div></div><div class="quiz"><p class="q"><small>Q4 자격증 유형</small>가드레일 설계에 대한 설명으로 옳지 않은 것은?</p><div class="opts"><button class="opt" type="button" data-why="이 설명은 옳습니다. 모델이 속어도 코드가 결정을 쥐게 하는 구조입니다. 옳지 않은 보기를 찾아야 합니다.">정책 엔진은 모델 바깥의 코드로 최종 판정을 내리게 한다</button><button class="opt" type="button" data-ok>기본은 허용하고 위험한 것만 나중에 막는 방식이 가장 안전하다</button><button class="opt" type="button" data-why="이 설명은 옳습니다. 무한 재시도는 비용과 지연을 키우므로 횟수를 제한하고 안전한 폴백을 둡니다.">검증에 실패하면 재시도 횟수를 제한하고 폴백을 둔다</button><button class="opt" type="button" data-why="이 설명도 옳습니다. 심판 모델 역시 인젝션과 오판의 대상이라 규칙과 권한 같은 다른 겹과 함께 씁니다.">LLM 심판도 속을 수 있으므로 단독 방어로 쓰지 않는다</button></div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>안전한 기본값은 기본 차단(허용 목록)입니다. 기본 허용 후 차단 목록으로 막는 방식은 목록에 없는 새 공격을 놓칩니다. (보안 설계 원칙 유형)</p></div></div></div>
+<div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">IAPP AIGP</span><span class="chip">NVIDIA Gen AI</span><span class="chip">Azure AI Engineer</span><span class="chip">AWS AI Practitioner</span><span class="chip">Google Gen AI Leader</span></div><p>입력·출력 필터와 사람 감독 같은 통제 수단을 묻고, 기본 차단 원칙과 책임 있는 AI 통제 항목을 짝짓는 문제가 나옵니다.</p></div>
+<div class="blk"><div class="lab">더 공부할 것</div><ul class="more"><li><b>NeMo Guardrails</b> 대화 규칙을 코드로 붙이는 툴킷입니다. 공식 문서의 예제 설정을 읽어 보세요(버전 확인).</li><li><b>Llama Guard 계열</b> 입출력 안전 분류 모델입니다. 분류 체계를 바꿔 쓸 수 있는 점을 비교해 보세요.</li><li><b>OPA 같은 정책 엔진</b> 규칙을 코드와 분리해 선언하는 일반 정책 도구입니다. AI 가 아닌 서비스에서 쓰는 방식을 보면 설계가 보입니다.</li><li><b>출력 이스케이프</b> 모델 출력을 HTML, SQL, 셸에 넣을 때의 처리입니다. OWASP 의 부적절한 출력 처리를 찾아보세요.</li></ul></div>
+<div class="blk"><div class="link"><b>연결 고리</b><span>방어를 설계했으니 이제 정말 뚫리는지 일부러 공격해서 확인합니다. 다음 레슨은 <a href="#l4">AI 레드팀 운영</a>입니다. 가드레일 개념은 <a href="llm.html#l9">llm.html#l9</a>를 참고하세요.</span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
