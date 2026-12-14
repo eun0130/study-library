@@ -8,8 +8,6 @@
 !/ai-dlc/
 !/ai-native-kpi/
 !/index.html
-!/ping.html
-!/diag/
 !/.nojekyll
 *.bak*
 __pycache__/
