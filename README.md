@@ -9,3 +9,7 @@
 
 조립 엔진은 study-artifact 스킬(별도 저장소 `study-artifact-skill`).
 적대적 내용 리뷰 기록: `ai/_src/advreview/`. 설계: `ai/docs/`.
+
+## GitHub Pages
+
+`python ghpages.py` 가 main 에서 `gh-pages` 브랜치를 만든다. 아티팩트 링크(claude.ai)는 저장소 안 상대 경로로 바뀐다. 학습서를 고친 뒤 main push → `python ghpages.py`.
