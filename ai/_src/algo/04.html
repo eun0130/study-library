@@ -1,0 +1,222 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>정렬과 이진 탐색</h2>
+  <p class="hook">10억 개 중 하나를 30번 만에 찾을 수 있습니다. 단, 미리 줄을 세워 놓았다면요.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>정렬된 데이터는 많은 일을 공짜로 해 줍니다. 이진 탐색(절반씩 버리며 찾는 방법)으로 100만 개 중 하나를 20번 만에 찾고, 같은 값을 쉽게 찾고, 중앙값(가운데 값, median)을 바로 읽습니다. 데이터 전처리(쓰기 좋게 데이터를 손질하는 일), 순위 매기기, k-NN(가까운 이웃을 보고 판단하는 방법)의 이웃 고르기에도 정렬이 들어갑니다. 정렬 알고리즘 여섯 가지의 <b>비교표</b>는 시험에서 가장 많이 묻는 내용 중 하나입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>카드 게임에서 손패를 정렬하는 방법은 알고리즘마다 다릅니다. 삽입 정렬은 카드를 한 장씩 뽑아 이미 정렬된 손패의 알맞은 자리에 끼웁니다. 선택 정렬은 남은 카드 중 가장 작은 것을 골라 앞에 놓습니다. 병합 정렬은 카드를 반으로 나눠 각각 정렬한 뒤 두 더미를 합칩니다. 다만 컴퓨터는 카드를 한눈에 보지 못하고 두 값씩만 비교할 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">비교 기반 정렬</span>은 두 값을 비교해서만 순서를 정합니다. 이 방식은 아무리 잘해도 <b>Ω(n log n)</b>보다 빠를 수 없습니다(하한, 이보다 좋아질 수 없는 한계). 이보다 빠르게 하려면 계수 정렬(값을 세어서 정렬하는 방법)처럼 값의 범위를 이용해야 합니다.</li>
+      <li><span class="term">안정 정렬(stable sort)</span>은 값이 같은 원소들의 <b>원래 상대 순서를 유지</b>하는 정렬이고, <span class="term">제자리 정렬(in-place)</span>은 추가로 쓰는 메모리가 O(1) 안팎인 정렬입니다.</li>
+      <li><span class="term">이진 탐색(binary search)</span>은 <b>정렬된 배열</b>에서 가운데 값과 비교해 절반씩 버리면서 O(log n)에 찾습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 손에 카드 [7, 3, 5, 1]이 있습니다. 왼쪽부터 한 장씩 정리된 손패에 끼워 넣습니다. 3을 7 앞에 끼워 [3, 7], 5를 3과 7 사이에 끼워 [3, 5, 7], 1을 맨 앞에 끼워 [1, 3, 5, 7]이 됩니다. 이것이 곧 <b>삽입 정렬</b>입니다.</p><p>업다운 게임도 같은 모양입니다. 1부터 100 사이에서 정답이 37이라면 50(다운) → 25(업) → 37 처럼 절반씩 줄입니다. 숫자가 줄 서 있어야 가능한 방법입니다. 그래서 <b>이진 탐색은 정렬된 데이터에서만</b> 쓸 수 있습니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1945년경 · 폰 노이만</b>반으로 나눠 각각 정렬한 뒤 합치는 병합 정렬이 이 무렵 만들어졌다고 알려져 있습니다. <em>그런데</em> 합칠 때 추가 메모리가 듭니다.</li>
+      <li><b>1959 · 토니 호어</b>기준값(피벗)을 정해 작은 쪽과 큰 쪽으로 나누는 퀵 정렬을 생각해 냈습니다(1961 발표). 기계 번역 사전을 정렬하다 떠올렸다고 전해집니다. <em>그런데</em> 피벗이 나쁘면 최악이 O(n²)입니다.</li>
+      <li><b>1964 · 윌리엄스</b>힙 정렬로, 가장 나쁜 경우에도 O(n log n)이면서 제자리인 방법을 얻었습니다. <em>그런데</em> 실제 데이터에는 이미 정렬된 구간이 많은데, 이 방법은 그것을 활용하지 못합니다.</li>
+      <li><b>2002 · 팀 피터스</b>이미 정렬된 구간을 찾아 병합하고 작은 구간은 삽입 정렬로 처리하는 팀소트를 파이썬용으로 만들었습니다. <em>그런데</em> 정교한 알고리즘일수록 버그(오류)가 숨기 쉽습니다. 2015년 연구진이 팀소트 구현의 결함을 찾았습니다. 문제를 쪼개 같은 방법으로 푸는 재귀는 다음 레슨에서 정리합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">여섯 정렬 비교표</div>
+    <div class="tbl"><table>
+      <tr><th>정렬</th><th>평균 / 최악</th><th>안정 / 제자리</th></tr>
+      <tr><td class="id">버블</td><td>n² / n²</td><td>안정 / 제자리</td></tr>
+      <tr><td class="id">선택</td><td>n² / n²</td><td>불안정 / 제자리</td></tr>
+      <tr><td class="id">삽입</td><td>n² / n²</td><td>안정 / 제자리</td></tr>
+      <tr><td class="id">병합</td><td>n log n / n log n</td><td>안정 / 아님(O(n) 추가)</td></tr>
+      <tr><td class="id">퀵</td><td>n log n / n²</td><td>불안정 / 제자리</td></tr>
+      <tr><td class="id">힙</td><td>n log n / n log n</td><td>불안정 / 제자리</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>삽입 정렬은 <b>이미 거의 정렬된</b> 입력에서 가장 좋은 경우가 O(n)이라 작은 배열이나 마무리에 좋습니다. 버블 정렬도 교환이 없으면 끝내는 방식이면 가장 좋은 경우가 O(n)입니다.</li>
+      <li>퀵 정렬의 최악 O(n²)은 피벗이 매번 최솟값이나 최댓값이 되는 경우입니다. 이미 정렬된 입력에서 첫 원소를 피벗으로 쓰면 그렇게 됩니다. 피벗을 무작위로 고르면 피할 수 있습니다.</li>
+      <li>병합 정렬은 안정적이고 최악도 n log n 이라 연결 리스트와 외부 정렬(디스크 위 정렬)에 좋습니다. 파이썬 sorted·list.sort 의 팀소트(Timsort)는 병합과 삽입을 섞은 방식이고 안정 정렬입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 삽입·선택·버블</div>
+    <p>배열 [5, 2, 4, 1, 3] 을 <b>삽입 정렬</b>로 정렬합니다. 왼쪽을 정렬된 구역으로 보고, 다음 원소를 그 구역의 알맞은 자리에 끼웁니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">삽입 정렬 [5,2,4,1,3]</span></summary><div class="pbody"><ol>
+      <li>2 를 끼웁니다. 5 보다 작아서 5가 밀립니다 → [2, 5, 4, 1, 3]</li>
+      <li>4 를 끼웁니다. 5 만 밀립니다 → [2, 4, 5, 1, 3]</li>
+      <li>1 을 끼웁니다. 5, 4, 2 가 모두 밀립니다 → [1, 2, 4, 5, 3]</li>
+      <li>3 을 끼웁니다. 5, 4 가 밀립니다 → <b>[1, 2, 3, 4, 5]</b></li>
+    </ol></div></details>
+    <p><b>선택 정렬</b>은 남은 구간의 최솟값을 찾아 맨 앞 값과 자리를 바꿉니다(↔는 서로 바꾼다는 뜻). [64, 25, 12, 22, 11] 은 11↔64 → [11, 25, 12, 22, 64], 12↔25 → [11, 12, 25, 22, 64], 22↔25 → [11, 12, 22, 25, 64] 로 끝납니다. 멀리 있는 값과 바꾸다 보면 같은 값끼리 순서가 뒤바뀔 수 있으므로 <b>불안정</b>합니다. [3a, 3b, 2] 에서 2와 3a를 바꾸면 [2, 3b, 3a] 가 되어 3b가 3a 앞으로 옵니다.</p>
+    <p><b>버블 정렬</b>은 이웃끼리 비교해 큰 값을 오른쪽으로 보냅니다. [5, 1, 4, 2, 8] 의 1회전은 5↔1, 5↔4, 5↔2, 5와 8은 그대로로 [1, 4, 2, 5, 8], 2회전은 4↔2 로 [1, 2, 4, 5, 8] 입니다. 총 교환은 4번이고, 이 값은 <b>역순쌍(inversion, 순서가 뒤바뀐 두 값의 짝)</b>의 수와 같습니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">퀵 정렬 분할(Lomuto) [7,2,9,4,3,6]</span></summary><div class="pbody"><ol>
+      <li>피벗을 마지막 값 6 으로 잡고, 6 이하인 값을 왼쪽에 모읍니다.</li>
+      <li>7 은 큽니다. 2 는 작으므로 7과 바꿉니다 → [2, 7, 9, 4, 3, 6]</li>
+      <li>9 는 큽니다. 4 는 작으므로 7과 바꿉니다 → [2, 4, 9, 7, 3, 6]</li>
+      <li>3 은 작으므로 9와 바꿉니다 → [2, 4, 3, 7, 9, 6]</li>
+      <li>마지막에 피벗 6 을 첫 큰 값 7 의 자리와 바꿉니다 → <b>[2, 4, 3, 6, 9, 7]</b>. 6은 제자리를 찾았습니다. 왼쪽 [2,4,3], 오른쪽 [9,7]도 같은 방법을 반복해서(재귀) 정렬합니다.</li>
+    </ol></div></details>
+<pre class="code"><code>def insertion_sort(a):
+    for i in range(1, len(a)):
+        key = a[i]
+        j = i - 1
+        while j &gt;= 0 and a[j] &gt; key:
+            a[j + 1] = a[j]   # 큰 값을 한 칸 민다
+            j -= 1
+        a[j + 1] = key
+    return a
+
+print(insertion_sort([5, 2, 4, 1, 3]))</code></pre>
+    <div class="trap"><b>자주 틀리는 함정: 안정과 제자리는 다른 성질</b>퀵은 제자리지만 불안정하고, 병합은 안정이지만 제자리가 아닙니다. 또 선택 정렬은 항상 n² 이라 가장 좋은 경우도 O(n²)입니다(삽입·버블과 다릅니다).</div>
+  </div>
+
+  <div class="blk"><div class="lab">안정 정렬이 왜 중요한가</div>
+    <p>학생을 점수로 정렬한 뒤 반별로 다시 정렬하는 경우를 생각해 보세요. 두 번째 정렬이 안정이면 같은 반 안에서 점수 순서가 그대로 남습니다. 불안정이면 같은 반 안의 점수 순서가 섞입니다. 여러 기준으로 차례로 정렬할 때(예: 먼저 이름순, 다음 나이순) 안정성이 필요합니다. 힙 정렬은 힙에서 최댓값을 꺼내 뒤로 보내는 방식이고 O(n log n)이며 제자리입니다. 레슨 3의 힙을 그대로 씁니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">이진 탐색: 조건과 단계 수</div>
+    <p>조건은 두 가지입니다. 배열이 <b>정렬되어 있어야</b> 하고, 가운데 원소를 <b>칸 번호로 O(1)에 바로 찾을 수 있어야</b> 합니다(연결 리스트에서는 쓸 수 없습니다). 한 번 비교할 때마다 찾을 범위가 절반이 됩니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">[2,5,8,12,16,23,38,56,72,91]에서 23</span></summary><div class="pbody"><ol>
+      <li>범위는 0~9 이고 가운데 4번 칸의 값은 16 입니다. 23 &gt; 16 이므로 오른쪽으로 갑니다 → 범위 5~9</li>
+      <li>가운데 7번 칸의 값은 56 입니다. 23 &lt; 56 이므로 왼쪽으로 갑니다 → 범위 5~6</li>
+      <li>가운데 5번 칸의 값은 23 입니다. 찾았습니다! <b>3번 비교</b>했습니다.</li>
+    </ol></div></details>
+<pre class="code"><code>def bsearch(a, t):
+    lo, hi = 0, len(a) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == t:
+            return mid
+        if a[mid] &lt; t:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1</code></pre>
+    <div class="formula">최악 비교 횟수 = ⌊log₂ n⌋ + 1<small>n=1000 이면 10번, n=100만이면 20번, n=10억이면 30번. 10억 개도 30번이면 됩니다.</small></div>
+    <p>정렬에 O(n log n)이 들기 때문에, <b>한 번만 찾을 때는 선형 탐색(앞에서부터 하나씩 보기)이 이득</b>입니다. 여러 번 찾을 때는 정렬한 뒤 이진 탐색을 하는 편이 이득입니다. 파이썬에서는 bisect 모듈을 씁니다.</p>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>팀소트는 어디서 쓰이나</b>팀소트는 파이썬의 기본 정렬이고, 자바 SE 7 의 객체 정렬과 V8(크롬 70의 V8 7.0)의 Array.prototype.sort 에도 채택되었습니다. 안정 정렬이면서 거의 정렬된 데이터에 강해 실제로 쓰기에 알맞다는 점이 채택 이유로 소개됩니다.<small class="src">출처: V8 블로그, Getting things sorted in V8</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">삽입 정렬 이동 횟수와 이진 탐색 단계 세기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>삽입 정렬 함수를 만들어 세 가지 입력의 이동 횟수를 봅니다.<pre class="code"><code>def insertion(a):
+    a = a[:]
+    moves = 0
+    for i in range(1, len(a)):
+        key, j = a[i], i - 1
+        while j &gt;= 0 and a[j] &gt; key:
+            a[j + 1] = a[j]
+            j -= 1
+            moves += 1
+        a[j + 1] = key
+    return a, moves
+
+print(insertion([5, 2, 4, 1, 3]))
+print(insertion([1, 2, 3, 4, 5]))
+print(insertion([5, 4, 3, 2, 1]))</code></pre><span class="out">예상 결과: ([1, 2, 3, 4, 5], 7) / ([1, 2, 3, 4, 5], 0) / ([1, 2, 3, 4, 5], 10)</span></li>
+        <li>파이썬 sorted 가 안정 정렬인지 확인합니다.<pre class="code"><code>people = [(&quot;민&quot;, 2), (&quot;수&quot;, 1), (&quot;진&quot;, 2), (&quot;호&quot;, 1)]
+print(sorted(people, key=lambda p: p[1]))</code></pre><span class="out">예상 결과: [(&#x27;수&#x27;, 1), (&#x27;호&#x27;, 1), (&#x27;민&#x27;, 2), (&#x27;진&#x27;, 2)]</span></li>
+        <li>이진 탐색의 비교 횟수를 세어 봅니다.<pre class="code"><code>def bsearch(a, t):
+    lo, hi, steps = 0, len(a) - 1, 0
+    while lo &lt;= hi:
+        steps += 1
+        mid = (lo + hi) // 2
+        if a[mid] == t:
+            return mid, steps
+        if a[mid] &lt; t:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1, steps
+
+a = list(range(0, 2000, 2))
+print(bsearch(a, 1000), bsearch(a, 7))</code></pre><span class="out">예상 결과: (500, 9) (-1, 10)</span></li>
+        <li>100만 개 배열에서도 비교 횟수를 봅니다.<pre class="code"><code>big = list(range(1000000))
+print(bsearch(big, 999999), bsearch(big, -5))</code></pre><span class="out">예상 결과: (999999, 20) (-1, 19)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계에 길이 6인 거꾸로 정렬 [6, 5, 4, 3, 2, 1]을 넣으면 이동 횟수가 몇일지 먼저 예측한 뒤 실행해 보세요.</p>
+      <details><summary>결과 확인</summary><p>이미 정렬된 입력은 이동 0번(최선 O(n)), 거꾸로는 5×4÷2 = 10번(최악 n(n−1)/2). 길이 6의 거꾸로 정렬은 6×5÷2 = 15번입니다. 이동 횟수는 역순쌍의 수와 같습니다. 이진 탐색은 100만 개에서도 최대 20번이라 ⌊log₂ n⌋ + 1 과 맞습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>안정은 버삽병, 불안정은 선퀵힙</b> 안정 정렬은 버블·삽입·병합이고, 불안정 정렬은 선택·퀵·힙입니다. 각각 앞 글자 3개를 외우세요.</p><p><b>이진 탐색 횟수</b> ⌊log₂ n⌋ + 1 입니다. 1,000개면 10번, 100만이면 20번, 10억이면 30번입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">선택 정렬 추적과 이진 탐색 횟수</p>
+      <p>(1) [29, 10, 14, 37, 13] 을 선택 정렬하며 각 회전 후 배열을 쓰세요. (2) 길이 1,000,000 인 정렬 배열의 이진 탐색 최악 비교 횟수는?</p>
+      <details><summary>힌트 1</summary><p>1회전에서 전체 최솟값 10 을 찾아 맨 앞 29 와 바꿉니다.</p></details>
+      <details><summary>힌트 2</summary><p>(2)는 2를 몇 번 곱해야 100만을 넘는지 보세요. 2²⁰ = 1,048,576 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 1회전 [10, 29, 14, 37, 13], 2회전(최솟값 13) [10, 13, 14, 37, 29], 3회전(14 제자리) [10, 13, 14, 37, 29], 4회전(29↔37) <b>[10, 13, 14, 29, 37]</b>. (2) ⌊log₂ 1,000,000⌋ + 1 = 19 + 1 = <b>20번</b>입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>이진 탐색을 쓰기 위해 반드시 필요한 조건은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="중복이 없을 필요는 없습니다. 중복이 있어도 이진 탐색은 동작하며 어느 위치를 찾을지만 정해 주면 됩니다.">데이터에 중복이 없을 것</button>
+        <button class="opt" type="button" data-why="원소 개수가 짝수일 필요는 없습니다. 가운데 인덱스는 내림 나눗셈으로 구하니 홀짝과 무관합니다.">원소 개수가 짝수일 것</button>
+        <button class="opt" type="button" data-ok>데이터가 정렬되어 있을 것</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>가운데 값과 비교해 한쪽을 통째로 버릴 수 있는 것은 정렬 덕분입니다. 정렬 + 인덱스 접근, 이 둘이 조건입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>평균 시간 복잡도가 O(n log n)이고 최악도 O(n log n)이며 안정 정렬인 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>병합 정렬</button>
+        <button class="opt" type="button" data-why="퀵 정렬은 평균 n log n 이지만 최악이 n²이고 불안정입니다. 둘 다 조건에 어긋납니다.">퀵 정렬</button>
+        <button class="opt" type="button" data-why="힙 정렬은 최악도 n log n 이지만 불안정합니다. 안정 조건에서 탈락합니다.">힙 정렬</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>병합 정렬만 세 조건을 모두 만족합니다. 대신 추가 메모리 O(n)이 듭니다. 안정 정렬 = 버블·삽입·병합으로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>이미 거의 정렬된 배열을 정렬할 때 가장 유리한 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="선택 정렬은 입력이 정렬되어 있어도 최솟값을 매번 끝까지 찾아서 항상 n²입니다. 거의 정렬된 입력의 이점이 없습니다.">선택 정렬</button>
+        <button class="opt" type="button" data-ok>삽입 정렬</button>
+        <button class="opt" type="button" data-why="첫 원소를 피벗으로 쓰는 퀵 정렬은 정렬된 입력에서 최악 n²이 됩니다. 오히려 가장 불리한 경우입니다.">첫 원소를 피벗으로 쓰는 퀵 정렬</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>거의 정렬됐다면 삽입 정렬은 원소가 조금만 밀려서 O(n)에 가깝습니다. 그래서 팀소트도 작은 구간에 삽입 정렬을 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 정렬 알고리즘에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 퀵 정렬은 분할이 한쪽으로 치우치면 O(n²)이 되고, 평균은 O(n log n)입니다.">퀵 정렬의 최악 시간 복잡도는 O(n²)이다</button>
+        <button class="opt" type="button" data-ok>선택 정렬은 안정 정렬이다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 삽입 정렬은 이미 정렬된 입력에서 비교만 n-1번 해서 최선 O(n)입니다.">삽입 정렬의 최선 시간 복잡도는 O(n)이다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 힙 정렬은 힙 구성과 추출로 최악에도 O(n log n)이며 추가 메모리가 거의 없는 제자리 정렬입니다.">힙 정렬은 최악에도 O(n log n)이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>선택 정렬은 멀리 있는 원소와 교환하므로 같은 값의 순서가 바뀔 수 있는 불안정 정렬입니다. 외울 것: 불안정은 선택·퀵·힙, 안정은 버블·삽입·병합.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADsP</span></div>
+    <p>정보처리기사는 정렬 단계마다 배열이 어떻게 바뀌는지, 정렬 알고리즘별 평균·최악 복잡도, 안정성을 묻습니다. 이진 탐색의 비교 횟수 계산도 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>계수·기수·버킷 정렬</b> 값끼리 비교하지 않고 O(n+k)에 정렬하는 방법입니다. 쓸 수 있는 조건(정수, 범위가 좁음)을 찾아보세요.</li>
+      <li><b>퀵 정렬의 피벗 고르기</b> 무작위로 고르거나, 세 값의 중앙값(median-of-three)을 쓰면 최악을 피할 수 있습니다.</li>
+      <li><b>Timsort</b> 파이썬과 자바(객체 정렬)가 기본 정렬로 쓰는, 병합과 삽입을 섞은 알고리즘입니다. 파이썬은 3.11 부터 구간을 합치는 순서를 정하는 규칙만 Powersort 방식으로 바꿨고, 안정 정렬이라는 성질은 그대로입니다.</li>
+      <li><b>외부 정렬</b> 메모리보다 큰 데이터를 디스크 위에서 병합으로 정렬하는 방법입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>병합 정렬과 퀵 정렬은 "문제를 쪼개 같은 방법으로 푼다"는 재귀 구조입니다. 다음 레슨 5에서 재귀, 분할 정복, 백트래킹을 정리합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

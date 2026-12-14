@@ -1,0 +1,224 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>데이터 수집 1: 파일·API·DB·로그·CDC</h2>
+  <p class="hook">어제 주문을 지운 손님이 있다면, "어제 바뀐 행만 가져오기"로 만든 복제본에는 그 주문이 영원히 남습니다. 왜일까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>모든 파이프라인은 수집에서 시작합니다. 원천이 파일, API, 데이터베이스, 로그로 다르면 가져오는 방법과 실패하는 방식도 다릅니다. 특히 운영 DB 는 서비스가 쓰는 중이라 통째로 복사하면 느려지고, 변경분만 가져오려면 삭제와 수정을 놓치지 않는 방법이 필요합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>도서관 장부를 옆 도서관에 복사해 두는 일을 생각해 보세요. 매일 장부 전체를 복사할 수도 있고(전체 적재), 어제 이후 새로 적힌 줄만 복사할 수도 있고(증분), 사서가 장부를 고칠 때마다 "수정 메모"를 남기게 해서 메모만 옮길 수도 있습니다(CDC). 메모 방식은 지운 책도 알려 주지만 사서의 습관을 바꿔야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">원천 유형</span>. 파일(CSV·JSON·Parquet), API(요청-응답, 쪽수 나눔·호출 제한 있음), DB(SQL 조회), 로그(한 줄씩 쌓이는 텍스트), 이벤트 스트림(Kafka 등)이 있습니다.</li>
+      <li><span class="term">전체·증분 적재</span>. 전체(full)는 매번 통째로, 증분(incremental)은 지난번 이후 바뀐 것만 읽습니다. 보통 수정 시각 열을 기준선(워터마크, high-water mark)으로 삼습니다.</li>
+      <li><span class="term">CDC (Change Data Capture)</span>. 데이터 변경(생성·수정·삭제)을 사건으로 포착해 넘기는 기법입니다. 삭제까지 알 수 있다는 점이 증분 조회와 다릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 주문 표에 주문 3건이 있고 수정 시각이 09:00, 09:10, 09:20 입니다. 마지막으로 읽은 곳이 09:05 라면 "수정 시각 &gt; 09:05" 조회로 09:10 과 09:20 두 건을 가져옵니다.</p>
+    <p>그런데 09:10 주문이 그 뒤 삭제되었습니다. 다음에 같은 조회를 하면 09:20 한 건만 나옵니다. 지워졌다는 사실은 이 방법으로는 전해지지 않습니다. 사건으로 삭제를 따로 기록하는 CDC 가 필요한 이유입니다. 이것이 곧 <b>증분 조회의 삭제 누락</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>초기 · 야간 파일 전송</b>시스템이 밤마다 CSV 파일을 내보내고 다른 시스템이 읽었습니다. <em>그런데</em> 파일 하나가 늦거나 깨지면 모든 것이 멈췄습니다.</li>
+      <li><b>JDBC 로 직접 조회</b>DB 에 접속해 표를 통째로 읽었습니다. <em>그런데</em> 큰 표를 매일 읽으면 서비스가 느려졌습니다.</li>
+      <li><b>워터마크 증분</b>수정 시각으로 바뀐 행만 읽어 부하를 줄였습니다. <em>그런데</em> 삭제와 같은 시각에 일어난 수정은 놓쳤습니다.</li>
+      <li><b>트리거·로그 기반 CDC</b>DB 가 변경을 직접 기록하게 하는 방식입니다. 로그 기반은 MySQL 의 binlog, PostgreSQL 의 WAL(미리 쓰기 로그) 같은 DB 내부 로그를 읽습니다. <em>그런데</em> 이벤트가 중복되거나 순서가 바뀔 수 있습니다.</li>
+      <li><b>2010년대 · Kafka 와 Debezium 같은 오픈소스</b>변경 사건을 스트림으로 흘려보내는 도구가 퍼졌습니다. <em>그런데</em> 받은 데이터가 믿을 만한지 모릅니다. 다음 두 레슨은 웹에서 가져오는 법과 깨진 데이터를 고치는 법입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">수집 방식 비교</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>장점</th><th>약점</th></tr>
+      <tr><td>전체 적재</td><td>단순, 삭제도 반영</td><td>느림, 부하 큼</td></tr>
+      <tr><td>워터마크 증분</td><td>가볍다</td><td>삭제 누락, 수정 시각 열 필요</td></tr>
+      <tr><td>트리거 CDC</td><td>삭제 포착, 쉬운 구현</td><td>쓰기마다 부하, DB 에 설치 필요</td></tr>
+      <tr><td>로그 기반 CDC</td><td>부하 작음, 순서 보존</td><td>설정·권한 복잡</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>"증분 적재면 삭제도 따라온다"는 오해입니다. 삭제된 행은 조회 결과에 나타나지 않으므로 증분 조회는 삭제를 모릅니다. 소프트 삭제(deleted_at 열)를 쓰거나 CDC 를 씁니다. 경계도 조심합니다. "수정 시각 &gt; 기준선"은 기준선과 같은 시각에 뒤늦게 기록된 행을 놓칩니다. 기준선을 조금 겹쳐(예: 5분 전부터) 다시 읽고 키로 덮어쓰면(upsert, 레슨 6) 빠짐도 중복도 없습니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>CDC 와 ETL 의 혼동입니다. CDC 는 "변경을 어떻게 가져오는가"(수집 방식)이고 ETL 은 "가져와서 어떻게 가공해 쌓는가"(처리 순서)입니다. 둘은 함께 쓸 수 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">파일·API·로그 읽기와 CDC 사건 모양</div>
+    <p>파일에서는 줄 하나가 한 행인지(CSV), 줄 하나가 JSON 하나인지(JSON Lines)를 먼저 봅니다. CSV 는 빈칸이 빈 문자열로 들어오므로 숫자 열이 문자열이 되기 쉽습니다. API 는 한 번에 한 쪽씩 주므로 "다음 쪽 표시"가 끝날 때까지 반복하고, 호출 제한(rate limit)에 걸리면(보통 HTTP 429 응답) 응답의 Retry-After 헤더가 알려 주는 만큼 쉬었다 다시 요청합니다. 키를 코드에 적지 않는 법은 <a href="devbase.html#l6">devbase.html#l6</a> 에서 다룹니다.</p>
+    <p>로그는 정규식으로 필드를 뽑습니다. CDC 도구가 내는 사건은 보통 <b>이전 값(before), 이후 값(after), 작업 종류(op)</b>를 담습니다. Debezium 에서는 op 가 c(생성), u(수정), d(삭제), r(처음 읽기)입니다(이 밖에 표 전체 비우기 t 등이 있습니다). 삭제 사건은 after 가 비어 있고 before 에 지워진 값이 있습니다.</p>
+    <div class="formula">복제본 = 사건을 순서대로 적용한 결과<small>c·u 는 값을 덮어쓰고 d 는 키를 지웁니다. 순서가 바뀌면 결과도 바뀝니다.</small></div>
+    <details class="proc"><summary><span class="pid">+</span><span class="pn">회사 파일(Excel·Jira 내보내기·로그)을 읽을 때의 함정 5가지</span></summary><div class="pbody">
+      <ul class="plain">
+        <li><b>인코딩</b> 한국어 Windows 의 Excel 이 "CSV(쉼표로 분리)"로 저장한 파일은 보통 CP949 입니다. UTF-8 로 읽으면 UnicodeDecodeError 가 나므로 pd.read_csv(..., encoding="cp949") 로 읽습니다. "CSV UTF-8"로 저장한 파일은 맨 앞에 BOM(표식 3바이트)이 붙어, 표준 csv 모듈로 읽으면 첫 열 이름에 ﻿ 가 섞입니다. encoding="utf-8-sig" 로 읽습니다(실행 확인, pandas 3.0).</li>
+        <li><b>앞자리 0 과 긴 숫자</b> 사번 007 이 숫자 7 로 읽힙니다. 코드·번호 열은 dtype=str 로 읽습니다(실행 확인).</li>
+        <li><b>병합 셀과 여러 줄 머리글</b> 사람이 꾸민 Excel 은 병합된 칸의 첫 칸에만 값이 있고 나머지는 빈칸으로 읽힙니다. 머리글 줄 번호(header=)를 지정하고 빈칸은 위 값으로 채웁니다(ffill). 합계 줄·메모 줄도 데이터로 섞여 들어오니 건수를 대조합니다.</li>
+        <li><b>날짜와 시간대</b> Jira·시스템 내보내기는 "13/Dec/26 9:05 AM" 같은 지역 표기에 시간대가 빠져 있고, 사용자 설정에 따라 형식이 바뀝니다. 형식을 명시해 읽고 어느 시간대인지 적어 둡니다(레슨 5). 서버 로그는 UTC 인 경우가 많아 한국 시각과 9시간 어긋납니다.</li>
+        <li><b>같은 이름의 열</b> Jira CSV 는 여러 값 필드(Labels, Sprint 등)를 같은 이름의 열 여러 개로 내보냅니다. pandas 는 Labels, Labels.1 처럼 이름을 바꿔 읽으므로 합치는 규칙을 정합니다(Jira 버전·설정에 따라 다름, 확인 필요).</li>
+      </ul>
+      <p>이 파일들로 보고서를 만드는 전체 과정은 <a href="report.html#l2">report.html#l2</a>(회사 데이터 지도), <a href="report.html#l6">report.html#l6</a>(여러 원천 합치기)에서 다룹니다.</p>
+    </div></details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>LinkedIn 에서 나온 로그 중심 설계</b>LinkedIn 의 Jay Kreps 는 2013년 글 "The Log"에서 DB 의 변경 기록(로그)을 데이터 통합의 중심에 두는 생각을 설명했고, 같은 회사에서 만든 Kafka 가 그 도구가 되었습니다. 교훈은 "시스템을 서로 직접 연결하지 말고 변경 기록 하나를 공용으로 흘려 모두가 읽게 하라"입니다.<small class="src">출처: Jay Kreps, The Log: What every software engineer should know about real-time data's unifying abstraction, LinkedIn Engineering, 2013</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">트리거로 만든 CDC 와 복제본</p>
+      <p class="pm">준비물: 파이썬(표준 sqlite3) · 약 15분</p>
+      <ol class="steps">
+        <li>주문 표와 변경 기록 표, 트리거 세 개를 만듭니다.
+<pre class="code"><code>import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE orders(id INTEGER PRIMARY KEY,
+  item TEXT, qty INT);
+CREATE TABLE changes(seq INTEGER PRIMARY KEY AUTOINCREMENT,
+  op TEXT, id INT, item TEXT, qty INT);
+CREATE TRIGGER t_ins AFTER INSERT ON orders BEGIN
+  INSERT INTO changes(op,id,item,qty)
+  VALUES('c',new.id,new.item,new.qty); END;
+CREATE TRIGGER t_upd AFTER UPDATE ON orders BEGIN
+  INSERT INTO changes(op,id,item,qty)
+  VALUES('u',new.id,new.item,new.qty); END;
+CREATE TRIGGER t_del AFTER DELETE ON orders BEGIN
+  INSERT INTO changes(op,id) VALUES('d',old.id); END;
+""")</code></pre></li>
+        <li>주문을 넣고, 고치고, 지웁니다.
+<pre class="code"><code>db.execute("INSERT INTO orders VALUES(1,'펜',2)")
+db.execute("INSERT INTO orders VALUES(2,'노트',1)")
+db.execute("UPDATE orders SET qty=5 WHERE id=1")
+db.execute("DELETE FROM orders WHERE id=2")
+for row in db.execute("SELECT * FROM changes"):
+    print(row)</code></pre><span class="out">예상 결과: (1, 'c', 1, '펜', 2) / (2, 'c', 2, '노트', 1) / (3, 'u', 1, '펜', 5) / (4, 'd', 2, None, None)</span></li>
+        <li>변경 기록을 순서대로 적용해 복제본을 만듭니다.
+<pre class="code"><code>replica = {}
+for seq, op, id_, item, qty in db.execute(
+        "SELECT * FROM changes"):
+    if op == "d":
+        replica.pop(id_, None)
+    else:
+        replica[id_] = (item, qty)
+print("복제본:", replica)
+orig = db.execute("SELECT * FROM orders").fetchall()
+print("원본  :", orig)</code></pre><span class="out">예상 결과: 복제본: {1: ('펜', 5)} / 원본: [(1, '펜', 5)]</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 3번 단계의 "SELECT * FROM changes" 를 "SELECT * FROM changes ORDER BY seq DESC" 로 바꿔 사건을 거꾸로 적용하면 복제본이 어떻게 될까요?</p>
+      <details><summary>결과 확인</summary><p>삭제 사건이 맨 먼저 적용되어 아무 일도 하지 못하고, 뒤이어 생성 사건이 id 2 를 다시 만들어 지워졌어야 할 주문이 되살아납니다. id 1 도 수정 전 수량 2 로 돌아갑니다(결과 {1: ('펜', 2), 2: ('노트', 1)}). 사건은 순서가 생명입니다. 이 코드는 실제로 실행해 확인했습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">CDC 사건 읽기와 증분 조회의 한계</p>
+      <p class="pm">DB 서버와 Debezium 은 설치가 필요해 휴대폰에서 못 합니다 · 사건 모양만 흉내 낸 JSON 은 PC 파이썬에서 바로 실행</p>
+      <p><b>예시 1</b> Debezium 모양을 본뜬 사건 세 개를 읽습니다(가상 예시, 실제 사건은 필드가 더 많음).</p>
+<pre class="code">events = [
+ '{"op":"c","before":null,"after":{"id":7,"qty":1}}',
+ '{"op":"u","before":{"id":7,"qty":1},"after":{"id":7,"qty":4}}',
+ '{"op":"d","before":{"id":7,"qty":4},"after":null}',
+]
+state = {}
+for line in events:
+    e = json.loads(line)
+    if e["op"] == "d":
+        state.pop(e["before"]["id"], None)
+    else:
+        state[e["after"]["id"]] = e["after"]["qty"]
+    print(e["op"], state)</pre>
+      <ol class="walk">
+        <li><code>json.loads(line)</code> 문자열 한 줄을 파이썬 딕셔너리로 바꿉니다(위에 import json 이 있다고 봅니다).</li>
+        <li><code>e["op"] == "d"</code> 삭제는 after 가 비어 있으므로 before 에서 키를 찾아 지웁니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 세 줄의 출력에서 마지막 state 는 무엇일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">c {7: 1}
+u {7: 4}
+d {}</pre></div><p>해설: 생성 후 수정으로 수량이 4가 되고 삭제로 비어 있게 됩니다. 삭제는 before 로만 어느 키인지 알 수 있다는 점이 핵심입니다.</p></details>
+      <p><b>예시 2</b> 워터마크 증분이 삭제를 놓치는 장면입니다.</p>
+<pre class="code">last = "09:05"
+q = "SELECT * FROM o WHERE upd > ?"
+print(db.execute(q, (last,)).fetchall())
+db.execute("DELETE FROM o WHERE id = 2")
+print(db.execute(q, (last,)).fetchall())</pre>
+      <ol class="walk">
+        <li><code>upd &gt; ?</code> 지난번 기준선보다 새로 수정된 행만 고릅니다.</li>
+        <li><code>DELETE</code> 지워진 행은 표에서 사라져 조건에 걸릴 대상 자체가 없습니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 표에 (1,09:00), (2,09:10), (3,09:20) 이 있었다면 삭제 뒤 조회에는 무엇이 나올까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">[(2, '09:10'), (3, '09:20')]
+[(3, '09:20')]</pre></div><p>해설: 사라진 행은 "없어졌다"는 신호가 아니라 그냥 보이지 않을 뿐입니다. 복제본은 id 2 를 계속 들고 있게 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>c·u·d·r 은 짓고, 고치고, 지우고, 읽었다</b> Debezium 의 op 네 글자를 동사 머리글자로 외웁니다. r 은 처음 훑어 읽은 스냅샷입니다.</p><p><b>워터마크는 눈금, 삭제는 눈금에 안 걸린다</b> 지난번 눈금 위의 행만 보이므로 사라진 행은 보이지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 사라진 환불</p>
+      <p>매일 밤 "수정 시각 &gt; 어제" 조건으로 주문을 복제하는 팀이 있습니다. 어느 날 복제본의 매출이 원본보다 계속 큽니다. 범인은 무엇이고 어떻게 고칠 수 있을까요?</p>
+      <details><summary>힌트 1</summary><p>환불로 원본에서 행이 지워졌다면 복제본에는 무슨 일이 일어날까요?</p></details>
+      <details><summary>힌트 2</summary><p>수정 시각 조건이 놓치는 사건 종류를 떠올려 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 <b>삭제 누락</b>입니다. 원본에서 지워진 주문은 조회에 나오지 않아 복제본에 그대로 남아 매출이 부풀려집니다. 해결책은 (1) 삭제 대신 deleted_at 열로 표시하는 소프트 삭제, (2) CDC 로 삭제 사건을 받기, (3) 가끔 전체 적재로 대조하기입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>지난번에 읽은 이후 바뀐 데이터만 가져오는 적재 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>증분 적재</button>
+        <button class="opt" type="button" data-why="전체 적재는 매번 표 전체를 읽는 방식입니다. 바뀐 것만 읽는 방식과 반대입니다.">전체 적재</button>
+        <button class="opt" type="button" data-why="정규화는 표를 중복 없이 나누는 DB 설계 기법으로 수집 방식 이름이 아닙니다.">정규화</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>증분(incremental)은 "점점 늘어난다"는 뜻처럼 이전 이후만 더합니다. 전체(full)는 통째로입니다. 단 삭제는 못 본다는 점이 시험 단골입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>CDC 사건에서 "삭제"를 뜻하는 Debezium 의 op 값은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="c 는 새 행이 생겼다(create)는 뜻입니다. 생성 사건에서는 before 가 비고 after 에 값이 있습니다.">c</button>
+        <button class="opt" type="button" data-why="u 는 기존 행의 값이 바뀌었다(update)는 뜻입니다. 삭제처럼 after 가 비지 않습니다.">u</button>
+        <button class="opt" type="button" data-ok>d</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>d(delete)입니다. 이때 after 는 비고 before 에 지워진 행 값이 들어 있습니다. c, u, d, r 을 짓고 고치고 지우고 읽었다로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>수정 시각 워터마크로 매일 복제하는 표에서 원본의 행이 지워지면 복제본은 어떻게 되는가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="자동 삭제는 되지 않습니다. 증분 조회는 지워진 행을 조회 결과에서 볼 수 없어 삭제 신호가 전달되지 않습니다.">자동으로 같이 삭제된다</button>
+        <button class="opt" type="button" data-ok>삭제를 모르고 그대로 남는다</button>
+        <button class="opt" type="button" data-why="오류가 나는 것이 아니라 조용히 어긋납니다. 그래서 더 위험하고 별도의 점검이 필요합니다.">조회가 오류를 내며 멈춘다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>없는 행은 조건에 걸리지 않으므로 복제본은 옛 행을 계속 들고 있습니다. 조용히 틀리는 오류라 가끔 건수를 대조하는 점검이 필요합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>CDC 에 대한 설명으로 옳지 않은 것은? (빅데이터 자격 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="생성, 수정, 삭제 변경을 포착한다는 설명은 CDC 의 정의로 옳습니다.">데이터 변경을 사건으로 포착해 전달한다</button>
+        <button class="opt" type="button" data-why="로그 기반 CDC 가 DB 의 binlog 나 WAL 을 읽는다는 설명은 옳습니다. 쿼리 부하가 작다는 장점이 있습니다.">로그 기반 방식은 DB 내부 로그를 읽는다</button>
+        <button class="opt" type="button" data-ok>증분 조회와 달리 삭제를 알 수 없다</button>
+        <button class="opt" type="button" data-why="이벤트가 중복되거나 순서가 바뀔 수 있다는 설명은 옳습니다. 그래서 적용 쪽이 멱등해야 합니다.">이벤트가 중복될 수 있어 적용 쪽 설계가 필요하다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>삭제를 알 수 없는 쪽은 CDC 가 아니라 증분 조회입니다. CDC 는 삭제까지 사건으로 전달하는 것이 장점입니다. 주체를 바꿔치기한 보기가 자주 나옵니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">빅데이터분석기사</span><span class="chip">SQLD</span><span class="chip">정보처리기사</span><span class="chip">AWS ML Engineer</span></div>
+    <p>빅데이터 수집 기술(정형·비정형, 로그 수집, CDC 개념)을 용어와 정의의 짝으로 묻습니다. AWS ML Engineer 는 수집 서비스 선택을 시나리오로 묻습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>스냅샷과 초기 적재</b> CDC 를 시작할 때 이미 있는 데이터를 어떻게 한 번 읽는지(op r) 찾아보세요.</li>
+      <li><b>JSON Lines 와 Parquet</b> 줄 단위 JSON 과 열 기반 형식의 차이를 알면 파일 수집 설계가 쉬워집니다.</li>
+      <li><b>API 쪽수 나눔</b> offset 방식과 커서(cursor) 방식의 차이, 호출 제한 대응(지수 백오프)을 찾아보세요.</li>
+      <li><b>스키마 변경 대응</b> 원천에 열이 추가되면 파이프라인은 어떻게 반응해야 할지 생각해 보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>DB 와 파일에서 가져오는 법을 배웠습니다. 다음 레슨은 API 가 없는 웹 페이지에서 가져오는 법과 법적·윤리적 경계를 봅니다. 요청 코드의 기본은 <a href="devbase.html#l6">devbase.html#l6</a> 입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

@@ -1,0 +1,250 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>데이터 수집 2: 웹 스크래핑·robots.txt·저작권·개인정보</h2>
+  <p class="hook">파이썬 몇 줄이면 웹 페이지를 표로 바꿀 수 있습니다. 그런데 "기술적으로 되는 것"과 "해도 되는 것"은 같은 말일까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>공개 API 가 없는 정보는 웹 페이지에서 가져와야 할 때가 있습니다(가격 비교, 뉴스 모음, 연구용 말뭉치). 하지만 상대 서버에 부담을 주거나, 약관·저작권·개인정보를 어기면 서비스 차단은 물론 법적 문제가 될 수 있습니다. 데이터 엔지니어는 코드와 함께 <b>예의와 규칙</b>도 설계해야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>남의 가게 진열대 가격을 수첩에 적는 일을 생각해 보세요. 가게 앞 안내문(robots.txt)에 "3번 칸은 들어오지 마세요"가 있으면 지키는 것이 예의이고, 하루에 천 번씩 들락거리면 영업 방해입니다. 적은 가격을 모아 책으로 팔면 또 다른 문제입니다. 다만 안내문은 법이 아니라 부탁이라 자물쇠 역할은 못 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">스크래핑(scraping)과 크롤링(crawling)</span>. 크롤링은 링크를 따라 페이지를 돌아다니는 것, 스크래핑은 페이지에서 원하는 값을 뽑아내는 것입니다. 보통 둘을 함께 씁니다.</li>
+      <li><span class="term">robots.txt</span>. 사이트가 로봇에게 "어느 경로는 가져가지 말라"고 알리는 텍스트 파일입니다. 2022년 9월 IETF 의 RFC 9309 로 표준이 되었지만 접근을 막는 보안 수단이 아니라 따르기를 요청하는 규약입니다.</li>
+      <li><span class="term">법적 위험 세 갈래</span>. 저작권(내용과 데이터베이스), 약관·접근 권한 위반, 개인정보 보호입니다. 공개된 정보라도 개인정보라면 목적과 보관에 제한이 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 한 쇼핑몰 목록 페이지에 상품 두 개(연필 1,200원, 노트 3,500원)와 광고 한 줄이 있습니다. HTML 에서 상품 줄(class="item")만 골라 이름과 가격을 뽑으면 두 줄짜리 표가 됩니다. 광고 줄은 class 가 달라서 걸러집니다.</p>
+    <p>이때 robots.txt 에 "/shop/ 은 허용, /private/ 은 금지"라고 있다면 /shop/ 만 가져옵니다. 한 번 가져온 뒤 2초는 쉽니다. 이것이 곧 <b>예의 바른 스크래핑</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1993년경 · 최초의 웹 로봇들</b>웹의 크기를 재거나 색인을 만들려는 로봇이 등장했습니다. <em>그런데</em> 서버에 요청이 몰려 사이트가 느려지는 일이 생겼습니다.</li>
+      <li><b>1994 · robots.txt 제안(Martijn Koster)</b>사이트가 로봇에게 규칙을 알리는 자율 규약이 만들어졌습니다. <em>그런데</em> 수십 년간 공식 표준이 아니어서 해석이 제각각이었습니다.</li>
+      <li><b>2022 · RFC 9309</b>Google 등이 참여해 robots.txt 문법과 해석을 표준으로 정리했습니다. <em>그런데</em> 지켜야 할 법적 의무가 생긴 것은 아니었습니다.</li>
+      <li><b>2023 · AI 학습용 크롤러</b>OpenAI 가 자사 크롤러 이름 GPTBot 을 공개해 사이트가 robots.txt 로 따로 허용·금지할 수 있게 했습니다. <em>그런데</em> 모은 문서는 지저분하고 중복되고 개인정보도 섞여 있습니다. 다음 레슨은 그 정제입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">robots.txt 읽는 법과 수집 예절</div>
+    <pre class="code"><code>User-agent: *
+Disallow: /private/
+Crawl-delay: 2
+
+User-agent: BadBot
+Disallow: /</code></pre>
+    <ul class="plain">
+      <li><b>User-agent</b> 어떤 로봇에게 적용하는 규칙인지입니다. * 는 모두입니다.</li>
+      <li><b>Disallow</b> 가져오지 말아 달라는 경로입니다. Allow 는 예외로 허용합니다.</li>
+      <li><b>Crawl-delay</b> 요청 사이에 쉬라는 초입니다. RFC 9309 의 표준 항목은 아니고 일부 크롤러만 따르는 확장이라는 점에 유의합니다.</li>
+    </ul>
+    <p>예절 목록: 내 정체를 밝히는 User-Agent 보내기, 요청 사이 쉬기, 같은 페이지 다시 받지 않기(캐시), 오류가 나면 속도 줄이기, 로그인 뒤 페이지는 허락 없이 가져가지 않기입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>"robots.txt 에 없으면 모두 허용된다"는 오해입니다. robots.txt 는 기술적 요청일 뿐이고 이용약관, 저작권, 개인정보 보호법은 별도로 적용됩니다. 반대로 robots.txt 가 막지 않았다고 해서 법적 안전을 보장하지도 않습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">정적 페이지, 자바스크립트 페이지, 법의 세 갈래</div>
+    <div class="tbl"><table>
+      <tr><th>상황</th><th>도구</th></tr>
+      <tr><td>HTML 에 값이 이미 있음</td><td>요청 + HTML 파서(BeautifulSoup 등)</td></tr>
+      <tr><td>자바스크립트가 나중에 채움</td><td>브라우저 자동화(Playwright 등)</td></tr>
+      <tr><td>사이트가 API 제공</td><td>API 가 우선(약관·안정성)</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>법적 쟁점</th><th>무엇을 따지나</th></tr>
+      <tr><td>저작권</td><td>글·사진 등 저작물의 복제, 데이터베이스 제작자의 권리</td></tr>
+      <tr><td>접근 권한·업무 방해</td><td>보호 조치를 넘었나, 서버에 장애를 일으켰나</td></tr>
+      <tr><td>개인정보</td><td>식별 가능한 정보인가, 목적과 보관 기간, 동의 또는 법적 근거</td></tr>
+    </table></div>
+    <details class="proc"><summary><span class="pid">+</span><span class="pn">한국 기준으로 확인할 것 (2026-12 기준)</span></summary><div class="pbody">
+      <ul class="plain">
+        <li><b>데이터베이스 제작자의 권리</b> 저작권법 제93조는 창작성이 없는 목록이라도 데이터베이스의 전부나 상당한 부분을 복제하면 침해가 될 수 있다고 정합니다. "사실 정보라서 괜찮다"로 끝나지 않습니다.</li>
+        <li><b>부정경쟁방지법</b> 남이 공들여 쌓은 성과나 데이터를 무단으로 가져다 영업에 쓰는 행위를 부정경쟁행위로 봅니다(제2조 제1호의 데이터 부정사용·성과 도용 항목). 위 사례의 민사 책임이 여기서 나왔습니다.</li>
+        <li><b>AI 학습과 저작권</b> 한국에는 AI 학습용 수집(TDM)을 따로 허용하는 조항이 아직 없고 공정이용(제35조의5)으로 사안마다 판단합니다. 문화체육관광부와 한국저작권위원회가 2026년 2월 26일 생성형 AI 학습에 대한 공정이용 안내서를 냈습니다(법적 구속력 없는 참고 자료). EU 는 권리자가 기계가 읽을 수 있는 방식으로 거부(옵트아웃)를 밝히면 상업적 수집을 막을 수 있게 했습니다(DSM 지침 제4조).</li>
+        <li><b>공개된 개인정보</b> 개인정보보호위원회는 2024년 7월 안내서에서 AI 개발을 위한 공개 개인정보 수집의 근거로 "정당한 이익"(개인정보 보호법 제15조 제1항 제6호)을 제시하고, 필요성·안전조치·정보주체 권리 보장을 조건으로 들었습니다. AI 개발용 개인정보 처리 특례를 담은 개정 개인정보 보호법은 2026년 9월 공포되어 2027년 3월 9일 시행 예정입니다(법률신문 보도 기준, 세부 요건은 시행령 확인 필요).</li>
+      </ul>
+    </div></details>
+    <p>각 나라 법과 판결이 달라서 이 책은 법률 자문이 아닙니다. 상업적 이용이나 개인정보가 얽히면 반드시 전문가에게 확인하세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>대법원의 크롤링 판결(야놀자·여기어때 사건)</b>한 숙박 앱 회사 직원들이 경쟁사 앱의 숙박업소 정보를 프로그램으로 자동 수집해 정보통신망법·저작권법 위반, 업무방해 혐의로 기소되었습니다. 2022년 5월 12일 대법원은 상고를 기각해 무죄를 확정했습니다(사건번호 2021도1533). 앱을 통해 누구나 접근할 수 있었고 접근을 막는 보호 조치가 없었다는 점, 이미 알려진 정보라는 점 등이 보도되었습니다. 그런데 같은 일을 다룬 민사 소송에서는 서울고등법원이 2022년 8월 여기어때 측에 10억 원 배상 책임을 인정했습니다(2021나2034740, 남의 성과를 무단으로 쓴 부정경쟁행위로 판단). 교훈은 "형사에서 무죄여도 민사상 책임·약관 위반은 따로 따진다"입니다. 민사 판결의 확정 일자는 확인 필요.<small class="src">출처: 대법원 2022. 5. 12. 선고 2021도1533 판결, 서울고등법원 2021나2034740 판결(2022년 8월 보도, 비즈한국 2024-04-01 기사), 2026-12 확인</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">robots.txt 판정, HTML 파싱, 개인정보 가리기</p>
+      <p class="pm">준비물: 파이썬 표준 라이브러리만(인터넷 불필요) · 약 15분</p>
+      <ol class="steps">
+        <li>robots.txt 규칙을 문자열로 넣고 허용 여부를 묻습니다.
+<pre class="code"><code>from urllib.robotparser import RobotFileParser
+rules = """User-agent: *
+Disallow: /private/
+Crawl-delay: 2
+
+User-agent: BadBot
+Disallow: /
+""".splitlines()
+rp = RobotFileParser()
+rp.parse(rules)
+tests = [("MyBot", "/shop/1"), ("MyBot", "/private/a"),
+         ("BadBot", "/shop/1")]
+for ua, url in tests:
+    print(ua, url, rp.can_fetch(ua, url))
+print("지연", rp.crawl_delay("MyBot"))</code></pre><span class="out">예상 결과: MyBot /shop/1 True / MyBot /private/a False / BadBot /shop/1 False / 지연 2</span></li>
+        <li>HTML 조각을 문자열로 준비합니다(광고 줄이 섞여 있습니다).
+<pre class="code"><code>html = """&lt;ul&gt;
+&lt;li class="item"&gt;
+  &lt;span class="n"&gt;연필&lt;/span&gt;&lt;b class="p"&gt;1,200원&lt;/b&gt;
+&lt;/li&gt;
+&lt;li class="item"&gt;
+  &lt;span class="n"&gt;노트&lt;/span&gt;&lt;b class="p"&gt;3,500원&lt;/b&gt;
+&lt;/li&gt;
+&lt;li class="ad"&gt;&lt;span class="n"&gt;광고&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;"""</code></pre></li>
+        <li>표준 라이브러리 파서로 상품 줄만 뽑습니다.
+<pre class="code"><code>from html.parser import HTMLParser
+class P(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rows, self.cls, self.cur = [], None, {}
+    def handle_starttag(self, tag, attrs):
+        c = dict(attrs).get("class")
+        if tag == "li":
+            self.cur = {"kind": c}
+        elif tag in ("span", "b"):
+            self.cls = c
+    def handle_data(self, d):
+        if self.cls:
+            self.cur[self.cls] = d
+    def handle_endtag(self, tag):
+        self.cls = None
+        if tag == "li":
+            self.rows.append(self.cur)
+p = P(); p.feed(html)
+print([r for r in p.rows if r["kind"] == "item"])</code></pre><span class="out">예상 결과: [{'kind': 'item', 'n': '연필', 'p': '1,200원'}, {'kind': 'item', 'n': '노트', 'p': '3,500원'}]</span></li>
+        <li>수집한 글에서 이메일과 전화번호를 가립니다.
+<pre class="code"><code>import re
+text = "문의: kim@example.com, 010-1234-5678 로 연락"
+text = re.sub(r"[\w.]+@[\w.]+", "[EMAIL]", text)
+text = re.sub(r"01\d-\d{3,4}-\d{4}", "[PHONE]", text)
+print(text)</code></pre><span class="out">예상 결과: 문의: [EMAIL], [PHONE] 로 연락</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1번 규칙에 "Allow: /private/public/" 을 Disallow 아래에 추가하고 /private/public/x 를 물어보세요.</p>
+      <details><summary>결과 확인</summary><p>RFC 9309 는 더 구체적인(긴) 경로 규칙이 우선이라고 정합니다. 그래서 /private/public/x 는 허용으로 나오는 것이 표준 동작이지만, 파이썬 robotparser 는 규칙을 적힌 순서대로 처음 맞는 것을 쓰므로 Allow 를 Disallow 앞에 적어야 합니다. 도구마다 해석이 조금 다릅니다. 실제로 실행해 두 순서를 모두 확인했습니다(Disallow 먼저는 False, Allow 먼저는 True).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">requests·BeautifulSoup 수집기 읽기</p>
+      <p class="pm">외부 사이트 접속과 라이브러리 설치가 필요해 휴대폰에서는 못 합니다 · PC 에서 pip install requests beautifulsoup4 뒤 실행(결과는 아래 가상 사이트 기준)</p>
+      <p><b>예시 1</b> 정적 목록 페이지에서 상품 이름과 가격을 모읍니다. 주소 shop.example 은 가상입니다.</p>
+<pre class="code">import time, requests
+from bs4 import BeautifulSoup
+H = {"User-Agent": "study-bot/0.1 (me@example.com)"}
+r = requests.get("https://shop.example/list",
+                 headers=H, timeout=10)
+r.raise_for_status()
+soup = BeautifulSoup(r.text, "html.parser")
+for li in soup.select("li.item"):
+    print(li.select_one(".n").text, li.select_one(".p").text)
+time.sleep(2)</pre>
+      <ol class="walk">
+        <li><code>headers=H</code> 로봇임을 밝히는 이름과 연락처를 보냅니다. 문제가 생기면 사이트가 연락할 수 있습니다.</li>
+        <li><code>timeout=10</code> 응답이 없을 때 영원히 기다리지 않습니다.</li>
+        <li><code>raise_for_status()</code> 404, 500 같은 오류 응답을 예외로 바꿔 조용히 넘어가지 않게 합니다.</li>
+        <li><code>time.sleep(2)</code> 다음 요청 전에 쉽니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 페이지에 상품 두 개와 광고 하나가 있다면 몇 줄이 출력될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">연필 1,200원
+노트 3,500원</pre></div><p>해설: select("li.item") 은 class 가 item 인 줄만 골라 광고(class="ad")는 빠집니다. 선택자가 틀려 0줄이 나온다면 페이지가 자바스크립트로 채워지는 경우를 의심합니다.</p></details>
+      <p><b>예시 2</b> 같은 페이지를 다시 받을 때 바뀌었는지만 확인합니다(조건부 요청).</p>
+<pre class="code">h = dict(H, **{"If-None-Match": etag_saved})
+r = requests.get(url, headers=h, timeout=10)
+print(r.status_code)</pre>
+      <ol class="walk">
+        <li><code>If-None-Match</code> 지난번에 받은 ETag(내용 식별표)를 보내 "바뀌었나요?"를 묻습니다.</li>
+        <li><code>r.status_code</code> 바뀌지 않았다면 서버는 내용 없이 304 를 돌려줍니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 페이지가 안 바뀌었다면 상태 코드와 본문 크기는 어떻게 될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">304
+(본문 거의 비어 있음)</pre></div><p>해설: 304 는 "바뀐 것 없음"입니다. 서버와 내 네트워크 양쪽의 부담이 줄어듭니다. 모든 사이트가 ETag 를 보내는 것은 아니므로 응답 헤더에 ETag 가 있는지 직접 확인하세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>부탁이지 자물쇠가 아니다</b> robots.txt 는 요청이고 보안이 아닙니다. 막으려면 로그인 같은 진짜 접근 통제를 씁니다.</p><p><b>저·권·개 세 갈래</b> 저작권, 접근 권한(약관·업무 방해), 개인정보 순서로 점검표를 떠올립니다.</p><p><b>정체를 밝히고, 쉬고, 다시 받지 말고</b> User-Agent, 지연, 캐시 세 가지입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">수집 허락 판정관</p>
+      <p>세 요청이 있습니다. (가) robots.txt 가 /private/ 를 금지한 사이트에서 /private/list 를 하루 한 번 수집 (나) 허용된 경로를 초당 50번 요청 (다) 허용된 경로를 5초마다 요청하며 게시글 작성자 이메일까지 저장. 각각 무엇이 문제이거나 괜찮은지 말해 보세요.</p>
+      <details><summary>힌트 1</summary><p>robots.txt, 서버 부담, 개인정보를 각각 나눠 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>"허용된 경로"라고 해서 모든 문제가 없는 것은 아닙니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) robots.txt 의 요청을 어기는 것이므로 하지 않는 것이 맞습니다. 횟수가 적어도 규칙 위반입니다. (나) 경로는 허용이어도 초당 50번은 서버에 부담이라 속도를 줄여야 합니다. (다) 속도는 괜찮지만 이메일은 개인정보이므로 수집 목적과 필요성, 보관, 가리기를 검토하고 필요 없으면 저장하지 않는 것이 원칙입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>사이트가 로봇에게 가져가지 말아야 할 경로를 알리는 파일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="sitemap.xml 은 오히려 검색 로봇에게 페이지 목록을 알려 주는 파일입니다. 금지 경로를 알리는 파일이 아닙니다.">sitemap.xml</button>
+        <button class="opt" type="button" data-why="favicon.ico 는 브라우저 탭에 보이는 작은 아이콘 파일입니다. 로봇 규칙과 관계가 없습니다.">favicon.ico</button>
+        <button class="opt" type="button" data-ok>robots.txt</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>robots.txt 입니다. 사이트 최상위(/robots.txt)에 둡니다. 로봇(robot)이 읽는 텍스트(txt)로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>robots.txt 에 대한 설명으로 가장 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="robots.txt 는 접근을 기술적으로 막지 못합니다. 따르기를 요청하는 규약이라 로봇이 무시하면 그대로 접근됩니다.">접근을 기술적으로 완전히 차단하는 보안 장치이다</button>
+        <button class="opt" type="button" data-ok>따르기를 요청하는 규약으로 보안 수단은 아니다</button>
+        <button class="opt" type="button" data-why="robots.txt 가 법적 허락 문서는 아닙니다. 허용되어 있어도 저작권과 개인정보 보호법은 별도로 적용됩니다.">허용되어 있으면 모든 수집이 합법이 된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>robots.txt 는 2022년 RFC 9309 로 표준이 되었지만 접근 통제 수단이 아닙니다. 안내문이지 자물쇠가 아니라고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>스크래핑 결과에 목록 페이지의 값이 하나도 나오지 않습니다. 브라우저에서는 값이 보입니다. 가장 먼저 의심할 원인은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>값이 자바스크립트로 나중에 채워져 받은 HTML 에는 없다</button>
+        <button class="opt" type="button" data-why="로봇 규칙은 요청 허용 여부의 문제이고 값이 비어 오는 현상과는 보통 다릅니다. 값이 안 보이면 HTML 자체를 먼저 확인해야 합니다.">robots.txt 에 Crawl-delay 가 적혀 있다</button>
+        <button class="opt" type="button" data-why="User-Agent 에 연락처를 적은 것은 예의 바른 행동이며 값이 비는 원인이 아닙니다.">User-Agent 에 연락처를 적었다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>요청으로 받은 HTML 에 값이 없으면 브라우저가 스크립트로 채우는 페이지일 가능성이 큽니다. 먼저 내부 API 나 공식 API 가 있는지 보고, 없으면 브라우저 자동화를 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>웹 데이터 수집에 대한 설명으로 옳지 않은 것은? (빅데이터 자격 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="크롤링은 링크를 따라 페이지를 돌아다니는 것이라는 설명은 옳습니다.">크롤링은 링크를 따라 페이지를 돌아다니는 것이다</button>
+        <button class="opt" type="button" data-why="요청 사이에 쉬는 것은 서버 부담을 줄이는 기본 예절로 옳습니다.">요청 사이에 일정 시간을 쉬는 것이 바람직하다</button>
+        <button class="opt" type="button" data-why="식별 가능한 개인정보는 공개되어 있어도 목적과 보관을 점검해야 한다는 설명은 옳습니다.">공개된 개인정보도 수집 목적과 보관을 점검해야 한다</button>
+        <button class="opt" type="button" data-ok>공개된 웹 페이지는 약관과 관계없이 자유롭게 상업적으로 쓸 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>공개되어 있다고 해서 자유롭게 쓸 수 있는 것은 아닙니다. 저작권, 약관, 개인정보 보호가 따로 적용됩니다. "공개 = 무제한 허락"으로 바꿔 놓은 보기가 단골 오답입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">빅데이터분석기사</span><span class="chip">ADP</span><span class="chip">정보처리기사</span></div>
+    <p>비정형 데이터 수집 기술(크롤링, 스크래핑)의 정의, 개인정보 비식별화 원칙을 보기 중 옳은 것·옳지 않은 것 고르기로 묻는 식입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Playwright 와 Selenium</b> 자바스크립트로 그려지는 페이지를 브라우저로 열어 수집하는 도구입니다.</li>
+      <li><b>사이트맵과 증분 크롤링</b> sitemap.xml 의 수정 날짜로 바뀐 페이지만 다시 받는 법을 찾아보세요.</li>
+      <li><b>개인정보 보호법 가명처리</b> 수집한 글에서 식별 정보를 다루는 법적 기준을 공식 안내로 확인하세요.</li>
+      <li><b>AI 크롤러 이름표</b> GPTBot, ClaudeBot, Google-Extended 처럼 AI 용 수집을 따로 허용·금지하는 robots.txt 이름을 각 회사 공식 문서에서 찾아보세요. 내 수집기가 AI 학습용이면 같은 수준으로 이름을 밝혀야 합니다.</li>
+      <li><b>데이터 라이선스</b> 오픈 데이터의 CC 계열 라이선스가 허용하는 범위(상업적 이용, 변형)를 정리해 보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 데이터가 손에 들어왔습니다. 그러나 날것 데이터는 중복, 빈칸, 엉뚱한 값투성이입니다. 다음 레슨은 데이터가 지켜야 할 약속(계약)과 품질 지표를 코드로 검사합니다. 개념은 <a href="mlops.html#l2">mlops.html#l2</a> 에서 먼저 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

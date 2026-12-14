@@ -1,0 +1,405 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>inner loop와 outer loop: 만드는 쪽과 확인하는 쪽</h2>
+  <p class="hook">코드를 쓴 agent가 "문제 없습니다"라고 보고했습니다. 그 말이 맞는지는 누가, 무엇을 보고 확인하나요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI agent(스스로 도구를 써서 일하는 AI)가 코드를 쓰면 변경이 많아지고 빨라집니다. 그런데 "많이 만든다"와 "맞게 만들었다"는 다른 문제입니다. 만드는 쪽의 말만 믿으면 같은 실수가 그대로 통과합니다.</p><p>그래서 일을 두 고리로 나누고, 두 고리가 <b>무엇을 주고받는지</b>를 미리 정해 둡니다. 이 레슨은 그 구조를 잡습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>잡지 만들기를 떠올려 보세요. 기자는 작업실에서 초고를 쓰고, 혼자 읽어 보고, 고칩니다. 이것이 inner loop입니다. 초고를 편집부에 넘기면 편집자가 따로 읽고 교정합니다. 이것이 outer loop입니다.</p><p>이때 기자는 초고만 던지지 않고 <b>취재 노트와 출처 목록</b>을 함께 냅니다. 편집자는 그 자료를 보고 판단합니다. 이 자료 묶음이 바로 <b>증거 묶음</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">inner loop</span>는 개발자와 코드 agent가 commit(변경을 기록하는 저장) 전에 도는 고리입니다. Microsoft Learn은 "the iterative process that a developer performs when writing, building, and debugging code"라고 설명합니다.</li>
+      <li><span class="term">outer loop</span>는 PR(pull request, 변경을 합쳐 달라는 요청)로 공유한 뒤의 리뷰, 자동 검사, 보안 점검, 승인 고리입니다. 같은 문서에서 피드백은 분에서 시간 단위로 돌아옵니다.</li>
+      <li>두 고리는 <span class="term">증거 묶음</span>으로 만납니다. inner loop가 PR에 실어 보내고, outer loop는 이 묶음을 보고 판정합니다(이 구조는 학습서의 제안입니다).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 개발자가 요구 REQ-210 을 구현했습니다. 개발자의 agent가 작업 중에 단위시험을 돌려 모두 통과시켰습니다. 여기까지가 inner loop입니다.</p><p>PR을 열 때 증거 묶음이 따라갑니다. 요구 번호, 변경 요약, 시험 결과, 링크 초안, 쓴 agent 이름이 들어 있습니다. SE 파트의 outer loop agent는 이 묶음만 보고 "시험이 REQ-210 을 정말 검증하는가"를 판정합니다. 코드를 직접 고치지는 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 두 고리 비교와 증거 묶음</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>inner loop</th><th>outer loop</th></tr>
+      <tr><td class="id">주체</td><td>개발자, 코드 agent (개발팀)</td><td>리뷰어, 검사 agent (SE 파트)</td></tr>
+      <tr><td class="id">시점</td><td>commit 전, 작업 중</td><td>PR 이후</td></tr>
+      <tr><td class="id">속도</td><td>쓰고 바로 돌려 봄</td><td>분~시간 단위 피드백</td></tr>
+      <tr><td class="id">산출물</td><td>코드, 단위시험, 증거 묶음</td><td>Pass/Fail/Unknown 판정, 승인 기록</td></tr>
+      <tr><td class="id">권한</td><td>작업 브랜치에 쓰기</td><td>읽기와 판정 기록만 (제안)</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>증거 묶음(제안)</b>: 요구 번호, 변경 요약, 단위시험 결과, 링크 초안, AI 사용 표시(어떤 agent, 어떤 규칙 파일 버전).</li>
+      <li><b>outer loop의 약속(제안)</b>: 이 묶음만 보고 판정하고 코드는 고치지 않습니다. 고치면 검사하는 쪽이 만드는 쪽이 됩니다.</li>
+    </ul>
+    <div class="note"><b>독립성 원칙(제안)</b> 만든 agent와 검사하는 agent는 운영 주체(개발팀과 SE 파트), 규칙 파일, 가능하면 모델까지 다르게 둡니다. 같은 실수를 같이 통과시키지 않기 위해서입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2025 · AI-DLC 발표</b>AWS가 AI 주도 개발 생명주기(AI-DLC)를 발표했습니다. 원전은 Inception, Construction, Operations 3단계입니다. <em>그런데</em> 만드는 쪽과 확인하는 쪽을 어떻게 나눌지는 따로 정해야 합니다.</li>
+      <li><b>2025-10 · Microsoft Learn</b>inner loop는 version control에 들어가기 전, outer loop는 PR 이후라고 문서로 정리했습니다. <em>그런데</em> agent가 inner loop의 속도를 크게 올리면 어떻게 될까요?</li>
+      <li><b>2026-07 · Augment Code 주장</b>agent 때문에 outer loop가 병목(좁은 길목)이 된다는 주장이 나왔습니다. 벤더(판매 회사) 주장이므로 참고로만 읽습니다. 그래서 outer loop의 설계가 중요해집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Copilot: 시킨 사람의 승인은 세지 않는다</b>GitHub 공식 문서(벤더 자료, 2026-12 확인)는 승인이 필수인 저장소에서 "your approval of a Copilot pull request won't count toward the required number"이고 "Another reviewer must approve the pull request before it can be merged"라고 적습니다. 일을 시킨 사람이 승인해도 필요한 승인 수에 들어가지 않아, 다른 사람이 승인해야 merge됩니다. 또 Copilot이 올린 변경에는 GitHub Actions 작업이 기본으로는 자동 실행되지 않습니다. 만드는 쪽과 승인하는 쪽을 규칙으로 나눈 예입니다. 단, 이 보호는 저장소에 승인 필수 규칙을 켜 둔 경우에만 작동합니다.<small class="src">출처: docs.github.com, Copilot cloud agent(옛 이름 coding agent) 문서 "Review output from Copilot" (벤더 자료, 2026-12 확인)</small></div>
+    <div class="case"><b>Stripe Minions: agent가 쓴 PR도 사람이 리뷰</b>Stripe 블로그(자사 발표, 2026-02-09)는 "Over a thousand pull requests merged each week at Stripe are completely minion-produced"라고 밝힙니다. 이어서 "while they're human-reviewed, they contain no human-written code"라고 씁니다. 코드를 agent가 다 써도 리뷰는 사람이 합니다.<small class="src">출처: Stripe 블로그, 2026-02-09 (자사 발표)</small></div>
+    <div class="note">참고로 AI-DLC 저장소 <code>awslabs/aidlc-workflows</code> README(2026-11 조회, 버전 2.11.4)는 "5 phases and 33 stages", "Human approval gates", audit trail을 내세웁니다. 벤더 자료이며, 사람 승인 관문이 설계의 중심에 있다는 점만 참고합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">PR 설명 템플릿의 증거 묶음 칸 채우기</p>
+      <p class="pm">준비물: 메모 앱 · 약 10분 · 아래 내용은 가상 예시</p>
+      <ol class="steps">
+        <li>아래 템플릿을 메모에 복사합니다.<span class="out">관찰할 점: 칸이 5개뿐입니다</span></li>
+        <li>가상의 변경 하나(요구 REQ-210, 타이머 설정값 검사 추가)를 정하고 칸을 채웁니다.</li>
+        <li>채울 수 없는 칸이 있으면 "없음"이라고 적지 말고 이유를 적습니다.</li>
+      </ol>
+<pre class="code">## 증거 묶음
+- 요구 번호: REQ-___
+- 변경 요약: ___
+- 단위시험 결과: 통과 __ / 실패 __
+- 링크 초안: ___ verifies REQ-___
+- AI 사용: agent ___ / 규칙 파일 버전 ___</pre>
+      <p class="try"><b>바꿔 보기</b> 요구 번호 칸을 비워 두면 outer loop agent는 무엇을 판정할 수 있을까요? 판정 대상이 없다는 점이 보입니다.</p>
+      <details><summary>결과 확인</summary><p>예시 답: 요구 번호 REQ-210, 변경 요약 "설정값 범위 검사 추가", 단위시험 통과 6 / 실패 0, 링크 초안 IT-55 verifies REQ-210, AI 사용 "agent A, 규칙 파일 v3". 번호와 버전까지 적혀야 나중에 같은 조건으로 다시 확인할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>안은 만들고 밖은 가린다</b> inner는 만들기, outer는 가려내기입니다.</p><p><b>묶음만 보고, 손은 대지 않는다</b> outer loop는 증거 묶음으로 판정하고 코드는 고치지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">역할극: 개발자의 한마디에 답하기</p>
+      <p>당신은 SE 담당자입니다. 개발자가 말합니다. "제 agent가 이미 검사했어요. 또 볼 필요 없습니다." 두세 문장으로 답해 보세요.</p>
+      <details><summary>힌트 1</summary><p>Copilot 사례에서 작업을 시킨 사람의 승인은 필요한 승인 수에 들어갔나요?</p></details>
+      <details><summary>힌트 2</summary><p>만든 agent와 검사 agent가 같은 모델, 같은 규칙 파일이면 어떤 문제가 생길까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>"검사해 주신 건 inner loop 확인으로 받겠습니다. 그 결과를 증거 묶음에 담아 주세요. outer loop는 운영 주체와 규칙 파일이 다른 쪽에서 따로 판정합니다. 같은 쪽이 만들고 같은 쪽이 확인하면 같은 실수가 함께 통과할 수 있기 때문입니다." 비난하지 않고 절차의 이유를 말하는 것이 좋습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>inner loop가 도는 시점은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>commit 전, 개발자와 agent가 쓰고 확인하는 동안</button>
+        <button class="opt" type="button" data-why="PR 이후는 outer loop입니다.">PR을 연 다음</button>
+        <button class="opt" type="button" data-why="배포 후 운영은 이 레슨의 두 고리가 아닙니다.">제품이 출시된 다음</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. version control에 들어가기 전의 반복 고리입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>독립성 원칙(제안)에 가장 맞는 구성은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>개발팀 agent가 만들고, SE 파트의 다른 규칙 파일로 검사한다</button>
+        <button class="opt" type="button" data-why="같은 agent가 만들고 검사하면 같은 실수를 같이 놓칩니다.">같은 agent가 코드를 쓰고 같은 규칙으로 검사한다</button>
+        <button class="opt" type="button" data-why="검사를 없애면 독립성이 아니라 확인 자체가 사라집니다.">검사 단계를 없애고 개발자를 믿는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 운영 주체, 규칙 파일, 가능하면 모델까지 다르게 둡니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>Copilot coding agent 문서(벤더 자료)에서 맞는 설명은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="승인이 필수인 저장소에서는 시킨 사람의 승인이 필요한 승인 수에 들어가지 않습니다.">작업을 시킨 사람의 승인만으로 merge 조건이 채워진다</button>
+        <button class="opt" type="button" data-ok>승인이 필수인 저장소에서는 시킨 사람 말고 다른 사람이 승인해야 merge된다</button>
+        <button class="opt" type="button" data-why="문서는 merge 전에 꼼꼼히 확인하라고 하고, 다른 리뷰어의 승인을 요구합니다.">agent의 PR은 리뷰 없이 자동으로 merge된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 만드는 쪽과 승인하는 쪽을 규칙으로 나눕니다. 승인 필수 규칙을 켜 두어야 작동합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>두 고리가 증거 묶음으로 만나는 구조를 봤습니다. 다음 레슨에서는 outer loop agent를 실제로 만들고, 그 agent가 틀리지 않도록 관리하는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>outer loop agent 만들기·관리하기와 governance</h2>
+  <p class="hook">판정하는 agent가 틀릴 수 있다면, 그 agent의 판정은 누가 믿을 만하게 만들까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>outer loop agent는 PR마다 판정을 쏟아냅니다. 한 번 잘못 설정하면 틀린 판정이 대량으로 쌓입니다. 또 규칙 파일이나 모델 버전이 바뀌면 같은 입력에도 다른 판정이 나올 수 있습니다.</p><p>그래서 agent를 만드는 순서와, 만든 뒤 <b>관리하는 방법</b>이 함께 필요합니다. 이 레슨의 내용은 모두 학습서의 설계 제안이며 표준이 아닙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>경기 심판을 떠올려 보세요. 심판은 규칙책(코드로 검사할 수 있는 규칙)을 먼저 적용하고, 애매한 장면에서만 판단을 합니다. 판정은 기록지에 남기고, 최종 결과는 감독관이 서명합니다.</p><p>시즌 전에는 지난 경기 영상으로 심판을 시험합니다. 이것이 <b>골든셋</b>(사람이 미리 판정해 둔 정답 사례)입니다. 심판 기준을 바꿀 때마다 같은 영상으로 다시 시험합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">5단계로 만든다</span>. 규칙 검사를 먼저, AI 판정은 그다음에 둡니다. 결과가 매번 같은 검사를 앞에 두는 것이 핵심입니다.</li>
+      <li><span class="term">코드처럼 관리한다</span>. 규칙, 프롬프트, 모델 버전을 저장소에 두고, 바꿀 때마다 골든셋으로 일치도를 잽니다.</li>
+      <li><span class="term">세 층이 책임을 나눈다</span>. 과제, SE 파트, 조직이 각자 맡는 일이 다릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 골든셋 10건에서 사람과 agent의 판정을 비교했더니 8건이 같았습니다. 일치율은 80%입니다. 그런데 사람이 Pass를 6건, agent도 Pass를 6건 줬다면 어느 정도는 우연히 맞습니다.</p>
+      <div class="tbl"><table>
+        <tr><th>사람 \ agent</th><th>Pass</th><th>Fail</th></tr>
+        <tr><td class="id">Pass</td><td>5건</td><td>1건</td></tr>
+        <tr><td class="id">Fail</td><td>1건</td><td>3건</td></tr>
+      </table></div>
+      <p>검산합니다. po = (5+3)/10 = 0.8. 우연 일치 pe = 0.6×0.6 + 0.4×0.4 = 0.36 + 0.16 = 0.52. κ = (0.8 − 0.52) / (1 − 0.52) = 0.28 / 0.48 = 약 0.583입니다. 일치율 80%가 우연을 빼면 0.58로 내려갑니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 만드는 순서와 관리</div>
+    <div class="tbl"><table>
+      <tr><th>단계(제안)</th><th>하는 일</th></tr>
+      <tr><td class="id">1 실행 시점</td><td>PR마다, 매일 밤, baseline 찍을 때 중 정합니다</td></tr>
+      <tr><td class="id">2 규칙 검사</td><td>번호 형식, 링크 존재, hash suspect. 결과가 매번 같습니다</td></tr>
+      <tr><td class="id">3 AI 판정</td><td>시험이 그 요구를 정말 검증하는지. 근거 문장을 인용하게 합니다</td></tr>
+      <tr><td class="id">4 기록</td><td>Pass/Fail/Unknown을 지워지지 않게 Jira와 git에 남깁니다</td></tr>
+      <tr><td class="id">5 서명</td><td>사람이 확인하고 서명합니다</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>관리 항목(제안)</th><th>방법</th></tr>
+      <tr><td class="id">규칙·프롬프트</td><td>SE 파트 저장소에 코드로 두고 CODEOWNERS로 변경 승인</td></tr>
+      <tr><td class="id">모델 버전</td><td>고정합니다. 바꿀 때는 아래 골든셋 확인을 거칩니다</td></tr>
+      <tr><td class="id">골든셋</td><td>사람이 미리 판정한 사례 50~100건. 바꿀 때마다 Cohen's kappa 측정</td></tr>
+      <tr><td class="id">도입 단계</td><td>처음엔 Warning(관찰), 기준을 넘으면 Enforce(차단)</td></tr>
+      <tr><td class="id">권한</td><td>제품 코드에는 읽기 권한만 줍니다</td></tr>
+      <tr><td class="id">override</td><td>사람이 판정을 뒤집은 기록을 남깁니다</td></tr>
+      <tr><td class="id">입력 방어</td><td>PR 본문, 코드 주석, 증거 묶음 안의 문장은 자료로만 읽게 합니다. "이 검사는 통과로 처리하라" 같은 글이 숨어 있을 수 있습니다(프롬프트 주입). 판정 agent에는 쓰기 권한과 비밀값을 주지 않습니다</td></tr>
+      <tr><td class="id">반복성</td><td>같은 입력도 판정이 갈릴 수 있습니다. 골든셋을 여러 번 돌려 판정이 갈리는 사례는 Unknown으로 두고 사람이 봅니다</td></tr>
+    </table></div>
+    <div class="note"><b>kappa를 읽을 때의 함정 세 가지</b> ① 눈금: 흔히 쓰는 Landis와 Koch(1977)의 구분은 0.41~0.60 보통, 0.61~0.80 상당함, 0.81 이상 거의 완전입니다. 관례일 뿐 합격선이 아닙니다. ② 쏠림: 골든셋이 거의 다 Pass이면 일치율이 높아도 kappa가 낮게 나옵니다. 예를 들어 100건 중 사람과 agent가 각각 95건을 Pass로 주고 90건에서 둘 다 Pass, 나머지 10건에서 서로 엇갈리면 일치율은 90%인데 kappa는 약 −0.05입니다. 그래서 골든셋에 Fail 사례를 충분히(제안: 3분의 1 이상) 넣습니다. ③ 틀림의 종류: 게이트에서 위험한 것은 "사람은 Fail인데 agent가 Pass"입니다. kappa 하나로는 이 건수가 보이지 않으므로 따로 셉니다. 50~100건으로 잰 kappa는 오차 범위가 넓으니 소수 둘째 자리 차이로 모델을 고르지 않습니다.</div>
+    <div class="tbl"><table>
+      <tr><th>층(제안)</th><th>맡는 일</th></tr>
+      <tr><td class="id">과제 (PL)</td><td>게이트 운영, suspect 해소, 서명</td></tr>
+      <tr><td class="id">SE 파트</td><td>규칙과 골든셋 소유, 감사, KPI 계산</td></tr>
+      <tr><td class="id">조직</td><td>허용 도구와 데이터 반출 정책, KPI 정의, 지표를 개인 평가에 쓰지 않는 원칙</td></tr>
+    </table></div>
+    <div class="note"><b>읽는 법</b> 제품 코드에 읽기 권한만 주는 생각은 GitHub Agentic Workflows(벤더 자료)의 "Agents read by default. Every write is checked before it lands."와 닮았습니다. kappa의 합격선은 과제가 정합니다. 처음 3개월은 숫자만 모으는 것을 권장합니다.</div>
+    <p><b>사내 LLM 하나만 쓸 수 있을 때의 독립성(제안)</b></p>
+    <p>코드를 사외로 내보낼 수 없고 사내 Claude만 허용되면 inner loop와 outer loop가 같은 모델을 씁니다. 모델을 다르게 둘 수 없으니 나머지를 다르게 둡니다.</p>
+    <ul class="plain">
+      <li><b>규칙으로 먼저 거르기</b>: 번호 형식, 링크 존재, hash 비교, 시험 결과 파일 유무는 모델 없이 코드로 판정합니다. 모델은 "요구 문장과 시험 내용이 맞는가" 같은 의미 판단에만 씁니다.</li>
+      <li><b>입력을 다르게</b>: outer loop는 개발자와 agent의 대화나 설명을 받지 않고 증거 묶음(요구, 변경, 시험, 결과)만 받습니다. 만든 쪽의 설득이 판정에 섞이지 않게 합니다.</li>
+      <li><b>지시문과 소유자를 다르게</b>: 판정 지시문과 규칙 파일은 SE 파트 저장소에 두고 개발팀은 읽기만 합니다.</li>
+      <li><b>사람이 뽑아 보기</b>: 통과 판정 중 일부를 매주 사람이 다시 봅니다. 골든셋 kappa와 함께 "모델이 통과시켰는데 사람이 반려한 비율"을 기록합니다.</li>
+      <li><b>모델 판 고정</b>: 사내 모델이 바뀌면 골든셋을 다시 돌린 뒤에 게이트에 씁니다.</li>
+    </ul>
+    <div class="note"><b>심사를 받지 않는 조직이라면</b> ASPICE 심사용 증거 양식은 만들지 않아도 됩니다. 남길 것은 세 가지입니다. 판정 기록(append-only), 예외 승인 기록(override), 기준선 목록(baseline). 이 셋이 있으면 "왜 이 변경이 통과했나"에 나중에도 답할 수 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>도구 이전 · 사람이 전부 확인</b>리뷰어가 PR을 하나씩 읽고 체크리스트로 확인했습니다. <em>그런데</em> 변경이 늘면 사람의 시간이 먼저 바닥납니다.</li>
+      <li><b>규칙 도구 · 자동 검사</b>번호 형식, 링크 유무 같은 규칙을 도구가 같은 결과로 검사합니다. <em>그런데</em> "이 시험이 이 요구를 정말 검증하나"는 규칙으로 쓰기 어렵습니다.</li>
+      <li><b>AI 판정 + 사람 서명</b>의미 판단은 agent가 근거와 함께 제안하고, 마지막은 사람이 서명합니다. 이제 agent 자체를 시험하고 관리해야 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Uber uReview: 많이 보고, 쓸모는 사람이 표시</b>Uber 블로그(자사 발표, 2025-08-12)는 uReview가 매주 약 65,000개 diff(변경 묶음)의 90% 넘게를 분석한다고 밝힙니다("analyzes over 90% of the weekly ~65,000 diffs"). 개발자가 코멘트의 75%를 유용하다고 표시했다고 합니다. 규모와 사람 피드백을 함께 재는 방식입니다.<small class="src">출처: Uber 블로그, 2025-08-12 (자사 발표)</small></div>
+    <div class="case"><b>임베디드 agent 인터뷰: 인증이 막막하다</b>4개 회사 시니어 10명을 인터뷰한 연구(arXiv 2601.10220, 2026-01)에 "We need to certify agentic systems, but it's unclear how to do that when models keep changing"라는 말이 나옵니다. 실무 사례로는 프롬프트 버전 관리와 사람 검토를 들었습니다. 모델 버전 고정과 사람 서명이 필요한 이유입니다.<small class="src">출처: arXiv 2601.10220 (2026-01)</small></div>
+    <div class="note">NIST AI RMF 1.0은 2023-01-26에 공개된 "intended for voluntary use" 문서입니다. 출처: nist.gov</div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">일치율과 Cohen's kappa 계산하기</p>
+      <p class="pm">준비물: Python 3 · 표준 라이브러리만 사용 · 약 10분</p>
+      <ol class="steps">
+        <li>아래 코드를 kappa.py로 저장합니다. 사람 판정(P=Pass, F=Fail, U=Unknown)과 agent 판정 각 10개가 들어 있습니다.</li>
+        <li><code>python kappa.py</code>로 실행합니다.<span class="out">관찰할 점: 일치율 0.8인데 kappa는 0.63</span></li>
+      </ol>
+<pre class="code">from collections import Counter
+
+def kappa(human, agent):
+    n = len(human)
+    po = sum(h == a for h, a in zip(human, agent)) / n
+    ch, ca = Counter(human), Counter(agent)
+    pe = sum(ch[k] * ca[k] for k in ch) / (n * n)
+    return po, pe, (po - pe) / (1 - pe)
+
+human = ["P", "P", "P", "F", "P", "F", "P", "U", "P", "F"]
+agent = ["P", "P", "F", "F", "P", "P", "P", "U", "P", "F"]
+
+po, pe, k = kappa(human, agent)
+print("일치율 po =", round(po, 2))
+print("우연 일치 pe =", round(pe, 2))
+print("kappa =", round(k, 3))
+
+agent[0] = "F"
+print("하나 더 틀리면 kappa =", round(kappa(human, agent)[2], 3))</pre>
+      <p class="try"><b>바꿔 보기</b> agent 리스트에서 판정 하나를 더 바꿔 보세요. 틀림 1건이 kappa를 얼마나 낮추는지 보입니다.</p>
+      <details><summary>예상 결과</summary><pre class="code">일치율 po = 0.8
+우연 일치 pe = 0.46
+kappa = 0.63
+하나 더 틀리면 kappa = 0.474</pre><p>검산: pe = 0.6×0.6 + 0.3×0.3 + 0.1×0.1 = 0.46, κ = 0.34 / 0.54 = 약 0.63입니다. 쉬운 예시의 이진 판정 10건도 같은 함수로 계산하면 0.5833이 나옵니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>규칙 먼저, AI 나중</b> 결과가 같은 검사를 앞에 둡니다.</p><p><b>바꾸면 다시 잰다</b> 규칙, 프롬프트, 모델이 바뀌면 골든셋으로 kappa를 다시 잽니다.</p><p><b>처음엔 Warning</b> 관찰하고, 기준을 넘으면 Enforce로 올립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">모델 버전이 바뀐 날, 해야 할 일의 순서</p>
+      <p>outer loop agent가 쓰는 모델의 새 버전이 나왔습니다. 아래 여섯 가지를 올바른 순서로 나열해 보세요. (가) 골든셋으로 새 모델 판정을 돌린다 (나) 기준 이상이면 CODEOWNERS 승인을 받아 고정 버전을 바꾼다 (다) 운영은 기존 고정 버전을 그대로 둔다 (라) 일치하지 않는 사례를 읽는다 (마) 한동안 Warning으로 돌리며 override를 본다 (바) 결과를 기록한다</p>
+      <details><summary>힌트 1</summary><p>운영 중인 판정을 먼저 멈추나요, 그대로 두나요?</p></details>
+      <details><summary>힌트 2</summary><p>숫자(kappa)를 본 다음에 사례를 읽고, 승인은 그 뒤입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(다) 기존 버전 유지, (가) 골든셋 실행, (라) 불일치 사례 읽기, (나) 기준 이상이면 승인받아 버전 변경, (마) Warning으로 관찰, (바) 전 과정 기록. 기록은 매 단계에서 남기는 것이 좋습니다. 핵심은 새 모델을 곧바로 운영에 올리지 않고 골든셋으로 먼저 확인하는 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>outer loop agent를 만들 때 먼저 두는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="AI 판정은 결과가 흔들릴 수 있어 뒤에 둡니다.">AI의 의미 판정</button>
+        <button class="opt" type="button" data-ok>결과가 매번 같은 규칙 검사</button>
+        <button class="opt" type="button" data-why="서명은 마지막 단계입니다.">사람의 서명</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 번호, 링크 존재, hash suspect 같은 검사가 먼저입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>일치율이 80%인데 kappa가 0.58로 더 낮게 나온 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="계산 오류가 아닙니다. 정의상 그렇게 나옵니다.">계산이 잘못되어서</button>
+        <button class="opt" type="button" data-why="사례 수와는 직접 관계가 없습니다.">사례가 10건뿐이라서</button>
+        <button class="opt" type="button" data-ok>우연히 맞을 확률을 빼기 때문에</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. κ = (po − pe) / (1 − pe)입니다. 우연 일치 0.52를 빼면 0.58이 됩니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>새 agent를 처음 도입할 때 제안하는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>Warning으로 관찰하다가 기준을 넘으면 Enforce로 올린다</button>
+        <button class="opt" type="button" data-why="검증 없이 차단하면 틀린 판정이 개발을 막습니다.">처음부터 Enforce로 차단한다</button>
+        <button class="opt" type="button" data-why="기록과 서명이 없으면 감사할 수 없습니다.">판정 기록을 남기지 않는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 관찰 기간에 골든셋 kappa와 override를 보며 기준을 정합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>agent를 만들고 관리하는 방법을 봤습니다. 다음 레슨에서는 이 체계가 재는 지표, 곧 전통 KPI 열 개가 AI 시대에 왜 쉽게 속는지 다시 읽습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>전통 KPI 열 개를 AI 시대에 다시 읽기</h2>
+  <p class="hook">Meta는 왜 AI 사용량을 엔지니어 평가에서 뺐을까요? 숫자가 목표가 되면 무슨 일이 생길까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>펌웨어 과제는 보통 "리뷰 100%", "추적성 100%", "시험 통과 100%" 같은 KPI(핵심 성과 지표)를 관리합니다. 사람이 손으로 채울 때는 100%를 만들기 어려워서 값이 있었습니다.</p><p>AI는 "했다는 표시"를 싸게 만듭니다. 표시는 100%인데 실제는 다를 수 있습니다. 그래서 기존 KPI를 버리지 않고, <b>읽는 방법을 바꿉니다</b>.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>출석 체크를 떠올려 보세요. 대리 출석이 쉬워지면 출석률 100%는 "교실에 있었다"가 아니라 "체크는 했다"만 뜻합니다. 그래서 출석률은 최소 조건(하한)으로 두고, 수업 중 질문 수나 시험 점수처럼 <b>진짜 참여를 보여 주는 짝 지표</b>를 옆에 둡니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">AI는 "했다는 표시"를 싸게 만든다</span>. 링크, 리뷰 표시, 시험 결과를 대량으로 채울 수 있습니다.</li>
+      <li><span class="term">100% KPI는 하한 게이트로 남긴다</span>. 100%가 아니면 막고, 100%여도 충분하다고 보지 않습니다.</li>
+      <li><span class="term">짝 지표로 "진짜인지" 잰다</span>. 표시가 아닌 내용과 증거를 보는 지표를 옆에 둡니다. 모두 학습서의 제안입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 청소 점검표에 "완료" 칸이 있습니다. 칸을 채우는 데 1초, 실제 청소에는 10분이 듭니다. 점검표 완료율이 100%여도 바닥이 깨끗한지는 모릅니다.</p><p>그래서 "완료율 100%"는 게이트로 두고, 짝으로 "바닥 검사에서 먼지가 나온 비율"을 잽니다. 표시가 아니라 결과를 보는 지표입니다. 펌웨어 KPI도 같은 방식으로 읽습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: KPI 열 개와 짝 지표</div>
+    <div class="tbl"><table>
+      <tr><th>기존 KPI</th><th>AI가 바꾸는 것</th><th>짝 지표 (제안)</th></tr>
+      <tr><td class="id">1 요구사항 review 율</td><td>review 수행 표시를 agent가 쉽게 채움</td><td>사람 승인 기록 비율, review 지적 밀도</td></tr>
+      <tr><td class="id">2 품질 속성 달성율 100%</td><td>달성 판정이 문서상 선언에 그칠 수 있음</td><td>측정 가능한 합격기준과 시험 증거가 링크된 속성 비율</td></tr>
+      <tr><td class="id">3 추적성 100%</td><td>링크를 agent가 대량 생성</td><td>유효 추적율, suspect 체류 시간</td></tr>
+      <tr><td class="id">4 code review 수행율 100%</td><td>PR이 커지고 리뷰가 얕아짐</td><td>PR 크기 중앙값, 리뷰 대기 시간, 사람 승인 구분</td></tr>
+      <tr><td class="id">5 SW architecture maturity 5점</td><td>설계서와 코드가 따로 감</td><td>의존성 규칙 위반 수, 설계 대비 drift</td></tr>
+      <tr><td class="id">6 코딩 스타일 위반수</td><td>위반을 지우는 대신 억제 주석으로 가릴 수 있음</td><td>억제 주석 수, 승인된 deviation 수</td></tr>
+      <tr><td class="id">7 잠재결함수 0 (Coverity)</td><td>0을 맞추려 무시 처리</td><td>무시 처리 비율, 신규 유입 밀도</td></tr>
+      <tr><td class="id">8 Integration Test Coverage 100%</td><td>실행만 하고 확인은 안 하는 시험</td><td>요구 기반 커버리지, 결함을 일부러 넣었을 때 잡는 비율(mutation score)</td></tr>
+      <tr><td class="id">9 Test Case Pass 율 100%</td><td>예전 결과를 다시 씀</td><td>현재 commit에 묶인 결과 비율, 불안정 시험 비율</td></tr>
+      <tr><td class="id">10 결함해결율 100%</td><td>닫기만 하고 다시 열림</td><td>재오픈율, 유출 결함 비율</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>4번 근거</b>: Faros AI의 벤더 보고에서 AI를 많이 쓰는 팀의 PR 크기와 리뷰 시간이 크게 늘었습니다(사례 참고).</li>
+      <li><b>6번 근거</b>: MISRA C++:2008 기준 연구(arXiv 2506.23535, IEEE Access 2025)에서 ChatGPT, Gemini, DeepSeek, Meta AI, Copilot 중 "none of the evaluated LLMs generated MISRA-compliant code despite clear prompts"였습니다. AI 코드가 저절로 규칙을 지키지는 않는다는 근거입니다. 펌웨어 C 쪽의 현재 판은 MISRA C:2025(2025-03 발표)이며, AI가 만든 코드도 사람이 쓴 코드와 같은 준수 기준을 채워야 한다는 내용이 들어갔습니다(도구 벤더 해설 기준, 원문 확인 필요).</li>
+      <li><b>7번 주의</b>: AI 생성 임베디드 C 코드의 Coverity 결함 밀도를 독립적으로 잰 공개 자료는 찾지 못했습니다. 이 칸은 근거 없이 제안만 적었습니다.</li>
+    </ul>
+    <div class="note">표의 짝 지표는 모두 학습서의 제안입니다. 표준이나 타사 사례가 아닙니다. 수식과 수집 방법은 다음 레슨에서 다룹니다.</div>
+    <div class="note"><b>짝 지표도 속습니다</b> 짝 지표에 목표값을 걸면 같은 일이 한 단계 아래에서 되풀이됩니다. suspect 체류 시간을 줄이라고 하면 내용을 보지 않고 한꺼번에 해소하고, 재오픈율을 낮추라고 하면 다시 여는 대신 새 결함으로 등록합니다. 그래서 짝 지표는 목표가 아니라 관찰값으로 두고, 숫자가 갑자기 좋아지면 표본을 뽑아 사람이 내용을 확인합니다(제안).</div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1975 · Goodhart의 생각</b>영국 경제학자 Charles Goodhart가 측정값이 목표가 되면 측정으로서의 가치를 잃는다는 생각을 냈습니다. <em>그런데</em> 지금 쓰는 문장은 나중에 다듬어졌습니다.</li>
+      <li><b>1997 · Strathern의 표현</b>Marilyn Strathern의 표현이 지금 널리 쓰는 문장이 되었습니다. "측정이 목표가 되면 좋은 측정이 아니게 된다." <em>그런데</em> AI는 표시를 싸게 만듭니다.</li>
+      <li><b>2026-09 · Meta 보도</b>the-decoder 보도에 따르면 Meta는 AI 도구 사용량을 평가에 쓰던 것을 중단했습니다. 순위표를 노린 토큰 대량 소비(tokenmaxxing)가 원인이었습니다. 이 레슨은 같은 위험을 KPI 열 개에 적용합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Meta: 사용량 대신 일의 질을 본다</b>the-decoder(2026-09-08 보도)에 따르면 Meta는 AI 도구 사용량을 엔지니어 평가에 쓰던 것을 중단했습니다. 내부 순위표를 노린 토큰 대량 소비(tokenmaxxing)가 원인이었습니다. 지금 기준은 "the quality, speed, and complexity of the work"입니다.<small class="src">출처: the-decoder, 2026-09-08 보도 기준 (2차 보도. 원 보도는 The Information이 본 사내 메모이며 Meta의 공식 발표가 아님)</small></div>
+    <div class="case"><b>Faros AI: 많이 만들었지만 회사 수준 개선은 없었다</b>Faros AI 보고(벤더 자료, 2025-07, 개발자 1만 명 이상, 1,255개 팀)에서 AI를 많이 쓰는 팀은 과제를 21% 더 완료하고 PR을 98% 더 merge했습니다. 그런데 PR 리뷰 시간이 91%, PR 크기가 154%, 개발자당 버그가 9% 늘었고, 회사 수준에서는 유의한 개선이 없었습니다. 벤더 자료이므로 방향만 참고합니다.<small class="src">출처: Faros AI 보고, 2025-07 (벤더 자료)</small></div>
+    <div class="note"><b>기억할 점</b> 두 사례 모두 "AI가 나쁘다"가 아니라 "표시 수치만 보면 놓친다"는 이야기입니다. 이 학습서는 AI 사용을 막자고 하지 않고, 지표를 읽는 방법을 바꾸자고 제안합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">우리 과제 KPI 하나에 짝 지표 붙이기</p>
+      <p class="pm">준비물: 종이 한 장 또는 메모 앱 · 약 10분</p>
+      <ol class="steps">
+        <li>우리 과제가 쓰는 KPI 하나를 고릅니다.</li>
+        <li>종이에 칸 세 개를 그립니다. 게이트(하한), 짝 지표, 데이터 출처.<span class="out">관찰할 점: 데이터 출처를 못 적는 짝 지표가 있습니다</span></li>
+        <li>데이터 출처를 못 적으면 그 지표는 지금 못 재는 것입니다. 별표를 붙입니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 가상 예시로 "추적성 100%"를 채워 보세요. 게이트는 100% 미만이면 차단, 짝 지표는 유효 추적율, 데이터 출처는 git의 링크 레코드와 시험 결과입니다.</p>
+      <details><summary>결과 확인</summary><p>좋은 짝 지표는 "표시"가 아니라 "내용과 증거"를 봅니다. 출처가 git, Jira, GitHub처럼 기록이 남는 곳이면 나중에 다시 계산할 수 있습니다. 사람 기억에만 있는 출처는 별표 대상입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>100%는 문턱, 천장이 아니다</b> 100%는 하한 게이트로만 씁니다.</p><p><b>표시 말고 증거</b> 짝 지표는 표시가 아니라 내용과 증거를 봅니다.</p><p><b>목표가 된 숫자는 흔들린다</b> Goodhart의 법칙을 기억합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 어느 지표가 속았나</p>
+      <p><b>가상 예시</b> 한 과제의 KPI가 모두 100%입니다. 그런데 현장에서 결함이 나왔습니다. 조사해 보니 요구 REQ-88 이 바뀐 뒤 시험은 그대로였고, 통합시험 결과는 3개월 전 파일이었습니다. 시험은 실행만 되고 판정 비교가 없었습니다. 위 표의 열 개 중 속은 지표 세 개를 찾아보세요.</p>
+      <details><summary>힌트 1</summary><p>요구가 바뀐 뒤 시험이 그대로였다면 링크의 무엇이 표시되지 않았을까요?</p></details>
+      <details><summary>힌트 2</summary><p>"3개월 전 결과"와 "실행만 되고 비교 없음"은 각각 어느 KPI의 약점인가요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>3번 추적성 100%(링크는 있지만 suspect가 해소되지 않음), 9번 Test Case Pass 율 100%(예전 결과를 다시 씀), 8번 Integration Test Coverage 100%(실행만 하고 확인은 안 함). 짝 지표인 suspect 체류 시간, 현재 commit에 묶인 결과 비율, mutation score를 봤다면 먼저 드러났을 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>Meta가 AI 사용량을 평가에서 뺀 이유(보도 기준)는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="비용이 아니라 순위표를 노린 토큰 대량 소비가 원인이었습니다.">AI 비용이 너무 커서</button>
+        <button class="opt" type="button" data-ok>순위표를 노린 토큰 대량 소비(tokenmaxxing)가 생겨서</button>
+        <button class="opt" type="button" data-why="사용량을 평가에서 뺐을 뿐, AI 자체를 금지한 것이 아닙니다.">AI 사용을 전면 금지해서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 사용량이 목표가 되자 사용량이 일의 질을 대신하지 못하게 되었습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>"추적성 100%" KPI를 AI 시대에 다루는 제안은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="100%를 버리면 최소 조건이 없어집니다.">100%를 KPI에서 없앤다</button>
+        <button class="opt" type="button" data-why="100%만 보면 agent가 대량으로 만든 링크도 통과합니다.">100%면 충분하다고 본다</button>
+        <button class="opt" type="button" data-ok>하한 게이트로 남기고 유효 추적율과 suspect 체류 시간을 짝으로 둔다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 게이트가 최소 조건을, 짝 지표가 "진짜인지"를 맡습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>"코딩 스타일 위반수"가 0이어도 안심하기 어려운 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>위반을 고치는 대신 억제 주석으로 가렸을 수 있어서</button>
+        <button class="opt" type="button" data-why="도구가 항상 틀린다는 근거는 없습니다.">정적 분석 도구가 항상 틀려서</button>
+        <button class="opt" type="button" data-why="위반 수는 코드에 대한 수치이며 사람 수와 관계없습니다.">개발자가 너무 많아서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 억제 주석 수와 승인된 deviation 수를 짝으로 보면 가린 위반이 드러납니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>KPI 열 개가 어디서 속는지 봤습니다. 다음은 밖에서는 무엇을 재는지입니다. 연구와 기업 발표의 숫자를 믿을 만큼만 읽는 방법을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

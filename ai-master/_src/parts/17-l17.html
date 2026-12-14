@@ -1,0 +1,191 @@
+<section class="lesson" id="l17">
+  <div class="lhead"><span class="lv lv5">L5 고급</span><span class="lnum">레슨 17 / 18</span></div>
+  <h2>고급 이미지 편집과 나만의 스타일</h2>
+  <p class="hook">"한 장 더 뽑기"를 100번 눌러도 마음에 드는 한 컷이 안 나올 때가 있습니다. 그럴 땐 새로 뽑지 말고 "딱 그 부분만" 고치면 됩니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>처음 만든 이미지는 대개 80점입니다. 손 모양, 배경의 이상한 물체, 비율이 안 맞는 가로 배너 같은 나머지 20점은 <b>부분 편집과 구도 제어</b>로 채웁니다. 또 같은 브랜드 톤으로 수십 장을 만들려면 <b>나만의 스타일</b>을 모델에 가르치는 방법이 필요합니다. 프롬프트 문법은 <a href="#l14">레슨 14</a>, 일관성 유지의 기본은 <a href="#l15">레슨 15</a>에서 다뤘습니다. 도구와 약관은 2026년 11월 기준으로 확인한 것만 적었고, 확인하지 못한 것은 "확인 필요"로 표시했습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>사진 한 장을 <b>벽화 수리</b>에 비유해 봅니다. 인페인팅은 벽의 금 간 곳만 마스킹테이프로 가리고 다시 칠하는 일, 아웃페인팅은 벽을 옆으로 넓혀 이어 그리는 일입니다. ControlNet은 밑그림(연필 윤곽선)을 벽에 먼저 붙여 두고 그 선을 따라 색을 칠하게 하는 일, LoRA는 화가에게 "이 회사 그림체"를 짧게 가르치는 특훈입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">인페인팅·아웃페인팅·배경 제거·업스케일</span>: <b>인페인팅</b>은 마스크(가려 둔 영역)만 다시 생성, <b>아웃페인팅</b>은 캔버스를 넓혀 바깥을 이어 생성, <b>배경 제거</b>는 대상만 오려 내기, <b>업스케일</b>은 해상도를 키우며 디테일을 보충하는 일입니다.</li>
+      <li><span class="term">구도 제어(ControlNet 류)</span>: 윤곽선, 사람 자세(포즈), 깊이 지도 같은 <b>조건 이미지</b>를 함께 주어 "구도는 이대로, 그림은 새로"를 가능하게 하는 기술입니다. 글로만 구도를 설명하는 것보다 훨씬 정확합니다.</li>
+      <li><span class="term">스타일 학습(LoRA)</span>: 모델 전체가 아니라 작은 추가 부품만 학습해 특정 스타일이나 대상을 가르치는 방법입니다. 원리는 <a href="#l5">레슨 5</a>에서 설명했으므로 여기서는 이미지에 적용하는 쪽만 봅니다. 학습에 쓰는 이미지의 <b>권리</b>를 먼저 확인해야 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 카페 사장 민아 씨는 세로 4:5(1080x1350) 메뉴 사진을 가로 16:9 매장 TV 배너로 쓰고 싶습니다. 사진을 늘리면 찌그러지고 잘라 내면 음료가 잘립니다.</p>
+      <p>아웃페인팅으로 좌우를 이어 그리면 됩니다. 높이 1350을 유지하며 16:9가 되려면 가로가 2400이어야 하므로, 새로 만들 폭은 2400-1080=1320, 즉 왼쪽 660 + 오른쪽 660입니다. 새로 생성되는 면적은 전체의 55%입니다(아래 실습에서 계산).</p>
+      <p>이것이 곧 <b>아웃페인팅의 계산</b>입니다. 절반 이상을 AI가 만들어 내므로, 이어진 부분이 어색하지 않은지 사람이 확인해야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2021 · LoRA 논문(Hu 등)</b>큰 모델을 통째로 다시 학습하지 않고 작은 부품만 학습하는 방법이 나왔습니다(GPT-3 175B 기준 학습 대상 변수가 약 10,000분의 1). <em>그런데</em> 이것은 글 모델 논문이었고, 일반인이 쓸 수 있는 이미지 모델은 아직 드물었습니다.</li>
+      <li><b>2022년 8월 22일 · Stable Diffusion 공개</b>Stability AI가 Creative ML OpenRAIL-M 라이선스로 모델을 공개해 개인 PC에서도 돌릴 수 있게 됐습니다. <em>그런데</em> 이미 만든 그림의 일부만 고치거나 바깥을 넓히는 일은 아직 번거로웠습니다.</li>
+      <li><b>2022년 8월 31일 · DALL-E의 아웃페인팅</b>OpenAI가 이미지 바깥을 이어 그리는 기능을 데스크톱 DALL-E 사용자에게 열었습니다. <em>그런데</em> 여러 편집 기능을 한 작업 흐름으로 묶어 쓰기는 번거로웠습니다.</li>
+      <li><b>2023년 1월 16일 · ComfyUI</b>comfyanonymous가 만든 노드형 도구는 모델 불러오기, 생성, 저장 같은 단계를 상자(노드)로 연결해 한 흐름으로 쓰게 했습니다. <em>그런데</em> 글만으로는 구도를 정밀하게 지정하기 어려웠습니다.</li>
+      <li><b>2023년 2월 · ControlNet 논문</b>Lvmin Zhang, Anyi Rao, Maneesh Agrawala가 윤곽선, 포즈, 깊이 같은 조건을 Stable Diffusion에 추가하는 방법을 발표했습니다(ICCV 2023 게재). <em>그런데</em> 이렇게 쉽게 만들고 고칠 수 있게 될수록 "이 결과물은 누구의 권리인가"라는 법적 질문이 커졌습니다. 마지막 레슨 18에서 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">기법별 활용과 워크플로</div>
+    <div class="tbl"><table>
+      <tr><th>하고 싶은 일</th><th>쓰는 기법</th></tr>
+      <tr><td class="id">손이나 소품만 다시</td><td>인페인팅: 그 부분만 마스크하고 "정상적인 손, 자연스러운 조명"처럼 짧게 지시</td></tr>
+      <tr><td class="id">가로 배너 확장</td><td>아웃페인팅: 캔버스를 넓히고 가장자리와 이어지는 배경 지시</td></tr>
+      <tr><td class="id">누끼 따기</td><td>배경 제거 후 단색 배경이나 새 배경과 합성</td></tr>
+      <tr><td class="id">인쇄용 해상도</td><td>업스케일: 2~4배 확대 후 글자와 로고는 벡터나 원본으로 교체</td></tr>
+      <tr><td class="id">같은 포즈, 다른 그림</td><td>ControlNet 류의 포즈, 윤곽, 깊이 조건</td></tr>
+      <tr><td class="id">우리 브랜드 그림체</td><td>LoRA 학습 또는 도구의 스타일 참조 기능(원리는 레슨 5)</td></tr>
+    </table></div>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">제품·3D·목업 합성</span></summary><div class="pbody"><p>제품 사진은 AI가 그리면 로고와 형태가 틀리기 쉽습니다. 그래서 <b>실물 사진(또는 3D 렌더)은 그대로 두고 배경과 조명만 AI로 바꾸는</b> 방식이 안전합니다. 순서: 제품 배경 제거 → 새 배경 생성 → 그림자 직접 추가 → 합성 후 로고와 글자 확인. 포장지 목업(템플릿에 디자인을 입힌 가상 사진)도 같은 원리입니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">대량 생산과 선별</span></summary><div class="pbody"><p>변형 100장을 만들면 그중 쓸 만한 것은 소수입니다. 선별 기준을 먼저 정합니다: ① 결함(손, 글자 깨짐, 이상한 물체) 제외 ② 브랜드 색과 구도 규칙 ③ 권리(실존 인물, 타사 로고 닮음) 순으로 거릅니다. 1차 40%, 2차 25%만 통과한다고 가정하면 100장에서 10장이 남습니다(아래 실습).</p></div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">로컬 생성(내 PC에서 돌리기)</span></summary><div class="pbody"><p>Stable Diffusion 계열과 노드형 워크플로 도구(ComfyUI 등)는 내 PC의 그래픽카드(GPU)로 돌릴 수 있습니다. 장점은 업로드 없이 비공개로 작업, 단점은 설치와 사양(GPU 메모리) 확인, 모델마다 다른 <b>라이선스</b> 확인입니다. 필요한 GPU 메모리는 모델 크기마다 달라 이 책에서는 수치를 적지 않고 "각 모델 안내문 확인"으로 둡니다(확인 필요).</p></div></details>
+    <div class="note"><b>말로 고치는 편집</b> 요즘 대화형 이미지 도구는 마스크를 칠하지 않아도 "배경만 저녁 노을로 바꿔 줘"처럼 말로 일부를 고칩니다(OpenAI는 2026년 9월 Images 2.5에서 더 정밀한 편집을 내세웠습니다). 편하지만 함정이 있습니다. 시키지 않은 곳(얼굴, 로고, 글자)이 조금씩 바뀔 수 있고, 여러 번 고칠수록 변화가 쌓입니다. "나머지는 그대로 유지"를 매번 적고, 원본과 나란히 놓고 비교하며, 여러 번 고칠 때는 직전 결과가 아니라 원본에서 다시 시작합니다. 바뀌면 안 되는 구역이 분명하면 마스크 방식이 더 확실합니다.</div>
+    <p><b>실전 프롬프트 템플릿: 인페인팅</b></p>
+<pre class="code">[마스크] 손과 컵 주변만 선택
+지시: 컵을 자연스럽게 쥔 오른손, 손가락 5개, 피부색과 조명은 주변과 같게
+제외: 여분의 손가락, 흐릿한 윤곽, 글자
+강도: 낮음~중간(원본을 최대한 유지)</pre>
+    <p><b>실전 프롬프트 템플릿: 아웃페인팅</b></p>
+<pre class="code">캔버스: 좌우 각 660px 확장 (총 2400x1350)
+지시: 기존 카페 테이블 사진과 같은 조명과 색감으로 좌우 벽과 창문을 자연스럽게 이어 그림
+제외: 새 인물, 새 간판 글자</pre>
+    <div class="note"><b>라이선스 확인(2026년 11월 기준 확인한 범위)</b> 2022년 Stable Diffusion은 Creative ML OpenRAIL-M으로 공개됐습니다. 이후 모델에는 Stability AI의 Community License가 있고, 연 매출 100만 달러(약 $1M) 미만이면 무료 범위라는 안내가 공식 라이선스 페이지에 있습니다. 매출 기준이 법인 단위인지 그룹 단위인지는 문서에서 명확하지 않다는 해설이 있어 <b>확인 필요</b>입니다. ComfyUI는 GPLv3로 소개되지만(요약 출처 기준), 도구의 라이선스와 그 도구로 쓰는 모델의 라이선스는 별개입니다.</div>
+    <div class="note"><b>법률 자문이 아닙니다.</b> 이 내용은 학습용 요약입니다. 상업 이용 전에는 모델과 서비스의 최신 약관을 직접 읽으세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>ControlNet 논문(2023)</b>Lvmin Zhang, Anyi Rao, Maneesh Agrawala는 사전학습된 확산 모델에 공간 조건(캐니 윤곽선, 허프 직선, 낙서, 사람 포즈 키포인트, 분할 지도, 법선, 깊이 등)을 추가하는 신경망 ControlNet을 발표했습니다. 논문은 2023년 2월 10일 arXiv에 처음 올라왔고, 학습이 5만 장 미만의 작은 데이터와 100만 장 이상의 큰 데이터에서 모두 안정적이라고 보고했습니다. 교훈: 구도 제어는 "프롬프트를 더 길게"가 아니라 "구도 정보를 따로 주는" 방식으로 풀었습니다.<small class="src">출처: Zhang, Rao, Agrawala, arXiv 2302.05543 (ICCV 2023, pp. 3836-3847)</small></div>
+    <div class="case"><b>DALL-E의 아웃페인팅 공개(2022)</b>OpenAI는 2022년 8월 31일 DALL-E 사용자가 이미지를 원래 경계 밖으로 확장할 수 있는 기능을 데스크톱 사용자에게 열었습니다. 교훈: "사진 비율이 안 맞아 포기"하던 문제가 편집 기능으로 바뀐 시점입니다.<small class="src">출처: OpenAI, DALL-E: Introducing Outpainting, 2022-08-31</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">아웃페인팅·업스케일·선별 숫자 계산해 보기</p>
+      <p class="pm">준비물: 파이썬 3 (표준 라이브러리만) · 약 10분. 저장 후 python calc.py 로 실행</p>
+      <ol class="steps">
+        <li>아래 코드를 calc.py 로 저장해 실행합니다. 이미지 작업 전에 "얼마나 새로 만들어야 하는지"를 계산하는 코드입니다.
+<pre class="code">import math
+# 1) 아웃페인팅: 4:5 세로 이미지를 16:9 가로 배너로 넓히기
+w, h = 1080, 1350
+target = 16 / 9
+new_w = math.ceil(h * target)
+add = new_w - w
+print(f"원본 {w}x{h} -&gt; 목표 {new_w}x{h}, 좌우로 채울 폭 {add}px (한쪽 {add/2:.0f}px)")
+print(f"새로 만들어질 면적 비율: {add/new_w*100:.1f}%")
+
+# 2) 업스케일: 가로 1024px 이미지를 A4 인쇄(300dpi)에 쓰려면 몇 배?
+a4_w_in = 8.27
+need = a4_w_in * 300
+print(f"A4 가로 300dpi 필요 픽셀: {need:.0f}px -&gt; 배율 {need/1024:.2f}배")
+
+# 3) 대량 생산: 100장 중 선별
+total, pass1, pass2 = 100, 0.40, 0.25
+after1 = round(total * pass1)
+after2 = round(after1 * pass2)
+print(f"1차 거르기 후 {after1}장, 2차 후 {after2}장")</pre>
+          <span class="out">예상 결과(실제 실행 확인):<br>원본 1080x1350 -&gt; 목표 2400x1350, 좌우로 채울 폭 1320px (한쪽 660px)<br>새로 만들어질 면적 비율: 55.0%<br>A4 가로 300dpi 필요 픽셀: 2481px -&gt; 배율 2.42배<br>1차 거르기 후 40장, 2차 후 10장</span></li>
+        <li>출력의 55.0%가 "AI가 상상으로 채울 영역"입니다. 이 비율이 클수록 어색한 이음새를 눈으로 확인하는 시간을 더 잡아야 합니다.</li>
+        <li>배율 2.42배는 "2배 업스케일로는 부족하고 4배 후 줄이기, 또는 다른 방법이 필요"하다는 신호입니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> h를 1920으로 바꾸고(w는 1080 그대로) 실행해 보세요. 필요한 가로폭과 새로 채울 면적 비율이 어떻게 변할지 먼저 예측해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> pass1을 0.5, pass2를 0.2로 바꾸면 최종 몇 장이 남을까요? 선별 기준이 느슨할 때와 엄격할 때를 비교해 보세요.</p>
+      <details><summary>결과 확인</summary><p>실제 이미지 도구를 쓰기 전 계산만으로 작업량과 위험(어색할 면적, 해상도 부족)을 미리 알 수 있습니다. 이미지 생성 도구는 매번 결과가 달라 결과를 숫자로 고정할 수 없으므로, 실제 편집은 "관찰할 점"으로 확인합니다: 이어 붙인 경계에서 조명, 색, 선이 끊기지 않는지.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">ComfyUI 노드 흐름 읽고 결과 예측하기</p>
+      <p class="pm">왜 모바일에서 어려운가: 설치, GPU, 큰 모델 파일이 필요합니다. PC에서 ComfyUI를 설치해 흐름을 직접 연결해 볼 수 있습니다(설치와 사양은 공식 안내 확인 필요).</p>
+      <p><b>예시 1: 윤곽선으로 구도 고정</b></p>
+<pre class="code">[이미지 불러오기: 제품 스케치.png]
+   -&gt; [윤곽선 추출]
+   -&gt; [ControlNet 적용(강도 0.8)]
+[텍스트: "흰 테이블 위의 텀블러, 부드러운 아침 햇빛"]
+   -&gt; [이미지 생성] -&gt; [저장]</pre>
+      <ol class="walk">
+        <li><code>윤곽선 추출</code> 스케치에서 선만 뽑아 구도 정보로 바꿉니다.</li>
+        <li><code>ControlNet 적용(0.8)</code> 윤곽선을 얼마나 강하게 따를지 정합니다. 1에 가까울수록 선에 충실합니다.</li>
+        <li><code>텍스트</code> 윤곽 안을 어떤 분위기로 채울지 정합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 강도를 0.8에서 0.2로 낮추면 결과는 어떻게 달라질까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">강도 0.8: 텀블러 윤곽이 스케치와 거의 같음, 배경은 새로 생성
+강도 0.2: 텀블러 모양이 달라지거나 위치가 이동할 수 있음</pre></div><p>해설: 강도가 낮을수록 조건 이미지를 덜 따르고 프롬프트와 모델의 상상이 커집니다. 값이 너무 높으면 스케치의 어색한 선까지 그대로 따라 그립니다. 실제 결과는 모델과 시드에 따라 매번 다릅니다.</p></details>
+      <p><b>예시 2: 인페인팅 마스크 순서</b></p>
+<pre class="code">[이미지 불러오기: 카페_사진.png]
+   -&gt; [마스크: 오른손 영역만 칠하기]
+   -&gt; [인페인팅 생성 (강도 0.6)]
+   -&gt; [저장]</pre>
+      <ol class="walk">
+        <li><code>마스크</code> 칠한 곳만 다시 생성되고 나머지는 보존됩니다.</li>
+        <li><code>강도 0.6</code> 높으면 원본과 달라지고 낮으면 원본을 유지합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 마스크를 손보다 훨씬 넓게(컵과 테이블까지) 칠하면 무슨 일이 생길까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">좁은 마스크: 손만 바뀌고 컵과 테이블은 그대로
+넓은 마스크: 컵 모양, 테이블 무늬까지 바뀔 수 있음</pre></div><p>해설: 마스크는 "바꿔도 되는 구역"입니다. 바꾸고 싶지 않은 것은 마스크 밖에 두어야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>안은 인, 밖은 아웃</b> 인페인팅은 안쪽 일부를, 아웃페인팅은 바깥쪽을 채웁니다.</p><p><b>구도는 조건, 그림체는 학습</b> ControlNet은 구도 조건을 주고, LoRA는 스타일을 가르칩니다.</p><p><b>합성은 실물 우선</b> 제품과 로고는 실물을 두고 배경만 AI로 바꿉니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1 (범인 찾기)</div>
+    <div class="mission">
+      <p class="mt">누가 사진을 망쳤나</p>
+      <p>민아 씨가 인페인팅으로 손만 고쳤는데 컵의 로고가 사라졌습니다. 용의자는 (가) 마스크가 컵까지 덮음 (나) 강도가 너무 높음 (다) 프롬프트에 "컵 없음"이라고 씀입니다. 가능성이 높은 순서와 해결책을 말해 보세요.</p>
+      <details><summary>힌트 1</summary><p>마스크 안은 모두 다시 생성될 수 있습니다.</p></details>
+      <details><summary>힌트 2</summary><p>이 레슨의 인페인팅 템플릿에서 마스크 범위를 어떻게 정했는지 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가)가 가장 유력합니다. 컵까지 마스크하면 로고가 다시 생성되어 사라질 수 있습니다. 그다음 (나)로 강도가 높으면 원본이 많이 바뀝니다. (다)도 가능하지만 이 상황의 직접 원인으로는 드뭅니다. 해결: 손만 마스크하고 강도를 낮추며, 로고는 사후에 실물 파일로 다시 합성합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2 (선별 기준 만들기)</div>
+    <div class="mission">
+      <p class="mt">100장 중 10장 고르기</p>
+      <p>카드뉴스용 변형 이미지 100장이 있습니다. 무엇을 기준으로, 어떤 순서로 거를지 세 단계로 써 보세요.</p>
+      <details><summary>힌트 1</summary><p>가장 싸게 판단되는 기준(눈에 띄는 결함)부터 앞에 둡니다.</p></details>
+      <details><summary>힌트 2</summary><p>법적 위험(실존 인물, 타사 로고)은 마지막 확인이 아니라 눈에 띄면 즉시 제외합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>1) 결함 제외: 손, 글자 깨짐, 이상한 물체. 2) 브랜드 규칙: 색, 구도, 톤이 가이드와 같은지. 3) 권리와 사용 목적: 실존 인물이나 타사 로고 닮음 여부, 약관의 상업 이용 조건. 필요하면 마지막에 사람 2명이 투표해 10장을 고릅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>이미지의 일부분만 다시 만들 때 쓰는 기법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="업스케일은 해상도를 키우는 기법이고 일부만 다시 그리는 것이 아닙니다.">업스케일</button>
+        <button class="opt" type="button" data-ok>인페인팅</button>
+        <button class="opt" type="button" data-why="아웃페인팅은 이미지 바깥쪽을 이어 그리는 기법입니다.">아웃페인팅</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 한 줄 기억: 안은 인, 밖은 아웃.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>ControlNet 류 기술이 해결하려던 문제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="해상도는 업스케일의 역할이고 ControlNet의 목적이 아닙니다.">이미지를 더 크게 만드는 것</button>
+        <button class="opt" type="button" data-why="모델 파일 크기 줄이기는 목적이 아닙니다. 구도 정보를 따로 주는 방법입니다.">모델 파일 크기를 줄이는 것</button>
+        <button class="opt" type="button" data-ok>글만으로는 어려운 구도를 윤곽선, 포즈, 깊이 같은 조건으로 정확히 지정하는 것</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 한 줄 기억: 구도는 글이 아니라 조건 이미지로.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>회사 제품 포장 목업을 만드는데 로고가 AI 이미지에서 자꾸 틀립니다. 가장 알맞은 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="로고를 AI가 그리게 두면 매번 달라져 브랜드 규정을 어길 수 있습니다.">프롬프트에 "정확한 로고"를 10번 반복한다</button>
+        <button class="opt" type="button" data-ok>실물 로고 파일(벡터)은 그대로 두고 배경과 조명만 AI로 만든 뒤 합성한다</button>
+        <button class="opt" type="button" data-why="화질을 높여도 틀린 로고 형태는 고쳐지지 않습니다.">업스케일로 해상도만 올린다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 한 줄 기억: 정확해야 하는 것은 AI에게 그리게 하지 않는다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 거의 무엇이든 만들고 고칠 수 있게 됐습니다. 마지막 <a href="#l18">레슨 18</a>에서는 그 결과물에 대해 "저작권은 누구에게 있나, 약관은 상업 이용을 허용하나, 회사에서는 어떻게 운영하나"를 정리합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

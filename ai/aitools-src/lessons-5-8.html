@@ -1,0 +1,1131 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 응용</span><span class="lnum">레슨 5 / 14</span></div>
+  <h2>MCP 동작 원리: 메시지와 수명주기</h2>
+  <p class="hook">2026년 7월 MCP 사양에서 첫인사 절차(initialize)가 빠졌습니다. 인사도 안 나누는데 클라이언트와 서버는 서로 말이 통하는 걸 어떻게 알까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>호스트·클라이언트·서버가 무엇이고 서버가 tools·resources·prompts를 내놓는다는 개념은 <a href="#l4">레슨 4</a>에서 봤습니다. 이번에는 그 사이를 실제로 오가는 <b>한 줄짜리 메시지</b>를 읽습니다. 연결이 안 되거나 도구가 이상하게 동작할 때 보는 것은 결국 이 메시지 기록(로그)입니다. 메시지를 읽을 줄 알면 "서버가 고장인지, 설정이 틀렸는지, 모델이 잘못 골랐는지"를 가를 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>택배를 떠올려 보세요. 주문(요청)에는 <b>송장 번호</b>가 붙고, 도착 알림(응답)에도 같은 번호가 붙어서 어느 주문의 답인지 짝을 맞춥니다. "배송 출발" 문자(알림)는 답장을 기대하지 않습니다. 예전 MCP는 첫 거래 때 계약서(initialize)를 한 번 쓰고 그다음부터 믿고 거래했습니다. 2026-07-28 판부터는 <b>송장마다</b> 버전과 내 능력을 적어 보내는 방식으로 바뀌었습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">JSON-RPC 2.0 메시지 세 종류</span>: <b>요청</b>(id·method·params), <b>응답</b>(같은 id + result 또는 error), <b>알림</b>(id 없음, 답장 없음). MCP는 요청 id로 null을 쓰지 못하게 합니다.</li>
+      <li><span class="term">수명주기와 버전 협상</span>: 2025-11-25 판까지는 initialize 요청 → 응답 → notifications/initialized 알림으로 버전과 기능(capabilities)을 한 번 합의했습니다. 2026-07-28 판은 이 악수를 없애고, 요청마다 <code>_meta</code>에 버전과 클라이언트 기능을 싣습니다(무상태, stateless).</li>
+      <li><span class="term">전송(transport)과 인증</span>: 내 컴퓨터 안에서는 <b>stdio</b>(표준 입출력, 한 줄에 메시지 하나), 원격은 <b>Streamable HTTP</b>(엔드포인트 하나에 POST)를 씁니다. 원격 서버의 사용자 인증은 OAuth 2.1 기반 절차를 따르고, stdio는 환경 변수로 자격 증명을 받습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 푸드코트에서 주문하면 진동벨 <b>7번</b>을 받습니다. 김밥을 시킨 7번과 라면을 시킨 8번이 동시에 기다려도, 벨 번호 덕분에 음식이 바뀌지 않습니다. 가게가 "오늘 라면 품절" 안내 방송을 하면 손님은 대답하지 않습니다.</p><p>MCP로 옮기면: 클라이언트가 <code>"id":7</code>로 tools/call을 보내고, 서버는 <code>"id":7</code>이 붙은 result로 답합니다. 품절 방송은 <code>id</code>가 없는 알림입니다. 이것이 곧 <b>요청·응답·알림</b>의 짝 맞추기입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2010 · JSON-RPC 2.0 사양</b>JSON으로 "원격 함수 이름 + 인자"를 보내고 id로 답을 짝짓는 가벼운 규칙이 정리되었습니다. <em>그런데</em> 어떤 메서드를 주고받을지는 각 프로그램이 정해야 했습니다.</li>
+      <li><b>2016 · 마이크로소프트, LSP</b>편집기와 언어 도구를 잇는 Language Server Protocol이 JSON-RPC 위에 메서드 목록을 표준으로 정했습니다. MCP 사양도 LSP에서 영감을 받았다고 밝힙니다. <em>그런데</em> AI 앱과 도구·데이터를 잇는 규칙은 없었습니다.</li>
+      <li><b>2024-11-05 · MCP 첫 사양</b>initialize 악수, stdio와 HTTP+SSE 전송이 정해졌습니다. <em>그런데</em> HTTP+SSE는 연결 두 개(POST + 이벤트 스트림)를 관리해야 해서 원격 운영이 번거로웠습니다.</li>
+      <li><b>2025-03-26 · Streamable HTTP + OAuth 2.1</b>HTTP+SSE를 Streamable HTTP로 바꾸고 OAuth 2.1 기반 인증 틀을 넣었습니다. 2025-06-18 판은 MCP 서버를 OAuth 리소스 서버로 규정하고 RFC 8707(토큰 대상 지정)을 요구했습니다. <em>그런데</em> 서버가 연결별 세션 상태를 들고 있어 여러 대로 늘리기가 어려웠습니다.</li>
+      <li><b>2026-07-28 · 무상태 MCP</b>initialize와 세션 ID를 없애고 요청마다 버전·기능을 싣게 했습니다. 이제 메시지를 직접 주고받는 서버를 <a href="#l6">다음 레슨</a>에서 만들어 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 메시지 해부</div>
+    <div class="tbl"><table>
+      <tr><th>종류</th><th>꼭 있는 필드</th><th>답장</th></tr>
+      <tr><td class="id">요청</td><td>jsonrpc, id, method (params 선택)</td><td>반드시 응답 1개</td></tr>
+      <tr><td class="id">성공 응답</td><td>jsonrpc, 같은 id, result</td><td>없음</td></tr>
+      <tr><td class="id">오류 응답</td><td>jsonrpc, 같은 id, error{code, message}</td><td>없음</td></tr>
+      <tr><td class="id">알림</td><td>jsonrpc, method (id 없음)</td><td>받은 쪽은 답하지 않음</td></tr>
+    </table></div>
+    <div class="note"><b>기준 판</b> 2026-12 기준 현재(Current) 판은 <b>2026-07-28</b>입니다. 이 레슨의 새 방식 설명은 이 판을 따릅니다. 바뀐 점 전체는 공식 변경 기록 <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">modelcontextprotocol.io/specification/2026-07-28/changelog</a>에서 확인하세요.</div>
+    <p><b>이전 판들(2024-11-05 ~ 2025-11-25)의 악수</b>: 지금도 이 방식을 따르는 서버와 SDK가 많아서 알아 둘 가치가 있습니다. 클라이언트가 먼저 버전과 기능을 보내고, 서버가 자기 기능으로 답한 뒤, 클라이언트가 "준비 끝" 알림을 보냅니다(2025-11-25 판 공식 예시를 줄임).</p>
+    <pre class="code">→ {"jsonrpc":"2.0","id":1,"method":"initialize",
+   "params":{"protocolVersion":"2025-11-25",
+     "capabilities":{"roots":{"listChanged":true}},
+     "clientInfo":{"name":"ExampleClient",
+                   "version":"1.0.0"}}}
+← {"jsonrpc":"2.0","id":1,"result":{
+     "protocolVersion":"2025-11-25",
+     "capabilities":{"tools":{"listChanged":true}},
+     "serverInfo":{"name":"ExampleServer",
+                   "version":"1.0.0"}}}
+→ {"jsonrpc":"2.0",
+   "method":"notifications/initialized"}</pre>
+    <ul class="plain">
+      <li><b>옛 버전 협상</b>: 서버가 요청한 판을 지원하면 같은 판으로, 아니면 자기가 지원하는 다른 판(보통 최신)으로 답합니다. 클라이언트가 그 판을 모르면 연결을 끊습니다.</li>
+      <li><b>새 방식(2026-07-28)</b>: 모든 요청의 <code>params._meta</code>에 <code>io.modelcontextprotocol/protocolVersion</code>(필수), <code>io.modelcontextprotocol/clientCapabilities</code>(필수), <code>io.modelcontextprotocol/clientInfo</code>(권장)를 넣습니다. 서버가 그 판을 모르면 오류 코드 <code>-32022</code>(UnsupportedProtocolVersion)와 지원 판 목록을 돌려주고, 클라이언트는 목록에서 골라 다시 보냅니다. 미리 알고 싶으면 <code>server/discover</code>를 부릅니다(서버는 반드시 구현).</li>
+      <li><b>결과 종류와 되묻기(2026-07-28)</b>: 모든 결과에 <code>resultType</code>이 붙습니다. 보통은 <code>"complete"</code>입니다. 서버가 사용자 확인 같은 추가 정보가 필요하면 <code>"input_required"</code>와 필요한 항목(<code>inputRequests</code>)을 돌려주고, 클라이언트는 답(<code>inputResponses</code>)을 붙여 원래 요청을 다시 보냅니다. 서버가 먼저 요청을 보내던 옛 방식을 대신하는 이 흐름을 MRTR(Multi Round-Trip Requests, 여러 번 오가는 요청)이라 부릅니다. 옛 판 서버의 결과에 resultType이 없으면 complete로 봅니다.</li>
+    </ul>
+    <pre class="code">→ {"jsonrpc":"2.0","id":2,"method":"tools/call",
+   "params":{"name":"get_weather",
+     "arguments":{"location":"Seoul"},
+     "_meta":{
+       "io.modelcontextprotocol/protocolVersion":
+         "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities":
+         {}}}}</pre>
+    <div class="tbl"><table>
+      <tr><th>메서드</th><th>하는 일</th></tr>
+      <tr><td class="id">tools/list</td><td>도구 목록(name, description, inputSchema). 목록이 길면 cursor로 나눠 받음</td></tr>
+      <tr><td class="id">tools/call</td><td>params.name + arguments로 실행. 결과는 content 배열, 선택적으로 structuredContent</td></tr>
+      <tr><td class="id">resources/read</td><td>params.uri의 내용을 contents 배열(text 또는 blob)로 받음</td></tr>
+      <tr><td class="id">notifications/tools/list_changed</td><td>도구 목록이 바뀌었다는 알림. 2026-07-28 판에서는 subscriptions/listen 스트림을 열어 둔 클라이언트에게만 보냄</td></tr>
+    </table></div>
+    <div class="note"><b>오류는 두 갈래</b> 없는 도구 이름, 형식이 틀린 요청은 JSON-RPC <code>error</code>(프로토콜 오류)로 답합니다. 도구는 돌았지만 "날짜 형식이 틀렸어요"처럼 모델이 고쳐서 다시 시도할 수 있는 실패는 <code>result</code> 안에 <code>"isError": true</code>로 담습니다. 사양은 이 두 번째 종류를 모델에게 보여 주라고 권합니다.</div>
+    <div class="tbl"><table>
+      <tr><th></th><th>stdio</th><th>Streamable HTTP</th></tr>
+      <tr><td class="id">서버 위치</td><td>호스트가 하위 프로세스로 실행</td><td>독립 서버, 엔드포인트 하나(예: /mcp)</td></tr>
+      <tr><td class="id">메시지 단위</td><td>줄바꿈으로 구분, 메시지 안에 줄바꿈 금지</td><td>메시지마다 HTTP POST, 답은 JSON 또는 SSE 스트림</td></tr>
+      <tr><td class="id">주의</td><td>stdout에는 MCP 메시지만. 로그는 stderr</td><td>Origin 헤더 검사, 로컬이면 127.0.0.1에만 바인딩</td></tr>
+    </table></div>
+    <p>2026-07-28 판의 Streamable HTTP POST에는 <code>MCP-Protocol-Version</code>, <code>Mcp-Method</code> 헤더가 들어가고, tools/call·resources/read·prompts/get에는 <code>Mcp-Name</code>도 붙습니다. 헤더 값이 본문과 다르면 서버는 400과 <code>-32020</code>(HeaderMismatch)로 거절합니다.</p>
+    <details class="proc"><summary><span class="pid">A1</span><span class="pn">원격 서버 인증(OAuth) 흐름 개요</span></summary><div class="pbody">
+      <ol class="plain">
+        <li>클라이언트가 토큰 없이 요청 → 서버가 <code>401</code>과 <code>WWW-Authenticate</code> 헤더(보호 자원 메타데이터 주소, 필요한 scope)를 돌려줍니다.</li>
+        <li>클라이언트가 보호 자원 메타데이터(RFC 9728)를 읽어 어느 인증 서버를 쓸지 알아냅니다.</li>
+        <li>인증 서버 메타데이터를 읽고, 클라이언트 등록(Client ID Metadata Document·사전 등록·동적 등록 중 하나)을 합니다. 2026-07-28 판은 동적 등록(RFC 7591)을 폐지 예정으로 돌리고 Client ID Metadata Document를 권합니다.</li>
+        <li>PKCE 값과 <code>resource</code> 매개변수(RFC 8707, 이 MCP 서버 주소)를 붙여 브라우저로 사용자 동의를 받습니다.</li>
+        <li>받은 코드로 토큰을 받고, 이후 모든 요청에 <code>Authorization: Bearer 토큰</code>을 붙입니다. 서버는 자기 앞으로 발급된 토큰만 받고, 받은 토큰을 다른 곳에 그대로 넘기지 않습니다.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>원격 전송을 한 번 갈아엎다</b>2025-03-26 판 변경 기록은 "이전 HTTP+SSE 전송을 더 유연한 Streamable HTTP 전송으로 교체했다"고 적고, 같은 판에서 OAuth 2.1 기반 인증 틀을 추가했습니다. HTTP+SSE는 2026-07-28 판에서 정식으로 '폐지 예정(Deprecated)'으로 분류되었습니다. 교훈: 원격 서버를 쓸 때는 서버와 클라이언트가 어느 판·어느 전송을 지원하는지 먼저 확인해야 합니다.<small class="src">출처: modelcontextprotocol.io, Specification 2025-03-26 Key Changes(2025) / 2026-07-28 Key Changes(2026)</small></div>
+    <div class="case"><b>악수 없는 프로토콜로</b>2026-07-28 판은 initialize/notifications/initialized 악수를 없애고, 모든 요청이 _meta에 버전과 클라이언트 기능을 싣게 했습니다(SEP-2575). 같은 판에서 ping·logging/setLevel·스트림 재개(Last-Event-ID)도 빠졌고(스트림이 끊기면 그 요청은 새 id로 다시 보냅니다), 기능을 Active → Deprecated → Removed로 옮기며 폐지 예정 뒤 최소 12개월을 두는 정책이 생겼습니다. 프로토콜 세션과 Mcp-Session-Id 헤더도 없앴습니다(SEP-2567). 서버가 연결 상태에 기대지 않으니 요청을 여러 서버에 나눠 보내기 쉬워졌습니다. 대신 옛 판 클라이언트·서버와 함께 쓰려면 server/discover로 먼저 떠보는 호환 절차가 필요합니다.<small class="src">출처: modelcontextprotocol.io, Specification 2026-07-28 Key Changes·Versioning(2026)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">종이로 메시지 짝 맞추기</p>
+      <p class="pm">준비물: 종이·펜 · 약 10분</p>
+      <ol class="steps">
+        <li>아래 다섯 줄을 옮겨 적습니다.<pre class="code">① {"jsonrpc":"2.0","id":4,"method":"tools/list"}
+② {"jsonrpc":"2.0","method":
+    "notifications/tools/list_changed"}
+③ {"jsonrpc":"2.0","id":5,"method":"tools/call",
+    "params":{"name":"echo","arguments":{}}}
+④ {"jsonrpc":"2.0","id":5,"error":
+    {"code":-32602,"message":"Unknown tool: echo"}}
+⑤ {"jsonrpc":"2.0","id":4,"result":
+    {"resultType":"complete","tools":[]}}</pre></li>
+        <li>줄마다 요청·응답·알림 중 무엇인지 적습니다. 기준은 <code>method</code>와 <code>id</code>가 있는지입니다.<span class="out">예상 결과: 요청 2개, 응답 2개, 알림 1개</span></li>
+        <li>응답을 같은 id의 요청과 선으로 잇습니다.<span class="out">예상 결과: ①-⑤, ③-④</span></li>
+        <li>④가 프로토콜 오류인지 도구 실행 오류(isError)인지 적습니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> ④의 error 대신 <code>"result":{"isError":true,...}</code>가 왔다면 모델에게 무엇을 보여 주는 게 좋을지 적어 보세요.</p>
+      <details><summary>결과 확인</summary><p>① 요청, ② 알림, ③ 요청, ④ 오류 응답(③의 답), ⑤ 성공 응답(①의 답)입니다. 응답은 요청 순서와 달리 늦게 올 수 있어서 순서가 아니라 id로 짝짓습니다. ④는 "없는 도구"라서 프로토콜 오류입니다. isError 결과였다면 오류 문장을 모델에게 그대로 보여 줘야 모델이 인자를 고쳐 다시 시도할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
+    <p class="pt">메시지 분류기와 버전 협상 흉내 내기</p>
+    <p class="pm">휴대폰에서는 파이썬을 바로 실행하기 어렵습니다 · PC에서 파일로 저장해 <code>python 파일.py</code>로 실행(표준 라이브러리만 사용)</p>
+    <p><b>예시 1</b> 받은 줄이 요청·응답·알림 중 무엇인지 기계적으로 가르기</p>
+    <pre class="code">import json
+
+msgs = [
+    '{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
+    '{"jsonrpc":"2.0","id":1,"result":{"tools":[]}}',
+    '{"jsonrpc":"2.0","method":"notifications/cancelled"}',
+    '{"jsonrpc":"2.0","id":2,"error":{"code":-32601,'
+    '"message":"Method not found"}}',
+]
+
+def kind(m):
+    if "method" in m:
+        return "요청" if "id" in m else "알림"
+    if "result" in m:
+        return "성공 응답"
+    if "error" in m:
+        return "오류 응답"
+    return "알 수 없음"
+
+for line in msgs:
+    m = json.loads(line)
+    print(m.get("id", "-"), kind(m))</pre>
+    <ol class="walk">
+      <li><code>if "method" in m</code> method가 있으면 요청이나 알림입니다. 응답에는 method가 없습니다.</li>
+      <li><code>"요청" if "id" in m else "알림"</code> id가 있으면 답을 기다리는 요청, 없으면 알림입니다.</li>
+      <li><code>m.get("id", "-")</code> 알림처럼 id가 없으면 "-"를 찍습니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> 네 줄의 출력을 차례로 적어 보세요. 셋째 줄 앞에는 무엇이 찍힐까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">1 요청
+1 성공 응답
+- 알림
+2 오류 응답</pre></div><p>해설: 판단 기준은 필드가 "있느냐"뿐입니다. 셋째 줄은 id가 없어서 "-"와 알림이 찍힙니다. 실제 클라이언트도 이렇게 가른 뒤, 응답이면 기다리던 요청 목록에서 같은 id를 찾아 넘깁니다. 넷째 줄 -32601은 JSON-RPC 표준 코드 "메서드 없음"입니다.</p></details>
+    <hr>
+    <p><b>예시 2</b> 옛 방식(initialize 한 번)과 새 방식(요청마다)의 버전 협상 비교</p>
+    <pre class="code"># 옛 방식: initialize 한 번으로 버전 합의
+LEGACY = ["2025-11-25", "2025-06-18"]   # 서버가 아는 판
+
+def legacy_initialize(client_ver):
+    if client_ver in LEGACY:
+        return client_ver          # 같은 판으로 답한다
+    return LEGACY[0]               # 아니면 자기 최신 판
+
+# 새 방식(2026-07-28): 요청마다 버전 확인
+MODERN = ["2026-07-28", "2025-11-25"]
+
+def modern_request(ver):
+    if ver in MODERN:
+        return "처리함"
+    return {"code": -32022, "supported": MODERN}
+
+print(legacy_initialize("2025-06-18"))
+print(legacy_initialize("2024-11-05"))
+print(modern_request("2026-07-28"))
+print(modern_request("1900-01-01"))</pre>
+    <ol class="walk">
+      <li><code>return client_ver</code> 사양 규칙 "지원하면 같은 판으로 답한다"를 그대로 옮겼습니다.</li>
+      <li><code>return LEGACY[0]</code> 지원하지 않으면 서버가 아는 다른 판(여기서는 최신)으로 답합니다. 받아들일지는 클라이언트가 정합니다.</li>
+      <li><code>{"code": -32022, ...}</code> 새 방식은 요청 하나하나를 따로 판정하고, 모르는 판이면 지원 목록을 돌려줍니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> 둘째 줄에서 클라이언트가 2024-11-05만 안다면 다음에 무슨 일이 일어날까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">2025-06-18
+2025-11-25
+처리함
+{'code': -32022, 'supported': ['2026-07-28', '2025-11-25']}</pre></div><p>해설: 둘째 줄은 서버가 2025-11-25로 답했지만 클라이언트가 그 판을 모르므로 사양대로라면 연결을 끊어야 합니다. 새 방식에서는 넷째 줄처럼 오류에 지원 목록이 실려 오므로 클라이언트가 목록 중 아는 판으로 다시 보낼 수 있습니다. 이 코드는 규칙을 보여 주는 장난감이며 실제 SDK 코드가 아닙니다.</p></details>
+  </div></div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo">
+      <p><b>id 있으면 답장, 없으면 혼잣말</b> 요청은 id를 달고 답을 기다리고, 알림은 id 없이 말만 던집니다.</p>
+      <p><b>옛날엔 악수, 지금은 명찰</b> 2025-11-25 판까지는 initialize 악수 한 번, 2026-07-28 판부터는 요청마다 _meta 명찰(버전·기능)을 답니다.</p>
+      <p><b>실패도 두 칸</b> 요청 자체가 틀리면 error 칸, 도구가 돌다 실패하면 result 칸의 isError.</p>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 연결이 끊긴 로그</p>
+      <p>stdio로 연결한 서버의 stdout에 아래 세 줄이 찍힌 뒤 클라이언트가 "응답을 해석할 수 없음"을 띄웠습니다. 범인 줄과 이유, 고칠 방법을 적어 보세요.</p>
+      <pre class="code">{"jsonrpc":"2.0","id":1,"result":{"tools":[]}}
+서버 시작됨, 도구 1개 등록
+{"jsonrpc":"2.0","id":2,"result":{"content":[]}}</pre>
+      <details><summary>힌트 1</summary><p>stdio에서 stdout에 나와도 되는 것은 무엇뿐이었나요?</p></details>
+      <details><summary>힌트 2</summary><p>사양은 로그를 어디로 쓰라고 허용하나요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>둘째 줄이 범인입니다. stdio 사양은 서버가 stdout에 유효한 MCP 메시지가 아닌 것을 쓰면 안 된다고 정합니다. 클라이언트는 줄마다 JSON으로 읽다가 이 줄에서 실패합니다. 로그는 stderr로 보내야 합니다(사양이 stderr 로그를 허용). 다음 레슨에서 이 고장을 직접 재현합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>JSON-RPC 메시지에서 id가 없고 method만 있는 것은 무엇인가요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="요청은 답을 짝짓기 위해 id를 반드시 가집니다.">요청</button>
+        <button class="opt" type="button" data-ok>알림</button>
+        <button class="opt" type="button" data-why="응답에는 method가 없고 요청과 같은 id가 있습니다.">응답</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 알림은 받은 쪽이 답하지 않습니다. "id 없으면 혼잣말"로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>2026-07-28 판에서 클라이언트는 프로토콜 버전을 어떻게 알리나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>요청마다 params._meta의 io.modelcontextprotocol/protocolVersion에 싣는다</button>
+        <button class="opt" type="button" data-why="initialize 악수는 2026-07-28 판에서 없어졌습니다. 2025-11-25 판까지의 방식입니다.">연결 직후 initialize 요청을 한 번 보낸다</button>
+        <button class="opt" type="button" data-why="Mcp-Session-Id 헤더는 2026-07-28 판에서 제거되었습니다.">Mcp-Session-Id 헤더로 세션을 만들어 기억시킨다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 서버는 이전 요청에 기대지 않고 요청 하나만 보고 처리합니다. 옛날엔 악수, 지금은 명찰입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>여행 예약 도구에 지난 날짜가 들어와 실행이 실패했습니다. 모델이 날짜를 고쳐 다시 시도하게 하려면 서버는 어떻게 답하는 게 좋을까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="-32601은 메서드가 없다는 뜻이라 원인을 잘못 알려 줍니다.">error 코드 -32601로 답한다</button>
+        <button class="opt" type="button" data-why="답이 없으면 클라이언트는 시간 초과까지 기다리고 원인도 알 수 없습니다.">아무 응답도 보내지 않는다</button>
+        <button class="opt" type="button" data-ok>result에 isError: true와 "날짜는 오늘 이후여야 함" 같은 설명을 담는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 고칠 수 있는 실행 실패는 isError 결과로 알려야 모델이 스스로 고칩니다. 요청 자체가 틀렸을 때만 error 칸을 씁니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>메시지를 읽을 수 있게 되었으니, 다음 레슨에서는 공식 SDK로 서버를 만들고 표준 라이브러리만으로 이 메시지를 처리하는 작은 디스패처를 직접 돌려 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 응용</span><span class="lnum">레슨 6 / 14</span></div>
+  <h2>MCP 서버 만들고 연결하기</h2>
+  <p class="hook">서버 코드에 디버그용 <code>print</code> 한 줄을 넣었을 뿐인데 연결이 끊깁니다. 코드는 멀쩡한데 왜일까요? 이 레슨 끝에서 직접 재현합니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>MCP의 역할 구분은 <a href="#l4">레슨 4</a>, 메시지와 수명주기는 <a href="#l5">레슨 5</a>에서 봤습니다. 이제 내 함수 하나를 MCP 도구로 내보내고, 코딩 도구나 데스크톱 앱에 연결해 봅니다. 직접 만들어 보면 "도구 설명이 모델의 선택을 좌우한다", "설정 한 줄이 틀리면 아무 일도 안 일어난다"를 몸으로 익히게 됩니다. RAG 검색을 MCP 도구로 감싸 Agent에 붙이는 전체 흐름은 <a href="rag.html#l14">RAG 레슨 14</a>에 있으니 여기서는 서버를 만드는 방법과 고장 찾기에 집중합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>전기 콘센트 규격을 떠올려 보세요. 가전 회사는 플러그만 규격에 맞추면 어느 집에서나 제품이 돌아갑니다. MCP 서버는 규격 플러그를 단 가전이고, 호스트 앱은 콘센트가 있는 집입니다. 대신 <b>전선에 다른 것을 흘리면</b>(stdout에 잡담을 쓰면) 차단기가 내려갑니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">SDK 데코레이터</span>: 공식 Python SDK에서는 함수 위에 <code>@mcp.tool()</code>을 붙이면 함수 이름이 도구 이름, 독스트링이 설명, 타입 힌트(<code>a: int</code>)가 inputSchema가 됩니다. 이 클래스는 v1에서 <b>FastMCP</b>, 2026-07-28에 나온 v2부터 <b>MCPServer</b>라는 이름입니다.</li>
+      <li><span class="term">클라이언트 설정</span>: 호스트가 서버를 어떻게 실행할지(명령·인자·환경 변수) 또는 어느 주소로 접속할지(URL)를 적습니다. Claude Code는 <code>claude mcp add</code> 명령이나 프로젝트의 <code>.mcp.json</code> 파일을 씁니다.</li>
+      <li><span class="term">점검과 흔한 고장</span>: MCP Inspector(서버를 직접 불러 보는 점검 도구)로 도구 목록과 호출을 먼저 확인합니다. 가장 흔한 고장은 stdio에서 stdout 오염, 상대 경로, 빠진 환경 변수입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> <code>def add(a: int, b: int) -> int</code> 함수가 있습니다. SDK는 이 한 줄에서 "인자 a, b가 있고 둘 다 정수, 둘 다 필수"를 읽어 냅니다.</p><p>그래서 tools/list 응답에는 <code>"properties":{"a":{"type":"integer"},"b":{"type":"integer"}}</code>, <code>"required":["a","b"]</code>가 실립니다. 모델이 <code>{"a":2,"b":3}</code>을 넣어 tools/call을 보내면 SDK가 함수를 실행해 5를 돌려줍니다. 이것이 곧 <b>타입 힌트가 곧 스키마</b>라는 뜻입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2024-11 · Anthropic, MCP와 SDK 공개</b>사양과 함께 Python·TypeScript SDK가 나왔습니다. <em>그런데</em> 저수준 서버 API는 메시지 처리 코드를 꽤 많이 써야 했습니다.</li>
+      <li><b>2024 · FastMCP, 공식 SDK에 편입</b>데코레이터 몇 줄로 서버를 만드는 FastMCP 1.0이 공식 Python SDK에 들어왔습니다. <em>그런데</em> stdio 서버는 화면이 없어 무엇이 오가는지 보기 어려웠습니다.</li>
+      <li><b>MCP Inspector</b>서버를 띄워 도구 목록을 보고 직접 호출해 보는 공식 점검 도구가 쓰이게 되었습니다. <em>그런데</em> 사양이 무상태로 바뀌면서 SDK도 크게 바뀌어야 했습니다.</li>
+      <li><b>2026-07-28 · Python SDK 2.0.0</b>사양 2026-07-28 판과 같은 날 v2가 나오며 FastMCP가 MCPServer로 이름이 바뀌었습니다. <em>그런데</em> 옛 예제 코드를 그대로 쓰면 import부터 실패합니다. 이렇게 만든 서버를 코딩 AI 도구가 어떻게 쓰는지는 <a href="#l7">다음 레슨</a>에서 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 최소 서버에서 연결까지</div>
+    <p><b>1. 설치</b> Python 3.10 이상에서(PyPI 표기 기준. 2026-12 기준 최신은 2.3.0, 2026-10-02) <code>pip install "mcp[cli]"</code>(또는 <code>uv add "mcp[cli]"</code>). <code>[cli]</code>는 <code>mcp dev</code>·<code>mcp run</code> 명령을 함께 깝니다.</p>
+    <p><b>2. 서버 코드</b> (SDK v2 기준, 실행 확인 못 함: 이 학습서 작성 환경에 SDK를 설치하지 않았습니다)</p>
+    <pre class="code">from mcp.server import MCPServer
+
+mcp = MCPServer("notes")
+
+@mcp.tool()
+def add(a: int, b: int) -> int:
+    """두 정수를 더한다."""
+    return a + b
+
+@mcp.resource("note://{name}")
+def note(name: str) -> str:
+    """이름으로 메모를 읽는다."""
+    return f"{name} 메모 내용"
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")</pre>
+    <ul class="plain">
+      <li><b>v1 코드를 보면</b> <code>from mcp.server.fastmcp import FastMCP</code>, <code>mcp = FastMCP("notes")</code>로 씁니다. v2에서 이 import는 <code>ModuleNotFoundError</code>가 납니다.</li>
+      <li><b>원격으로 띄우기</b> <code>mcp.run(transport="streamable-http")</code> 또는 <code>uv run mcp run server.py --transport streamable-http</code>. 공식 README의 클라이언트 예시는 <code>http://localhost:8000/mcp</code>에 접속합니다.</li>
+    </ul>
+    <p><b>3. 점검</b> <code>uv run mcp dev server.py</code>를 실행하면 MCP Inspector가 열립니다. 따로 띄우려면 <code>npx @modelcontextprotocol/inspector</code>. 여기서 도구 목록이 보이고 add(1, 2)가 3을 돌려주면 서버 쪽은 정상입니다.</p>
+    <p><b>4. Claude Code에 연결</b> (2026-12 기준 공식 문서)</p>
+    <pre class="code"># stdio: -- 뒤가 서버를 실행하는 명령
+claude mcp add --transport stdio notes \
+  -- python /abs/path/server.py
+
+# 원격 HTTP 서버
+claude mcp add --transport http docs \
+  https://example.com/mcp
+
+claude mcp list        # 등록된 서버 보기
+claude mcp get notes   # 한 서버 자세히
+/mcp                   # Claude Code 안에서 상태·OAuth 로그인</pre>
+    <ul class="plain">
+      <li><b>범위(scope)</b> <code>-s</code>/<code>--scope</code>로 정합니다. <code>local</code>(기본, 이 프로젝트에서 나만), <code>project</code>(<code>.mcp.json</code>에 저장해 팀과 공유), <code>user</code>(내 모든 프로젝트).</li>
+      <li><b>환경 변수</b> <code>--env KEY=값</code>. 이름 바로 앞에 두면 이름까지 변수로 읽으므로 <code>--transport stdio</code> 같은 옵션을 사이에 둡니다.</li>
+      <li><b>옛 SSE 전송</b> <code>--transport sse</code>는 폐지 예정입니다. 서버가 HTTP를 지원하면 <code>http</code>로 붙입니다.</li>
+      <li><b>서버가 많을 때</b> 도구 정의도 맥락을 차지합니다. Claude Code는 도구 검색(tool search)이 기본으로 켜져 있어, 처음에는 도구 이름과 서버 안내문만 싣고 정의는 필요할 때 불러옵니다. 그래서 서버 안내문과 도구 설명의 앞부분에 "언제 쓰는 도구인지"를 적어 두는 것이 더 중요해졌습니다.</li>
+    </ul>
+    <pre class="code">{
+  "mcpServers": {
+    "notes": {
+      "command": "python",
+      "args": ["/abs/path/server.py"],
+      "env": {"NOTES_DIR": "${NOTES_DIR}"}
+    },
+    "docs": {
+      "type": "http",
+      "url": "https://example.com/mcp"
+    }
+  }
+}</pre>
+    <p>위는 <code>.mcp.json</code>의 모양입니다. 다른 호스트(데스크톱 앱, VS Code, Cursor 등)도 비슷한 <code>mcpServers</code> 꼴을 쓰지만 파일 위치와 세부 키는 도구마다 다르므로 각 공식 문서를 확인하세요.</p>
+    <div class="tbl"><table>
+      <tr><th>증상</th><th>흔한 원인</th><th>처방</th></tr>
+      <tr><td>연결 직후 끊김, "해석할 수 없음"</td><td>stdio 서버가 stdout에 print</td><td>로그는 stderr 또는 logging으로</td></tr>
+      <tr><td>파일을 못 찾음</td><td>호스트의 작업 폴더가 내 생각과 다름</td><td>args에 절대 경로</td></tr>
+      <tr><td>API 키 없음 오류</td><td>env 미설정, ${VAR}가 안 풀림</td><td>claude mcp list 경고 확인</td></tr>
+      <tr><td>ModuleNotFoundError</td><td>v1 예제를 v2에서 실행</td><td>MCPServer import로 바꿈</td></tr>
+      <tr><td>시작이 느려 실패</td><td>첫 실행 설치 시간</td><td>MCP_TIMEOUT 환경 변수(밀리초)</td></tr>
+      <tr><td>도구 결과가 잘리거나 경고</td><td>결과가 너무 김(경고 10,000토큰, 기본 상한 25,000토큰)</td><td>서버가 쪽 나눔·요약해서 반환, 꼭 필요하면 MAX_MCP_OUTPUT_TOKENS</td></tr>
+    </table></div>
+    <div class="note"><b>도구 설명이 곧 사용 설명서</b> 모델은 코드가 아니라 이름·설명·스키마만 보고 도구를 고릅니다. "add"보다 "두 정수를 더한다. 소수는 받지 않음"처럼 경계까지 쓰면 잘못된 호출이 줄어듭니다. 도구 설명에 숨긴 지시로 모델을 속이는 공격은 <a href="#l11">레슨 11</a>에서 다룹니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>이름 하나 바뀌어 옛 예제가 멈추다</b>공식 Python SDK 2.0.0이 2026-07-28 PyPI에 올라왔습니다. 이전 안내서는 "FastMCP 클래스가 MCPServer로 이름이 바뀌었다", "mcp.server.fastmcp를 import하면 ModuleNotFoundError가 난다", "이름 없이 만든 서버의 기본 이름이 FastMCP에서 mcp-server로 바뀌었다"고 적습니다. 교훈: 블로그 예제를 따라 할 때는 SDK 판을 먼저 확인합니다.<small class="src">출처: PyPI mcp 2.0.0(2026-07-28) / modelcontextprotocol/python-sdk, docs/migration.md(2026)</small></div>
+    <div class="case"><b>stdout은 메시지 전용</b>MCP stdio 전송 사양은 "서버는 유효한 MCP 메시지가 아닌 것을 stdout에 써서는 안 된다(MUST NOT)", "서버는 로그 목적으로 stderr에 UTF-8 문자열을 쓸 수 있다(MAY)"고 정합니다. 훅의 print 고장은 이 규칙 위반입니다.<small class="src">출처: modelcontextprotocol.io, Specification 2026-07-28 Transports: stdio(2026)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">함수 시그니처를 손으로 도구 정의로 바꾸기</p>
+      <p class="pm">준비물: 종이 또는 휴대폰 메모장 · 약 15분</p>
+      <ol class="steps">
+        <li>아래 함수를 봅니다.<pre class="code">def search_notes(query: str, limit: int = 5) -> list:
+    """메모에서 query가 들어간 것을 limit개 찾는다."""</pre></li>
+        <li>도구 이름, 설명을 적습니다.<span class="out">예상 결과: name "search_notes", description은 독스트링</span></li>
+        <li>inputSchema를 JSON으로 적습니다. 기본값이 있는 인자는 required에 넣을지 생각합니다.<span class="out">예상 결과: query는 string·필수, limit은 integer·선택</span></li>
+        <li>모델이 보낼 tools/call의 params를 하나 적습니다.<span class="out">예상 결과: {"name":"search_notes","arguments":{"query":"회의"}}</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 설명을 "메모 검색"으로 줄이면 모델이 limit에 100을 넣을지, 언제 이 도구를 고를지 어떻게 달라질지 적어 보세요.</p>
+      <details><summary>결과 확인</summary><pre class="code">{"name": "search_notes",
+ "description": "메모에서 query가 들어간 것을 limit개 찾는다.",
+ "inputSchema": {"type": "object",
+   "properties": {"query": {"type": "string"},
+                  "limit": {"type": "integer"}},
+   "required": ["query"]}}</pre><p>기본값이 있는 limit은 필수가 아닙니다. SDK가 실제로 만드는 스키마에는 title·default 같은 필드가 더 붙을 수 있습니다(판마다 다를 수 있어 정확한 모양은 Inspector로 확인). 설명이 짧을수록 모델은 경계를 추측하게 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
+    <p class="pt">표준 라이브러리만으로 만든 미니 JSON-RPC 디스패처</p>
+    <p class="pm">휴대폰에서는 하위 프로세스·stdin을 다루기 어렵습니다 · PC에서 아래를 <code>l6a.py</code>로 저장해 <code>python l6a.py</code>(stdin으로 받으려면 <code>python l6a.py stdin</code>). MCP 전체가 아니라 tools/list·tools/call 모양만 흉내 낸 학습용 코드입니다.</p>
+    <p><b>예시 1</b> 정상 흐름: 도구 목록을 묻고 add를 부르기</p>
+    <pre class="code">import json
+
+TOOLS = [{
+    "name": "add",
+    "description": "두 정수를 더한다",
+    "inputSchema": {
+        "type": "object",
+        "properties": {"a": {"type": "integer"},
+                       "b": {"type": "integer"}},
+        "required": ["a", "b"]}}]
+
+class RpcError(Exception):
+    def __init__(self, code, message):
+        self.code, self.message = code, message
+
+def text(t, err=False):
+    return {"resultType": "complete", "isError": err,
+            "content": [{"type": "text", "text": t}]}
+
+def tools_list(params):
+    return {"resultType": "complete", "tools": TOOLS}
+
+def tools_call(params):
+    if params.get("name") != "add":
+        raise RpcError(-32602, "Unknown tool")
+    args = params.get("arguments", {})
+    a, b = args.get("a"), args.get("b")
+    if type(a) is not int or type(b) is not int:
+        return text("a, b는 정수여야 합니다", err=True)
+    return text(str(a + b))
+
+METHODS = {"tools/list": tools_list,
+           "tools/call": tools_call}
+
+def handle(line):
+    try:
+        msg = json.loads(line)
+    except json.JSONDecodeError:
+        return {"jsonrpc": "2.0", "id": None,
+                "error": {"code": -32700,
+                          "message": "Parse error"}}
+    if "id" not in msg:          # 알림: 답하지 않는다
+        return None
+    rid = msg["id"]
+    fn = METHODS.get(msg.get("method"))
+    if fn is None:
+        return {"jsonrpc": "2.0", "id": rid,
+                "error": {"code": -32601,
+                          "message": "Method not found"}}
+    try:
+        res = fn(msg.get("params", {}))
+    except RpcError as e:
+        return {"jsonrpc": "2.0", "id": rid,
+                "error": {"code": e.code,
+                          "message": e.message}}
+    return {"jsonrpc": "2.0", "id": rid, "result": res}
+
+def serve(lines):
+    for line in lines:
+        out = handle(line)
+        if out is not None:
+            print(json.dumps(out, ensure_ascii=False,
+                             separators=(",", ":")))
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "stdin":
+        serve(sys.stdin)
+    else:
+        serve([
+          '{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
+          '{"jsonrpc":"2.0","id":2,"method":"tools/call",'
+          '"params":{"name":"add",'
+          '"arguments":{"a":2,"b":3}}}',
+        ])</pre>
+    <ol class="walk">
+      <li><code>METHODS = {...}</code> 메서드 이름 → 처리 함수 표. 디스패처(dispatcher, 요청을 담당 함수로 나눠 보내는 곳)의 핵심입니다.</li>
+      <li><code>if "id" not in msg: return None</code> 알림에는 답하지 않는다는 JSON-RPC 규칙입니다.</li>
+      <li><code>raise RpcError(-32602, ...)</code> 없는 도구는 프로토콜 오류(Invalid params)로 답합니다. MCP 사양의 tools 오류 예시와 같은 코드입니다.</li>
+      <li><code>text(..., err=True)</code> 인자 형식이 틀린 실행 실패는 result 안의 isError로 돌려줍니다.</li>
+      <li><code>separators=(",", ":")</code> 공백 없이 한 줄로 찍습니다. stdio에서는 메시지 안에 줄바꿈이 있으면 안 됩니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> 출력은 몇 줄이고, 둘째 줄의 <code>text</code> 값은 무엇일까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">{"jsonrpc":"2.0","id":1,"result":{"resultType":"complete","tools":[{"name":"add","description":"두 정수를 더한다","inputSchema":{"type":"object","properties":{"a":{"type":"integer"},"b":{"type":"integer"}},"required":["a","b"]}}]}}
+{"jsonrpc":"2.0","id":2,"result":{"resultType":"complete","isError":false,"content":[{"type":"text","text":"5"}]}}</pre></div><p>해설: 요청 두 개에 응답 두 줄입니다. 결과 숫자 5도 content 안에서는 문자열 "5"입니다. 사양은 구조화된 값이 필요하면 structuredContent를 따로 쓰라고 합니다. stdin 모드로 <code>{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"add","arguments":{"a":40,"b":2}}}</code>를 넣으면 id 7, text "42"가 돌아오는 것도 실행해 확인했습니다.</p></details>
+    <hr>
+    <p><b>예시 2</b> 실패 다섯 가지를 한 번에 넣기 (<code>l6b.py</code>, 같은 폴더에 l6a.py 필요)</p>
+    <pre class="code">from l6a import serve
+
+serve([
+    '{"jsonrpc":"2.0","id":3,"method":"tools/call",'
+    '"params":{"name":"add","arguments":{"a":"2","b":3}}}',
+    '{"jsonrpc":"2.0","id":4,"method":"tools/call",'
+    '"params":{"name":"mul","arguments":{}}}',
+    '{"jsonrpc":"2.0","id":5,"method":"ping2"}',
+    '{"jsonrpc":"2.0","method":"notifications/cancelled",'
+    '"params":{"requestId":9}}',
+    '{"jsonrpc":"2.0","id":6,',
+])</pre>
+    <ol class="walk">
+      <li><code>"a":"2"</code> 숫자가 아니라 문자열 "2"입니다.</li>
+      <li><code>"name":"mul"</code> 등록되지 않은 도구입니다.</li>
+      <li><code>"method":"ping2"</code> 표에 없는 메서드입니다.</li>
+      <li><code>notifications/cancelled</code> id가 없는 알림입니다.</li>
+      <li><code>'{"jsonrpc":"2.0","id":6,'</code> 중간에 잘린 JSON입니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> 입력은 다섯 줄입니다. 출력은 몇 줄이고, 잘린 JSON의 응답 id는 무엇일까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">{"jsonrpc":"2.0","id":3,"result":{"resultType":"complete","isError":true,"content":[{"type":"text","text":"a, b는 정수여야 합니다"}]}}
+{"jsonrpc":"2.0","id":4,"error":{"code":-32602,"message":"Unknown tool"}}
+{"jsonrpc":"2.0","id":5,"error":{"code":-32601,"message":"Method not found"}}
+{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}</pre></div><p>해설: 알림에는 답하지 않으므로 네 줄입니다. 잘린 JSON은 id를 읽을 수 없어서 JSON-RPC 2.0 규칙대로 id를 null로 둡니다(MCP 사양도 이런 경우 오류 응답의 id 생략을 허용). id 3은 도구가 돌다 실패한 것이라 result 안 isError, id 4·5는 요청 자체의 문제라 error입니다.</p></details>
+    <hr>
+    <p><b>예시 3</b> 훅의 정답: stdout 오염을 클라이언트 쪽에서 보기 (<code>l6c.py</code>)</p>
+    <pre class="code">import json
+
+# 서버가 stdout 으로 낸 줄들(가상). 둘째 줄이 print 디버그
+stdout_lines = [
+    '{"jsonrpc":"2.0","id":1,"result":{"tools":[]}}',
+    '디버그: add 호출됨',
+    '{"jsonrpc":"2.0","id":2,"result":{"content":[]}}',
+]
+
+for line in stdout_lines:
+    try:
+        msg = json.loads(line)
+        print("OK  id =", msg["id"])
+    except json.JSONDecodeError as e:
+        print("깨짐:", line[:12], "->", e.msg)</pre>
+    <ol class="walk">
+      <li><code>json.loads(line)</code> 클라이언트는 stdout을 한 줄씩 JSON으로 읽습니다.</li>
+      <li><code>except json.JSONDecodeError</code> JSON이 아닌 줄을 만나면 해석 오류가 납니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> 세 줄 중 어느 줄이 "깨짐"으로 찍힐까요? 서버 코드는 어떻게 고쳐야 할까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">OK  id = 1
+깨짐: 디버그: add 호출됨 -> Expecting value
+OK  id = 2</pre></div><p>해설: 이 장난감 클라이언트는 깨진 줄을 건너뛰지만, 실제 클라이언트는 오류를 내거나 연결을 끊을 수 있습니다(동작은 클라이언트마다 다름). 서버에서 <code>print("디버그...", file=sys.stderr)</code>나 logging(기본 출력이 stderr)으로 바꾸면 해결됩니다.</p></details>
+  </div></div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo">
+      <p><b>메시지는 stdout, 수다는 stderr</b> stdio 서버의 stdout은 MCP 메시지 전용 전선입니다.</p>
+      <p><b>-- 앞은 Claude, 뒤는 서버</b> <code>claude mcp add [옵션] 이름 -- 실행 명령</code>. 두 줄표 뒤는 손대지 않고 서버에 넘깁니다.</p>
+      <p><b>타입 힌트가 곧 스키마</b> <code>a: int</code>를 쓰면 inputSchema에 integer가 생깁니다. 힌트를 빼면 모델이 아무 값이나 넣습니다.</p>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 팀 공유 설정</p>
+      <p>동료가 팀과 공유하려고 아래 파일을 프로젝트 루트에 <code>mcp.json</code>이라는 이름으로 커밋했는데, 아무도 서버가 안 보인다고 합니다. 틀린 곳을 세 군데 찾으세요.</p>
+      <pre class="code">{
+  "mcpServer": {
+    "notes": {
+      "command": "python",
+      "args": ["./server.py"]
+    }
+  }
+}</pre>
+      <details><summary>힌트 1</summary><p>파일 이름 앞에 점이 있어야 했나요?</p></details>
+      <details><summary>힌트 2</summary><p>최상위 키의 철자와, 호스트가 어느 폴더에서 서버를 실행할지 생각해 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>① 파일 이름은 <code>.mcp.json</code>입니다. ② 최상위 키는 <code>mcpServers</code>(복수형)입니다. ③ <code>./server.py</code> 같은 상대 경로는 호스트가 실행하는 작업 폴더에 따라 깨질 수 있으니 절대 경로나 확실한 기준 경로를 씁니다. 추가로, 비밀 값은 파일에 직접 쓰지 말고 <code>${VAR}</code>로 환경 변수를 참조합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>stdio MCP 서버가 디버그 로그를 써도 되는 곳은 어디인가요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="stdout은 MCP 메시지 전용입니다. 다른 글을 쓰면 클라이언트의 JSON 해석이 깨집니다.">stdout</button>
+        <button class="opt" type="button" data-why="stdin은 서버가 클라이언트의 메시지를 읽는 입력 통로입니다.">stdin</button>
+        <button class="opt" type="button" data-ok>stderr</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 메시지는 stdout, 수다는 stderr입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>공식 Python SDK v2에서 v1의 <code>from mcp.server.fastmcp import FastMCP</code>를 실행하면 어떻게 되나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="v2에는 mcp.server.fastmcp 모듈이 없어서 경고가 아니라 import 오류가 납니다.">경고만 뜨고 그대로 동작한다</button>
+        <button class="opt" type="button" data-ok>ModuleNotFoundError가 나고, MCPServer로 바꿔야 한다</button>
+        <button class="opt" type="button" data-why="SDK가 판을 자동으로 낮추지 않습니다. 설치된 판의 API를 써야 합니다.">SDK가 자동으로 v1 방식으로 바꿔 실행한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. v2에서 FastMCP는 MCPServer로 이름이 바뀌었고 import 경로도 <code>from mcp.server import MCPServer</code>입니다. 예제를 따라 하기 전에 SDK 판부터 확인하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>미니 디스패처에 <code>"arguments":{"a":"2","b":3}</code>로 add를 불렀습니다. 레슨의 코드는 어떻게 답했나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>result 안에 isError: true와 "a, b는 정수여야 합니다"</button>
+        <button class="opt" type="button" data-why="add라는 도구는 존재하므로 Unknown tool 오류가 아닙니다.">error 코드 -32602 "Unknown tool"</button>
+        <button class="opt" type="button" data-why="코드는 타입을 검사해 문자열 「2」를 정수로 바꾸지 않습니다.">"2"를 정수로 바꿔 text "5"</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 도구는 맞게 골랐고 인자만 틀렸으니 모델이 고칠 수 있는 실행 실패, 즉 isError 결과입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>서버를 만들어 연결할 수 있게 되었습니다. 다음 레슨에서는 이런 서버를 손에 쥐고 일하는 코딩 AI 도구가 저장소를 어떻게 읽고, 고치고, 시험하는지 들여다봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 14</span></div>
+  <h2>코딩 AI 도구의 작동 방식</h2>
+  <p class="hook">2023년 SWE-bench 논문에서 당시 가장 잘한 모델(Claude 2)은 실제 GitHub 이슈의 1.96%만 해결했습니다. 그 뒤 점수가 크게 오른 데에는 모델만큼이나 "모델을 감싼 도구 루프"가 한몫했습니다. 그 루프 안을 들여다봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>같은 모델을 써도 어떤 도구는 한 줄만 채워 주고, 어떤 도구는 저장소를 뒤져 여러 파일을 고치고 테스트까지 돌립니다. 차이는 <b>무엇을 보여 주고(맥락), 무엇을 하게 허락하고(권한), 언제 멈추게 하느냐(루프)</b>에 있습니다. 이 구조를 알면 도구를 고를 때, 지침 파일을 쓸 때, 사고를 막을 때 무엇을 봐야 하는지 보입니다. 에이전트 루프(계획·행동·관찰)의 기본은 <a href="llm.html#l8">LLM 레슨 8</a>에 있으니 여기서는 코딩 도구에 특화된 부분만 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>집 수리를 맡긴다고 해 봅시다. <b>자동완성</b>은 내가 망치질하는 옆에서 못을 건네주는 조수, <b>채팅 편집</b>은 "이 벽 어떻게 고쳐요?" 물으면 답과 도면을 주는 선배, <b>에이전트형</b>은 열쇠를 받아 들어가 직접 고치고 물이 새는지 시험까지 하는 기사입니다. 기사에게는 어느 방까지 들어가도 되는지(권한), 집 사용 설명서(지침 파일)를 함께 줘야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">세 가지 형태</span>: <b>자동완성</b>(커서 앞뒤 코드를 보고 가운데를 채우는 FIM, Fill-in-the-Middle), <b>채팅 편집</b>(사람이 고른 파일·코드에 대해 대화로 수정안 제시), <b>에이전트형</b>(읽기 → 계획 → 수정 → 테스트를 스스로 반복).</li>
+      <li><span class="term">맥락 수집과 지침 파일</span>: 관련 코드를 그때그때 찾는 <b>검색</b>(파일 이름·문자열 검색)과 미리 만들어 둔 <b>색인</b>(임베딩 등)으로 맥락을 모으고, CLAUDE.md·AGENTS.md 같은 프로젝트 지침 파일을 매번 함께 읽힙니다.</li>
+      <li><span class="term">권한·샌드박스와 확장</span>: 어떤 명령·파일·네트워크를 허락할지 정하는 권한 규칙과 샌드박스(격리된 실행 환경), 그리고 훅·하위 에이전트·스킬·MCP 서버로 동작을 넓히고 통제합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> "장바구니 합계에 쿠폰이 안 먹혀요"라는 이슈를 에이전트에 맡깁니다.</p><ol class="plain"><li>읽기: "coupon", "total"로 검색해 파일 3개를 엽니다.</li><li>계획: "total() 뒤에 apply_coupon()을 부르지 않는다"고 적습니다.</li><li>수정: 한 줄을 고칩니다.</li><li>테스트: 10개 중 9개 통과, 1개 실패(할인 0원 경우).</li><li>다시 수정 → 10개 모두 통과 → 바뀐 내용을 사람에게 보여 주고 멈춥니다.</li></ol><p>테스트 결과를 보고 다시 고치는 이 고리가 곧 <b>에이전트형 코딩 루프</b>입니다. 테스트가 없으면 4단계의 "관찰"이 사라져 루프가 눈을 감고 돕니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2021 · Chen 외(OpenAI) Codex, GitHub Copilot 미리보기</b>코드로 학습한 모델이 함수 설명에서 코드를 만들고(2021 논문), Copilot이 편집기 자동완성으로 내놓았습니다. <em>그런데</em> 커서 앞의 코드만 보고 이어 쓰는 방식이라 뒤쪽 코드와 어긋나기 쉬웠습니다.</li>
+      <li><b>2022 · Bavarian 외(OpenAI), FIM</b>앞(prefix)과 뒤(suffix)를 함께 주고 가운데를 채우도록 학습하는 방법을 보였습니다. <em>그런데</em> 한 줄·한 함수 수준이라 "이슈 하나를 해결"하는 일은 측정조차 어려웠습니다.</li>
+      <li><b>2023 · Jimenez 외, SWE-bench</b>실제 GitHub 이슈 2,294개(파이썬 저장소 12개)로 "패치를 만들어 테스트를 통과하나"를 쟀습니다. 검색 기반 기준선의 최고 점수는 1.96%. <em>그런데</em> 모델이 저장소를 돌아다니며 시험해 볼 손발이 없었습니다.</li>
+      <li><b>2024 · Yang 외, SWE-agent</b>모델에 맞춘 파일 열기·검색·편집·실행 명령(에이전트-컴퓨터 인터페이스)을 주자 같은 벤치마크에서 12.47%로 올랐습니다. <em>그런데</em> 이 루프를 개발자 손에 쥐여 줄 도구가 필요했습니다.</li>
+      <li><b>2025 · 터미널 에이전트들</b>Claude Code(2월 미리보기, 5월 정식), OpenAI Codex CLI(4월), Gemini CLI(6월)가 나왔고(Google은 2026-05 Gemini CLI를 Antigravity CLI로 옮긴다고 발표했습니다), 8월 OpenAI가 공개한 AGENTS.md는 12월 MCP와 함께 리눅스 재단 산하 Agentic AI Foundation에 기증되었습니다. <em>그런데</em> 이런 도구로 무엇을 맡길지가 남았습니다. <a href="#l8">다음 레슨</a>의 활용 사례로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 맥락·지침·권한·확장</div>
+    <div class="tbl"><table>
+      <tr><th>형태</th><th>모델이 보는 것</th><th>사람의 역할</th></tr>
+      <tr><td class="id">자동완성</td><td>커서 앞뒤 코드, 열린 파일 일부</td><td>제안을 받거나 버림(Tab)</td></tr>
+      <tr><td class="id">채팅 편집</td><td>사람이 고른 파일·선택 영역 + 질문</td><td>맥락을 골라 주고 수정안 검토</td></tr>
+      <tr><td class="id">에이전트형</td><td>스스로 찾아 읽은 파일, 명령 실행 결과</td><td>목표·범위·권한을 주고 결과 승인</td></tr>
+    </table></div>
+    <p><b>FIM 입력 모양</b> 모델은 특수 토큰으로 앞·뒤·가운데 자리를 구분한 입력을 받습니다. 토큰 이름은 모델마다 다르며, 아래는 모양만 보인 가상 예입니다.</p>
+    <pre class="code">&lt;앞&gt;def area(w, h):
+    &lt;뒤&gt;
+    return result&lt;가운데&gt;
+→ 모델 출력: result = w * h</pre>
+    <p><b>맥락 수집: 검색 vs 색인</b></p>
+    <div class="tbl"><table>
+      <tr><th></th><th>검색(그때그때)</th><th>색인(미리)</th></tr>
+      <tr><td class="id">방법</td><td>파일 목록·문자열 검색 도구로 찾아 엶</td><td>코드를 조각내 임베딩 색인, 의미로 찾음</td></tr>
+      <tr><td class="id">장점</td><td>항상 최신, 준비 불필요</td><td>단어가 달라도 뜻으로 찾음, 큰 저장소에 빠름</td></tr>
+      <tr><td class="id">약점</td><td>이름을 모르면 못 찾음, 여러 번 왕복</td><td>색인 갱신 비용, 코드가 외부 색인으로 나갈 수 있음</td></tr>
+    </table></div>
+    <p>예를 들어 Claude Code는 파일 읽기·이름 패턴 찾기·문자열 검색 도구로 그때그때 찾고, Cursor는 문서에 코드베이스 색인 기능을 설명합니다(2026-11 기준). 검색과 임베딩의 원리는 <a href="rag.html#l4">RAG 레슨 4</a>를 보세요.</p>
+    <p><b>프로젝트 지침 파일</b> (Claude Code·Antigravity·Codex는 2026-12 공식 문서 확인, Copilot·Cursor는 2026-11 기준)</p>
+    <div class="tbl"><table>
+      <tr><th>도구</th><th>지침 파일</th></tr>
+      <tr><td class="id">Claude Code</td><td>CLAUDE.md. CLAUDE.md가 없고 AGENTS.md만 있으면 AGENTS.md를 읽음(v2.1.277 이상)</td></tr>
+      <tr><td class="id">Codex CLI 등 여러 도구</td><td>AGENTS.md (도구 공통을 노린 형식)</td></tr>
+      <tr><td class="id">Antigravity CLI (옛 Gemini CLI)</td><td>AGENTS.md 권장, GEMINI.md도 호환용으로 읽음</td></tr>
+      <tr><td class="id">GitHub Copilot</td><td>.github/copilot-instructions.md, AGENTS.md 등</td></tr>
+      <tr><td class="id">Cursor</td><td>.cursor/rules 의 .mdc 규칙, AGENTS.md</td></tr>
+    </table></div>
+    <p>지침 파일에는 빌드·테스트 명령, 하지 말 것, 모르면 꼭 틀리는 함정처럼 <b>코드만 읽어서는 알 수 없는 것</b>을 씁니다. 폴더 구조나 아키텍처 설명은 요즘 도구가 저장소를 직접 읽어 알아내므로 길게 쓸 필요가 없습니다. 매 요청에 실리므로 길수록 맥락 창을 먹고 잘 안 지켜집니다(Claude Code 문서는 파일당 200줄 아래를 권합니다, 2026-12 확인).</p>
+    <div class="note"><b>Gemini CLI를 쓰던 사람은</b> Google은 2026-05-19 Gemini CLI를 Antigravity CLI로 옮긴다고 발표했고, 2026-06-18부터 개인 구독자(Google AI Pro·Ultra)와 무료 개인 사용자의 Gemini CLI 요청을 받지 않는다고 밝혔습니다. 유료 API 키와 기업용 라이선스 사용은 남겼습니다. 옛 블로그의 <code>gemini</code> 명령 예제가 내 계정에서 안 될 수 있으니 공식 안내를 먼저 확인하세요(출처: Google Developers Blog, 2026-05-19).</div>
+    <p><b>권한과 샌드박스</b></p>
+    <ul class="plain">
+      <li><b>Codex CLI</b>: 샌드박스 모드 <code>read-only</code>(읽기만), <code>workspace-write</code>(작업 폴더 안 편집·일상 명령, 네트워크는 기본 꺼짐), <code>danger-full-access</code>(제한 없음)와 승인 정책(<code>approval_policy</code>)을 조합합니다. 사람 없이 한 번 돌리는 <code>codex exec</code>는 기본이 읽기 전용이라, 고치게 하려면 <code>--sandbox workspace-write</code>를 줍니다(2026-12 공식 문서 확인).</li>
+      <li><b>Claude Code</b>: 설정 파일(settings.json)의 권한 규칙으로 도구·명령을 허용(allow)·확인(ask)·거부(deny)하고, 거부 규칙이 허용보다 우선합니다. 여기에 <b>권한 모드</b>가 겹칩니다(2026-12 기준): 매번 묻는 수동(Manual), 파일 편집만 자동 허용, 먼저 조사하고 계획만 내는 계획(plan), 분류기 모델이 행동마다 위험을 판정해 위험한 것만 막는 <b>자동(auto)</b>, 거의 다 통과시키는 bypassPermissions. 새 터미널·VS Code 세션은 자동 모드로 시작합니다. 공식 문서는 자동 모드가 안전을 보장하지 않는다고 밝히고, 예외 없는 금지는 거부 규칙이나 훅에 두라고 합니다. 거부 규칙은 어느 모드에서도 유지됩니다. 운영체제 수준 격리는 <code>/sandbox</code>로 켭니다(macOS·Linux·WSL2).</li>
+      <li><b>원칙</b>: 되돌릴 수 없는 일(삭제, 강제 push, 배포, 결제)과 비밀 파일(.env) 읽기는 막거나 사람이 확인합니다. 자세한 위협 모델은 <a href="#l11">레슨 11</a>.</li>
+    </ul>
+    <p><b>확장 장치</b></p>
+    <details class="proc"><summary><span class="pid">E1</span><span class="pn">훅(hook)</span></summary><div class="pbody"><p>정해진 사건(도구 실행 직전·직후, 세션 시작 등)에 내 스크립트를 자동 실행합니다. Claude Code의 <code>PreToolUse</code> 훅은 종료 코드 2로 끝나면 그 도구 호출을 막고, stderr 내용을 이유로 모델에게 보여 줍니다. 모델이 지시를 잊어도 코드로 강제할 수 있다는 점이 핵심입니다. 훅이 부르는 것은 셸 명령, HTTP 요청, MCP 도구, 모델에게 판단을 맡기는 prompt·agent 형태가 있는데, 모델이 판단하는 형태는 다시 "부탁"이 되므로 예외 없는 규칙은 명령형 훅으로 겁니다(2026-12 공식 문서 확인).</p></div></details>
+    <details class="proc"><summary><span class="pid">E2</span><span class="pn">하위 에이전트(subagent)</span></summary><div class="pbody"><p>별도 맥락 창에서 탐색·리뷰 같은 일을 맡기고 <b>요약만</b> 돌려받습니다. 큰 로그나 파일 더미가 주 대화의 맥락을 채우지 않게 하고, 역할별로 도구 권한을 좁힐 수 있습니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">E3</span><span class="pn">스킬(skill)</span></summary><div class="pbody"><p>SKILL.md(설명·절차)와 스크립트·자료를 묶은 폴더입니다. 평소에는 짧은 설명만 보이고, 일이 맞을 때 본문을 불러 따릅니다. 반복 업무 절차를 매번 프롬프트로 쓰지 않게 해 줍니다. Anthropic이 2025-10 내놓고 2025-12 공개 표준(Agent Skills)으로 만든 형식으로, 2026-10-22 Agentic AI Foundation에 기증했습니다. 발표는 ChatGPT·Cursor·GitHub Copilot·VS Code 등 70개가 넘는 에이전트 플랫폼이 지원한다고 적었습니다(출처: Anthropic, 2026-10-22). 남이 만든 스킬은 지침과 스크립트가 내 권한으로 돌아가므로 설치 전에 내용을 읽습니다(<a href="#l11">레슨 11</a>).</p></div></details>
+    <details class="proc"><summary><span class="pid">E4</span><span class="pn">MCP 서버</span></summary><div class="pbody"><p>이슈 트래커, 문서, DB 같은 외부 시스템을 도구로 붙입니다. 만드는 법과 설정은 <a href="#l6">레슨 6</a>. 붙인 서버의 도구도 권한 규칙 대상입니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">E5</span><span class="pn">병렬 세션과 워크트리</span></summary><div class="pbody"><p><b>무엇</b> 에이전트 여러 개를 동시에 돌리는 방식입니다. 세션마다 git 워크트리(같은 저장소를 따로 꺼내 놓은 작업 폴더)를 주거나 클라우드에서 돌려 결과를 PR로 받습니다. Claude Code는 <code>claude -w 이름</code>으로 새 워크트리에서 세션을 시작합니다(2026-12 공식 문서 확인). <b>왜</b> 같은 폴더에서 두 에이전트가 고치면 서로의 편집을 덮어씁니다. <b>언제</b> 서로 독립된 작업이 여러 개일 때. <b>함정</b> 워크트리는 새로 꺼낸 폴더라 <code>.env</code> 같은 git 제외 파일과 설치된 의존성이 없습니다. 그리고 에이전트를 늘려도 사람이 리뷰하는 속도는 그대로입니다(<a href="#l9">레슨 9</a> 구글 사례).</p></div></details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>"이슈 해결"을 재기 시작하다</b>Jimenez 외는 실제 GitHub 이슈와 그 이슈를 고친 풀 리퀘스트 2,294쌍(파이썬 저장소 12개)으로 SWE-bench를 만들었습니다. 모델이 만든 패치를 저장소 테스트로 검사하는 방식입니다. 발표 당시 최고 모델 Claude 2가 BM25 검색 설정에서 1.96%를 해결했고, 뒤이은 SWE-agent는 12.47%를 보고했습니다. 교훈: 코딩 도구의 실력은 "코드를 그럴듯하게 쓰나"가 아니라 "테스트를 통과하는 변경을 만드나"로 재야 합니다.<small class="src">출처: Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, arXiv 2310.06770(2023), ICLR 2024 / swebench.com</small></div>
+    <div class="case"><b>지침 파일이 표준 단체로</b>2025-12-09 리눅스 재단은 Agentic AI Foundation 설립을 발표하며 Anthropic의 MCP, Block의 goose, OpenAI의 AGENTS.md를 첫 프로젝트로 받았습니다. 발표는 AGENTS.md가 2025년 8월 공개되었고 6만 개가 넘는 오픈소스 프로젝트가 채택했다고 적었습니다. 교훈: 지침 파일을 AGENTS.md로 두면 여러 도구가 같은 파일을 읽을 가능성이 큽니다(도구별 지원 여부는 확인).<small class="src">출처: Linux Foundation, Linux Foundation Announces the Formation of the Agentic AI Foundation, 2025-12-09</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">내 프로젝트의 AGENTS.md 초안 쓰기</p>
+      <p class="pm">준비물: 휴대폰 메모장 · 약 15분</p>
+      <ol class="steps">
+        <li>최근에 만든 작은 프로젝트(학습서, 스크립트 묶음 등) 하나를 고릅니다.</li>
+        <li>제목 네 개를 적습니다: <code>## 실행·테스트</code>, <code>## 함정(코드에 안 보이는 것)</code>, <code>## 규칙</code>, <code>## 하지 말 것</code>.</li>
+        <li>각 제목 아래 1~3줄씩 씁니다. 명령은 그대로 복사할 수 있게 씁니다.<span class="out">예상 결과: 예) 테스트는 python -m pytest -q / 지정 파일 외 수정 금지</span></li>
+        <li>"새로 온 사람이 첫날 물어볼 질문" 세 개를 적고, 답이 초안에 있는지 확인합니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 초안을 30줄 넘게 늘려 보고, 매 요청에 실린다는 점을 생각하며 정말 매번 필요한 줄만 남겨 보세요.</p>
+      <details><summary>결과 확인</summary><p>좋은 초안은 짧고 명령형입니다. "깔끔하게 짜세요"처럼 판단이 흐린 말보다 "함수는 50줄 이하", "삭제 전 사용자 확인"처럼 검사할 수 있는 규칙이 잘 지켜집니다. 꼭 지켜야 하는 규칙은 지침 파일만 믿지 말고 권한 규칙이나 훅으로도 막습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
+    <p class="pt">맥락 검색과 권한 판정을 장난감으로 돌려 보기</p>
+    <p class="pm">실제 코딩 에이전트는 PC·저장소·모델 API가 있어야 합니다 · 아래 두 코드는 표준 라이브러리만 써서 PC에서 <code>python 파일.py</code>로 실행할 수 있습니다. 제품의 실제 알고리즘이 아니라 원리를 보인 가상 구현입니다.</p>
+    <p><b>예시 1</b> 단어 겹침으로 관련 파일 찾기 (검색 방식)</p>
+    <pre class="code"># 가상 저장소: 파일 이름 -> 내용
+REPO = {
+    "app/cart.py": "def total(items): return sum(i.price for i in items)",
+    "app/coupon.py": "def apply_coupon(total, code): ...",
+    "tests/test_cart.py": "from app.cart import total",
+    "README.md": "장바구니 예제 프로젝트",
+}
+
+def search(query):
+    words = query.lower().split()
+    scored = []
+    for path, body in REPO.items():
+        text = (path + " " + body).lower()
+        score = sum(text.count(w) for w in words)
+        if score:
+            scored.append((score, path))
+    return sorted(scored, reverse=True)
+
+print(search("total cart"))
+print(search("쿠폰 할인"))</pre>
+    <ol class="walk">
+      <li><code>text = (path + " " + body)</code> 파일 이름도 검색 대상에 넣습니다. 이름에 단서가 많기 때문입니다.</li>
+      <li><code>text.count(w)</code> 단어가 몇 번 나오는지 셉니다. 뜻은 보지 않습니다.</li>
+      <li><code>sorted(scored, reverse=True)</code> 점수 높은 순으로 정렬합니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> "total cart"에서 1등 파일은 무엇일까요? "쿠폰 할인"은 무엇을 돌려줄까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">[(3, 'tests/test_cart.py'), (2, 'app/cart.py'), (1, 'app/coupon.py')]
+[]</pre></div><p>해설: 테스트 파일이 이름(test_cart)과 import 줄(app.cart, total) 덕분에 1등입니다. 고칠 대상이 아닌 파일이 위로 올 수 있다는 뜻이라 에이전트는 여러 파일을 열어 확인합니다. "쿠폰 할인"은 코드가 영어(coupon)라 하나도 못 찾습니다. 뜻으로 찾는 색인 검색이 필요한 순간이고, 검색 방식 에이전트는 대신 검색어를 바꿔 여러 번 시도합니다.</p></details>
+    <hr>
+    <p><b>예시 2</b> 명령 권한 판정: 거부 → 확인 → 허용 순서</p>
+    <pre class="code">import fnmatch
+
+# 가상 규칙: 거부 -> 확인 -> 허용 순서로 검사
+RULES = {
+    "deny":  ["rm -rf *", "git push --force*", "cat .env*"],
+    "ask":   ["git push*", "pip install *"],
+    "allow": ["pytest*", "git status", "git diff*"],
+}
+
+def decide(cmd):
+    for level in ("deny", "ask", "allow"):
+        for pat in RULES[level]:
+            if fnmatch.fnmatch(cmd, pat):
+                return level
+    return "ask"   # 규칙에 없으면 사람에게 묻는다
+
+for cmd in ["pytest -q", "git push origin main",
+            "git push --force origin main",
+            "cat .env", "curl http://x.example"]:
+    print(f"{decide(cmd):5} | {cmd}")</pre>
+    <ol class="walk">
+      <li><code>for level in ("deny", "ask", "allow")</code> 거부를 먼저 검사하므로 거부 규칙이 항상 이깁니다.</li>
+      <li><code>fnmatch.fnmatch(cmd, pat)</code> <code>*</code>를 "아무 글자나"로 보는 간단한 패턴 비교입니다.</li>
+      <li><code>return "ask"</code> 어느 규칙에도 없으면 기본값은 사람 확인입니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> <code>git push --force origin main</code>은 "git push*"(ask)에도 맞습니다. 판정은 무엇일까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">allow | pytest -q
+ask   | git push origin main
+deny  | git push --force origin main
+deny  | cat .env
+ask   | curl http://x.example</pre></div><p>해설: 강제 push는 ask에도 맞지만 deny를 먼저 보므로 거부됩니다. 순서를 allow → deny로 바꾸면 위험한 명령이 넓은 허용 패턴에 먼저 걸려 통과할 수 있습니다. 문자열 패턴은 <code>git  push</code>(공백 두 칸)나 셸 별칭으로 우회될 수 있어서, 실제 도구는 샌드박스와 함께 씁니다.</p></details>
+  </div></div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo">
+      <p><b>빈칸 · 대화 · 위임</b> 자동완성은 빈칸 채우기, 채팅 편집은 대화, 에이전트는 일을 통째로 맡기는 위임입니다.</p>
+      <p><b>읽고, 세우고, 고치고, 돌린다</b> 에이전트 루프의 네 박자. "돌린다(테스트)"가 빠지면 눈 감은 루프입니다.</p>
+      <p><b>거부가 이긴다</b> 권한 규칙은 거부를 먼저 봅니다. 지침 파일은 부탁, 권한·훅은 잠금장치입니다.</p>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">역할극: 신입 에이전트의 권한표 짜기</p>
+      <p>여러분은 팀장이고, 오늘 들어온 코딩 에이전트에게 "결제 모듈 버그 수정"을 맡깁니다. 허용·확인·거부 칸에 명령이나 행동을 두 개씩 넣고, 하나는 지침 파일이 아니라 훅으로 막아야 하는 이유를 적어 보세요.</p>
+      <details><summary>힌트 1</summary><p>테스트 실행과 diff 보기는 자주 필요하고 되돌릴 수 있습니다.</p></details>
+      <details><summary>힌트 2</summary><p>되돌릴 수 없는 것, 비밀이 새는 것, 바깥으로 나가는 것을 떠올리세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>허용: <code>pytest</code>, <code>git diff</code>. 확인: 의존성 설치, 브랜치 push. 거부: <code>.env</code>·결제 키 파일 읽기, 강제 push·운영 배포. 비밀 파일 읽기는 모델이 지침을 잊거나 저장소 안 글(주석·이슈)에 속아 시도할 수 있으므로, 지침 파일의 부탁이 아니라 권한 규칙이나 PreToolUse 훅으로 코드 수준에서 막아야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>FIM(Fill-in-the-Middle) 자동완성이 모델에 주는 것은 무엇인가요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="그것은 초기 왼쪽에서 오른쪽 이어 쓰기 방식입니다. FIM은 뒤쪽도 줍니다.">커서 앞의 코드만</button>
+        <button class="opt" type="button" data-ok>커서 앞(prefix)과 뒤(suffix) 코드</button>
+        <button class="opt" type="button" data-why="자동완성은 테스트를 돌리지 않습니다. 테스트 결과를 보고 고치는 것은 에이전트형입니다.">테스트 실행 결과</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 앞뒤를 다 보고 가운데를 채우니 이름 그대로 "가운데 채우기"입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>에이전트가 꼭 지켜야 할 금지 규칙("비밀 파일 읽지 않기")을 가장 확실하게 강제하는 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="지침 파일은 모델이 읽는 부탁일 뿐이라 잊거나 속을 수 있습니다.">AGENTS.md에 굵은 글씨로 적는다</button>
+        <button class="opt" type="button" data-why="같은 내용을 반복해도 모델의 지시 준수가 보장되지 않습니다.">프롬프트에 같은 말을 세 번 반복한다</button>
+        <button class="opt" type="button" data-ok>권한 거부 규칙이나 PreToolUse 훅으로 코드 수준에서 막는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 지침은 부탁, 권한·훅은 잠금장치입니다. 거부가 이깁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>장난감 검색에서 "쿠폰 할인"이 아무 파일도 못 찾은 이유와 대책으로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>코드가 영어 단어(coupon)라 글자가 안 겹쳤다. 뜻으로 찾는 색인을 쓰거나 검색어를 바꿔 다시 찾는다</button>
+        <button class="opt" type="button" data-why="저장소에 coupon.py가 있으므로 파일이 없어서가 아닙니다.">쿠폰 관련 파일이 저장소에 없었다</button>
+        <button class="opt" type="button" data-why="정렬은 찾은 뒤의 순서일 뿐, 하나도 못 찾은 원인이 아닙니다.">정렬 순서가 거꾸로였다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 글자 검색은 이름을 알아야 찾습니다. 색인은 뜻으로 찾지만 갱신 비용과 코드 외부 전송을 따져야 합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>도구가 어떻게 생각하고 움직이는지 봤으니, 다음 레슨에서는 일·학습·글·데이터 분야의 활용 사례 16개를 상황·프롬프트·예상 결과·확인할 점으로 하나씩 펼쳐 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 14</span></div>
+  <h2>AI 활용 사례 ①: 일·학습·글·데이터 (16개)</h2>
+  <p class="hook">2023년 미국의 변호사들이 대화형 AI가 지어낸 판례를 그대로 법원 서류에 넣었다가 제재를 받았습니다. 같은 도구로 시간을 아끼는 사람과 사고를 내는 사람을 가르는 것은 "마지막 확인 한 단계"였습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>도구 이름을 외우는 것보다 <b>일의 모양</b>을 익히는 편이 오래갑니다. 이메일 다듬기와 보고서 구조화는 다른 일처럼 보이지만 "초안을 주고 형식을 정해 바꾸게 한다"는 같은 모양입니다. 사례 16개를 같은 틀(상황·도구·프롬프트·예상 결과·확인할 점)로 보면, 처음 보는 일도 어느 틀에 넣을지 판단할 수 있습니다. 프롬프트 작성 기초는 <a href="llm.html#l4">LLM 레슨 4</a>, 환각과 평가는 <a href="llm.html#l9">LLM 레슨 9</a>를 참고하세요.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>요리 레시피 카드를 떠올려 보세요. 재료(내가 주는 자료), 도구(어떤 AI), 조리법(프롬프트), 완성 모습(원하는 출력 형식), 그리고 마지막 <b>간 보기</b>(확인)가 있습니다. 간을 안 보고 손님상에 내면 소금 대신 설탕이 들어가도 모릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">사례 카드 네 칸</span>: <b>자료</b>(원문·표·조건)를 붙이고, <b>할 일</b>을 한 문장으로, <b>출력 형식</b>(표·목록·글자 수)을 정하고, <b>확인 방법</b>을 미리 정합니다.</li>
+      <li><span class="term">일의 네 가지 모양</span>: <b>줄이기</b>(요약·추출), <b>바꾸기</b>(번역·문체·형식), <b>찾기</b>(문서 Q&amp;A·리서치), <b>만들기</b>(초안·아이디어). 판단과 책임은 사람에게 남깁니다.</li>
+      <li><span class="term">위험도에 맞춘 확인</span>: 아이디어처럼 틀려도 피해가 작은 일은 가볍게, 숫자·법률·건강·돈·외부 발송처럼 피해가 큰 일은 원문 대조와 사람 승인까지 합니다. 개인정보·사내 기밀은 붙이기 전에 정책부터 확인합니다(<a href="mlops.html#l8">MLOps 레슨 8</a>).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 30분 회의 녹취록(약 6,000자)을 붙이고 "결정 사항, 할 일(담당·기한), 미정 사항을 표로" 라고 시킵니다.</p><p>결과: 결정 2개, 할 일 3개, 미정 1개. 확인에 1분: 할 일 3개의 담당자 이름과 기한을 녹취록에서 Ctrl+F로 찾아봅니다. 하나가 "다음 주"로만 되어 있어 날짜를 직접 적습니다. 자료 + 할 일 + 형식 + 확인, 이것이 곧 <b>사례 카드 네 칸</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2022-11 · OpenAI, ChatGPT 공개</b>누구나 대화로 글을 요약·번역·작성하게 되었습니다. <em>그런데</em> 그럴듯한 거짓(환각)을 그대로 믿는 사람이 나왔습니다.</li>
+      <li><b>2023-06 · Mata v. Avianca</b>지어낸 판례를 낸 변호사들이 미국 연방법원에서 제재를 받았습니다. <em>그런데</em> 글 말고 파일·표는 여전히 다루기 어려웠습니다.</li>
+      <li><b>2023-07 · 코드 실행 기반 데이터 분석</b>ChatGPT의 Code Interpreter가 유료 사용자에게 열리며 파일을 올려 표를 계산·시각화하는 흐름이 퍼졌습니다. <em>그런데</em> 회사가 고객에게 AI를 직접 내놓는 경우의 책임은 따로 물어야 했습니다.</li>
+      <li><b>2024-02 · Moffatt v. Air Canada</b>캐나다 BC 민사분쟁심판소가 챗봇이 잘못 안내한 내용도 회사 책임이라고 판단했습니다. <em>그런데</em> 사람들은 더 길고 넓은 조사도 맡기고 싶어 했습니다.</li>
+      <li><b>2024-12 · 2025-02 · 딥리서치</b>Google(Gemini Deep Research)과 OpenAI(deep research)가 여러 웹 자료를 찾아 출처가 달린 보고서를 쓰는 기능을 내놓았습니다. 출처가 달려도 확인은 사람 몫입니다. 개발·자동화 쪽 사례는 <a href="#l9">다음 레슨</a>에서 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 사례 16개</div>
+    <p>도구 이름은 범주로 적었습니다(레슨 1의 6범주). "예상 결과"는 모두 <b>가상 예시</b>이고 실제 출력은 모델·설정에 따라 다릅니다.</p>
+    <div class="tbl"><table>
+      <tr><th>위험도</th><th>확인 방법</th></tr>
+      <tr><td class="id">낮음</td><td>읽어 보고 마음에 드는 것만 고름 (아이디어, 발표 초안)</td></tr>
+      <tr><td class="id">중간</td><td>원문과 대조, 숫자·이름·날짜 검산 (요약, 번역, 표 분석)</td></tr>
+      <tr><td class="id">높음</td><td>전문가·책임자 승인, 원문 근거 필수 (계약, 고객 안내, 외부 발송)</td></tr>
+    </table></div>
+
+    <details class="proc"><summary><span class="pid">C01</span><span class="pn">이메일 다듬기·답장 초안</span></summary><div class="pbody">
+      <p><b>상황</b> 거래처에 납기 지연을 알리는 메일을 정중하게 써야 합니다.</p>
+      <p><b>도구</b> 대화형 비서</p>
+      <pre class="code">아래 사실만 써서 거래처 담당자에게 보낼 사과 메일을 써 줘.
+- 납기: 6/10 → 6/14, 원인: 부품 입고 지연
+- 보상: 다음 주문 배송비 면제
+조건: 5문장 이내, 변명 금지, 새 날짜를 첫 문장에.</pre>
+      <p><b>예상 결과(가상)</b> 첫 문장에 새 납기, 원인 한 줄, 보상 한 줄, 사과로 끝나는 5문장 메일.</p>
+      <p><b>확인할 점</b> 날짜·보상 내용이 내가 준 것과 같은지, 약속하지 않은 보상(예: 할인)이 끼어들지 않았는지. 보내기 전 수신자·첨부를 사람이 확인합니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C02</span><span class="pn">회의록 요약</span></summary><div class="pbody">
+      <p><b>상황</b> 녹취 받아쓰기 결과가 길어 참석하지 못한 팀원에게 공유할 요약이 필요합니다.</p>
+      <p><b>도구</b> 대화형 비서(파일 첨부), 회의 앱의 요약 기능</p>
+      <pre class="code">아래 회의록에서 ① 결정 사항 ② 할 일(담당·기한) ③ 미정 사항을
+표로 뽑아 줘. 회의록에 없는 내용은 쓰지 말고, 기한이 불명확하면
+"불명확"이라고 적어.</pre>
+      <p><b>예상 결과(가상)</b> 세 칸 표, 할 일마다 담당자와 기한 또는 "불명확".</p>
+      <p><b>확인할 점</b> 발언자 이름이 바뀌지 않았는지, 반대 의견이 결정으로 둔갑하지 않았는지. 받아쓰기 단계의 오타(고유명사)는 요약에도 그대로 옮겨집니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C03</span><span class="pn">번역과 현지화</span></summary><div class="pbody">
+      <p><b>상황</b> 한국어 제품 안내문을 영어로 옮겨야 합니다.</p>
+      <p><b>도구</b> 대화형 비서, 번역 전용 서비스</p>
+      <pre class="code">아래 안내문을 미국 고객용 영어로 번역해 줘.
+용어집: 적립금=reward points, 회원 등급=membership tier
+숫자·날짜·제품 코드는 바꾸지 말 것. 번역 후 원문과 뜻이
+달라질 수 있는 곳을 따로 3개 이내로 표시해 줘.</pre>
+      <p><b>예상 결과(가상)</b> 영어 번역문 + "주의할 곳" 목록(예: 관용 표현, 존댓말 뉘앙스).</p>
+      <p><b>확인할 점</b> 용어집이 지켜졌는지, 숫자·단위가 그대로인지. 외부에 나가는 글은 그 언어를 아는 사람이 한 번 읽습니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C04</span><span class="pn">문서 Q&amp;A (사내 규정·매뉴얼)</span></summary><div class="pbody">
+      <p><b>상황</b> 80쪽짜리 출장 규정에서 "해외 출장 숙박비 한도"를 찾고 싶습니다.</p>
+      <p><b>도구</b> 파일 첨부가 되는 대화형 비서, 사내 RAG 검색(원리는 <a href="rag.html#l1">RAG 레슨 1</a>)</p>
+      <pre class="code">첨부한 출장 규정만 근거로 답해 줘. 답마다 쪽 번호와 원문 문장을
+따옴표로 인용하고, 규정에 없으면 "규정에 없음"이라고 해.
+질문: 해외 출장 숙박비 한도는?</pre>
+      <p><b>예상 결과(가상)</b> 한도 금액 + "p.23, '…'" 인용 1~2개.</p>
+      <p><b>확인할 점</b> 인용 쪽을 실제로 열어 문장이 있는지 봅니다. 개정 전 옛 규정 파일을 붙이지 않았는지도 확인합니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C05</span><span class="pn">딥리서치(여러 자료 조사 보고서)</span></summary><div class="pbody">
+      <p><b>상황</b> "중소기업의 AI 도입 걸림돌"을 다룬 공개 자료를 모아 2쪽 보고서가 필요합니다.</p>
+      <p><b>도구</b> 검색/리서치 도구(딥리서치 기능)</p>
+      <pre class="code">2024년 이후 공개된 정부·연구기관·학술 자료만 써서 조사해 줘.
+결론마다 출처(기관, 연도, 링크)를 달고, 출처끼리 의견이 다르면
+양쪽을 다 적어. 추정은 "추정"이라고 표시.</pre>
+      <p><b>예상 결과(가상)</b> 목차가 있는 보고서, 문단마다 링크 여러 개.</p>
+      <p><b>확인할 점</b> 핵심 주장 3개를 골라 링크를 직접 열어 숫자가 원문과 같은지 봅니다. 링크가 있어도 내용이 다르거나 오래된 경우가 있습니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C06</span><span class="pn">학습 튜터·퀴즈 만들기</span></summary><div class="pbody">
+      <p><b>상황</b> 내일 시험 볼 단원(교과서 사진 5장)을 문제로 복습하고 싶습니다.</p>
+      <p><b>도구</b> 이미지 입력이 되는 대화형 비서</p>
+      <pre class="code">사진 속 내용만으로 객관식 5문제를 한 번에 하나씩 내 줘.
+내가 답하면 맞았는지와 이유를 교과서 문장으로 설명하고 다음 문제로.
+답을 먼저 알려 주지 마.</pre>
+      <p><b>예상 결과(가상)</b> 한 문제씩 묻고, 틀리면 교과서 근거 문장으로 설명.</p>
+      <p><b>확인할 점</b> 문제의 정답 표시가 틀릴 수 있습니다. 헷갈리면 교과서 해당 쪽을 직접 확인합니다. 답을 받아 적는 대신 먼저 풀어 보는 순서를 지켜야 학습 효과가 남습니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C07</span><span class="pn">표 분석(엑셀·CSV)</span></summary><div class="pbody">
+      <p><b>상황</b> 월별 매출 CSV(12개월×5개 지점)에서 추세와 이상한 달을 찾고 싶습니다.</p>
+      <p><b>도구</b> 코드 실행이 되는 대화형 비서(데이터 분석 기능)</p>
+      <pre class="code">첨부 CSV를 파이썬으로 분석해 줘. 지점별 월 매출 추세 그래프,
+전월 대비 30% 넘게 변한 달 목록을 보여 주고, 사용한 코드도 보여 줘.
+결측치가 있으면 어떻게 처리했는지 먼저 말해.</pre>
+      <p><b>예상 결과(가상)</b> 선 그래프 1개, 급변한 달 표, 분석 코드.</p>
+      <p><b>확인할 점</b> 합계 한두 개를 엑셀로 직접 계산해 맞춰 봅니다. 결측치를 0으로 바꿨는지, 행을 지웠는지에 따라 결론이 달라집니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C08</span><span class="pn">보고서 구조화</span></summary><div class="pbody">
+      <p><b>상황</b> 메모·카톡 캡처·숫자가 뒤섞인 자료로 주간 보고서를 써야 합니다.</p>
+      <p><b>도구</b> 대화형 비서</p>
+      <pre class="code">아래 메모를 "요약 3줄 / 이번 주 한 일 / 문제와 대응 / 다음 주 계획"
+틀로 정리해 줘. 메모에 없는 성과는 만들지 말고, 숫자는 원문 그대로.</pre>
+      <p><b>예상 결과(가상)</b> 네 칸 틀에 맞춘 보고서 초안.</p>
+      <p><b>확인할 점</b> "고객 만족도 향상" 같은 근거 없는 성과 문장이 끼었는지, 숫자 단위(건·%)가 바뀌지 않았는지.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C09</span><span class="pn">자기소개서 피드백</span></summary><div class="pbody">
+      <p><b>상황</b> 지원 직무 공고와 내 자기소개서 초안이 있습니다.</p>
+      <p><b>도구</b> 대화형 비서</p>
+      <pre class="code">아래 공고와 자기소개서를 비교해서, 공고 요구 역량 중 글에서
+근거가 약한 것 3개와 이유를 알려 줘. 문장을 대신 써 주지 말고
+내가 보완할 질문을 던져 줘.</pre>
+      <p><b>예상 결과(가상)</b> 약한 역량 3개 + "그 프로젝트에서 숫자로 말할 성과가 있나요?" 같은 질문.</p>
+      <p><b>확인할 점</b> 경험을 부풀린 문장을 그대로 쓰지 않습니다. 제출처가 AI 사용 규정을 두는지 확인하고, 개인 연락처 등은 지우고 붙입니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C10</span><span class="pn">발표 초안</span></summary><div class="pbody">
+      <p><b>상황</b> 10분 팀 발표의 슬라이드 구성과 말할 내용이 필요합니다.</p>
+      <p><b>도구</b> 대화형 비서, 슬라이드 생성 도구</p>
+      <pre class="code">청중: 비개발 부서 20명. 주제: 우리 팀의 자동화 도입 결과.
+슬라이드 7장 구성(제목 + 핵심 문장 1개 + 말할 내용 3줄)을 만들어 줘.
+마지막 장은 청중이 할 일 하나로 끝내.</pre>
+      <p><b>예상 결과(가상)</b> 7장 개요, 장마다 핵심 문장과 발표 메모.</p>
+      <p><b>확인할 점</b> 수치·사례는 우리 팀 실제 자료로 바꿉니다. 시간을 재며 소리 내어 한 번 읽어 보면 너무 긴 장이 드러납니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C11</span><span class="pn">아이디어 내기</span></summary><div class="pbody">
+      <p><b>상황</b> 동네 도서관의 청소년 참여 행사 아이디어가 필요합니다.</p>
+      <p><b>도구</b> 대화형 비서</p>
+      <pre class="code">예산이 적고 자원봉사자 3명이 운영할 수 있는 청소년 행사 아이디어를
+15개 내 줘. 그중 준비 시간이 가장 적은 3개를 골라 준비물과 함께 표로.</pre>
+      <p><b>예상 결과(가상)</b> 아이디어 15개 목록 + 상위 3개 표.</p>
+      <p><b>확인할 점</b> 위험도가 낮은 일이라 마음에 드는 것만 고르면 됩니다. 다만 "다른 도서관 사례"라며 나온 이름·통계는 사실 확인 전까지 쓰지 않습니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C12</span><span class="pn">여행·일정 계획</span></summary><div class="pbody">
+      <p><b>상황</b> 2박 3일 부산 가족 여행(아이 2명, 차 없음) 일정이 필요합니다.</p>
+      <p><b>도구</b> 웹 검색이 되는 대화형 비서, 지도 앱</p>
+      <pre class="code">대중교통만 써서 하루 이동 1시간 이내로 2박 3일 일정을 짜 줘.
+장소마다 운영 시간과 휴무일을 출처 링크와 함께 적고,
+비 오는 날 대안도 하루에 하나씩.</pre>
+      <p><b>예상 결과(가상)</b> 날짜별 표(장소·이동 수단·예상 시간·링크) + 우천 대안.</p>
+      <p><b>확인할 점</b> 운영 시간·휴무일·요금은 자주 바뀌므로 공식 사이트에서 직접 확인합니다. 지도 앱으로 실제 이동 시간을 봅니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C13</span><span class="pn">계약서 읽기 보조 (법률 자문 아님)</span></summary><div class="pbody">
+      <p><b>상황</b> 원룸 임대차 계약서 초안을 서명 전에 이해하고 싶습니다.</p>
+      <p><b>도구</b> 파일 첨부가 되는 대화형 비서</p>
+      <pre class="code">이 계약서의 조항을 쉬운 말로 풀어 주고, 임차인에게 불리할 수
+있는 조항과 "전문가에게 물어볼 질문"을 조항 번호와 함께 정리해 줘.
+판단이 필요한 부분은 단정하지 마.</pre>
+      <p><b>예상 결과(가상)</b> 조항별 쉬운 설명, 주의 조항 목록, 질문 목록.</p>
+      <p><b>확인할 점</b> AI 설명은 법률 자문이 아닙니다. 보증금·해지·원상복구처럼 돈이 걸린 조항은 원문을 직접 읽고 공인중개사·법률 상담 등 전문가에게 확인합니다. 법령은 나라·시점마다 다릅니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C14</span><span class="pn">FAQ 봇</span></summary><div class="pbody">
+      <p><b>상황</b> 작은 온라인 가게가 배송·교환 문의에 자동 답변을 붙이고 싶습니다.</p>
+      <p><b>도구</b> 문서 Q&amp;A형 챗봇 빌더, 사내 RAG</p>
+      <pre class="code">[시스템 지시] 너는 OO상점 안내 봇이다. 아래 FAQ 문서에 있는 내용만
+답하고, 없으면 "담당자 연결"을 안내해. 환불 금액·예외 승인은 약속하지 마.</pre>
+      <p><b>예상 결과(가상)</b> 자주 묻는 질문은 FAQ 문장대로 답하고, 그 밖의 질문은 담당자 연결.</p>
+      <p><b>확인할 점</b> 실제 고객 질문 30개로 미리 시험해 틀린 답 비율을 봅니다. 봇의 안내도 회사 책임이 될 수 있으므로(실제 사례 참고) 정책이 바뀌면 FAQ부터 고칩니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C15</span><span class="pn">설문 감성 분류</span></summary><div class="pbody">
+      <p><b>상황</b> 고객 설문 주관식 답 500개를 긍정·부정·중립으로 나누고 불만 주제를 뽑고 싶습니다.</p>
+      <p><b>도구</b> 대화형 비서, 또는 API로 일괄 처리</p>
+      <pre class="code">각 답을 긍정/부정/중립 중 하나로 분류하고, 부정이면 주제(배송·가격·
+품질·응대·기타)를 하나 붙여 CSV로 줘. 애매하면 "확인필요"로 표시.</pre>
+      <p><b>예상 결과(가상)</b> 답마다 감성·주제 열이 붙은 CSV.</p>
+      <p><b>확인할 점</b> 무작위 30개를 사람이 직접 분류해 일치율을 봅니다. 단순 키워드 방식이 왜 틀리는지는 모바일 실습 노트 예시 1에서 돌려 봅니다.</p>
+    </div></details>
+
+    <details class="proc"><summary><span class="pid">C16</span><span class="pn">PDF 표 추출</span></summary><div class="pbody">
+      <p><b>상황</b> 보고서 PDF 속 분기별 표를 엑셀로 옮기고 싶습니다.</p>
+      <p><b>도구</b> 파일·이미지 입력이 되는 대화형 비서, PDF 변환 도구</p>
+      <pre class="code">첨부 PDF 7쪽의 표를 CSV로 옮겨 줘. 칸이 합쳐진 곳은 어떻게
+나눴는지 적고, 읽기 어려운 숫자는 빈칸 대신 "?"로 표시해.
+마지막에 각 열의 합계를 계산해서 표의 합계 행과 비교해 줘.</pre>
+      <p><b>예상 결과(가상)</b> CSV + 합계 비교 결과("1분기 합계 일치, 2분기 30 차이").</p>
+      <p><b>확인할 점</b> 합계 행 대조가 가장 빠른 검사입니다. 스캔 PDF는 글자 인식 오류(7 40 같은 끊김, 0과 O 혼동)가 잦습니다. 모바일 실습 노트 예시 2 참고.</p>
+    </div></details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>챗봇의 말도 회사의 말이다</b>캐나다 브리티시컬럼비아주 민사분쟁심판소(CRT)의 Moffatt v. Air Canada 사건에서, 항공사 웹사이트 챗봇은 조문 할인 운임을 여행 뒤에 소급 신청할 수 있다고 안내했지만 실제 규정은 달랐습니다. 2024-02-14 심판소는 "챗봇은 별개의 주체"라는 항공사 주장을 받아들이지 않고, 차액 650.88캐나다달러와 이자·비용을 물어 주라고 결정했습니다. 교훈: FAQ 봇(C14)은 근거 문서와 답을 맞춰 보는 검사가 필요하고, 법률·계약 문장(C13)은 AI 요약만 믿지 말고 원문을 확인합니다. 지어낸 판례 사건은 <a href="#l1">레슨 1</a>에서 다뤘습니다.<small class="src">출처: Civil Resolution Tribunal(BC), Moffatt v. Air Canada, 2024 BCCRT 149 (2024-02-14)</small></div>
+    <div class="case"><b>출처가 달린 보고서도 사람이 열어 봐야 한다</b>2025년 10월 Deloitte는 호주 고용노동부(DEWR)에 낸 약 44만 호주달러 규모 보고서에서 존재하지 않는 인용과 각주가 발견되어 수정본을 내고 계약의 마지막 대금을 돌려주기로 했습니다. 수정본은 생성형 AI를 썼다고 밝혔습니다. 자세한 경위는 <a href="aisec.html#l10">aisec 레슨 10</a>에 있습니다. 교훈: 조사 보고서(C05)와 보고서 구조화(C08)는 인용마다 원문을 여는 사람이 있어야 합니다.<small class="src">출처: The Register, "Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report", 2025-10-06</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">휴대폰 챗봇으로 사례 카드 하나 돌려 보기 (C02)</p>
+      <p class="pm">준비물: 휴대폰의 대화형 AI 앱 · 약 15분</p>
+      <ol class="steps">
+        <li>최근 단체 대화방이나 메모에서 회의·약속 관련 글 20줄 정도를 고릅니다. 이름·전화번호는 "A, B"로 바꿉니다.</li>
+        <li>C02의 프롬프트를 그대로 붙여 넣고 자료를 이어 붙입니다.<span class="out">관찰할 점: 표가 세 칸으로 나오는지, "불명확"이 나오는지</span></li>
+        <li>할 일마다 원문에서 담당자와 기한을 찾아 ○/× 표시합니다.</li>
+        <li>프롬프트에서 "회의록에 없는 내용은 쓰지 말고"를 지우고 다시 돌려 비교합니다.<span class="out">관찰할 점: 원문에 없는 기한·담당이 생기는지</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 출력 형식을 "표" 대신 "3줄 요약"으로 바꾸면 확인하기가 쉬워지는지 어려워지는지 비교해 보세요.</p>
+      <details><summary>결과 확인</summary><p>결과는 앱·모델마다 다릅니다. 보통 형식을 표로 정하면 빠진 칸이 눈에 띄어 확인이 쉬워지고, "없는 내용은 쓰지 말라"는 조건을 빼면 그럴듯한 기한이 채워질 때가 있습니다. ×가 하나라도 나오면 그 사례는 "중간 위험도: 원문 대조 필수"로 분류하세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
+    <p class="pt">AI 없이 하면 어디서 틀리나: 키워드 분류와 표 추출</p>
+    <p class="pm">대량 설문·PDF 처리는 PC와 파일이 필요합니다 · 아래 코드는 표준 라이브러리만 써서 PC에서 <code>python 파일.py</code>로 실행합니다. AI 결과는 돌리지 않은 시뮬레이션입니다.</p>
+    <p><b>예시 1</b> C15 설문 감성 분류를 단어 목록으로만 해 보기</p>
+    <pre class="code">POS = ["좋", "만족", "친절", "빠르"]
+NEG = ["별로", "느리", "불친절", "아쉽"]
+
+def keyword_label(text):
+    p = sum(w in text for w in POS)
+    n = sum(w in text for w in NEG)
+    if p > n:
+        return "긍정"
+    if n > p:
+        return "부정"
+    return "중립"
+
+answers = [
+    "배송이 빠르고 포장도 좋아요",
+    "상담원이 불친절했어요",
+    "좋긴 한데 가격이 아쉽네요",
+    "빠르지 않아서 실망했습니다",
+    "그냥 그래요",
+]
+for a in answers:
+    print(keyword_label(a), "|", a)</pre>
+    <ol class="walk">
+      <li><code>w in text</code> 단어가 글 안에 "포함"되는지만 봅니다. 앞뒤 문맥은 보지 않습니다.</li>
+      <li><code>p > n</code> 긍정 단어 수와 부정 단어 수를 비교합니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> "상담원이 불친절했어요"와 "빠르지 않아서 실망했습니다"는 각각 무엇으로 분류될까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">긍정 | 배송이 빠르고 포장도 좋아요
+중립 | 상담원이 불친절했어요
+중립 | 좋긴 한데 가격이 아쉽네요
+긍정 | 빠르지 않아서 실망했습니다
+중립 | 그냥 그래요</pre></div><p>해설: "불친절" 안에 "친절"이 들어 있어 긍정 1, 부정 1로 비겨 중립이 됩니다. "빠르지 않아서"는 부정문인데 "빠르"만 보고 긍정이 됩니다. 단어 목록은 포함 관계와 부정 표현에 약합니다.</p></details>
+    <div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">LLM 분류(가상): 긍정 / 부정 / 중립(혼합) / 부정 / 중립
+사람 30개 표본과 일치율: 대략 80~95% 범위로 예상(모델·문장에 따라 다름)</pre></div>
+    <p>위 LLM 줄은 실행하지 않은 가상 값입니다. 문맥을 읽는 모델은 대개 둘째·넷째 줄을 부정으로 고치지만, 비꼬는 말이나 업계 은어에서는 여전히 틀릴 수 있어 표본 검사가 필요합니다.</p>
+    <hr>
+    <p><b>예시 2</b> C16 PDF에서 복사한 표 텍스트를 칸으로 나누고 합계 검사하기</p>
+    <pre class="code">import re
+
+# PDF에서 복사한 표 텍스트(가상). 칸 사이 공백이 들쭉날쭉
+raw = """지점   1분기   2분기
+서울   1,200   1,350
+부산     980   1,020
+대구   7 40      810
+합계   2,920   3,180"""
+
+rows = []
+for line in raw.splitlines()[1:]:
+    cells = re.split(r"\s{2,}", line.strip())
+    rows.append(cells)
+    print(cells)
+
+body = [r for r in rows if r[0] != "합계"]
+try:
+    q1 = sum(int(r[1].replace(",", "")) for r in body)
+    print("1분기 합 =", q1)
+except ValueError as e:
+    print("숫자 아님:", e)</pre>
+    <ol class="walk">
+      <li><code>re.split(r"\s{2,}", ...)</code> 공백이 두 칸 이상인 곳을 칸 경계로 봅니다.</li>
+      <li><code>r[1].replace(",", "")</code> 천 단위 쉼표를 지우고 정수로 바꿉니다.</li>
+      <li><code>except ValueError</code> 숫자로 못 바꾸는 칸이 있으면 멈추고 알려 줍니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> "대구   7 40" 줄은 몇 칸으로 나뉘고, 1분기 합은 계산될까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">['서울', '1,200', '1,350']
+['부산', '980', '1,020']
+['대구', '7 40', '810']
+['합계', '2,920', '3,180']
+숫자 아님: invalid literal for int() with base 10: '7 40'</pre></div><p>해설: "7 40" 사이 공백이 한 칸이라 한 칸으로 남고, 정수 변환에서 멈춥니다. 원래 값이 740이라면 1,200 + 980 + 740 = 2,920으로 합계 행과 맞습니다. AI에게 맡겨도 이런 끊김을 "740"으로 고칠지 "7, 40"으로 나눌지는 장담할 수 없으니, 프롬프트에 "합계 행과 비교"를 넣고 결과를 이렇게 검산합니다.</p></details>
+  </div></div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo">
+      <p><b>줄이고 · 바꾸고 · 찾고 · 만들고, 판단은 내가</b> 일의 네 모양과 사람의 몫.</p>
+      <p><b>숫자 · 이름 · 날짜 · 출처</b> AI 결과에서 이 넷은 꼭 원문과 대조합니다.</p>
+      <p><b>간 안 본 요리는 내지 않는다</b> 확인 방법을 정하지 못한 일은 아직 맡길 준비가 안 된 일입니다.</p>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">빠진 칸 찾기: 동료의 사례 카드</p>
+      <p>동료가 만든 카드입니다. "상황: 고객 문의 메일 50통 답장 / 도구: 대화형 비서 / 프롬프트: 친절하게 답장 써 줘 / 예상 결과: 답장 50통". 네 칸 중 약한 곳 두 군데를 찾고, 위험도와 확인 방법을 정해 카드를 고쳐 보세요.</p>
+      <details><summary>힌트 1</summary><p>모델은 회사의 환불·교환 정책을 어떻게 알까요?</p></details>
+      <details><summary>힌트 2</summary><p>메일이 고객에게 나가면 되돌릴 수 있나요? Air Canada 사례를 떠올리세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>약한 곳: ① 자료가 없습니다. 정책 문서(FAQ)를 붙이고 "문서에 있는 내용만"이라고 해야 합니다. ② 확인 방법이 없습니다. 외부 발송이라 위험도 <b>높음</b>입니다. 고친 카드: 프롬프트에 정책 문서 + "환불 금액·예외는 약속하지 말고 담당자 확인으로" + 형식(인사·답·다음 단계 3문단). 확인: 처음 10통은 사람이 모두 읽고 승인, 그 뒤에도 환불·불만 메일은 사람이 보냅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>이 레슨의 사례 카드 네 칸에 들어가는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>자료, 할 일, 출력 형식, 확인 방법</button>
+        <button class="opt" type="button" data-why="모델 이름은 카드의 도구 칸에 범주로 적을 뿐, 네 칸 구조가 아닙니다. 가격은 이 책에서 다루지 않습니다.">모델 이름, 가격, 속도, 화면 크기</button>
+        <button class="opt" type="button" data-why="역할 부여는 프롬프트 기법 중 하나일 뿐 카드의 네 칸이 아닙니다.">역할, 감정, 말투, 이모지</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 레시피 카드처럼 마지막 칸은 늘 "간 보기"입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>모바일 실습 노트에서 "상담원이 불친절했어요"가 중립으로 분류된 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="NEG 목록에 「불친절」이 있어서 부정 단어는 1개 셌습니다.">부정 단어 목록에 "불친절"이 없어서</button>
+        <button class="opt" type="button" data-ok>"불친절" 안에 긍정 단어 "친절"이 포함되어 긍정 1, 부정 1로 비겼기 때문</button>
+        <button class="opt" type="button" data-why="코드는 문장 길이를 보지 않고 단어 포함 여부만 셉니다.">문장이 짧아서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 단어가 "포함"되는지만 보면 이런 겹침에 속습니다. 문맥을 읽는 분류도 표본 검사로 확인합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>임대차 계약서를 AI로 읽은 뒤 서명 전에 해야 할 가장 알맞은 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="AI 설명은 법률 자문이 아니며 돈이 걸린 조항은 위험도가 높습니다.">AI가 "문제없음"이라고 했으니 바로 서명한다</button>
+        <button class="opt" type="button" data-why="모델을 바꿔도 법률 자문이 되지 않습니다. 원문 확인과 전문가 확인이 필요합니다.">다른 AI에게 한 번 더 물어보고 같으면 서명한다</button>
+        <button class="opt" type="button" data-ok>보증금·해지 같은 돈이 걸린 조항의 원문을 직접 읽고 전문가에게 질문 목록으로 확인한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 위험도가 높은 일은 원문 대조와 전문가 승인까지가 한 세트입니다. AI는 질문 목록을 만드는 데까지 돕습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>일·학습·글·데이터 사례를 봤으니, 다음 레슨에서는 코드 설명·디버깅·자동화·멀티모달·MCP로 사내 자료 연결까지 개발과 자동화 쪽 사례 16개(C17~C32)를 같은 틀로 이어 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

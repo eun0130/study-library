@@ -1,0 +1,180 @@
+
+<section id="setup" class="lesson">
+  <div class="lhead"><span class="lv lv4">부록 2</span></div>
+  <h2>두 가지 구성 실행 안내: git + Sphinx-Needs, Jira + Xray</h2>
+  <p class="hook">레슨 3의 1순위와 2순위를 실제로 차리는 순서입니다. 둘 중 하나만 골라도 되고, 조직마다 다르게 써도 됩니다. 그 경우에도 KPI는 한 가지 방식으로 계산되게 맞춥니다.</p>
+
+  <div class="blk"><div class="lab">한눈에 비교</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>구성 A: git + Sphinx-Needs</th><th>구성 B: Jira + Xray</th></tr>
+      <tr><td class="id">요구를 쓰는 곳</td><td>저장소 안의 텍스트 파일(.rst)</td><td>Jira 이슈("요구사항" 유형)</td></tr>
+      <tr><td class="id">시험과 잇는 법</td><td>시험 명세에 <code>:verifies: REQ-101</code> 한 줄</td><td>Test 이슈와 요구를 "Tests" 링크로 연결</td></tr>
+      <tr><td class="id">결과 넣는 법</td><td>JUnit XML 파일을 문서 빌드가 읽음</td><td>JUnit XML을 REST로 올림</td></tr>
+      <tr><td class="id">커버리지</td><td><code>needs.json</code>을 직접 계산(아래 코드)</td><td>Xray가 상태 5종으로 계산</td></tr>
+      <tr><td class="id">suspect·baseline</td><td>hash 비교와 git tag로 직접 만듦</td><td>Xray 문서에서 찾지 못함. 직접 만듦</td></tr>
+      <tr><td class="id">필요한 승인</td><td>없음(오픈소스, 사내 설치)</td><td>마켓플레이스 앱 설치와 구매</td></tr>
+      <tr><td class="id">수명</td><td>날짜 제한 없음</td><td>2029-03-28 읽기 전용</td></tr>
+      <tr><td class="id">배워야 할 것</td><td>git, PR, 간단한 문법</td><td>Xray 화면과 이슈 유형</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">구성 A: git + Sphinx-Needs (실행 확인함)</div>
+    <p>아래 예제는 2026-11-24에 Python 3.14.3, Sphinx 9.2.0, sphinx-needs 9.3.0, sphinx-test-reports 4.0.0으로 실제 빌드해 경고 없이 끝난 것입니다. 2026-12-13에 그사이 나온 sphinx-needs 9.4.0, sphinx-test-reports 4.1.0으로 다시 돌려도 경고 없이 같은 결과가 나왔습니다. 사내에서는 판 번호를 <code>requirements.txt</code>에 고정해 두세요. 판이 바뀌면 설정 이름이나 <code>needs.json</code> 모양이 달라질 수 있습니다. 요구 3개, 시험 명세 2개, 시험 결과 파일 1개로 된 가장 작은 모양입니다.</p>
+    <ol class="steps">
+      <li>설치합니다. 사내에서는 내부 패키지 저장소를 씁니다.
+        <pre class="code">python -m venv .venv
+.venv/Scripts/python -m pip install sphinx sphinx-needs sphinx-test-reports</pre></li>
+      <li><code>conf.py</code>를 만듭니다. 요구(REQ), 설계(ARC), 시험(IT) 세 종류와 링크 종류 두 개를 정합니다.
+        <pre class="code">project = "FW Traceability"
+extensions = ["sphinx_needs", "sphinx_test_reports"]
+needs_id_regex = "^[A-Z0-9_-]{5,}$"
+needs_types = [
+    dict(directive="req", title="Requirement", prefix="REQ-", color="#BFD8D2", style="node"),
+    dict(directive="arch", title="Architecture", prefix="ARC-", color="#FEDCD2", style="node"),
+    dict(directive="test", title="Test Spec", prefix="IT-", color="#DF744A", style="node"),
+]
+needs_links = {
+    "verifies": {"incoming": "is verified by", "outgoing": "verifies"},
+    "implements": {"incoming": "is implemented by", "outgoing": "implements"},
+}
+exclude_patterns = [".venv", "_build"]</pre></li>
+      <li><code>index.rst</code>에 요구와 시험 명세를 씁니다. REQ-103에는 일부러 시험을 달지 않았습니다.
+        <pre class="code">FW Traceability
+===============
+
+.. req:: NAND read retry
+   :id: REQ-101
+
+   On ECC failure the driver shall retry the read with shifted voltage.
+
+.. req:: Bootloader watchdog
+   :id: REQ-102
+
+   The bootloader shall kick the watchdog every 100 ms.
+
+.. req:: Power-loss journal
+   :id: REQ-103
+
+   The FTL shall journal metadata to survive power loss.
+
+.. test:: Read retry on bad page
+   :id: IT-201
+   :verifies: REQ-101
+
+.. test:: Watchdog kick period
+   :id: IT-202
+   :verifies: REQ-102
+
+.. needtable::
+   :types: req
+   :columns: id, title, verifies_back
+   :style: table
+
+.. test-file:: Integration results
+   :id: TF-RESULTS
+   :file: junit.xml
+   :links: IT-201
+   :auto_suites:
+   :auto_cases:</pre></li>
+      <li>CI가 만든 시험 결과를 <code>junit.xml</code>로 둡니다(가상 예시: 하나 통과, 하나 실패).
+        <pre class="code">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;testsuites&gt;&lt;testsuite name="fw" tests="2" failures="1"&gt;
+&lt;testcase classname="fw.nand" name="test_read_retry" time="0.1"/&gt;
+&lt;testcase classname="fw.boot" name="test_wdt_period" time="0.2"&gt;&lt;failure message="period 150ms"&gt;AssertionError&lt;/failure&gt;&lt;/testcase&gt;
+&lt;/testsuite&gt;&lt;/testsuites&gt;</pre></li>
+      <li>사람이 읽는 문서와 기계가 읽는 <code>needs.json</code>을 만듭니다.
+        <pre class="code">.venv/Scripts/python -m sphinx -E -b html . _build/html
+.venv/Scripts/python -m sphinx -E -b needs . _build/needs</pre></li>
+      <li><code>coverage.py</code>로 커버리지와 요구별 hash를 계산합니다.
+        <pre class="code">import json, hashlib
+d = json.load(open("_build/needs/needs.json", encoding="utf-8"))
+needs = d["versions"][d["current_version"]]["needs"]
+reqs = {k: v for k, v in needs.items() if v["type"] == "req"}
+unc = [k for k, v in reqs.items() if not v["verifies_back"]]
+n, c = len(reqs), len(reqs) - len(unc)
+print(f"requirements: {n}\nverified: {c}\ncoverage: {100*c/n:.0f}%\nuncovered: {unc}")
+print({k: hashlib.sha256((v["title"] + v["content"]).encode()).hexdigest()[:8] for k, v in reqs.items()})</pre>
+        <span class="out">실행 결과</span>
+        <pre class="code">requirements: 3
+verified: 2
+coverage: 67%
+uncovered: ['REQ-103']
+{'REQ-101': 'a0e32b92', 'REQ-102': '668250cd', 'REQ-103': '664d85be'}</pre></li>
+    </ol>
+    <p><b>이 결과를 레슨과 잇기</b></p>
+    <ul class="plain">
+      <li><b>링크 존재율(T1)</b>: <code>verifies_back</code>이 비어 있지 않은 요구의 비율입니다. 위 예제는 67%입니다.</li>
+      <li><b>suspect</b>: 마지막 줄의 <code>{번호: hash}</code>를 파일로 저장해 두고, 다음 빌드의 값과 비교합니다. 값이 달라진 요구에 걸린 시험이 suspect입니다(레슨 4).</li>
+      <li><b>baseline</b>: 출시 시점에 git tag를 붙이고 그때의 <code>{번호: hash}</code> 파일을 함께 commit합니다.</li>
+      <li><b>시험 결과</b>: 결과 파일은 IT-201에 연결되고, 자동으로 만들어진 시험 건에 <code>passed</code>, <code>failed</code> 상태가 들어갑니다.</li>
+      <li><b>Jira와의 연결</b>: PR 제목과 commit 끝줄에 Jira 번호를 넣는 레슨 3의 규칙을 그대로 씁니다.</li>
+    </ul>
+    <div class="note"><b>처음에 걸리는 곳 네 가지(직접 겪은 것)</b> ① 번호의 기본 규칙은 <code>^[A-Z0-9_]{5,}</code>라서 <code>REQ-101</code>처럼 붙임표가 들어간 번호는 거부됩니다. <code>needs_id_regex</code>를 위처럼 바꿉니다. ② <code>exclude_patterns</code>에 <code>.venv</code>를 넣지 않으면 경고가 수십 개 납니다. ③ <code>needs_extra_links</code>는 낡은 이름이라는 경고가 나옵니다. <code>needs_links</code>를 씁니다. ④ <code>:auto_cases:</code>는 <code>:auto_suites:</code>와 함께 써야 합니다.</div>
+    <div class="note"><b>확인하지 않은 것</b> 시험 건 하나하나를 서로 다른 요구에 잇는 방법, 설계(ARC)와 <code>implements</code> 링크 사용, HTML 표가 화면에 어떻게 보이는지는 해 보지 않았습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">구성 B: Jira + Xray (문서 기준, 실행 확인 못 함)</div>
+    <p>Xray Data Center판 문서(docs.getxray.app)를 읽고 정리했습니다. 설치해서 돌려 보지는 못했습니다. 앱 설치가 승인되면 시험 서버에서 먼저 확인하세요.</p>
+    <ol class="steps">
+      <li><b>요구 이슈 유형 만들기</b>: Jira에 "요구사항" 이슈 유형을 만들고 과제에 추가합니다(Jira 기본 기능).</li>
+      <li><b>Xray에 요구 유형 알려 주기</b>: Xray 설정의 Requirement Coverage에서 이슈 유형을 Requirements Issue Types 목록으로 옮깁니다. 전체 설정(Global Issue Type mapping)이 기본이고 과제별로 덮어쓸 수 있습니다. Xray가 더하는 여섯 유형(Test, Pre-Condition, Test Set, Test Plan, Test Execution, Sub-Test Execution)은 요구로 지정할 수 없습니다.</li>
+      <li><b>시험과 요구 잇기</b>: Test 이슈를 요구에 "Tests" 링크로 겁니다. 요구 쪽에는 "is tested by", Test 쪽에는 "tests"로 보입니다.</li>
+      <li><b>CI 결과 올리기</b>: JUnit XML을 REST로 보냅니다. 문서의 예시는 아이디·비밀번호 방식입니다. 토큰 방식은 Xray 문서에서 확인하지 못했습니다. 다만 Jira Data Center 자체에는 개인 접근 토큰(PAT) 기능이 있으므로(Atlassian 문서), 시험 서버에서 <code>-H "Authorization: Bearer 토큰"</code>이 되는지 먼저 확인하세요. CI 설정에 비밀번호를 그대로 적지 말고 CI의 비밀값 저장소에 둡니다.
+        <pre class="code">curl -u USER:PASSWORD -F "file=@junit.xml" \
+  "https://JIRA주소/rest/raven/1.0/import/execution/junit?projectKey=FW&amp;testPlanKey=FW-900"</pre>
+        <span class="out">관찰할 점: <code>testExecKey</code>를 주지 않으면 Test Execution이 새로 생깁니다. 줄 수 있는 값은 projectKey, testExecKey, testPlanKey, testEnvironments, revision, fixVersion입니다</span></li>
+      <li><b>커버리지 보기</b>: 요구마다 다섯 상태 중 하나가 붙습니다.
+        <ul class="plain">
+          <li><b>OK</b> 연결된 시험이 모두 통과</li>
+          <li><b>NOK</b> 실패가 하나 이상</li>
+          <li><b>NOTRUN</b> 아직 안 돌렸거나 중단된 시험이 있고 실패는 없음</li>
+          <li><b>UNKNOWN</b> 상태를 알 수 없는 시험이 있고 실패는 없음</li>
+          <li><b>UNCOVERED</b> 연결된 시험이 없음</li>
+        </ul></li>
+      <li><b>KPI용 조회</b>: JQL 함수 <code>requirements(상태, 과제, 버전, 환경)</code>로 상태별 요구를 셉니다. <code>testsWithoutTestExecution()</code>은 한 번도 안 돌린 시험, <code>defectsCreatedForRequirement(요구)</code>는 그 요구의 시험 중 나온 결함입니다(뜻은 문서의 예시 제목에서 옮긴 것).</li>
+    </ol>
+    <p><b>꼭 알아 둘 동작</b></p>
+    <ul class="plain">
+      <li><b>자동으로 생기는 시험</b>: JUnit의 <code>classname</code>과 <code>name</code>을 이은 값으로 같은 Test를 찾고, 없으면 새로 만듭니다. 이렇게 생긴 Test는 요구와 이어져 있지 않습니다. 한 번은 사람이나 agent가 "Tests" 링크를 걸어야 합니다.</li>
+      <li><b>결과와 함께 요구 번호 보내기</b>: Xray JSON 형식에는 <code>testInfo.requirementKeys</code>("An array of requirement issue keys to associate with the test.")가 있습니다. JUnit 확장 속성 <code>requirements</code>도 목록에 있으나 동작 설명은 문서에서 확인하지 못했습니다.</li>
+      <li><b>suspect와 baseline</b>: Xray 문서에서 찾지 못했습니다. 그래서 매일 밤 요구 이슈의 제목과 본문을 Jira REST로 읽어 구성 A와 같은 <code>{번호: hash}</code> 파일을 git에 commit합니다. 이 내보내기 스크립트는 직접 만들어야 하며 이 학습서에서 실행해 보지 않았습니다.</li>
+      <li><b>끝나는 날</b>: 2029-03-28에 앱 라이선스가 만료되어 읽기 전용이 됩니다. 밤마다 내보낸 파일이 그날의 이사 짐이 됩니다.</li>
+    </ul>
+    <div class="note"><b>확인하지 못한 것</b> Traceability Report의 열과 내보내기 방식, Data Center판 가격 기준, 토큰 인증, Requirement Status 필드. 호환 표기는 Jira 10용 판이 10.0.0~10.7.4, 최신 판이 11.0.0~11.3.13입니다(마켓플레이스 표기, 2026-11 기준).</div>
+  </div>
+
+  <div class="blk"><div class="lab">앱 설치 요청서에 쓸 내용(초안)</div>
+    <ul class="plain">
+      <li><b>요청</b>: Jira Data Center에 Xray Test Management 설치. 먼저 시험 서버에 평가판으로 4주.</li>
+      <li><b>이유</b>: 사내 요구사항 시스템이 사라집니다. 요구와 시험, 시험 결과를 한 화면에서 잇고 커버리지를 자동 계산할 도구가 필요합니다.</li>
+      <li><b>확인된 사실</b>: Jira 10.3 호환 판이 있습니다. JUnit 결과를 REST로 받습니다. 요구 커버리지를 다섯 상태로 계산합니다.</li>
+      <li><b>위험</b>: Data Center 제품이 2029-03-28에 끝납니다. 기존 고객이 앱을 새로 살 수 있는 마지막 날은 2028-03-30입니다. Jira 10.3 자체의 지원은 2026-12-05에 이미 끝났습니다. 앱 설치보다 11.3 LTS로 올리는 일정이 먼저 정해져야 합니다.</li>
+      <li><b>위험을 줄이는 방법</b>: 요구 번호와 hash를 매일 git으로 내보내 앱에 묶이지 않게 합니다.</li>
+      <li><b>평가 기간에 볼 것</b>: 추적 보고서가 요구→시험→결과→결함을 보여 주는지, 토큰 인증이 되는지, Jira 11.3으로 올릴 때 함께 올릴 수 있는지, 가격.</li>
+      <li><b>승인이 안 될 때</b>: 구성 A로 진행합니다. 추가 구매가 없습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">요구 작성자를 위한 git·PR 공부 순서(제안)</div>
+    <ol class="steps">
+      <li><b>웹 화면에서만 해 보기</b>: GitHub에서 요구 파일을 열어 연필 단추로 한 줄 고치고, "새 branch를 만들어 PR 열기"를 고릅니다. 프로그램 설치가 필요 없습니다.</li>
+      <li><b>낱말 다섯 개</b>: 저장소(repository), 가지(branch), 기록(commit), 검토 요청(PR), 합치기(merge).</li>
+      <li><b>PR 읽기</b>: 바뀐 줄 보기, 줄에 의견 달기, 승인하기.</li>
+      <li><b>검사 결과 읽기</b>: PR 아래에 뜨는 통과·실패 표시와 실패 이유.</li>
+      <li><b>내 PC에서 해 보기</b>: clone, 수정, commit, push. 문서 빌드를 직접 돌려 봅니다.</li>
+      <li><b>agent와 함께</b>: 사내 Claude에게 요구 초안과 PR 설명을 쓰게 하고 사람이 검토합니다.</li>
+    </ol>
+    <div class="note"><b>권장</b> 1~3단계만 되면 요구 작성과 검토에 참여할 수 있습니다. 5단계는 SE 파트와 개발자가 먼저 익힙니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">고르는 기준과 함께 쓰는 법(제안)</div>
+    <ul class="plain">
+      <li><b>구성 A가 맞는 조직</b>: 요구를 개발자가 주로 쓰고, 코드와 요구를 같은 PR에서 바꾸고 싶은 곳.</li>
+      <li><b>구성 B가 맞는 조직</b>: 요구와 시험을 Jira 화면에서 관리하는 사람이 많고, 수동 시험 절차가 많은 곳.</li>
+      <li><b>함께 쓸 때의 약속</b>: 번호 규칙, 링크 종류 네 가지, <code>{번호: hash}</code> 파일 형식은 같게 둡니다. SE 파트의 outer loop agent와 KPI 계산은 이 파일만 읽습니다.</li>
+      <li><b>4주 시험 운영에서 볼 것</b>: 요구 하나를 쓰고 시험과 잇는 데 걸리는 시간, 요구를 바꿨을 때 suspect가 표시되는지, 작성자가 혼자 할 수 있는지.</li>
+      <li><b>앱 승인을 기다리는 동안</b>: 구성 A를 과제 하나, 모듈 하나에서 먼저 시작합니다. 구성 A에서 만든 hash 파일과 KPI 계산은 구성 B에서도 그대로 씁니다.</li>
+    </ul>
+  </div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

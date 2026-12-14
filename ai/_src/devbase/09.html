@@ -1,0 +1,293 @@
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>객체지향 설계: 캡슐화·상속 vs 합성·인터페이스·dataclass, 그리고 fit/predict 약속</h2>
+  <p class="hook">scikit-learn 의 모델은 수십 가지인데 사용법은 거의 똑같습니다. 모델을 바꿔도 <span class="mono">fit</span> 한 줄과 <span class="mono">predict</span> 한 줄은 그대로입니다. 이것은 우연이 아니라 설계한 약속입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>실험 코드는 처음에는 스크립트 하나로 시작하지만, 데이터 전처리·모델·평가가 늘어나면 함수와 변수가 뒤엉킵니다. "모델만 바꿔서 다시 돌려 보고 싶다"가 어려워지면 설계가 나쁜 것입니다.</p><p>객체지향 설계는 코드를 <b>역할을 가진 부품</b>으로 나누고, 부품끼리 <b>약속(인터페이스)</b>으로만 대화하게 해서 바꿔 끼우기 쉽게 만드는 방법입니다. 클래스·예외·파일 문법은 <a href="python.html#l3">python.html 레슨 3</a>에서 배웠고, 이 레슨은 문법이 아니라 <b>어떻게 나눌 것인가</b>를 다룹니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>가전제품의 콘센트입니다. 청소기, 선풍기, 충전기는 속이 전혀 다르지만 모두 같은 규격의 플러그(약속)를 가져서 어느 벽에나 꽂힙니다. 콘센트(호출하는 코드)는 안에 모터가 있는지 배터리가 있는지 몰라도 됩니다. 한계: 현실의 플러그는 모양만 맞으면 꽂히지만, 소프트웨어는 약속(메서드 이름)을 지켜도 동작 내용이 약속과 어긋나면 조용히 틀립니다. 그래서 테스트가 필요합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">캡슐화(encapsulation)</span>: 데이터와 그것을 다루는 동작을 객체 하나로 묶고, 안쪽 사정은 숨기는 것. 밖에서는 정해진 메서드로만 다룹니다.</li>
+      <li><span class="term">상속(inheritance) vs 합성(composition)</span>: 상속은 "A 는 B 의 한 종류다(is-a)", 합성은 "A 는 B 를 부품으로 가진다(has-a)". 유연하게 바꿔 끼우려면 대개 <b>합성을 먼저</b> 고려합니다.</li>
+      <li><span class="term">인터페이스(interface)와 다형성(polymorphism)</span>: 같은 이름의 메서드를 약속하면, 호출하는 쪽은 객체가 실제로 무엇인지 몰라도 같은 방식으로 부릅니다. scikit-learn 의 <span class="mono">fit / predict / transform</span> 이 대표적입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 간식 자판기를 만듭니다. 사용자가 하는 일은 "돈 넣기 → 버튼 누르기" 두 가지뿐입니다. 안에서 동전을 어떻게 세는지, 재고를 어디에 기록하는지는 밖에서 만질 수 없습니다(캡슐화). 만약 사용자가 재고 숫자를 직접 고칠 수 있다면 재고가 −3 개가 되는 사고가 납니다.</p><p>자판기 모델을 "음료 자판기", "커피 자판기"로 늘릴 때, "돈 넣기·버튼" 약속만 지키면 사용자 코드는 그대로입니다. 이것이 곧 <b>인터페이스를 통한 교체 가능성</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1960년대 · Simula, 올레-요한 달과 크리스텐 뉘고르</b>노르웨이 컴퓨팅 센터에서 시뮬레이션을 위해 만든 언어(Simula 67)에 클래스·객체·상속 개념이 처음 들어갔습니다. <em>그런데</em> 널리 쓰이는 도구는 아니었습니다.</li>
+      <li><b>1970년대 · Smalltalk, 앨런 케이 팀(Xerox PARC)</b>"모든 것이 객체이고 객체끼리 메시지를 주고받는다"는 사고가 퍼졌습니다. <em>그런데</em> 실무 시스템 언어로 쓰기에는 느리고 낯설었습니다.</li>
+      <li><b>1980년대~1990년대 · C++ 와 Java, 파이썬</b>비야네 스트롭스트룹의 C++(1979년 시작), 1995년 Java, 1991년 파이썬이 객체지향을 대중화했습니다. <em>그런데</em> 상속을 남발해 얽힌 코드가 늘었습니다.</li>
+      <li><b>1994년 · 『Design Patterns』(GoF)</b>에리히 감마 등 네 저자는 "클래스 상속보다 객체 합성을 선호하라"는 원칙을 널리 알렸습니다. <em>그런데</em> 단순한 데이터 묶음에도 보일러플레이트(__init__, __repr__ …)를 매번 써야 했습니다.</li>
+      <li><b>2018년 · 파이썬 3.7 dataclass(PEP 557)</b>데코레이터 한 줄로 생성자·출력·비교 메서드가 자동 생성됩니다. <em>그런데</em> 머신러닝 라이브러리가 부품을 약속으로 이어 붙이는 설계는 따로 정리되어야 했고, 그 모범이 scikit-learn(2013년 API 논문) 입니다. 마지막 레슨에서 이 모든 것을 프로젝트 폴더로 묶습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">캡슐화와 dataclass</div>
+    <ul class="plain">
+      <li><b>파이썬의 캡슐화는 약속입니다.</b> 이름 앞 밑줄 하나(<span class="mono">_balance</span>)는 "바깥에서 만지지 마세요"라는 표시일 뿐 막지는 않습니다. 밑줄 둘(<span class="mono">__y</span>)은 이름이 <span class="mono">_클래스__y</span> 로 바뀌어(name mangling) 실수로 덮어쓰는 것을 줄입니다. 진짜 보호가 아니라 실수 방지입니다.</li>
+      <li><b>@property</b>: 읽기 전용 속성을 만듭니다. <span class="mono">a.balance</span> 로 읽을 수 있고 <span class="mono">a.balance = 5</span> 는 AttributeError 입니다(setter 를 만들면 값을 검사하며 허용).</li>
+      <li><b>@dataclass</b>: 필드(이름: 타입)만 적으면 <span class="mono">__init__</span>, <span class="mono">__repr__</span>, <span class="mono">__eq__</span> 가 자동 생성됩니다. <span class="mono">frozen=True</span> 는 바꿀 수 없는 객체, 가변 기본값(리스트)은 <span class="mono">field(default_factory=list)</span> 로 씁니다. 설정값(하이퍼파라미터)이나 실험 결과를 담는 데 좋습니다.</li>
+      <li><b>__init__ 은 값 저장만</b>: 무거운 계산이나 파일 읽기는 생성자에 넣지 않습니다. (sklearn 도 같은 원칙입니다.)</li>
+    </ul>
+    <pre class="code"><code>from abc import ABC, abstractmethod
+
+class Model(ABC):
+    @abstractmethod
+    def predict(self, X): ...
+
+class Half(Model):      # predict 를 안 만듦
+    pass
+
+Half()   # TypeError: 추상 메서드가 남아 있어 생성 불가</code></pre>
+    <p>추상 클래스(<span class="mono">ABC</span>)는 "이 메서드는 반드시 구현해야 한다"는 약속을 강제합니다. 파이썬은 <b>덕 타이핑</b>(오리처럼 걷고 소리 내면 오리)이라서 <span class="mono">predict</span> 메서드만 있으면 어떤 객체든 모델로 쓸 수 있고, <span class="mono">typing.Protocol</span> 로 "이런 메서드를 가진 것"이라는 약속을 타입 힌트로 적을 수도 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">상속 vs 합성, 언제 무엇을</div>
+    <div class="tbl"><table>
+      <tr><th>기준</th><th>상속 (is-a)</th><th>합성 (has-a)</th></tr>
+      <tr><td class="id">관계</td><td>MedianModel 은 MeanModel 의 한 종류</td><td>Pipeline 은 전처리기와 모델을 가짐</td></tr>
+      <tr><td class="id">결합도</td><td>부모가 바뀌면 자식이 영향받음(강함)</td><td>약속만 지키면 교체 가능(느슨함)</td></tr>
+      <tr><td class="id">적합한 때</td><td>정말 하위 종류이고 부모의 전부를 대체할 수 있을 때</td><td>기능을 조합하고 바꿔 끼우고 싶을 때</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>리스코프 치환 원칙</b>: 자식 객체를 부모 자리에 넣어도 프로그램이 정상이어야 상속이 맞습니다. 정사각형을 직사각형의 자식으로 만들어 "가로만 바꾸기"를 허용하면 깨지는 것이 유명한 예입니다.</li>
+      <li><b>SOLID 다섯 원칙 중 셋(S·O·D)</b>: 단일 책임(한 클래스는 한 가지 이유로만 바뀐다), 개방-폐쇄(확장에는 열고 수정에는 닫는다), 의존 역전(구체 클래스가 아니라 약속에 의존한다). 이 레슨에서는 이름 정도만 외웁니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>(1) 상속과 합성: "~는 ~의 한 종류다"가 성립하지 않으면 상속하지 않습니다. 코드를 재사용하려고만 상속하면 부모가 바뀔 때 연쇄적으로 깨집니다. (2) "private" 오해: 파이썬의 밑줄은 접근을 막지 않습니다. 시험에서 "파이썬은 접근 제어자가 없다"와 "관례로 구분한다"를 구별합니다. (3) <span class="mono">fit</span> 이 <span class="mono">self</span> 를 돌려주는 것은 <span class="mono">model.fit(X, y).predict(X)</span> 처럼 이어 쓰려는 약속입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">scikit-learn 의 fit/predict 약속</div>
+    <div class="tbl"><table>
+      <tr><th>인터페이스</th><th>메서드와 약속</th></tr>
+      <tr><td class="id">Estimator</td><td><span class="mono">fit(X, y)</span>: 데이터로 학습, <b>self 반환</b>. 생성자에는 설정값만 받음</td></tr>
+      <tr><td class="id">Predictor</td><td><span class="mono">predict(X)</span>: 학습된 모델로 예측. (분류기는 <span class="mono">predict_proba</span> 도)</td></tr>
+      <tr><td class="id">Transformer</td><td><span class="mono">transform(X)</span>: 데이터 변환. <span class="mono">fit_transform</span> 은 둘을 한 번에</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>학습된 값은 끝에 밑줄(_)</b>: <span class="mono">mean_</span>, <span class="mono">coef_</span> 처럼 <span class="mono">fit</span> 에서 만들어진 속성에는 밑줄을 붙여 "학습 후에만 존재"함을 표시합니다.</li>
+      <li><b>Pipeline 은 합성의 모범</b>: 전처리기(Transformer)와 최종 모델(Estimator)을 순서대로 품고, 자신도 같은 약속(fit/predict)을 지키므로 다시 다른 Pipeline 속에 들어갈 수 있습니다.</li>
+      <li><b>BaseEstimator</b>를 상속하면 <span class="mono">get_params</span>/<span class="mono">set_params</span> 등 공통 기능을 얻어 교차 검증·그리드 탐색 도구가 내 모델을 다룰 수 있습니다. 상속은 "공통 기능 재사용"에, 합성은 "조립"에 쓴 사례입니다. 믹스인(RegressorMixin 등)은 BaseEstimator 보다 <b>왼쪽</b>에 적는 것이 공식 개발자 가이드의 규칙입니다(순서가 바뀌면 최근 버전에서 모델 종류 표시가 어긋날 수 있음). 세부 요구는 버전에 따라 달라질 수 있으니 공식 개발자 가이드를 확인하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>scikit-learn API 설계 논문, 2013</b>Lars Buitinck, Gilles Louppe, Mathieu Blondel, Fabian Pedregosa, Gaël Varoquaux 등 scikit-learn 개발자들은 2013년 ECML PKDD 워크숍 논문 "API design for machine learning software: experiences from the scikit-learn project"에서, 모든 학습·처리 단위가 공유하는 단순한 인터페이스(estimator, predictor, transformer)와 그것이 조합과 재사용에 주는 이점을 설명했습니다. 이 설계 덕분에 서로 다른 알고리즘 수십 개를 같은 코드 틀로 비교할 수 있게 되었습니다. 교훈: 좋은 인터페이스는 모델 수가 늘어도 사용자 코드를 바꾸지 않게 합니다.<small class="src">출처: L. Buitinck 외, arXiv:1309.0238, 2013</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">평균 모델을 만들고, 상속과 합성으로 바꿔 끼우기</p>
+      <p class="pm">준비물: 파이썬 3.7+(Colab 가능), 4단계만 <span class="mono">pip install numpy scikit-learn</span> · 약 20분. <span class="mono">models.py</span> 한 파일에 이어 적습니다.</p>
+      <ol class="steps">
+        <li>dataclass 로 점(Point)을 만듭니다.
+          <pre class="code"><code>from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: float
+    y: float
+
+print(Point(1.0, 2.0), Point(1, 2) == Point(1.0, 2.0))</code></pre><span class="out">예상 결과: Point(x=1.0, y=2.0) True (__repr__ 과 __eq__ 가 자동 생성됨)</span></li>
+        <li>항상 평균만 예측하는 모델과 평가 함수를 이어 적습니다.
+          <pre class="code"><code>class MeanModel:
+    def fit(self, X, y):
+        self.mean_ = sum(y) / len(y)
+        return self              # 체이닝을 위해 self 반환
+    def predict(self, X):
+        return [self.mean_ for _ in X]
+
+def evaluate(model, X, y):       # fit/predict 만 믿는다
+    p = model.fit(X, y).predict(X)
+    return sum(abs(a - b) for a, b in zip(p, y)) / len(y)
+
+X, y = [[1], [2], [3], [4]], [10, 12, 11, 100]
+print(round(evaluate(MeanModel(), X, y), 2))</code></pre><span class="out">예상 결과: 33.38 (평균 오차. 이상값 100 때문에 큼)</span></li>
+        <li>상속(중앙값 모델)과 합성(반올림 래퍼)을 덧붙입니다.
+          <pre class="code"><code>from statistics import median
+
+class MedianModel(MeanModel):    # 상속: 중앙값으로 교체
+    def fit(self, X, y):
+        self.mean_ = median(y)
+        return self
+
+class Rounded:                   # 합성: 모델을 안에 품는다
+    def __init__(self, model):
+        self.model = model
+    def fit(self, X, y):
+        self.model.fit(X, y)
+        return self
+    def predict(self, X):
+        return [round(v) for v in self.model.predict(X)]
+
+for m in (MeanModel(), MedianModel(), Rounded(MedianModel())):
+    print(type(m).__name__, round(evaluate(m, X, y), 2))</code></pre><span class="out">예상 결과: 앞의 33.38 줄 이후에 MeanModel 33.38 / MedianModel 22.75 / Rounded 22.75</span></li>
+        <li>같은 약속을 scikit-learn 에 꽂아 봅니다(별도 파일 <span class="mono">sk.py</span>).
+          <pre class="code"><code>import numpy as np
+from sklearn.base import BaseEstimator, RegressorMixin
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+class MeanRegressor(RegressorMixin, BaseEstimator):
+    def fit(self, X, y):
+        self.mean_ = float(np.mean(y))
+        return self
+    def predict(self, X):
+        return np.full(len(X), self.mean_)
+
+X = np.arange(20).reshape(-1, 1)
+y = np.array([3, 5] * 10, dtype=float)
+pipe = make_pipeline(StandardScaler(), MeanRegressor())
+print(pipe.fit(X, y).predict(X[:3]))
+print(round(cross_val_score(pipe, X, y, cv=4).mean(), 2))</code></pre><span class="out">예상 결과: [4. 4. 4.] 그리고 음수에 가까운 작은 값(실행에서 -0.07. 버전에 따라 다를 수 있음)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계 평가 함수는 그대로 두고 <span class="mono">evaluate(Rounded(MeanModel()), X, y)</span> 를 호출해 보세요. 평가 함수를 한 줄도 고치지 않았는데 새 모델이 평가됩니다. 이유를 한 문장으로 설명해 보세요. 또 4단계에서 MeanRegressor 의 fit 에서 return self 를 빼면 무슨 일이 날까요?</p>
+      <details><summary>결과 확인</summary><p>실제로 실행했습니다(Python 3.14, scikit-learn 1.9). 위 출력과 같았고 <span class="mono">Rounded(MeanModel())</span> 은 평균 33.25 를 반올림한 33 으로 예측해 오차 33.25 가 나옵니다. 이유: evaluate 는 fit/predict 약속만 쓰기 때문입니다. return self 를 빼면 <span class="mono">pipe.fit(...)</span> 이 None 이 되어 뒤의 <span class="mono">.predict</span> 호출이 AttributeError 로 실패합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">설계 코드 읽고 결과 예측하기</p>
+      <p class="pm">클래스가 여러 개 쌓인 코드는 작은 화면에서 직접 치기 어렵습니다 · PC·Colab 에서 붙여 넣어 확인</p>
+      <p><b>예시 1</b> 추상 클래스로 약속을 강제합니다.</p>
+      <pre class="code"><code>from abc import ABC, abstractmethod
+
+class Model(ABC):
+    @abstractmethod
+    def predict(self, X): ...
+
+class Half(Model):
+    pass
+
+class Zero(Model):
+    def predict(self, X):
+        return [0 for _ in X]
+
+try:
+    Half()
+except TypeError:
+    print("TypeError")
+print(Zero().predict([1, 2]))</code></pre>
+      <ol class="walk">
+        <li><code>@abstractmethod</code> 이 메서드를 자식이 반드시 구현해야 한다는 표시입니다.</li>
+        <li><code>Half()</code> predict 를 구현하지 않아 객체를 만드는 순간 막힙니다.</li>
+        <li><code>Zero().predict([1, 2])</code> 약속을 지킨 자식은 정상 동작합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 두 줄 출력은 각각 무엇일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">TypeError
+[0, 0]</pre></div><p>해설: 추상 메서드가 남은 클래스는 인스턴스를 만들 수 없어 TypeError 입니다. 약속을 어기는 것을 실행 전(생성 시점)에 잡아 주는 것이 추상 클래스의 장점입니다.</p></details>
+      <p><b>예시 2</b> 읽기 전용 속성(property)입니다.</p>
+      <pre class="code"><code>class Account:
+    def __init__(self, balance):
+        self._balance = balance
+    @property
+    def balance(self):
+        return self._balance
+
+a = Account(10)
+print(a.balance)
+try:
+    a.balance = 5
+except AttributeError:
+    print("AttributeError")</code></pre>
+      <ol class="walk">
+        <li><code>self._balance</code> 밑줄 하나는 "바깥에서 만지지 마세요" 표시입니다.</li>
+        <li><code>@property</code> 메서드를 속성처럼 읽게 합니다(괄호 없이).</li>
+        <li><code>a.balance = 5</code> setter 가 없으므로 대입이 거부됩니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 출력은? 그리고 <span class="mono">a._balance = 5</span> 는 막힐까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">10
+AttributeError</pre></div><p>해설: <span class="mono">a.balance = 5</span> 는 막히지만 <span class="mono">a._balance = 5</span> 는 막히지 않습니다. 파이썬의 밑줄은 관례이기 때문입니다. 값 검사가 필요하면 setter 에서 음수 거절 같은 규칙을 둡니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>is-a 는 상속, has-a 는 합성</b> "고양이는 동물이다"는 상속, "자동차는 엔진을 가진다"는 합성.</p><p><b>fit 은 self, predict 는 값</b> fit 은 나 자신을 돌려주고(체이닝), predict 는 예측값을 돌려줍니다.</p><p><b>밑줄 끝은 학습 뒤</b> <span class="mono">mean_</span> 처럼 끝 밑줄은 fit 이후에 생기는 값입니다. 앞 밑줄은 "만지지 마세요".</p><p><b>합성 먼저, 상속은 나중</b> 바꿔 끼우고 싶다면 합성부터 생각합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">is-a / has-a 가르기</p>
+      <p>다음 관계를 상속(is-a)과 합성(has-a)으로 나누세요. (가) 로지스틱 회귀는 분류기이다 (나) 파이프라인은 스케일러를 가진다 (다) 학습 결과 보고서는 지표 목록을 가진다 (라) 랜덤 포레스트는 앙상블 모델이다</p>
+      <details><summary>힌트 1</summary><p>"~는 ~이다"로 자연스럽게 읽히면 is-a, "~는 ~를 가진다"가 자연스러우면 has-a 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(라)는 종류를 말합니다. (나)와 (다)는 부품을 말합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 상속(is-a) (나) 합성(has-a) (다) 합성(has-a) (라) 상속(is-a). 종류를 가르는 것은 상속, 부품을 품는 것은 합성입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (게임)</p>
+      <p>동료의 모델 클래스에서 문제 세 가지를 찾으세요. <span class="mono">class Model:</span> / <span class="mono">def __init__(self): self.data = pd.read_csv("C:/me/train.csv")</span> / <span class="mono">def fit(self, X, y): self.w_ = train(X, y)</span> (return 없음) / <span class="mono">def predict(self, X): return X @ self.w_</span></p>
+      <details><summary>힌트 1</summary><p>생성자에서 파일을 읽는 것이 괜찮을까요? 경로는요?</p></details>
+      <details><summary>힌트 2</summary><p>fit 의 마지막 줄과 반환값을 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) <b>생성자에서 파일 읽기</b>: __init__ 은 값 저장만 하고 데이터는 fit 에 받습니다. (2) <b>내 PC 전용 절대 경로</b>(C:/me/…)가 박혀 있어 다른 컴퓨터에서 실패합니다. (3) <b>fit 이 self 를 반환하지 않음</b>: <span class="mono">model.fit(X, y).predict(X)</span> 체이닝과 Pipeline 에서 실패합니다. 보너스: 학습 데이터를 속성으로 저장하는 이름 규칙(데이터는 fit 의 인자로).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>데이터와 그것을 다루는 동작을 객체 하나로 묶고 내부 사정을 숨기는 것을 무엇이라 하는가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="상속은 부모 클래스의 속성과 메서드를 자식이 물려받는 것으로, 묶고 숨기는 개념과 다릅니다.">상속</button>
+        <button class="opt" type="button" data-why="다형성은 같은 이름의 메서드가 객체에 따라 다르게 동작하는 성질입니다. 데이터를 묶어 숨기는 것과는 다른 개념입니다.">다형성</button>
+        <button class="opt" type="button" data-ok>캡슐화</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>캡슐화(encapsulation)는 알약 캡슐처럼 속을 감싸는 것입니다. 객체지향 4 요소는 캡슐화, 상속, 다형성, 추상화입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>scikit-learn 규칙에서 <span class="mono">fit(X, y)</span> 가 반환해야 하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="예측값을 돌려주는 것은 predict 의 역할입니다. fit 이 예측값을 돌려주면 의미가 어긋납니다.">예측값 배열</button>
+        <button class="opt" type="button" data-ok>self (객체 자신)</button>
+        <button class="opt" type="button" data-why="fit 이 None 을 돌려주면 model.fit(X, y).predict(X) 같은 체이닝과 Pipeline 이 깨집니다. 약속에서는 self 를 반환합니다.">None</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>fit 은 self 를 돌려줘서 <span class="mono">model.fit(X, y).predict(X)</span> 처럼 이어 쓸 수 있습니다. fit 은 self, predict 는 값.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>"전처리기와 모델을 자유롭게 바꿔 끼우며 실험하고 싶다"는 요구에 가장 알맞은 설계는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="상속 한 줄 사슬은 부모가 바뀌면 자식이 연쇄적으로 영향받고 조합도 폭발합니다. 바꿔 끼우기에는 합성이 적합합니다.">전처리와 모델을 모두 하나의 큰 클래스에 상속으로 쌓는다</button>
+        <button class="opt" type="button" data-ok>fit/transform/predict 약속을 지키는 부품을 합성으로 조립한다(예: Pipeline)</button>
+        <button class="opt" type="button" data-why="전역 변수 여러 개와 긴 스크립트는 부품 교체가 어렵고 상태 추적이 힘들어 실험을 재현하기도 어렵습니다.">전역 변수와 긴 스크립트 하나로 모두 처리한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>같은 약속을 지키는 부품들을 합성으로 조립하면 하나만 바꿔 다시 돌릴 수 있습니다. 바꿔 끼우려면 합성 먼저.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>객체지향 개념에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="다형성은 같은 메시지에 객체마다 다르게 반응하는 성질이 맞습니다. 옳은 설명이라 정답이 아닙니다.">다형성은 같은 메시지에 객체마다 다르게 반응하는 성질이다</button>
+        <button class="opt" type="button" data-ok>상속은 객체가 다른 객체를 부품으로 가지는 has-a 관계를 나타낸다</button>
+        <button class="opt" type="button" data-why="캡슐화는 데이터와 메서드를 묶고 내부를 숨기는 것이 맞습니다. 옳은 설명입니다.">캡슐화는 데이터와 메서드를 묶고 내부를 숨긴다</button>
+        <button class="opt" type="button" data-why="추상 클래스는 구현이 없는 추상 메서드를 둘 수 있고 직접 객체를 만들 수 없다는 설명이 맞습니다. 옳은 설명입니다.">추상 클래스는 직접 객체를 만들 수 없다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>상속은 is-a(~의 한 종류) 관계이고, 부품으로 가지는 has-a 는 합성(포함) 관계입니다. 둘을 바꿔 쓴 보기가 단골 오답입니다. is-a 는 상속, has-a 는 합성.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">Google ML Engineer</span></div>
+    <p>정보처리기사는 객체지향의 핵심 개념(캡슐화·상속·다형성·추상화)과 설계 원칙, 디자인 패턴을 옳은 것·옳지 않은 것 형태로 묻습니다. ML 엔지니어 시험은 Pipeline 같은 재사용 가능한 구성요소 설계를 모범 사례로 묻는 경향이 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>typing.Protocol 과 타입 힌트</b> 덕 타이핑 약속을 타입으로 적고 mypy 같은 도구로 검사합니다.</li>
+      <li><b>디자인 패턴</b> 전략(Strategy), 팩토리, 옵저버처럼 자주 쓰는 설계 모양입니다. 전략 패턴은 알고리즘 교체와 같은 이야기입니다.</li>
+      <li><b>SOLID 원칙 다섯 가지</b> 단일 책임, 개방-폐쇄, 리스코프 치환, 인터페이스 분리, 의존 역전을 각각 예로 이해하세요.</li>
+      <li><b>PyTorch 의 nn.Module</b> 신경망 층도 같은 방식으로 합성합니다. <span class="mono">forward</span> 가 약속입니다.</li>
+      <li><b>단위 테스트(pytest)</b> 약속이 지켜지는지 자동으로 확인하는 도구입니다. 캡스톤에서 한 번 맛봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>부품을 약속으로 이어 붙이는 감각을 익혔습니다. 마지막 레슨 <a href="#l10">캡스톤</a>에서는 Git, 가상환경, 노트북, 스크립트, README 를 하나로 묶어 남이 그대로 다시 돌릴 수 있는 AI 프로젝트 폴더를 만듭니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

@@ -1,0 +1,64 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>AI ⊃ 머신러닝 ⊃ 딥러닝 ⊃ 생성형 AI(LLM 포함). 규칙을 사람이 쓰면 전통 프로그램, 데이터에서 규칙을 배우면 머신러닝입니다.</li>
+    <li>LLM은 "다음 토큰 맞히기"를 아주 크게 한 모델입니다. 그럴듯함과 사실은 다르므로 환각은 출처·검증으로 잡습니다.</li>
+    <li>좋은 프롬프트 = 역할 + 맥락 + 과업 + 형식 + 예시. 큰 일은 작은 단계로 나눠 체인으로 잇습니다.</li>
+    <li>나에게 맞추는 순서: 프롬프트·맞춤 지시 → 메모리·규칙 파일 → RAG(내 문서 검색) → 파인튜닝(말투·형식을 몸에 익힘). 앞 단계로 안 될 때만 다음으로 갑니다.</li>
+    <li>에이전트 = LLM + 도구 + 루프(생각 → 행동 → 관찰). MCP는 도구를 꽂는 표준 콘센트입니다.</li>
+    <li>나만의 에이전트 설계서: 역할 · 쓸 수 있는 도구 · 금지 사항 · 출력 형식 · 완료 기준.</li>
+    <li>병렬은 서로 독립인 일에만. 설계는 상위 모델, 실행은 하위 모델, 결과는 따로 검증합니다.</li>
+    <li>논문·특허: AI는 저자·발명자가 될 수 없고, 인용·선행기술은 반드시 원문으로 확인하며, 미공개 발명은 공개 서비스에 넣지 않습니다.</li>
+    <li>영상·음악: 기획(대본·샷 리스트·가사 구조)이 품질을 정합니다. 저작권·초상권·플랫폼 정책을 먼저 확인합니다.</li>
+    <li>전문가 운영: 평가 세트로 품질을 재고, 프롬프트 인젝션·권한·비용을 관리하고, 결과물을 포트폴리오로 쌓습니다.</li>
+    <li>디자인 트랙: 원칙(대비·반복·정렬·근접)으로 AI 결과를 고르고, 프롬프트는 주제·스타일·구도·조명·색·비율 순서로, 브랜드는 스타일 가이드·디자인 토큰으로 일관성을 지키며, 최종본은 사람이 다듬고 저작권·약관·상표를 확인합니다.</li>
+  </ul>
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">AI / ML / DL</span> 인공지능 / 머신러닝 / 딥러닝</dt><dd>사람처럼 판단하는 기계 전체 / 데이터에서 규칙을 배우는 방법 / 층이 깊은 신경망으로 배우는 머신러닝</dd>
+    <dt><span class="mono">LLM</span> 대규모 언어 모델</dt><dd>방대한 글로 다음 토큰을 예측하도록 학습한 큰 신경망</dd>
+    <dt><span class="mono">Token</span> 토큰</dt><dd>모델이 글을 자르는 단위. 단어 조각에 가깝습니다</dd>
+    <dt><span class="mono">Context window</span> 컨텍스트 창</dt><dd>모델이 한 번에 볼 수 있는 토큰의 최대 양</dd>
+    <dt><span class="mono">Temperature</span> 온도</dt><dd>답의 무작위성 정도. 낮으면 일정하고 높으면 다양합니다</dd>
+    <dt><span class="mono">Hallucination</span> 환각</dt><dd>사실이 아닌 내용을 그럴듯하게 지어내는 현상</dd>
+    <dt><span class="mono">Few-shot</span> 퓨샷</dt><dd>프롬프트에 예시 몇 개를 넣어 원하는 형식을 보여 주는 방법</dd>
+    <dt><span class="mono">RAG</span> 검색 증강 생성</dt><dd>질문과 관련된 문서를 먼저 찾아 프롬프트에 넣고 답하게 하는 방법</dd>
+    <dt><span class="mono">Embedding</span> 임베딩</dt><dd>글의 뜻을 숫자 벡터로 바꾼 것. 가까울수록 뜻이 비슷합니다</dd>
+    <dt><span class="mono">Fine-tuning / LoRA</span> 파인튜닝 / 로라</dt><dd>내 데이터로 모델을 추가 학습 / 작은 추가 행렬만 학습해 비용을 줄이는 방법</dd>
+    <dt><span class="mono">Agent</span> 에이전트</dt><dd>목표를 받아 스스로 도구를 골라 쓰며 여러 단계를 반복하는 AI 프로그램</dd>
+    <dt><span class="mono">Tool use / Function calling</span> 도구 사용</dt><dd>모델이 정해진 형식으로 외부 함수 호출을 요청하는 기능</dd>
+    <dt><span class="mono">MCP</span> 모델 컨텍스트 프로토콜</dt><dd>AI 앱과 외부 도구·데이터를 잇는 공개 표준 규격</dd>
+    <dt><span class="mono">Subagent / Skill</span> 서브에이전트 / 스킬</dt><dd>주 에이전트가 일을 맡기는 전문 에이전트 / 특정 작업 방법을 묶은 지시 꾸러미</dd>
+    <dt><span class="mono">Orchestrator-worker</span> 조정자-작업자</dt><dd>한 에이전트가 일을 나눠 여러 작업자에게 맡기고 결과를 모으는 병렬 구조</dd>
+    <dt><span class="mono">Eval</span> 평가 세트</dt><dd>정답이나 채점 기준이 있는 문제 모음으로 AI 결과 품질을 재는 것</dd>
+    <dt><span class="mono">Prompt injection</span> 프롬프트 인젝션</dt><dd>문서·웹페이지 속 숨은 지시로 AI를 엉뚱하게 움직이게 하는 공격</dd>
+    <dt><span class="mono">Prior art</span> 선행기술</dt><dd>특허 출원 전에 이미 공개된 기술. 신규성 판단의 기준</dd>
+    <dt><span class="mono">Claim</span> 청구항</dt><dd>특허로 보호받으려는 범위를 문장으로 정한 부분</dd>
+    <dt><span class="mono">Storyboard / Shot list</span> 스토리보드 / 샷 리스트</dt><dd>장면을 그림으로 늘어놓은 계획 / 촬영(생성)할 컷을 번호·구도·움직임으로 적은 목록</dd>
+    <dt><span class="mono">Stem</span> 스템</dt><dd>곡을 보컬·드럼·베이스처럼 악기별로 나눈 음원 트랙</dd>
+    <dt><span class="mono">Diffusion model</span> 확산 모델</dt><dd>그림에 노이즈를 섞는 과정을 거꾸로 되돌리며 그림을 만드는 방식</dd>
+    <dt><span class="mono">Seed</span> 시드</dt><dd>생성의 노이즈 시작 무늬를 정하는 번호. 같은 시드면 비슷한 결과를 다시 얻기 쉽습니다</dd>
+    <dt><span class="mono">Reference image</span> 참조 이미지</dt><dd>이런 느낌으로 만들라고 그림으로 보여 주는 입력</dd>
+    <dt><span class="mono">CRAP</span> 디자인 4원칙</dt><dd>대비·반복·정렬·근접. AI가 만든 결과를 평가하는 기준</dd>
+    <dt><span class="mono">Moodboard</span> 무드보드</dt><dd>분위기를 맞추려고 이미지·색·질감을 모은 참고판</dd>
+    <dt><span class="mono">Style guide</span> 스타일 가이드</dt><dd>색 코드·서체·말투를 한 장에 정리한 브랜드 약속</dd>
+    <dt><span class="mono">Contrast ratio</span> 명도 대비</dt><dd>글자색과 배경색의 밝기 차이를 1~21로 나타낸 값. 보통 글자는 4.5:1 이상</dd>
+    <dt><span class="mono">Vector</span> 벡터 그림</dt><dd>점과 선의 수식으로 저장해 키워도 깨지지 않는 그림. 로고 최종본에 씁니다</dd>
+    <dt><span class="mono">Design token</span> 디자인 토큰</dt><dd>색·간격 같은 값에 이름을 붙여 한 곳(JSON)에 모은 목록</dd>
+    <dt><span class="mono">Persona / Journey map</span> 페르소나 / 여정 지도</dt><dd>대표 사용자를 가상 인물로 만든 카드 / 목표까지의 단계와 불편 지점을 그린 지도</dd>
+    <dt><span class="mono">Wireframe / Mockup / Prototype</span> 와이어프레임 / 목업 / 프로토타입</dt><dd>흑백 배치도 / 색을 입힌 시안 / 눌러 볼 수 있는 샘플</dd>
+    <dt><span class="mono">Microcopy</span> 마이크로카피</dt><dd>버튼·오류 메시지 같은 짧은 화면 문구</dd>
+    <dt><span class="mono">Inpainting / Outpainting</span> 인페인팅 / 아웃페인팅</dt><dd>이미지 일부를 다시 그리기 / 바깥쪽을 이어 그리기. 바꿀 구역은 마스크로 칠합니다</dd>
+    <dt><span class="mono">ControlNet</span> 구도 제어</dt><dd>윤곽선·포즈·깊이 같은 조건으로 구도를 고정하는 기술</dd>
+    <dt><span class="mono">Human authorship</span> 인간 저자성</dt><dd>저작권이 생기려면 사람의 창작 기여가 필요하다는 원칙</dd>
+  </dl>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 작성일 2026-11-26, 사실 재확인 2026-12-13. AI 도구·모델·법 제도는 빠르게 바뀌니 공식 안내를 다시 확인하세요. 법·특허·저작권 내용은 일반 정보이며 법률 자문이 아닙니다. 사례 수치는 각 출처의 값이고, 가상 예시는 설명용으로 만든 것입니다.</p>
+</footer>

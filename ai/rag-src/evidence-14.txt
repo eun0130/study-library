@@ -1,0 +1,110 @@
+L14 evidence — 2026-11-28 static source review
+Source root: D:/1.AI/AI_Agent_BTrack/ai-agent/
+Scope: allowlisted documentation/source only. No source execution, live API, network transmission, secret/config-state/database/data reads, source edits or deletion.
+Target: D:/0.study/ai/rag-src/lesson-14.html (section l14; 3 quizzes, correct positions 1/2/3).
+
+1. rag-sim/mcp_server.py:34 TOOL_NAME = search_semiconductor_documents
+   :48-67 TOOL.inputSchema(query required, optional k default3 min1 max10), readOnlyHint.
+   :96-124 _call_search(): validates query/k, invokes retrieve.search(), result fields, isError on failures.
+   :127-146 _handle(): initialize, tools/list -> TOOL; tools/call -> _call_search.
+   :194-196 HTTP_HOST=127.0.0.1 HTTP_PORT=8780 HTTP_PATH=/mcp.
+   Implementation fact: DB read-only search is not offline/no-cost; :16 and :108 indicate embedding API use.
+
+2. rag-sim/lab/retrieve.py:14 DEFAULT_K=3; :17-28 search(question,k)
+   Calls store.query(llm.embed_one(question),k). Docstring :2-5 explicitly basic vector search without HyDE/rerank/highlighting.
+   Does not establish DB contents or successful live retrieval.
+
+3. agent-sim/lab/registry.py:68-89 build()
+   Collects builtins and mcp_client.connect_all entries. :92-102 declarations() retains name/description/parameters only.
+   :105-109 find() locates by name. Function implementation remains application-side.
+
+4. agent-sim/lab/runner.py:66-83 run() docstring
+   history optional; context supplied as input items; stop only before stages/tool execution, not in-progress cancellation.
+   :98-111 llm.call() and on_context; :121-125 appends model output and exits if no calls.
+   :129-147 selects registry entry, checks stop, calls entry['call'](dict(args)), reports tool failures.
+   :154-158 function_call_output preserves call_id.
+   :107 tokens is cumulative within this run; distinguish from context-window meter.
+   Static observation only. Single tool then final answer -> 2 model requests is illustrative, not a universal total, and does not include embedding request.
+
+5. agent-sim/lab/context_window.py:1-6 module explanation
+   Last call occupancy, not cumulative billing. ASCII/nonASCII length-based token heuristic.
+   :26-49 measure(): API input/output validity check; proportionally allocates input using heuristic weights; output added to context; basis api/estimate.
+   API-based total does not mean API-measured per-component counts.
+
+6. agent-sim/lab/roles.py:10-33 ORCHESTRATOR_PROMPT
+   Supervisor delegates, reviews returned quantities; policy instruction is not evidence accuracy guarantee.
+   :60-76 ROLES research MCP+web versus experiment python tools.
+   :82-105 tools_for() enforces role tool split: sandbox.TOOL/datafile.TOOL vs non-builtin MCP entries.
+   Documentation :85 says run_python only; executable branch :94 also includes datafile.TOOL.
+   Current code wins: experiment receives run_python AND read_data_file.
+
+7. agent-sim/lab/orchestrator.py:156-168 _send()
+   Custom HTTP POST /task; this does not establish standard A2A protocol support.
+   :171-211 _delegate_entries() makes delegate_research/delegate_experiment and captures trace.
+   :235-245 request_stop(): running job finishes; prevents subsequent steps.
+   :300-304 research() passes should_stop to runner.
+   Child process stop()/cleanup code was read as source, never invoked.
+
+8. agent-sim/lab/config.py:45-60
+   GEN_MODEL configured locally; CONTEXT_WINDOW_TOKENS=1_050_000 is project setting, not independently validated current vendor specification.
+   MAX_TOOL_STEPS=6, ORCH_MAX_STEPS=10, AGENT_MAX_STEPS=10.
+   HOST127.0.0.1; PORT8770, RESEARCH_PORT8771, EXPERIMENT_PORT8772.
+   No environment values read; reading config.py is not importing/executing it.
+
+9. agent-sim/README.md:23-31 context meter
+   Last input+output, components heuristically split, no extra API call for meter.
+   :29 generally says fresh history per request; runner supports optional history and CLAUDE.md:41 says research follow-up session retained.
+   Lesson describes implementation-specific input construction; no universal every-request-resend-all claim.
+
+10. agent-sim/CLAUDE.md:37-48
+    Supervisor process, custom /task and /info; function-call delegation; role tool split; next-step stop; meter explanation.
+    :35 runtime override files may differ from defaults. Runtime state not inspected; lesson asserts source defaults only.
+
+11. line-sim/README.md:3 educational synthetic data, not physical causality simulator; initial state has no monitoring/judgment/investigation.
+    :19-24 stages to add in class; :39 no judgment ground truth or confirmed-cause data.
+    :10 port8800.
+
+12. line-sim/server.py:42-68 Handler.do_GET()
+    Implemented status/events/lot/maintenance endpoints.
+    :70-94 Handler.do_POST(): reset/play/pause/advance controls only; no /api/watch or investigation endpoints in this file.
+    :97-107 main(): localhost default8800; synthetic classroom data message.
+    Reading these functions did not start server.
+
+13. line-sim/sim.py:68-79 Playback.snapshot()
+    Rejects changed run_id and unreleased as_of_seq; only returns timeline up to cutoff.
+    :40 synthetic True; :85 lot_payload; :101 maintenance_payload.
+    Imported data filenames visible in code; their contents were NOT read and module was NOT imported.
+
+14. line-sim/API_GUIDE.md:5 separates implemented part1 and to-build part2.
+    :46-54 monitoring/judgment/investigation specification; failure must not become0.
+    :108-145 judgment/watch specification.
+    :147-168 investigator specification, read-only lookup tools, max6 steps, server-collected evidence, guard checks.
+    These are DESIGN contracts, not implementation claims.
+    API payload/model/price claims in course notes not independently verified and not copied as executable integration code.
+
+15. study/261127_summary.md
+    :57-67 tool selection versus application execution and four components.
+    :80-88 teaching simplification about descriptions, 2 API calls, and resend-all.
+    :144-157 MCP tools/list tools/call and setup.
+    :270-278 RAG-to-MCP course flow; course example rag_search(question,top_k), port8790.
+    :299-312 supervisor/line monitoring design.
+    Lesson intentionally corrects overgeneralizations:
+    - Text-centric teaching app != all LLM inputs limited to text.
+    - Tool name/description/schema plus instructions/context influence selection, not description alone.
+    - Optional history and API mechanisms mean no universal resend-all requirement.
+    - Two model requests only in stated single-tool-then-final scenario; embedding calls separate.
+    - MCP tool integration != A2A protocol.
+    - Actual current tool and address from code: search_semiconductor_documents(query,k),8780.
+
+Document/code differences emphasized in HTML:
+A. Notes: rag_search/8790 -> code: search_semiconductor_documents/8780.
+B. Course/guide describes line investigation -> inspected server only base replay APIs; guide part2 is planned classroom additions.
+C. Context note about approximately150K is not reused; code capacity is a project constant and not a vendor spec claim.
+D. Role docstring says python-only -> concrete branch also read_data_file.
+E. Simple course 2-call statement narrowed to explicit illustrative single-tool flow.
+F. “all text / tools description only / resend all mandatory” not generalized.
+
+External source in history: Lewis et al. 2020 https://arxiv.org/abs/2005.11401 previously verified in this conversation.
+No new external transmission performed for this source-review task.
+Integration dependency: parent body must define #btrack-sources.
+

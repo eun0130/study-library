@@ -1,0 +1,222 @@
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>동적 계획법과 그리디</h2>
+  <p class="hook">피보나치 50번째 수를 단순 재귀로 구하면 호출이 약 407억 번입니다. 노트에 적어 두면 50번이면 됩니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>레슨 5에서 단순 재귀 피보나치는 O(2ⁿ)이라 fib(50)이 사실상 끝나지 않는다고 했습니다. 같은 계산을 수없이 되풀이하기 때문입니다. 한 번 푼 답을 적어 두면 O(n)으로 끝납니다. 이 아이디어가 동적 계획법(DP, Dynamic Programming)입니다. 최적 경로, 편집 거리(두 글을 같게 만드는 최소 수정 횟수), 음성 인식의 Viterbi, 강화학습의 가치 반복이 모두 DP입니다. 반대로 그리디(greedy)는 매 순간 가장 좋아 보이는 선택만 합니다. 단순하고 빠르지만 항상 맞지는 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>DP는 시험 공부용 정리 노트입니다. 어려운 문제를 풀다가 나온 작은 공식을 노트에 적어 두면, 다음에 같은 공식이 나왔을 때 다시 만들지 않고 노트를 봅니다. 그리디는 배고플 때 눈앞에서 가장 가까운 식당에 들어가는 방식입니다. 대개 괜찮지만, 조금 더 걸으면 훨씬 좋은 식당이 있었을 수도 있습니다. 다만 DP 노트는 "작은 문제의 답이 큰 문제 답의 재료가 될 때"만 쓸모가 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">최적 부분 구조(optimal substructure)</span>는 큰 문제의 가장 좋은 답(최적해)이 작은 문제들의 가장 좋은 답으로 이루어진다는 성질입니다. <span class="term">중복 부분 문제(overlapping subproblems)</span>는 같은 작은 문제가 여러 번 나온다는 성질입니다. DP는 이 둘이 있을 때 씁니다.</li>
+      <li>DP 구현은 두 가지입니다. <span class="term">메모이제이션(memoization)</span>은 위에서 아래로 재귀하며 결과를 저장합니다. <span class="term">타뷸레이션(tabulation)</span>은 아래에서 위로 표를 채웁니다.</li>
+      <li><span class="term">그리디(greedy)</span>는 매 단계에서 지금 가장 좋은 선택을 하고 되돌리지 않습니다. <b>탐욕 선택 성질</b>(지금의 최선이 전체의 최선에 들어간다는 성질)과 최적 부분 구조가 있어야 최적해가 보장됩니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 어느 나라 동전이 1원, 4원, 5원뿐입니다. 8원을 내야 합니다. 큰 동전부터 쓰면 5 + 1 + 1 + 1 = 4개입니다. 그런데 4 + 4 = 2개로도 됩니다. 눈앞에서 가장 큰 것을 고르는 방법(그리디)이 항상 최선은 아닙니다.</p><p>그래서 작은 금액부터 노트에 적습니다. 1원은 1개, 2원은 2개, 3원은 3개, 4원은 1개(4원 동전), 5원은 1개... 8원은 (4원의 답 1) + 1 = 2개로 찾아집니다. 한 번 구한 답을 노트에 적어 두고 다시 쓰는 방법이 곧 <b>동적 계획법</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1950년대 · 리처드 벨먼</b>RAND 연구소에서 큰 최적화 문제를 단계로 쪼개 결과를 다시 쓰는 동적 계획법을 정리했습니다. 이름의 유래는 본인 자서전에 나오는데, 학자들이 의문을 제기하기도 합니다. <em>그런데</em> 모든 문제가 부분 해를 저장해야 하는 것은 아닙니다.</li>
+      <li><b>1952 · 데이비드 허프만</b>MIT 학생 시절 과제로 떠올렸다고 알려진 허프만 부호(자주 나오는 글자에 짧은 부호를 주는 압축법)는, 빈도가 낮은 둘을 합치는 그리디로 최적해를 얻습니다. <em>그런데</em> 그리디는 조건이 맞을 때만 최적입니다.</li>
+      <li><b>1976 · 헌트와 맥일로이</b>Bell 연구소에서 두 파일의 최장 공통 부분 수열(LCS)을 구하는 방식으로 diff(두 파일의 다른 곳을 찾는 도구) 알고리즘을 만들었습니다. <em>그런데</em> 이것들은 모든 상태를 다 따져 볼 수 있는 문제입니다. 상태가 너무 많은 AI 문제는 탐색이 필요합니다. 다음 레슨에서 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">피보나치: 메모이제이션 vs 타뷸레이션</div>
+<pre class="code"><code>from functools import lru_cache
+
+@lru_cache(maxsize=None)      # 메모이제이션 (Top-down)
+def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+
+def fib_tab(n):               # 타뷸레이션 (Bottom-up)
+    dp = [0, 1] + [0] * (n - 1)
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]
+
+print(fib(50), fib_tab(50))   # 12586269025 12586269025</code></pre>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>메모이제이션</th><th>타뷸레이션</th></tr>
+      <tr><td>방향</td><td>위에서 아래 (재귀)</td><td>아래에서 위 (반복)</td></tr>
+      <tr><td>계산하는 것</td><td>필요한 하위 문제만</td><td>표 전체</td></tr>
+      <tr><td>단점</td><td>재귀 깊이 한계</td><td>필요 없는 칸도 계산</td></tr>
+    </table></div>
+    <p>fib(5) 단순 재귀는 호출이 15번이지만, 메모이제이션은 fib(0)~fib(5)를 각각 한 번씩만 계산합니다. 시간이 O(2ⁿ)에서 O(n)으로 바뀝니다. DP를 만드는 순서는 <b>(1) 상태 정의 (2) 점화식 (3) 초기값 (4) 채우는 순서</b>입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 0/1 배낭 표 채우기</div>
+    <p>배낭 용량(담을 수 있는 무게)은 7 입니다. 물건 (무게, 가치)는 1:(1,1), 2:(3,4), 3:(4,5), 4:(5,7) 입니다. 각 물건은 넣거나 안 넣거나, 하나뿐입니다(0/1). dp[i][c] 는 앞의 i개 물건 중에서 용량 c 로 얻을 수 있는 최대 가치입니다.</p>
+    <div class="formula">dp[i][c] = max( dp[i−1][c], dp[i−1][c−wᵢ] + vᵢ )<small>i번째 물건을 안 넣는 경우와 넣는 경우(무게만큼 용량이 줄고 가치가 더해집니다) 중 큰 값을 고릅니다. 넣을 수 있는 경우는 c ≥ wᵢ 일 때뿐입니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>c</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+      <tr><td>i=0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>i=1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>i=2</td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+      <tr><td>i=3</td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>6</td><td>6</td><td>9</td></tr>
+      <tr><td>i=4</td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>7</td><td>8</td><td>9</td></tr>
+    </table></div>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">몇 칸을 직접 계산</span></summary><div class="pbody"><ol>
+      <li>dp[2][4]: 물건 2(3,4). 안 넣으면 dp[1][4] = 1, 넣으면 dp[1][1] + 4 = 1 + 4 = 5 입니다. 큰 값은 <b>5</b></li>
+      <li>dp[3][7]: 물건 3(4,5). 안 넣으면 dp[2][7] = 5, 넣으면 dp[2][3] + 5 = 4 + 5 = 9 입니다. 큰 값은 <b>9</b></li>
+      <li>dp[4][5]: 물건 4(5,7). 안 넣으면 dp[3][5] = 6, 넣으면 dp[3][0] + 7 = 7 입니다. 큰 값은 <b>7</b></li>
+      <li>dp[4][7]: 안 넣으면 dp[3][7] = 9, 넣으면 dp[3][2] + 7 = 1 + 7 = 8 입니다. 큰 값은 <b>9</b> 이므로 최종 답은 9 입니다 (물건 2와 3: 무게 3+4 = 7, 가치 4+5 = 9).</li>
+    </ol></div></details>
+    <p>시간은 O(N·W), 공간도 O(N·W)입니다(바로 앞 행만 필요하므로 O(W)로 줄일 수 있습니다). 걸리는 시간이 입력의 길이가 아니라 W의 값에 비례하므로 <b>의사 다항 시간</b>이라 부릅니다(레슨 10).</p>
+  </div>
+
+  <div class="blk"><div class="lab">LCS(최장 공통 부분 수열)</div>
+    <p>두 문자열에서 <b>순서는 지키면서 둘 다에 들어 있는 가장 긴 글자 모음</b>(부분 수열)을 찾습니다. 붙어 있을 필요는 없습니다(붙어 있어야 하면 최장 공통 부분 문자열입니다). dp[i][j] 는 X의 앞 i글자와 Y의 앞 j글자의 LCS 길이입니다. 글자가 같으면 대각선 값 + 1 이고, 다르면 위쪽과 왼쪽 중 큰 값입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>X \ Y</th><th>-</th><th>B</th><th>D</th><th>C</th><th>B</th></tr>
+      <tr><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>A</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>B</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>C</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+      <tr><td>B</td><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td></tr>
+    </table></div>
+    <p>X = ABCB, Y = BDCB 의 LCS 길이는 맨 오른쪽 아래 칸의 <b>3</b>이고, 그 수열은 BCB 입니다. 예를 들어 (C, C) 칸은 대각선 값 1 + 1 = 2, 마지막 (B, B) 칸은 대각선 값 2 + 1 = 3 입니다. 시간과 공간은 O(m·n)입니다. diff 도구, 유전자 서열 비교, 편집 거리와 같은 계열입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">그리디: 성립 조건과 반례</div>
+    <ul class="plain">
+      <li><b>탐욕 선택 성질</b> 지금 고른 최선의 선택을 포함하는 최적해가 적어도 하나는 있다는 성질입니다(모든 최적해에 들어간다는 뜻은 아닙니다).</li>
+      <li><b>최적 부분 구조</b> 선택하고 남은 문제의 최적해가 전체 최적해를 이룬다는 성질입니다.</li>
+      <li>성립하는 예는 활동 선택(끝나는 시간이 빠른 순), 허프만 부호, 크루스칼·프림(MST), 다익스트라, 쪼갤 수 있는 배낭(fractional knapsack)입니다.</li>
+    </ul>
+    <p>동전 문제로 반례를 봅니다. 동전이 {1, 4, 5}원이고 8원을 만들 때 가장 적은 개수는?</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">그리디는 4개, 최적은 2개</span></summary><div class="pbody"><ol>
+      <li>그리디: 가장 큰 5원을 먼저 씁니다. 남은 3원에는 4원을 못 쓰니 1원 3개를 씁니다. 5 + 1 + 1 + 1 로 <b>4개</b>입니다.</li>
+      <li>최적: 4 + 4 로 <b>2개</b>입니다. 그리디가 5를 고른 순간 4 + 4 의 길이 막혔습니다.</li>
+      <li>DP 로 푸는 표(금액 a 를 만드는 최소 동전 개수)는 d[0..8] = 0, 1, 2, 3, 1, 1, 2, 3, <b>2</b> 입니다. 식은 d[a] = min(d[a−c] + 1) 입니다. d[8] = min(d[7]+1 = 4, d[4]+1 = 2, d[3]+1 = 4) = 2 입니다.</li>
+    </ol></div></details>
+    <p>우리나라 동전(1, 5, 10, 50, 100, 500)은 각 동전이 다음 동전의 약수(나누어떨어지게 하는 수)라서 그리디가 항상 최적입니다. 동전이 이런 배수 관계가 아니면 DP를 써야 합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>그리디</th><th>동적 계획법</th></tr>
+      <tr><td>선택</td><td>지금 최선, 되돌리지 않음</td><td>모든 하위 해를 저장해 비교</td></tr>
+      <tr><td>최적 보장</td><td>조건 만족 시에만</td><td>최적 부분 구조면 항상</td></tr>
+      <tr><td>속도·코드</td><td>빠르고 단순</td><td>표 크기만큼 느리고 복잡</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정: 0/1 배낭은 그리디가 아니다</b>무게 대비 가치가 좋은 것부터 넣는 그리디는 물건을 쪼갤 수 있는 배낭에서만 최적입니다. 0/1 배낭은 DP로 풉니다. 또 분할 정복과 DP는 둘 다 문제를 쪼개지만, DP는 하위 문제가 서로 겹칩니다.</div>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>diff 와 최장 공통 부분 수열</b>유닉스의 diff 는 두 파일에서 공통으로 이어지는 줄(최장 공통 부분 수열)을 찾아 바뀐 줄만 보여 줍니다. 이 논문은 파일 비교를 LCS 로 풀어 효율적으로 만든 것으로 알려져 있습니다. 우리가 쓰는 도구 뒤에도 DP 표가 숨어 있다는 것을 알 수 있습니다.<small class="src">출처: Hunt·McIlroy, An Algorithm for Differential File Comparison, Bell Labs CSTR 41, 1976</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">배낭 표와 동전 반례를 코드로 확인</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>0/1 배낭 표를 채우고 마지막 행을 확인합니다.<pre class="code"><code>items = [(1, 1), (3, 4), (4, 5), (5, 7)]
+W = 7
+n = len(items)
+dp = [[0] * (W + 1) for _ in range(n + 1)]
+for i, (w, v) in enumerate(items, 1):
+    for c in range(W + 1):
+        dp[i][c] = dp[i - 1][c]
+        if c &gt;= w:
+            dp[i][c] = max(dp[i][c], dp[i - 1][c - w] + v)
+for row in dp:
+    print(row)</code></pre><span class="out">예상 결과: [0, 0, 0, 0, 0, 0, 0, 0] / [0, 1, 1, 1, 1, 1, 1, 1] / [0, 1, 1, 4, 5, 5, 5, 5] / [0, 1, 1, 4, 5, 6, 6, 9] / [0, 1, 1, 4, 5, 7, 8, 9]</span></li>
+        <li>동전 {1, 4, 5}로 8원을 만들 때 그리디와 DP 를 비교합니다.<pre class="code"><code>coins, amount = (1, 4, 5), 8
+greedy, left = 0, amount
+for c in sorted(coins, reverse=True):
+    greedy += left // c
+    left %= c
+d = [0] + [99] * amount
+for a in range(1, amount + 1):
+    d[a] = min(d[a - c] + 1 for c in coins if a &gt;= c)
+print(greedy, d[amount])</code></pre><span class="out">예상 결과: 4 2</span></li>
+        <li>LCS 길이를 구합니다.<pre class="code"><code>def lcs(x, y):
+    t = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]
+    for i in range(1, len(x) + 1):
+        for j in range(1, len(y) + 1):
+            if x[i - 1] == y[j - 1]:
+                t[i][j] = t[i - 1][j - 1] + 1
+            else:
+                t[i][j] = max(t[i - 1][j], t[i][j - 1])
+    return t[-1][-1]
+
+print(lcs(&quot;ABCB&quot;, &quot;BDCB&quot;))</code></pre><span class="out">예상 결과: 3</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계의 coins 를 (1, 5, 10) 으로 바꾸면 그리디와 DP 가 같아질까요? (1, 4, 5) 에 amount 13 도 시험해 보세요.</p>
+      <details><summary>결과 확인</summary><p>(1, 5, 10)은 8원이 4개, 12원이 3개로 그리디와 DP 결과가 같습니다. 각 동전이 다음 동전의 약수이기 때문입니다. 반면 (1, 4, 5)에 13원은 그리디가 5개(5+5+1+1+1), DP가 3개(5+4+4)로 서로 달라집니다. 표의 마지막 칸 9는 레슨 본문과 같습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>DP 는 기억하는 재귀</b> 같은 계산을 노트에 적어 두고 다시 쓰는 것입니다.</p><p><b>만드는 순서</b> 상태 → 점화식 → 초기값 → 채우는 순서입니다.</p><p><b>배낭은 한 쌍</b> 쪼갤 수 없으면 0/1 배낭이라 DP, 쪼갤 수 있으면 그리디입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">계단 오르기 DP</p>
+      <p>계단을 한 번에 1칸 또는 2칸씩 올라 5칸 계단을 오르는 방법은 모두 몇 가지인가요? 점화식(앞의 값으로 다음 값을 구하는 식)과 표를 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>n칸에 도착하는 마지막 걸음은 1칸(n−1에서) 아니면 2칸(n−2에서)입니다.</p></details>
+      <details><summary>힌트 2</summary><p>ways[0] = 1, ways[1] = 1 로 시작해 ways[n] = ways[n−1] + ways[n−2] 를 채웁니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>ways = 1, 1, 2, 3, 5, 8 (n = 0~5). 따라서 5칸은 <b>8가지</b>입니다. 점화식이 피보나치와 같고, 타뷸레이션으로 O(n)에 구합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>동적 계획법을 쓰기 위한 두 가지 성질은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="정렬된 입력과 해시는 이진 탐색이나 조회에 쓰는 조건입니다. DP의 성질은 부분 구조와 중복 하위 문제입니다.">정렬된 입력과 해시 함수</button>
+        <button class="opt" type="button" data-ok>최적 부분 구조와 중복 부분 문제</button>
+        <button class="opt" type="button" data-why="음수 간선 없음과 사이클 없음은 그래프 알고리즘의 전제 조건입니다. DP의 핵심 성질과는 다릅니다.">음수 간선 없음과 사이클 없음</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>큰 문제가 작은 문제의 최적해로 이루어지고(구조), 같은 작은 문제가 반복되어야(중복) 저장하는 보람이 있습니다. 구조와 중복, 둘 다 있어야 노트가 쓸모 있습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>메모이제이션과 타뷸레이션의 차이로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="방향이 뒤바뀌었습니다. 아래에서 위로 표를 채우는 것은 타뷸레이션이고 재귀하며 저장하는 것은 메모이제이션입니다.">메모이제이션은 반복문으로 표를 채운다</button>
+        <button class="opt" type="button" data-why="둘 다 같은 DP라서 시간 복잡도는 보통 같습니다. 차이는 구현 방향과 필요한 칸만 계산하느냐입니다.">타뷸레이션만 중복 계산을 막는다</button>
+        <button class="opt" type="button" data-ok>메모이제이션은 재귀로 내려가며 결과를 저장한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>메모이제이션 = Top-down 재귀 + 캐시, 타뷸레이션 = Bottom-up 반복 + 표. 둘 다 중복 계산을 막습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>동전 {1, 4, 5}원으로 8원을 만들 때 그리디(큰 동전 먼저)가 만드는 동전 개수와 최적 개수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="그리디도 최적도 2개라는 뜻인데 그리디는 5+1+1+1 로 4개가 됩니다. 이 문제가 그리디의 반례입니다.">둘 다 2개</button>
+        <button class="opt" type="button" data-ok>그리디 4개, 최적 2개</button>
+        <button class="opt" type="button" data-why="그리디가 2개라는 계산은 틀립니다. 5를 먼저 고르면 남는 3원은 1원 3개로 채워 모두 4개입니다.">그리디 2개, 최적 4개</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>그리디는 5, 1, 1, 1 로 4개, 최적은 4 + 4 로 2개입니다. 큰 동전부터가 안 맞는 대표 반례입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 그리디 알고리즘으로 최적해를 구할 수 없어 동적 계획법을 써야 하는 문제는? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="최소 신장 트리는 크루스칼·프림 같은 그리디로 최적해가 보장됩니다. 가장 싼 간선부터 고르는 방식이 맞습니다.">최소 신장 트리</button>
+        <button class="opt" type="button" data-why="활동 선택은 끝나는 시간이 빠른 순으로 고르는 그리디가 최적입니다. 대표적인 그리디 예제입니다.">활동 선택 문제</button>
+        <button class="opt" type="button" data-why="허프만 부호는 빈도가 가장 낮은 두 노드를 합치는 그리디로 최적 부호를 만듭니다. DP가 필요하지 않습니다.">허프만 부호화</button>
+        <button class="opt" type="button" data-ok>0/1 배낭 문제</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>0/1 배낭은 물건을 쪼갤 수 없어서 그리디가 최적을 보장하지 못하고 DP로 풉니다. 분할 가능 배낭은 그리디. 이 한 쌍을 꼭 구분하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADP</span></div>
+    <p>정보처리기사는 DP의 정의(작은 문제의 결과를 저장해 다시 쓰기), 그리디와 DP의 구분, 피보나치 계산 횟수를 묻습니다. ADP·AICE 에서는 알고리즘 개념 비교로 가끔 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>편집 거리(Levenshtein)</b> 두 문자열을 같게 만드는 최소 수정 횟수입니다. 맞춤법 교정과 닮은 정도 재기에 씁니다.</li>
+      <li><b>Viterbi 알고리즘</b> 은닉 마르코프 모델(겉으로 안 보이는 상태가 바뀌는 확률 모델)에서 가장 그럴듯한 상태 순서를 DP로 찾습니다.</li>
+      <li><b>가치 반복과 벨만 방정식</b> 강화학습(시행착오로 배우는 AI)에서 쓰는 DP이며 apps 책에서 이어집니다.</li>
+      <li><b>배낭 1차원 최적화</b> 용량을 뒤에서 앞으로 훑어서 공간을 O(W)로 줄이는 방법입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>지금까지는 "답이 있는 문제를 정확히 푸는" 알고리즘이었습니다. 다음 레슨 8에서는 답이 바로 보이지 않는 거대한 상태 공간을 똑똑하게 탐색하는 AI 탐색을 배웁니다. 강화학습의 DP는 <a href="apps.html#l5">apps.html#l5</a>에서 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

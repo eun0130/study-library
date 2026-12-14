@@ -1,0 +1,169 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 12</span></div>
+  <h2>결함 예측이란</h2>
+  <p class="hook">테스트할 시간이 하루뿐인데 파일이 1,000개라면, 어느 파일부터 열어 보시겠어요? 이 질문에 숫자로 답하는 기술이 결함 예측입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>소프트웨어 프로젝트에는 늘 테스트할 시간, 코드 리뷰할 사람이 모자랍니다. 모든 파일을 똑같이 꼼꼼히 볼 수는 없습니다. 그런데 버그는 고르게 퍼져 있지 않고 <b>일부 파일에 몰리는 경향</b>이 있다고 여러 연구가 보고해 왔습니다. 그렇다면 "버그가 있을 가능성이 높은 곳"을 먼저 보면 같은 시간으로 더 많은 버그를 잡을 수 있습니다. 결함 예측(defect prediction)은 그 가능성을 과거 데이터로 계산해 주는 모델입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>병원 건강검진을 떠올려 보세요. 모든 사람에게 정밀 검사를 해 줄 수는 없으니, 나이·흡연·가족력 같은 <b>위험 요인</b>으로 위험도가 높은 사람을 먼저 불러 검사합니다. 결함 예측에서 환자는 소스 파일(또는 커밋)이고, 위험 요인은 코드 길이, 복잡도, 최근 얼마나 자주 바뀌었는지 같은 <b>지표(metric)</b>입니다. 검사 결과가 "위험 높음"이라고 해서 반드시 병이 있다는 뜻이 아니듯, 모델의 점수도 "확률"일 뿐입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">결함(defect)</span>은 코드 속 오류(버그)입니다. 결함 예측은 "이 단위에 결함이 있을까?"를 맞히는 <b>분류 문제</b>(있다 1 / 없다 0)입니다. 정답을 아는 과거 데이터로 배우므로 지도학습입니다(<a href="ml.html">ml.html</a> 참고).</li>
+      <li><span class="term">예측 단위</span>가 둘로 나뉩니다. <b>파일·모듈 단위</b>는 "이 파일에 버그가 숨어 있나?"를 묻고, <b>커밋 단위(JIT, Just-In-Time)</b>는 "방금 올린 이 변경이 버그를 만들었나?"를 묻습니다. JIT는 변경 직후, 작성자가 기억하고 있을 때 알려 줄 수 있다는 장점이 있습니다.</li>
+      <li><span class="term">비용 관점</span>: 틀리는 두 방식의 값이 다릅니다. 결함을 놓치면(거짓 음성) 사용자에게 버그가 갑니다. 멀쩡한 파일을 의심하면(거짓 양성) 검사 시간만 버립니다. 모델은 이 비용을 저울질하는 도구입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 파일이 100개, 그중 결함 파일이 15개이고, 하루에 20개 파일만 검사할 수 있다고 합시다. 무작위로 20개를 고르면 평균적으로 결함 파일은 20 x 0.15 = 3개쯤 만납니다.</p><p>만약 "위험해 보이는 순서"를 알려 주는 점수가 있어 상위 20개를 골랐더니 9개를 만났다면 어떨까요? 같은 하루로 결함을 3배 찾은 셈입니다. 이것이 곧 <b>결함 예측의 가치</b>입니다. 모델이 완벽하지 않아도, 무작위보다 낫기만 하면 자원을 아낄 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1976 · McCabe, "A Complexity Measure"</b>프로그램이 복잡할수록 시험하기 어렵다고 보고, 제어 흐름 그래프로 복잡도를 숫자로 만들었습니다(IEEE TSE). <em>그런데</em> 이 숫자가 실제 버그와 얼마나 관련 있는지는 데이터로 따져 봐야 했습니다.</li>
+      <li><b>1990년대~2000년대 초 · 프로젝트 이력 데이터 축적</b>버전 관리 시스템과 버그 추적 시스템이 널리 쓰이며 "어느 변경이 어느 버그와 이어지는지" 기록이 쌓였습니다. <em>그런데</em> 두 기록을 어떻게 연결해 정답(라벨)을 만들지가 문제였습니다.</li>
+      <li><b>2005 · Śliwerski, Zimmermann, Zeller</b>MSR 2005 논문 "When do changes induce fixes?"에서 버그 수정과 그 원인 변경을 잇는 방법(훗날 SZZ로 불림)을 제안했습니다. <em>그런데</em> 라벨이 생겼으니 이제 어떤 지표로 어떻게 학습할지가 남았습니다.</li>
+      <li><b>2007 · Menzies, Greenwald, Frank</b>IEEE TSE 논문에서 NASA 프로젝트의 정적 코드 지표로 결함 예측기를 학습했습니다. 어떤 지표를 쓰느냐보다 어떻게 학습기를 쓰느냐가 중요하다고 주장했습니다. <em>그런데</em> 파일 단위는 너무 크고, 변경 직후에 알려 주면 더 좋겠다는 요구가 생겼습니다.</li>
+      <li><b>2013 · Kamei 등, JIT 품질 보증</b>파일이 아니라 <b>변경(커밋)</b>을 예측하는 대규모 연구를 IEEE TSE에 냈습니다. 다음 레슨에서는 이런 모델이 먹는 재료, 즉 지표와 라벨 만드는 법을 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">프로젝트 흐름 지도</div>
+    <figure><div class="svgbox"><svg viewBox="0 0 320 90" role="img" aria-label="결함 예측 프로젝트 5단계 흐름">
+      <rect x="4" y="30" width="56" height="30" rx="6" fill="none" stroke="var(--a1)" stroke-width="1.5"/>
+      <rect x="68" y="30" width="56" height="30" rx="6" fill="none" stroke="var(--a1)" stroke-width="1.5"/>
+      <rect x="132" y="30" width="56" height="30" rx="6" fill="none" stroke="var(--a1)" stroke-width="1.5"/>
+      <rect x="196" y="30" width="56" height="30" rx="6" fill="none" stroke="var(--a1)" stroke-width="1.5"/>
+      <rect x="260" y="30" width="56" height="30" rx="6" fill="none" stroke="var(--a1)" stroke-width="1.5"/>
+      <text x="32" y="49" font-size="10" text-anchor="middle" fill="currentColor">데이터</text>
+      <text x="96" y="49" font-size="10" text-anchor="middle" fill="currentColor">지표·라벨</text>
+      <text x="160" y="49" font-size="10" text-anchor="middle" fill="currentColor">모델</text>
+      <text x="224" y="49" font-size="10" text-anchor="middle" fill="currentColor">평가</text>
+      <text x="288" y="49" font-size="10" text-anchor="middle" fill="currentColor">배포</text>
+      <path d="M60 45H68M124 45H132M188 45H196M252 45H260" stroke="var(--a1)" stroke-width="1.5"/>
+      <text x="160" y="80" font-size="9" text-anchor="middle" fill="currentColor">결과가 나쁘면 앞 단계로 돌아갑니다</text>
+    </svg></div><p class="cap">이 책의 흐름: 레슨 2는 지표·라벨, 3~8은 모델·평가·해석, 9~11은 LLM, 12는 배포입니다.</p></figure>
+    <div class="tbl"><table>
+      <tr><th>단위</th><th>묻는 말</th><th>장점</th></tr>
+      <tr><td class="id">파일·모듈</td><td>이 파일에 버그가 있나</td><td>지표 수집이 쉬움</td></tr>
+      <tr><td class="id">커밋(JIT)</td><td>이 변경이 버그를 만들었나</td><td>변경 직후 알림, 범위 좁음</td></tr>
+    </table></div>
+    <div class="note"><b>헷갈리기 쉬운 점</b> 결함 예측은 "버그가 있다"를 확정하지 않습니다. 검사 우선순위를 정하는 보조 도구입니다. 또 정적 분석 도구(코드를 읽고 규칙 위반을 찾는 도구)와 달리, 과거 데이터에서 통계적으로 배운다는 점이 다릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Windows Server 2003의 코드 변경량과 결함 밀도</b>Nagappan과 Ball은 Microsoft의 Windows Server 2003 자료로 "코드가 얼마나 바뀌었나(churn)"를 파일 크기 등에 견준 <b>상대 지표</b>로 만들면 결함 밀도를 잘 가려낸다고 ICSE 2005에서 보고했습니다. 절대 변경량만 쓰면 예측이 좋지 않았다고 합니다. 교훈은 "지표를 어떻게 가공하느냐가 중요하다"입니다.<small class="src">출처: Nagappan, N. and Ball, T., Use of Relative Code Churn Measures to Predict System Defect Density, ICSE 2005, pp. 284-292.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">"어느 파일부터 볼까"를 숫자로 비교하기</p>
+      <p class="pm">준비물: 브라우저의 Google Colab 또는 python + numpy · 약 10분 (모두 가상 예시 데이터)</p>
+      <ol class="steps">
+        <li>아래 코드를 복사해 실행합니다. 파일 100개 중 결함이 있는 파일을 난수로 만들고, 결함 파일에 조금 더 높은 점수를 주는 "모델 점수"를 가상으로 만듭니다.
+<pre class="code">import numpy as np
+
+rng = np.random.default_rng(0)
+n_files = 100
+buggy = rng.random(n_files) &lt; 0.15          # 약 15%가 결함 파일
+score = np.where(buggy, rng.normal(0.65, 0.2, n_files),
+                        rng.normal(0.40, 0.2, n_files))  # 모델 점수(가상)
+print("전체 파일:", n_files, "/ 결함 파일:", int(buggy.sum()))
+
+budget = 20                                  # 검사할 수 있는 파일 수
+rand_pick = rng.choice(n_files, budget, replace=False)
+top_pick = np.argsort(-score)[:budget]
+print("무작위 20개로 찾은 결함:", int(buggy[rand_pick].sum()))
+print("점수 상위 20개로 찾은 결함:", int(buggy[top_pick].sum()))
+
+# 비용 관점 (가상 비용: 놓친 결함 1건 50, 헛수고 검사 1건 1)
+cost_fn, cost_fp = 50, 1
+wasted = int((~buggy[top_pick]).sum())
+missed = int(buggy[np.argsort(-score)[budget:]].sum())
+print("점수 순 검사 시 헛수고 개수:", wasted)
+print("총 비용:", wasted * cost_fp + missed * cost_fn)
+print("전부 안 보면 총 비용:", int(buggy.sum()) * cost_fn)</pre>
+        <span class="out">예상 결과: 전체 파일: 100 / 결함 파일: 15, 무작위 20개로 찾은 결함: 3, 점수 상위 20개로 찾은 결함: 9, 점수 순 검사 시 헛수고 개수: 11, 총 비용: 311, 전부 안 보면 총 비용: 750 (numpy 버전이 다르면 난수 결과가 달라질 수 있습니다)</span></li>
+        <li>무작위와 점수 순의 차이를 봅니다.<span class="out">관찰할 점: 같은 20개 검사인데 3개 대 9개</span></li>
+        <li>비용 줄을 봅니다. 점수 순 검사는 헛수고 11건이 있어도 총 비용이 311로, 아무것도 안 하는 750보다 낮습니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>budget</code>을 10과 40으로 바꿔 보세요. 검사 예산이 늘수록 찾는 결함이 어떻게 변하나요? <code>cost_fn</code>을 5로 낮추면 총 비용 비교가 어떻게 되나요?</p>
+      <details><summary>결과 확인</summary><p>예산이 늘면 찾는 결함도 늘지만, 점수가 좋아도 하위권에 숨은 결함은 남습니다. 놓친 결함의 값(cost_fn)이 작아지면 "안 보는 것"과의 격차가 줄어듭니다. 비용 값에 따라 최선의 선택이 달라진다는 것이 비용 관점의 핵심입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>파일은 건물, 커밋은 공사</b> 파일 단위는 "이 건물에 하자가 있나", JIT는 "방금 한 공사가 하자를 만들었나"를 묻습니다.</p><p><b>놓침은 비싸고 헛걸음은 싸다</b> 보통 거짓 음성이 거짓 양성보다 비쌉니다(상황에 따라 반대일 수 있음).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내 팀에 적용하면? (역할극)</p>
+      <p>당신은 5명 팀의 리더입니다. 이번 릴리스 전 코드 리뷰 시간이 이틀뿐입니다. 결함 예측 모델 점수를 어떤 단위(파일 / 커밋)로 받으면 좋을지, 이유 한 줄과 함께 고르세요.</p>
+      <details><summary>힌트 1</summary><p>리뷰는 보통 "변경 하나"를 보는 일입니다.</p></details>
+      <details><summary>힌트 2</summary><p>릴리스 직전에는 이미 수백 개 변경이 쌓여 있습니다. 둘 다 쓸 수는 없을까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>둘 다 유용하지만, 리뷰에는 커밋(JIT) 단위가 맞습니다. 리뷰 대상이 변경이고, 작성자가 기억할 때 위험 신호를 받을 수 있기 때문입니다. 릴리스 직전 전체 점검에는 파일 단위 점수로 "오래 바뀌어 온 위험 파일"을 먼저 훑는 방식이 좋습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기</p>
+      <p>"결함 예측 모델이 이 파일을 0.9로 점수 줬으니 이 파일에는 버그가 확실히 있다." 이 문장에서 틀린 곳을 찾으세요.</p>
+      <details><summary>힌트 1</summary><p>점수는 어떤 종류의 숫자인가요?</p></details>
+      <details><summary>힌트 2</summary><p>"확실히"라는 단어를 지켜볼 수 있을까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>점수는 과거 데이터에서 본 패턴에 따른 가능성(확률 비슷한 값)이지 확정이 아닙니다. 0.9여도 버그가 없을 수 있고 0.1이어도 있을 수 있습니다. 그래서 "검사 우선순위"로만 씁니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>결함 예측은 머신러닝의 어떤 문제 유형에 가장 가깝나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>있다/없다를 맞히는 분류</button>
+        <button class="opt" type="button" data-why="연속된 숫자를 맞히는 회귀는 결함 개수를 예측할 때 쓰지만, 기본 문제는 있다/없다 분류입니다.">숫자를 맞히는 회귀만 해당</button>
+        <button class="opt" type="button" data-why="정답(결함 여부) 라벨이 있는 과거 데이터를 쓰므로 비지도 군집이 아닙니다.">정답 없이 묶는 군집</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 1이면 결함, 0이면 정상으로 두고 배우는 지도학습 분류입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>JIT(Just-In-Time) 결함 예측이 예측하는 단위는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="전체 프로젝트 단위로 예측하면 어디를 고칠지 알 수 없어서 JIT의 취지와 다릅니다.">프로젝트 전체</button>
+        <button class="opt" type="button" data-ok>커밋(변경) 하나</button>
+        <button class="opt" type="button" data-why="소스 파일 단위는 JIT가 아니라 전통적인 파일 단위 예측입니다.">소스 파일 하나</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 변경이 막 올라온 시점에 알려 주므로 "Just-In-Time"입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>검사 예산이 20개 파일일 때 모델의 가치를 가장 잘 보여 주는 비교는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모델이 쓸모 있으려면 아무것도 안 하는 것이 아니라 무작위 선택 같은 대안보다 나아야 합니다.">모델 없이 아무것도 안 할 때와 비교</button>
+        <button class="opt" type="button" data-ok>같은 20개를 무작위로 고를 때와 비교</button>
+        <button class="opt" type="button" data-why="학습 데이터 정확도는 외운 정도를 재서 실제 가치와 거리가 있습니다.">학습 데이터에서의 정확도만 비교</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 같은 노력으로 무작위보다 더 많은 결함을 찾는지가 가치의 기준입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 함정</small>"모델이 0.8 점수를 준 파일 3개를 검사했더니 결함이 없었다. 그러므로 모델은 쓸모없다." 옳은 평가는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="몇 개의 사례로 모델 전체를 판단하는 것은 표본이 너무 작아 성급합니다.">맞다. 3번 틀렸으니 폐기한다</button>
+        <button class="opt" type="button" data-ok>표본이 작다. 전체 파일에서 무작위 선택과 비교해 평가해야 한다</button>
+        <button class="opt" type="button" data-why="점수가 높을수록 결함 가능성이 높다는 뜻이지, 결함이 없다는 뜻이 아닙니다.">점수가 높을수록 결함이 없다는 뜻이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 확률 점수는 한두 사례가 아니라 많은 파일에서의 평균 성능으로 판단합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ISTQB Foundation</span><span class="chip">빅데이터분석기사</span><span class="chip">ADsP</span></div><p>ISTQB(국제 소프트웨어 테스트 자격)에서는 "결함은 한곳에 몰리는 경향이 있다"는 결함 집중 원리가 나옵니다. 데이터 분석 자격시험에서는 분류 문제와 평가 지표가 자주 나옵니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>지도학습 분류</b> 분류 문제의 기본은 <a href="ml.html">ml.html</a> 에서 복습하세요.</li>
+    <li><b>정적 분석 도구</b> 규칙 기반으로 결함을 찾는 도구와 예측 모델의 차이를 비교해 보세요.</li>
+    <li><b>JIT 결함 예측 논문</b> Kamei 등(2013, IEEE TSE)을 훑어보며 어떤 변경 지표를 썼는지 찾아보세요.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>점수를 만들려면 재료가 필요합니다. 다음 레슨에서는 코드 지표와 프로세스 지표, 그리고 정답(결함 라벨)을 만드는 SZZ 알고리즘을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

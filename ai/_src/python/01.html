@@ -1,0 +1,153 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>변수·자료형·제어문</h2>
+  <p class="hook">0.1 + 0.2 는 0.3 이 아닙니다. 1991년 걸프전에서는 시간을 소수로 바꿀 때 생긴 작은 오차가 미사일 요격 실패의 원인으로 보고서에 올랐습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI 프로젝트에서 전처리(데이터를 쓰기 좋게 손보는 일), 모델 학습, 결과 확인은 거의 다 <b>파이썬(Python)</b> 코드로 합니다. 파이썬은 문법이 짧고 읽기 쉬워서 데이터 과학자들이 가장 많이 씁니다. 그런데 변수와 제어문을 정확히 모르면 NumPy, Pandas, PyTorch 같은 도구(라이브러리)에서 나는 오류 메시지를 읽을 수 없습니다.</p><p>이 레슨은 모든 코드의 바닥에 깔린 <b>값, 자료형, 조건, 반복</b>을 다룹니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>변수는 <b>이름표가 붙은 상자</b>가 아니라 <b>물건에 붙인 포스트잇</b>에 가깝습니다. 값(물건)은 따로 있고, 이름(포스트잇)을 그 값에 붙였다 뗐다 합니다. 같은 물건에 포스트잇 두 장을 붙일 수도 있습니다. 한계: 숫자 같은 작은 값은 포스트잇을 새로 붙여도 원래 물건이 바뀌지 않지만, 리스트처럼 바뀌는 물건은 조심해야 합니다(레슨 2).</p></div>
+  </div>
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key"><li><span class="term">자료형(type)</span>: 값의 종류입니다. <code>int</code>(정수), <code>float</code>(실수), <code>str</code>(문자열), <code>bool</code>(참/거짓), <code>None</code>(값 없음). 파이썬은 변수에 형을 적지 않고, 값이 형을 가집니다(동적 타이핑).</li><li><span class="term">연산자(operator)</span>: <code>/</code> 는 항상 실수 나눗셈, <code>//</code> 는 몫(바닥 나눗셈), <code>%</code> 는 나머지, <code>**</code> 는 거듭제곱입니다.</li><li><span class="term">제어문(control flow)</span>: <code>if/elif/else</code> 로 갈라지고, <code>for</code>(횟수·대상이 정해진 반복)와 <code>while</code>(조건이 참인 동안 반복)으로 되풀이합니다. 파이썬은 <b>들여쓰기(보통 공백 4칸)</b> 자체가 문법입니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 사탕 17개를 친구 5명에게 똑같이 나눠 줍니다. 한 명에게 3개씩 주면 15개를 쓰고 2개가 남습니다.</p><p>파이썬으로 쓰면 <code>17 // 5</code> 는 3, <code>17 % 5</code> 는 2 입니다. 친구 5명을 차례로 부르는 것이 <code>for</code> 문이고, 사탕이 다 떨어질 때까지 "5개씩 묶음 만들기"를 되풀이하는 것이 <code>while</code> 문입니다. 이것이 곧 <b>몫(//)과 나머지(%), 그리고 반복문</b>입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain"><li><b>1991년 · 귀도 판 로섬</b>네덜란드의 프로그래머 귀도 판 로섬이 읽기 쉬운 스크립트 언어를 목표로 만든 Python 을 공개했습니다(첫 공개 0.9.0). 이름은 영국 코미디 쇼 Monty Python 에서 따왔다고 알려져 있습니다. <em>그런데</em> 문법은 쉬워졌지만 숫자를 표현하는 방식(부동소수점)은 컴퓨터의 한계를 그대로 물려받았습니다.</li><li><b>2008년 · Python 3.0</b>문자열을 유니코드(전 세계 글자를 담는 표준)로 바꾸고 <code>print</code> 를 함수로 만드는 등 문법을 정리했습니다. <em>그런데</em> 옛 코드가 그대로 돌아가지 않아 옮겨 가는 데 오래 걸렸고, Python 2 는 2020년 1월 1일에 공식 지원이 끝났습니다.</li><li><b>지금 · 데이터 과학의 공용어</b>문법이 짧아 데이터 분석과 AI 라이브러리가 파이썬 위에 모였습니다. <em>그런데</em> 값 하나하나가 아니라 여러 값을 묶어 다뤄야 합니다. 다음 레슨의 함수와 컬렉션으로 이어집니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">자료형과 연산자</div>
+    <pre class="code"><code>age = 17          # int
+pi = 3.14         # float
+name = "민수"     # str
+ok = age &gt;= 18    # bool
+x = None          # NoneType
+print(type(age), type(ok), ok)
+# &lt;class 'int'&gt; &lt;class 'bool'&gt; False
+print(7 / 2, 7 // 2, 7 % 2, 2 ** 10)
+# 3.5 3 1 1024
+print(-7 // 2, -7 % 2)
+# -4 1
+print(True + True, 10 / 2)
+# 2 5.0</code></pre><div class="tbl"><table><tr><th>형</th><th>예</th><th>메모</th></tr><tr><td><code>int</code></td><td><code>-3, 0, 42</code></td><td>크기 제한 없음(메모리 한도까지)</td></tr><tr><td><code>float</code></td><td><code>3.14, 1e-3</code></td><td>64비트 부동소수점, 오차 있음</td></tr><tr><td><code>str</code></td><td><code>"가나"</code></td><td>바뀌지 않는(불변) 문자 나열</td></tr><tr><td><code>bool</code></td><td><code>True, False</code></td><td><code>int</code> 의 하위형, <code>True == 1</code></td></tr><tr><td><code>None</code></td><td><code>None</code></td><td>값이 없음. 비교는 <code>is None</code></td></tr></table></div><div class="trap"><b>자주 틀리는 함정</b><code>//</code> 는 "소수점 버림"이 아니라 <b>바닥(floor, 내림)</b> 입니다. <code>-7 // 2</code> 는 -3 이 아니라 <b>-4</b> 입니다. 그래서 <code>-7 % 2</code> 는 1 이고, 항상 <code>a == (a//b)*b + a%b</code> 가 성립합니다.</div>
+  </div>
+  <div class="blk"><div class="lab">형 변환과 참/거짓</div>
+    <pre class="code"><code>print(int("42") + 1, str(42) + "1", int(3.9))
+# 43 421 3
+print(bool(""), bool("0"), bool([]), bool(0.0))
+# False True False False
+print(0.1 + 0.2 == 0.3)
+# False  (0.1+0.2 는 0.30000000000000004)
+print(round(2.5), round(3.5))
+# 2 4   (짝수 쪽으로 반올림)
+import math
+print(math.isclose(0.1 + 0.2, 0.3))
+# True</code></pre><p><b>형 변환</b>은 <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code> 로 합니다. <code>int("3.5")</code> 는 오류(ValueError)이고, <code>int(3.9)</code> 는 버림으로 3 입니다. <b>거짓으로 취급하는 값(falsy)</b>은 <code>False</code>, 숫자 0(<code>0</code>, <code>0.0</code>), 비어 있는 것(<code>""</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code>), <code>None</code> 입니다. 그 밖의 기본 자료형 값은 참입니다.</p><div class="trap"><b>자주 틀리는 함정</b><code>bool("False")</code> 는 <b>True</b> 입니다. 내용이 아니라 <b>비어 있는지</b>를 보기 때문입니다. 또 실수는 <code>==</code> 로 비교하지 말고 <code>math.isclose</code> 를 씁니다.</div>
+  </div>
+  <div class="blk"><div class="lab">조건문과 반복문</div>
+    <pre class="code"><code>total = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        continue          # 짝수는 건너뜀
+    total += i
+print(total)              # 9
+n = 10
+while n &gt; 0:
+    n //= 3
+print(n)                  # 0
+print(list(range(2, 10, 3)), list(range(5, 0, -2)))
+# [2, 5, 8] [5, 3, 1]</code></pre><p><code>range(시작, 끝, 간격)</code> 은 <b>끝을 포함하지 않습니다</b>. <code>break</code> 는 반복을 끝내고, <code>continue</code> 는 이번 회차만 건너뜁니다. <code>if/elif/else</code> 는 위에서부터 처음 참인 갈래 하나만 실행합니다.</p><details class="proc"><summary><span class="pid">손으로 따라가기</span><span class="pn">for 문 한 줄씩 추적</span></summary><div class="pbody"><p>코드: <code>t = 0</code>, <code>for i in range(1, 5): t += i * i</code></p><ol><li>i=1: t = 0 + 1 = 1</li><li>i=2: t = 1 + 4 = 5</li><li>i=3: t = 5 + 9 = 14</li><li>i=4: t = 14 + 16 = 30, 끝(5는 포함 안 됨)</li></ol><p>결과 t = 30. 반복 횟수는 4번입니다.</p></div></details>
+  </div>
+  <div class="blk"><div class="lab">f-string 과 문법 규칙</div>
+    <pre class="code"><code>name, score = "하나", 87.456
+print(f"{name}: {score:.1f}점")
+# 하나: 87.5점
+print(f"{score:&gt;8.2f}|{1234567:,}")
+#    87.46|1,234,567
+print(f"{score=}")
+# score=87.456
+print(f"{0.256:.1%}")
+# 25.6%</code></pre><ul class="plain"><li><b>f-string</b>: 문자열 앞에 <code>f</code> 를 붙이고 <code>{식:서식}</code> 으로 값을 끼웁니다.</li><li>서식: <code>.2f</code> 소수 둘째 자리, <code>&gt;8</code> 폭 8 오른쪽 정렬, <code>,</code> 천 단위 쉼표, <code>.1%</code> 퍼센트.</li><li><b>들여쓰기</b>: 같은 블록은 같은 칸 수. 칸 수가 어긋나면 <code>IndentationError</code>, 탭과 공백을 섞으면 그 한 종류인 <code>TabError</code> 가 납니다.</li><li><b>비교 연결</b>: <code>0 &lt; x &lt; 10</code> 처럼 수학식 그대로 쓸 수 있습니다.</li><li><b>논리 연산</b>: <code>and</code>, <code>or</code>, <code>not</code>. 왼쪽에서 결과가 정해지면 오른쪽은 계산하지 않습니다(단락 평가).</li></ul>
+  </div>
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Patriot 미사일 시계 오차 (1991)</b>1991년 걸프전 중 사우디 다란에서 Patriot 방공 포대가 이라크 Scud 미사일을 추적·요격하지 못했고, 미사일은 미군 숙소에 떨어져 28명이 숨졌습니다. 미 회계감사원(GAO)은 시간을 0.1초 단위 정수에서 소수로 바꿀 때 생긴 오차가 원인이라고 보고했습니다. 이 오차는 가동 시간이 길수록 쌓여서 추적 계산이 틀어졌습니다. 당시 포대는 100시간 넘게 연속 가동 중이었습니다. 교훈: 소수 오차는 작아도 누적되면 결과를 바꿉니다.<small class="src">출처: U.S. GAO, Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia (GAO/IMTEC-92-26), 1992</small></div>
+  </div>
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice"><p class="pt">카페 거스름돈 계산기</p><p class="pm">준비물: 파이썬(Colab 또는 내 PC) · 약 10분</p><ol class="steps"><li>커피값과 낸 돈으로 거스름돈을 구합니다.<pre class="code"><code>price = 3700
+paid = 5000
+change = paid - price
+print(change)</code></pre><span class="out">예상 결과: 1300</span></li><li>거스름돈을 1000원, 500원, 100원 동전으로 나눕니다. <code>divmod(a, b)</code> 는 몫과 나머지를 한 번에 돌려줍니다.<pre class="code"><code>left = change
+for coin in (1000, 500, 100):
+    n, left = divmod(left, coin)
+    print(f"{coin}원 {n}개")
+print("남은 돈", left)</code></pre><span class="out">예상 결과: 1000원 1개<br>500원 0개<br>100원 3개<br>남은 돈 0</span></li><li>조건문으로 안내 문구를 붙입니다.<pre class="code"><code>if change &gt;= 1000:
+    msg = "지폐로 드립니다"
+elif change &gt; 0:
+    msg = "동전으로 드립니다"
+else:
+    msg = "딱 맞습니다"
+print(f"거스름돈 {change:,}원: {msg}")</code></pre><span class="out">예상 결과: 거스름돈 1,300원: 지폐로 드립니다</span></li></ol><p class="try"><b>바꿔 보기</b> <code>price</code> 를 3750 으로 바꿔 보세요. 마지막에 "남은 돈"이 몇 원이 되나요? 동전 목록에 <code>50</code> 을 추가하면 어떻게 될까요?</p><details><summary>결과 확인</summary><p>거스름돈은 1300원이고 1000원 1개, 500원 0개, 100원 3개로 정확히 나눠 떨어집니다. 3750 이면 거스름돈 1250원이 되어 1000원 1개, 500원 0개, 100원 2개를 주고 50원이 남습니다. 50원 동전을 목록 끝에 넣으면 남는 돈이 0 이 됩니다.</p></details></div>
+  </div>
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>슬래시 하나는 실수, 둘은 몫</b> <code>7 / 2</code> 는 3.5, <code>7 // 2</code> 는 3. 슬래시가 두 개면 소수 부분을 잘라 내는 칼이 두 자루라고 떠올리세요. 단, 자르는 방향은 음수에서 아래쪽(내림)입니다.</p><p><b>비면 거짓, 차면 참</b> 숫자 0(0, 0.0), 빈 것(빈 문자열·리스트·튜플·딕셔너리·집합), None 이 거짓입니다. 글자가 한 자라도 들어 있으면 참이라 <code>bool("False")</code> 도 참입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">1부터 100까지 3 또는 5의 배수의 합</p>
+      <p>반복문과 조건문으로 1~100 중 <b>3의 배수이거나 5의 배수</b>인 수의 합을 구하는 코드를 쓰고, 값을 손으로도 확인해 보세요.</p>
+      <details><summary>힌트 1</summary><p>3과 5 둘 다의 배수(15의 배수)를 두 번 더하면 안 됩니다. <code>or</code> 를 쓰면 한 번만 셉니다.</p></details>
+      <details><summary>힌트 2</summary><p>손 검산: 3의 배수 합 + 5의 배수 합 - 15의 배수 합. 등차수열 합 공식 n(n+1)/2 를 씁니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><pre class="code"><code>total = 0
+for i in range(1, 101):
+    if i % 3 == 0 or i % 5 == 0:
+        total += i
+print(total)  # 2418</code></pre><p>손 검산: 3의 배수 33개, 합 3×(33×34/2)=3×561=1683. 5의 배수 20개, 합 5×(20×21/2)=1050. 15의 배수 6개, 합 15×(6×7/2)=315. 1683+1050-315 = <b>2418</b>.</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small><code>print(7 // 2)</code> 의 출력은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="3.5 는 /(실수 나눗셈)의 결과입니다. // 는 나눈 몫만 남기는 바닥 나눗셈이라 정수 몫이 나옵니다.">3.5</button>
+        <button class="opt" type="button" data-ok>3</button>
+        <button class="opt" type="button" data-why="4 는 반올림한 값입니다. // 는 반올림이 아니라 내림(바닥)이므로 3.5 에서 3 이 됩니다.">4</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>7 을 2 로 나누면 몫 3, 나머지 1 입니다. <code>//</code> 는 몫, <code>%</code> 는 나머지, <code>/</code> 는 실수 결과로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small><code>print(bool("False"), bool(0), 10 % 3)</code> 의 출력은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="문자열 「False」 는 내용이 아니라 비어 있지 않은지로 판단하므로 True 입니다. 첫 값이 이미 틀렸습니다.">False False 1</button>
+        <button class="opt" type="button" data-why="bool(0) 에서 틀렸습니다. 숫자 0 은 거짓(falsy) 으로 취급되어 False 가 됩니다.">True True 1</button>
+        <button class="opt" type="button" data-ok>True False 1</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>비어 있지 않은 문자열은 참, 0 은 거짓, 10 을 3 으로 나눈 나머지는 1 입니다. 거짓 취급 값은 숫자 0, 빈 것(문자열·리스트·튜플·딕셔너리·집합), None 으로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small><code>x = 5; x += 2; x //= 2; print(x)</code> 의 출력은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>3</button>
+        <button class="opt" type="button" data-why="3.5 는 x /= 2 일 때의 결과입니다. 여기서는 //= 라서 몫만 남아 정수가 됩니다.">3.5</button>
+        <button class="opt" type="button" data-why="7 은 x += 2 까지만 실행한 값입니다. 그 뒤에 x //= 2 가 한 번 더 실행되어 바뀝니다.">7</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>5 + 2 = 7, 그다음 7 // 2 = 3 입니다. 복합 대입(<code>+=</code>, <code>//=</code>)은 한 줄씩 순서대로 따라가세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>파이썬 기본 자료형에 대한 설명으로 <b>옳지 않은 것</b>은? (정보처리기사 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 문자열은 불변이라 일부 글자를 바꾸려면 새 문자열을 만듭니다. 문제는 옳지 않은 것을 고르는 형태입니다."><code>str</code> 은 한번 만들면 내용을 바꿀 수 없는 불변 자료형이다</button>
+        <button class="opt" type="button" data-why="이 보기도 옳은 설명입니다. bool 은 int 의 하위형이라 True 는 1 처럼 계산됩니다. 옳지 않은 보기를 따로 찾아야 합니다."><code>True + True</code> 의 결과는 2 이다</button>
+        <button class="opt" type="button" data-ok><code>input()</code> 은 사용자가 입력한 값을 항상 정수로 반환한다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. None 은 NoneType 의 유일한 객체라 동일성 비교 is 를 씁니다. 옳지 않은 보기가 아닙니다."><code>None</code> 은 값이 없음을 나타내며 <code>is None</code> 으로 비교한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden><code>input()</code> 은 항상 <b>문자열(str)</b> 을 반환하므로 숫자로 쓰려면 <code>int()</code> 로 바꿔야 합니다. "옳지 않은 것"은 보기 4개를 하나씩 참/거짓 판정하세요.</p></div>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADsP</span><span class="chip">ADP</span></div>
+    <p>정보처리기사는 자료형·연산자·출력 결과를 묻고, AICE 와 ADP 실기는 이 문법으로 데이터를 직접 다룹니다. ADsP 는 R/파이썬 기초 개념 수준으로 나옵니다.</p>
+  </div>
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more"><li><b>시퀀스 언패킹</b> 여러 값이 든 묶음을 한 번에 풀어 변수에 나눠 담는 방법입니다. <code>a, b = b, a</code> 같은 값 맞바꿈과 <code>for i, x in ...</code> 의 바탕입니다. 튜플(바꿀 수 없는 값 묶음) 언패킹을 찾아보세요.</li><li><b>match 문</b> 3.10 부터 있는, 값의 모양을 보고 갈래를 나누는 구조적 패턴 매칭입니다. if/elif 가 길 때 대안이 됩니다.</li><li><b>부동소수점 오차</b> IEEE 754 라는 숫자 표현 방식 때문에 생깁니다. <code>decimal</code> 모듈과 비교해 보세요.</li><li><b>왈러스 연산자</b> <code>:=</code> 로 식 안에서 바로 값을 넣습니다. 읽기 쉬운지 어려운지 장단점을 알아 두세요.</li></ul>
+  </div>
+  <div class="blk"><div class="link"><b>연결 고리</b><span>값과 제어문을 익혔으니, 다음 레슨에서는 코드를 묶는 <b>함수</b>와 여러 값을 담는 <b>list·dict·set</b> 컬렉션으로 넘어갑니다. 수학 기초는 <a href="math.html#l1">math.html 레슨 1</a> 과 병행하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

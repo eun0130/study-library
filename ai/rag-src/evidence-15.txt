@@ -1,0 +1,30 @@
+레슨15 정적 근거 메모 — 2026-11-28
+루트: D:/1.AI/AI_Agent_BTrack/ai-agent/
+원본 수정/실행/API/모델 로드/다운로드 없음. .env, data, chroma_db, cache, PDF 원문 미열람.
+지정 파일 전체 정적 열람. 전송 범위 확인에 mmrag/llm.py만 추가 열람.
+
+핵심 근거 위치(읽은 시점의 줄 번호)
+1. study/261127_summary.md §6-3: 교안 원안은 PDF→페이지이미지→로컬 임베딩→페이지 벡터DB→선택 이미지 외부 생성.
+2. capstone/mmrag/config.py:24-25: text chunks/sentences와 image images/captions 두 독립 DB 경로. 8/15/49-59: 관측 모델경로·interleaved·가중치·이미지최대3 설정.
+3. capstone/mmrag/parsing.py parse_pdf():76-117: 텍스트 블록, get_images 내장 이미지, 최소 크기, 동일 digest 제거, rects[0] bbox. 페이지 전체를 검색 이미지로 렌더링하지 않음.
+4. capstone/mmrag/chunking.py chunk_pages():52-68, split_sentences():28-49; pipeline.py ingest():18-41: 페이지내 청크→문장·캡션·이미지 임베딩→store.replace_document 호출.
+5. capstone/mmrag/embedder.py get_model():18-33: 로컬경로/offline/CPU/float32/audio_config=None. image_input():62-67: 캡션/문맥+image 입력. 모델 실물/shape/속도는 미검증. test_embed.py 10-55는 실행시 모델로드·시험하는 코드임을 읽기만 함.
+6. capstone/mmrag/retrieval.py _rrf():84-90, search_text():98-147: dense+sentence+BM25 가중순위융합. search_images():155-203: visual+caption+page→_mmr. _mmr():206-229: 관련성-선택그림 유사도, 동일캡션시 유사도 최소0.9. search():239-241: 이미지만 켜도 페이지연결 위한 텍스트 검색 내부 수행.
+7. capstone/mmrag/preview.py render():37-71, _find():9-20: image bbox 원본페이지 표시, 텍스트 문장 앞/뒤 부분 원문 재검색. 원본 PDF 아닌 단독이미지는 페이지미리보기 없음. retrieval.py137-144/192-200: T/I→id/document/page, key sentences/has_bbox.
+8. capstone/mmrag/answer.py evidence_block():23-30, image_paths():33-38, answer():41-47: query+청크 각 최대1400자+문서/페이지+그림 캡션/문맥, 상위 config.LLM_IMAGES 그림을 생성 함수에 전달. citations():50-53는 번호 문자열 추출이며 주장 검증 아님.
+9. capstone/mmrag/report.py build():68-100: 키 사용가능시 외부 생성 시도, LLM/JSON오류시 추출형 fallback. 추출형 mode만 보고 외부전송없음 결론 불가. image ref 유효성 일부 검사일 뿐 본문 주장·인용 사실 자동 검증 아님. to_pptx():104-251: 보고서 구조→슬라이드, 로컬 그림 조회, 최종 prs.save.
+10. capstone/eval_images.py QUERIES:20-36, gold():68-70, main():72-99: 14질의 고정, 문서/페이지/선택캡션 키워드 gold. kw=None이면 페이지내 모든 추출그림이 gold 후보. visual/interleaved/caption/두융합비교. 페이지연결·MMR·답변·보고서 전체 파이프라인 평가 아님.
+11. capstone/README.md 이미지 벡터 방식 비교: 14질의 과거 수치, 캡션보고 질문작성 편향 명시. 이번 재측정 아님. HTML은 수치 생략.
+12. capstone/mmrag/llm.py image_data_url():76-82: 최대변768 thumbnail JPEG. generate():85-124: user input_text(prompt)+input_image(data URL), store False, external POST responses; 이미지거절시 텍스트 fallback, used_images 반환. _post():48-73는 네트워크전송 구현. 키값 읽지 않았음.
+
+문서-코드 차이/해석 경계
+- 원안: 페이지 통째 임베딩 한 페이지DB; 현재: 텍스트/이미지 2DB 및 4종 인덱스용 벡터 생성. 같은 구현 아님.
+- 현재 PDF 그림은 내장 raster image 기반. 벡터도형/텍스트표 전부 이미지로 포괄한다고 못함. preview 페이지렌더는 검색 인덱싱과 다른 기능.
+- README의 이미지전송3장 상한은 config와 맞음. 다만 전송프롬프트는 청크/이미지 외 query·문서명/페이지·캡션/문맥·지시도 포함.
+- README의 외부전송 설명은 생성기능 경계에 관한 설명. report.build는 키가 있으면 생성 시도, 실패시에도 extractive 결과 가능. mode=extractive가 전송없음을 증명하지 않음.
+- 모델 이름·local path·shape 주석·속도 주장은 관측 설정/저장소 설명. 실제 환경 또는 일반 권장/현재제품 스펙 검증 아님. 숫자 속도 소개 안함.
+- source PDFs는 샘플 입력 및 평가대상 파일명 역할만. 내용 확인·기술해석 안함.
+- README 과거평가 vs 현재 eval_images 코드 vs 서비스검색은 평가범위 다름. 캡션에 독립적인 heldout·누락/충돌/영역/인용/전송 평가 제안은 새 교육설계이며 수행 결과 아님.
+
+역사 외부 근거: https://arxiv.org/abs/2005.11401 (앞선 레슨 집필에서 확인한 원문)
+출력 fragment의 #btrack-sources 및 #glossary는 부모 조립본에서 제공 필요.

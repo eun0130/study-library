@@ -1,0 +1,219 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>트리플과 RDF</h2>
+  <p class="hook">"초코의 보호자는 미나"라는 문장을 컴퓨터가 다루기 좋은 가장 작은 조각으로 쪼개면 딱 세 칸입니다. 웹 전체의 지식도 이 세 칸짜리 조각을 이어 붙여 적을 수 있습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>레슨 1 에서 "뜻의 약속"을 적는다고 했습니다. 그런데 병원마다 표 모양, 파일 형식이 달라서는 약속을 주고받을 수 없습니다. 모든 사실을 <b>같은 모양의 아주 작은 조각</b>으로 적으면, 서로 다른 곳에서 온 조각도 그냥 이어 붙일 수 있습니다.</p><p>그 공통 모양이 RDF(Resource Description Framework, 자원 기술 틀)의 트리플(triple)입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>레고 블록을 생각해 보세요. 어느 상자에서 꺼낸 블록이든 아랫면 구멍과 윗면 돌기의 규격이 같아서 서로 끼워집니다. 트리플은 사실 하나를 담은 블록이고, "초코"처럼 이름이 같은 곳끼리 돌기와 구멍이 맞아 이어집니다. 다만 레고는 색과 모양을 눈으로 보지만, 트리플은 이름(IRI)이 정확히 같아야만 끼워진다는 점이 다릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">트리플(triple)</span>은 <b>주어(subject) 서술어(predicate) 목적어(object)</b> 세 칸으로 사실 하나를 적습니다. 예: 초코 / 보호자는 / 미나. 트리플 여러 개가 모이면 점과 선으로 된 <b>그래프</b>가 됩니다.</li>
+      <li><span class="term">IRI</span>(Internationalized Resource Identifier)는 세상에서 하나뿐인 이름표입니다. <span class="term">리터럴(literal)</span>은 "Choco", 3 처럼 값 자체입니다. <span class="term">빈 노드(blank node)</span>는 이름은 없지만 "무언가 있다"고 말할 때 씁니다.</li>
+      <li><span class="term">Turtle</span>은 사람이 읽고 쓰기 쉬운 RDF 문법입니다. 같은 내용을 JSON-LD, N-Triples, RDF/XML 로도 적을 수 있고, 뜻은 모두 같습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 병원 접수 표에 한 줄이 있습니다. 번호 choco, 종류 개, 이름 Choco, 나이 3. 이 한 줄을 문장 세 개로 풀어 쓰면 "choco는 개다", "choco의 이름은 Choco다", "choco의 나이는 3이다"가 됩니다.</p><p>세 문장 모두 "누가 / 무엇이 / 무엇이다"의 세 칸 모양이고 맨 앞 칸이 choco 로 같습니다. 이렇게 풀어 쓴 문장 하나하나가 곧 <b>트리플</b>이고, 표의 한 행은 트리플 여러 개로 바뀝니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1999-02 · RDF 모델과 문법 (라실라, 스윅)</b>W3C 가 웹 자원에 대한 진술을 주어·서술어·목적어로 적는 RDF 를 처음 권고했습니다. <em>그런데</em> 이 틀로 웹 전체의 지식을 이어 붙이자는 큰 그림이 필요했습니다.</li>
+      <li><b>2001-05 · 버너스리, 핸들러, 라실라의 시맨틱 웹</b>Scientific American 기사가 정보에 뜻을 붙이는 웹을 제안했습니다. <em>그런데</em> 이를 받쳐 줄 표준 규격은 아직 손질이 필요했습니다.</li>
+      <li><b>2004-02 · RDF 1.0 계열 권고</b>RDF 개념 문서와 RDF/XML 개정판이 2004년 2월 10일자 권고로 정리되었습니다. <em>그런데</em> XML 형식은 사람이 읽고 쓰기에 번거로웠습니다.</li>
+      <li><b>2014 · JSON-LD 1.0(1월), RDF 1.1·Turtle(2월)</b>JSON-LD 는 2014-01-16, Turtle 과 RDF 1.1 개념 문서는 2014-02-25 권고입니다. 읽기 쉬운 문법이 생겼습니다. <em>그런데</em> 그래프는 점과 선뿐이라 "개는 동물이다" 같은 뜻의 틀을 적을 방법이 더 필요했습니다. 다음 레슨 RDFS 입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">트리플의 세 칸과 세 가지 부품</div>
+    <div class="formula">트리플 = (주어, 서술어, 목적어)<small>주어는 IRI 또는 빈 노드, 서술어는 IRI, 목적어는 IRI, 빈 노드, 리터럴 중 하나 (RDF 1.1 Concepts)</small></div>
+    <div class="tbl"><table>
+      <tr><th>부품</th><th>뜻과 예</th></tr>
+      <tr><td class="id">IRI</td><td>이름표. 예: &lt;http://example.org/choco&gt;. 글자가 똑같아야 같은 것으로 취급</td></tr>
+      <tr><td class="id">리터럴</td><td>값. 글자(형식 문자열), 자료형, 필요하면 언어 태그. 예: "Choco"@en, 3</td></tr>
+      <tr><td class="id">빈 노드</td><td>이름 없는 노드. 식별자는 그 파일이나 저장소 안에서만 의미 있음</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>ex:age 3 과 ex:age "3" 은 다릅니다. 앞은 정수 3, 뒤는 글자 "3"입니다. 같은 이유로 ex:mina(이름표)와 "ex:mina"(그냥 글자)는 전혀 다른 것입니다. 따옴표가 있으면 값, 없으면 이름표입니다.</div>
+    <p>리터럴은 <b>주어 자리에 올 수 없습니다.</b> RDF 1.1 은 주어를 IRI 또는 빈 노드로 정해 두었기 때문입니다. 서술어도 반드시 IRI 입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">Turtle 문법과 그림</div>
+<pre class="code"><code>@prefix ex: &lt;http://example.org/&gt; .
+ex:choco a ex:Dog ;
+    ex:name "Choco"@en ;
+    ex:age 3 ;
+    ex:likes ex:ball, ex:bone ;
+    ex:hasOwner ex:mina .</code></pre>
+    <ul class="plain">
+      <li><b>@prefix</b> 긴 IRI 에 짧은 접두어를 붙입니다. ex:choco 는 &lt;http://example.org/choco&gt; 와 같습니다.</li>
+      <li><b>a</b> 는 rdf:type(…의 하나다)의 줄임말입니다. choco 는 Dog 의 개체라는 뜻입니다.</li>
+      <li><b>;</b> 주어는 그대로 두고 서술어만 바꿔 이어 씁니다. <b>,</b> 주어와 서술어를 그대로 두고 목적어만 바꿉니다. <b>.</b> 은 문장 끝입니다.</li>
+      <li><b>"Choco"@en</b> 은 영어라는 언어 태그가 붙은 글자이고, 3 은 정수 리터럴로 읽습니다.</li>
+    </ul>
+    <figure><div class="svgbox"><svg viewBox="0 0 320 150" role="img" aria-label="choco 에서 Dog, mina, Choco 로 뻗는 세 개의 화살표 그래프">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+      <ellipse cx="80" cy="40" rx="38" ry="16" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="80" y="44" text-anchor="middle" font-size="12" fill="var(--ink)">ex:choco</text>
+      <ellipse cx="250" cy="40" rx="38" ry="16" fill="none" stroke="var(--ink)"/><text x="250" y="44" text-anchor="middle" font-size="12" fill="var(--ink)">ex:Dog</text>
+      <ellipse cx="80" cy="120" rx="38" ry="16" fill="none" stroke="var(--ink)"/><text x="80" y="124" text-anchor="middle" font-size="12" fill="var(--ink)">ex:mina</text>
+      <rect x="206" y="104" width="90" height="32" rx="4" fill="none" stroke="var(--line)" stroke-width="2"/><text x="251" y="124" text-anchor="middle" font-size="12" fill="var(--ink)">"Choco"@en</text>
+      <line x1="118" y1="40" x2="210" y2="40" stroke="var(--muted)" marker-end="url(#ar2)"/><text x="164" y="34" text-anchor="middle" font-size="11" fill="var(--muted)">a</text>
+      <line x1="80" y1="56" x2="80" y2="102" stroke="var(--muted)" marker-end="url(#ar2)"/><text x="86" y="82" font-size="11" fill="var(--muted)">hasOwner</text>
+      <line x1="112" y1="52" x2="212" y2="106" stroke="var(--muted)" marker-end="url(#ar2)"/><text x="170" y="74" font-size="11" fill="var(--muted)">name</text>
+    </svg></div><figcaption>점은 주어나 목적어, 화살표는 서술어입니다. 사각형은 리터럴(값)입니다.</figcaption></figure>
+  </div>
+
+  <div class="blk"><div class="lab">표와 트리플 오가기, 직렬화 형식</div>
+    <div class="tbl"><table>
+      <tr><th>id</th><th>종류</th><th>이름</th><th>나이</th></tr>
+      <tr><td class="id">choco</td><td>Dog</td><td>Choco</td><td>3</td></tr>
+      <tr><td class="id">nabi</td><td>Cat</td><td>Nabi</td><td>5</td></tr>
+    </table></div>
+    <p>한 행은 트리플 <b>3개</b>(종류, 이름, 나이)가 됩니다. 행 2개이니 6줄입니다. 빈 칸(NULL)은 트리플을 만들지 않습니다. 열 이름은 서술어, 행의 키는 주어가 됩니다.</p>
+    <div class="tbl"><table>
+      <tr><th>형식</th><th>특징</th></tr>
+      <tr><td class="id">Turtle</td><td>접두어와 ; , 로 짧게. 사람이 읽고 쓰기에 가장 편함</td></tr>
+      <tr><td class="id">N-Triples</td><td>한 줄에 트리플 하나, 접두어 없이 전부 풀어 씀. 처리와 비교가 쉬움</td></tr>
+      <tr><td class="id">RDF/XML</td><td>XML 로 적음. 오래된 도구와 문서에서 만남</td></tr>
+      <tr><td class="id">JSON-LD</td><td>JSON 안에 RDF 를 담음. 웹 API 와 검색엔진 표시(schema.org)에서 많이 씀</td></tr>
+    </table></div>
+    <div class="note"><b>RDF 1.2</b> 현재 W3C 에서 RDF 1.2 가 만들어지는 중입니다. 2026-12 확인 기준 RDF 1.2 Concepts 는 후보 권고 초안(Candidate Recommendation Draft, 2026-11-16 판)이고, 확정된 최신 권고는 여전히 RDF 1.1 입니다. 트리플 자체를 다른 트리플의 목적어 자리에 쓰는 기능(triple term) 등은 레슨 9 에서 다룹니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>RDF 표준의 개정은 지금도 진행 중</b>RDF 는 1999년 2월 22일 첫 권고, 2004년 2월 10일 RDF 1.0 계열 권고를 거쳐, 2014년 2월 25일 RDF 1.1 개념 문서가 권고되었습니다. 그리고 W3C 는 RDF 1.2 개념 문서를 2026년 11월 16일자 후보 권고 초안으로 공개하고 있습니다. 표준은 한 번 만들고 끝나는 것이 아니라 현장 요구에 맞춰 고쳐 나갑니다.<small class="src">출처: W3C, RDF 1.1 Concepts and Abstract Syntax(2014-02-25), RDF 1.2 Concepts(Candidate Recommendation Draft, 2026-11-16), RDF Model and Syntax(1999-02-22)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">Turtle 을 읽어 트리플로 풀고, 표를 트리플로 바꾸기</p>
+      <p class="pm">준비물: 파이썬 + rdflib · 약 12분</p>
+      <ol class="steps">
+        <li>Turtle 문자열을 읽어 트리플이 몇 개인지 셉니다.
+<pre class="code"><code>from rdflib import Graph, Literal, Namespace, RDF
+ttl = """
+@prefix ex: &lt;http://example.org/&gt; .
+ex:choco a ex:Dog ;
+    ex:name "Choco"@en ;
+    ex:age 3 ;
+    ex:likes ex:ball, ex:bone ;
+    ex:hasOwner ex:mina .
+ex:mina ex:name "Mina" .
+"""
+g = Graph().parse(data=ttl, format="turtle")
+print(len(g))</code></pre><span class="out">예상 결과: 7</span></li>
+        <li>접두어 없이 한 줄씩 풀어 쓴 N-Triples 로 봅니다.
+<pre class="code"><code>for line in sorted(g.serialize(format="nt").splitlines()):
+    print(line)</code></pre><span class="out">예상 결과: 7줄. 예) &lt;http://example.org/choco&gt; &lt;http://example.org/likes&gt; &lt;http://example.org/ball&gt; . 와 &lt;http://example.org/choco&gt; &lt;http://example.org/name&gt; "Choco"@en . 이 들어 있고, age 줄 끝은 "3"^^&lt;http://www.w3.org/2001/XMLSchema#integer&gt; . 입니다.</span></li>
+        <li>리터럴의 자료형과 언어 태그를 확인합니다.
+<pre class="code"><code>for o in sorted(g.objects(None, None), key=str):
+    if isinstance(o, Literal):
+        print(o, o.datatype, o.language)</code></pre><span class="out">예상 결과: 3 http://www.w3.org/2001/XMLSchema#integer None / Choco None en / Mina None None</span></li>
+        <li>표(행 2개)를 트리플로 바꿉니다.
+<pre class="code"><code>EX = Namespace("http://example.org/")
+rows = [("choco", "Dog", "Choco", 3),
+        ("nabi", "Cat", "Nabi", 5)]
+t = Graph()
+for i, k, n, a in rows:
+    t.add((EX[i], RDF.type, EX[k]))
+    t.add((EX[i], EX.name, Literal(n)))
+    t.add((EX[i], EX.age, Literal(a)))
+print(len(t))</code></pre><span class="out">예상 결과: 6</span></li>
+        <li>빈 노드를 만들어 봅니다.
+<pre class="code"><code>b = Graph().parse(data="""
+@prefix ex: &lt;http://example.org/&gt; .
+ex:mina ex:address [ ex:city "Seoul" ; ex:zip "04524" ] .
+""", format="turtle")
+print(len(b), [type(o).__name__ for o in
+               b.objects(EX.mina, EX.address)])</code></pre><span class="out">예상 결과: 3 ['BNode'] (대괄호가 이름 없는 노드가 되어 트리플이 3개)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계 ttl 의 <code>ex:age 3</code> 을 <code>ex:age "3"</code> 으로 바꾸고 3단계를 다시 실행해 보세요.</p>
+      <details><summary>결과 확인</summary><p>나이 리터럴의 자료형이 정수(XMLSchema#integer)에서 None(그냥 글자)으로 바뀝니다. 겉보기엔 같은 3이지만 그래프 안에서는 다른 값입니다. 3단계의 Mina 가 None None 으로 나오는 것은 rdflib 표기이고, RDF 1.1 에서는 자료형이 없는 글자를 xsd:string 으로 봅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>주·서·목</b> 주어가 누가, 서술어가 어떻게(관계), 목적어가 무엇을(또는 값). 세 칸은 언제나 이 순서입니다.</p><p><b>따옴표는 값, 꺾쇠는 이름</b> "Choco" 처럼 따옴표가 있으면 리터럴, &lt;…&gt; 나 ex: 가 붙어 있으면 IRI 입니다.</p><p><b>세미콜론은 주어 유지, 쉼표는 서술어까지 유지, 마침표는 끝</b> 점이 하나 늘 때마다 붙잡는 칸이 하나씩 줄어듭니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (2군데)</p>
+      <p>아래 Turtle 에는 틀린 곳이 두 군데 있습니다. 하나는 문법 오류, 하나는 문법은 통과하지만 뜻이 어긋납니다.</p>
+<pre class="code"><code>ex:choco a ex:Dog
+    ex:name "Choco"@en ;
+    ex:hasOwner "ex:mina" .</code></pre>
+      <details><summary>힌트 1</summary><p>첫 줄 끝을 보세요. 두 번째 줄은 어느 서술어를 시작하나요?</p></details>
+      <details><summary>힌트 2</summary><p>따옴표로 감싼 것은 IRI 인가요, 글자인가요? 보호자는 사람이어야 합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) <b>ex:Dog 뒤에 세미콜론이 없습니다.</b> 그대로면 ex:name 이 ex:Dog 뒤에 이어 붙어 문법 오류가 납니다. (2) <b>"ex:mina" 는 글자 리터럴</b>이라 보호자가 사람(이름표)이 아닌 그냥 글자가 됩니다. 따옴표를 빼고 ex:mina 로 써야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">표를 트리플로 (몇 줄이 될까?)</p>
+      <p>표가 있습니다. choco / Dog / Choco / 3, nabi / Cat / Nabi / (빈 칸), mina / Person / Mina / (빈 칸). 열은 id, 종류, 이름, 나이입니다. 빈 칸은 트리플을 만들지 않을 때 총 몇 줄입니까?</p>
+      <details><summary>힌트 1</summary><p>행마다 종류와 이름은 항상 있습니다. 나이는 값이 있을 때만 만듭니다.</p></details>
+      <details><summary>힌트 2</summary><p>choco 3줄, 나머지 두 행은 각각 몇 줄인가요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>choco = 종류, 이름, 나이 <b>3줄</b>, nabi = 종류, 이름 <b>2줄</b>, mina = 종류, 이름 <b>2줄</b>. 합계 3 + 2 + 2 = <b>7줄</b>입니다. 빈 칸에 NULL 을 적는 DB 와 달리, RDF 는 모르는 값을 아예 적지 않습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>RDF 트리플의 세 칸을 순서대로 옳게 쓴 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="클래스, 개체, 속성은 온톨로지의 구성 요소입니다. 트리플의 세 칸은 문장 구조인 주어, 서술어, 목적어입니다.">클래스, 개체, 속성</button>
+        <button class="opt" type="button" data-why="열, 행, 값은 표의 구조입니다. 트리플은 표가 아니라 주어, 서술어, 목적어로 사실을 적습니다.">열, 행, 값</button>
+        <button class="opt" type="button" data-ok>주어, 서술어, 목적어</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. 누가(주어) 어떻게(서술어) 무엇을(목적어)입니다. 기억 한 줄: 사실은 세 칸으로 쪼갠다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>Turtle 에서 <code>ex:choco a ex:Dog</code> 의 <code>a</code> 가 뜻하는 서술어는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>rdf:type</button>
+        <button class="opt" type="button" data-why="rdfs:subClassOf 는 클래스끼리의 포함 관계입니다. a 는 개체가 그 클래스에 속한다는 rdf:type 을 줄인 말입니다.">rdfs:subClassOf</button>
+        <button class="opt" type="button" data-why="owl:sameAs 는 두 이름이 같은 것을 가리킨다는 선언입니다. a 와는 상관없습니다.">owl:sameAs</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. a 는 rdf:type, 즉 "…의 하나다"입니다. 종류끼리의 포함(subClassOf)은 다음 레슨에서 만납니다. 기억 한 줄: a 는 "한 마리다".</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small><code>ex:age 3</code> 과 <code>ex:age "3"</code> 의 관계로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="Turtle 에서 따옴표 없는 3 은 정수이고 따옴표가 있으면 글자입니다. 그래프에서는 서로 다른 리터럴로 취급됩니다.">완전히 같은 값이다</button>
+        <button class="opt" type="button" data-ok>앞은 정수 리터럴, 뒤는 글자 리터럴로 서로 다르다</button>
+        <button class="opt" type="button" data-why="따옴표 없는 3 이 글자이고 따옴표 있는 쪽이 정수라는 설명은 거꾸로입니다. 정수는 따옴표 없이 씁니다.">앞은 글자 리터럴, 뒤는 정수 리터럴이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. 자료형이 다르면 같은 모양이어도 다른 리터럴입니다. 질의를 쓸 때 "3" 으로 찾으면 정수 3 이 안 잡히는 이유입니다. 기억 한 줄: 따옴표는 글자.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 실전 유형</small>RDF 에 대한 설명으로 옳지 않은 것은? (설계 리뷰 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 목적어는 IRI, 빈 노드, 리터럴 어느 것이든 올 수 있습니다.">목적어 자리에는 IRI, 빈 노드, 리터럴이 올 수 있다</button>
+        <button class="opt" type="button" data-ok>서술어 자리에는 리터럴이 올 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 빈 노드의 식별자는 파일이나 저장소 안에서만 의미가 있어 다른 곳과 이어 붙이기 어렵습니다.">빈 노드의 식별자는 그 파일 안에서만 의미가 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. Turtle, N-Triples, JSON-LD 는 모양만 다르고 같은 RDF 그래프를 적을 수 있는 직렬화 형식입니다.">Turtle 과 JSON-LD 는 같은 그래프를 다르게 적은 형식일 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것)입니다. 서술어는 반드시 IRI 이고, 리터럴은 목적어 자리에만 옵니다. 기억 한 줄: 리터럴은 오른쪽 끝에만 앉는다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <p>직접 출제는 드뭅니다. 맞닿는 개념은 XML·JSON 같은 데이터 형식, 메타데이터, 표(관계형)와 그래프를 비교하는 데이터 모델링입니다. RDF 자체보다 "공통 형식으로 뜻을 나눈다"는 발상이 면접에서 더 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>JSON-LD @context</b> JSON 의 키를 IRI 로 이어 주는 장치입니다. schema.org 를 웹 페이지에 넣을 때 씁니다.</li>
+      <li><b>N-Quads와 TriG</b> 트리플 여러 묶음을 이름 붙인 그래프(named graph)로 나누는 형식입니다.</li>
+      <li><b>XSD 자료형</b> xsd:integer, xsd:date, xsd:string 등 리터럴의 자료형 목록입니다.</li>
+      <li><b>RDF-star와 RDF 1.2</b> 트리플에 대한 트리플(출처, 신뢰도)을 적는 확장입니다. 레슨 9 에서 봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 사실을 적을 수 있는데, "choco 는 Dog, Dog 는 Animal"이라는 틀은 어떻게 적을까요? 다음 <a href="#l3">RDFS: 클래스와 속성의 뼈대</a>에서 종류와 관계의 틀을 적고, 기계가 새 사실을 끌어내는 첫 규칙을 만납니다. 표와 SQL 은 <a href="python.html#l8">python.html#l8</a>을 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

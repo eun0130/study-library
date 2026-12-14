@@ -1,0 +1,263 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>스트리밍 응답: SSE · WebSocket · LLM 토큰 스트리밍</h2>
+  <p class="hook">LLM 이 글자를 한 글자씩 보여 주는 것은 연출이 아니라 실제로 만들어지는 대로 흘려 보내는 것입니다. 사용자가 느끼는 속도는 "다 끝날 때까지"보다 "첫 글자가 언제 보이나"에 크게 좌우됩니다.</p>
+  <p class="note">먼저 읽기: <a href="llm.html#l10">llm.html#l10</a> 에서 서빙과 스트리밍이 왜 체감 속도에 중요한지, <a href="mlops.html#l6">mlops.html#l6</a> 에서 지연·처리량 손계산을 배웠습니다. 여기서는 그 스트림을 <b>서버 코드로 직접 보내고 받는</b> 방법입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>답변이 200 토큰이고 토큰 하나에 25밀리초(ms)가 걸리면 생성에만 5초입니다. 한 번에 보내면 사용자는 5초 넘게 빈 화면을 봅니다. 흘려 보내면 첫 토큰이 보이는 순간부터 읽기 시작합니다.</p><p>또 하나의 이유는 안정성입니다. 긴 응답을 한 번에 만들다 중간에 끊기면 아무것도 못 받지만, 스트림이면 받은 만큼은 남습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>뷔페와 코스 요리의 차이입니다. 한 번에 보내는 응답은 모든 요리가 완성될 때까지 기다린 뒤 한 쟁반으로 내오는 방식이고, 스트리밍은 요리가 나오는 대로 한 접시씩 내오는 방식입니다. 총 시간은 같아도 첫 입이 훨씬 빠릅니다. 비유의 한계: 요리는 접시가 순서를 바꿔 나와도 되지만 토큰은 반드시 순서대로 이어 붙여야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">스트리밍(streaming)</span>. 응답 본문을 한꺼번에 닫지 않고 연결을 연 채 조각(chunk)으로 계속 보내는 방식입니다. 체감 지표는 <b>TTFT</b>(Time To First Token, 첫 토큰까지의 시간)와 토큰 간 간격입니다.</li>
+      <li><span class="term">SSE</span>(Server-Sent Events). 서버에서 클라이언트로만 일방적으로 보내는 텍스트 스트림입니다. Content-Type 은 <span class="mono">text/event-stream</span>, 이벤트는 빈 줄로 구분합니다.</li>
+      <li><span class="term">WebSocket</span>. 한 번 연결을 맺으면 <b>양방향</b>으로 자유롭게 메시지를 주고받는 프로토콜(RFC 6455)입니다. 음성 대화처럼 클라이언트도 계속 보내야 할 때 씁니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 답변 200 토큰, 첫 토큰까지 0.4초, 이후 토큰마다 0.025초(초당 40개)입니다.</p>
+    <p>한 번에 보내면 0.4 + 200 × 0.025 = 5.4초 뒤에 전체가 나타납니다. 스트리밍이면 0.4초에 첫 글자가 보이고 그 뒤로 초당 40토큰이 이어집니다. 5.4초가 걸리는 것은 같지만 사용자는 0.4초 만에 읽기 시작합니다. 이것이 곧 <b>TTFT 를 줄이는 스트리밍의 효과</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1990년대 · 폴링(polling)</b>웹은 요청이 있어야 응답하므로 새 소식이 있는지 계속 물어봤습니다. <em>그런데</em> 대부분의 질문이 "없음"이라 낭비였습니다.</li>
+      <li><b>2006 · Comet</b>앨릭스 러셀이 연결을 오래 열어 두고 서버가 먼저 밀어 보내는 기법에 이 이름을 붙였습니다. <em>그런데</em> 곳곳의 편법이라 표준이 아니었습니다.</li>
+      <li><b>2000년대 후반 · SSE</b>HTML5 표준 작업에서 브라우저의 <span class="mono">EventSource</span> 와 text/event-stream 형식이 정리되었습니다. <em>그런데</em> 서버에서 클라이언트로만 보낼 수 있습니다.</li>
+      <li><b>2011 · WebSocket</b>RFC 6455 로 양방향 통신이 표준이 되었습니다. <em>그런데</em> 단순히 글자를 흘려 보내기에는 무겁습니다.</li>
+      <li><b>2022년 이후 · LLM API 의 stream 옵션</b>주요 LLM API 들이 SSE 형식으로 토큰을 흘려 줍니다. <em>그런데</em> 누구나 호출할 수 있으면 안 됩니다. 다음 레슨은 인증입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">SSE 프레임 읽기</div>
+    <pre class="code"><code>id: 7
+event: token
+data: {"delta": "Hel"}
+
+: ping
+
+data: [DONE]
+</code></pre>
+    <div class="tbl"><table>
+      <tr><th>줄</th><th>뜻</th></tr>
+      <tr><td class="id">data:</td><td>본문. 여러 줄이면 줄바꿈으로 이어 붙임</td></tr>
+      <tr><td class="id">event:</td><td>이벤트 이름(생략하면 message)</td></tr>
+      <tr><td class="id">id:</td><td>마지막으로 받은 번호. 재연결 시 Last-Event-ID 헤더로 돌려보냄</td></tr>
+      <tr><td class="id">retry:</td><td>재연결 대기 시간(밀리초)</td></tr>
+      <tr><td class="id">: 로 시작</td><td>주석. 연결 유지용 하트비트로 씀</td></tr>
+    </table></div>
+    <p>빈 줄(<span class="mono">\n\n</span>)이 이벤트의 끝입니다. 이것을 빼먹으면 클라이언트는 이벤트를 영영 완성하지 못합니다. 코드 쪽에서 가장 흔한 실수가 이 빈 줄입니다.</p>
+    <p>LLM API 의 스트림은 이 형식 위에 자기 규칙을 얹습니다. 예를 들어 OpenAI 의 Chat Completions 는 각 줄 data 에 JSON 조각을 담고 마지막에 <span class="mono">data: [DONE]</span> 을 보냅니다. 같은 회사의 더 새로운 Responses API 는 <span class="mono">response.output_text.delta, response.completed</span> 처럼 이름이 붙은 이벤트를 씁니다. Anthropic Messages API 는 <span class="mono">message_start, content_block_delta, message_stop</span> 같은 이름의 이벤트를 씁니다. API 마다 이벤트 이름이 다르고 바뀔 수 있으므로 쓰기 전에 공식 문서를 확인하세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">서버 구현과 운영 함정</div>
+    <p>FastAPI 에서는 제너레이터(yield 로 값을 하나씩 내놓는 함수)를 <span class="mono">StreamingResponse</span> 에 넘기면 됩니다. 최신 FastAPI 는 <span class="mono">EventSourceResponse</span> 와 <span class="mono">ServerSentEvent</span> 로 SSE 형식을 대신 만들어 줍니다(0.135 와 2026-12 최신 0.168 에서 실행 확인. 그보다 옛 버전에는 없으니 쓰는 버전을 보세요).</p>
+    <ul class="plain">
+      <li><b>버퍼링 함정</b> nginx 같은 프록시와 일부 로드 밸런서는 응답을 모아서 보냅니다. 그러면 스트림이 한꺼번에 도착합니다. 응답 헤더에 <span class="mono">X-Accel-Buffering: no</span>, <span class="mono">Cache-Control: no-cache</span> 를 넣고 gzip 압축도 확인합니다.</li>
+      <li><b>유휴 시간 초과</b> 오래 조용하면 중간 장비가 연결을 끊습니다. 15~30초마다 주석 줄(<span class="mono">: ping</span>)을 보냅니다(숫자는 환경마다 다르므로 쓰는 프록시·로드밸런서의 유휴 시간 제한 설정을 직접 보세요).</li>
+      <li><b>클라이언트가 떠났을 때</b> 사용자가 창을 닫아도 서버는 계속 생성할 수 있습니다. 그러면 GPU 시간과 비용이 낭비됩니다. 연결 끊김을 감지해 생성을 중단해야 합니다. FastAPI 에서는 제너레이터 안에서 <span class="mono">await request.is_disconnected()</span> 를 확인하거나 취소 예외를 받아 모델 호출도 함께 취소합니다.</li>
+      <li><b>스트림 도중의 오류</b> 첫 조각을 보낼 때 상태 코드 200 이 이미 나갔습니다. 그 뒤에 모델이 실패해도 500 으로 바꿀 수 없습니다. 그래서 오류를 <span class="mono">event: error</span> 같은 이벤트로 약속해 보내고, 클라이언트는 "200 을 받았다"가 아니라 "끝 신호를 받았다"로 성공을 판단해야 합니다. 끝 신호 없이 끊긴 응답은 잘린 답입니다.</li>
+      <li><b>브라우저 EventSource 의 한계</b> GET 만 되고 Authorization 같은 사용자 지정 헤더를 못 보냅니다. 그래서 LLM 챗 화면은 POST 로 요청하고 <span class="mono">fetch</span> 의 스트림 본문을 직접 읽는 방식을 자주 씁니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>방향</th><th>잘 맞는 곳</th></tr>
+      <tr><td class="id">폴링</td><td>질문 후 응답</td><td>간단한 상태 확인</td></tr>
+      <tr><td class="id">SSE</td><td>서버에서 클라이언트로</td><td>LLM 토큰, 진행률, 알림</td></tr>
+      <tr><td class="id">WebSocket</td><td>양방향</td><td>음성 대화, 협업 편집, 게임</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>스트리밍은 총 시간을 줄여 주지 않습니다. 줄이는 것은 첫 반응까지의 체감 시간(TTFT)입니다. 또 SSE 는 "서버가 푸시한다"고 하지만 연결은 클라이언트가 먼저 엽니다. 서버가 아무 때나 클라이언트를 호출하는 것이 아닙니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>LLM API 의 stream 옵션</b>OpenAI 의 Chat Completions API 는 요청에 <span class="mono">stream: true</span> 를 주면 서버 전송 이벤트(SSE)로 응답을 조각조각 전달하며 마지막에 종료 표시를 보냅니다. Anthropic 의 Messages API 도 같은 방식으로 SSE 이벤트를 흘립니다. 교훈: 두 서비스의 기반이 같은 웹 표준이라서 이 레슨의 파서 하나로 구조를 이해하면 다른 서비스도 읽힙니다. 이벤트 이름과 필드는 문서에서 확인하세요.<small class="src">출처: OpenAI API Reference (Chat Completions streaming), Anthropic API 문서 (Messages streaming), 2026-11 확인 기준. 이벤트 이름은 바뀔 수 있어 쓰기 전에 다시 확인</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">토큰 스트림 서버 만들고 파서로 직접 읽기</p>
+      <p class="pm">준비물: <code>pip install fastapi httpx</code> · 약 20분</p>
+      <ol class="steps">
+        <li>토큰 4개를 SSE 형식으로 흘리는 서버를 만듭니다. 각 이벤트는 빈 줄로 끝납니다.
+<pre class="code"><code>import json
+from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
+from fastapi.testclient import TestClient
+
+app = FastAPI()
+TOKENS = ["Hel", "lo", ", w", "orld"]
+
+def sse():
+    for i, t in enumerate(TOKENS):
+        d = json.dumps({"delta": t})
+        yield f"id: {i}\ndata: {d}\n\n"
+    yield "data: [DONE]\n\n"
+HDR = {"Cache-Control": "no-cache",
+       "X-Accel-Buffering": "no"}
+
+@app.get("/chat")
+def chat():
+    return StreamingResponse(
+        sse(), media_type="text/event-stream", headers=HDR)</code></pre></li>
+        <li>스트림으로 받아 토큰을 이어 붙입니다.
+<pre class="code"><code>c = TestClient(app)
+out = ""
+with c.stream("GET", "/chat") as r:
+    print(r.status_code, r.headers["content-type"])
+    for line in r.iter_lines():
+        if line.startswith("data: "):
+            p = line[6:]
+            if p == "[DONE]":
+                break
+            out += json.loads(p)["delta"]
+            print(repr(out))</code></pre>
+        <span class="out">예상 결과(실제 실행): <code>200 text/event-stream; charset=utf-8</code> 다음 <code>'Hel'</code>, <code>'Hello'</code>, <code>'Hello, w'</code>, <code>'Hello, world'</code></span></li>
+        <li>SSE 파서를 직접 씁니다.
+<pre class="code"><code>def parse_sse(raw):
+    events = []
+    for block in raw.split("\n\n"):
+        ev = {"data": []}
+        for line in block.split("\n"):
+            if not line or line.startswith(":"):
+                continue
+            k, _, v = line.partition(":")
+            v = v[1:] if v.startswith(" ") else v
+            if k == "data":
+                ev["data"].append(v)
+            else:
+                ev[k] = v
+        if ev["data"] or len(ev) > 1:
+            ev["data"] = "\n".join(ev["data"])
+            events.append(ev)
+    return events</code></pre></li>
+        <li>파서를 시험합니다. 여러 줄 data, event 이름, 주석 줄이 섞인 글을 넣습니다.
+<pre class="code"><code>raw = (": ping\n\nid: 1\nevent: token\ndata: Hel\n"
+       "data: lo\n\ndata: [DONE]\n\n")
+for e in parse_sse(raw):
+    print(e)</code></pre>
+        <span class="out">예상 결과(실제 실행): <code>{'data': 'Hel\nlo', 'id': '1', 'event': 'token'}</code> 와 <code>{'data': '[DONE]'}</code>. 주석 줄 ping 은 이벤트가 되지 않습니다.</span></li>
+        <li>최신 FastAPI 의 내장 SSE 도 같은 모양인지 확인합니다(0.135 이상 필요. 0.168 에서도 같은 출력).
+<pre class="code"><code>from fastapi.sse import EventSourceResponse, ServerSentEvent
+
+app2 = FastAPI()
+
+@app2.get("/chat", response_class=EventSourceResponse)
+async def chat2():
+    for i, t in enumerate(TOKENS[:2]):
+        yield ServerSentEvent(data={"delta": t}, id=str(i))
+
+r = TestClient(app2).get("/chat")
+print(r.headers["content-type"])
+print(repr(r.text))</code></pre>
+        <span class="out">예상 결과(실제 실행): <code>text/event-stream; charset=utf-8</code> 다음 <code>'data: {"delta": "Hel"}\nid: 0\n\ndata: {"delta": "lo"}\nid: 1\n\n'</code></span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계의 <code>yield</code> 문자열에서 끝의 <code>\n\n</code> 중 한 개를 <code>\n</code> 하나로 바꾸면 3단계 파서의 결과가 어떻게 달라질까요?</p>
+      <details><summary>결과 확인</summary><p>빈 줄이 없으면 이벤트 경계가 사라져 인접한 이벤트들이 한 덩어리로 합쳐집니다. 파서는 id, data 줄을 한 이벤트로 섞어 읽고 뒤 이벤트의 data 가 앞 이벤트 data 에 줄바꿈으로 붙어 버립니다. 그래서 형식의 핵심은 빈 줄입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">curl -N 으로 스트림 구경하기, EventSource 재연결 함정</p>
+      <p class="pm">휴대폰에서는 터미널과 브라우저 개발 도구를 쓰기 어렵습니다 · PC 에서 uvicorn 으로 위 서버를 띄우고 실행</p>
+      <p><b>예시 1</b> 서버가 토큰마다 0.5초 쉬는 버전이라고 가정합니다. <code>-N</code> 은 curl 이 출력을 모아 두지 않고 바로 보여 주는 옵션입니다.</p>
+      <pre class="code">curl -N http://localhost:8000/chat</pre>
+      <ol class="walk">
+        <li><code>-N</code> 버퍼링을 끕니다. 이 옵션이 없으면 스트림이 한꺼번에 나타나는 것처럼 보일 수 있습니다.</li>
+        <li>서버 코드의 <code>sleep(0.5)</code> 가 토큰 간격을 만듭니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 화면에는 몇 초에 걸쳐 어떻게 나타날까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">(0.5초)  id: 0
+         data: {"delta": "Hel"}
+(1.0초)  id: 1
+         data: {"delta": "lo"}
+...
+(2.5초)  data: [DONE]</pre></div><p>해설: 이벤트가 한꺼번에 나오지 않고 약 0.5초 간격으로 줄이 늘어납니다. 한꺼번에 나온다면 중간 프록시의 버퍼링을 의심합니다.</p></details>
+      <p><b>예시 2</b> 브라우저에서 EventSource 로 받습니다.</p>
+      <pre class="code">const es = new EventSource("/chat");
+es.onmessage = (e) =&gt; {
+  if (e.data === "[DONE]") return;
+  out += JSON.parse(e.data).delta;
+};</pre>
+      <ol class="walk">
+        <li><code>new EventSource</code> 주소로 GET 연결을 열고 이벤트를 기다립니다.</li>
+        <li><code>[DONE]</code> 에서 return 만 하고 <code>es.close()</code> 는 부르지 않았습니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 서버가 응답을 마치고 연결을 닫으면 브라우저는 어떻게 행동할까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">약 몇 초 뒤 같은 주소에 자동 재연결
+out 에 같은 답변이 한 번 더 붙음 (Hello, worldHello, world)</pre></div><p>해설: EventSource 는 연결이 끊기면 자동으로 다시 연결하도록 설계되었습니다(기본 대기 시간은 브라우저가 정하며 retry: 로 조정). 끝났음을 알리는 신호([DONE])를 받으면 클라이언트가 직접 close() 해야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>SSE 는 편지, WebSocket 은 전화</b> 편지(SSE)는 한쪽이 연달아 보내고, 전화(WebSocket)는 양쪽이 말합니다.</p><p><b>빈 줄이 마침표</b> SSE 이벤트의 끝은 빈 줄 하나. data, event, id, retry 네 가지 필드와 주석(:)만 외우면 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 스트림이 한꺼번에 도착한다</p>
+      <p>개발 서버에서는 글자가 한 글자씩 나오는데 배포하자 5초 뒤 전체가 한꺼번에 나타납니다. 용의자 셋 중 누구일까요? (가) 코드가 <span class="mono">yield</span> 대신 리스트를 다 만들어 반환함 (나) 앞단 프록시가 응답을 버퍼링함 (다) 브라우저가 낡음. 개발에서는 되었고 배포에서만 안 된다는 단서로 판단하세요.</p>
+      <details><summary>힌트 1</summary><p>개발 서버에서 되었다면 코드의 yield 구조는 이미 정상입니다.</p></details>
+      <details><summary>힌트 2</summary><p>배포에서 새로 끼어든 장치는 무엇인가요? 헤더로 끌 수 있는 것은?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 (나) <b>프록시 버퍼링</b> 입니다. (가)였다면 개발에서도 한꺼번에 나왔을 것이고, (다)는 같은 브라우저로 개발에서 되었으니 아닙니다. 배포에는 개발에 없던 nginx·로드 밸런서·압축이 끼므로 <span class="mono">X-Accel-Buffering: no</span>, proxy_buffering off, gzip 제외를 확인합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>LLM 응답을 스트리밍으로 보내는 가장 큰 이점은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="총 생성 시간은 거의 같습니다. 달라지는 것은 첫 토큰이 보이는 시점이지 전체 완료 시점이 아닙니다.">전체 생성 시간이 절반으로 줄어든다</button>
+        <button class="opt" type="button" data-ok>첫 글자가 빨리 보여 체감 지연(TTFT)이 줄어든다</button>
+        <button class="opt" type="button" data-why="스트리밍은 서버 비용을 줄이는 기능이 아닙니다. 연결을 오래 열어 두므로 오히려 연결 관리가 더 필요합니다.">GPU 비용이 줄어든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>스트리밍은 같은 일을 나눠 보여 주는 것이라 총 시간은 같고 첫 반응이 빨라집니다. 기억: 스트림은 속도가 아니라 체감.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>SSE(Server-Sent Events)의 특징으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="양방향은 WebSocket 의 특징입니다. SSE 는 서버에서 클라이언트로 한 방향입니다.">클라이언트와 서버가 동시에 자유롭게 메시지를 보낸다</button>
+        <button class="opt" type="button" data-why="SSE 는 이진 프레임 규격이 아니라 text/event-stream 이라는 텍스트 형식입니다. 이진 위주는 WebSocket 쪽입니다.">이진 데이터 전송에 최적화된 프로토콜이다</button>
+        <button class="opt" type="button" data-ok>text/event-stream 형식으로 서버가 클라이언트에 일방향으로 보낸다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>SSE 는 일반 HTTP 응답을 길게 여는 방식이라 구현이 단순합니다. 이벤트 끝은 빈 줄입니다. 기억: 편지는 한 방향.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>브라우저 EventSource 로 LLM 챗을 만들려 하는데 요청에 Authorization 헤더와 긴 JSON 본문을 보내야 합니다. 적절한 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="API 키를 URL 쿼리에 넣으면 주소 기록, 서버 로그, 프록시 로그에 그대로 남아 유출되기 쉽습니다(레슨 4).">토큰을 URL 쿼리 문자열에 담아 EventSource 로 연다</button>
+        <button class="opt" type="button" data-ok>POST 로 fetch 를 열고 응답 본문 스트림을 직접 읽는다</button>
+        <button class="opt" type="button" data-why="폴링은 스트리밍이 아니라 주기적인 질문이라 TTFT 개선도 없고 서버 요청만 폭증합니다.">1초마다 폴링한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>EventSource 는 GET 만 되고 헤더를 못 바꿉니다. fetch 로 POST 하고 스트림을 읽으면 헤더와 본문을 모두 쓸 수 있습니다. 비밀 값은 URL 에 넣지 않습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>스트리밍 응답 구성에 대한 설명으로 옳지 않은 것은? (Google ML Engineer 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="프록시가 응답을 모아서 보내면 스트림 효과가 사라지는 것은 사실이라 옳은 설명입니다.">프록시의 응답 버퍼링을 끄지 않으면 스트림이 한꺼번에 도착할 수 있다</button>
+        <button class="opt" type="button" data-why="사용자가 연결을 끊으면 생성을 멈춰 비용을 아끼라는 것은 올바른 운영 권고입니다.">클라이언트 연결 끊김을 감지해 생성을 중단해야 비용 낭비를 막는다</button>
+        <button class="opt" type="button" data-why="유휴 시간 초과를 막기 위해 주기적인 하트비트(주석 줄)를 보내는 것은 맞는 설명입니다.">오래 조용하면 중간 장비가 끊을 수 있어 주기적으로 하트비트를 보낸다</button>
+        <button class="opt" type="button" data-ok>스트리밍을 쓰면 모델의 전체 생성 시간이 크게 단축된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>스트리밍은 총 생성 시간을 줄이지 않고 첫 토큰까지의 체감 시간만 줄입니다. 전체 시간을 줄이려면 모델·배칭·하드웨어를 손봐야 합니다. 시험에서는 TTFT 와 총 지연을 구분하는지가 자주 나옵니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">Google Gen AI Leader</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>생성형 AI 서비스 설계 문항에서 응답 지연의 체감과 스트리밍 설계를 묻는 식으로 나옵니다. 지연 개념은 TTFT 와 총 지연을 구분하는 문제가 많습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>HTTP 청크 전송과 HTTP/2 스트림</b> SSE 아래에서 실제로 조각이 어떻게 전달되는지 알 수 있습니다.</li>
+      <li><b>백프레셔(backpressure)</b> 느린 클라이언트 때문에 서버 메모리가 쌓이지 않게 흐름을 조절하는 개념입니다.</li>
+      <li><b>구조화된 출력의 스트리밍</b> JSON 을 조각으로 받으며 부분 파싱하는 기법입니다.</li>
+      <li><b>WebSocket 서버 만들기</b> FastAPI 의 websocket 경로로 양방향 예제를 만들어 보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>스트림이 열리면 누가 연결했는지가 중요해집니다. <a href="#l4">레슨 4 인증·권한·속도 제한</a>에서 API 키와 토큰, 요청 횟수 제한을 다룹니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

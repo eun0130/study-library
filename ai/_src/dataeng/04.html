@@ -1,0 +1,215 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>데이터 정제 심화: 데이터 계약·스키마 검증·중복·품질 지표</h2>
+  <p class="hook">1999년 화성 탐사선이 사라진 이유 중 하나는 코드의 버그가 아니라 두 팀이 서로 다른 단위로 숫자를 주고받았기 때문이었습니다. 숫자는 맞았는데 약속이 달랐습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>데이터는 만드는 팀과 쓰는 팀이 다릅니다. 만드는 팀이 열 이름을 바꾸거나 단위를 바꾸면 쓰는 쪽 대시보드와 모델이 조용히 틀립니다. 그래서 "이 표는 이런 모양과 의미를 지킨다"는 약속을 글과 코드로 적고, 어기는 데이터는 입구에서 걸러 따로 보관해야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>식당 납품 계약서를 떠올려 보세요. "양파는 1kg 단위, 아침 7시까지, 싹이 난 것은 반품"이라고 적어 두면 분쟁이 줄고 검수원이 문 앞에서 확인할 수 있습니다. 데이터 계약은 이 계약서와 검수 과정입니다. 다만 계약서가 있어도 검수하지 않으면 소용없다는 점이 요점입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">데이터 계약(data contract)</span>. 데이터 생산자와 소비자가 합의한 스키마(열 이름·타입), 의미(단위·허용 범위), 갱신 주기, 담당자의 약속 문서입니다.</li>
+      <li><span class="term">스키마 검증(schema validation)</span>. 약속을 코드로 검사하는 일입니다. 행 하나씩(Pydantic) 또는 표 전체(pandera 같은 DataFrame 검증 도구)로 합니다.</li>
+      <li><span class="term">품질 지표</span>. 완전성(빈칸 없음), 유일성(중복 없음), 유효성(허용 범위·형식), 적시성(제때 도착)을 숫자로 재고 기준선과 비교합니다. 개념은 <a href="mlops.html#l2">mlops.html#l2</a>, 여기서는 직접 계산합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 회원 표 5행을 검사합니다. 규칙은 (1) id 는 중복 없음, (2) 나이는 0~120, (3) 이메일 모양. 결과를 세어 보니 id 중복 1건(id 2 가 두 번), 나이 위반 3건(-3 이 두 번, 빈칸 1개), 이메일 위반 2건입니다.</p>
+    <p>빈칸도 위반에 세어진 점이 중요합니다. 빈칸은 "범위 안"이라고 확인할 수 없기 때문입니다. 그래서 완전성을 따로 재고, 빈칸을 허용하려면 규칙에 허용(nullable)을 명시합니다. 이것이 곧 <b>계약에 적은 대로만 통과</b>한다는 뜻입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>관계형 DB 의 제약조건</b>NOT NULL, PRIMARY KEY, CHECK 같은 제약으로 DB 가 입구에서 잘못된 값을 막았습니다. <em>그런데</em> 파일과 JSON 에는 그런 문지기가 없었습니다.</li>
+      <li><b>1990년대 · 데이터 품질 연구</b>MIT 의 TDQM(Total Data Quality Management) 같은 연구가 데이터 품질을 차원별로 재 보자고 제안했습니다. <em>그런데</em> 측정을 사람이 가끔 해서는 파이프라인 속도를 따라가지 못했습니다.</li>
+      <li><b>2010년대 후반 · 코드로 쓰는 검증 도구</b>Great Expectations, pandera 같은 도구가 "기대하는 모양"을 코드로 적고 파이프라인에서 자동 검사하게 했습니다. <em>그런데</em> 만드는 팀과 쓰는 팀이 규칙을 합의하는 일은 여전히 사람의 몫이었습니다.</li>
+      <li><b>2020년대 · 데이터 계약</b>생산자가 스키마와 의미를 약속하고 변경하면 소비자에게 알리는 문화가 퍼졌습니다. <em>그런데</em> 검사를 통과한 데이터도 형식만 맞았을 뿐 쓰기 좋게 다듬어진 것은 아닙니다. 다음 레슨은 전처리입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">계약의 구성과 위반 처리</div>
+    <div class="tbl"><table>
+      <tr><th>계약 항목</th><th>예</th></tr>
+      <tr><td>스키마</td><td>열 이름, 타입, 필수 여부, 기본 키</td></tr>
+      <tr><td>의미</td><td>단위(원, kg), 시간대, 허용 범위</td></tr>
+      <tr><td>서비스 수준</td><td>매일 07:00 까지 갱신, 지연 시 알림</td></tr>
+      <tr><td>변경 규칙</td><td>열 삭제는 사전 공지, 버전 번호</td></tr>
+    </table></div>
+    <p>위반을 만났을 때 선택지는 셋입니다. 파이프라인을 <b>중단</b>(심각), 위반 행만 따로 모아 <b>격리</b>(quarantine, 격리 테이블·데드 레터 큐라고도 부름)하고 나머지는 진행, 경고만 남기고 <b>통과</b>입니다. 격리해 두면 나중에 원인을 보고 고쳐 다시 넣을 수 있습니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>스키마 검증은 "형식"이고 품질은 "내용"입니다. 나이 열이 정수라는 검사를 통과해도 값이 -3 일 수 있습니다. 타입 검사와 범위·의미 검사를 모두 써야 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">중복 제거와 품질 지표 계산</div>
+    <p>중복은 세 층으로 나눕니다. <b>완전 중복</b>은 모든 열이 같은 행, <b>키 중복</b>은 기본 키가 같은데 다른 열이 다른 행(수정본이 쌓인 것), <b>유사 중복</b>은 공백·대소문자 때문에 다르게 보이는 같은 값입니다. 키 중복은 수정 시각이 가장 늦은 행만 남기는 규칙이 흔합니다.</p>
+    <div class="formula">완전성 = 비어 있지 않은 칸 수 ÷ 전체 칸 수<small>유일성 = 키가 겹치지 않는 행의 비율, 유효성 = 규칙을 통과한 행의 비율. 각각 0~1 로 나타내 기준선과 비교합니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>예(4행 중)</th></tr>
+      <tr><td>완전성</td><td>빈칸 1개 → 3 ÷ 4 = 0.75</td></tr>
+      <tr><td>유효성</td><td>범위 통과 2행 → 2 ÷ 4 = 0.5</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>완전성과 유효성의 혼동입니다. 완전성은 "비어 있나", 유효성은 "비어 있지 않아도 허용 범위·형식에 맞나"입니다. 빈칸은 완전성을 깎고, -3 은 유효성을 깎습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Mars Climate Orbiter 의 단위 불일치</b>1999년 9월 NASA 의 화성 기후 궤도선은 화성 도착 때 교신이 끊겼습니다. 사고 조사 위원회는 한쪽 소프트웨어가 힘의 충격량을 파운드힘·초로, 다른 쪽이 뉴턴·초로 가정해 항로 계산이 어긋났다고 밝혔습니다. 교훈은 "숫자만 주고받지 말고 단위와 의미를 계약에 적고 경계에서 검사하라"입니다.<small class="src">출처: NASA, Mars Climate Orbiter Mishap Investigation Board Phase I Report, 1999</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">pandas 로 계약 검사, 중복 제거, 품질 지표 계산</p>
+      <p class="pm">준비물: 파이썬, pandas · 약 15분</p>
+      <ol class="steps">
+        <li>문제 있는 회원 표와 계약 규칙을 만들어 위반 수를 셉니다.
+<pre class="code"><code>import pandas as pd
+df = pd.DataFrame({
+    "id":    [1, 2, 2, 3, 4],
+    "age":   [25, -3, -3, 41, None],
+    "email": ["a@x.com", "b@x", "b@x", "c@x.com",
+              "d@x.com"],
+    "upd":   ["09:00", "09:00", "09:30", "09:00", "09:00"],
+})
+contract = {
+    "id_unique": lambda d: ~d["id"].duplicated(),
+    "age_range": lambda d: d["age"].between(0, 120),
+    "email_ok":  lambda d: d["email"].str.contains(
+        r"^[^@\s]+@[^@\s]+\.[a-z]+$"),
+}
+for name, rule in contract.items():
+    bad = (~rule(df)).sum()
+    print(f"{name:10s} 위반 {bad}건")</code></pre><span class="out">예상 결과: id_unique 위반 1건 / age_range 위반 3건 / email_ok 위반 2건</span></li>
+        <li>같은 id 는 수정 시각이 가장 늦은 행만 남깁니다.
+<pre class="code"><code>latest = (df.sort_values("upd")
+            .drop_duplicates("id", keep="last"))
+print(latest)</code></pre><span class="out">예상 결과: id 1, 3, 4 는 09:00 행, id 2 는 09:30 행이 남고 age 는 id 2 가 -3.0, id 4 가 NaN</span></li>
+        <li>정제된 표의 품질 지표를 셉니다.
+<pre class="code"><code>print("완전성(age):", latest["age"].notna().mean())
+print("유일성(id) :", latest["id"].is_unique)
+valid = latest["age"].between(0, 120).mean()
+print("유효성(age):", round(valid, 2))</code></pre><span class="out">예상 결과: 완전성(age): 0.75 / 유일성(id) : True / 유효성(age): 0.5</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1번에서 age_range 위반이 3건인 이유는 무엇일까요? 빈칸(NaN)을 위반으로 세지 않으려면 규칙을 어떻게 고칠까요?</p>
+      <details><summary>결과 확인</summary><p>-3 이 두 번, 빈칸이 한 번이어서 3건입니다. between 은 빈칸에 False 를 줍니다. 빈칸을 허용하려면 rule 을 d["age"].between(0, 120) | d["age"].isna() 로 바꾸면 2건이 됩니다(이 변형도 실행해 확인했습니다). 완전성은 따로 재서 빈칸을 놓치지 않습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">행 단위 검증과 격리, 표 단위 검증</p>
+      <p class="pm">라이브러리 설치가 필요해 휴대폰에서는 못 합니다 · PC 에서 pip install pydantic pandera 뒤 실행</p>
+      <p><b>예시 1</b> Pydantic 으로 행마다 검증하고 실패한 행은 따로 모읍니다.</p>
+<pre class="code">class Row(BaseModel):
+    id: int
+    age: int = Field(ge=0, le=120)
+rows = [{"id": 1, "age": 25}, {"id": "2", "age": -3},
+        {"id": "x", "age": 30}]
+good, quarantine = [], []
+for r in rows:
+    try:
+        good.append(Row(**r))
+    except ValidationError as e:
+        quarantine.append((r, e.errors()[0]["loc"][0]))</pre>
+      <ol class="walk">
+        <li><code>Field(ge=0, le=120)</code> 나이가 0 이상 120 이하여야 한다는 규칙입니다.</li>
+        <li><code>Row(**r)</code> 값을 검증하고, 문자열 "2" 는 정수 2 로 자동 변환을 시도합니다.</li>
+        <li><code>quarantine.append</code> 실패한 원본과 문제 열 이름을 보관합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 세 행 중 통과는 몇 개이고, 격리되는 두 행의 문제 열은 각각 무엇일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">good: [Row(id=1, age=25)]
+quarantine:
+ ({'id': '2', 'age': -3}, 'age')
+ ({'id': 'x', 'age': 30}, 'id')</pre></div><p>해설: id "2" 는 변환되어 통과하지만 나이 -3 때문에 실패합니다. id "x" 는 정수로 바꿀 수 없어 실패합니다. 변환까지 허용하는 기본 동작(lax 모드)이므로 엄격하게 막으려면 strict 설정이 필요합니다. 버전 확인(pydantic 2.12 에서 실행).</p></details>
+      <p><b>예시 2</b> pandera 로 표 전체를 한 번에 검증합니다.</p>
+<pre class="code">schema = pa.DataFrameSchema({
+    "id": pa.Column(int, unique=True),
+    "age": pa.Column(float, pa.Check.between(0, 120),
+                     nullable=True),
+})
+df = pd.DataFrame({"id": [1, 2, 2],
+                   "age": [25.0, -3.0, 40.0]})
+schema.validate(df, lazy=True)</pre>
+      <ol class="walk">
+        <li><code>unique=True</code> id 열에 중복이 없어야 합니다.</li>
+        <li><code>nullable=True</code> age 의 빈칸은 허용한다고 계약에 적었습니다.</li>
+        <li><code>lazy=True</code> 첫 오류에서 멈추지 않고 모든 위반을 모아 보고합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 위반은 모두 몇 건이고 어느 열에서 나올까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">id   field_uniqueness  2.0
+id   field_uniqueness  2.0
+age  in_range(0, 120)  -3.0</pre></div><p>해설: id 2 가 두 번이라 중복 위반 두 행, 나이 -3.0 이 범위 위반 한 행입니다. 같은 값이 둘이면 두 줄로 보고됩니다. 위의 첫 줄에 import pandas as pd, pandera.pandas as pa 가 있다고 보세요. 버전 확인(pandera 0.36 에서 실행).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>완·유·유·적</b> 완전성, 유일성, 유효성, 적시성 네 지표의 첫 글자를 그대로 읽은 것입니다. 이름이 겹치는 유일성과 유효성은 "중복 없음 / 범위 맞음"으로 구분합니다.</p><p><b>빈 것은 완전성, 틀린 것은 유효성</b> 빈칸과 -3 을 서로 다른 지표에 놓아 구분합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 점수표의 함정</p>
+      <p>팀원이 "품질 점검 완료: 모든 열이 숫자 타입이라 통과"라고 보고했습니다. 이 표에서 키 중복 두 행, 값이 -999 인 센서 오류 세 행, 빈칸 한 행이 있습니다. 점검이 어디서 부족한지 두 가지 이상 말하고, 개선 규칙 두 가지를 적어 보세요.</p>
+      <details><summary>힌트 1</summary><p>타입 검사가 잡는 것과 놓치는 것을 나눠 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>-999 는 숫자이므로 타입 검사를 통과합니다. 의미를 알아야 걸러집니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>부족한 점은 (1) 타입 검사만 해서 -999 같은 의미상 오류(유효성)를 못 잡고, (2) 키 중복과 빈칸(유일성, 완전성)을 재지 않은 것입니다. 개선 규칙: 센서 값은 물리적 허용 범위로 between 검사, id 열은 unique 규칙과 수정 시각 기준 중복 제거를 둡니다. 빈칸은 허용 여부를 계약에 명시합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>데이터 생산자와 소비자가 스키마와 의미를 미리 합의해 적어 둔 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="데이터 사전은 열 이름과 뜻을 설명하는 문서입니다. 생산자와 소비자의 합의, 변경 규칙까지 담는 계약과는 범위가 다릅니다.">데이터 사전</button>
+        <button class="opt" type="button" data-ok>데이터 계약</button>
+        <button class="opt" type="button" data-why="인덱스는 조회 속도를 높이는 DB 구조입니다. 두 팀의 약속과 관계가 없습니다.">인덱스</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>데이터 계약입니다. 스키마, 의미, 갱신 주기, 변경 규칙을 합의합니다. 납품 계약서처럼 어기면 문 앞에서 걸러 낸다고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>유효성(validity) 점검에 해당하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>나이가 0 이상 120 이하인지 확인한다</button>
+        <button class="opt" type="button" data-why="빈칸이 없는지 보는 것은 완전성입니다. 값이 있어도 틀릴 수 있다는 점에서 유효성과 구분됩니다.">모든 칸이 채워져 있는지 센다</button>
+        <button class="opt" type="button" data-why="같은 키가 한 번만 있는지 보는 것은 유일성입니다. 값의 허용 범위와는 다른 문제입니다.">같은 id 가 두 번 나오는지 센다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>허용 범위나 형식에 맞는지가 유효성입니다. 빈 것은 완전성, 겹친 것은 유일성, 틀린 것은 유효성으로 나누면 헷갈리지 않습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>같은 id 의 행이 수정본으로 여러 개 쌓여 있습니다. 가장 알맞은 처리는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모든 행을 그대로 두면 합계와 건수가 부풀려집니다. 키가 같은 행은 어느 것이 최신인지 정해 하나만 남겨야 합니다.">모든 행을 그대로 두고 평균을 낸다</button>
+        <button class="opt" type="button" data-why="무작위로 지우면 최신 값을 잃을 수 있습니다. 기준 없는 삭제는 재현도 되지 않습니다.">아무 행이나 무작위로 지운다</button>
+        <button class="opt" type="button" data-ok>수정 시각이 가장 늦은 행만 남긴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정렬 뒤 drop_duplicates(keep="last") 처럼 "가장 최신 한 행" 규칙을 두면 같은 입력에 같은 결과가 나옵니다. 재현 가능한 기준이 핵심입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>데이터 품질 관리에 대한 설명으로 옳지 않은 것은? (빅데이터 자격 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="완전성이 필수 값이 비어 있지 않은 정도라는 설명은 옳습니다.">완전성은 필수 값이 채워진 정도를 말한다</button>
+        <button class="opt" type="button" data-why="적시성이 필요한 때에 최신 데이터가 쓸 수 있는 정도라는 설명은 옳습니다.">적시성은 필요한 때에 최신 상태인 정도를 말한다</button>
+        <button class="opt" type="button" data-why="위반 행을 격리해 두고 나머지를 진행하는 것은 흔한 처리 방식으로 옳은 설명입니다.">위반 행을 격리하고 나머지를 진행할 수 있다</button>
+        <button class="opt" type="button" data-ok>유일성은 값이 허용 범위 안에 있는 정도를 말한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>유일성은 중복이 없는 정도입니다. 허용 범위 안에 있는 정도는 유효성입니다. 유일과 유효를 맞바꾼 보기는 시험의 단골 함정입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">SQLD</span><span class="chip">AICE</span></div>
+    <p>데이터 품질 차원 용어의 정의 짝짓기, 중복·결측·이상치 처리 원칙을 옳은 것 고르기로 묻는 식입니다. SQLD 는 기본 키·제약조건을 묻습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Great Expectations</b> 기대 규칙을 모아 검사 보고서를 만드는 대표 도구입니다. 버전에 따라 사용법이 크게 바뀌니 공식 문서를 확인하세요.</li>
+      <li><b>JSON Schema</b> JSON 형태 데이터의 스키마를 언어 중립적으로 적는 표준입니다.</li>
+      <li><b>스키마 진화</b> 열이 추가·삭제될 때 호환성(앞으로·뒤로)을 지키는 방법을 찾아보세요.</li>
+      <li><b>이상 징후 알림</b> 어제 대비 행 수가 급변할 때 알리는 간단한 규칙을 설계해 보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>검사를 통과한 데이터라도 글자 모양, 날짜 형식, 범주 이름이 제각각일 수 있습니다. 다음 레슨은 그것을 하나의 규칙으로 맞추는 전처리를 다룹니다. Pandas 기본은 <a href="python.html#l5">python.html#l5</a>, <a href="python.html#l6">python.html#l6</a> 입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

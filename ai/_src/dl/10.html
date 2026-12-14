@@ -1,0 +1,183 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>전이 학습과 경량화</h2>
+  <p class="hook">자연 사진으로 학습한 모델의 앞쪽 층은 선과 질감을 보는 눈입니다. 그래서 사진이 아닌 다른 이미지 문제에도 도움이 되는 경우가 많다고 알려져 있습니다. 왜일까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>큰 모델을 처음부터 학습하려면 데이터도 GPU(계산 장치)도 시간도 아주 많이 듭니다. 그래서 현실에서는 세 가지를 합니다. <b>이미 학습된 모델을 가져다 내 문제에 맞추고(전이 학습), 쓰는 환경에 맞게 줄이고(경량화), 여러 GPU로 나눠 학습(분산)</b>합니다. 실무와 시험 모두에서 비중이 큽니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>요리사를 새로 키우는 대신 이미 칼질과 불 조절을 아는 요리사에게 우리 가게 메뉴만 가르치는 것이 전이 학습입니다. 경량화는 큰 주방 레시피를 푸드트럭에서 쓸 수 있도록 압축하는 일입니다. 단 원래 요리사의 습관이 우리 메뉴에 안 맞으면 도움이 안 되듯, 도메인(데이터의 종류나 분야) 차이가 크면 효과가 줄어듭니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">전이 학습(transfer learning)</span>: 큰 데이터로 미리 학습한(사전학습, pretraining) 모델을 가져와 내 문제에 맞게 조금 더 학습시킵니다(미세조정, fine-tuning).</li>
+      <li><span class="term">경량화</span>: 지식 증류, 가지치기, 양자화로 모델 크기와 지연 시간(결과가 나올 때까지 걸리는 시간)을 줄입니다.</li>
+      <li><span class="term">효율적 학습</span>: 혼합 정밀도(계산 정밀도를 섞어 쓰는 방법), 분산 학습(여러 장치에 나눠 학습), 기울기 누적으로 큰 모델과 큰 배치를 감당합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 한식 요리사에게 중식 메뉴 3가지만 새로 가르칩니다. 칼질과 불 조절(앞쪽 층)은 이미 아니까 그대로 두고, 양념(마지막 층)만 배웁니다. 배울 것이 적어 빠르고, 재료(데이터)도 적게 듭니다.</p><p>이 망의 전체 파라미터는 771 개인데 마지막 층 99 개만 학습하면 됩니다. 이것이 곧 <b>층 동결과 특성 추출</b>입니다. 경량화는 0.537 을 0.54 로 반올림해 저장하듯, 숫자를 거칠게 적어서 크기를 줄이는 일입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2014 · 요신스키 등</b>사전학습한 망의 앞쪽 층 특징이 여러 과제에 두루 옮겨 쓸 수 있음(전이)을 실험으로 보였습니다. <em>그런데</em> 큰 모델은 배포하기 무거웠습니다.</li>
+      <li><b>2015 · 힌턴 등의 지식 증류</b>큰 모델이 내놓은 소프트 타깃(확률로 된 정답)으로 작은 모델을 가르쳤습니다. <em>그런데</em> 모델 자체를 더 줄일 방법도 필요했습니다.</li>
+      <li><b>2016 · 한 등의 Deep Compression</b>가지치기, 양자화, 부호화(자주 나오는 값을 짧게 적는 압축)를 합쳐 모델 크기를 크게 줄였습니다. <em>그런데</em> 학습 자체도 무거웠습니다.</li>
+      <li><b>2017 · 미키비시우스 등의 혼합 정밀도</b>FP16(16비트 숫자) 연산과 손실 스케일링으로 학습을 빠르고 가볍게 했습니다. <em>그런데</em> 이제 사전학습 모델을 자연어에도 쓰려는 흐름이 LLM으로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">전이 학습과 자기지도 학습</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>설명 · 쓰는 때</th></tr>
+      <tr><td class="id">특성 추출(feature extraction)</td><td>사전학습 층을 모두 동결(freeze, 고정)하고 새 분류기만 학습. 데이터가 매우 적을 때</td></tr>
+      <tr><td class="id">미세조정(fine-tuning)</td><td>뒤쪽(또는 전체) 층도 작은 학습률로 함께 학습. 데이터가 적당히 있을 때</td></tr>
+    </table></div>
+    <p>얕은 층은 선·질감처럼 어디에나 쓰이고, 깊은 층은 특정 과제에 맞춰져 있습니다. 그래서 뒤쪽 층부터 동결을 풀어 주고, 학습률도 앞 층은 더 작게 줍니다. 미세조정 학습률은 처음 학습보다 보통 훨씬 작게(예 10분의 1 이하) 잡습니다.</p>
+    <p><span class="term">자기지도 학습(self-supervised learning)</span>은 사람이 단 라벨 없이, 데이터 안에서 스스로 과제를 만들어 사전학습하는 방법입니다. <b>대조 학습(contrastive)</b>은 같은 이미지의 두 변형은 가깝게, 다른 이미지는 멀게 합니다(SimCLR). CLIP 은 같은 원리를 이미지와 그 설명 글의 짝에 적용합니다. <b>마스크 모델링</b>은 일부를 가려 놓고 맞히게 합니다(BERT의 마스크 단어, MAE의 이미지 조각).</p>
+  </div>
+
+  <div class="blk"><div class="lab">경량화: 증류, 가지치기, 양자화</div>
+    <p><span class="term">지식 증류(knowledge distillation)</span>: 큰 교사 모델의 출력 분포(소프트 타깃)를 작은 학생 모델이 따라 합니다. 로짓(소프트맥스 이전 점수)을 온도 T 로 나눠 분포를 부드럽게 만들면, 클래스 사이의 관계(「고양이는 개와 더 닮았다」)까지 전달할 수 있습니다. 로짓 (4,1,0) 의 소프트맥스는 T=1 에서 (0.936, 0.047, 0.017), T=4 에서 (0.543, 0.257, 0.200) 으로 훨씬 부드럽습니다.</p>
+    <p><span class="term">가지치기(pruning)</span>: 중요도가 낮은 가중치(비구조적)나 채널·헤드(구조적)를 잘라 냅니다. 10M 파라미터에서 60% 를 제거하면 4M 이 남습니다. 비구조적 가지치기는 0 이 여기저기 흩어져서, 이를 빠르게 계산하는 전용 하드웨어나 라이브러리가 없으면 실제 속도가 빨라지지 않습니다. 구조적 가지치기는 속도 이득이 확실합니다.</p>
+    <p><span class="term">양자화(quantization)</span>: 가중치와 활성값을 더 적은 비트(FP32 → INT8, INT4)로 바꿔 적는 방법입니다. 대칭 양자화는 s = max|w|/127 이고 q = round(w/s). 예: max|w|=1.27 → s=0.01, w=0.537 이면 q = round(53.7) = <b>54</b>, 복원값 0.54, 오차 0.003.</p>
+    <div class="tbl"><table>
+      <tr><th>정밀도</th><th>7B(70억) 모델 가중치 메모리</th></tr>
+      <tr><td class="id">FP32 (4바이트)</td><td>28 GB</td></tr>
+      <tr><td class="id">FP16·BF16 (2바이트)</td><td>14 GB</td></tr>
+      <tr><td class="id">INT8 (1바이트)</td><td>7 GB</td></tr>
+      <tr><td class="id">INT4 (0.5바이트)</td><td>3.5 GB</td></tr>
+    </table></div>
+    <div class="note"><b>PTQ vs QAT</b> PTQ(학습 후 양자화)는 재학습 없이 보정 데이터로 값의 범위만 정하므로 빠르지만, 정확도가 더 떨어질 수 있습니다. QAT(양자화 인식 학습)는 학습 중에 양자화 오차를 흉내 내므로 정확도 손실이 적지만, 다시 학습하는 비용이 듭니다. 대형 언어 모델은 재학습이 비싸서 거의 PTQ 계열(GPTQ, AWQ, GGUF 변환)을 씁니다. 실전은 <a href="llmeng.html#l7">LLM 엔지니어링 7</a>에서 다룹니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">학습 효율과 배포</div>
+    <ul class="plain">
+      <li><b>혼합 정밀도(mixed precision)</b>: 연산은 FP16/BF16으로, 가중치 원본 사본과 손실 누적은 FP32로 한다. FP16은 표현 범위가 좁아 작은 기울기가 0 으로 사라지기 쉬우므로 <b>손실 스케일링</b>(손실을 키워서 계산)을 쓴다. BF16은 FP32 와 같은 지수 범위라 스케일링이 대개 필요 없다.</li>
+      <li><b>데이터 병렬(data parallel)</b>: 모델 복사본을 GPU마다 두고, 배치를 나눠 처리한 뒤 기울기를 평균 낸다. GPU 4개, GPU당 배치 32 → 전역 배치 128.</li>
+      <li><b>기울기 누적(gradient accumulation)</b>: 작은 배치 여러 번의 기울기를 더한 뒤 한 번만 갱신해서, 메모리에 안 들어가는 큰 배치를 흉내 낸다. 마이크로 배치 8, 누적 4, GPU 2개 → 유효 배치 64.</li>
+      <li><b>추론 최적화</b>: <b>ONNX</b>는 프레임워크(PyTorch 같은 도구) 사이에서 모델을 주고받는 표준 형식이다. <b>TensorRT</b>는 NVIDIA GPU용 엔진으로, 층을 합치고 정밀도를 낮춰 추론을 빠르게 한다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>모델 병렬(모델을 쪼개 여러 GPU에 나눔)과 데이터 병렬(데이터를 쪼개고 모델은 복제)은 다릅니다. 또 증류는 모델을 <b>다른 작은 모델로 대체</b>하는 것이고, 양자화는 같은 모델의 <b>숫자 표현</b>을 줄이는 것입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">디버깅 체크리스트</div>
+    <ul class="plain">
+      <li>데이터 확인: 입력과 라벨이 맞는지 샘플을 눈으로 본다. 전처리 누수(정답 정보가 학습에 새어 드는 것)는 없는지 확인한다.</li>
+      <li><b>한 배치 과적합 시험</b>: 작은 배치 하나로 손실이 0 근처까지 내려가는지 본다. 못 내려가면 코드, 구조, 학습률 중 어딘가에 버그가 있다.</li>
+      <li>초기 손실 확인: K 클래스 분류면 첫 손실이 약 ln K 여야 한다. 10 클래스면 ln10 ≈ 2.303.</li>
+      <li>학습률과 옵티마이저는 단순하게(AdamW, 3e-4 근처) 시작하고 학습 곡선을 본다. 미세조정이면 이보다 훨씬 작게(1e-5~5e-5) 시작한다.</li>
+      <li>eval 모드(드롭아웃·BN), 기울기 초기화, 손실 NaN 여부를 먼저 점검한 뒤에 모델을 키운다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>DistilBERT</b>2019년 샌(Sanh) 등 허깅페이스 연구진은 BERT를 증류해 크기를 40% 줄이고 추론 속도를 60% 높이면서 언어 이해 성능의 97% 를 유지했다고 보고했습니다. 성능 대부분을 지키면서 비용을 줄인 증류의 대표 사례입니다.<small class="src">출처: Sanh et al., DistilBERT, arXiv:1910.01108, 2019 (웹 확인)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">PyTorch로 층 동결, 한 배치 과적합, 양자화 맛보기</p>
+      <p class="pm">준비물: Python과 PyTorch · 약 10분</p>
+      <ol class="steps">
+        <li>작은 망의 첫 층을 동결하고 학습되는 파라미터 수를 셉니다.<pre class="code"><code>import torch, torch.nn as nn
+torch.manual_seed(0)
+net = nn.Sequential(nn.Linear(20, 32), nn.ReLU(),
+                    nn.Linear(32, 3))
+for p in net[0].parameters():
+    p.requires_grad = False
+tr = sum(p.numel() for p in net.parameters()
+         if p.requires_grad)
+print(tr, sum(p.numel() for p in net.parameters()))</code></pre><span class="out">예상 결과: 99 771</span></li>
+        <li>동결을 풀고 작은 배치 하나로 손실이 0 근처로 내려가는지 시험합니다(디버깅 1순위).<pre class="code"><code>for p in net.parameters():
+    p.requires_grad = True
+X, y = torch.randn(8, 20), torch.randint(0, 3, (8,))
+opt = torch.optim.Adam(net.parameters(), lr=0.01)
+for i in range(100):
+    loss = nn.functional.cross_entropy(net(X), y)
+    if i in (0, 99): print(i, round(loss.item(), 3))
+    opt.zero_grad(); loss.backward(); opt.step()</code></pre><span class="out">예상 결과: 0 으로 시작하는 줄은 약 1.05(약 ln 3 = 1.099 근처), 99 로 시작하는 줄은 약 0.0</span></li>
+        <li>대칭 INT8 양자화로 가중치 하나를 줄여 저장해 봅니다.<pre class="code"><code>w = torch.tensor(0.537)
+s = 1.27 / 127
+q = torch.round(w / s)
+print(q.item(), round((q * s).item(), 3))</code></pre><span class="out">예상 결과: 54.0 0.54</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> lr 을 0.01 에서 10 으로 바꿔 한 배치 과적합이 어떻게 깨지는지 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> w 를 0.537 에서 1.4 로 바꾸면(범위 밖 값) 어떻게 되는지 q 값을 보세요.</p>
+      <details><summary>결과 확인</summary><p>한 배치 과적합이 되면(손실이 거의 0) 모델과 학습 코드가 대체로 정상이라는 신호입니다. 손실이 내려가지 않으면 코드나 학습률의 버그부터 의심합니다. 동결로 학습 파라미터가 771 에서 99 로 줄고, 양자화로 0.537 은 54 로 저장되어 0.54 로 복원됩니다(오차 약 0.003). 1.4 는 범위를 넘어 127 을 넘는 값이 되므로 잘라내야(clipping) 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>동결은 추출, 풀면 미세조정</b> 데이터가 적으면 동결하고, 많으면 점점 풀어 줍니다.</p><p><b>PTQ는 Post(후), QAT는 Aware(학습 중)</b> 약자의 첫 글자가 시점을 알려 줍니다.</p><p><b>유효 배치는 GPU 곱하기 마이크로 곱하기 누적</b> 세 숫자를 모두 곱합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 10</div>
+    <div class="mission">
+      <p class="mt">메모리와 유효 배치 계산</p>
+      <p>(1) 13B(130억) 파라미터 모델 가중치를 FP16 과 INT4 로 저장할 때 각 메모리는? (1B = 10⁹ 바이트 = 1GB 로 간주) (2) GPU 4개, GPU당 마이크로 배치 16, 기울기 누적 8 이면 유효 배치는?</p>
+      <details><summary>힌트 1</summary><p>FP16 은 파라미터당 2바이트, INT4 는 0.5바이트입니다.</p></details>
+      <details><summary>힌트 2</summary><p>유효 배치 = GPU 수 × 마이크로 배치 × 누적 횟수 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) FP16: 13×2 = <b>26 GB</b>, INT4: 13×0.5 = <b>6.5 GB</b> (활성값·KV 캐시·옵티마이저 상태는 별도). (2) 4×16×8 = <b>512</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>데이터가 매우 적을 때 사전학습 CNN을 쓰는 가장 안전한 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="데이터가 적을 때 처음부터 학습하면 과적합이 심하고 성능이 떨어집니다. 사전학습의 이점을 버리는 선택입니다.">모델을 무작위 초기화해 처음부터 학습</button>
+        <button class="opt" type="button" data-ok>사전학습 층을 동결하고 마지막 분류기만 학습</button>
+        <button class="opt" type="button" data-why="큰 학습률로 전체를 미세조정하면 사전학습된 좋은 특징이 망가지고 데이터가 적어 과적합하기 쉽습니다.">큰 학습률로 모든 층을 미세조정</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>데이터가 적을수록 학습할 파라미터를 줄이는 특성 추출이 안전합니다. 데이터가 늘수록 더 많은 층을 푸는 미세조정으로 갑니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>지식 증류에서 학생 모델이 따라 배우는 대상은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="교사의 가중치를 그대로 복사하면 같은 크기 모델이 됩니다. 증류는 출력 분포를 모방해 구조가 다른 작은 모델로 지식을 옮깁니다.">교사 모델의 가중치 자체</button>
+        <button class="opt" type="button" data-why="원본 라벨만 쓰는 것은 일반 지도학습입니다. 증류의 핵심은 라벨에 더해 교사의 확률 분포를 쓰는 점입니다.">원본 정답 라벨만</button>
+        <button class="opt" type="button" data-ok>교사 모델이 낸 소프트 타깃(확률 분포)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>온도로 부드럽게 한 소프트 타깃에는 클래스 간 유사도 정보가 담겨 있습니다. 「증류 = 교사 출력 모방」입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>GPU 2개, GPU당 마이크로 배치 8, 기울기 누적 4 일 때 유효 배치 크기는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="16은 GPU 수와 마이크로 배치만 곱한 값입니다. 기울기를 4번 모은 뒤 갱신하므로 누적 횟수도 곱합니다.">16</button>
+        <button class="opt" type="button" data-ok>64</button>
+        <button class="opt" type="button" data-why="32는 마이크로 배치와 누적 횟수만 곱했습니다. GPU가 2개라 갱신마다 두 GPU의 배치가 함께 쓰입니다.">32</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>2×8×4 = 64. 「GPU × 마이크로 배치 × 누적」입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>모델 경량화와 학습 효율에 대한 설명으로 옳지 않은 것은? (필기시험 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. PTQ는 재학습 없이 보정만 하므로 빠르고, QAT는 학습 중 양자화를 반영합니다.">PTQ는 학습 후 양자화이고 QAT는 양자화 인식 학습이다</button>
+        <button class="opt" type="button" data-ok>비구조적 가지치기는 하드웨어 지원이 없어도 항상 추론 속도를 크게 높인다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. FP16은 수치 범위가 좁아 작은 기울기가 사라지므로 손실 스케일링을 함께 씁니다.">FP16 혼합 정밀도 학습에서는 손실 스케일링을 쓰기도 한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 데이터 병렬은 모델을 복제하고 배치를 나눠 처리한 뒤 기울기를 평균합니다.">데이터 병렬은 GPU마다 모델을 복제하고 데이터를 나눈다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>비구조적 가지치기는 0 이 흩어진 행렬이라 전용 희소 연산 지원이 없으면 속도 이득이 거의 없습니다. 「항상」 같은 단정 표현이 오답 신호입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">Azure AI-300</span><span class="chip">Databricks ML</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>전이 학습의 동결과 미세조정, 양자화·증류의 개념과 이점, 분산 학습 방식 구분이 실무형 시험에서 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>LoRA·PEFT</b> 파라미터 일부만 학습하는 효율적인 미세조정입니다. <a href="llm.html#l7">LLM 책 7</a>에서 다룹니다.</li>
+      <li><b>ZeRO·FSDP·모델 병렬</b> 모델이 GPU 한 장에 다 들어가지 않을 때 쓰는 분산 방식입니다.</li>
+      <li><b>GPTQ·AWQ</b> 대형 언어 모델용 양자화 기법입니다. GPTQ(Frantar 등, 2022)는 2차 정보를 이용해 가중치를 3~4비트로 줄이고, AWQ(Lin 등, 2023)는 활성값을 보고 중요한 가중치 채널을 보호합니다. 어떤 방법이 더 나은지는 모델과 장비마다 다르므로 쓰려는 모델의 Hugging Face 모델 카드에서 제공되는 양자화 버전을 직접 확인하세요.</li>
+      <li><b>엣지 배포</b> 모바일·임베디드 추론은 <a href="apps.html#l8">비전 강화학습 8</a>과 이어집니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>딥러닝의 기본기를 마쳤습니다. 사전학습 모델로 만든 언어 모델은 <a href="llm.html">LLM 생성형AI</a>, 이미지와 강화학습 응용은 <a href="apps.html">비전 강화학습</a>으로 이어 가세요. 용어는 <a href="#glossary">용어집</a>에서 복습합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

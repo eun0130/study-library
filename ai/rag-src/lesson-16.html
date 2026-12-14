@@ -1,0 +1,233 @@
+<section class="lesson" id="l16">
+<div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 16 / 17</span></div>
+<h2>RAG 개선 실험실 ①: 조각과 질문 다듬기</h2>
+<p class="hook">‘매출 전 분기 대비 3% 증가’라는 조각은 어느 회사, 어느 분기의 이야기일까요? 조각 자신도 모릅니다. 검색이 틀린 게 아니라 조각이 이름표를 잃은 것일 수 있습니다.</p>
+
+<div class="blk"><div class="lab">왜 필요할까?</div><div class="why-box"><p>기본 RAG(<a href="#l2">레슨 2</a>의 준비·질문 두 흐름)를 만들고 <a href="#l8">레슨 8</a>처럼 점수를 재 보면, 틀린 질문마다 원인이 다릅니다. 조각이 너무 작아 조건을 잃었거나, 조각에 회사·날짜 같은 이름표가 없거나, 사용자의 질문 표현이 문서 표현과 달랐을 수 있습니다. 이 레슨은 <b>검색 전에</b> 조각과 질문을 손보는 기법을 증상별로 고르는 법을 배웁니다. 검색 뒤에 고르고 줄이는 기법은 <a href="#l17">레슨 17</a>에서 다룹니다.</p></div></div>
+
+<div class="blk"><div class="lab">비유</div><div class="analogy"><p>도서관에서 책장을 찢어 낱장으로 꽂아 두면 찾기는 빨라도 “이 쪽이 무슨 책이었지?”를 잃습니다. 낱장마다 책 제목·장 제목 스티커를 붙이고(문맥 머리말), 낱장을 찾은 뒤 그 장 전체를 빌려 주고(Parent–Child), 손님의 애매한 요청은 사서가 몇 가지 표현으로 바꿔 찾아봅니다(다중 질의). 서가 번호로 먼저 좁히는 것은 메타데이터 필터입니다.</p></div></div>
+
+<div class="blk"><div class="lab">핵심 개념 3가지</div><ol class="key">
+<li><span class="term">찾는 단위와 건네는 단위를 나눈다</span>: Parent–Child(small-to-big, 작게 찾고 크게 건네기)는 작은 자식 조각으로 검색하고 연결된 부모 단락을 모델에 줍니다. Sentence Window(문장 창)는 맞은 문장의 앞뒤 몇 문장을 붙여 줍니다. 청크 크기의 기본 균형은 <a href="#l3">레슨 3</a>에서 봤습니다.</li>
+<li><span class="term">조각에 이름표를 붙인다</span>: 문맥 머리말(contextual header)은 “A사 2분기 보고서” 같은 짧은 설명을 조각 앞에 붙여 색인합니다. Anthropic의 Contextual Retrieval은 이 설명을 LLM으로 만들어 임베딩과 BM25 색인 양쪽에 넣는 방식입니다. 메타데이터(<a href="#l3">레슨 3</a>)는 검색 전 <b>필터</b>로, 질문 종류에 따라 다른 색인으로 보내는 <b>라우팅</b>으로도 씁니다.</li>
+<li><span class="term">질문을 여러 각도로 다시 묻는다</span>: 다중 질의 + RRF(RAG-Fusion)는 질문을 몇 가지로 바꿔 각각 검색한 뒤 순위를 합칩니다. 질문 분해는 복합 질문을 하위 질문으로 나누고(<a href="#l11">레슨 11</a>), Step-back(한 걸음 물러서기)은 구체 질문 대신 더 일반적인 원리 질문을 먼저 묻습니다. 질문 재작성의 조건 보존 규칙은 <a href="#l6">레슨 6</a>, HyDE는 <a href="#l13">레슨 13</a>을 보세요.</li></ol></div>
+
+<div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 조각 3개가 있습니다. ①‘매출 전 분기 대비 3% 증가’(사실은 A사 2분기), ②‘매출 전 분기 대비 5% 감소’(B사 2분기), ③‘A사 신제품 출시 일정 발표’(A사 1분기).</p><p>질문 ‘A사 2분기 매출’의 단어를 세어 봅니다. ①은 ‘매출’ 1개, ②도 ‘매출’ 1개, ③은 ‘A사’ 1개만 겹칩니다. 동점이거나 엉뚱한 ③이 이길 수 있습니다.</p><p>이제 앞에 이름표를 붙입니다. ①은 ‘A사 2분기 보고서’가 붙어 ‘A사·2분기·매출’ 3개가 겹치고, ②는 ‘2분기·매출’ 2개, ③은 ‘A사’ 1개입니다. ①이 1등이 됩니다. 이것이 곧 <b>문맥 머리말</b>입니다. 아래 모바일 실습 노트 예시 1에서 BM25로 실제 계산한 값을 봅니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+<li><b>2009 · Cormack·Clarke·Büttcher의 RRF</b>여러 검색 시스템의 순위를 점수 대신 순위로 합치는 간단한 방법을 SIGIR에 발표했습니다. <em>그런데</em> 합칠 순위가 모두 같은 질문 하나에서 나오면 표현 차이는 그대로 남습니다. <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">원문</a></li>
+<li><b>2023 · Zheng 외의 Step-back Prompting</b>구체 질문 전에 더 높은 수준의 개념·원리 질문을 먼저 끌어내 추론을 돕는 방법을 제안했습니다(ICLR 2024). <em>그런데</em> 질문을 아무리 다듬어도 조각 자체가 문맥을 잃었으면 찾기 어렵습니다. <a href="https://arxiv.org/abs/2310.06117">원문</a></li>
+<li><b>2024 · Rackauckas의 RAG-Fusion 논문</b>Raudaschl이 알린 방식(질문 여러 개 생성 → 각각 검색 → RRF로 합치기)을 실제 기업 챗봇에 적용해 사람이 평가했습니다. <em>그런데</em> 질문을 여러 번 검색하는 만큼 시간과 비용이 늘어납니다. <a href="https://arxiv.org/abs/2402.03367">원문</a></li>
+<li><b>2024-09 · Anthropic Contextual Retrieval</b>조각마다 짧은 문맥 설명을 붙여 임베딩·BM25에 함께 색인하는 방법과 측정 결과를 공개했습니다. <em>그런데</em> 후보를 잘 모아도 그중 무엇을 얼마나 모델에 넣을지가 남습니다. <a href="#l17">레슨 17</a>의 고르기·압축으로 이어집니다. <a href="https://www.anthropic.com/news/contextual-retrieval">원문</a></li></ol></div>
+
+<div class="blk"><div class="lab">조금 더 깊이: 증상 → 먼저 시도할 기법</div>
+<p>개선은 “좋다는 기법”이 아니라 <b>틀린 질문의 증상</b>에서 출발합니다. 레슨 8의 평가 세트에서 틀린 질문을 모아 아래 왼쪽 칸에 분류해 보세요.</p>
+<div class="tbl"><table>
+<tr><th>증상(틀린 질문에서 관찰)</th><th>먼저 시도할 기법</th></tr>
+<tr><td>정답 조각은 찾았는데 단서·예외가 빠짐</td><td>Parent–Child, Sentence Window</td></tr>
+<tr><td>조각만 보면 어느 회사·시점인지 모름</td><td>문맥 머리말(Contextual Retrieval)</td></tr>
+<tr><td>사용자 말과 문서 말이 다름</td><td>다중 질의 + RRF, 재작성(레슨 6)</td></tr>
+<tr><td>한 질문에 요구가 여러 개</td><td>질문 분해(레슨 11)</td></tr>
+<tr><td>너무 구체적이라 원리 문서를 못 찾음</td><td>Step-back 질문</td></tr>
+<tr><td>옛 버전·다른 부서 문서가 섞임</td><td>메타데이터 필터</td></tr>
+<tr><td>표·코드·정책 등 질문 종류가 섞임</td><td>질의 라우팅(색인 나누기)</td></tr>
+</table></div>
+<div class="proc"><details><summary><span class="pid">P1</span><span class="pn">Parent–Child와 Sentence Window의 차이</span></summary><div class="pbody"><p>둘 다 “작게 찾고 크게 건네기”입니다. Parent–Child는 미리 정한 부모(절·단락)를 통째로 줍니다. 경계가 문서 구조와 맞지만 부모가 길면 토큰이 늘어납니다. Sentence Window는 맞은 문장의 앞뒤 <i>n</i>문장만 붙입니다. 가볍지만 예외 문장이 창 밖에 있으면 놓칩니다. 창 크기 <i>n</i>과 부모 길이는 평가로 정합니다.</p></div></details></div>
+<div class="proc"><details><summary><span class="pid">P2</span><span class="pn">문맥 머리말을 만드는 두 방법</span></summary><div class="pbody"><p><b>규칙형</b>: 문서 제목·절 제목·날짜 같은 메타데이터를 문자열로 이어 붙입니다. 비용이 거의 없고 결과가 예측 가능합니다. <b>LLM형</b>(Contextual Retrieval): 문서 전체와 조각을 함께 주고 “이 조각의 문맥을 짧게 설명하라”고 요청합니다. 규칙이 못 잡는 문맥(“위 표의 수치는 …”)까지 담지만 조각마다 호출이 한 번 늘어 색인 비용과 시간이 듭니다. 문서가 바뀌면 머리말도 다시 만들어야 합니다(<a href="#l9">레슨 9</a>의 동기화). Anthropic은 같은 글에서 프롬프트 캐싱을 쓰면 이 색인 비용이 예시 조건(800토큰 조각)에서 문서 100만 토큰당 1.02달러라고 계산했습니다. LLM 호출 없이 문맥을 담는 다른 길로, 문서 전체를 먼저 임베딩 모델에 통과시킨 뒤 조각별 벡터로 나누는 late chunking(<a href="https://arxiv.org/abs/2409.04701">Günther 등, 2024</a>)도 있습니다.</p></div></details></div>
+<div class="proc"><details><summary><span class="pid">P3</span><span class="pn">필터와 라우팅의 함정</span></summary><div class="pbody"><p>필터는 강력하지만 잘못 걸면 정답을 <b>원천 차단</b>합니다. 질문에서 ‘2025년’을 뽑아 연도 필터를 걸었는데 문서 메타데이터가 비어 있으면 정답이 사라집니다. 메타데이터 채움률을 먼저 확인하고, 필터 결과가 0건이면 필터 없이 다시 찾는 대비책을 둡니다. 권한 필터는 대비책 없이 항상 걸어야 합니다(<a href="#l9">레슨 9</a>). 라우팅은 분류가 틀리면 엉뚱한 색인으로 가므로 라우터 정확도도 따로 잽니다.</p></div></details></div>
+<div class="note"><b>헷갈리기 쉬운 점</b> RAG-Fusion의 RRF는 <a href="#l5">레슨 5</a>의 하이브리드 RRF와 같은 공식입니다. 차이는 합치는 대상입니다. 하이브리드는 “같은 질문 × 다른 검색기”, RAG-Fusion은 “다른 질문 × 같은 검색기”를 합칩니다.</div>
+</div>
+
+<div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>Anthropic Contextual Retrieval의 측정 결과</b>Anthropic은 2024년 9월 19일 글에서 상위 20개 조각 검색 실패율(1 − Recall@20)을 기준으로 결과를 공개했습니다. 문맥 임베딩만 썼을 때 5.7%→3.7%(35% 감소), 문맥 임베딩+문맥 BM25는 5.7%→2.9%(49% 감소), 여기에 리랭킹까지 더하면 5.7%→1.9%(67% 감소)였습니다. 조각마다 붙인 설명은 보통 50~100토큰이었습니다. 교훈은 기법을 하나씩 더하며 같은 지표로 쟀다는 점입니다. 이 수치는 그들의 데이터셋 결과이며 우리 문서에서 같은 폭으로 나온다는 뜻은 아닙니다.<small class="src">출처: Anthropic, “Introducing Contextual Retrieval”, 2024-09-19</small></div>
+<div class="case"><b>RAG-Fusion을 기업 챗봇에 적용한 연구</b>Rackauckas는 2024년 논문에서 다중 질의 생성과 RRF를 결합한 RAG-Fusion을 Infineon의 기술 문서 챗봇에 적용했고, 사람의 수동 평가로 답이 정확하고 더 포괄적이었다고 보고했습니다. 자동 지표가 아니라 수동 평가였다는 점, 한 회사의 사례라는 점을 함께 기억합니다.<small class="src">출처: Rackauckas, “RAG-Fusion: a New Take on Retrieval-Augmented Generation”, arXiv 2402.03367, 2024</small></div>
+</div>
+
+<div class="blk"><div class="lab">따라 하는 실습</div><div class="practice">
+<p class="pt">종이 위에서 조각과 질문 다듬기</p><p class="pm">준비물: 종이·펜 또는 메모 앱 · 약 15분 · 설치·API 불필요</p>
+<ol class="steps">
+<li><b>가상 예시</b> 원문을 적습니다. ‘[사내 규정 v2, 2025] 제3조 출장비 / 국내 숙박비 상한은 1박 5만 원 / 단 지정 행사 숙소는 상한 예외 / 해외 출장은 별도 승인’. 한 줄씩 4개 조각으로 나눕니다.</li>
+<li>각 조각 앞에 규칙형 머리말을 씁니다. 예: ‘사내 규정 v2(2025) 제3조 출장비:’<span class="out">예상 결과: 4개 조각 모두 같은 머리말을 갖습니다</span></li>
+<li>질문 ‘행사 때 호텔비 6만 원 돼요?’에 대해 다른 표현의 질문 2개를 씁니다. 원 질문의 ‘행사’ 조건을 지키는지 확인합니다.<span class="out">예상 결과: 예) ‘지정 행사 숙소 숙박비 상한’, ‘출장 숙박비 상한 예외’</span></li>
+<li>Step-back 질문 1개를 씁니다.<span class="out">예상 결과: 예) ‘출장 숙박비 상한 규정은 무엇인가?’</span></li>
+<li>필터 조건을 한 줄로 적습니다. 메타데이터 ‘규정=v2’, ‘연도=2025’ 중 무엇을 걸지 정합니다.</li></ol>
+<p class="try"><b>바꿔 보기</b> 4번째 조각 ‘해외 출장은 별도 승인’만 검색에 걸렸다고 합시다. 문장 창 ±1을 붙이면 어떤 조각이 함께 오나요? 해외 질문에 해롭지 않을까요?</p>
+<details><summary>결과 확인</summary><p>머리말 덕분에 ‘상한 예외’ 조각도 ‘출장비 규정’ 질문과 겹칩니다. 다른 표현 질문은 ‘행사’ 조건을 지켜야 하며 ‘호텔 최저가’처럼 의도를 바꾸면 안 됩니다. Step-back 질문은 상한 원칙(5만 원)과 예외를 함께 끌어오는 역할입니다. 필터는 ‘규정=v2’가 안전합니다. 연도 메타데이터가 비어 있는 문서가 있으면 연도 필터가 정답을 막을 수 있습니다. 바꿔 보기에서 창 ±1은 ‘단 지정 행사 숙소는 상한 예외’를 함께 가져오므로 국내 예외가 해외 질문에 섞일 수 있습니다. 창을 붙일 때도 절 경계를 넘지 않게 합니다.</p></details>
+</div></div>
+
+<div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
+<p class="pt">장난감 검색기로 baseline과 개선 비교하기</p>
+<p class="pm">휴대폰에서는 파이썬 실행·라이브러리 설치가 번거롭습니다 · PC에서는 코드를 <code>x.py</code>로 저장해 <code>python x.py</code>로 실행합니다(표준 라이브러리만 사용). 예시 1~3은 실제 실행 결과, 예시 4는 가상 대략값입니다.</p>
+
+<p><b>예시 1</b> 문맥 머리말이 BM25 순위를 바꾸는가</p>
+<pre class="code">import math
+docs = {
+    "A2": "매출 전 분기 대비 3% 증가",
+    "B2": "매출 전 분기 대비 5% 감소",
+    "A1": "A사 신제품 출시 일정 발표",
+}
+head = {"A2": "A사 2분기 보고서", "B2": "B사 2분기 보고서",
+        "A1": "A사 1분기 보고서"}
+
+def bm25(q, texts, k1=1.2, b=0.75):
+    toks = {d: t.split() for d, t in texts.items()}
+    N = len(toks)
+    avg = sum(map(len, toks.values())) / N
+    res = {}
+    for d, t in toks.items():
+        s = 0.0
+        for w in q.split():
+            n = sum(w in x for x in toks.values())
+            if w not in t:
+                continue
+            idf = math.log(1 + (N - n + .5) / (n + .5))
+            f = t.count(w)
+            s += idf * f * (k1 + 1) / (
+                f + k1 * (1 - b + b * len(t) / avg))
+        res[d] = round(s, 2)
+    return sorted(res.items(), key=lambda x: -x[1])
+
+q = "A사 2분기 매출"
+print("기본  :", bm25(q, docs))
+ctx = {d: head[d] + " " + t for d, t in docs.items()}
+print("머리말:", bm25(q, ctx))</pre>
+<ol class="walk">
+<li><code>docs</code> 조각 본문에는 회사·분기 이름이 없습니다. 쉬운 예시와 같은 가상 자료입니다.</li>
+<li><code>head</code> 규칙형 머리말입니다. 실제로는 문서 제목·메타데이터에서 만듭니다.</li>
+<li><code>idf = math.log(...)</code> 드문 단어일수록 가중치가 큽니다(BM25 원리는 <a href="#l5">레슨 5</a>).</li>
+<li><code>ctx = {d: head[d] + " " + t ...}</code> 머리말을 붙인 텍스트로 다시 색인합니다.</li></ol>
+<p class="ask"><b>결과 예측</b> 기본 검색에서 정답 A2는 몇 위일까요? 머리말을 붙이면요?</p>
+<details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">기본  : [('A1', 1.03), ('A2', 0.46), ('B2', 0.46)]
+머리말: [('A2', 1.39), ('B2', 0.93), ('A1', 0.66)]</pre></div><p>기본 검색에서는 ‘A사’ 한 단어가 겹친 A1이 1위이고 A2·B2는 ‘매출’만 겹쳐 동점입니다. 머리말을 붙이면 A2가 ‘A사·2분기·매출’ 세 단어로 1위가 됩니다. B2는 ‘2분기’ 덕분에 A1보다 올라갑니다. 머리말이 모든 조각에 같은 단어(‘보고서’)를 넣으면 그 단어는 변별력이 없어집니다. 머리말에는 조각마다 <b>다른</b> 정보(회사·시점·절)를 넣어야 효과가 납니다. 또 이 장난감은 띄어쓰기로만 단어를 자릅니다. 질문이 ‘A사의 2분기 매출은’처럼 조사를 달고 오면 ‘A사의’와 ‘매출은’은 겹치지 않게 됩니다. 실제 한국어 검색에는 형태소 분석이 필요합니다(<a href="#l5">레슨 5</a>).</p></details>
+
+<hr><p><b>예시 2</b> 다중 질의 + RRF(RAG-Fusion)</p>
+<pre class="code">docs = {
+    "D1": "노트북 배터리 교체 비용 안내",
+    "D2": "충전이 빨리 닳으면 전원 설정 점검",
+    "D3": "배터리 수명 늘리는 충전 습관",
+    "D4": "노트북 화면 밝기 조절 방법",
+    "D5": "전원 관리 모드와 사용 시간",
+}
+gold = "D2"
+
+def rank(q):
+    qs = set(q.split())
+    sc = {d: len(qs &amp; set(t.split()))
+          for d, t in docs.items()}
+    return sorted(sc, key=lambda d: (-sc[d], d))
+
+def rrf(lists, k=60):
+    s = {}
+    for r in lists:
+        for i, d in enumerate(r, 1):
+            s[d] = s.get(d, 0) + 1 / (k + i)
+    return sorted(s, key=lambda d: -s[d])
+
+q0 = "노트북 배터리 빨리 닳아요"
+qs = [q0, "충전이 빨리 닳으면 해결",
+      "전원 설정 사용 시간 늘리기"]
+base = rank(q0)
+print("단일:", base, "정답", base.index(gold) + 1, "위")
+for q in qs:
+    print(" ", rank(q)[:3])
+fused = rrf([rank(q) for q in qs])
+print("융합:", fused, "정답", fused.index(gold) + 1, "위")</pre>
+<ol class="walk">
+<li><code>rank(q)</code> 질문과 조각의 겹치는 단어 수로 정렬하는 장난감 검색기입니다.</li>
+<li><code>qs</code> 원 질문 + 다른 표현 2개. 실제로는 LLM이 만들지만 여기서는 손으로 썼습니다.</li>
+<li><code>1 / (k + i)</code> RRF 점수입니다. <code>k=60</code>은 Cormack 외 원 논문에서 쓴 값입니다.</li></ol>
+<p class="ask"><b>결과 예측</b> 정답 D2(전원 설정 점검)는 단일 질문에서 몇 위, 융합 뒤에는 몇 위일까요?</p>
+<details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">단일: ['D1', 'D2', 'D3', 'D4', 'D5'] 정답 2 위
+  ['D1', 'D2', 'D3']
+  ['D2', 'D1', 'D3']
+  ['D5', 'D2', 'D1']
+융합: ['D2', 'D1', 'D3', 'D5', 'D4'] 정답 1 위</pre></div><p>단일 질문은 ‘노트북·배터리’가 겹친 D1(교체 비용)을 1위로 올립니다. 세 질문 각각에서 D2는 1위 한 번, 2위 두 번으로 꾸준히 위에 있어 RRF 합이 가장 큽니다. RRF는 “한 번 크게 이기기”보다 “여러 목록에서 꾸준히 위”를 보상합니다. 대신 질문이 3개면 검색도 3번이라 지연·비용이 늘고, 다른 표현이 원 조건을 바꾸면 엉뚱한 문서가 꾸준히 올라올 수도 있습니다.</p></details>
+
+<hr><p><b>예시 3</b> 자식·문장 창·부모 중 무엇을 건넬까</p>
+<pre class="code">sents = [
+    "출장비 규정 제3조",
+    "국내 숙박비 상한은 1박 5만 원",
+    "단 지정 행사 숙소는 상한 예외",
+    "해외 출장은 별도 승인 필요",
+    "영수증은 7일 안에 제출",
+    "제4조 교통비 규정",
+]
+parent = {i: 0 if i &lt; 5 else 1 for i in range(6)}
+
+def best(q):
+    qs = set(q.split())
+    sc = [len(qs &amp; set(s.split())) for s in sents]
+    return max(range(len(sents)), key=lambda i: sc[i])
+
+q = "국내 숙박비 상한 얼마"
+i = best(q)
+child = sents[i]
+win = " / ".join(sents[max(0, i-1):i+2])
+par = " / ".join(s for j, s in enumerate(sents)
+                 if parent[j] == parent[i])
+for name, t in [("자식", child), ("창(±1)", win),
+                ("부모", par)]:
+    print(f"{name}: {len(t)}자, 예외 포함={'예외' in t}")</pre>
+<ol class="walk">
+<li><code>parent</code> 0~4번 문장은 부모 0(제3조), 5번은 부모 1(제4조)입니다.</li>
+<li><code>best(q)</code> 가장 많이 겹치는 자식 문장 하나를 찾습니다.</li>
+<li><code>win</code> 맞은 문장 앞뒤 1문장(Sentence Window), <code>par</code> 같은 부모의 모든 문장(Parent–Child)입니다.</li></ol>
+<p class="ask"><b>결과 예측</b> 세 방식 중 ‘행사 숙소 예외’ 문장을 함께 건네는 것은 무엇이고, 각각 몇 자일까요?</p>
+<details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">자식: 18자, 예외 포함=False
+창(±1): 51자, 예외 포함=True
+부모: 85자, 예외 포함=True</pre></div><p>자식 문장 하나(18자)는 상한만 알고 예외를 모릅니다. 창 ±1(51자)은 바로 다음 줄의 예외를 붙잡았고, 부모(85자)는 예외와 함께 해외·영수증 규정까지 가져옵니다. 이번 질문에는 창이 가장 경제적이지만, 예외가 두 줄 아래에 있었다면 창 ±1은 놓쳤을 것입니다. 길이 대비 정답 조건 포함률을 평가 세트로 재서 고릅니다.</p></details>
+
+<hr><p><b>예시 4</b> 임베딩 검색에 문맥 머리말과 Step-back을 더하면</p>
+<pre class="code">가상 설정
+- 사내 보고서 200개, 조각 약 4,000개
+- 평가 질문 100개, 상위 20개 검색
+- 비교: 기본 임베딩 / +LLM 문맥 머리말
+        / +머리말 BM25 결합 / +Step-back 질문</pre>
+<ol class="walk">
+<li><code>상위 20개 검색</code> Anthropic 글과 같은 기준(실패율 = 1 − Recall@20)으로 잡았습니다.</li>
+<li><code>+LLM 문맥 머리말</code> 조각마다 LLM 호출 1번이 색인 때 추가됩니다.</li>
+<li><code>+Step-back 질문</code> 질문마다 LLM 호출 1번과 검색 1번이 추가됩니다.</li></ol>
+<p class="ask"><b>결과 예측</b> 실패 질문 수는 어떤 순서로 줄고, 어느 단계에서 비용이 가장 크게 늘까요?</p>
+<details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">단계               실패(100개 중)  추가 비용
+기본 임베딩         약 8~12개      -
++문맥 머리말        약 5~8개       색인 때 조각마다 LLM
++머리말 BM25 결합   약 4~6개       색인 1개 더
++Step-back          약 4~6개       질문마다 LLM+검색
+(원리 질문 일부만 회복, 수치 질문은 거의 그대로)</pre></div><p>이 표는 경향을 보여 주려고 만든 가상 값이며 실제 측정이 아닙니다. 문맥 머리말은 ‘누구의·언제의’ 정보가 빠진 조각에서 효과가 크고, BM25 결합은 고유명사·숫자 질문을 돕습니다. Step-back은 ‘원리’를 묻는 질문 몇 개만 살리고 구체 수치 질문에는 거의 영향이 없을 수 있어, 질문마다 비용을 늘릴 가치가 있는지 질문 종류별로 나눠 봐야 합니다. 실제 값은 반드시 자기 평가 세트로 잽니다.</p></details>
+</div></div>
+
+<div class="blk"><div class="lab">외우는 법</div><div class="memo">
+<p><b>작게 찾고 크게 건넨다</b> Parent–Child와 Sentence Window의 공통 원리입니다. 찾는 단위 ≠ 건네는 단위.</p>
+<p><b>낱장에 책 제목 스티커</b> 문맥 머리말은 조각이 잃은 ‘누구·언제·어디’를 되돌려 줍니다.</p>
+<p><b>같은 질문×다른 검색기 = 하이브리드, 다른 질문×같은 검색기 = RAG-Fusion</b> 둘 다 RRF로 합칩니다.</p>
+</div></div>
+
+<div class="blk"><div class="lab">미션 16</div><div class="mission">
+<p class="mt">게임: RAG 진료실: 증상 보고 처방하기</p>
+<p><b>가상 예시</b> 환자(실패 질문) 세 명이 왔습니다. ① ‘2025년 휴가 규정’ 질문에 2022년 규정이 답으로 나옴. ② ‘매출 늘었나요?’에 정답 조각은 찾았지만 어느 회사인지 답이 헷갈림. ③ ‘환불 기간’ 질문에 정답 조각 ‘7일 안에 신청’은 찾았지만 바로 다음 문장 ‘단 개봉 상품 제외’가 빠짐. 각 환자에게 이 레슨의 기법 하나씩 처방하고, 부작용 하나씩 적어 보세요.</p>
+<details><summary>힌트 1</summary><p>증상 → 기법 표의 왼쪽 칸과 하나씩 대조하세요.</p></details>
+<details><summary>힌트 2</summary><p>부작용은 ‘정답을 막는 경우’와 ‘비용·토큰이 느는 경우’로 나눠 생각하세요.</p></details>
+<details class="ans"><summary>모범 답안</summary><p>① 메타데이터 필터(연도·버전). 부작용: 연도 정보가 빈 문서는 정답이어도 걸러지므로 0건이면 필터 없이 재검색하는 대비책을 둡니다. ② 문맥 머리말(회사·분기). 부작용: LLM형이면 색인 비용이 늘고 문서가 바뀔 때마다 다시 만들어야 합니다. ③ Sentence Window 또는 Parent–Child. 부작용: 건네는 글이 길어져 토큰이 늘고 관계없는 문장이 섞일 수 있습니다. 처방 뒤에는 같은 평가 세트로 다시 잽니다.</p></details>
+</div></div>
+
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>Parent–Child(small-to-big) 검색의 핵심은?</p><div class="opts">
+<button class="opt" type="button" data-ok>작은 자식 조각으로 찾고, 연결된 큰 부모 단락을 모델에 건넨다</button>
+<button class="opt" type="button" data-why="크게 찾고 작게 건네는 것은 반대 방향입니다. 압축은 레슨 17에서 다룹니다.">큰 문서로 찾고, 작은 문장 하나만 건넨다</button>
+<button class="opt" type="button" data-why="질문을 여러 개로 바꾸는 것은 다중 질의(RAG-Fusion)입니다. Parent–Child는 질문이 아니라 조각의 찾는 단위와 건네는 단위를 나눕니다.">질문을 여러 개로 바꿔 각각 검색한다</button></div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>낱장으로 찾고 그 장 전체를 빌려 주는 사서를 떠올리세요. 찾는 단위와 건네는 단위가 다릅니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>Anthropic이 공개한 결과에서 문맥 임베딩+문맥 BM25를 함께 썼을 때 상위 20개 검색 실패율은?</p><div class="opts">
+<button class="opt" type="button" data-why="5.7%→3.7%(35% 감소)는 문맥 임베딩만 썼을 때입니다.">5.7%→3.7%, 35% 감소</button>
+<button class="opt" type="button" data-why="5.7%→1.9%(67% 감소)는 리랭킹까지 더한 경우입니다.">5.7%→1.9%, 67% 감소</button>
+<button class="opt" type="button" data-ok>5.7%→2.9%, 49% 감소</button></div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>35 → 49 → 67. 기법을 하나 더할 때마다 같은 지표로 쟀기 때문에 각 단계의 몫이 보입니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q3 응용</small><b>가상 예시</b> 질문에서 ‘2025년’을 뽑아 연도 필터를 걸었더니 검색 결과가 0건이 됐습니다. 정답 문서는 있지만 연도 메타데이터가 비어 있었습니다. 가장 알맞은 대응은?</p><div class="opts">
+<button class="opt" type="button" data-why="필터 결과가 0건인 원인은 질문 표현이 아니라 비어 있는 메타데이터입니다.">질문을 다른 표현 3개로 바꿔 같은 필터로 다시 검색한다</button>
+<button class="opt" type="button" data-ok>메타데이터 채움률을 확인하고, 0건이면 연도 필터 없이 다시 찾는 대비책을 둔다</button>
+<button class="opt" type="button" data-why="권한 필터는 대비책 없이 항상 걸어야 하므로 모든 필터를 없애는 것은 위험합니다.">권한 필터를 포함해 모든 필터를 영구히 끈다</button></div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>필터는 서가 번호입니다. 번호표가 안 붙은 책은 서가 검색으로 못 찾습니다. 단, 권한이라는 자물쇠는 대비책 없이 늘 잠급니다.</p></div></div>
+</div>
+
+<div class="blk"><div class="link"><b>연결 고리</b><span>조각과 질문을 다듬어 좋은 후보를 모았습니다. 다음은 모은 후보 가운데 무엇을 고르고, 얼마나 줄이고, 언제 다시 찾을지, 그리고 그 개선이 정말 효과가 있었는지 재는 실험 설계입니다. <a href="#l17">레슨 17로</a></span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

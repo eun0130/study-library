@@ -1,0 +1,165 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>이미지와 비전 과제</h2>
+  <p class="hook">컴퓨터에게 고양이 사진은 그림이 아니라 숫자표입니다. 224×224 컬러 사진 한 장은 150,528 개의 숫자입니다. 이 숫자 더미에서 어떻게 고양이를 찾아낼까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>자동차 전방 카메라는 1초에 30장 가까운 사진을 찍습니다. 컴퓨터에게 사진은 그림이 아니라 <b>숫자 덩어리</b>일 뿐입니다. 이 숫자에서 "앞에 보행자가 있다"를 뽑아내려면 먼저 이미지가 어떤 숫자 구조인지 알아야 합니다. 또 "무엇을 알아내고 싶은지"에 따라 문제 이름이 어떻게 나뉘는지도 알아야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>이미지는 아주 큰 모눈종이입니다. 칸마다 색 농도를 적어 둔 숫자표이고, 컬러 사진은 빨강·초록·파랑 모눈종이 세 장을 겹친 것입니다. 비전 과제는 이 모눈종이를 보고 "한 줄로 요약해라(분류)", "물건에 네모를 쳐라(검출)", "칸마다 색칠해라(분할)"처럼 <b>요구하는 답의 모양</b>만 다릅니다. 한계: 사람은 모눈종이를 한 번에 "그림"으로 보지만, 컴퓨터는 이웃 칸이 서로 어떤 관계인지를 학습으로 배워야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">픽셀(pixel)</span>은 이미지의 한 칸입니다. 한 픽셀의 <span class="term">채널(channel)</span>은 색 성분 수이고, RGB 컬러는 3, 흑백은 1입니다. 보통 각 값은 0~255(8비트)입니다.</li>
+    <li>이미지는 <span class="term">텐서(tensor, 다차원 숫자 배열)</span>입니다. 높이 H × 너비 W × 채널 C 로 쓰며, PyTorch 는 보통 C×H×W 순서를 씁니다.</li>
+      <li><span class="term">비전 과제</span>는 출력 모양으로 나뉩니다. 이미지 전체에 라벨 하나(분류), 물체마다 상자와 라벨(검출), 픽셀마다 라벨(분할)입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 가로 3칸, 세로 2칸짜리 흑백 모눈종이가 있고 칸마다 밝기 숫자가 적혀 있습니다. 칸은 3×2 = 6개입니다. 컬러 사진이면 같은 모눈종이가 빨강·초록·파랑 세 장이라 숫자는 6×3 = 18개입니다.</p><p>이 사진에 「고양이」라고 한 줄만 적으면 분류, 고양이 둘레에 네모를 치면 검출, 칸마다 고양이인지 색칠하면 분할입니다. 이 모눈종이 숫자 덩어리가 곧 <b>H×W×C 텐서</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1998 · 얀 르쿤 등의 LeNet-5</b>손글씨 숫자를 합성곱 신경망으로 읽게 했습니다. <em>그런데</em> 데이터와 연산 능력이 부족해 작은 숫자 이미지 밖으로는 나가지 못했습니다.</li>
+      <li><b>2009 · ImageNet(Deng 등)</b>수백만 장 규모의 라벨 붙은 이미지 데이터셋이 공개되었습니다. <em>그런데</em> 이 데이터를 다룰 만큼 큰 모델과 많은 연산이 필요했습니다.</li>
+      <li><b>2012 · AlexNet(Krizhevsky, Sutskever, Hinton)</b>GPU(그래픽 연산 장치)로 깊은 CNN(합성곱 신경망)을 학습해 ImageNet 대회에서 큰 점수 차로 우승했습니다. <em>그런데</em> 사진 한 장에 라벨(정답 이름) 하나를 줄 뿐, 물체가 어디 있는지는 모릅니다. 그래서 다음 레슨의 객체 검출이 필요해집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">이미지 = 텐서: 크기 계산</div>
+    <div class="formula">값의 개수 = H × W × C<small>바이트 수 = 값의 개수 × 값 하나의 바이트 (uint8 은 1, float32 는 4)</small></div>
+    <div class="tbl"><table>
+      <tr><th>이미지</th><th>계산</th></tr>
+      <tr><td class="id">224×224 RGB</td><td>224×224×3 = 150,528개</td></tr>
+      <tr><td class="id">1920×1080 RGB</td><td>1920×1080×3 = 6,220,800 바이트 (약 5.9 MiB)</td></tr>
+      <tr><td class="id">640×480 흑백</td><td>640×480×1 = 307,200 바이트</td></tr>
+    </table></div>
+    <p>해상도(resolution)는 W×H 픽셀 수입니다. 높을수록 작은 물체가 보이지만 계산량과 메모리가 늘어납니다. 차량 카메라로 먼 거리의 보행자를 보려면 해상도가 필요합니다. 하지만 엣지 칩(차 안에 들어가는 작은 연산 칩)은 쓸 수 있는 자원이 적어 이를 막습니다(레슨 8).</p>
+    <div class="note"><b>숫자 예제</b> 한 줄 픽셀 [10, 10, 10, 50, 50, 50] 에 커널(작은 필터 숫자 묶음) [-1, 0, 1] 을 겹쳐 곱해 더하면 가운데 위치마다 (오른쪽 값 − 왼쪽 값)이 나옵니다. 위치 2: 10−10=0, 위치 3: 50−10=40, 위치 4: 50−10=40, 위치 5: 50−50=0. 값이 갑자기 바뀌는 곳(에지, 곧 경계선)에서만 큰 수가 나옵니다. 이것이 <b>필터링</b>의 원리입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">비전 과제 비교표</div>
+    <div class="tbl"><table>
+      <tr><th>과제</th><th>출력</th><th>자동차 예</th></tr>
+      <tr><td class="id">분류</td><td>이미지당 라벨 1개</td><td>이 표지판은 속도 제한인가</td></tr>
+      <tr><td class="id">검출</td><td>상자 + 클래스 + 점수</td><td>앞 차량·보행자 위치</td></tr>
+      <tr><td class="id">의미 분할</td><td>픽셀마다 클래스</td><td>도로·차선·인도 영역</td></tr>
+      <tr><td class="id">인스턴스 분할</td><td>물체마다 마스크</td><td>같은 차종이라도 차량 1, 2 구분</td></tr>
+      <tr><td class="id">파놉틱 분할</td><td>의미 + 인스턴스 통합</td><td>도로 영역 전체와 개별 차량을 한 번에</td></tr>
+      <tr><td class="id">자세 추정</td><td>관절·키포인트 좌표</td><td>보행자 팔다리 방향, 운전자 상태</td></tr>
+      <tr><td class="id">추적</td><td>프레임 간 같은 ID</td><td>차량 3번이 다음 프레임에서도 3번</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>의미 분할(semantic)</b>은 같은 클래스면 한 덩어리입니다. 차 두 대가 붙어 있어도 구분하지 않습니다.</li>
+      <li><b>인스턴스 분할</b>은 셀 수 있는 물체에만 개별 마스크(색칠한 영역)를 만듭니다. 하늘·도로 같은 배경(stuff)은 다루지 않습니다.</li>
+      <li><b>파놉틱 분할(panoptic)</b>은 배경(stuff)과 물체(thing)를 모두 포함해 모든 픽셀에 클래스(종류)와 인스턴스 ID(개체 번호)를 줍니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b> 의미 분할과 인스턴스 분할의 차이입니다. 「의미 분할은 같은 클래스 픽셀을 구분하지 않는다, 인스턴스 분할은 같은 클래스의 개별 물체를 구분한다」로 외우세요. 검출은 상자, 분할은 픽셀 단위 마스크라는 것도 구분합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">전처리와 증강, 고전 기법</div>
+    <ul class="plain">
+      <li><b>리사이즈·정규화</b>: 먼저 입력 크기를 맞춥니다. 그다음 픽셀을 0~1 로 나누고 (x − 평균) / 표준편차로 값의 크기를 맞춥니다. 예: 픽셀 200 은 200/255 ≈ 0.784 입니다.</li>
+      <li><b>증강(augmentation)</b>: 학습 이미지를 뒤집기·자르기·밝기·색 변화·회전으로 늘립니다. 처음 보는 사진에도 잘 맞히게 돕습니다(일반화). 데이터가 적을 때 학습 데이터만 외우는 과적합을 줄입니다.</li>
+      <li><b>고전 기법</b>: 에지 검출(Sobel, Canny), 블러(가우시안 필터), 허프 변환 등 사람이 설계한 필터입니다. CNN 은 이런 필터를 데이터에서 스스로 배운다고 보면 됩니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b> 증강은 라벨의 뜻을 바꾸지 않는 변환만 씁니다. 좌우 반전은 차선 분류에는 위험할 수 있고(왼쪽 차선이 오른쪽이 됨), 숫자 6 과 9 를 구분하는 문제에서는 상하 반전이 라벨을 깨뜨립니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>AlexNet 과 ImageNet 대회</b>2012년 ILSVRC(ImageNet 대규모 인식 대회)에서 AlexNet 은 top-5 오류율(정답을 다섯 후보 안에 못 넣은 비율) 15.3% 를 기록했고 2위는 26.2% 였습니다. 이 차이가 딥러닝이 비전의 주류가 되는 계기로 평가됩니다. 교훈: 같은 과제라도 데이터, GPU, 구조가 함께 갖춰졌을 때 도약이 일어났습니다.<small class="src">출처: Krizhevsky, Sutskever, Hinton, ImageNet Classification with Deep Convolutional Neural Networks, NIPS 2012</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">이미지를 숫자 배열로 다루고 증강해 보기</p>
+      <p class="pm">준비물: Python, NumPy · 약 10분</p>
+      <ol class="steps">
+        <li>작은 컬러 이미지(4×6, RGB)를 난수로 만들고 모양을 확인합니다.<pre class="code"><code>import numpy as np
+rng = np.random.default_rng(0)
+img = rng.integers(0, 256, (4, 6, 3), dtype=np.uint8)
+print(img.shape, img.dtype, img.size)</code></pre><span class="out">예상 결과: (4, 6, 3) uint8 72</span></li>
+        <li>0~1 범위로 정규화합니다.<pre class="code"><code>x = img / 255.0
+print(x.min() &gt;= 0, x.max() &lt;= 1, x.dtype)</code></pre><span class="out">예상 결과: True True float64</span></li>
+        <li>좌우 반전 증강을 하고 첫 열이 원래 마지막 열인지 봅니다.<pre class="code"><code>flip = img[:, ::-1]
+print(np.array_equal(flip[:, 0], img[:, -1]))</code></pre><span class="out">예상 결과: True</span></li>
+        <li>레슨의 한 줄 에지 예제를 배열 연산으로 확인합니다.<pre class="code"><code>row = np.array([10, 10, 10, 50, 50, 50])
+print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40  0]</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> img 의 모양을 (224, 224, 3) 으로 바꿔 size 가 150528 인지 확인해 보세요. flip 을 img[::-1] 로 바꾸면 어떤 반전이 될까요?</p>
+      <details><summary>결과 확인</summary><p>img.size 는 높이×너비×채널입니다. img[::-1] 은 위아래 반전입니다. 에지 값은 경계에서만 0 이 아닙니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>분류는 한 줄, 검출은 네모, 분할은 색칠</b> 출력 모양으로 과제를 구분합니다.</p><p><b>의미는 종류만, 인스턴스는 개체까지</b> 같은 클래스 두 대를 따로 칠하면 인스턴스입니다.</p><p><b>H × W × C 는 모두 곱한다</b> 더하지 않습니다. 224×224×3 = 150,528.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">카메라 한 프레임이 차지하는 메모리</p>
+      <p>640×480 RGB(uint8) 이미지 한 장은 몇 바이트일까요? 이것을 float32 로 바꿔 32장을 한 묶음(batch)으로 만들면 몇 바이트일까요? (1 MB = 10⁶ 바이트로 근사)</p>
+      <details><summary>힌트 1</summary><p>한 장은 H×W×C 바이트입니다. float32 는 값 하나가 4바이트입니다.</p></details>
+      <details><summary>힌트 2</summary><p>한 장의 값 개수 × 4 × 32 를 계산하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>한 장: 640×480×3 = 921,600 바이트. float32 로 바꾸면 921,600×4 = 3,686,400 바이트. 32장 묶음은 3,686,400×32 = 117,964,800 바이트로 약 118 MB 입니다. 해상도와 한 묶음의 장 수(배치 크기)가 메모리에 그대로 곱해진다는 점이 핵심입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>RGB 컬러 이미지의 크기가 높이 100, 너비 200 일 때 값의 개수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="100×200 = 20,000 은 채널을 곱하지 않은 흑백 이미지의 값 개수입니다. RGB 는 채널이 3 개이므로 3 을 곱해야 합니다.">20,000</button>
+        <button class="opt" type="button" data-ok>60,000</button>
+        <button class="opt" type="button" data-why="300 은 높이와 너비를 더한 값입니다. 이미지 텐서의 값 개수는 더하지 않고 H×W×C 로 곱해서 구합니다.">300</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>100×200×3 = 60,000 입니다. 이미지 = H×W×C 텐서이므로 모두 곱한다고 기억하세요. 기억 한 줄: 컬러 한 장은 모눈종이 세 겹입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>같은 클래스의 차량 두 대를 서로 다른 마스크로 구분해 주는 과제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>인스턴스 분할</button>
+        <button class="opt" type="button" data-why="의미 분할은 같은 클래스의 픽셀에 같은 라벨을 주므로 차 두 대가 하나의 덩어리로 칠해집니다. 개별 구분은 인스턴스 분할이 합니다.">의미 분할</button>
+        <button class="opt" type="button" data-why="분류는 이미지 전체에 라벨 하나를 주는 과제입니다. 차량 위치나 개별 마스크를 내지 않습니다.">이미지 분류</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>인스턴스 분할은 개체마다 따로 마스크를 만듭니다. 시험에서는 의미(같은 클래스는 하나), 인스턴스(개체별), 파놉틱(둘 다)으로 정리하세요. 기억 한 줄: 같은 종류를 한 덩어리로 칠하면 의미, 개체마다 따로 칠하면 인스턴스입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>차선을 분류하는 모델을 학습하면서 좌우 반전 증강을 무작정 적용할 때 생기는 문제로 가장 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="반전해도 이미지 크기와 채널 수는 그대로입니다. 문제는 크기가 아니라 라벨의 의미가 바뀌는 것입니다.">이미지 크기가 줄어든다</button>
+        <button class="opt" type="button" data-why="반전은 픽셀 순서만 바꾸고 색 정보는 그대로입니다. 색 채널 손실과는 관계가 없습니다.">색 채널이 사라진다</button>
+        <button class="opt" type="button" data-ok>왼쪽 차선이 오른쪽 차선처럼 보여 라벨이 틀려질 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>증강은 라벨을 보존하는 변환만 써야 합니다. 좌우가 의미를 갖는 과제(좌회전 표지, 좌우 차선)는 반전 증강을 조심합니다. 기억 한 줄: 증강은 정답을 바꾸지 않을 때만 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 비전 과제의 설명으로 옳지 않은 것은? (AI 자격 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="검출은 상자와 클래스를 내므로 이 설명은 옳습니다. 옳지 않은 것을 찾는 문제이므로 정답이 아닙니다.">객체 검출은 물체의 위치(상자)와 클래스를 함께 출력한다</button>
+        <button class="opt" type="button" data-why="의미 분할은 픽셀마다 클래스를 주는 것이 맞습니다. 틀린 설명이 아니므로 정답이 아닙니다.">의미 분할은 모든 픽셀에 클래스를 부여한다</button>
+        <button class="opt" type="button" data-ok>의미 분할은 같은 클래스의 개별 물체를 서로 다른 ID 로 구분한다</button>
+        <button class="opt" type="button" data-why="추적은 프레임이 이어질 때 같은 물체에 같은 ID 를 유지하는 과제가 맞습니다. 옳은 설명이라 정답이 아닙니다.">추적은 연속된 프레임에서 같은 물체에 같은 ID 를 유지한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>개체별 ID 구분은 인스턴스 분할(또는 파놉틱)의 일입니다. 의미 분할은 클래스만 봅니다. 「옳지 않은 것」 문제는 보기마다 참 거짓을 따져 보세요. 기억 한 줄: 개체를 구분하는 일은 인스턴스의 몫입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AICE</span><span class="chip">Azure AI-901</span><span class="chip">AWS AI Practitioner</span><span class="chip">정보처리기사</span></div>
+    <p>이미지 분류·검출·분할의 구분, 이미지 텐서 구조, 증강의 목적을 묻습니다. 용어 짝짓기나 상황 고르기 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>색 공간</b> RGB 외에 HSV, YUV 가 있습니다. 카메라 ISP(카메라 안에서 사진을 다듬는 칩)와 이어지는 주제이니 변환식을 찾아보세요.</li>
+      <li><b>카메라 모델</b> 카메라 내부 값(파라미터)과 렌즈 왜곡 보정은 거리를 추정하는 기초입니다. 핀홀 카메라 모델을 찾아보세요.</li>
+      <li><b>이미지 압축</b> JPEG 는 일부 정보를 버리는 손실 압축입니다. 그래서 학습할 때와 쓸 때의 입력 품질이 달라질 수 있습니다.</li>
+      <li><b>HDR·노출</b> 터널 출입구처럼 밝기 차이가 큰 장면을 다루는 방식입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이미지가 텐서라는 것과 과제 종류를 알았으니, 다음 레슨에서는 가장 많이 쓰이는 검출을 다룹니다. 상자가 겹치는 정도(IoU)와 평가 점수(mAP)까지 손으로 계산합니다. CNN 기초는 <a href="dl.html#l6">dl.html#l6</a> 에 있습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

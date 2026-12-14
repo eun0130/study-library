@@ -1,0 +1,183 @@
+<section class="lesson" id="l14">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 14 / 18</span></div>
+  <h2>이미지 프롬프트 문법</h2>
+  <p class="hook">2022년 콜로라도 주 박람회에서 1위를 한 AI 그림은 마음에 드는 한 장을 얻기까지 "최소 624번" 글을 넣고 고쳤다고 합니다. 한 번에 완벽한 그림은 왜 잘 안 나올까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>"예쁜 보고서 표지 그려 줘"라고 쓰면 누구에게나 비슷하고 평범한 그림이 나옵니다. 이미지 도구는 글에서 빠진 정보를 <b>마음대로 채우기</b> 때문입니다. 주제, 스타일, 구도, 빛, 색, 시점, 비율, 빼 달라는 것을 문장으로 정해 주면 결과가 확 달라집니다. 글 프롬프트의 기본(역할·맥락·형식)은 <a href="#l3">레슨 3</a>에서 배웠습니다. 여기서는 그림에만 있는 칸들을 배웁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>이미지 프롬프트는 <b>사진사에게 주는 촬영 주문서</b>입니다. "예쁘게 찍어 주세요"는 막막하지만, "아침 햇빛, 책상 위에서 내려다본 구도, 남색과 크림색, 글자는 넣지 마세요"라고 하면 사진사가 바로 움직일 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">프롬프트 8칸</span>: 주제, 스타일, 구도, 조명, 색, 렌즈·시점, 비율, 제외 요소. 모두 쓸 필요는 없지만 빈칸은 도구가 마음대로 채운다고 생각하세요.</li>
+      <li><span class="term">참조 이미지·시드(seed)</span>: 참조 이미지는 "이런 느낌으로"라고 그림으로 보여 주는 입력입니다. 시드는 노이즈 시작 무늬를 정하는 번호입니다(레슨 13의 흐린 유리창 시작점). 같은 프롬프트에 같은 시드면 비슷한 그림이 나올 수 있습니다(도구마다 다름).</li>
+      <li><span class="term">반복 개선 루프</span>: 만들기 → 고르기 → 한 가지만 고치기 → 다시 만들기. 한 번에 여러 칸을 바꾸면 무엇이 효과였는지 알 수 없습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 영업팀 분기 보고서 표지를 만들려 합니다. 처음 입력: "보고서 표지". 결과는 흔한 지구본과 화살표입니다.</p><p>2차: "책상 위 노트북과 커피잔, 플랫 일러스트". 훨씬 구체적입니다. 3차: "위에서 내려다본 구도, 부드러운 아침 햇빛, 남색과 크림색 위주, 16:9, 글자·로고·사람 얼굴은 넣지 말 것"을 더합니다. 칸이 하나씩 채워질수록 내 머릿속 그림과 가까워집니다. 이것이 곧 <b>프롬프트 8칸을 채우는 반복 개선 루프</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2022년 8월 · Stable Diffusion 공개</b>누구나 모델을 내려받아 쓸 수 있게 됐습니다(Stability AI 발표, 2022-08-22). <em>그런데</em> 같은 모델도 쓰는 글에 따라 결과 차이가 컸습니다.</li>
+      <li><b>2022년 · 콜로라도 주 박람회 사건</b>제이슨 앨런은 Midjourney로 얻은 이미지를 포토샵으로 고치고 확대해 디지털 아트 부문 1위(상금 300달러)를 했습니다. 훗날 미국 저작권청 심사위원회는 그가 최소 624번 프롬프트를 넣었다고 정리했습니다. <em>그런데</em> 마음에 드는 그림을 얻으려면 무작정 시도하는 방식이 너무 비효율적이었습니다.</li>
+      <li><b>매개변수의 등장</b>Midjourney 공식 문서는 프롬프트 뒤에 화면비(--ar), 시드(--seed), 제외 요소(--no) 같은 매개변수를 붙이는 방식을 안내합니다. <em>그런데</em> 글 설명만으로는 "이런 분위기"를 전달하기 어려웠습니다.</li>
+      <li><b>이미지로 지시하기</b>공식 문서에 스타일 참조(--sref)와, V7부터 인물·사물의 모양을 참조하는 오므니 참조(--oref)가 정리돼 있습니다. 오므니 참조는 기존의 캐릭터 참조를 대신한다고 설명돼 있습니다. <em>그런데</em> 그림 한 장은 잘 얻어도, 여러 장을 같은 톤으로 만드는 문제가 남았습니다. 다음 레슨(<a href="#l15">레슨 15</a>)에서 브랜드와 일관성을 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">심화 1: 프롬프트 8칸 표</div>
+    <div class="tbl"><table>
+      <tr><th>칸</th><th>예시 표현</th><th>없으면</th></tr>
+      <tr><td class="id">주제</td><td>책상 위 노트북과 커피잔</td><td>엉뚱한 소재</td></tr>
+      <tr><td class="id">스타일</td><td>플랫 일러스트, 수채화, 사진</td><td>평범한 기본 화풍</td></tr>
+      <tr><td class="id">구도</td><td>위에서 내려다봄, 중앙에 크게, 위쪽 여백</td><td>제목 얹을 자리 없음</td></tr>
+      <tr><td class="id">조명</td><td>부드러운 아침 햇빛, 역광</td><td>분위기 밋밋</td></tr>
+      <tr><td class="id">색</td><td>남색과 크림색 위주</td><td>제각각 색</td></tr>
+      <tr><td class="id">렌즈·시점</td><td>와이드, 클로즈업, 눈높이</td><td>도구 마음대로</td></tr>
+      <tr><td class="id">비율</td><td>16:9, 1:1, 4:5, 9:16</td><td>쓰는 곳에 안 맞음</td></tr>
+      <tr><td class="id">제외 요소</td><td>글자, 로고, 사람 얼굴</td><td>원치 않는 요소 등장</td></tr>
+    </table></div>
+    <div class="note"><b>2026년 11월 기준 확인 결과</b> 매개변수 문법은 도구마다 다릅니다. Midjourney 공식 문서(docs.midjourney.com)에서 --ar(화면비), --seed(0에서 4294967295 사이 정수), --no(제외), --sref(스타일 참조, 강도 --sw 0~1000, 기본 100), --oref(오므니 참조, V7 기준)를 확인했습니다. 최신 버전(V8 계열)에서 동작이 바뀌었을 수 있고 문서도 버전별로 갈라져 있어 <b>쓰는 버전의 문서 확인 필요</b>입니다. 대화형 도구(ChatGPT·Gemini 등)는 매개변수 대신 "비율은 16:9로, 글자는 넣지 마"처럼 문장으로 적는 것이 보통입니다(도구별 확인 필요).</div>
+  </div>
+
+  <div class="blk"><div class="lab">심화 2: 좋은/나쁜 프롬프트 비교</div>
+    <div class="tbl"><table>
+      <tr><th>나쁜 프롬프트</th><th>무엇이 문제인가</th><th>고친 프롬프트</th></tr>
+      <tr><td>멋진 포스터</td><td>주제·스타일·색이 전부 빈칸</td><td>가을 단풍길을 걷는 두 사람의 뒷모습, 수채화풍, 주황과 베이지, 위쪽 여백 넉넉히, 4:5</td></tr>
+      <tr><td>회사 로고 그려 줘 그리고 "HAPPY OFFICE" 글자 크게</td><td>글자는 틀리기 쉬움, 상표로 쓸 모양을 한 번에 기대함</td><td>단순한 사무실 건물 모양의 아이콘 시안 5가지, 글자 없음, 2색, 흰 배경</td></tr>
+      <tr><td>제품 사진처럼 아주 진짜 같은 이미지</td><td>어떤 제품·배경인지 없음</td><td>흰 머그컵 한 개, 회색 배경, 부드러운 측면 조명, 눈높이 시점, 제품 사진 스타일</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">심화 3: 용도별 템플릿</div>
+    <pre class="code">[보고서 표지]
+주제: {보고서 주제를 상징하는 사물 하나}
+스타일: 플랫 일러스트 / 구도: 위쪽 1/3 비워 두기 / 색: {팀 색 2개}
+비율 16:9 / 제외: 글자, 로고, 사람 얼굴
+
+[유튜브·블로그 썸네일]
+주제: {핵심 장면 하나}, 인물 크게, 배경 단순
+구도: 왼쪽에 인물, 오른쪽 여백 / 색: 대비 강하게
+비율 16:9 / 제외: 글자(글자는 나중에 편집기에서 얹음)
+
+[행사 포스터 배경]
+주제: {계절·분위기}, 스타일: {수채화 등}
+구도: 중앙에 시선, 아래 1/3 비워 두기 / 비율 4:5 또는 A 용지 세로
+제외: 글자, 워터마크 같은 무늬
+
+[아이콘 시안]
+주제: {사물 하나}, 단순한 선, 2색, 흰 배경, 정면
+비율 1:1 / 시안 6개 / 제외: 그림자, 글자
+
+[제품 사진 분위기]
+주제: {제품} 한 개, 배경 {단색}, 조명: 부드러운 측면광
+시점: 눈높이, 약간 위 / 비율 4:5 / 제외: 다른 제품, 글자</pre>
+    <div class="note">중괄호 { } 안은 내 내용으로 바꿉니다. 실제 제품 사진은 AI가 모양을 바꿀 수 있으니, 광고에 쓸 때는 실제 제품과 같은지 사람이 확인하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">심화 4: 결과 고르기 기준표</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>물어볼 것</th><th>점수</th></tr>
+      <tr><td class="id">의도</td><td>내가 주문한 소재·분위기인가</td><td>0~2</td></tr>
+      <tr><td class="id">여백</td><td>제목·글자를 얹을 자리가 있는가</td><td>0~2</td></tr>
+      <tr><td class="id">오류</td><td>손·글자·사물 모양이 어색하지 않은가</td><td>0~2</td></tr>
+      <tr><td class="id">4원칙</td><td>대비·정렬이 보이는가(레슨 13)</td><td>0~2</td></tr>
+      <tr><td class="id">쓸 곳</td><td>비율·해상도가 용도에 맞는가</td><td>0~2</td></tr>
+    </table></div>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">개선 루프 4단계</span></summary><div class="pbody">1. 4장 이상 뽑는다. 2. 위 기준표로 점수를 매겨 최고 1장을 고른다. 3. 가장 낮은 항목 하나만 고쳐 다시 뽑는다. 4. 점수가 안 오르면 프롬프트를 처음부터 다시 쓴다.</div></details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>624번의 프롬프트 수정 끝에 얻은 1위 작품</b>2022년 콜로라도 주 박람회 디지털 아트 부문에서 제이슨 앨런의 「Théâtre D'opéra Spatial」이 1위(상금 300달러)를 했습니다. 미국 저작권청 검토위원회는 2023년 9월, 앨런이 "최소 624번" 프롬프트를 입력·수정했고 이후 포토샵과 확대 도구로 손봤다고 정리하면서도 저작권 등록은 허용하지 않았습니다(자세한 법 논의는 레슨 18). 다른 보도는 900장 이상을 받아 보았다는 수치를 전합니다. 두 수치는 센 방식이 다를 수 있어 확인 필요입니다. 교훈: 좋은 이미지는 한 번의 마법이 아니라 반복과 고르기의 결과입니다. 콜로라도 박람회는 2023년부터 참가자에게 AI 사용 여부 공개를 요구했다고 보도됐습니다.<small class="src">출처: 미국 저작권청 검토위원회 결정 2023-09 (Colorado Public Radio 2023-09-06 보도 인용); CBS Colorado 2022; Smithsonian Magazine 2022</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">프롬프트 조립기와 비율 계산기</p>
+      <p class="pm">준비물: Python 3 (Google Colab 가능), 외부 설치 없음 · 약 15분</p>
+      <ol class="steps">
+        <li>아래 코드를 복사해 실행합니다. 8칸을 한 문장으로 조립하고, 비율별 이미지 크기를 계산합니다.
+<pre class="code">def build(subject, style, shot, light, color, ratio, avoid):
+    return (f"{subject}, {style}, {shot}, {light}, {color} 위주, "
+            f"화면비 {ratio}, 넣지 말 것: {avoid}")
+
+def size(ratio, long_side):
+    w, h = (int(x) for x in ratio.split(":"))
+    if w &gt;= h:
+        return long_side, round(long_side * h / w)
+    return round(long_side * w / h), long_side
+
+print(build("책상 위 노트북과 커피잔", "플랫 일러스트", "위에서 내려다본 구도",
+            "부드러운 아침 햇빛", "남색과 크림색", "16:9", "글자, 로고, 사람 얼굴"))
+for r in ("16:9", "1:1", "4:5", "9:16"):
+    print(r, size(r, 1920))</pre>
+          <span class="out">예상 결과: 책상 위 노트북과 커피잔, 플랫 일러스트, 위에서 내려다본 구도, 부드러운 아침 햇빛, 남색과 크림색 위주, 화면비 16:9, 넣지 말 것: 글자, 로고, 사람 얼굴 / 16:9 (1920, 1080) / 1:1 (1920, 1920) / 4:5 (1536, 1920) / 9:16 (1080, 1920) (실행 확인함)</span></li>
+        <li>첫 줄에 나온 문장을 이미지 도구에 붙여 넣어 4장을 뽑습니다.<span class="out">관찰할 점: 제외 요소를 적었는데도 글자나 사람이 들어간 장이 있는지, 위쪽 여백이 있는지 적어 보세요.</span></li>
+        <li>위 기준표로 4장에 점수를 매기고 최고 1장을 고릅니다. 가장 낮은 항목 하나만 고쳐 다시 뽑습니다.<span class="out">관찰할 점: 한 가지만 바꿨을 때 결과가 어떻게 달라졌는지, 점수가 올랐는지 기록하세요.</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> long_side를 1080으로 바꾸고 4:5의 결과를 예상해 보세요. 그다음 내 용도(예: 인스타그램)에 맞는 비율을 골라 넣어 보세요.</p>
+      <details><summary>결과 확인</summary><p>4:5, 긴 변 1080이면 가로는 1080 * 4 / 5 = 864이므로 (864, 1080)입니다. 용도별 권장 비율과 해상도는 각 플랫폼 안내에서 확인 필요입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>주-스-구-조-색-렌-비-제</b> 주제, 스타일, 구도, 조명, 색, 렌즈, 비율, 제외. 여덟 칸 순서입니다. "주스 구조 색렌 비제"로 소리 내어 읽으면 외워집니다.</p><p><b>한 번에 한 칸</b> 고칠 때는 한 칸만. 두 칸을 같이 바꾸면 원인을 알 수 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">나쁜 프롬프트 고치기 (게임)</p>
+      <p>다음 프롬프트는 8칸 중 몇 칸이 비었는지 세고, 문제 두 가지를 찾아 고쳐 보세요. (가상 예시) "여름 캠프 포스터 그려 줘. 제목 SUMMER CAMP 2026 크게. 느낌 있게."</p>
+      <details><summary>힌트 1</summary><p>글자를 그림 안에 넣으라고 했습니다.</p></details>
+      <details><summary>힌트 2</summary><p>"느낌 있게"는 어떤 칸인가요? 구체적인 말이 없습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>주제·스타일·구도·조명·색·시점·비율·제외 중 거의 다 비어 있습니다. 문제: (1) 글자를 이미지에 넣으라고 해 철자 오류 위험. 글자 없이 받고 편집기에서 얹기. (2) "느낌 있게"가 모호. 예: "숲속 텐트와 모닥불, 수채화풍, 저녁 노을빛, 초록과 주황, 위쪽 여백, 4:5, 글자 없음".</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">내 용도 템플릿 만들기</p>
+      <p>이번 주에 필요한 이미지 1개를 정해 위 템플릿 중 하나를 복사해 채우고, 4장 뽑아 기준표로 점수를 매겨 최고점 한 장과 그 이유를 한 줄로 적으세요.</p>
+      <details><summary>힌트 1</summary><p>제외 요소 칸에 "글자"를 꼭 적습니다.</p></details>
+      <details><summary>힌트 2</summary><p>점수가 같으면 "오류" 항목이 낮은 장을 버리세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>정답은 개인마다 다릅니다. 점수표(5항목 x 0~2점, 만점 10)와 "3번 장: 의도 2, 여백 2, 오류 1, 4원칙 2, 쓸 곳 2 = 9점. 오른쪽 손 모양이 어색해 감점"처럼 이유가 적혀 있으면 충분합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>프롬프트의 "제외 요소" 칸에 적는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="그림에 넣고 싶은 것은 주제 칸에 적습니다.">그림에 꼭 넣고 싶은 소재</button>
+        <button class="opt" type="button" data-ok>그림에 나오지 않았으면 하는 것</button>
+        <button class="opt" type="button" data-why="이미지 크기는 비율 칸의 일입니다.">이미지의 픽셀 크기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>빼 달라는 것을 따로 적으면 원치 않는 글자·로고가 줄어듭니다(완전히 막지는 못합니다). 한 줄: 넣을 것은 주제, 뺄 것은 제외.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>결과가 약간 아쉬울 때 가장 좋은 개선 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="여러 칸을 한꺼번에 바꾸면 무엇이 효과였는지 알 수 없습니다.">프롬프트 전체를 완전히 새로 쓴다</button>
+        <button class="opt" type="button" data-ok>가장 약한 한 칸만 고쳐 다시 뽑고 비교한다</button>
+        <button class="opt" type="button" data-why="같은 입력을 반복하면 비슷한 아쉬움이 반복되기 쉽습니다.">같은 프롬프트를 계속 반복한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>한 번에 한 칸. 그래야 무엇이 달라졌는지 배웁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>썸네일에 큰 글자가 필요합니다. 가장 좋은 작업 순서는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="글자는 틀리기 쉬워 사람이 확인해야 하는데, 이 순서는 확인 단계가 없습니다.">글자까지 한 번에 넣어 뽑고 그대로 업로드</button>
+        <button class="opt" type="button" data-why="글자 위치 여백 없이 뽑으면 글자 얹을 자리를 못 찾습니다.">여백 없이 꽉 찬 그림을 뽑는다</button>
+        <button class="opt" type="button" data-ok>글자 없고 한쪽 여백 있는 그림을 뽑아, 편집기에서 글자를 얹는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>그림은 AI, 글자는 사람. 여백을 미리 요청해 두면 글자 얹기가 쉬워집니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>한 장은 이제 뽑을 수 있습니다. 하지만 카드뉴스 10장, 발표자료 20쪽이 같은 회사의 것처럼 보이려면 규칙이 필요합니다. 다음 레슨(<a href="#l15">레슨 15</a>)은 무드보드, 스타일 가이드, 색 대비 계산입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

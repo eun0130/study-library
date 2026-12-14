@@ -1,0 +1,221 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>배열·연결 리스트·스택·큐</h2>
+  <p class="hook">파이썬 list 의 맨 앞 원소를 꺼내는 일은 O(n)이고 deque(양쪽 끝에서 넣고 뺄 수 있는 구조)에서는 O(1)입니다. 똑같은 꺼내기(pop)인데 왜 이렇게 다를까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>알고리즘의 속도는 데이터를 <b>어떤 모양으로 담아 두었느냐</b>에 크게 좌우됩니다. 같은 "값 하나 꺼내기"도 어떤 구조에서는 1번, 어떤 구조에서는 n번 걸립니다. 자료구조(data structure)는 데이터를 담는 방식과, 그 방식에서 쓸 수 있는 연산(꺼내기·넣기 같은 동작)을 함께 부르는 말입니다. 이 책의 이후 알고리즘은 모두 이 네 가지 위에 쌓입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>배열은 번호가 붙은 사물함 줄입니다. 17번 사물함은 바로 찾아가지만, 중간에 새 사물함을 끼워 넣으려면 뒤를 모두 밀어야 합니다. 연결 리스트는 보물찾기 쪽지입니다. 각 쪽지가 다음 쪽지의 위치를 알려 주니 끼워 넣기는 쉽습니다. 대신 10번째 쪽지는 앞에서부터 따라가야 합니다. 스택은 접시 더미, 큐는 줄 서기입니다. 다만 실제 컴퓨터 메모리에서는 배열이 이어진 한 덩어리로 놓이고, 이 점이 속도에 큰 영향을 줍니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">배열(array)</span>은 메모리에 같은 크기 칸을 이어 놓아 <b>인덱스(칸 번호)로 O(1)에 바로 찾습니다</b>. <span class="term">연결 리스트(linked list)</span>는 노드(값과 다음 위치를 담은 칸)가 다음 노드를 가리키는 구조라서 <b>넣고 빼기는 쉽지만 찾기는 O(n)</b>입니다.</li>
+      <li><span class="term">스택(stack)</span>은 나중에 넣은 것이 먼저 나오는 <b>LIFO</b>(Last In First Out), <span class="term">큐(queue)</span>는 먼저 넣은 것이 먼저 나오는 <b>FIFO</b>(First In First Out)입니다.</li>
+      <li><span class="term">덱(deque, double-ended queue)</span>은 양쪽 끝에서 모두 넣고 뺄 수 있어서 스택과 큐 역할을 둘 다 할 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 카페에 주문 줄이 있습니다. 먼저 온 손님이 먼저 주문하니 이것은 <b>큐</b>입니다. 설거지가 끝난 접시 더미는 마지막에 얹은 접시를 먼저 집으니 <b>스택</b>입니다. 접시 더미에서 맨 아래 접시를 꺼내려면 위의 접시를 모두 들어내야 합니다.</p><p>번호가 붙은 사물함 줄에서 12번을 찾으면 곧장 갑니다. 이것이 <b>배열</b>입니다. 반대로 보물찾기 쪽지는 3번째 쪽지를 보려면 첫째, 둘째 쪽지를 차례로 거쳐야 합니다. 이것이 <b>연결 리스트</b>입니다. 같은 3번째를 찾아도 앞의 방법은 1번, 뒤의 방법은 3번 움직입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1955년경 · 바우어와 사무엘슨</b>독일의 바우어와 사무엘슨은 괄호가 많은 수식을 계산하려고, 나중에 넣은 것을 먼저 꺼내는 스택 원리를 생각해 냈습니다. <em>그런데</em> 크기를 미리 정한 배열로는 길이가 바뀌는 데이터를 다루기 어려웠습니다.</li>
+      <li><b>1950년대 중반 · 뉴웰·쇼·사이먼</b>기호를 다루는 AI 프로그램을 위해, 노드가 다음 노드를 가리키는 리스트 처리 언어(IPL)를 만들었습니다. 이것이 연결 리스트의 뿌리로 알려져 있습니다. <em>그런데</em> i번째 원소에 가려면 앞에서부터 따라가야 합니다.</li>
+      <li><b>동적 배열</b>배열이 가득 차면 더 큰 배열로 옮기는 방식으로, 끝에 넣기를 평균 O(1)로 만들었습니다. <em>그런데</em> 앞쪽 삽입·삭제는 여전히 O(n)입니다.</li>
+      <li><b>덱과 파이썬 collections.deque</b>양쪽 끝에서 넣고 빼는 연산을 O(1)로 만든 구조입니다. <em>그런데</em> 값을 찾는 일은 여전히 O(n)이라, 키로 곧장 찾는 해시(키를 계산해 위치를 바로 구하는 방식)가 필요해졌습니다. 다음 레슨에서 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">연산별 복잡도 표</div>
+    <div class="tbl"><table>
+      <tr><th>연산</th><th>배열</th><th>연결 리스트</th></tr>
+      <tr><td>인덱스로 읽기</td><td>O(1)</td><td>O(n)</td></tr>
+      <tr><td>값으로 탐색</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><td>맨 앞 삽입·삭제</td><td>O(n)</td><td>O(1)</td></tr>
+      <tr><td>맨 뒤 삽입</td><td>O(1)*</td><td>O(1)**</td></tr>
+      <tr><td>중간 삽입·삭제</td><td>O(n)</td><td>O(1)***</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>* 크기가 늘어나는 배열(동적 배열)은 칸이 다 찼을 때만 O(n) 복사가 일어나므로 평균으로는 O(1)입니다. 이런 계산을 분할 상환이라 하며, 가끔 드는 큰 비용을 여러 번에 나눠 셉니다.</li>
+      <li>** 마지막 노드를 가리키는 꼬리 포인터(tail, 위치를 가리키는 값)를 가지고 있을 때입니다.</li>
+      <li>*** 삽입할 <b>위치의 노드를 이미 알고 있을 때</b>. 그 위치까지 찾아가는 비용 O(n)은 별도입니다</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: 연결 리스트가 항상 삽입이 빠른 것은 아니다</b>중간 삽입이 O(1)이라는 말은 위치를 이미 안다는 전제입니다. 값으로 위치를 찾아야 한다면 전체는 O(n)이라 배열과 같습니다. 게다가 실제로는 배열이 캐시(자주 쓰는 데이터를 가까이 두는 빠른 메모리) 덕분에 더 빠른 경우가 많습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">스택·큐·덱과 사용처</div>
+    <div class="tbl"><table>
+      <tr><th>구조</th><th>넣기 / 빼기</th><th>대표 사용처</th></tr>
+      <tr><td class="id">스택</td><td>push / pop (같은 쪽)</td><td>함수 호출 스택, 되돌리기(undo), 괄호 검사, DFS</td></tr>
+      <tr><td class="id">큐</td><td>enqueue / dequeue (반대쪽)</td><td>BFS, 작업 대기열, 프린터 대기</td></tr>
+      <tr><td class="id">덱</td><td>양쪽 모두</td><td>슬라이딩 윈도, 스택·큐 겸용</td></tr>
+    </table></div>
+    <p>셋 모두 핵심 연산이 <b>O(1)</b>입니다. 표의 push는 넣기, pop은 꺼내기, enqueue·dequeue는 큐에 넣기·빼기이고, DFS·BFS는 그래프를 훑는 방법(레슨 6), 슬라이딩 윈도는 일정한 구간을 밀면서 보는 기법입니다. 함수가 다른 함수를 부르면 현재 상태를 스택 위에 쌓고, 끝나면 맨 위부터 꺼내 돌아갑니다. 레슨 5의 재귀가 바로 이 구조입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">파이썬에서는 무엇을 쓰나</div>
+<pre class="code"><code>from collections import deque
+
+st = []              # list 를 스택으로
+st.append(1); st.append(2)
+print(st.pop())      # 2  (LIFO)
+
+q = deque()          # deque 를 큐로
+q.append(1); q.append(2)
+print(q.popleft())   # 1  (FIFO)
+
+lst = [1, 2, 3]
+lst.pop(0)           # O(n): 뒤를 전부 당긴다
+q.appendleft(0)      # O(1)</code></pre>
+    <ul class="plain">
+      <li>파이썬 <b>list</b>는 동적 배열입니다. 끝에서 append(붙이기)·pop은 O(1)이고, 앞쪽의 pop(0)·insert(0, x)는 O(n)입니다.</li>
+      <li><b>deque</b>는 양쪽 끝 연산이 O(1)인 이중 연결 구조(앞뒤 양쪽으로 이어진 구조)입니다. 큐가 필요하면 list 대신 deque를 쓰는 것이 기본입니다.</li>
+      <li>deque의 중간 칸을 번호로 찾는 일은 O(n)입니다. 아무 위치나 바로 찾아야 하면 list를 쓰세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 스택으로 괄호 검사</div>
+    <p>문자열 <code>( [ { } ] )</code> 의 괄호가 올바른지 스택으로 확인합니다. 여는 괄호는 push 하고, 닫는 괄호가 나오면 pop 해서 짝이 맞는지 봅니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">( [ { } ] ) 검사</span></summary><div class="pbody"><ol>
+      <li>( → push. 스택 [ ( ]</li>
+      <li>[ → push. 스택 [ (, [ ]</li>
+      <li>{ → push. 스택 [ (, [, { ]</li>
+      <li>} → pop 하면 {. 짝 맞음. 스택 [ (, [ ]</li>
+      <li>] → pop 하면 [. 짝 맞음. 스택 [ ( ]</li>
+      <li>) → pop 하면 (. 짝 맞음. 스택 [ ]</li>
+      <li>끝났고 스택이 비었으므로 <b>올바릅니다</b>. 만약 <code>( [ )</code> 였다면 ) 에서 pop 한 것이 [ 라서 짝이 틀립니다.</li>
+    </ol></div></details>
+    <p>큐는 반대로 먼저 들어온 것이 나갑니다. 큐 [3, 5, 7] 에서 dequeue 하면 3이 나가고 [5, 7]이 됩니다. 이 성질 때문에 가까운 것부터 차례로 방문하는 BFS에 쓰입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정: 스택과 큐 출력 순서</b>1, 2, 3 을 차례로 넣고 모두 뺄 때 스택은 3, 2, 1, 큐는 1, 2, 3 입니다. 스택은 뒤집고 큐는 그대로입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">원형 큐와 우선순위 큐 한 줄 설명</div>
+    <ul class="plain">
+      <li><b>원형 큐(circular queue)</b> 배열 끝에 닿으면 처음으로 돌아가 빈 칸을 다시 씁니다. 다음 칸 번호는 (i+1) % 크기 로 계산합니다(%는 나눈 나머지).</li>
+      <li><b>우선순위 큐(priority queue)</b> 들어온 순서가 아니라 우선순위가 높은 것이 먼저 나옵니다. 보통 힙(가장 작은 값을 빨리 꺼내는 구조)으로 만들며 레슨 3에서 다룹니다.</li>
+    </ul>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>list.pop(0) 대신 deque</b>파이썬 공식 문서는 list 에서 pop(0), insert(0, v)를 하면 값을 옮기느라 O(n) 비용이 든다고 설명합니다. 반면 deque 는 양쪽 끝의 append 와 pop 이 빠르다고 안내합니다. 그래서 큐가 필요한 BFS 같은 코드에서는 deque 를 씁니다.<small class="src">출처: Python 공식 문서, collections.deque</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">스택·큐·괄호 검사와 속도 비교</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 10분</p>
+      <ol class="steps">
+        <li>스택(list)과 큐(deque)에 1, 2, 3을 넣고 모두 꺼냅니다.<pre class="code"><code>from collections import deque
+
+st = []
+for x in (1, 2, 3):
+    st.append(x)
+print([st.pop() for _ in range(3)])
+
+q = deque()
+for x in (1, 2, 3):
+    q.append(x)
+print([q.popleft() for _ in range(3)])</code></pre><span class="out">예상 결과: [3, 2, 1] / [1, 2, 3]</span></li>
+        <li>스택으로 괄호가 맞는지 검사하는 함수를 만들어 세 문자열에 적용합니다.<pre class="code"><code>def ok(s):
+    st = []
+    pair = {&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}
+    for ch in s:
+        if ch in &quot;([{&quot;:
+            st.append(ch)
+        elif ch in pair:
+            if not st or st.pop() != pair[ch]:
+                return False
+    return not st
+
+print(ok(&quot;([{}])&quot;), ok(&quot;([)]&quot;), ok(&quot;((&quot;))</code></pre><span class="out">예상 결과: True False False</span></li>
+        <li>맨 앞에서 5만 번 꺼낼 때 list 와 deque 의 시간을 비교합니다.<pre class="code"><code>import time
+
+N = 50000
+a = list(range(N))
+d = deque(range(N))
+t = time.perf_counter()
+while a:
+    a.pop(0)
+t1 = time.perf_counter() - t
+t = time.perf_counter()
+while d:
+    d.popleft()
+t2 = time.perf_counter() - t
+print(&quot;list&quot;, round(t1, 3), &quot;deque&quot;, round(t2, 3))</code></pre><span class="out">관찰할 점: list 쪽이 deque 보다 수십 배 이상 오래 걸립니다. 필자 PC 에서는 list 0.088초, deque 0.002초였고 시간은 컴퓨터마다 다릅니다.</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 괄호 검사에 <code>"{[()]}"</code> 와 <code>"(()"</code> 를 넣어 보세요. 또 N 을 100000 으로 키우면 list 시간이 얼마나 늘까요?</p>
+      <details><summary>결과 확인</summary><p>"{[()]}"는 True, "(()"는 False(여는 괄호가 남음)입니다. N 이 2배면 list 의 pop(0) 총 비용은 약 4배(O(N²))로 늘고 deque 는 2배(O(N))로 늘어납니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>스택은 접시, 큐는 줄</b> 접시는 마지막에 얹은 것을 먼저 집고(LIFO), 줄은 먼저 선 사람이 먼저 나갑니다(FIFO).</p><p><b>앞은 deque, 뒤는 list</b> 맨 앞을 자주 건드리면 deque, 끝만 건드리면 list 가 빠릅니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 가짜 선생님의 오답 노트</p>
+      <p>가짜 선생님이 칠판에 세 줄을 적었는데 두 줄이 틀렸습니다. 틀린 줄을 찾아 고치세요. 또 빈 스택에 push(1), push(2), pop(), push(3), push(4), pop() 을 차례로 했을 때 나온 값과 남은 값도 쓰세요. (가) 스택은 먼저 넣은 것이 먼저 나온다. (나) deque 의 popleft 는 O(n)이다. (다) 파이썬 list 의 append 는 평균 O(1)이다.</p>
+      <details><summary>힌트 1</summary><p>스택은 가장 마지막에 넣은 값이 나옵니다. 각 단계마다 스택 상태를 적어 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>스택 상태: [1] → [1,2] → [1] (2 나옴) → [1,3] → [1,3,4] → [1,3] (4 나옴).</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>틀린 줄은 (가)와 (나)입니다. (가)는 스택에서 <b>나중에 넣은 것이 먼저 나온다(LIFO)</b>가 맞고, (나)는 deque 의 popleft 가 <b>O(1)</b> 이라야 맞습니다. (다)는 맞습니다. 스택 실행은 pop 결과가 <b>2, 4</b>이고 남은 값은 아래부터 <b>[1, 3]</b>입니다. 참고로 같은 순서를 큐에 했다면(push 는 넣기, pop 은 맨 앞 빼기) 1, 2 가 들어간 뒤 맨 앞의 1이 나오고, 3, 4 가 들어가 [2,3,4] 가 되고, 다시 2가 나옵니다. 따라서 큐는 <b>1, 2</b>가 나오고 남은 값은 [3, 4]입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>나중에 넣은 데이터가 먼저 나오는 자료구조는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="큐는 먼저 넣은 것이 먼저 나오는 FIFO입니다. 줄 서기와 같고 나중에 넣은 것이 먼저 나오지 않습니다.">큐</button>
+        <button class="opt" type="button" data-ok>스택</button>
+        <button class="opt" type="button" data-why="연결 리스트는 노드가 포인터로 이어진 구조이고 입출력 순서 규칙 자체는 없습니다. LIFO는 스택의 성질입니다.">연결 리스트</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>스택은 접시 더미처럼 마지막에 얹은 것을 먼저 집습니다. LIFO = 스택, FIFO = 큐로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>파이썬 list의 맨 앞 원소를 반복해서 꺼내 큐처럼 쓸 때 더 적합한 대안은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="set은 중복 없는 집합이라 순서와 위치 개념이 없습니다. 먼저 넣은 것을 꺼내는 큐 동작에 맞지 않습니다.">set</button>
+        <button class="opt" type="button" data-why="tuple은 변경 불가능한 시퀀스라 원소를 넣고 뺄 수 없습니다. 큐처럼 변하는 구조에는 쓸 수 없습니다.">tuple</button>
+        <button class="opt" type="button" data-ok>collections.deque</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>list.pop(0)은 O(n)이지만 deque.popleft()는 O(1)입니다. BFS를 짤 때는 항상 deque.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>연결 리스트가 배열보다 유리한 경우로 가장 알맞은 것은? (삽입할 노드의 위치는 이미 알고 있다)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>리스트 중간에 원소를 자주 끼워 넣는다</button>
+        <button class="opt" type="button" data-why="인덱스로 임의 접근하는 일은 배열이 O(1)이고 연결 리스트는 O(n)입니다. 이 경우는 배열이 유리합니다.">i번째 원소를 자주 읽는다</button>
+        <button class="opt" type="button" data-why="메모리 캐시 효율은 연속 배열이 더 좋습니다. 포인터를 따라가는 연결 리스트는 이 점에서 불리합니다.">연속 순회를 최대한 빠르게 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>위치를 알면 포인터 두 개만 고쳐 O(1)에 삽입합니다. 배열은 뒤 원소를 모두 밀어야 해서 O(n)입니다. 위치를 알면 포인터만 고친다고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>스택에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 문장은 옳은 설명입니다. 함수가 호출될 때 복귀 주소와 지역 변수를 스택에 쌓고 끝나면 꺼냅니다.">함수 호출의 복귀 주소 관리에 사용된다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳은 설명입니다. 삽입 push 와 삭제 pop 이 모두 top 한 쪽 끝에서만 일어납니다.">삽입과 삭제가 한쪽 끝에서만 일어난다</button>
+        <button class="opt" type="button" data-ok>가장 먼저 삽입된 데이터가 가장 먼저 삭제된다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳은 설명입니다. 스택의 push·pop 은 top 만 움직이므로 O(1)입니다. 옳지 않은 것은 따로 있습니다.">push 와 pop 은 각각 O(1)이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>먼저 들어간 것이 먼저 나오는 것은 FIFO, 즉 큐의 성질입니다. 스택은 LIFO입니다. "옳지 않은 것" 문제는 보기를 하나씩 참 거짓으로 판정하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADsP</span></div>
+    <p>정보처리기사는 스택·큐에서 값이 나오는 순서 따라가기, LIFO와 FIFO 구분, 연결 리스트에 넣을 때 포인터가 어떻게 바뀌는지를 자주 묻습니다. 파이썬 list와 deque의 차이는 코딩 실기형 문제에서 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>이중 연결 리스트</b> 앞뒤를 가리키는 포인터를 모두 가진 구조입니다. 양쪽 방향으로 훑을 수 있고 삭제가 O(1)입니다.</li>
+      <li><b>동적 배열의 용량 늘리기</b> 가득 차면 2배로 늘리는 이유와, 평균 O(1)이 되는 까닭(분할 상환)을 찾아보세요.</li>
+      <li><b>모노토닉 스택</b> 값이 한 방향으로만 커지거나 작아지게 유지하는 스택입니다. 다음으로 큰 값 찾기 같은 문제를 O(n)에 풉니다.</li>
+      <li><b>메모리 지역성(cache locality)</b> 가까이 놓인 데이터를 한꺼번에 빨리 읽는 성질입니다. 같은 O(n) 훑기라도 배열이 연결 리스트보다 빠른 진짜 이유입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이 네 가지는 모두 "순서가 있는" 구조입니다. 다음 레슨 3에서는 키로 바로 찾는 해시, 부모-자식 관계의 트리, 최솟값을 빨리 꺼내는 힙을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

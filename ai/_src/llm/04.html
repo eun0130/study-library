@@ -1,0 +1,151 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>프롬프트 엔지니어링</h2>
+  <p class="hook">모델에게 문제를 풀라고 하는 대신 단계별로 생각해 보자고 한마디만 붙여도 정답률이 오르는 경우가 있습니다. 모델은 정말 생각하는 걸까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>같은 모델도 질문을 어떻게 쓰느냐에 따라 답의 품질이 크게 달라집니다. 모델을 다시 학습시키지 않고도 <b>입력만 다듬어서</b> 결과를 좋게 만드는 가장 싸고 빠른 방법이 프롬프트 엔지니어링입니다. 프롬프트는 모델에게 하는 입력 글입니다. 파인튜닝(추가 학습)이나 RAG(외부 자료를 찾아 붙이는 방법)를 생각하기 전에 먼저 해 볼 일입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>유능하지만 우리 회사를 처음 온 신입에게 일을 맡기는 상황입니다. "보고서 써 줘"만 말하면 엉뚱한 결과가 나옵니다. 누구에게 보낼지, 어떤 형식인지, 예시는 무엇인지 알려 주면 잘합니다. 다만 신입은 모르면 되묻지만, 모델은 모르는 채로 그럴듯하게 답할 수 있다는 점이 다릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">프롬프트의 5요소</span>: 역할, 맥락, 지시, 출력 형식, 예시입니다. 모두 꼭 필요한 것은 아니지만, 빠진 만큼 모델이 추측합니다.</li>
+      <li><span class="term">few-shot</span>: 예시를 몇 개 보여 주어 패턴을 따라 하게 하는 방법입니다. 예시 0개가 zero-shot, 1개가 one-shot 입니다.</li>
+      <li><span class="term">생성 파라미터</span>: temperature, top-k, top-p 같은 값으로 답이 얼마나 무작위로 나올지를 조절합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 식당에 가서 맛있는 거 주세요 라고만 하면 사장님이 알아서 고릅니다. 반면 매운 걸 못 먹는 4살 아이 포함 3인 가족, 예산 5만 원 이하, 메뉴 이름과 가격을 표로 알려 주세요 라고 하면 답이 정확해집니다. 역할, 맥락, 조건, 형식이 들어 있기 때문입니다.</p><p>예시 하나를 같이 보여 주면 더 닮은 답이 나옵니다. 이것이 곧 <b>프롬프트의 5요소와 few-shot</b>입니다. 모델이 똑똑해진 것이 아니라 추측할 틈이 줄어든 것입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>2020 · GPT-3 논문</b>예시를 프롬프트에 몇 개 넣기만 해도, 작업마다 따로 학습하지 않고 통한다는 것을 보였습니다. 이것이 few-shot 방식입니다. <em>그런데</em> 여러 단계로 생각해야 하는 문제에서는 약했습니다.</li>
+      <li><b>2022 · Wei 등(구글)</b>풀이 과정까지 예시에 넣는 연쇄적 사고(CoT, Chain of Thought) 프롬프팅이 추론 문제 성능을 높인다고 보고했습니다. <em>그런데</em> 예시를 사람이 만들어야 했습니다.</li>
+      <li><b>2022 · Kojima 등</b>예시 없이 Let's think step by step(단계별로 생각해 보자) 한 문장만 붙여도 효과가 나는 zero-shot CoT를 보였습니다. <em>그런데</em> 한 번의 추론이 틀리면 그대로 틀립니다.</li>
+      <li><b>2022 · Wang 등</b>여러 가지 풀이 경로를 뽑아서 다수결로 답을 고르는 자기 일관성을 제안했습니다. <em>그런데</em> 생각만 하고 바깥 세계를 확인하지는 못합니다.</li>
+      <li><b>2022 · Yao 등</b>ReAct로, 생각하기와 도구 호출하기(계산기나 검색을 쓰는 일)를 번갈아 하는 방식을 제안했습니다. <em>그런데</em> 프롬프트만으로는 모델의 구조와 학습 방식에서 오는 한계를 넘기 어렵습니다. 다음 레슨에서 모델 구조와 사전학습을 봅니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">좋은 프롬프트의 구조와 기법</div>
+    <pre class="code"><code>[역할] 당신은 고객지원 요약 도우미입니다.
+[맥락] 아래는 환불 문의 대화입니다.
+[지시] 핵심 요청과 감정을 요약하세요.
+[형식] JSON: {"요청":"", "감정":""}
+[예시] 입력: ... 출력: {...}
+[입력] ...</code></pre>
+    <div class="tbl"><table>
+      <tr><th>기법</th><th>내용</th></tr>
+      <tr><td class="id">CoT</td><td>단계별로 생각하게 해 추론 문제 정확도를 높임 (Chain of Thought)</td></tr>
+      <tr><td class="id">자기 일관성</td><td>CoT를 여러 번 뽑아 다수결로 답을 고름</td></tr>
+      <tr><td class="id">ReAct</td><td>추론(Reason)과 행동(Act, 도구 호출)을 번갈아 함</td></tr>
+      <tr><td class="id">구조화 출력</td><td>JSON 등 정해진 형식을 요구해 프로그램이 읽게 함. 주요 API는 JSON 스키마대로만 나오게 강제하는 기능도 제공</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>시스템 프롬프트</b>는 대화 전체에 적용되는 기본 지시(역할, 규칙)입니다. 사용자 메시지보다 먼저 놓이지만, 절대적인 보안 장치는 아닙니다(9강).</li>
+      <li>CoT는 출력 토큰이 늘어 비용이 듭니다. 또 모델이 적은 풀이 과정이 항상 진짜 이유인 것은 아닙니다.</li>
+      <li><b>추론(사고) 모델에서는 다릅니다</b>: 요즘 모델은 답하기 전에 스스로 단계별 추론을 합니다(10강). 이런 모델에는 단계별로 생각하라는 문구의 효과가 작습니다. 대신 목표, 제약, 완료 기준을 분명히 적고, 추론을 얼마나 깊게 할지는 API의 추론 강도 설정으로 조절합니다.</li>
+      <li><b>외부 글은 지시가 아니라 자료</b>: 붙여 넣는 문서나 검색 결과는 구분 기호나 태그로 감싸서 지시와 나눠 둡니다. 형식이 깔끔해지고 인젝션(9강) 위험도 줄어듭니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">생성 파라미터와 안티패턴</div>
+    <div class="tbl"><table>
+      <tr><th>파라미터</th><th>효과</th></tr>
+      <tr><td class="id">temperature</td><td>낮으면 확률 높은 토큰 위주(일관), 높으면 다양하고 창의적</td></tr>
+      <tr><td class="id">top-k</td><td>확률 상위 k개 후보만 남기고 그중에서 뽑음</td></tr>
+      <tr><td class="id">top-p</td><td>누적 확률이 p가 될 때까지의 최소 후보만 남김</td></tr>
+      <tr><td class="id">max tokens</td><td>출력 길이 상한. 너무 작으면 답이 중간에 잘림</td></tr>
+      <tr><td class="id">stop</td><td>이 문자열이 나오면 생성 중단</td></tr>
+    </table></div>
+    <p>temperature는 소프트맥스(점수를 확률로 바꾸는 계산) 앞에서 로짓(점수)을 나눕니다. 로짓이 [2, 1, 0] 일 때를 봅시다.</p>
+    <div class="formula">p(i) = exp(z_i ÷ T) ÷ Σ exp(z_j ÷ T)<small>T는 temperature. 작을수록 1등이 더 크게 앞서고, 클수록 평평해집니다</small></div>
+    <details class="proc"><summary><span class="pid">T=1</span><span class="pn">원래 분포</span></summary><div class="pbody">exp 값 7.389, 2.718, 1.000, 합 11.107. 확률은 0.665, 0.245, 0.090.</div></details>
+    <details class="proc"><summary><span class="pid">T=0.5</span><span class="pn">더 뾰족해짐</span></summary><div class="pbody">로짓÷0.5=[4,2,0]. exp 54.598, 7.389, 1.000, 합 62.987. 확률은 0.867, 0.117, 0.016. 1등이 0.665에서 0.867로 커졌습니다.</div></details>
+    <details class="proc"><summary><span class="pid">top-p</span><span class="pn">p=0.9 예</span></summary><div class="pbody">확률 0.5, 0.3, 0.15, 0.05 에서 누적 0.5, 0.8, 0.95. 0.9를 처음 넘는 세 번째까지 남기고 합이 1이 되게 다시 맞추면 0.526, 0.316, 0.158.</div></details>
+    <div class="trap"><b>자주 틀리는 함정</b>temperature가 0에 가까우면 거의 항상 같은 답이 나오지만, 완전히 보장되지는 않습니다. 또 top-k는 개수로, top-p는 누적 확률로 자릅니다. 사실을 확인하는 질문에는 낮게, 아이디어를 떠올릴 때는 높게 둡니다. 그리고 이 값들을 못 바꾸는 모델도 있습니다. 예를 들어 OpenAI의 GPT-5 계열 추론 모델은 temperature를 기본값으로만 받거나 추론을 끈 경우에만 받는다고 보고되어 있습니다(2026-12 검색 기준, 쓰기 전에 공식 문서 확인). 그런 모델에서는 프롬프트와 추론 강도로 조절합니다.</div>
+    <div class="tbl"><table>
+      <tr><th>안티패턴</th><th>처방</th></tr>
+      <tr><td class="id">모호한 지시</td><td>대상·분량·형식을 분명히 적기</td></tr>
+      <tr><td class="id">한 프롬프트에 여러 과제</td><td>단계로 나눠 체인으로 연결</td></tr>
+      <tr><td class="id">부정문 위주</td><td>하지 말 것보다 할 것을 적기</td></tr>
+      <tr><td class="id">검증 없는 신뢰</td><td>출처 요구, 사람 확인</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>한 줄이 바꾼 추론 성능</b>Kojima 등(2022)은 예시 없이 질문 뒤에 단계별로 생각해 보자는 문장을 붙이기만 해도, 산술·기호 추론 과제의 정확도가 크게 올랐다고 보고했습니다. 논문 초록의 예로, 산술 문제 묶음 MultiArith의 정확도가 17.7%에서 78.7%로 올랐습니다(당시 모델 text-davinci-002 기준). 교훈은 모델의 능력이 입력 형식에 민감하다는 점입니다. 다만 스스로 추론하는 요즘 모델에서는 이 한 줄의 효과가 훨씬 작습니다.<small class="src">출처: Kojima 등, Large Language Models are Zero-Shot Reasoners, NeurIPS 2022</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">같은 질문을 세 가지 방식으로 던져 비교하기</p><p class="pm">준비물: 아무 챗봇 하나(새 대화로) · 약 15분</p><ol class="steps">
+        <li>모호한 프롬프트를 넣고 답을 저장해 둡니다.<br><b>입력할 글</b> 질문 A: 우리 동네 카페 홍보 문구 써 줘.<span class="out">관찰할 점: 말투, 길이, 형식이 제멋대로인가</span></li>
+        <li>역할·맥락·형식을 붙여 다시 넣습니다.<br><b>입력할 글</b> 질문 B: 너는 동네 카페 마케터야. 20대 직장인이 대상이야. 한 줄 문구 3개를 번호 목록으로, 각 20자 이내로 써 줘.<span class="out">관찰할 점: 개수와 글자 수 조건을 지키는지</span></li>
+        <li>예시를 하나 붙여 다시 넣습니다(one-shot).<br><b>입력할 글</b> 질문 C: 질문 B에 예시 한 줄을 덧붙입니다. 예: 오늘도 라떼 한 잔, 내일도 힘내자.<span class="out">관찰할 점: 답의 말투가 예시와 닮아 가는지</span></li>
+        <li>temperature가 어떤 느낌인지 코드로 확인합니다(선택).<pre class="code"><code>import numpy as np
+z = np.array([2.0, 1.0, 0.0])
+for T in (1.0, 0.5, 2.0):
+    p = np.exp(z / T)
+    print(T, (p / p.sum()).round(3))</code></pre><span class="out">예상 결과: 1.0 [0.665 0.245 0.09 ], 0.5 [0.867 0.117 0.016], 2.0 [0.506 0.307 0.186]</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> 질문 B를 같은 대화에서 세 번 다시 생성해 보세요. 설정에서 무작위성(temperature)을 바꿀 수 있다면 낮게, 높게 각각 돌려 비교하세요.</p><details><summary>결과 확인</summary><p>챗봇 결과는 매번 다르므로 정답은 없습니다. 보통 A보다 B, B보다 C가 조건을 더 잘 따릅니다. 다시 생성하면 문구가 달라지는 것이 정상이고, 무작위성을 낮추면 비슷한 답이 반복됩니다. temperature 코드는 실행 확인 완료: T가 작을수록 1등이 더 커집니다.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>역맥지형예</b> 역할, 맥락, 지시, 형식, 예시. 다섯 글자로 프롬프트 요소를 점검합니다.</p><p><b>온도는 올리면 들뜬다</b> temperature가 높을수록 다양하고 불안정, 낮을수록 일관됩니다.</p><p><b>k는 개수, p는 퍼센트</b> top-k는 상위 몇 개, top-p는 누적 확률로 자릅니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">분포 계산과 설정 선택</p>
+      <p>로짓이 [3, 1, 0] 이고 T=1 일 때 1등 토큰의 확률을 구하세요. 그리고 법률 조항 요약과 동화 아이디어 내기 중 temperature를 높일 곳은 어디인지 고르세요.</p>
+      <details><summary>힌트 1</summary><p>exp(3)=20.086, exp(1)=2.718, exp(0)=1 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>정확성이 중요한 일과 다양성이 중요한 일을 구분하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>합 = 20.086+2.718+1 = 23.804. 1등 확률 = 20.086÷23.804 ≈ 0.844. temperature를 높일 곳은 동화 아이디어입니다. 법률 요약은 사실 정확성이 우선이라 낮게(0에 가깝게) 둡니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>예시를 한 개도 주지 않고 지시만으로 푸는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="few-shot은 예시를 여러 개 제공하는 방식입니다. 예시가 있다는 점이 이 문제와 반대됩니다.">few-shot</button>
+        <button class="opt" type="button" data-ok>zero-shot</button>
+        <button class="opt" type="button" data-why="자기 일관성은 같은 문제를 여러 번 풀어 다수결로 고르는 기법입니다. 예시 개수와는 다른 축입니다.">자기 일관성</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>shot은 예시 개수입니다. 0개 zero, 1개 one, 여러 개 few. 예시를 늘리면 형식 준수가 좋아집니다. 한 줄 정리: shot은 예시 개수.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>temperature를 0.2에서 1.5로 올리면 일반적으로?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="반대입니다. temperature가 높아지면 분포가 평평해져 같은 질문에도 답이 더 달라집니다.">답이 더 일관되고 결정적이 된다</button>
+        <button class="opt" type="button" data-why="temperature는 출력 길이나 토큰 한도와 무관합니다. 길이는 max tokens가 제한합니다.">출력 가능한 최대 길이가 늘어난다</button>
+        <button class="opt" type="button" data-ok>낮은 확률의 토큰도 뽑히기 쉬워져 다양하고 불안정해진다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>소프트맥스 전에 로짓을 T로 나누므로 T가 클수록 분포가 평평합니다. 창의성은 늘지만 사실 오류도 늘 수 있습니다. 한 줄 정리: 온도가 오르면 주사위가 널뛴다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>수학 문장제에서 정확도를 높이려고 같은 문제를 5번 풀게 해 가장 많이 나온 답을 택했습니다. 이 기법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>자기 일관성(self-consistency)</button>
+        <button class="opt" type="button" data-why="ReAct는 추론과 도구 사용을 번갈아 하는 방식입니다. 다수결 투표와는 다른 기법입니다.">ReAct</button>
+        <button class="opt" type="button" data-why="zero-shot은 예시 없이 푸는 설정을 말합니다. 여러 번 풀어 투표하는 절차를 뜻하지 않습니다.">zero-shot 프롬프트</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>여러 추론 경로를 뽑아 다수결로 정합니다. 정확도는 오르지만 호출 횟수만큼 비용도 오릅니다. 한 줄 정리: 여러 번 풀고 다수결, 대신 비용도 여러 배.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>한 기업이 챗봇의 답을 JSON 형식으로 항상 받아 후속 시스템에 넣으려 합니다. 가장 먼저 할 일은? (Azure AI-901 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모델을 처음부터 학습시키는 것은 과한 선택입니다. 형식 문제는 프롬프트와 출력 제약으로 먼저 해결합니다.">모델을 처음부터 새로 사전학습한다</button>
+        <button class="opt" type="button" data-why="temperature를 높이면 출력이 더 불안정해져 형식 준수가 나빠집니다. 일관성이 필요하면 오히려 낮춥니다.">temperature를 최대로 높인다</button>
+        <button class="opt" type="button" data-ok>스키마와 예시를 프롬프트에 명시하고 출력 형식을 검증한다</button>
+        <button class="opt" type="button" data-why="max tokens를 줄이면 JSON이 중간에 잘려 오히려 파싱 오류가 납니다. 길이 제한은 형식 보장과 다릅니다.">max tokens를 아주 작게 설정한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>구조화 출력은 형식 지시와 예시, 그리고 받은 뒤 검증(스키마 확인, 재시도)으로 안정화합니다. API에 스키마 강제 기능이 있으면 함께 켭니다. 그래도 값의 내용이 맞는지는 따로 검증해야 합니다. 시험에서는 프롬프트 수정이 가장 먼저인 저비용 해법으로 자주 나옵니다. 한 줄 정리: 형식 문제는 모델을 바꾸기 전에 프롬프트부터.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Azure AI-901</span><span class="chip">Google Gen AI Leader</span><span class="chip">AWS AI Practitioner</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>프롬프트 기법 이름과 뜻 짝짓기, 생성 파라미터의 효과, 상황별 "비용이 가장 적게 드는 개선책"이 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>프롬프트 템플릿과 버전 관리</b> 프롬프트도 코드처럼 바뀐 이력을 남기고 시험해 봐야 합니다.</li>
+      <li><b>Tree of Thoughts</b> CoT를 나뭇가지처럼 여러 갈래로 넓혀 가며 찾아보는 확장 기법입니다.</li>
+      <li><b>구조화 출력·스키마 제약</b> 형식을 강제로 맞추는 도구와 JSON 검증 방법을 찾아보세요.</li>
+      <li><b>프롬프트 인젝션</b> 프롬프트가 공격받는 방식은 9강에서 다룹니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>프롬프트는 모델이 이미 가진 지식에 기대는 방법입니다. 다음 레슨에서는 모델 구조(BERT, GPT)와 사전학습을 보고, 그 뒤 6강에서 외부 지식을 붙입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

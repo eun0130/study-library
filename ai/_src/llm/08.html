@@ -1,0 +1,155 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>에이전트와 도구 사용</h2>
+  <p class="hook">모델은 글만 씁니다. 그런데 어떻게 항공권을 검색하고 파일을 고칠 수 있을까요? 모델이 한 일은 주문서 작성뿐이라면요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>모델은 글만 낼 뿐, 날씨를 조회하거나 파일을 열거나 예약을 걸지 못합니다. <b>도구를 호출하고 결과를 보며 여러 단계를 스스로 진행</b>하게 만들면, 모델이 "말하는 존재"에서 "일하는 존재"로 바뀝니다. 대신 잘못 행동할 위험도 같이 커집니다. 그래서 어디까지 허락할지 정하는 설계가 중요합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>비서에게 "다음 주 출장 잡아 줘"라고 맡기면, 비서는 일정을 보고(관찰), 항공편을 알아보고(행동), 결과를 보고 다시 계획합니다. 에이전트가 이 비서입니다. 다만 비서는 상식으로 멈추지만, 모델은 멈춰야 할 때를 놓칠 수 있습니다. 그러면 같은 일을 반복하거나 큰 금액을 결제해 버릴 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">함수 호출(function calling, 도구 사용)</span>: 모델이 도구 이름과 인자(도구에 넘길 값)를 정해진 형식으로 내면, 프로그램이 실제로 실행하고 결과를 돌려줍니다. 모델이 직접 실행하는 것이 아닙니다.</li>
+      <li><span class="term">에이전트 루프</span>: 계획, 행동, 관찰을 목표를 이룰 때까지 반복합니다.</li>
+      <li><span class="term">사람 승인 지점(human-in-the-loop)</span>: 되돌릴 수 없는 행동 앞에서 사람이 확인하는 장치입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 심부름을 맡은 로봇에게 감자 가격의 3배를 알아 와 라고 합니다. 로봇은 먼저 검색 도구로 가격 30을 얻고(관찰), 계산 도구에 30×3을 맡겨 90을 받고(관찰), 이제 충분하다고 판단해 답 90을 냅니다.</p><p>로봇이 한 번 움직일 때마다 지금까지의 기록을 다시 읽습니다. 그래서 읽는 양이 점점 불어납니다. 이것이 곧 <b>에이전트 루프(계획, 행동, 관찰)</b>와 단계별 비용 누적입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>2022 · Yao 등</b>ReAct가 생각하기와 도구 쓰기를 번갈아 하게 하는 방식을 제시했습니다. <em>그런데</em> 도구 호출 형식이 제각각이라 프로그램이 결과를 읽어 내는 일(파싱)이 불안정했습니다.</li>
+      <li><b>2023 · Schick 등(메타)</b>Toolformer로, 모델이 어떤 API(다른 프로그램의 기능을 부르는 창구)를 언제 부를지 스스로 학습하는 방법을 제시했습니다. <em>그런데</em> 서비스마다 도구 연결 방식이 달랐습니다.</li>
+      <li><b>2023 · 함수 호출 기능</b>모델이 도구 이름과 인자를 정해진 형식으로 내는 함수 호출 기능이 상용 API에 도입되었습니다. <em>그런데</em> 앱마다 도구 연동을 일일이 새로 짜야 했습니다.</li>
+      <li><b>2024 · 모델 컨텍스트 프로토콜</b>Anthropic이 AI 앱과 데이터·도구를 잇는 개방형 표준 MCP를 발표했습니다. 누구나 쓸 수 있게 공개된 규칙이라는 뜻입니다. <em>그런데</em> 도구가 늘수록 권한과 안전 문제가 커졌습니다.</li>
+      <li><b>다음 고리</b>에이전트가 일을 많이 할수록 틀렸을 때의 피해도 커집니다. 어떻게 평가하고 어떻게 막을지가 다음 레슨 평가와 안전입니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">도구 스키마와 에이전트 루프</div>
+    <p>모델에게는 도구가 &quot;이름, 설명, 인자 형식&quot;으로 알려집니다. 설명이 모호하면 도구를 잘못 고릅니다.</p>
+    <pre class="code"><code>{
+  "name": "get_weather",
+  "description": "도시의 현재 날씨 조회",
+  "parameters": {
+    "city": {"type": "string"}
+  }
+}
+모델 출력 → {"tool":"get_weather",
+              "args":{"city":"서울"}}
+프로그램 실행 → 결과를 모델에 전달</code></pre>
+    <div class="chips"><span class="chip">계획</span><span class="chip">행동(도구 호출)</span><span class="chip">관찰(결과)</span><span class="chip">다시 계획 / 종료</span></div>
+    <ul class="plain">
+      <li><b>메모리</b>: 단기 메모리는 현재 대화 컨텍스트입니다. 장기 메모리는 벡터 DB나 파일에 저장해 두었다가 필요할 때 검색해 불러옵니다.</li>
+      <li><b>MCP</b>(Model Context Protocol, 모델 컨텍스트 프로토콜): 모델 앱과 도구·데이터 소스를 연결하는 공개 표준 규약입니다. 도구마다 따로 연동을 만들 필요 없이 같은 방식으로 붙일 수 있어서, USB 포트 같은 개념입니다.</li>
+    </ul>
+    <div class="note"><b>비용이 누적되는 이유</b> 루프를 돌 때마다 지금까지의 기록을 다시 입력으로 보냅니다. 그래서 단계가 늘수록 입력 토큰이 쌓여서 비용이 늘고 답도 늦어집니다. 줄이는 방법은 세 가지입니다. 바뀌지 않는 앞부분은 프롬프트 캐싱(10강)으로 싸게 읽고, 오래된 도구 결과는 요약하거나 지우고, 도구 목록은 꼭 필요한 것만 싣습니다.</div>
+    <details class="proc"><summary><span class="pid">계산</span><span class="pn">5단계 에이전트의 입력 토큰</span></summary><div class="pbody">시스템 지시 1,000, 단계마다 기록 500 증가. 단계 n의 입력 = 1,000+500×(n−1). 1,000+1,500+2,000+2,500+3,000 = 10,000 토큰. 단계 수가 두 배면 합은 두 배보다 더 늘어납니다.</div></details>
+  </div>
+
+  <div class="blk"><div class="lab">멀티 에이전트, 컨텍스트 엔지니어링, 실패와 통제</div>
+    <div class="tbl"><table>
+      <tr><th>패턴</th><th>내용</th></tr>
+      <tr><td class="id">오케스트레이터-워커</td><td>총괄 에이전트가 일을 쪼개 전문 워커에게 맡기고 결과를 모음</td></tr>
+      <tr><td class="id">역할 분담</td><td>작성자와 검토자를 나눠서 서로 점검함</td></tr>
+    </table></div>
+    <p><b>컨텍스트 엔지니어링</b>은 모델이 보는 창(컨텍스트)에 무엇을 언제 넣을지 설계하는 일입니다. 오래된 도구 결과는 요약하고, 필요한 문서만 검색해 넣고, 지시와 데이터를 나눠 둡니다. 프롬프트 한 줄을 다듬는 것보다 넓은 개념입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>실패 유형</th><th>처방</th></tr>
+      <tr><td class="id">무한 루프</td><td>최대 단계 수와 예산 상한을 두고, 반복되면 알아채기</td></tr>
+      <tr><td class="id">도구 오용(잘못된 도구·인자)</td><td>분명한 설명, 인자 검증, 최소 권한</td></tr>
+      <tr><td class="id">도구 결과를 맹신</td><td>결과를 검증하고, 믿기 어려운 출처는 표시하기</td></tr>
+      <tr><td class="id">컨텍스트 과다</td><td>요약하고, 필요한 것만 남기기</td></tr>
+      <tr><td class="id">위험한 행동</td><td>삭제·결제·발송 전 사람 승인</td></tr>
+      <tr><td class="id">출처 모를 도구·MCP 서버</td><td>검증된 것만 연결. 도구 설명과 결과도 외부 입력으로 보고, 숨은 지시를 따르지 않게 권한을 나눔</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>함수 호출에서 모델은 호출 요청만 만들 뿐 직접 실행하지 않습니다. 실행과 권한은 애플리케이션이 쥐고 있습니다. 또 에이전트는 혼자 알아서 할수록 좋은 것이 아닙니다. 위험도에 맞게 사람 승인 지점을 두어야 합니다. 그리고 비밀 자료를 읽을 수 있고, 외부 글을 읽고, 밖으로 내보낼 수 있는 세 가지가 한 에이전트에 모이면 인젝션 한 번으로 자료가 새어 나갑니다. 셋 중 하나는 끊어 두세요. 방어 실습은 <a href="aisec.html#l2">aisec.html#l2</a> 에 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>도구 연결을 표준으로 묶으려는 시도</b>2024년 11월 Anthropic은 Introducing the Model Context Protocol 글에서 MCP를 소개했습니다. AI 시스템과 데이터 소스를 연결하는 개방형 표준입니다. 아이디어는 연결마다 맞춤 코드를 짜는 대신, 하나의 규약으로 도구를 붙인다는 것입니다. 2025년 12월에는 Anthropic이 MCP를 리눅스 재단 산하 Agentic AI Foundation에 기증했고, 2026-12 기준 공식 사양 페이지의 최신 버전은 2026-07-28 판입니다. 이 판은 연결을 시작할 때 주고받던 초기화 절차와 세션을 없애고, 요청마다 버전과 능력 정보를 싣는 방식으로 크게 바뀌었습니다. 표준도 버전마다 달라진다는 뜻입니다. 사양은 계속 바뀌므로 modelcontextprotocol.io 의 Specification 에서 직접 확인하세요.<small class="src">출처: Anthropic, Introducing the Model Context Protocol, 2024년 11월 / Linux Foundation, Agentic AI Foundation 발표, 2025-12-09 / modelcontextprotocol.io Specification</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">가짜 도구로 에이전트 루프 돌려 보기</p><p class="pm">준비물: 파이썬(표준 라이브러리만) · 약 10분</p><ol class="steps">
+        <li>도구 두 개와 모델이 낼 행동 계획(가상)을 만듭니다.<pre class="code"><code>def search(q):
+    return "price=30" if q == "price" else "unknown"
+def calc(x):
+    return str(eval(x, {}, {}))
+TOOLS = {"search": search, "calc": calc}
+plan = [("search", "price"), ("calc", "30*3"),
+        ("done", "90")]</code></pre></li>
+        <li>루프를 돌며 도구를 실행하고 입력 토큰을 누적합니다. 최대 5단계로 제한합니다.<pre class="code"><code>history, tokens = ["system"], 0
+for step, (tool, arg) in enumerate(plan[:5], 1):
+    tokens += 1000 + 500 * (step - 1)
+    if tool == "done":
+        print("answer:", arg)
+        break
+    obs = TOOLS[tool](arg)
+    history.append((tool, arg, obs))
+    print(step, tool, arg, "-&gt;", obs)
+print("input tokens (가상):", tokens)</code></pre><span class="out">예상 결과: 1 search price -> price=30, 2 calc 30*3 -> 90, answer: 90, input tokens (가상): 4500</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> plan[:5] 를 plan[:2] 로 바꿔 최대 단계 수를 2로 줄이면 어떻게 끝나는지 보세요. 도구 이름을 TOOLS에 없는 값으로 바꾸면 어떤 오류가 나는지도 확인하세요.</p><details><summary>결과 확인</summary><p>단계 상한이 2이면 답을 내기 전에 루프가 끝나 답이 없습니다. 안전장치가 있으면 반드시 사용자에게 실패했다고 알려야 합니다. 없는 도구 이름은 KeyError가 납니다. 실제 서비스에서는 도구 이름과 인자를 검증해야 합니다. 이 코드의 eval 은 학습용이며 실제 서비스에서는 쓰면 안 됩니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>계 행 관</b> 계획, 행동, 관찰. 에이전트 루프는 이 셋의 반복입니다.</p><p><b>모델은 주문서, 프로그램은 요리사</b> 함수 호출에서 모델은 요청만 쓰고 실행은 프로그램이 합니다.</p><p><b>읽기는 자동, 쓰기는 승인</b> 삭제, 결제, 발송처럼 되돌리기 어려운 행동 앞에는 사람 확인을 둡니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">역할극: 팀장 대 보안 담당</p>
+      <p>팀장은 에이전트가 모든 도구를 자동으로 실행하게 해 달라고 하고, 당신은 보안 담당입니다. 시스템 지시가 800 토큰이고 단계마다 기록이 400 토큰씩 늘 때, 4단계까지 보낸 입력 토큰의 합을 근거로 비용을 설명하세요. 그리고 파일 삭제, 날씨 조회, 환불 지급 중 승인이 필요한 것을 골라 통제를 설명하세요.</p>
+      <details><summary>힌트 1</summary><p>단계 n의 입력은 800+400×(n−1) 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>되돌릴 수 있는지, 돈이나 데이터가 걸렸는지를 기준으로 하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>입력 합 = 800+1,200+1,600+2,000 = 5,600 토큰입니다. 단계가 늘수록 합이 빠르게 커지므로 최대 단계 수와 예산 상한이 필요합니다. 승인은 파일 삭제와 환불 지급입니다. 되돌리기 어렵고 피해가 크기 때문입니다. 날씨 조회는 읽기 전용이라 자동으로 두어도 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>함수 호출에서 도구를 실제로 실행하는 주체는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>모델이 낸 요청을 받은 애플리케이션(프로그램)</button>
+        <button class="opt" type="button" data-why="모델은 도구 이름과 인자를 구조화해 요청만 합니다. 직접 실행하는 능력은 없고 그것이 안전 설계의 기본입니다.">LLM 모델 자신</button>
+        <button class="opt" type="button" data-why="사용자가 직접 실행하는 것이 아닙니다. 모델의 요청을 받은 프로그램이 대신 실행하고 결과를 모델에 전달합니다.">최종 사용자</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>모델은 요청서만 쓰고 프로그램이 실행합니다. 그래서 권한 제한과 승인 장치를 프로그램 쪽에 둘 수 있습니다. 한 줄 정리: 모델은 주문서, 프로그램이 요리사.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>에이전트가 같은 검색을 끝없이 반복합니다. 가장 알맞은 대책은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="temperature만 올려서는 반복의 근본 원인이 해결되지 않습니다. 종료 조건이 없는 구조가 문제입니다.">temperature를 최대로 올린다</button>
+        <button class="opt" type="button" data-ok>최대 단계 수와 예산 상한, 반복 감지를 둔다</button>
+        <button class="opt" type="button" data-why="도구를 더 많이 주면 선택지가 늘어 혼란과 오용이 커질 수 있습니다. 반복 문제는 종료 규칙으로 풉니다.">도구를 최대한 많이 추가한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>모든 루프에는 안전하게 끝낼 조건이 필요합니다. 끝없이 도는 루프는 비용이 크게 늘어나므로 상한은 꼭 있어야 합니다. 한 줄 정리: 끝나는 조건이 없는 루프는 계량기가 돌아가는 수도꼭지.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>여러 전문 에이전트에게 일을 나눠 주고 결과를 취합하는 총괄 에이전트를 두는 구조는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="단일 에이전트는 하나가 전부 처리하는 구조입니다. 분담과 취합이 있는 이 상황과 다릅니다.">단일 에이전트 루프</button>
+        <button class="opt" type="button" data-why="few-shot은 프롬프트에 예시를 넣는 기법으로 에이전트 구조가 아닙니다. 역할 분담과는 다른 주제입니다.">few-shot 프롬프트</button>
+        <button class="opt" type="button" data-ok>오케스트레이터-워커 패턴</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>총괄이 오케스트레이터, 맡은 전문가가 워커입니다. 다만 에이전트가 늘수록 토큰 비용과 조율 오류도 커집니다. 한 줄 정리: 총괄은 오케스트레이터, 일꾼은 워커.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>MCP(모델 컨텍스트 프로토콜)의 목적으로 가장 적절한 것은? (Google Gen AI Leader 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모델 가중치를 압축하는 것은 양자화의 목적입니다. MCP는 압축이 아니라 연결 규약입니다.">모델 가중치를 압축해 속도를 높인다</button>
+        <button class="opt" type="button" data-why="학습 데이터 라벨링은 데이터 준비 영역입니다. MCP는 학습이 아니라 모델과 도구의 통신 방식을 표준화합니다.">학습 데이터에 라벨을 붙인다</button>
+        <button class="opt" type="button" data-ok>AI 앱이 외부 도구·데이터와 표준화된 방식으로 연결되게 한다</button>
+        <button class="opt" type="button" data-why="환각을 완전히 없애는 기술은 아직 없습니다. MCP는 접속 규약이지 정확성을 보증하는 장치가 아닙니다.">모델의 환각을 완전히 제거한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>도구마다 제각각 연동하던 것을 공통 규약으로 묶었다고 이해하면 됩니다. 연결 표준이라는 말을 기억하세요. 세부 사양은 바뀔 수 있으니 modelcontextprotocol.io 에서 직접 확인하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Google Gen AI Leader</span><span class="chip">AWS AI Practitioner</span><span class="chip">Azure AI-103</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>에이전트의 정의, 도구 사용 흐름, 사람 승인과 최소 권한 원칙을 묻는 상황 문제가 늘고 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>에이전트 설계 패턴</b> 단일 루프, 계획 후 실행, 멀티 에이전트를 언제 쓰는지는 <a href="agenteng.html#l1">agenteng.html#l1</a>, 평가와 비용 통제는 <a href="agenteng.html#l10">agenteng.html#l10</a> 에서 이어 봅니다.</li>
+      <li><b>ReAct 프롬프트</b> 4강에서 본, 추론과 행동을 번갈아 하는 방식의 구체적인 예를 찾아보세요.</li>
+      <li><b>최소 권한 원칙</b> 에이전트에게 꼭 필요한 권한만 주는 설계입니다.</li>
+      <li><b>관찰 가능성(observability)</b> 단계별 기록(로그)과 추적으로 실패한 원인을 찾는 방법입니다.</li>
+      <li><b>샌드박스</b> 코드 실행 도구를 따로 떼어 놓은 안전한 환경에서 돌리는 이유를 알아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>에이전트는 강력하지만 잘못되면 피해가 큽니다. 다음 레슨에서는 모델과 시스템을 어떻게 평가하고 어떤 위험을 막는지 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

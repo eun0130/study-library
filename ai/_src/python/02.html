@@ -1,0 +1,158 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>함수와 컬렉션</h2>
+  <p class="hook">같은 값을 찾는 일인데, 어떤 컬렉션(여러 값을 담는 그릇)에서는 평균적으로 거의 한 번에 끝나고 어떤 컬렉션에서는 처음부터 끝까지 훑어야 합니다. 차이는 괄호 모양 하나입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>데이터 분석 코드는 "같은 계산을 여러 번" 하고 "여러 값을 한꺼번에 다루는" 일의 연속입니다. 반복되는 계산은 <b>함수</b>로 묶고, 여러 값은 <b>컬렉션</b>에 담습니다. 어떤 컬렉션을 고르느냐에 따라 같은 검색이 눈 깜짝할 새 끝나기도 하고 몇 분이 걸리기도 합니다(레슨 10 실습에서 직접 잽니다).</p><p>또 "복사했는데 원본이 바뀌었다"는 AI 코드에서 가장 흔한 버그 원인입니다. 가변(바꿀 수 있음)/불변(바꿀 수 없음)과 복사를 꼭 이해해야 합니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>함수는 <b>자판기</b>입니다. 돈(인자)을 넣으면 음료(반환값)가 나오고, 안에서 어떻게 만드는지는 몰라도 됩니다. 컬렉션은 <b>수납 도구</b>입니다. list 는 번호 붙은 서랍장, tuple 은 봉인된 서랍장, dict 는 이름표 붙은 사물함, set 은 중복을 허락하지 않는 명단입니다. 한계: 자판기와 달리 함수는 바깥 물건(전역 변수·가변 인자)을 몰래 바꿀 수도 있습니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key"><li><span class="term">함수(function)</span>: <code>def 이름(인자): ... return 값</code>. 인자에는 <b>기본값</b>, 가변 위치 인자 <code>*args</code>(튜플로 모음), 가변 키워드 인자 <code>**kwargs</code>(딕셔너리로 모음)를 쓸 수 있습니다. <code>return</code> 이 없으면 <code>None</code> 을 돌려줍니다.</li><li><span class="term">컬렉션 4종</span>: <code>list</code>(순서·변경 가능), <code>tuple</code>(순서·변경 불가), <code>dict</code>(키→값, 3.7부터 삽입 순서 유지), <code>set</code>(순서 없음·중복 없음). 조회 속도와 가변성이 다릅니다.</li><li><span class="term">가변(mutable)/불변(immutable)</span>: list·dict·set 은 가변, int·float·str·tuple 은 불변입니다. 가변 객체(값 하나하나)를 대입하면 <b>복사가 아니라 같은 객체를 가리킵니다</b>. 따로 복사하려면 얕은 복사(바깥만 복사, <code>.copy()</code>) 또는 깊은 복사(안쪽까지 복사, <code>copy.deepcopy</code>)를 씁니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 반 친구 이름을 적는 방법이 네 가지 있다고 해 봅시다. 번호 순 출석부는 <b>list</b>, 바뀌지 않는 학번표는 <b>tuple</b>, "이름을 대면 전화번호가 나오는" 연락처는 <b>dict</b>, 오늘 온 사람을 중복 없이 적은 명단은 <b>set</b> 입니다.</p><p>민수가 두 번 손을 들어도 명단(set)에는 한 번만 올라갑니다. 또 내 시간표를 친구에게 "원본 문서 링크"로 주면 내가 고칠 때 친구 것도 바뀌지만, "사진"으로 주면 안 바뀝니다. 링크가 대입(같은 객체 가리키기), 사진이 복사입니다. 이것이 곧 <b>컬렉션 4종과 가변·복사</b>입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain"><li><b>1991년 · 처음부터 있던 list 와 dict</b>Python 은 처음부터 리스트와 딕셔너리를 기본 자료형으로 제공해 "여러 값을 묶는 일"을 쉽게 만들었습니다. <em>그런데</em> 오랫동안 딕셔너리의 순서는 보장되지 않아 같은 코드가 다른 순서로 나올 수 있었습니다.</li><li><b>2016~2018년 · 순서를 지키는 dict</b>CPython(가장 널리 쓰는 파이썬 실행 프로그램) 3.6 의 새 구현이 삽입 순서를 유지했습니다. 3.7(2018년)부터는 언어 명세(공식 규칙)로 보장되었습니다. <em>그런데</em> 컬렉션은 편해졌지만 큰 숫자 배열을 리스트로 계산하면 여전히 느립니다.</li><li><b>다음 · 수치 계산의 전용 배열</b>리스트는 서로 다른 형의 값을 담는 만능 그릇이라 숫자 계산에는 무겁습니다. <em>그런데</em> 그래서 같은 형만 촘촘히 담는 배열이 필요했고, 레슨 4 의 NumPy 가 그 답입니다. 그 전에 클래스·예외·파일로 코드를 구조화합니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">함수와 인자</div>
+    <pre class="code"><code>def greet(name, greeting="안녕"):
+    return f"{greeting}, {name}"
+print(greet("민수"), greet("민수", greeting="Hi"))
+# 안녕, 민수 Hi, 민수
+
+def total(*args, **kwargs):
+    return sum(args), kwargs
+print(total(1, 2, 3, scale=10))
+# (6, {'scale': 10})</code></pre><p><b>인자 순서 규칙</b>: 일반 인자, 기본값 인자, <code>*args</code>, 키워드 전용 인자, <code>**kwargs</code> 순입니다. 호출할 때 <code>f(1, 2, 3, c=4)</code> 처럼 위치로 넘기거나 이름으로 넘길 수 있습니다.</p><pre class="code"><code>def add(x, bag=[]):         # 위험한 기본값
+    bag.append(x)
+    return bag
+print(add(1), add(2))
+# [1, 2] [1, 2]   (같은 리스트를 계속 씀)
+
+def add2(x, bag=None):      # 안전한 방식
+    if bag is None:
+        bag = []
+    bag.append(x)
+    return bag
+print(add2(1), add2(2))
+# [1] [2]</code></pre><div class="trap"><b>자주 틀리는 함정</b>기본값 <code>[]</code> 는 <b>함수를 정의할 때 한 번만</b> 만들어집니다. 호출할 때마다 새로 만들어지는 게 아니므로 호출 사이에 내용이 쌓입니다. 가변 기본값은 <code>None</code> 으로 받고 안에서 새로 만드세요.</div>
+  </div>
+  <div class="blk"><div class="lab">list·tuple·dict·set 비교와 슬라이싱</div>
+    <div class="tbl"><table><tr><th>컬렉션</th><th>특징</th><th>주요 연산 시간</th></tr><tr><td><code>list</code></td><td>순서 O, 중복 O, 변경 O</td><td>index O(1), append 평균 O(1), <code>in</code> O(n), insert·pop(0) O(n)</td></tr><tr><td><code>tuple</code></td><td>순서 O, 변경 X</td><td>index O(1), <code>in</code> O(n). 딕셔너리 키 가능</td></tr><tr><td><code>dict</code></td><td>키→값, 키 중복 X</td><td>조회·삽입·삭제·<code>in</code> 평균 O(1) (해시 테이블)</td></tr><tr><td><code>set</code></td><td>순서 X, 중복 X</td><td><code>in</code>·add·remove 평균 O(1), 합집합 등 집합 연산</td></tr></table></div><pre class="code"><code>a = [10, 20, 30, 40, 50]
+print(a[1:4], a[:2], a[-2:])
+# [20, 30, 40] [10, 20] [40, 50]
+print(a[::2], a[::-1])
+# [10, 30, 50] [50, 40, 30, 20, 10]
+print([1, 2, 3, 4, 5][::-2])
+# [5, 3, 1]
+t = (1, 2)
+t[0] = 5    # TypeError: 'tuple' object does not support ...</code></pre><ul class="plain"><li><b>슬라이싱</b> <code>a[시작:끝:간격]</code>: 끝은 포함하지 않고, 음수 인덱스는 뒤에서부터 셉니다. 범위를 벗어난 슬라이스는 오류 없이 잘립니다.</li><li><b>키 조건</b>: dict 의 키와 set 의 원소는 해시 가능(hashable, 값이 바뀌지 않아 빠르게 찾을 수 있는 상태)해야 합니다. 불변형(int, str, tuple)은 가능, list 는 불가능합니다.</li><li><b>선택 기준</b>: 순서가 중요하면 list, 이름으로 찾으면 dict, 포함 여부만 빨리 보려면 set, 바뀌면 안 되는 묶음은 tuple.</li></ul><div class="trap"><b>자주 틀리는 함정</b>"리스트에서 <code>x in a</code> 가 빠르다"는 틀렸습니다. 리스트는 앞에서부터 하나씩 비교해 <b>O(n)</b>(데이터 수에 비례해 오래 걸림)입니다. 같은 검사를 자주 한다면 <code>set(a)</code> 로 바꾸세요. 단 set 은 해시를 만들어야 하므로 한 번만 검사한다면 변환 비용이 더 클 수 있습니다.</div>
+  </div>
+  <div class="blk"><div class="lab">가변·불변과 복사</div>
+    <pre class="code"><code>import copy
+a = [[1, 2], [3]]
+b = a                   # 같은 객체
+c = a.copy()            # 얕은 복사: 바깥 리스트만 새로
+d = copy.deepcopy(a)    # 깊은 복사: 안쪽까지 전부 새로
+a[0].append(99)
+print(b, c, d)
+# [[1, 2, 99], [3]] [[1, 2, 99], [3]] [[1, 2], [3]]
+print(b is a, c is a, c[0] is a[0], d[0] is a[0])
+# True False True False</code></pre><div class="tbl"><table><tr><th>방법</th><th>바깥</th><th>안쪽</th></tr><tr><td><code>b = a</code></td><td>같은 객체</td><td>같은 객체</td></tr><tr><td>얕은 복사 <code>a.copy()</code>, <code>a[:]</code>, <code>list(a)</code></td><td>새 객체</td><td>같은 객체 공유</td></tr><tr><td>깊은 복사 <code>copy.deepcopy(a)</code></td><td>새 객체</td><td>새 객체</td></tr></table></div><div class="trap"><b>자주 틀리는 함정</b>얕은 복사라도 <b>안쪽이 숫자·문자열 같은 불변값</b>이면 문제가 안 생깁니다. 리스트 안에 리스트(2차원 리스트, 딕셔너리 안 리스트)가 있을 때만 안쪽이 공유됩니다. 또 <code>x = [[0]*3]*3</code> 은 같은 행 3개를 만듭니다.</div>
+  </div>
+  <div class="blk"><div class="lab">컴프리헨션과 함수형 도구</div>
+    <pre class="code"><code>print([x * x for x in range(5) if x % 2 == 0])
+# [0, 4, 16]
+print({w: len(w) for w in ["a", "bb"]})
+# {'a': 1, 'bb': 2}
+print({x % 3 for x in range(10)})
+# {0, 1, 2}
+nums = [3, 1, 2]
+print(list(map(lambda x: x * 2, nums)))      # [6, 2, 4]
+print(list(filter(lambda x: x &gt; 1, nums)))   # [3, 2]
+print(sorted(nums, key=lambda x: -x))        # [3, 2, 1]
+for i, (n, c) in enumerate(zip(nums, "abc")):
+    print(i, n, c)
+# 0 3 a
+# 1 1 b
+# 2 2 c</code></pre><ul class="plain"><li><b>컴프리헨션</b>(반복문을 한 줄 식으로 줄인 문법): <code>[식 for 변수 in 반복대상 if 조건]</code>. 중괄호로 바꾸면 dict·set 입니다. 한 줄에 for 가 둘 이상이면 읽기 어려우니 일반 반복문으로 푸세요.</li><li><b>lambda</b>: 이름 없는 한 줄 함수 <code>lambda 인자: 식</code>. <code>sorted</code>·<code>max</code> 의 <code>key=</code> 에 자주 씁니다.</li><li><b>map/filter</b>: 지연 평가(필요할 때 계산함) 객체를 돌려주므로 <code>list()</code> 로 감싸야 값이 보입니다. 실무에서는 컴프리헨션이 더 읽기 좋다고 봅니다.</li><li><b>zip</b>: 짧은 쪽에서 멈춥니다. <code>list(zip([1,2,3], "ab"))</code> 는 <code>[(1, 'a'), (2, 'b')]</code>. <b>enumerate</b> 는 (번호, 값) 쌍을 만듭니다.</li></ul>
+  </div>
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>dict 순서 보장의 변화</b>Python 3.7(2018년)부터 딕셔너리가 삽입 순서를 유지하는 것이 언어 명세로 보장됩니다. 그 전 3.6 에서는 CPython 구현이 우연히 만든 효과였고, 그 이전 버전에서는 순서에 기댈 수 없었습니다. 교훈: 오래된 코드나 예제는 순서를 가정하지 않고 쓰인 경우가 많으니 버전을 확인하세요.<small class="src">출처: Python 공식 문서, What's New In Python 3.7</small></div>
+  </div>
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice"><p class="pt">성적표 다루기: zip, 컴프리헨션, 정렬</p><p class="pm">준비물: 파이썬 · 약 10분</p><ol class="steps"><li>이름과 점수 리스트를 만들고 <code>zip</code> 으로 딕셔너리를 만듭니다.<pre class="code"><code>names = ["민수", "하나", "철수", "지아"]
+scores = [85, 92, 78, 92]
+pairs = dict(zip(names, scores))
+print(pairs)</code></pre><span class="out">예상 결과: {'민수': 85, '하나': 92, '철수': 78, '지아': 92}</span></li><li>80점 이상인 사람을 컴프리헨션으로 뽑습니다.<pre class="code"><code>passed = [n for n, s in pairs.items() if s &gt;= 80]
+print(passed)</code></pre><span class="out">예상 결과: ['민수', '하나', '지아']</span></li><li>점수 높은 순으로 정렬하고 번호를 붙입니다. 동점이면 먼저 나온 사람이 앞에 옵니다.<pre class="code"><code>ranked = sorted(pairs.items(), key=lambda kv: -kv[1])
+for i, (n, s) in enumerate(ranked, 1):
+    print(i, n, s)</code></pre><span class="out">예상 결과: 1 하나 92<br>2 지아 92<br>3 민수 85<br>4 철수 78</span></li><li>점수의 종류가 몇 가지인지 <code>set</code> 으로 셉니다.<pre class="code"><code>print(len(scores), len(set(scores)))</code></pre><span class="out">예상 결과: 4 3</span></li></ol><p class="try"><b>바꿔 보기</b> 마지막 점수 92 를 100 으로 바꾸면 <code>len(set(scores))</code> 는 얼마가 되나요? <code>sorted</code> 의 <code>key</code> 를 <code>lambda kv: kv[0]</code> 로 바꾸면 무엇순으로 정렬될까요?</p><details><summary>결과 확인</summary><p>점수 4개 중 92 가 두 번 나오므로 종류는 3가지입니다. 마지막을 100 으로 바꾸면 85, 92, 78, 100 으로 모두 달라 4가지가 됩니다. 키를 <code>kv[0]</code>(이름)로 바꾸면 이름 가나다순으로 정렬됩니다.</p></details></div>
+  </div>
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>괄호로 구분</b> <code>[ ]</code> 리스트, <code>( )</code> 튜플, <code>{ }</code> 딕셔너리와 집합. 키:값 쌍이 있으면 딕셔너리, 값만 있으면 집합입니다.</p><p><b>불변 넷</b> int, float, str, tuple 은 바뀌지 않습니다. 나머지(list, dict, set)는 바뀌므로 복사할 때 조심합니다.</p><p><b>얕은 복사는 겉만</b> 바깥 상자만 새로 만들고 안쪽 물건은 같이 씁니다. 안쪽까지 새로 만들려면 deepcopy.</p></div>
+  </div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">단어 빈도 세기</p>
+      <p><code>"a b a c b a"</code> 문자열에서 단어별 등장 횟수를 딕셔너리로 만드는 함수 <code>count_words(text)</code> 를 작성하세요. 결과는 <code>{'a': 3, 'b': 2, 'c': 1}</code> 이어야 합니다.</p>
+      <details><summary>힌트 1</summary><p><code>text.split()</code> 으로 단어 리스트를 만든 뒤, 단어마다 딕셔너리에 1씩 더합니다.</p></details>
+      <details><summary>힌트 2</summary><p>키가 아직 없을 때 오류가 나지 않게 <code>d.get(키, 0)</code> 을 쓰세요. 기본값 0 을 돌려줍니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><pre class="code"><code>def count_words(text):
+    d = {}
+    for w in text.split():
+        d[w] = d.get(w, 0) + 1
+    return d
+print(count_words("a b a c b a"))
+# {'a': 3, 'b': 2, 'c': 1}</code></pre><p>풀이: 처음 보는 단어는 <code>get</code> 이 0 을 줘서 1 이 되고, 다시 나오면 1씩 늘어납니다. a 는 3번, b 는 2번, c 는 1번입니다. (표준 라이브러리 <code>collections.Counter</code> 로도 한 줄에 됩니다.)</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>값을 만든 뒤 바꿀 수 <b>없는</b> 자료형은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="list 는 append, 대입으로 내용을 바꿀 수 있는 가변 자료형입니다. 순서가 있다는 점은 tuple 과 같지만 변경 여부가 다릅니다."><code>list</code></button>
+        <button class="opt" type="button" data-why="dict 는 키에 값을 새로 넣거나 지울 수 있는 가변 자료형입니다. 키 자체는 불변이어야 하지만 딕셔너리는 바뀝니다."><code>dict</code></button>
+        <button class="opt" type="button" data-ok><code>tuple</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>tuple 은 요소 대입을 시도하면 TypeError 가 납니다. 불변형은 int, float, str, tuple 로 외우고, 나머지 컬렉션은 가변이라고 보면 됩니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small><code>print([1, 2, 3, 4, 5][::-2])</code> 의 출력은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok><code>[5, 3, 1]</code></button>
+        <button class="opt" type="button" data-why="이 결과는 간격이 -1 인 [::-1] 의 출력입니다. 여기서는 간격이 -2 이므로 하나씩 건너뜁니다."><code>[5, 4, 3, 2, 1]</code></button>
+        <button class="opt" type="button" data-why="이 결과는 간격이 +2 인 [::2] 의 출력입니다. 간격이 음수이면 뒤에서 앞으로 거꾸로 읽습니다."><code>[1, 3, 5]</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>간격이 음수면 마지막 원소부터 거꾸로 가며 2칸씩 건너뜁니다. 5, (4 건너뜀), 3, (2 건너뜀), 1 이라 [5, 3, 1] 입니다. 거꾸로 걷는 계단: 뒤에서 앞으로 2칸씩.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small><code>def f(x, acc=[]): acc.append(x); return acc</code> 일 때 <code>print(f(1)); print(f(2))</code> 의 출력은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="호출마다 새 리스트가 생긴다고 착각한 결과입니다. 기본값 리스트는 함수 정의 시 한 번만 만들어져 계속 재사용됩니다."><code>[1]</code> 그리고 <code>[2]</code></button>
+        <button class="opt" type="button" data-why="두 값이 같은 리스트를 가리키는 것은 맞지만, 출력은 각 호출 직후에 일어납니다. 첫 줄 시점에는 아직 2가 없습니다."><code>[1, 2]</code> 그리고 <code>[1, 2]</code></button>
+        <button class="opt" type="button" data-ok><code>[1]</code> 그리고 <code>[1, 2]</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>첫 호출 직후 acc 는 [1], 두 번째 호출에서 같은 리스트에 2 가 더해져 [1, 2] 입니다. 앞의 레슨 함정 그대로입니다. 기본값은 None 으로 받으세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>파이썬 컬렉션에 대한 설명으로 <b>옳지 않은 것</b>은? (정보처리기사 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 리스트는 같은 값을 여러 번 담을 수 있고 인덱스로 접근합니다. 옳지 않은 보기를 찾아야 합니다.">list 는 순서가 있고 중복된 값을 허용한다</button>
+        <button class="opt" type="button" data-why="이 보기도 옳은 설명입니다. 집합은 같은 값을 하나로 합치고 순서를 보장하지 않습니다. 정답 후보가 아닙니다.">set 은 중복된 값을 허용하지 않는다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 튜플은 불변이라 요소 대입이 TypeError 를 일으킵니다. 문제가 요구하는 옳지 않은 보기가 아닙니다.">tuple 은 생성 후 요소를 변경할 수 없다</button>
+        <button class="opt" type="button" data-ok>dict 의 키로는 list 를 사용할 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>dict 의 키는 해시 가능한(불변) 값이어야 하므로 list 는 키가 될 수 없고 TypeError 가 납니다. 같은 이유로 tuple 은 키가 될 수 있습니다(안에 가변 객체가 없을 때). 키는 도장처럼 바뀌지 않아야 합니다.</p></div>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span></div>
+    <p>정보처리기사는 코드를 주고 출력 결과를 묻는 문제와 자료구조 비교로, AICE·빅데이터분석기사 실기는 함수와 컴프리헨션으로 데이터를 가공하는 문제로 나옵니다.</p>
+  </div>
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more"><li><b>데코레이터와 클로저</b> 함수를 다른 함수의 인자나 반환값으로 쓰는 문법입니다. 레슨 10 의 프로파일링(어디서 시간이 걸리는지 재는 일) 데코레이터를 이해하는 바탕입니다.</li><li><b>collections</b> <code>Counter</code>, <code>defaultdict</code>, <code>deque</code> 를 쓰면 단어 빈도 세기, 묶어 나누기, 큐(먼저 넣은 것을 먼저 꺼내는 줄) 만들기가 짧아집니다.</li><li><b>시간복잡도</b> 데이터가 늘 때 걸리는 시간이 얼마나 늘어나는지를 나타냅니다. 위 표의 O(1), O(n) 의 정확한 뜻은 알고리즘 책 레슨 1 에서 다룹니다.</li><li><b>제너레이터</b> 필요할 때 하나씩 값을 만들어 메모리를 아끼는 지연 반복입니다. 레슨 10 에서 이어집니다.</li></ul>
+  </div>
+  <div class="blk"><div class="link"><b>연결 고리</b><span>함수와 컬렉션까지 익혔습니다. 다음 레슨에서는 데이터와 함수를 묶는 <b>클래스</b>, 코드를 나누는 <b>모듈</b>, 오류와 파일을 다룹니다. 복잡도는 <a href="algo.html#l1">algo.html 레슨 1</a> 에서 깊이 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

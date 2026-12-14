@@ -1,0 +1,91 @@
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>클라우드 입문 3종: AWS AI Practitioner, Azure AI-901, Google Gen AI Leader</h2>
+  <p class="hook">2026년 6월 30일 이후 AI-900 으로는 Azure AI 입문 자격을 딸 수 없습니다. 그런데 자격 이름은 그대로입니다. 무슨 일일까요?</p>
+<div class="blk"><div class="lab">왜 필요할까?</div>
+<div class="why-box"><p>국외 클라우드(인터넷으로 빌려 쓰는 컴퓨터 서비스) 회사의 입문 시험은 영문 이력서에 바로 쓸 수 있습니다. AWS AI Practitioner 와 Google Gen AI Leader 는 코딩 경험 없이 볼 수 있습니다. Azure AI-901 은 다릅니다. 2026년 개편 뒤 응시 대상 안내가 파이썬 문법 지식과 SDK·REST API(프로그램에서 서비스를 부르는 방법)에 익숙할 것을 요구합니다. 생성형 AI와 책임 있는 AI를 공통으로 묻기 때문에, 한 번 준비하면 세 시험이 크게 겹칩니다.</p></div>
+</div><div class="blk"><div class="lab">비유</div>
+<div class="analogy"><p>여행사 상담 자격증과 비슷합니다. 비행기를 직접 정비하지는 않지만, 고객의 요구에 맞는 항공사와 노선을 고를 줄 압니다. 한계: 서비스 이름과 가격이 자주 바뀌어 암기한 목록이 금방 낡습니다.</p></div>
+</div><div class="blk"><div class="lab">핵심 개념 3가지</div>
+<ol class="key"><li><span class="term">개념 + 서비스 선택</span> 이론만이 아니라 요구에 맞는 서비스 고르기가 중심입니다.</li><li><span class="term">생성형 AI 중심</span> 파운데이션 모델(여러 일에 쓰는 큰 AI 모델), 프롬프트(AI에 하는 지시문), RAG(문서를 찾아 근거로 붙여 답하게 하는 방법), 파인튜닝(모델을 추가로 학습시키기)이 세 시험에 모두 나옵니다.</li><li><span class="term">책임 있는 AI 공통</span> 공정성, 투명성, 프라이버시, 안전이 시나리오로 출제됩니다.</li></ol>
+</div><div class="blk"><div class="lab">쉬운 예시</div>
+<div class="ex"><p><b>가상 시험 문제</b> 회사가 사내 규정집 PDF 로 직원 질문에 답하는 챗봇을 만들려 합니다. 규정은 자주 바뀌고, 모델을 다시 학습시키고 싶지는 않습니다.</p><p>1단계 제약 밑줄: 「자주 바뀜」, 「재학습 싫음」. 2단계 소거: 처음부터 사전학습한다(비용 폭발) 지움, 온도(답을 무작위하게 하는 정도)를 높인다(환각, 즉 AI가 그럴듯한 거짓을 말하는 일이 늘어남) 지움. 3단계 남은 둘: 파인튜닝은 바뀔 때마다 재학습이 필요하니 제약 위반, 남는 것은 RAG.</p><p>이것이 곧 입문 시험에서 가장 자주 쓰는 소거법(틀린 보기를 하나씩 지우는 방법)입니다.</p></div>
+</div><div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+<ol class="chain"><li><b>2020-06 · AI-900 베타 공개</b>Azure AI Fundamentals 자격의 시험으로 AI 개념과 Azure 서비스 이름을 묻는 입문 시험이었습니다. <em>그런데</em> 생성형 AI가 업무에 들어오면서 범위가 낡았습니다.</li><li><b>2024-10 · AWS AI Practitioner (AIF-C01)</b>AWS가 생성형 AI와 책임 있는 AI 도메인(시험 영역)을 넣은 입문 시험을 냈습니다 (2024-08-13 베타 등록 시작, 2024-10 정식 시험 등록 시작. AWS 교육·자격 블로그 기준). <em>그런데</em> 기술 직군이 아닌 의사결정자에게는 여전히 어려웠습니다.</li><li><b>2025-05 · Google Generative AI Leader</b>구글이 직무와 코딩 경험에 상관없이 볼 수 있는 비즈니스 관점의 시험을 열었습니다 (2025-05-14 발표. Google Cloud 블로그 기준). <em>그런데</em> 입문 시험도 서비스 이름과 범위가 빨리 변합니다.</li><li><b>2026-06-30 · AI-900 종료, AI-901 로 교체</b>Microsoft 는 AI-900 을 종료하고 같은 자격을 AI-901 로 이어받게 했습니다. 2026-04-15 기준 AI-901 은 Foundry 구현 영역이 55~60%입니다. 다음 레슨은 상위 전문가 자격 ADP 입니다.</li></ol>
+</div><div class="blk"><div class="lab">세 시험의 구조 표</div>
+<div class="tbl"><table><tr><th>시험</th><th>구조</th></tr><tr><td class="id">AWS Certified AI Practitioner (AIF-C01)</td><td>AWS. 65문항(채점 50 + 비채점 15), 90분, 100 USD, 유효 3년, 선수 조건 없음. 객관식·복수 선택·순서 배열 등. 합격 점수 700점(100~1000 환산). 한국어 시험 제공 (2026-11 기준)</td></tr><tr><td class="id">Azure AI Fundamentals (AI-901)</td><td>Microsoft. 영역 2개: AI 개념 40~45%, Foundry 구현 55~60% (2026-04-15 기준). 합격 700점 이상. 한국어 포함 13개 언어, 종료일 없음. 응시 대상 안내는 파이썬 문법 지식을 요구하고 SDK·REST API·CLI 에 익숙해야 한다고 적음(2026-12-13 확인). 문항 수·시간은 시험 안내 페이지에 적혀 있지 않고, 응시료는 국가별 가격이라 Microsoft Learn 시험 페이지의 일정 화면에서 직접 확인하세요. 선행 AI-900 은 2026-06-30 종료</td></tr><tr><td class="id">Google Generative AI Leader</td><td>Google Cloud. 객관식 50~60문항, 90분, 99 USD, 유효 3년, 영어·일본어·스페인어, 선수 조건 없음. 한국어는 미제공으로 안내됨. 온라인 또는 시험장 감독</td></tr></table></div><div class="note"><b>확인 기준일</b> 2026-11, 세 시험의 공식 페이지를 2026-12-13 에 다시 대조했고 위 값은 그대로입니다. 공식 사이트: <a href="https://aws.amazon.com/certification/">aws.amazon.com/certification</a>, <a href="https://learn.microsoft.com/credentials/">learn.microsoft.com/credentials</a>, <a href="https://cloud.google.com/learn/certification">cloud.google.com/learn/certification</a>. 응시료·일정은 변동 가능, 최종 값은 접수 전 공식 안내로 확인하세요.</div><div class="note"><b>네 번째 입문 시험: AWS Certified AI Business Strategist (AIB-C01)</b> AWS 가 2026-09 에 베타로 낸 사업 담당자용 시험입니다. 코딩과 AWS 구현 경험이 필요 없다고 안내합니다. 베타는 85문항 170분 50 USD, 정식 가격은 100 USD, 언어는 영어·일본어입니다(aws.amazon.com, 2026-12-13). 베타 시험은 결과가 늦게 나오고 정식 출시 때 문항 수와 시간이 바뀔 수 있습니다. 기획·관리 직무라면 Gen AI Leader 와 함께 후보로 두되 한국어 제공과 정식 출시 여부를 먼저 확인하세요.</div><div class="trap"><b>자주 틀리는 함정</b><b>AI-900 문제집</b> 2026-06-30 에 종료된 시험입니다. 구입 전에 AI-901 범위인지 확인하세요.</div>
+</div><div class="blk"><div class="lab">공통 출제 영역과 책 대응</div>
+<div class="tbl"><table><tr><th>공통 출제 영역</th><th>이 묶음에서 공부할 곳</th></tr><tr><td class="id">ML 기초: 지도·비지도, 과적합, 평가</td><td><a href="ml.html#l1">ml l1</a>, <a href="ml.html#l2">ml l2</a>, <a href="ml.html#l4">ml l4</a></td></tr><tr><td class="id">생성형 AI: 토큰, 프롬프트, RAG, 파인튜닝</td><td><a href="llm.html#l2">llm l2</a>, <a href="llm.html#l4">llm l4</a>, <a href="llm.html#l6">llm l6</a>, <a href="llm.html#l7">llm l7</a></td></tr><tr><td class="id">책임 있는 AI: 공정성, 설명, 프라이버시</td><td><a href="mlops.html#l8">mlops l8</a>, <a href="llm.html#l9">llm l9</a></td></tr><tr><td class="id">서비스 선택: 어떤 클라우드 서비스를 쓸까</td><td><a href="mlops.html#l4">mlops l4</a></td></tr><tr><td class="id">보안·규정·거버넌스</td><td><a href="mlops.html#l9">mlops l9</a>, <a href="mlops.html#l10">mlops l10</a></td></tr><tr><td class="id">비전·음성 서비스 (AI-901)</td><td><a href="apps.html#l1">apps l1</a>, <a href="apps.html#l7">apps l7</a></td></tr></table></div>
+</div><div class="blk"><div class="lab">빈출 개념 목록</div>
+<ul class="plain"><li><b>ML 기초</b> 지도 vs 비지도 vs 강화, 분류 vs 회귀, 과적합, 혼동행렬, 학습·검증·테스트 분리.</li><li><b>생성형 AI</b> 파운데이션 모델, 토큰(글을 나눈 조각), 컨텍스트 창(AI가 한 번에 볼 수 있는 글의 양), 온도, 환각, 프롬프트 엔지니어링, RAG, 파인튜닝.</li><li><b>책임 있는 AI</b> 공정성, 설명 가능성, 프라이버시, 편향 완화, 사람 개입(휴먼 인 더 루프), 가드레일(AI가 선을 넘지 못하게 막는 장치).</li><li><b>서비스 선택</b> 목적 → 서비스 이름. AWS(Bedrock, SageMaker, Rekognition, Textract, Transcribe), Azure(Foundry, AI Language, Speech, Content Understanding), Google(Vertex AI, Gemini).</li></ul>
+</div><div class="blk"><div class="lab">손으로 따라가기: 도메인 비중을 문항 수로</div>
+<p>AIF-C01 의 채점 문항이 50개일 때 도메인별 대략 문항 수입니다.</p><div class="tbl"><table><tr><th>도메인</th><th>비중 → 문항 수</th></tr><tr><td class="id">AI·ML 기초</td><td>20% → 10</td></tr><tr><td class="id">생성형 AI 기초</td><td>24% → 12</td></tr><tr><td class="id">파운데이션 모델 활용</td><td>28% → 14</td></tr><tr><td class="id">책임 있는 AI</td><td>14% → 7</td></tr><tr><td class="id">보안·거버넌스</td><td>14% → 7</td></tr></table></div><p>합계는 10 + 12 + 14 + 7 + 7 = 50 입니다. 실제 문항은 정확히 이 수가 아닐 수 있고, 비채점 15문항은 섞여 있어 구분되지 않습니다.</p>
+</div><div class="blk"><div class="lab">소거법: 서비스 선택 시나리오</div>
+<ul class="plain"><li><b>최신 사내 문서를 근거로 답</b> RAG(지식 베이스). 재학습 없이 근거를 붙입니다.</li><li><b>말투·형식을 일관되게 바꿈</b> 프롬프트 템플릿 또는 파인튜닝.</li><li><b>이미지 속 텍스트 추출</b> 문서 OCR(이미지 속 글자 읽기) 서비스(Textract, Content Understanding 등).</li><li><b>개발자 없이 빠르게</b> 완성된 AI 서비스 API가 맞고, 모델을 직접 학습하는 선택지는 소거합니다.</li></ul>
+</div><div class="blk"><div class="lab">자주 틀리는 함정</div>
+<div class="trap"><b>자주 틀리는 함정</b><b>RAG vs 파인튜닝</b> 최신 정보와 근거는 RAG, 스타일·형식 습득은 파인튜닝입니다. 지식 주입을 파인튜닝으로 해결하려는 보기는 함정입니다.</div><div class="trap"><b>자주 틀리는 함정</b><b>비용 직관</b> 모델을 처음부터 사전학습하는 선택지는 거의 항상 오답입니다. 이미 있는 파운데이션 모델을 쓰는 것이 기본입니다.</div><div class="trap"><b>자주 틀리는 함정</b><b>온도(temperature)</b> 높이면 다양·창의, 낮추면 일관·결정적입니다. 사실 답변에 온도를 올리는 보기는 오답입니다.</div>
+</div><div class="blk"><div class="lab">준비 기간과 학습 순서</div>
+<ul class="plain"><li>세 시험 모두 2~4주 입문 준비로 소개되는 일이 많지만 공식 기준이 아니라 개인차가 큽니다. 클라우드 경험이 없으면 AWS Cloud Practitioner Essentials 등 기초 과정을 앞에 두세요.</li><li>순서: ML 기초 개념 → 생성형 AI → 책임 있는 AI → 서비스 이름 대응표 → 공식 샘플 문제.</li><li>각 회사의 공식 무료 학습 경로와 공식 샘플 문제를 먼저 푸세요.</li></ul>
+</div><div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>AWS AI Practitioner 의 도메인 비중</b>AWS 공식 시험 안내서는 다섯 도메인의 비중을 AI·ML 기초 20%, 생성형 AI 기초 24%, 파운데이션 모델 활용 28%, 책임 있는 AI 14%, 보안·규정·거버넌스 14%로 제시합니다. 생성형 AI 관련(24% + 28%)이 절반을 넘는다는 점이 입문 시험의 성격을 보여 줍니다.<small class="src">출처: AWS Certification, AIF-C01 Exam Guide (docs.aws.amazon.com, 2026-11 확인)</small></div>
+</div><div class="blk"><div class="lab">따라 하는 실습</div>
+<div class="practice"><p class="pt">공식 시험 안내서에서 도메인 비중 찾아 문항 수 표 채우기</p><p class="pm">준비물: 휴대폰 브라우저 · 약 15분</p><ol class="steps"><li>AWS 자격증 페이지에서 AI Practitioner 시험 안내서(Exam Guide)를 엽니다.<span class="out">관찰할 점: 도메인 5개와 비중(%)이 목차에 있습니다</span></li><li>아래 표에 도메인 이름과 비중을 적습니다.<pre class="code"><code>도메인 | 비중(%) | 50 × 비중 = 문항 수</code></pre></li><li>채점 문항이 50개라고 두고 문항 수를 계산합니다.<span class="out">예상 결과: 합이 정확히 50 이 되어야 합니다</span></li><li>Microsoft AI-901 스터디 가이드에서도 영역 비중을 찾아 같은 방식으로 적습니다.<span class="out">관찰할 점: 비중이 범위(예: 40~45%)로 적혀 있습니다</span></li></ol><p class="try"><b>바꿔 보기</b> Google Generative AI Leader 안내서에서 영역별 비중이 적혀 있는지 찾아보세요. 없다면 어떻게 공부 시간을 나눌까요?</p><details><summary>결과 확인</summary><p>AIF-C01 의 비중은 20, 24, 28, 14, 14 이고 문항 수는 10, 12, 14, 7, 7 로 합이 50 입니다. AI-901 은 40~45% 와 55~60% 의 범위입니다. 비중이 없으면 안내서에 적힌 주제 수로 나누어 시간을 배분하는 것이 한 방법입니다. 값은 시점에 따라 바뀔 수 있으니 눈으로 확인하세요.</p></details></div>
+</div><div class="blk"><div class="lab">외우는 법</div>
+<div class="memo"><p><b>기생응책보</b> AWS AIF 도메인 순서입니다. 기초, 생성형, 응용, 책임, 보안. 비중은 20, 24, 28, 14, 14.</p><p><b>공신보포투책</b> Microsoft 책임 있는 AI 여섯 원칙: 공정성, 신뢰성과 안전, 개인정보와 보안, 포용성, 투명성, 책임성.</p></div>
+</div><div class="blk"><div class="lab">미션 6</div>
+<div class="mission"><p class="mt">역할극: 클라우드 상담사</p><p>고객 네 명이 찾아왔습니다. 각각 가장 알맞은 접근을 고르세요. 보기는 프롬프트, RAG, 파인튜닝, 완성된 AI 서비스 API 입니다.<br>(가) 영수증 이미지에서 금액을 뽑고 싶다 (나) 사내 규정집으로 직원 질문에 답하고 싶다 (다) 고객 응대 문장을 회사 말투로 통일하고 싶다 (라) 아이디어 요약을 오늘 당장 해 보고 싶다</p>
+<details><summary>힌트 1</summary><p>각 요구가 지식 주입, 말투, 이미지, 즉시 시작 중 무엇인지 분류하세요.</p></details>
+<details><summary>힌트 2</summary><p>(나)는 최신 문서가 근거여야 하고, (다)는 형식·말투 문제입니다.</p></details>
+<details class="ans"><summary>모범 답안</summary><p>(가) 완성된 AI 서비스 API(문서 OCR). (나) RAG. (다) 파인튜닝(또는 예시를 넣은 프롬프트). (라) 프롬프트. 시험에서는 가장 낮은 비용과 복잡도로 요구를 충족하는 보기가 정답인 경우가 많습니다.</p></details></div>
+</div><div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>AWS Certified AI Practitioner 에서 비중이 가장 큰 도메인은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="이 도메인은 20%로 비중 순위가 중간입니다. 가장 큰 28%는 다른 도메인입니다.">AI·ML 기초</button>
+<button class="opt" type="button" data-ok>파운데이션 모델의 활용 (28%)</button>
+<button class="opt" type="button" data-why="이 도메인은 14%로 가장 낮은 축에 속합니다. 비중이 작아도 개념 문제가 반복되니 가볍게 보면 안 됩니다.">책임 있는 AI</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 20, 24, 28, 14, 14 중 28이 가장 큽니다. 기생응책보로 순서와 함께 외우세요.</p></div>
+</div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>2026년 6월 30일에 종료된 Azure AI Fundamentals 시험의 후속 시험은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="AI-102 도 같은 시기에 종료되었고 후속은 AI-103 입니다. 입문이 아닌 개발자 시험이어서 대응 관계가 다릅니다.">AI-102</button>
+<button class="opt" type="button" data-why="AZ-900 은 Azure 클라우드 기본 자격 시험이며 AI 시험이 아닙니다. 이름이 비슷해 헷갈리기 쉽습니다.">AZ-900</button>
+<button class="opt" type="button" data-ok>AI-901</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. AI-900 → AI-901. 자격 이름 Azure AI Fundamentals 는 그대로이고 시험 코드만 바뀌었습니다.</p></div>
+</div>
+<div class="quiz"><p class="q"><small>Q3 응용</small>채점 문항 50개 기준으로 AIF-C01 의 파운데이션 모델 활용(28%) 도메인은 대략 몇 문항일까요?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="12문항은 24% 도메인(생성형 AI 기초)에 해당하는 값입니다. 도메인 이름과 비중을 짝지어 다시 계산하세요.">12</button>
+<button class="opt" type="button" data-why="10문항은 20% 도메인(AI·ML 기초)의 값입니다. 28%에는 못 미칩니다.">10</button>
+<button class="opt" type="button" data-why="28은 비중(%)이지 문항 수가 아닙니다. 50의 28%를 곱해야 문항 수가 나옵니다.">28</button>
+<button class="opt" type="button" data-ok>14</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 50 × 0.28 = 14. 비중을 문항 수로 바꾸는 계산입니다. 실제 시험에서는 비채점 문항이 섞여 정확히 14는 아닐 수 있습니다.</p></div>
+</div>
+<div class="quiz"><p class="q"><small>Q4 자격증 유형</small>회사 내부의 최신 정책 문서를 근거로 답하고 환각을 줄이며, 모델 재학습 비용은 피하고 싶습니다. 가장 적절한 접근은? (AWS 시나리오 유형)</p>
+<div class="opts">
+<button class="opt" type="button" data-why="막대한 비용과 시간이 들고 요구한 재학습 비용 회피와 정반대입니다. 입문 시험에서는 거의 항상 오답 선택지입니다.">파운데이션 모델을 처음부터 사전학습한다</button>
+<button class="opt" type="button" data-ok>문서를 지식 베이스로 두는 RAG 를 적용한다</button>
+<button class="opt" type="button" data-why="파인튜닝은 말투·형식 학습에 적합하고 정책이 바뀔 때마다 재학습해야 해서 최신성 유지가 어렵습니다.">파인튜닝으로 최신 정책을 모델에 주입한다</button>
+<button class="opt" type="button" data-why="온도를 높이면 오히려 불확실한 답이 늘어 환각이 증가할 수 있습니다. 근거를 붙이는 방법이 아닙니다.">온도를 높여 답변을 다양하게 만든다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 최신 문서 + 근거 + 무재학습 = RAG. 소거법으로 사전학습과 온도 보기를 먼저 지우면 빠릅니다.</p></div>
+</div>
+<div class="quiz"><p class="q"><small>Q5 자격증 유형</small>대출 심사 모델이 같은 조건에서 특정 성별의 승인율이 낮았습니다. 이 문제와 가장 관련 깊은 책임 있는 AI 원칙은? (Microsoft 원칙 유형)</p>
+<div class="opts">
+<button class="opt" type="button" data-why="투명성은 결정 과정을 설명할 수 있어야 한다는 원칙입니다. 문제의 핵심은 설명이 아니라 집단 간 차별적 결과입니다.">투명성</button>
+<button class="opt" type="button" data-why="이 원칙은 예상 못 한 입력에도 안정적으로 작동하는지를 다룹니다. 집단 간 불평등한 결과는 다른 원칙의 영역입니다.">신뢰성과 안전</button>
+<button class="opt" type="button" data-why="책임성은 AI 결과에 대해 사람과 조직이 책임을 지는 구조를 말합니다. 편향된 결과 자체를 가리키지 않습니다.">책임성</button>
+<button class="opt" type="button" data-ok>공정성</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 같은 조건의 사람들을 집단에 따라 다르게 대우하면 공정성 문제입니다. 공신보포투책 중 맨 앞 원칙입니다.</p></div>
+</div>
+</div><div class="blk"><div class="lab">자격증 연결</div>
+<div class="chips"><span class="chip">AWS AI Practitioner</span><span class="chip">Azure AI-901</span><span class="chip">Google Gen AI Leader</span></div><p>세 시험 모두 시나리오형 객관식입니다. AI-901 은 여기에 Foundry 로 구현하는 방법을 묻는 문항이 절반을 넘습니다.</p>
+</div><div class="blk"><div class="lab">더 공부할 것</div>
+<ul class="more"><li><b>Bedrock, Vertex AI, Foundry</b> 회사마다 다른 생성형 AI 플랫폼의 기능 차이는 이 레슨에서 얕게 다뤘습니다. 공식 문서의 서비스 개요를 읽어 보세요.</li><li><b>가드레일과 안전 필터</b> 유해 출력을 막는 기능입니다. 시나리오에서 책임 있는 AI 해법으로 자주 나옵니다.</li><li><b>AI 에이전트</b> 도구를 불러 쓰며 스스로 일을 처리하는 에이전트가 AI-901 등 최신 범위에 들어옵니다. llm 책 l8을 참고하세요.</li><li><b>클라우드 기초</b> IAM(누가 무엇을 할 수 있는지 정하는 권한 관리), 리전(서비스가 있는 지역), 스토리지(저장 공간) 같은 기본은 AI 시험에서도 보안 문항에 필요합니다.</li></ul>
+</div><div class="blk"><div class="link"><b>연결 고리</b><span>입문 시험을 지나 이제 국내 최상위 자격 ADP 로 갑니다. 생성형 AI 개념은 <a href="llm.html#l6">llm.html l6</a>(RAG)에서 더 깊게 보세요.</span></div></div>
+
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

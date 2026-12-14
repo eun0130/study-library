@@ -1,0 +1,164 @@
+<section class="lesson" id="l6">
+<div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 12</span></div>
+<h2>여러 원천 합치기</h2>
+<p class="hook">Jira 는 "이번 주 FTL 결함 10건", 팀 Excel 수기표는 "7건". 둘 다 맞을 수 있을까요? 대부분 그렇습니다. 틀린 것은 숫자가 아니라 "결함 1건"과 "이번 주"의 정의입니다.</p>
+<p class="note">먼저 읽기: <a href="python.html#l5">파이썬 5강 Pandas</a>에서 merge 문법을, <a href="dataeng.html#l4">데이터 엔지니어링 4강</a>에서 중복·스키마 검증을 배웠습니다. 여기서는 그다음 단계로 <b>보고서 숫자를 위해 Jira·테스트·Splunk 를 같은 주, 같은 컴포넌트로 잇고 검산하는 법</b>을 봅니다. 가상 예시 "가온전자 펌웨어팀"의 2강 파일 3개를 씁니다.</p>
+<div class="blk"><div class="lab">왜 필요할까?</div>
+<div class="why-box"><p>임원의 질문은 원천을 가리지 않습니다. "FTL 결함이 늘었는데 테스트 실패와 오류 로그도 같이 늘었나?" 이 질문에 답하려면 세 표를 한 표로 이어야 합니다. 잇는 순간 이름 표기, 시간 단위, 분모가 어긋나며 숫자가 조용히 틀어집니다. 합친 뒤 행 수와 합계를 검산하지 않으면 아무도 모르게 틀린 보고가 나갑니다.</p></div>
+</div>
+<div class="blk"><div class="lab">비유</div>
+<div class="analogy"><p>반 출석부와 급식 신청표를 합친다고 해 봅시다. 출석부에는 "김민수", 급식표에는 "민수 김"이라 적혀 있고 같은 반에 김민수가 둘입니다. 이름 대신 <b>학번</b>으로 이어야 정확합니다. 학번이 곧 키이고, 이름 표기를 맞추는 대조표가 매핑표입니다. 비유의 한계: 사람은 "민수 김"을 같은 사람으로 알아보지만 컴퓨터는 글자 하나만 달라도 다른 값으로 봅니다.</p></div>
+</div>
+<div class="blk"><div class="lab">핵심 개념 3가지</div>
+<ol class="key">
+<li><span class="term">키(key)와 매핑표(mapping table)</span>. 표를 잇는 기준 열입니다. 이 책에서는 <code>week</code> + <code>component</code>. 원천마다 표기가 다르면(FTL, ftl, Flash Translation) 매핑표로 하나의 공식 이름에 맞춥니다.</li>
+<li><span class="term">시간 단위 맞추기</span>. Splunk 는 일, 테스트는 주 단위입니다. 일을 <span class="term">ISO 주</span>(월요일 시작, 그해 첫 목요일이 든 주가 1주)로 묶어 단위를 맞춥니다.</li>
+<li><span class="term">merge 방식과 검산</span>. <code>inner</code> 는 양쪽에 다 있는 행만, <code>left</code> 는 왼쪽 표의 행을 모두 남깁니다. 합친 뒤 <b>행 수, 합계, 키 중복</b> 세 가지를 확인합니다.</li>
+</ol>
+</div>
+<div class="blk"><div class="lab">쉬운 예시</div>
+<div class="ex"><p><b>가상 예시</b> 컴포넌트 3개 × 2주 = 6칸짜리 테스트 표가 있습니다. Jira 결함은 4칸에만 있습니다(2, 1, 3, 2건, 합 8건). 나머지 2칸은 결함이 없던 칸입니다.</p><p>inner 로 이으면 4행만 남고 "칸당 평균 결함"은 8 ÷ 4 = 2.0건. left 로 이어 빈칸을 0으로 채우면 6행, 평균 8 ÷ 6 ≈ 1.3건. 합계(8건)는 같은데 평균이 달라졌습니다. 결함이 0인 주가 사라졌기 때문입니다. 이것이 곧 <b>merge 방식에 따른 분모 변화</b>입니다.</p></div>
+</div>
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+<ol class="chain"><li><b>1970 · 에드거 F. 커드, 관계형 모델</b>데이터를 표로 두고 공통 열(키)로 잇자는 생각을 논문으로 냈습니다. 오늘날 JOIN 과 merge 의 뿌리입니다. <em>그런데</em> 부서마다 자기 시스템을 만들며 같은 것을 다르게 불렀습니다.</li><li><b>1988 · ISO 8601 첫판</b>날짜 표기와 주 번호 규칙(월요일 시작)을 국제 표준으로 정했습니다. <em>그런데</em> Excel 의 WEEKNUM 기본값처럼 이 규칙을 따르지 않는 도구가 여전히 많습니다.</li><li><b>1990년대 · 빌 인먼과 랄프 킴벌, 데이터 웨어하우스</b>흩어진 원천을 한곳에 모아 같은 정의로 쓰자고 했습니다. 킴벌은 여러 사실표가 함께 쓰는 "공통 기준표" 생각을 퍼뜨렸습니다. <em>그런데</em> 작은 팀이 매주 보고서를 위해 창고를 짓기는 무거웠습니다.</li><li><b>2008 · 웨스 매키니, pandas 시작</b>표 합치기를 코드 몇 줄로 할 수 있게 되었습니다. <em>그런데</em> 잘 합친 숫자도 평균 하나로 읽으면 속습니다. 다음 레슨의 통계로 이어집니다.</li></ol>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 시간 단위와 ISO 주</div>
+<div class="tbl"><table>
+<tr><th>날짜</th><th>ISO 주</th><th>주의할 점</th></tr>
+<tr><td class="id">2026-12-28 (월)</td><td>2026-W53</td><td>2026년은 ISO 주가 53개인 해</td></tr>
+<tr><td class="id">2027-01-01 (금)</td><td>2026-W53</td><td>달력 연도는 2027, ISO 연도는 2026</td></tr>
+<tr><td class="id">2027-01-04 (월)</td><td>2027-W01</td><td>여기서 2027년 1주가 시작</td></tr>
+</table></div>
+<ul class="plain">
+<li><b>연도도 ISO 로</b>: 주 번호만 ISO 로 바꾸고 연도를 달력 연도로 붙이면 "2027-W53"이라는 없는 주가 생깁니다. pandas 의 <code>isocalendar()</code> 는 year, week 를 함께 줍니다(위 표는 pandas 로 확인).</li>
+<li><b>Excel</b>: <code>WEEKNUM</code> 기본값은 일요일 시작이고 1월 1일이 든 주를 1주로 셉니다. ISO 주는 <code>ISOWEEKNUM</code> 을 씁니다. 버전에 따라 메뉴 이름이 다를 수 있습니다.</li>
+<li><b>어느 날짜로 묶나</b>: Jira 결함은 created(등록일)로 묶을지 resolved(해결일)로 묶을지 정의서에 적습니다. 같은 결함이 다른 주에 잡힙니다.</li>
+</ul>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: merge 와 검산 세 가지</div>
+<div class="tbl"><table>
+<tr><th>방식</th><th>남는 행</th><th>보고서에서 쓸 때</th></tr>
+<tr><td class="id">inner</td><td>양쪽 모두 있는 키</td><td>0건 칸이 사라져 평균이 부풀 수 있음</td></tr>
+<tr><td class="id">left</td><td>왼쪽 표의 모든 키</td><td>완전한 격자(주×컴포넌트)를 왼쪽에 두면 안전</td></tr>
+<tr><td class="id">outer</td><td>어느 한쪽에라도 있는 키</td><td>어긋난 키를 찾는 점검용</td></tr>
+</table></div>
+<div class="formula">합친 뒤 Σ(버그) = 원본 Σ(버그)<small>합계 보존. 다르면 키가 빠졌거나(줄어듦) 중복됐습니다(늘어남).</small></div>
+<ul class="plain">
+<li><b>행 수</b>: 주 12개 × 컴포넌트 5개 = 60행이어야 합니다. 61행이면 어딘가 키가 두 번 있습니다.</li>
+<li><b>키 중복</b>: <code>validate="one_to_one"</code> 을 주면 pandas 가 키 중복을 오류로 알려 줍니다.</li>
+<li><b>분모 맞추기</b>: 비율은 합계끼리 나눕니다. 테스트 실패율을 칸마다 구해 평균 내면(비율의 평균) 테스트를 적게 돈 칸이 너무 큰 목소리를 냅니다. 이 책 데이터에서는 비율의 평균 3.07%, 합계의 비율 3.04% 로 작은 차이지만, 칸마다 실행 수가 크게 다르면 차이가 커집니다.</li>
+</ul>
+<div class="trap"><b>자주 틀리는 함정</b> inner vs left. inner 는 "양쪽에 다 있는 것"만 남겨 0건 주를 지웁니다. 결함 0건도 정보입니다. 보고서 표는 완전한 주×컴포넌트 격자를 왼쪽에 두고 left 로 잇습니다.</div>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 한 진실 원본과 추적 순서</div>
+<p><span class="term">한 진실 원본(SSOT, Single Source of Truth)</span>은 "이 숫자는 이 원천에서, 이 정의로"를 하나로 정해 두는 약속입니다. 결함 수는 Jira, 테스트 실패는 테스트 도구, 오류는 Splunk 가 원본이고 Excel 수기표는 원본이 아닙니다.</p>
+<details class="proc"><summary><span class="pid">추적</span><span class="pn">숫자가 서로 안 맞을 때 보는 순서</span></summary><div class="pbody"><ol class="plain"><li>정의: "결함"에 Task 가 섞였나, 중복 처리된 이슈가 빠졌나</li><li>기간·시간대: 주 시작 요일, created 와 resolved, UTC 와 KST</li><li>필터: 프로젝트, 상태, 컴포넌트 조건(JQL)</li><li>키 매핑: 컴포넌트 이름 표기, 이름이 바뀐 컴포넌트</li><li>중복: 같은 이슈가 두 줄, 같은 로그가 두 번</li><li>수기 수정: Excel 에서 손으로 고친 칸</li></ol></div></details>
+</div>
+<div class="blk"><div class="lab">나쁜 예 → 고친 예</div>
+<div class="tbl"><table>
+<tr><th>나쁜 예 (가상 예시)</th><th>고친 예</th></tr>
+<tr><td>FTL 결함 7건(Excel 기준). Jira 와 차이는 확인 중.</td><td>FTL 결함은 이번 주 10건입니다(Jira 원본, 등록일 기준, ISO 주 W50, Bug 만). Excel 수기표 7건과의 차이 3건은 수기표가 금요일 등록분을 빼고 집계했기 때문으로 확인했습니다.</td></tr>
+</table></div>
+<p class="note">고친 예의 "차이 3건의 이유"는 설명용 가상 예시입니다. 실제로는 위 추적 순서로 찾아 적습니다.</p>
+</div>
+<div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>Excel 이 유전자 이름을 날짜로 바꿨다</b>Ziemann, Eren, El-Osta 는 논문 보충 자료 Excel 파일 35,175개를 검사해, 유전자 목록이 붙은 논문 3,597편 가운데 704편(약 19.6%)에서 유전자 이름 오류를 찾았습니다. SEPT2 같은 이름이 "2-Sep" 날짜로 자동 변환된 것이 대표적입니다. 이후 인간 유전자 명명 위원회(HGNC)는 이런 이름 일부를 SEPTIN2 처럼 바꿨습니다. 교훈: 키 값이 도구를 지나며 모양이 바뀌면 이어 붙이기가 조용히 실패합니다. 키 열은 글자(텍스트)로 읽고, 합친 뒤 빈칸 수를 셉니다.<small class="src">출처: Ziemann, Eren, El-Osta, Gene name errors are widespread in the scientific literature, Genome Biology, 2016. 이름 변경은 Bruford 등, Guidelines for human gene nomenclature, Nature Genetics, 2020</small></div>
+</div>
+<div class="blk"><div class="lab">따라 하는 실습</div>
+<div class="practice"><p class="pt">세 원천을 주×컴포넌트 한 표로 잇고 검산하기</p><p class="pm">준비물: Python 3 + pandas, 2강에서 만든 파일 3개 (가상 데이터) · 약 20분</p><ol class="steps">
+<li>세 파일을 읽고 같은 ISO 주 표기(2026-W39 꼴)로 맞춰 묶습니다.<pre class="code">import pandas as pd
+j = pd.read_csv("jira_issues.csv", parse_dates=["created"])
+t = pd.read_csv("test_results.csv")
+s = pd.read_csv("splunk_errors.csv", parse_dates=["_time"])
+def iso(d):
+    c = d.dt.isocalendar()
+    return (c["year"].astype(str) + "-W"
+            + c["week"].astype(str).str.zfill(2))
+b = j[j["type"] == "Bug"].copy()
+b["week"] = iso(b["created"])
+bug = (b.groupby(["week", "component"]).size()
+        .rename("bugs").reset_index())
+s["week"] = iso(s["_time"])
+err = (s.groupby(["week", "component"])["error_count"]
+        .sum().reset_index())
+print(len(t), len(bug), len(err))</pre><span class="out">실행 결과 (pandas 3.0 기준): 60 47 60. 결함은 0건인 칸이 13개라 47행뿐입니다.</span></li>
+<li>inner 와 left 를 비교합니다.<pre class="code">key = ["week", "component"]
+inner = t.merge(bug, on=key)
+left = t.merge(bug, on=key, how="left")
+left["bugs"] = left["bugs"].fillna(0).astype(int)
+print("행 수 inner", len(inner), "left", len(left))
+print("버그 합", len(b), inner["bugs"].sum(),
+      left["bugs"].sum())
+print("칸당 평균 inner", round(inner["bugs"].mean(), 2),
+      "left", round(left["bugs"].mean(), 2))</pre><span class="out">실행 결과: 행 수 inner 47 left 60 / 버그 합 150 150 150 / 칸당 평균 inner 3.19 left 2.5</span></li>
+<li>오류 로그까지 이으며 키 중복을 검사합니다.<pre class="code">m = left.merge(err, on=key, how="left",
+               validate="one_to_one")
+print(len(m), "빈칸", m["error_count"].isna().sum())
+cols = ["component", "tests_failed", "bugs", "error_count"]
+print(m[cols].tail(5).to_string(index=False))</pre><span class="out">실행 결과 (마지막 5행은 모두 2026-W50)</span><pre class="code">60 빈칸 0
+component  tests_failed  bugs  error_count
+     BOOT             8     3          104
+      FTL            17    10          573
+     NAND             7     2          211
+     HOST             4     2          191
+    POWER             5     0           59</pre></li>
+<li>원천의 이름 표기가 다를 때를 흉내 내고 매핑표로 고칩니다.<pre class="code">low = err.assign(
+    component=err["component"].str.lower())
+x = left.merge(low, on=key, how="left")
+print("소문자 빈칸:", x["error_count"].isna().sum())
+MAP = {"boot": "BOOT", "ftl": "FTL", "nand": "NAND",
+       "host": "HOST", "power": "POWER"}
+low["component"] = low["component"].map(MAP)
+x = left.merge(low, on=key, how="left")
+print("매핑 뒤 빈칸:", x["error_count"].isna().sum())</pre><span class="out">실행 결과: 소문자 빈칸: 60 / 매핑 뒤 빈칸: 0</span></li>
+</ol>
+<p class="try"><b>바꿔 보기</b> 3단계 앞에 <code>err = pd.concat([err, err.tail(1)])</code> 를 넣어 같은 키를 한 줄 더 만든 뒤 실행해 보세요.</p>
+<p class="try"><b>바꿔 보기</b> 1단계의 <code>j["type"] == "Bug"</code> 조건을 빼고 Task 까지 세면 버그 합이 몇이 되는지 보세요.</p>
+<details><summary>결과 확인</summary><p>2단계에서 합계는 세 방식 모두 150 으로 같지만 칸당 평균은 inner 3.19, left 2.5 입니다. inner 로 "컴포넌트별 주당 평균 결함"을 보고하면 결함 0건 주가 빠져 약 28% 부풀려집니다(3.19 ÷ 2.5 ≈ 1.28). 4단계는 글자 크기 하나로 60칸 전부가 빈칸이 되는 모습입니다. 오류가 0인 것이 아니라 잇기가 실패한 것입니다.</p><p>첫 번째 바꿔 보기는 <code>MergeError: Merge keys are not unique in right dataset; not a one-to-one merge</code> 로 멈춥니다. validate 를 빼면 조용히 61행이 됩니다. 두 번째 바꿔 보기는 Task 54건이 섞여 204건이 됩니다. 정의 하나로 숫자가 36% 커집니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">외우는 법</div>
+<div class="memo"><p><b>키·시간·분모</b> 합치기 전에 맞출 세 가지. 이름 표기, 주 단위, 비율의 분모.</p><p><b>합치고 나면 두 번 센다</b> 행 수 한 번, 합계 한 번. 다르면 멈춥니다.</p><p><b>inner 는 0 을 지운다</b> 결함 없는 주도 표에 남기려면 완전한 격자를 왼쪽에 두고 left.</p></div>
+</div>
+<div class="blk"><div class="lab">미션 1</div>
+<div class="mission"><p class="mt">범인 찾기 게임: 10건과 7건</p><p>가상 예시입니다. Jira 는 FTL 결함 10건, Excel 수기표는 7건입니다. 단서: (1) 수기표는 매주 금요일 오전에 마감합니다. (2) Jira 쿼리는 type 조건이 없습니다. (3) 수기표에는 "중복"으로 닫힌 이슈가 빠져 있습니다. 10건이 7건이 되는 과정을 하나씩 설명하고, 어느 숫자를 보고서에 쓸지 정하세요.</p><details><summary>힌트 1</summary><p>추적 순서(정의 → 기간 → 필터 → 키 → 중복 → 수기)를 따라가 보세요.</p></details><details><summary>힌트 2</summary><p>차이 3건을 단서마다 1건씩 나눠 설명할 수 있는지 Jira 에서 확인하는 것이 목표입니다.</p></details><details class="ans"><summary>모범 답안</summary><p>예: Jira 10건 가운데 Task 1건(정의·필터), 금요일 오후 등록 1건(기간), "중복"으로 닫힌 1건(중복 처리)을 빼면 7건이 됩니다. 각 건의 이슈 키를 실제로 찾아 확인해야 이 설명이 사실이 됩니다. 보고서에는 원본(Jira)에서 정의를 고친 쿼리(type = Bug, 중복 제외, 주 마감 시각 명시)로 다시 센 숫자를 쓰고, 정의를 각주로 적습니다. 수기표는 원본이 아니므로 쓰지 않습니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>pandas merge 에서 왼쪽 표의 행을 모두 남기는 방식은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="inner 는 양쪽 모두에 키가 있는 행만 남겨 한쪽에만 있는 행은 사라집니다.">how="inner"</button>
+<button class="opt" type="button" data-ok>how="left"</button>
+<button class="opt" type="button" data-why="validate 는 어떤 행을 남길지 정하는 옵션이 아니라 키 중복 같은 관계를 검사하는 옵션입니다.">validate="one_to_one"</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. left 는 왼쪽 기준, 짝이 없으면 빈칸(NaN)입니다. 왼쪽에 완전한 격자를 두는 것이 요령입니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>2027년 1월 1일(금)의 ISO 주 표기로 옳은 것은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="ISO 주는 그해 첫 목요일이 든 주가 1주입니다. 이 날짜가 든 주의 목요일은 2026년 12월 31일입니다.">2027-W01</button>
+<button class="opt" type="button" data-why="주 번호는 맞지만 연도를 달력 연도로 붙여 존재하지 않는 주가 되었습니다. 연도도 ISO 연도를 써야 합니다.">2027-W53</button>
+<button class="opt" type="button" data-ok>2026-W53</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 연말·연초에는 ISO 연도와 달력 연도가 다를 수 있습니다. 주 번호를 만들 때는 연도와 주를 같은 함수에서 함께 꺼내세요.</p></div></div>
+<div class="quiz"><p class="q"><small>Q3 응용</small>테스트 표(60행)에 결함 표를 left 로 이었더니 61행이 되었습니다. 가장 먼저 의심할 것은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="left 는 왼쪽 키를 모두 남길 뿐 왼쪽 행을 새로 만들지 않습니다. 행이 늘었다면 오른쪽 키 중복입니다.">left 방식이 원래 행을 하나 더 만든다</button>
+<button class="opt" type="button" data-ok>결함 표에 같은 주·컴포넌트 키가 두 번 있다</button>
+<button class="opt" type="button" data-why="빈칸 채우기는 값만 바꿀 뿐 행 수를 바꾸지 않습니다. 행 수 변화는 키 관계에서 생깁니다.">fillna(0) 때문에 행이 늘었다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 오른쪽 키가 중복이면 그 키의 왼쪽 행이 복제됩니다. validate="one_to_one" 을 습관처럼 붙이면 이런 실수가 오류로 드러납니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q4 함정</small>세 칸의 테스트 실패율이 1/10, 2/100, 30/1000 입니다. 전체 실패율로 <b>옳은</b> 계산은? (ADsP 유형)</p>
+<div class="opts">
+<button class="opt" type="button" data-why="세 비율을 단순 평균한 값(약 5%)입니다. 실행 수가 10건뿐인 칸이 1000건 칸과 같은 무게를 가져 부풀려집니다.">(10% + 2% + 3%) ÷ 3 = 5%</button>
+<button class="opt" type="button" data-why="실패 수를 칸 수(3)로 나누면 비율이 아니라 칸당 평균 실패 건수가 되어 단위가 다릅니다.">(1 + 2 + 30) ÷ 3 = 11건</button>
+<button class="opt" type="button" data-ok>(1 + 2 + 30) ÷ (10 + 100 + 1000) ≈ 3.0%</button>
+<button class="opt" type="button" data-why="가장 큰 칸 하나만 보고 나머지 칸의 실패를 버린 값이라 전체 실패율이 아닙니다.">가장 큰 칸 값 30 ÷ 1000 = 3%</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 33 ÷ 1110 ≈ 0.0297, 약 3.0% 입니다. 비율을 합칠 때는 분자끼리, 분모끼리 더한 뒤 나눕니다. 비율의 평균은 함정입니다.</p></div></div>
+</div>
+<div class="blk"><div class="lab">자격증 연결</div>
+<div class="chips"><span class="chip">SQLD</span><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">정보처리기사</span></div><p>JOIN 종류별 결과 행 수, 키와 참조 무결성, 데이터 통합 시 정합성 점검, 가중 평균 계산을 묻는 문제와 연결됩니다.</p>
+</div>
+<div class="blk"><div class="lab">더 공부할 것</div>
+<ul class="more"><li><b>SQL JOIN</b> 같은 일을 SQL 로 하는 법은 <a href="python.html#l8">파이썬 8강 SQL</a>에서 복습하세요.</li><li><b>데이터 계약과 스키마 검증</b> 원천이 이름을 바꾸면 미리 알리게 하는 약속. <a href="dataeng.html#l4">데이터 엔지니어링 4강</a>.</li><li><b>공통 기준표(conformed dimension)</b> 킴벌의 차원 모델링에서 컴포넌트·주 같은 기준표를 여러 사실표가 함께 쓰는 법을 찾아보세요.</li><li><b>멱등성 있는 주간 적재</b> 같은 주를 두 번 돌려도 숫자가 같게. <a href="dataeng.html#l6">데이터 엔지니어링 6강</a>.</li></ul>
+</div>
+<div class="blk"><div class="link"><b>연결 고리</b><span>세 원천이 주×컴포넌트 60칸 한 표가 되었습니다. 다음 레슨에서는 이 표의 숫자를 평균, 중앙값, 이동평균, 관리도로 읽으며 "정말 평소와 다른가"를 판정합니다.</span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

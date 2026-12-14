@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-27T22:00:15.531581+00:00",
+  "checks": {
+    "hub_14_books_147_numbered_lessons": true,
+    "sparse_existing_progress_retained": true,
+    "new_completion_retained": true,
+    "last_quiz_feedback": true,
+    "source_map_present": true
+  },
+  "pass": true,
+  "scope": "Main reviewer direct smoke check; isolated temporary browser; no source app execution",
+  "test_note": "Initial shell-piped Korean assertion literal was corrupted by shell encoding; corrected to Unicode escapes."
+}

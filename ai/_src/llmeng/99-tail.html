@@ -1,0 +1,115 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>프레임워크: PyTorch 는 즉시 실행과 직접 쓰는 학습 루프, Keras 는 compile 과 fit, JAX 는 grad·jit·vmap 함수 변환. 수학이 같으면 결과도 같다. Keras 3 는 다중 백엔드</li>
+    <li>GPT 는 디코더 전용. 인과 마스크로 미래를 가리고, 생성은 prefill 과 decode 두 단계. KV 캐시는 결과를 바꾸지 않고 계산을 재사용</li>
+    <li>샘플링: temperature 는 분포 모양, top-k 는 후보 개수, top-p 는 누적 확률. 항상 최고 확률만 고르면 반복에 빠지기 쉽다</li>
+    <li>컨텍스트: 입력 한도 = 창 − 출력 예약. 위치와 길이에 따라 정확도가 달라지고(Lost in the Middle), 고정 내용은 앞에 두어야 캐시가 맞는다</li>
+    <li>프롬프트 캐싱은 접두사 일치 기반. 쓰기 할증 약 1.25배, 읽기 약 0.1배(모델별 확인)로 두 번째 호출부터 이득</li>
+    <li>오픈 웨이트는 가중치만, 오픈소스 AI 는 코드와 데이터 정보까지. 라이선스·사용 정책·파생물 조건을 버전별 원문으로 확인</li>
+    <li>모델 고르기: 법적 조건 → 메모리 적합성 → 내 데이터 평가. MoE 는 메모리는 총 파라미터, 계산은 활성 파라미터 기준</li>
+    <li>Hugging Face: pipeline = 전처리, 모델, 후처리. 토크나이저와 모델은 같은 저장소 짝. revision 고정, safetensors, trust_remote_code 주의</li>
+    <li>NLP 과제: 분류, NER(BIO, 개체 단위 F1), 의미 검색(바이/크로스 인코더, 하이브리드). 규모가 크고 지연이 중요하면 작은 모델, 라벨이 없으면 LLM</li>
+    <li>양자화: 그룹별 스케일, 이상치가 오차의 주범, 실효 비트 = 비트 + 16/그룹. 가중치 GB = 십억 × 비트 ÷ 8, KV 캐시는 따로 계산</li>
+    <li>형식: bitsandbytes(즉석, QLoRA), GPTQ(보정 기반), AWQ(중요 채널 보호), GGUF(llama.cpp, CPU·GPU 혼합). 도구는 GPTQModel·llm-compressor 가 현행</li>
+    <li>로컬 실행: 메모리에 들어가는지, 속도 상한 = 대역폭 ÷ 토큰당 읽는 양. Ollama 는 llama.cpp 를 바탕으로 한 포장 도구(-cloud 모델은 로컬이 아님, 기본 컨텍스트 길이 확인)</li>
+    <li>서빙: 연속 배칭(끝나면 바로 채움), PagedAttention(KV 블록 할당), 목표 지연(p95) 안에서 처리량 최대</li>
+    <li>확산: x_t = √ᾱ·x_0 + √(1−ᾱ)·ε, ε 를 맞히도록 학습. 영상은 토큰 수 때문에 어텐션 비용이 제곱으로 증가. ASR 은 WER 로 평가</li>
+  </ul>
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>이름</th><th>식 또는 기준</th></tr>
+    <tr><td class="id">어텐션</td><td>softmax(QKᵀ/√d + M)V, M 은 인과 마스크</td></tr>
+    <tr><td class="id">softmax 온도</td><td>p(i) = exp(z_i/T) ÷ Σ exp(z_j/T)</td></tr>
+    <tr><td class="id">캐시 없는 K,V 계산 횟수</td><td>T(T+1)/2 대 캐시 있음 T</td></tr>
+    <tr><td class="id">입력 한도</td><td>창 크기 − 출력 예약</td></tr>
+    <tr><td class="id">캐시 평균 비용 비율</td><td>(1.25P + N + (k−1)(0.1P + N)) ÷ (k(P+N))</td></tr>
+    <tr><td class="id">가중치 메모리</td><td>파라미터(십억) × 실효 비트 ÷ 8 (GB)</td></tr>
+    <tr><td class="id">실효 비트(그룹 양자화)</td><td>비트 + 16 ÷ 그룹 크기</td></tr>
+    <tr><td class="id">KV 캐시 바이트</td><td>2 × 층 × KV헤드 × 헤드차원 × 바이트 × 토큰 수</td></tr>
+    <tr><td class="id">생성 속도 상한</td><td>메모리 대역폭 ÷ 토큰당 읽는 바이트</td></tr>
+    <tr><td class="id">최대 동시 요청</td><td>(GPU 메모리 × 사용률 − 가중치) ÷ 요청당 KV</td></tr>
+    <tr><td class="id">리틀의 법칙</td><td>동시 요청 = 도착률 × 평균 지연</td></tr>
+    <tr><td class="id">F1</td><td>2PR ÷ (P + R)</td></tr>
+    <tr><td class="id">MRR</td><td>정답 순위 역수의 평균</td></tr>
+    <tr><td class="id">WER</td><td>(S + D + I) ÷ N</td></tr>
+    <tr><td class="id">가이던스(CFG)</td><td>ε̃ = ε_무조건 + w(ε_조건 − ε_무조건)</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>구분</th><th>핵심 차이</th></tr>
+    <tr><td class="id">top-k / top-p</td><td>후보 개수 고정 / 누적 확률 고정</td></tr>
+    <tr><td class="id">정적 / 연속 배칭</td><td>요청 묶음 단위 / 반복 단위로 갈아 끼움</td></tr>
+    <tr><td class="id">prefill / decode</td><td>프롬프트 한꺼번에(계산 병목) / 토큰 하나씩(메모리 병목)</td></tr>
+    <tr><td class="id">오픈 웨이트 / 오픈소스 AI</td><td>가중치만 / 코드와 데이터 정보까지</td></tr>
+    <tr><td class="id">PTQ / QAT</td><td>학습 후 변환 / 양자화 오차를 학습 중에 반영</td></tr>
+    <tr><td class="id">바이 / 크로스 인코더</td><td>따로 임베딩(빠름) / 함께 읽음(정확, 느림)</td></tr>
+    <tr><td class="id">GPTQ / AWQ / GGUF</td><td>층별 보정 / 중요 채널 보호 / llama.cpp 파일 형식</td></tr>
+  </table></div>
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">autograd</span> 자동 미분</dt><dd>계산 과정을 기록해 두었다가 기울기를 자동으로 구하는 기능</dd>
+    <dt><span class="mono">eager</span> 즉시 실행</dt><dd>코드를 한 줄씩 실행하면서 계산을 바로 수행하는 방식</dd>
+    <dt><span class="mono">JIT</span></dt><dd>실행 직전에 함수를 분석해 빠른 코드로 바꿔 두는 컴파일. torch.compile, jax.jit, tf.function</dd>
+    <dt><span class="mono">ONNX</span></dt><dd>프레임워크 사이 모델 교환용 형식</dd>
+    <dt><span class="mono">safetensors</span></dt><dd>텐서만 담아 코드 실행 위험이 없는 가중치 저장 형식</dd>
+    <dt><span class="mono">decoder-only</span> 디코더 전용</dt><dd>이전 토큰만 보며 다음 토큰을 만드는 구조. GPT 계열</dd>
+    <dt><span class="mono">causal mask</span> 인과 마스크</dt><dd>미래 토큰에 −∞ 를 더해 못 보게 하는 어텐션 마스크</dd>
+    <dt><span class="mono">KV cache</span> KV 캐시</dt><dd>이미 계산한 키와 값을 저장해 재사용하는 기법. 속도를 얻고 메모리를 씀</dd>
+    <dt><span class="mono">prefill / decode</span></dt><dd>프롬프트를 처리하는 단계 / 토큰을 하나씩 생성하는 단계</dd>
+    <dt><span class="mono">temperature</span></dt><dd>softmax 에 나누는 값. 작으면 뾰족, 크면 평평한 분포</dd>
+    <dt><span class="mono">top-k / top-p</span></dt><dd>상위 k개 후보만 / 누적 확률 p 까지의 후보만 쓰는 샘플링</dd>
+    <dt><span class="mono">GQA / MQA</span></dt><dd>여러 질의 머리가 키·값 머리를 공유해 KV 캐시를 줄이는 구조</dd>
+    <dt>토큰 예산</dt><dd>컨텍스트 창을 시스템, 도구, 이력, 문서, 출력에 나눠 쓰는 계획</dd>
+    <dt><span class="mono">Lost in the Middle</span></dt><dd>입력 중간의 정보를 처음과 끝보다 덜 잘 쓰는 경향을 보인 연구</dd>
+    <dt><span class="mono">prompt caching</span> 프롬프트 캐싱</dt><dd>같은 접두사의 계산 결과를 재사용해 비용과 지연을 줄이는 기능</dd>
+    <dt><span class="mono">open weights</span> 오픈 웨이트</dt><dd>가중치를 내려받을 수 있게 공개한 모델. 오픈소스 AI 와 구분</dd>
+    <dt><span class="mono">model card</span> 모델 카드</dt><dd>모델의 용도, 데이터, 평가, 한계, 라이선스를 적은 문서</dd>
+    <dt><span class="mono">MoE</span> 전문가 혼합</dt><dd>토큰마다 일부 전문가만 쓰는 구조. 메모리는 총량, 계산은 활성량 기준</dd>
+    <dt><span class="mono">pipeline</span></dt><dd>Transformers 에서 전처리, 모델, 후처리를 묶은 편의 함수</dd>
+    <dt><span class="mono">attention_mask</span></dt><dd>패딩 칸을 계산에서 무시하도록 표시하는 0 과 1 의 배열</dd>
+    <dt><span class="mono">trust_remote_code</span></dt><dd>저장소의 파이썬 코드를 내려받아 실행하는 옵션. 출처 불명에는 끔</dd>
+    <dt><span class="mono">NER</span> 개체명 인식</dt><dd>글에서 사람, 장소, 날짜 같은 개체의 구간과 종류를 찾는 과제</dd>
+    <dt><span class="mono">BIO</span> 태그</dt><dd>개체의 시작(B), 안쪽(I), 바깥(O)을 표시하는 방식</dd>
+    <dt><span class="mono">BM25</span></dt><dd>단어 빈도와 문서 길이를 보정한 검색 점수식</dd>
+    <dt><span class="mono">MRR</span></dt><dd>정답 순위 역수의 평균. 검색 평가 지표</dd>
+    <dt><span class="mono">quantization</span> 양자화</dt><dd>가중치를 더 적은 비트로 저장해 메모리를 줄이는 기법</dd>
+    <dt>그룹 양자화</dt><dd>가중치를 묶음으로 나눠 묶음마다 스케일을 두는 방식</dd>
+    <dt>이상치 <span class="mono">outlier</span></dt><dd>유난히 큰 값. 스케일을 키워 나머지를 0 으로 뭉개 양자화 오차를 키움</dd>
+    <dt><span class="mono">GPTQ / AWQ</span></dt><dd>보정 데이터로 층별 오차를 줄이는 방식 / 활성값이 큰 중요 채널을 보호하는 방식</dd>
+    <dt><span class="mono">NF4</span></dt><dd>QLoRA 에서 쓰인 정규분포에 맞춘 4비트 부동소수점 형식</dd>
+    <dt><span class="mono">GGUF</span></dt><dd>llama.cpp 계열의 모델 파일 형식. 여러 양자화 방식을 담음</dd>
+    <dt><span class="mono">llama.cpp / Ollama</span></dt><dd>GGUF 모델을 로컬에서 돌리는 엔진 / 내려받기와 API 서버를 묶은 도구</dd>
+    <dt>오프로딩 <span class="mono">offloading</span></dt><dd>모델 일부 층만 GPU 에 두고 나머지를 CPU 가 처리하는 것</dd>
+    <dt><span class="mono">continuous batching</span> 연속 배칭</dt><dd>토큰 단계마다 끝난 요청을 빼고 새 요청을 넣는 스케줄링</dd>
+    <dt><span class="mono">PagedAttention</span></dt><dd>KV 캐시를 블록 단위로 할당해 메모리 낭비를 줄이는 기법. vLLM 의 핵심</dd>
+    <dt><span class="mono">TTFT / TPOT</span></dt><dd>첫 토큰까지의 시간 / 이후 토큰당 시간</dd>
+    <dt><span class="mono">diffusion</span> 확산</dt><dd>노이즈를 섞는 과정과 그 노이즈를 걷어 내는 법을 학습하는 생성 방식</dd>
+    <dt>잠재 확산 <span class="mono">latent diffusion</span></dt><dd>압축한 잠재 공간에서 확산해 계산을 줄이는 방식</dd>
+    <dt><span class="mono">CFG</span> 가이던스</dt><dd>조건과 무조건 예측의 차이를 키워 프롬프트 충실도를 높이는 기법</dd>
+    <dt><span class="mono">FID</span></dt><dd>생성 이미지와 실제 이미지 분포의 거리. 낮을수록 좋음</dd>
+    <dt><span class="mono">WER</span> 단어 오류율</dt><dd>(대체 + 삭제 + 삽입) ÷ 기준 단어 수. 음성 인식 평가</dd>
+    <dt><span class="mono">VLM</span></dt><dd>이미지 인코더와 LLM 을 연결해 이미지를 이해하는 비전 언어 모델</dd>
+  </dl>
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>PyTorch 로 작은 모델 하나를 학습해 보고, 같은 모델을 Keras 나 JAX 로도 써 본다 (<a href="python.html#l9">python.html#l9</a>)</li>
+    <li>작은 어텐션을 직접 구현해 인과 마스크와 KV 캐시가 같은 값을 내는지 확인한다</li>
+    <li>내 서비스의 요청 하나를 토큰 예산 표로 나누고, 캐시를 쓸 때 월 비용을 계산해 본다</li>
+    <li>관심 있는 오픈 모델 하나의 모델 카드와 LICENSE 를 끝까지 읽어 본다</li>
+    <li>Hugging Face 에서 작은 모델을 내려받아 토크나이저 출력(input_ids, attention_mask)을 직접 확인한다</li>
+    <li>내 업무 질문 50개로 후보 모델 두세 개를 직접 평가해 본다</li>
+    <li>같은 모델의 4비트 GGUF 를 Ollama 나 llama.cpp 로 돌려 메모리와 속도를 재 본다</li>
+    <li>vLLM 으로 서버를 띄워 동시 요청 수를 바꿔 가며 처리량과 p95 지연을 측정해 본다</li>
+    <li>에이전트와 도구 연결은 <a href="agenteng.html">agenteng.html</a>, 서버·컨테이너·배포는 <a href="aiback.html">aiback.html</a>, 보안과 가드레일은 <a href="aisec.html">aisec.html</a> 로 이어간다</li>
+    <li>LLM 서빙과 비용의 기본기는 <a href="llm.html#l10">llm.html#l10</a>, 전체 로드맵은 <a href="roadmap.html">roadmap.html</a> 에서 다시 확인한다</li>
+  </ul>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 모델 이름, 라이선스, 가격, 라이브러리 API 와 명령은 2026년 11월 공식 자료 확인 기준(2026-12-13 재검수)이며 바뀌는 속도가 빠르므로 사용 전에 각 공식 문서와 모델 카드에서 다시 확인하세요. 작성일 2026-11-30. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
+</footer>

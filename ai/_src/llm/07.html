@@ -1,0 +1,155 @@
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>파인튜닝과 PEFT</h2>
+  <p class="hook">수십억 개 가중치를 가진 모델을 고치려면 정말 전부 만져야 할까요? 겨우 0.4%만 학습해도 쓸 만하다면요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>프롬프트와 RAG로도 안 되는 일이 있습니다. 회사만의 말투, 정해진 출력 형식, 특수한 분야의 판단 방식처럼 모델의 <b>행동 자체</b>를 바꿔야 할 때입니다. 하지만 수십억 개 가중치(학습으로 얻은 숫자)를 전부 다시 학습하는 것은 비쌉니다. 그래서 <b>일부만 학습하는 PEFT</b>(Parameter-Efficient Fine-Tuning)가 표준이 되었습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>숙련된 요리사(사전학습 모델)에게 우리 가게 메뉴를 가르칩니다. 주방 전체를 다시 짓는 것이 전체 미세조정이고, 요리사는 그대로 두고 레시피 노트 한 권만 붙여 주는 것이 LoRA입니다. 다만 노트가 너무 얇으면 아주 새로운 기술은 가르치기 어렵습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">LoRA(Low-Rank Adaptation)</span>: 원래 가중치 W는 얼려 두고(바꾸지 않고), 바뀌는 양만 작은 두 행렬(숫자를 격자로 늘어놓은 것)의 곱 B·A(저랭크)로 학습합니다.</li>
+      <li><span class="term">QLoRA</span>: 원본 모델을 4비트로 양자화(숫자를 더 거칠게 줄여 저장하는 일)해 얼려 둔 채 LoRA를 학습합니다. 덕분에 메모리를 크게 줄입니다.</li>
+      <li><span class="term">파국적 망각(catastrophic forgetting)</span>: 새 데이터로 학습하다 기존 능력을 잃는 현상입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 두꺼운 사진첩 한 권(원래 가중치)을 통째로 다시 인쇄하는 대신, 얇은 스티커 두 장을 겹쳐 붙여서 사진을 살짝 바꿉니다. 사진첩은 그대로이고 스티커만 갈아 끼우면 됩니다.</p><p>숫자로는 4096×4096 행렬(16,777,216개) 대신 4096×8 과 8×4096 두 장(65,536개)만 학습합니다. 이것이 곧 <b>LoRA</b>의 저랭크 분해입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>1989 · 맥클로스키와 코헨</b>신경망이 새 작업을 배우면 이전 지식을 갑자기 많이 잃는 파국적 망각을 보고했습니다. <em>그런데</em> 새 작업마다 처음부터 학습하기엔 비쌉니다.</li>
+      <li><b>2017 · 크리스티아노 등</b>사람이 두 행동을 비교해 주는 선호만으로 강화학습(잘한 행동에 점수를 주며 배우는 학습)을 하는 방법을 보였습니다. 이는 훗날 RLHF의 기초가 되었습니다. <em>그런데</em> 단계가 복잡하고 불안정할 수 있습니다.</li>
+      <li><b>2019 · 훌스비 등</b>어댑터 모듈(작은 추가 부품)을 끼워 그 부분만 학습하는 방법을 제안했습니다. <em>그런데</em> 추론 때 층이 늘어나 답이 늦어질 수 있습니다.</li>
+      <li><b>2021 · 후 등(마이크로소프트)</b>LoRA로 바뀌는 양을 저랭크 행렬 한 쌍으로 학습했습니다. 그리고 학습이 끝난 뒤 원래 가중치와 합칠 수 있게 했습니다. <em>그런데</em> 기반 모델을 메모리에 올리는 일 자체가 여전히 무겁습니다.</li>
+      <li><b>2023 · 데트머스 등, 라파일로프 등</b>QLoRA가 4비트로 줄인 본체 위에서 LoRA를 학습하게 했습니다. DPO는 보상 모델 없이 선호를 학습하는 길을 열었습니다. <em>그런데</em> 맞춤 모델이 생겼으니 이제 모델이 도구까지 쓰며 스스로 일해야 합니다. 다음은 에이전트입니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">LoRA 학습 파라미터 손계산</div>
+    <div class="formula">W' = W + B·A , W는 d×d , B는 d×r , A는 r×d<small>r은 랭크(행렬의 폭을 정하는 작은 수)입니다. 학습하는 것은 A와 B뿐입니다</small></div>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">원래 한 행렬</span></summary><div class="pbody">d=4096 이면 W는 4096×4096 = 16,777,216 개.</div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">r=8 LoRA</span></summary><div class="pbody">B는 4096×8, A는 8×4096. 합 2×4096×8 = 65,536 개. 비율 65,536÷16,777,216 ≈ 0.39%.</div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">모델 전체</span></summary><div class="pbody">32층에서 질의(q)·값(v) 두 행렬에만 붙이면 32×2=64 개 행렬. 64×65,536 = 4,194,304 개, 약 420만. 수십억 개에 비하면 아주 작습니다.</div></details>
+    <ul class="plain">
+      <li>r을 키우면 표현력과 학습 파라미터가 r에 비례해서 늘어납니다.</li>
+      <li>학습 후 B·A를 W에 더해 합치면(merge) 답이 늦어지지 않습니다.</li>
+      <li>어댑터 파일만 따로 저장해 두었다가 작업마다 갈아 끼울 수 있습니다.</li>
+    </ul>
+    <p><b>QLoRA 메모리 감각</b>: 70억 개 파라미터를 16비트(2바이트)로 두면 가중치만 약 14GB, 4비트(0.5바이트)면 약 3.5GB. 다만 계산 중간값(활성값), 옵티마이저(학습을 돕는 계산 부품), 어댑터가 쓰는 메모리는 따로 듭니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">PEFT 방식 비교와 정렬</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>무엇을 학습</th></tr>
+      <tr><td class="id">어댑터</td><td>층 사이에 끼운 작은 모듈</td></tr>
+      <tr><td class="id">프리픽스 튜닝</td><td>각 층 앞에 붙는 학습 벡터</td></tr>
+      <tr><td class="id">프롬프트 튜닝</td><td>입력에 붙는 소프트 프롬프트(학습되는 임베딩)만</td></tr>
+      <tr><td class="id">LoRA</td><td>저랭크 행렬 쌍</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>RLHF</b>: 사람이 답을 비교해 매긴 선호로 보상 모델(답의 좋고 나쁨을 점수로 매기는 모델)을 만듭니다. 그다음 강화학습으로 모델을 사람 취향에 맞춥니다(정렬). 단계가 많고 불안정할 수 있습니다.</li>
+      <li><b>DPO</b>(Direct Preference Optimization): 보상 모델과 강화학습 없이, 좋은 답과 나쁜 답의 쌍으로 바로 학습합니다. 더 단순합니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>PEFT는 &quot;일부 파라미터만 학습&quot;하는 것이지 모델 크기를 줄이는 것이 아닙니다. 모델 크기를 줄이는 것은 양자화와 증류(10강)입니다. 그리고 QLoRA의 Q는 학습이 아니라, 얼려 둔 본체를 양자화했다는 뜻입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">데이터 준비와 선택표</div>
+    <ul class="plain">
+      <li><b>품질이 양보다 중요</b>: 적더라도 정확하고 일관된 예시가 낫습니다. 라벨(정답 표시) 오류와 중복은 없앱니다.</li>
+      <li><b>형식 통일</b>: 지시, 입력, 정답 항목을 늘 같은 모양으로 맞춥니다. 실제로 쓸 때의 형식과도 같아야 합니다.</li>
+      <li><b>분할</b>: 데이터를 학습용, 검증용, 시험용으로 나눕니다. 시험용은 학습에 쓰지 않습니다.</li>
+      <li><b>망각 줄이기</b>: 일반 데이터를 섞고, 학습률(한 번에 고치는 폭)을 낮추고, PEFT를 씁니다.</li>
+      <li><b>개인정보·저작권</b>을 점검한 뒤에 사용합니다(9강).</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>상황</th><th>먼저 고를 것</th></tr>
+      <tr><td class="id">지시가 불명확, 형식만 문제</td><td>프롬프트 개선, few-shot</td></tr>
+      <tr><td class="id">최신·내부 지식이 필요</td><td>RAG</td></tr>
+      <tr><td class="id">말투·행동·형식을 일관되게 바꿈</td><td>파인튜닝(PEFT)</td></tr>
+      <tr><td class="id">지식과 행동 모두</td><td>RAG + 파인튜닝 병행</td></tr>
+    </table></div>
+    <div class="note"><b>비용 순서</b> 프롬프트 → RAG → 파인튜닝 순으로 싸고 빠릅니다. 꼭 필요하다고 확인될 때만 오른쪽으로 갑니다. 파인튜닝은 지식을 넣는 데는 비효율적이고, 다시 학습시키는 일도 번거롭습니다.</div>
+    <div class="note"><b>파인튜닝 전에 확인할 세 가지</b> 첫째, 어댑터는 그 기반 모델에만 맞습니다. 기반 모델이 새 버전으로 바뀌거나 제공이 끝나면 다시 학습해야 합니다. 둘째, API 모델은 파인튜닝을 지원하는 모델이 따로 정해져 있으니 제공사 문서에서 먼저 확인합니다. 셋째, 평가 세트(9강) 없이 시작하면 좋아졌는지 알 수 없습니다. 요즘 모델은 프롬프트와 예시만으로 말투와 형식을 잘 따르므로, 파인튜닝은 그것으로 안 된다는 것을 숫자로 확인한 뒤에 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>한 장의 GPU로 650억 파라미터를</b>2023년 Dettmers 등은 QLoRA로 650억 파라미터 모델을 48GB 메모리의 GPU(계산용 그래픽 장치) 한 장에서 미세조정할 수 있다고 보고했습니다. 논문은 일반 16비트 미세조정에 필요한 메모리를 780GB 이상으로 제시하며 차이를 강조했습니다. 교훈은 양자화와 PEFT를 함께 쓰면 시작하기가 훨씬 쉬워진다는 점입니다.<small class="src">출처: Dettmers, Pagnoni, Holtzman, Zettlemoyer, QLoRA: Efficient Finetuning of Quantized LLMs, NeurIPS 2023</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">LoRA 파라미터 수와 랭크 확인하기</p><p class="pm">준비물: 파이썬과 NumPy · 약 8분</p><ol class="steps">
+        <li>행렬 하나의 전체 파라미터와 LoRA 파라미터를 비교합니다.<pre class="code"><code>d, r = 4096, 8
+full = d * d
+lora = 2 * d * r
+print(full, lora, round(lora / full * 100, 2))
+print(32 * 2 * lora)</code></pre><span class="out">예상 결과: 16777216 65536 0.39 그리고 4194304</span></li>
+        <li>두 작은 행렬의 곱이 랭크 r을 넘지 않는지 확인합니다.<pre class="code"><code>import numpy as np
+rng = np.random.default_rng(0)
+B = rng.normal(size=(64, 8))
+A = rng.normal(size=(8, 64))
+print(np.linalg.matrix_rank(B @ A))</code></pre><span class="out">예상 결과: 8  (64×64 행렬이지만 랭크는 8)</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> r을 16으로 바꿔 파라미터 수가 정확히 2배가 되는지 확인하세요. d를 1024로 바꾸면 비율이 어떻게 변하는지도 계산해 보세요.</p><details><summary>결과 확인</summary><p>r=16이면 131,072개로 2배입니다. d=1024, r=8 이면 2×1024×8=16,384 로 전체 1,048,576의 약 1.56% 입니다. d가 클수록 비율이 작아집니다. 위 코드는 실행 확인 완료(랭크 8은 이 시드에서 확인).</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>지식은 RAG, 행동은 파인튜닝</b> 바뀌는 사실은 검색으로, 굳어진 말투와 형식은 학습으로 해결합니다.</p><p><b>프, R, 파</b> 프롬프트, RAG, 파인튜닝 순으로 싸고 빠릅니다. 꼭 필요하다고 확인될 때만 오른쪽으로 갑니다.</p><p><b>LoRA는 2dr</b> 행렬 하나에 드는 학습 파라미터는 d×r 크기가 두 개라서 2×d×r입니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">LoRA 파라미터 수</p>
+      <p>가중치 행렬이 1024×1024 입니다. r=16 LoRA를 붙이면 학습 파라미터는 몇 개이고 원래의 몇 %입니까?</p>
+      <details><summary>힌트 1</summary><p>B는 1024×16, A는 16×1024 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>원래는 1024²=1,048,576 개입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>2×1024×16 = 32,768 개. 32,768÷1,048,576 = 0.03125, 즉 3.125%. r이 같아도 d가 클수록 비율은 더 작아집니다. 위의 d=4096 에서는 0.39% 였습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>LoRA에서 학습되는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="원래 가중치 W는 얼려 두고 갱신하지 않습니다. 전부 갱신하는 것은 전체 미세조정입니다.">모델의 모든 원래 가중치</button>
+        <button class="opt" type="button" data-why="토크나이저 어휘는 학습 대상이 아닙니다. LoRA는 가중치의 변화량을 작은 행렬로 학습합니다.">토크나이저 어휘 사전</button>
+        <button class="opt" type="button" data-ok>저랭크로 분해된 작은 행렬 A와 B</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>변화량 ΔW를 B·A로 근사해 학습합니다. 기억법: Low-Rank는 작은 두 행렬의 곱.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>파국적 망각을 줄이는 방법이 아닌 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="일반 데이터를 섞는 것은 망각을 줄이는 대표적 방법입니다. 기존 능력을 계속 연습시키는 효과가 있습니다.">기존 일반 데이터를 학습 데이터에 섞는다</button>
+        <button class="opt" type="button" data-ok>학습률을 매우 크게 하고 에폭을 늘린다</button>
+        <button class="opt" type="button" data-why="PEFT는 본체를 거의 건드리지 않아 망각을 줄입니다. 원래 가중치를 얼리는 효과 덕분입니다.">원래 가중치를 얼리는 PEFT를 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>학습률이 크고 오래 학습하면 원래 가중치에서 멀어져 망각이 심해집니다. 해결 방법은 낮은 학습률, 데이터 섞기, PEFT입니다. 한 줄 정리: 세게 오래 가르치면 옛것을 잊는다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>사내 규정이 매주 바뀌고, 답에 출처가 필요합니다. 가장 알맞은 접근은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="매주 재학습은 비용과 시간이 크고 출처 제시도 어렵습니다. 자주 바뀌는 지식에는 맞지 않습니다.">매주 파인튜닝으로 규정을 학습시킨다</button>
+        <button class="opt" type="button" data-ok>RAG로 최신 규정 문서를 검색해 근거와 함께 답하게 한다</button>
+        <button class="opt" type="button" data-why="한 번 적어 두고 갱신하지 않으면 매주 바뀌는 규정을 반영하지 못하고, 어느 조항이 근거인지도 보여 주기 어렵습니다. 프롬프트에 넣은 글은 모델에 영구 기억되지도 않습니다.">시스템 프롬프트에 규정을 한 번 적어 두고 이후에는 갱신하지 않는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>변하는 지식과 출처는 RAG, 변하지 않는 행동과 형식은 파인튜닝입니다. 지식은 RAG, 행동은 파인튜닝으로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>DPO에 대한 설명으로 옳은 것은? (Google Gen AI Leader 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이것은 RLHF의 구성입니다. DPO는 별도 보상 모델과 강화학습 루프 없이 선호 쌍으로 직접 최적화합니다.">보상 모델을 만든 뒤 강화학습으로 정책을 갱신한다</button>
+        <button class="opt" type="button" data-why="양자화는 숫자 정밀도를 낮추는 압축 기법입니다. DPO는 압축이 아니라 선호 정렬 방법입니다.">모델 가중치를 4비트로 압축한다</button>
+        <button class="opt" type="button" data-ok>선호 응답과 비선호 응답 쌍으로 모델을 직접 정렬한다</button>
+        <button class="opt" type="button" data-why="사전학습은 라벨 없는 대규모 텍스트로 하는 단계입니다. DPO는 그 이후 정렬 단계입니다.">대규모 말뭉치에서 언어 지식을 처음 익히는 단계다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>선택된 답과 거절된 답의 쌍을 이용해, 단순한 손실(틀린 정도를 재는 값)로 선호를 반영합니다. RLHF보다 단계가 적은 대안이라고 기억하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Google Gen AI Leader</span><span class="chip">NVIDIA Gen AI</span><span class="chip">AWS ML Engineer</span><span class="chip">Azure AI-103</span></div>
+    <p>프롬프트, RAG, 파인튜닝 중 상황에 맞는 것을 고르는 문제가 가장 흔합니다. PEFT와 LoRA의 목적도 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>랭크 r과 알파</b> LoRA가 얼마나 크게 반영될지를 정하는 설정값(하이퍼파라미터)입니다.</li>
+      <li><b>LoRA 직접 해 보기</b> 데이터 준비부터 QLoRA 학습까지의 실습은 <a href="defect.html#l9">defect.html#l9</a>, <a href="defect.html#l10">defect.html#l10</a> 에 있습니다.</li>
+      <li><b>학습 데이터 증강</b> 인공으로 만든 데이터(합성 데이터)의 품질 위험을 찾아보세요.</li>
+      <li><b>전이학습</b> 기본 개념(한 작업에서 배운 것을 다른 작업에 쓰는 학습)은 <a href="dl.html#l10">dl.html#l10</a> 에 있습니다.</li>
+      <li><b>평가 세트 분리</b> 과적합(학습 자료만 외워 버리는 일)을 막는 방법은 9강의 평가와 이어집니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>모델을 맞춤으로 만들었으니 이제 모델이 도구를 쓰며 스스로 일하게 하는 방법을 봅니다. 다음은 에이전트입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

@@ -1,0 +1,209 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>OWL: 뜻을 더 정밀하게</h2>
+  <p class="hook">어떤 동물이 개이면서 동시에 고양이라고 적혀 있어도, 아무 말 없이 받아들이는 시스템이 있습니다. 컴퓨터는 "아니다"라고 적어 주기 전까지 "모른다"로 보기 때문입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>RDFS(레슨 3)로는 "개는 동물이다" 정도만 쓸 수 있습니다. 그런데 현실의 규칙은 더 까다롭습니다. "개와 고양이는 겹치지 않는다", "보호자는 한 명뿐이다", "동물을 가진 사람은 반려인이다"처럼요. 이런 규칙을 컴퓨터가 계산할 수 있는 형태로 적는 언어가 <b>OWL</b>(오울, Web Ontology Language)입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>법원의 "증거 불충분"을 떠올려 보세요. 범행의 증거가 없다고 해서 "무죄"가 확정된 것은 아니고 단지 "알 수 없다"입니다. OWL의 세계도 같아서, 적혀 있지 않은 것은 거짓이 아니라 <b>아직 모르는 것</b>입니다. 반대로 은행 창구 장부는 "기록이 없으면 없는 거래"로 봅니다. 그 차이가 이 레슨의 가장 중요한 한계이자 특징입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">클래스 표현과 제약(restriction)</span>. 클래스를 교집합·합집합·여집합으로 조합하고, "어떤 속성으로 ○○와 이어진 것"이라는 조건(someValuesFrom, allValuesFrom, 개수)으로 새 클래스를 정의합니다.</li>
+      <li><span class="term">속성 특성</span>. 속성에 함수형, 역(inverse), 대칭, 추이(전달)적 같은 성질을 붙이면 추론기가 새 트리플을 끌어냅니다.</li>
+      <li><span class="term">개방 세계 가정(OWA, Open World Assumption)</span>과 <span class="term">유일 이름 가정 없음</span>. 적히지 않은 것은 거짓이 아니라 모르는 것이고, 이름이 다르다고 다른 대상이라고 단정하지 않습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> "반려인이란 동물의 보호자인 사람"이라고 정의해 둡니다. 그다음 사실을 적습니다. 미나는 초코의 보호자(<span class="mono">choco hasOwner mina</span>)이고 초코는 개입니다.</p>
+      <p>1단계, 속성 ownerOf는 hasOwner의 역이라서 "미나 ownerOf 초코"가 생깁니다. 2단계, 초코는 동물이므로 미나는 "동물과 ownerOf로 이어진 것"이 됩니다. 3단계, 그 정의에 맞으므로 미나는 반려인으로 분류됩니다. 이것이 곧 <b>정의된 클래스로 개체를 분류</b>한다는 뜻입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2004 · RDFS</b>클래스 계층과 속성의 정의역·치역은 쓸 수 있게 되었습니다. <em>그런데</em> 겹치지 않음, 개수, 정의 같은 정밀한 뜻은 쓸 수 없었습니다.</li>
+      <li><b>DAML+OIL</b>웹 온톨로지 언어로, OWL의 직접 전신입니다. W3C 문서는 OWL이 DAML+OIL을 개정한 것이라고 밝힙니다. <em>그런데</em> W3C 권고(정식 표준)는 아니었습니다.</li>
+      <li><b>2004-02 · OWL (W3C 권고)</b>Lite, DL, Full 세 부분 언어로 나왔습니다. DL은 표현력을 최대한 높이되 계산이 끝남이 보장되는 범위입니다. <em>그런데</em> 속성 연쇄나 자격 있는 개수 제약 같은 기능이 부족했습니다.</li>
+      <li><b>2009-10 · OWL 2 (W3C 권고, 2012-12 개정판)</b>기능이 늘고, 쓰임새별로 가볍게 쓰는 프로파일(EL, QL, RL)이 생겼습니다. <em>그런데</em> 이렇게 정밀한 뜻을 기계가 어떻게 계산하는지가 남았습니다. 다음 레슨 추론기로 넘어갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">클래스 표현과 제약</div>
+    <div class="tbl"><table>
+      <tr><th>OWL 말</th><th>뜻 (기호)</th></tr>
+      <tr><td class="id">intersectionOf</td><td>모두 만족 (⊓, 그리고)</td></tr>
+      <tr><td class="id">unionOf</td><td>하나라도 만족 (⊔, 또는)</td></tr>
+      <tr><td class="id">complementOf</td><td>그 클래스가 아님 (¬)</td></tr>
+      <tr><td class="id">someValuesFrom</td><td>적어도 하나는 C와 이어짐 (∃)</td></tr>
+      <tr><td class="id">allValuesFrom</td><td>이어진 것은 전부 C (∀)</td></tr>
+      <tr><td class="id">min/max/exactCardinality</td><td>이어진 개수가 최소, 최대, 정확히 n</td></tr>
+      <tr><td class="id">disjointWith</td><td>두 클래스에 공통 개체가 없음</td></tr>
+    </table></div>
+    <pre class="code"><code>ex:PetOwner owl:equivalentClass [
+  a owl:Restriction ;
+  owl:onProperty ex:ownerOf ;
+  owl:someValuesFrom ex:Animal ] .
+ex:Dog owl:disjointWith ex:Cat .</code></pre>
+    <p>대괄호 <span class="mono">[ ]</span>는 이름 없는 빈 노드(레슨 2)이고, 여기서는 "ownerOf로 Animal과 이어진 것"이라는 이름 없는 클래스를 만듭니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>allValuesFrom은 "있으면 전부 C여야 한다"입니다. 이어진 것이 하나도 없어도 참입니다. 그래서 "반드시 있다"를 뜻하려면 someValuesFrom이나 min 1을 써야 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">속성 특성과 필요조건 vs 필요충분조건</div>
+    <div class="tbl"><table>
+      <tr><th>특성</th><th>추론 · 예</th></tr>
+      <tr><td class="id">FunctionalProperty</td><td>주어마다 값이 최대 하나. 값이 둘이면 둘은 같은 대상(hasOwner)</td></tr>
+      <tr><td class="id">InverseFunctional</td><td>값마다 주어가 최대 하나(식별 속성). 값이 번호·글자(리터럴)인 속성은 OWL 2 DL 에서 owl:hasKey 로 적음</td></tr>
+      <tr><td class="id">SymmetricProperty</td><td>A p B 이면 B p A (friendOf)</td></tr>
+      <tr><td class="id">TransitiveProperty</td><td>A p B, B p C 이면 A p C (partOf)</td></tr>
+      <tr><td class="id">inverseOf</td><td>hasOwner의 역은 ownerOf</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>subClassOf (필요조건)</b>: Dog ⊑ Animal. 개이면 동물이지만, 동물이라고 개는 아닙니다. 한 방향만 추론됩니다.</li>
+      <li><b>equivalentClass (필요충분조건)</b>: PetOwner ≡ ∃ownerOf.Animal. 조건을 만족하면 PetOwner로 분류되고, PetOwner이면 조건을 만족합니다. 양방향입니다.</li>
+      <li><b>정의된 클래스</b>(defined class)는 equivalentClass로 쓴 클래스를 가리킵니다. 개체를 자동 분류하는 힘이 여기서 나옵니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>subClassOf로 정의하면 조건을 만족해도 그 클래스로 분류되지 않습니다. 자동 분류를 원하면 equivalentClass입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">개방 세계와 이름 문제</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>폐쇄 세계(CWA)</th><th>개방 세계(OWA)</th></tr>
+      <tr><td class="id">쓰는 곳</td><td>DB, SQL</td><td>OWL</td></tr>
+      <tr><td class="id">없는 사실</td><td>거짓</td><td>모름</td></tr>
+      <tr><td class="id">빠진 값</td><td>NULL, 오류로 잡음</td><td>그냥 아직 모름</td></tr>
+    </table></div>
+    <p>손으로 따라가 봅니다. <span class="mono">Dog ⊑ ≤1 hasOwner</span>(보호자는 최대 한 명)라는 규칙이 있고, 초코의 보호자로 mina와 minaKim이 적혀 있습니다. DB 사고방식이라면 "두 명이라 위반"입니다. 그런데 OWL은 이름이 다르다고 다른 사람이라고 단정하지 않아서(유일 이름 가정 없음) "mina와 minaKim은 같은 사람(<span class="mono">owl:sameAs</span>)"이라고 추론합니다. 오류가 나려면 <span class="mono">owl:differentFrom</span>으로 둘이 다르다고 따로 적어야 합니다(여럿을 한꺼번에 다르다고 적을 때는 <span class="mono">owl:AllDifferent</span>).</p>
+    <p><span class="mono">owl:sameAs</span>는 힘이 셉니다. 두 이름이 같은 대상이라고 하는 순간 한쪽에 적힌 모든 사실이 다른 쪽에도 참이 됩니다. "비슷하다", "관련 있다" 정도에 쓰면 엉뚱한 사실이 섞이므로, 완전히 같은 대상일 때만 씁니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>OWL에서 "보호자 정보가 빠졌다"는 오류가 아닙니다. 아직 모르는 것일 뿐입니다. 빠진 값을 잡는 일은 OWL이 아니라 검증 언어 SHACL(레슨 8)의 몫입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>OWL의 세 얼굴과 OWL 2</b>W3C의 2004년 OWL 문서는 OWL을 Lite, DL, Full의 세 부분 언어로 소개했습니다. 2009년의 OWL 2는 DL에 해당하는 부분이 SROIQ라는 기술 논리(레슨 6)에 대응한다고 설명하고, 용도별로 EL, QL, RL 세 프로파일을 둡니다. 정밀함과 계산 가능성 사이의 균형을 표준이 직접 설계해 둔 셈입니다.<small class="src">출처: W3C, OWL Web Ontology Language Overview(2004-02-10 권고), OWL 2 Document Overview(2판, 2012-12-11)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">owlrl로 OWL 규칙을 돌려 새 사실 얻기</p>
+      <p class="pm">준비물: 파이썬, pip install rdflib owlrl · 약 15분</p>
+      <ol class="steps">
+        <li>규칙(TBox)과 사실(ABox)을 적고 추론을 돌립니다.
+<pre class="code"><code>from rdflib import Graph, RDF, OWL, Namespace
+from owlrl import DeductiveClosure, OWLRL_Semantics
+EX = Namespace("http://example.org/")
+tbox = """
+@prefix ex: &lt;http://example.org/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+ex:Dog rdfs:subClassOf ex:Animal .
+ex:ownerOf owl:inverseOf ex:hasOwner .
+ex:hasOwner a owl:FunctionalProperty .
+ex:Dog owl:disjointWith ex:Cat .
+ex:PetOwner owl:equivalentClass [ a owl:Restriction ;
+    owl:onProperty ex:ownerOf ;
+    owl:someValuesFrom ex:Animal ] .
+"""
+abox = """ex:choco a ex:Dog ;
+    ex:hasOwner ex:mina, ex:minaKim ."""</code></pre></li>
+        <li>추론 결과를 확인합니다.
+<pre class="code"><code>g = Graph().parse(data=tbox + abox, format="turtle")
+DeductiveClosure(OWLRL_Semantics).expand(g)
+print((EX.mina, EX.ownerOf, EX.choco) in g)
+print((EX.mina, RDF.type, EX.PetOwner) in g)
+print((EX.mina, OWL.sameAs, EX.minaKim) in g)
+print((EX.choco, EX.treatedBy, None) in g)</code></pre><span class="out">예상 결과: True / True / True / False</span></li>
+        <li>개이면서 고양이인 개체를 넣어 모순을 만듭니다.
+<pre class="code"><code>bad = tbox + abox + "ex:nabi a ex:Dog, ex:Cat ."
+g2 = Graph().parse(data=bad, format="turtle")
+DeductiveClosure(OWLRL_Semantics).expand(g2)
+for s, p, o in g2:
+    if str(p).endswith("#error"):
+        print(o)</code></pre><span class="out">예상 결과: Disjoint classes http://example.org/Dog and http://example.org/Cat have a common individual http://example.org/nabi</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계의 abox 끝에 <span class="mono">ex:mina owl:differentFrom ex:minaKim .</span>을 붙이고(owl 접두어는 tbox에 선언되어 있습니다) 3단계처럼 오류 메시지를 출력해 보세요.</p>
+      <details><summary>결과 확인</summary><p>2단계에서 mina와 minaKim이 같은 사람이라고 추론되었고(sameAs), 초코의 treatedBy가 없어도 오류가 아니라 그냥 False입니다(개방 세계). 3단계에서는 disjointWith 위반이 오류 메시지로 나옵니다. 바꿔 보기에서는 함수형 속성 때문에 같은 대상이어야 하는데 differentFrom도 있어서 sameAs와 differentFrom을 함께 쓸 수 없다는 오류 메시지가 나옵니다. 메시지 문구는 버전에 따라 다를 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>∃는 있다, ∀는 전부</b> ∃(Exists)는 거꾸로 쓴 E, ∀(All)은 거꾸로 쓴 A입니다. some은 ∃, all은 ∀.</p><p><b>필요는 한 방향, 필요충분은 양방향</b> subClassOf 는 한 화살표, equivalentClass 는 양쪽 화살표입니다.</p><p><b>OWL은 증거 불충분, DB는 장부</b> 안 적혀 있으면 OWL은 모른다, DB는 없다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 분류가 안 되는 이유</p>
+      <p>"고양이 보호자(CatOwner)는 Cat과 ownerOf로 이어진 사람"이라고 <span class="mono">CatOwner rdfs:subClassOf [someValuesFrom Cat]</span>로 적고, 미나가 나비(고양이)의 보호자라는 사실을 넣었습니다. 그런데 미나가 CatOwner로 분류되지 않습니다. 범인은 무엇일까요?</p>
+      <details><summary>힌트 1</summary><p>subClassOf는 한 방향입니다. 조건을 만족하는 것이 클래스의 멤버라는 반대 방향이 있나요?</p></details>
+      <details><summary>힌트 2</summary><p>자동 분류가 되려면 필요충분 조건(양방향)이 필요합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 subClassOf입니다. 이 정의는 "CatOwner이면 조건을 만족한다"만 말하고, "조건을 만족하면 CatOwner다"는 말하지 않습니다. owl:equivalentClass로 바꾸면 미나가 조건(ownerOf로 Cat과 이어짐)을 만족하므로 CatOwner로 분류됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">내기: 모순일까 아닐까</p>
+      <p>규칙은 "Dog와 Cat은 disjoint"뿐입니다. (가) 나비는 Cat이라고만 적혀 있고 Dog인지는 적혀 있지 않다. (나) 나비가 Dog이면서 Cat이라고 적혀 있다. 어느 쪽이 모순일까요?</p>
+      <details><summary>힌트 1</summary><p>OWL은 적히지 않은 것을 거짓으로 보나요?</p></details>
+      <details><summary>힌트 2</summary><p>disjoint는 공통 개체가 있으면 위반입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(나)만 모순입니다. (가)는 나비가 Dog인지 모를 뿐이고 개방 세계에서는 문제가 없습니다. (나)는 두 클래스에 같은 개체가 들어 있어 disjointWith를 위반합니다. 실습 3단계가 이 상황입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>OWL의 개방 세계 가정에서, 그래프에 적혀 있지도 않고 규칙으로 끌어낼 수도 없는 문장은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="적히지 않은 것을 거짓으로 보는 쪽은 폐쇄 세계 가정(DB 방식)입니다. OWL은 반대로 판단을 미룹니다.">거짓으로 본다</button>
+        <button class="opt" type="button" data-why="적히지 않은 것이 자동으로 참이 되지는 않습니다. 규칙에서 끌어낼 수 있을 때만 참이 되며 그것은 추론입니다.">참으로 본다</button>
+        <button class="opt" type="button" data-ok>아직 모르는 것으로 본다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 개방 세계에서는 안 적힌 것이 모름입니다. 기억 한 줄: OWL은 증거 불충분, DB는 장부.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>조건을 만족하는 개체를 자동으로 그 클래스로 분류하게 하려면 어떻게 정의해야 할까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="subClassOf는 필요조건만 말해 한 방향입니다. 조건을 만족해도 그 클래스로 분류되지 않습니다.">rdfs:subClassOf로 조건 클래스의 하위로 둔다</button>
+        <button class="opt" type="button" data-why="disjointWith는 겹치지 않는다는 선언이라 분류를 일으키지 않습니다. 오히려 공통 개체가 있으면 모순입니다.">owl:disjointWith로 둔다</button>
+        <button class="opt" type="button" data-ok>owl:equivalentClass로 조건과 같다고 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 필요충분조건이어야 조건을 만족하는 개체가 그 클래스의 멤버가 됩니다. 기억 한 줄: 분류하려면 양방향.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>hasOwner가 함수형 속성이고 초코의 hasOwner로 mina와 minaKim이 적혀 있습니다. 유일 이름 가정이 없을 때 추론기의 결론은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>mina와 minaKim은 같은 대상(sameAs)이다</button>
+        <button class="opt" type="button" data-why="오류가 되려면 두 이름이 서로 다르다는 사실(differentFrom)이 따로 있어야 합니다. 이름이 다른 것만으로는 다른 대상이 되지 않습니다.">보호자가 둘이라 오류다</button>
+        <button class="opt" type="button" data-why="함수형 속성은 값이 최대 하나라는 제약입니다. 추론기는 값을 무시하지 않고 두 값이 같은 대상이라는 결론을 냅니다.">둘 중 먼저 적힌 값만 남긴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 이름이 달라도 같은 대상일 수 있다는 것이 유일 이름 가정 없음입니다. 다르다고 선언해야 모순이 됩니다. 기억 한 줄: 이름이 달라도 한 사람일 수 있다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 실전 유형</small>OWL에 대한 설명으로 옳지 않은 것은? (설계 리뷰 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>OWL은 폐쇄 세계를 가정하므로 빠진 값을 자동으로 오류로 잡는다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. partOf를 추이적 속성으로 선언하면 A가 B의 일부이고 B가 C의 일부일 때 A가 C의 일부라고 추론합니다.">추이적 속성은 A p B, B p C로부터 A p C를 끌어낸다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. someValuesFrom은 적어도 하나는 해당 클래스와 이어진다는 뜻(∃)입니다.">someValuesFrom은 적어도 하나가 그 클래스와 이어진다는 뜻이다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 필요충분조건으로 쓴 정의된 클래스는 조건에 맞는 개체를 분류하는 데 쓰입니다.">equivalentClass로 쓴 정의된 클래스는 개체 분류에 쓰인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). OWL은 개방 세계라서 빠진 값은 그냥 모름이며 오류가 아닙니다. 빠진 값 검증은 SHACL의 일입니다. 기억 한 줄: 빠진 값 점검은 SHACL.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span></div>
+    <p>직접 출제는 드뭅니다. 맞닿는 개념은 지식 표현에서 쓰는 클래스, 속성, 제약과 데이터 모델링의 제약 조건입니다. 폐쇄 세계 대 개방 세계의 차이는 DB 중심 시험과 비교해 이해해 두면 좋습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>OWL 2 Primer</b> W3C가 쉬운 말로 쓴 OWL 2 입문서입니다. w3.org에서 OWL 2 Primer를 찾아보세요.</li>
+      <li><b>속성 연쇄(property chain)</b> hasParent와 hasBrother를 이어 hasUncle을 만드는 OWL 2의 기능입니다.</li>
+      <li><b>OWL Full과 DL의 차이</b> Full은 표현이 자유롭지만 계산이 끝남을 보장하지 못합니다. 이유는 레슨 6에서 봅니다.</li>
+      <li><b>Protégé</b> 클릭으로 OWL을 쓰고 추론기를 돌려 볼 수 있는 무료 편집기입니다.</li>
+      <li><b>지식 표현</b> 알고리즘 쪽 배경은 <a href="algo.html#l9">algo.html#l9</a>을 참고하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>OWL로 뜻을 정밀하게 쓰게 되었습니다. 다음 <a href="#l6">레슨 6 추론기와 기술 논리</a>에서는 그 뜻으로 추론기가 어떤 일을 하고, 왜 표현력과 계산 비용이 맞교환인지 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

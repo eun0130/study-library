@@ -1,0 +1,226 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>온톨로지와 LLM, 그리고 운영</h2>
+  <p class="hook">LLM 은 말을 아주 잘하지만 "그 말이 어디서 나왔는지"는 잘 대지 못합니다. 지식 그래프는 근거는 대지만 사람이 만들어야 해서 비쌉니다. 이 둘이 서로의 약점을 메울 수 있을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>LLM(대규모 언어 모델)의 약점은 <b>환각</b>(없는 사실을 그럴듯하게 지어냄), <b>최신성</b>(학습 이후의 일을 모름), <b>근거</b>(왜 그렇게 답했는지 출처를 대기 어려움)입니다. 온톨로지와 지식 그래프의 약점은 <b>구축 비용</b>(사람이 설계하고 채워야 함)과 <b>경직성</b>(질문이 자유로운 문장으로 오면 다루기 어려움)입니다.</p>
+    <p>그래서 그래프는 LLM 에게 검증된 사실과 출처를 주고, LLM 은 그래프에게 자연어 입구와 초안 작성을 맡습니다. 이 레슨은 그 결합 방법과, 오래 굴리려면 필요한 운영 규칙을 다룹니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>LLM 은 말솜씨가 좋은 신입 직원이고, 지식 그래프는 검수된 사내 문서고입니다. 신입에게 "문서고에서 이 항목만 꺼내 보고, 그 안에서만 답하세요"라고 하면 실수가 줄고 출처도 댈 수 있습니다. 다만 문서고 자체가 틀려 있으면 신입은 틀린 내용을 자신 있게 전달합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">그래프로 LLM 의 근거 대기</span>. 질문에 필요한 하위 그래프만 SPARQL 로 뽑아 프롬프트 문맥에 넣습니다. 이것이 지식 그래프 기반 RAG 입니다. 문서 대신 사실 묶음을 검색하는 셈입니다(RAG 는 <a href="llm.html#l6">llm.html#l6</a>).</li>
+      <li><span class="term">온톨로지로 LLM 출력 제약·검증</span>. LLM 이 낸 SPARQL 이나 트리플을 스키마와 SHACL 로 걸러 냅니다. 이것을 <b>가드레일(guardrail)</b>이라고 부릅니다. 안전장치 역할입니다.</li>
+      <li><span class="term">LLM 으로 초안, 사람이 검수</span>. LLM 이 문서에서 클래스와 관계 후보를 뽑아 온톨로지 초안을 쓰면, 도메인 전문가가 고치고 승인합니다. 구축 비용을 줄이되 책임은 사람이 집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 보호자가 챗봇에 "초코는 누가 치료했나요?"라고 묻습니다. 챗봇은 먼저 그래프에서 초코에 관한 사실만 꺼냅니다. 보호자는 mina, 치료한 수의사는 Kim 입니다.</p>
+    <p>이 세 줄을 "아래 사실에서만 답하세요"라는 지시와 함께 LLM 에게 줍니다. 답은 "Kim 선생님입니다"가 되고, 근거로 어느 사실이었는지도 함께 보여 줄 수 있습니다. 이것이 곧 <b>그래프 기반 근거 대기</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2012 · 지식 그래프의 확산</b>앞 레슨처럼 검색과 데이터 공개에 지식 그래프가 쓰였습니다. <em>그런데</em> 질문은 문장으로 오고 질의 언어는 SPARQL 이라 일반 사용자가 쓰기 어려웠습니다.</li>
+      <li><b>2013 · TransE</b>Bordes, Usunier, García-Durán, Weston, Yakhnenko 가 NIPS 2013 에서 관계를 임베딩 공간의 이동(translation)으로 보는 방법을 냈습니다. 워드넷(WordNet)과 Freebase 에서 빠진 연결을 예측하는 데 성능을 보고했습니다. <em>그런데</em> 벡터만으로는 왜 그 연결이 맞는지 설명이 어렵습니다.</li>
+      <li><b>LLM 과 RAG 의 등장</b>자연어를 이해하는 LLM 이 입구를 맡고 외부 자료를 검색해 붙이는 RAG 가 퍼졌습니다. <em>그런데</em> 문서 조각 검색은 "전체 자료의 주제가 무엇인가" 같은 넓은 질문에 약했습니다.</li>
+      <li><b>2024-04 · GraphRAG</b>Microsoft Research 의 Edge 외 연구진이 「From Local to Global」 논문(arXiv, 2024-04-24 제출)에서, LLM 으로 문서에서 엔티티 그래프를 만들고 관련 묶음(커뮤니티)별 요약을 미리 만들어 두는 방식을 제안했습니다. 약 100만 토큰 규모 데이터에서 넓은 질문에 대한 답의 포괄성과 다양성이 기본 RAG 보다 높다고 보고했습니다. <em>그런데</em> LLM 이 만든 그래프는 틀릴 수 있고 스키마 보증이 없습니다.</li>
+      <li><b>지금 · 가드레일과 거버넌스</b>그래서 온톨로지와 SHACL 로 검증하고, 사람이 소유자가 되어 버전과 폐기를 관리하는 운영 방식이 필요해졌습니다. 이 책의 마지막 주제입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">네 가지 결합 패턴</div>
+    <div class="tbl"><table>
+      <tr><th>패턴</th><th>핵심과 주의</th></tr>
+      <tr><td class="id">그래프 RAG</td><td>질문 속 개체를 찾고 이웃 사실을 뽑아 문맥에 넣음. 몇 단계까지 뽑을지가 비용을 좌우</td></tr>
+      <tr><td class="id">자연어 → SPARQL</td><td>스키마(클래스, 속성)와 예시를 주고 질의를 쓰게 함. 실행 전 문법과 스키마 검사, 읽기 전용 권한이 안전</td></tr>
+      <tr><td class="id">출력 검증</td><td>LLM 이 낸 트리플을 SHACL 로 걸러 후보 그래프에 둠. 모양만 확인</td></tr>
+      <tr><td class="id">온톨로지 초안</td><td>문서에서 후보 클래스와 관계를 뽑음. 전문가가 승인해야 확정</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정 (GraphRAG vs 온톨로지)</b>GraphRAG 논문의 그래프는 LLM 이 문서에서 뽑은 엔티티 그래프입니다. 설계된 온톨로지와 SHACL 로 형식을 보증한 그래프와는 다릅니다. 같은 "그래프"라는 말에 속지 마세요. GraphRAG 의 local·global 검색과 변형은 <a href="rag.html#l10">rag.html#l10</a>에서 자세히 봅니다.</div>
+    <div class="note"><b>온톨로지 기반 추출과 자연어 → SPARQL 의 함정</b> (1) <b>온톨로지 기반 추출</b>: 문서에서 사실을 뽑을 때 LLM 에게 "아무 관계나"가 아니라 온톨로지의 클래스·속성 목록을 허용 어휘로 주고 그 안에서만 고르게 합니다. 뽑힌 이름은 기존 개체의 IRI 에 맞춰 붙이고(엔티티 링킹), SHACL 을 통과한 것만 후보 그래프에 둡니다. 어휘를 주지 않으면 같은 관계가 "치료함", "진료", "treated" 처럼 제각각 생깁니다. (2) <b>자연어 → SPARQL</b>: LLM 은 없는 속성 이름이나 IRI 를 그럴듯하게 지어냅니다. 스키마와 예시 질의를 주고, 생성된 질의에 쓰인 어휘가 실제 스키마에 있는지 검사한 뒤, 읽기 전용 권한에 시간 제한과 LIMIT 를 걸어 실행합니다. 결과가 비면 "없다"고 답하기 전에 질의가 틀렸을 가능성을 먼저 의심합니다. (3) 그래프에서 꺼낸 글자(이름, 설명)도 외부 입력입니다. 그 안의 지시문을 명령으로 따르지 않게 문맥과 지시를 분리합니다(<a href="llm.html#l9">llm.html#l9</a>).</div>
+    <div class="trap"><b>자주 틀리는 함정 (검증 통과 ≠ 사실)</b>SHACL 은 모양만 봅니다. 닥터 박이 수의사로 적혀 있고 형식이 맞아도 그 사람이 실제로 초코를 치료했는지는 모릅니다. 가드레일은 틀린 모양을 거르지, 틀린 내용을 모두 거르지는 못합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">지식 그래프 임베딩 맛보기: TransE</div>
+    <div class="formula">점수 d(h, r, t) = ‖h + r − t‖     손실 = max(0, γ + d(참) − d(거짓))<small>머리 개체 h 에 관계 r 을 더하면 꼬리 개체 t 근처에 놓이게 학습. 거리가 작을수록 그럴듯한 사실. γ 는 여유 간격</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">2차원 벡터로 따라가기</span></summary>
+      <div class="pbody"><p>h = (1, 0), r = (0, 1) 이면 h + r = (1, 1) 입니다. 참인 꼬리 t = (1, 1) 이면 거리 = ‖(0, 0)‖ = <b>0</b>.</p>
+      <p>거짓 꼬리 t′ = (2, 0) 이면 h + r − t′ = (−1, 1) 이고 거리 = √(1 + 1) = <b>√2 ≈ 1.41</b>. γ = 1 이면 손실 = max(0, 1 + 0 − 1.41) = <b>0</b>. 이미 충분히 떨어져 있으니 더 고치지 않습니다.</p>
+      <p>다른 거짓 꼬리 t″ = (1, 0.5) 이면 h + r − t″ = (0, 0.5) 이고 거리 = <b>0.5</b>. 손실 = max(0, 1 + 0 − 0.5) = <b>0.5</b>. 아직 너무 가까우니 벡터를 움직여 격차를 벌립니다.</p></div>
+    </details>
+    <p>쓰임은 <b>링크 예측</b>입니다. (초코, treatedBy, ?) 의 후보를 점수로 줄 세워 빠진 사실을 제안합니다. 일대다 관계에서는 한계가 있다고 알려져 있습니다. 제안된 사실은 근거 없는 추측이므로 검수 전까지 후보입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">온톨로지 정렬(매칭)</div>
+    <p>서로 다른 기관이 만든 온톨로지에서 <b>같은 뜻의 클래스</b>를 찾아 잇는 일입니다. 병원 A 의 Vet 과 병원 B 의 Veterinarian 이 같은 개념인지 판단합니다.</p>
+    <ul class="plain">
+      <li><b>후보 찾기</b>: 이름과 설명의 유사도, 상위·하위 클래스 구조 비교, 임베딩이나 LLM 의 제안을 씁니다.</li>
+      <li><b>확정하기</b>: 사람이 확인한 뒤 <code>owl:equivalentClass</code>(완전히 같음) 나 <code>skos:exactMatch</code>(거의 같은 뜻으로 교환 가능) 로 잇습니다. 확신이 약하면 <code>skos:closeMatch</code> 처럼 약한 연결을 씁니다.</li>
+      <li><b>평가</b>: 사람이 만든 정답 연결과 비교해 정밀도(찾은 것 중 맞는 비율)와 재현율(정답 중 찾은 비율)을 봅니다.</li>
+    </ul>
+    <div class="note"><b>조심할 점</b><code>owl:equivalentClass</code> 로 잘못 이으면 추론기가 두 클래스를 하나로 합쳐 버립니다. 약한 확신은 약한 연결로 표시하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">운영: 거버넌스와 평가, 그리고 만들지 말아야 할 때</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>해야 할 일</th></tr>
+      <tr><td class="id">소유자</td><td>클래스와 속성마다 책임 담당자와 변경 요청 창구를 둠</td></tr>
+      <tr><td class="id">버전</td><td>owl:versionIRI 와 변경 기록. 깨지는 변경(삭제, 의미 변경)과 호환 변경을 구분</td></tr>
+      <tr><td class="id">폐기</td><td>바로 지우지 않고 owl:deprecated true, 대체 용어와 이유를 남김</td></tr>
+      <tr><td class="id">평가</td><td>역량 질문 통과 수, SHACL 위반 수, 연결 안 된 클래스 비율, 질의 답 정확도</td></tr>
+    </table></div>
+    <p><b>만들지 말아야 할 때</b>(경험칙입니다. 정해진 규격이 아닙니다). 아래 중 둘 이상이면 표나 DB 로 충분할 수 있습니다.</p>
+    <ul class="plain">
+      <li>데이터가 하나의 표 모양이고 관계가 단순하다.</li>
+      <li>질문이 고정된 집계(합계, 평균)뿐이다.</li>
+      <li>용어를 오래 유지·관리할 소유자가 없다.</li>
+      <li>공유할 다른 조직이나 시스템이 없고, 뜻을 맞출 일도 없다.</li>
+    </ul>
+    <p>거버넌스와 데이터 품질 전반은 <a href="mlops.html#l2">mlops.html#l2</a>, LLM 평가·안전은 <a href="llm.html#l9">llm.html#l9</a>에서 이어 봅니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>GraphRAG: 문서 전체를 묻는 질문</b>Microsoft Research 의 Edge 외 연구진은 보통의 RAG 가 "자료 전체의 주요 주제는?" 같은 넓은 질문에서 약하다고 보았습니다. 그래서 LLM 으로 엔티티 그래프를 만들고 묶음별 요약을 미리 만들어, 질문 때 부분 답을 합치는 방법을 제안했습니다. 약 100만 토큰 규모 데이터에서 답의 포괄성과 다양성이 높아졌다고 보고했습니다. 교훈은 그래프가 질문 유형에 따라 도움이 된다는 점이며, 그래프는 LLM 이 만든 것이라 검증이 별도로 필요합니다.<small class="src">출처: Edge 외, From Local to Global: A Graph RAG Approach to Query-Focused Summarization, arXiv:2404.16130, 2024</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">그래프에서 문맥 뽑기, LLM 출력 걸러 내기</p>
+      <p class="pm">준비물: 파이썬, pip install rdflib pyshacl · 약 15분 · API 키 불필요</p>
+      <ol class="steps">
+        <li>작은 지식 그래프를 만듭니다.
+<pre class="code"><code>from rdflib import Graph, SH
+from pyshacl import validate
+
+kb = """@prefix ex: &lt;http://example.org/&gt; .
+ex:choco a ex:Dog ; ex:name "Choco" ;
+   ex:hasOwner ex:mina ; ex:treatedBy ex:drKim .
+ex:drKim a ex:Vet ; ex:name "Kim" .
+ex:mina a ex:Person ; ex:name "Mina" .
+ex:nabi a ex:Cat ; ex:name "Nabi" ;
+   ex:treatedBy ex:drKim .
+"""
+g = Graph().parse(data=kb, format="turtle")</code></pre></li>
+        <li>질문에 필요한 하위 그래프만 SPARQL 로 뽑아 프롬프트 문맥으로 만듭니다.
+<pre class="code"><code>q = """PREFIX ex: &lt;http://example.org/&gt;
+SELECT ?p ?o ?on WHERE { ex:choco ?p ?o .
+  FILTER(STRSTARTS(STR(?p), "http://example.org/"))
+  OPTIONAL { ?o ex:name ?on } } ORDER BY ?p"""
+facts = ["choco %s %s" % (str(r.p).split("/")[-1],
+         r.on or r.o) for r in g.query(q)]
+print("Answer only from these facts:")
+print("\n".join(facts))
+print("Q: Who treated Choco?")</code></pre><span class="out">예상 결과: Answer only from these facts: / choco hasOwner Mina / choco name Choco / choco treatedBy Kim / Q: Who treated Choco? (5줄)</span></li>
+        <li>가상의 LLM 이 낸 트리플 두 개와, 치료자는 수의사여야 한다는 셰이프를 만듭니다.
+<pre class="code"><code>shapes = """@prefix ex: &lt;http://example.org/&gt; .
+@prefix sh: &lt;http://www.w3.org/ns/shacl#&gt; .
+ex:TreatShape a sh:NodeShape ;
+  sh:targetSubjectsOf ex:treatedBy ;
+  sh:property [ sh:path ex:treatedBy ;
+                sh:class ex:Vet ] .
+"""
+llm = """@prefix ex: &lt;http://example.org/&gt; .
+ex:bori ex:treatedBy ex:drKim .
+ex:mina ex:treatedBy ex:choco .
+"""
+cand = Graph().parse(data=llm, format="turtle")</code></pre></li>
+        <li>기존 그래프와 합쳐 검증하고, 위반한 주어의 트리플은 거릅니다.
+<pre class="code"><code>sg = Graph().parse(data=shapes, format="turtle")
+ok, rep, _ = validate(g + cand, shacl_graph=sg)
+bad = set(rep.objects(None, SH.focusNode))
+for s, p, o in sorted(cand):
+    tag = "REJECT" if s in bad else "KEEP"
+    print(tag, str(s).split("/")[-1], str(o).split("/")[-1])</code></pre><span class="out">예상 결과: KEEP bori drKim / REJECT mina choco (두 줄)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 2단계의 출력 전체를 챗봇에 붙여 넣고, 같은 질문을 문맥 없이도 물어 비교해 보세요. 관찰할 점: 문맥이 있을 때 답이 사실 줄에 얼마나 묶이는지, 문맥에 없는 정보를 물으면 모른다고 하는지 지어내는지를 봅니다(결과는 모델과 시점에 따라 다릅니다). 또 llm 의 두 번째 줄을 <code>ex:mina ex:treatedBy ex:drKim .</code> 으로 바꾸면 어떻게 될지 예상해 보세요.</p>
+      <details><summary>결과 확인</summary><p>미나는 Person 이지만 treatedBy 의 값 drKim 이 Vet 이므로 셰이프를 통과해 KEEP 이 됩니다. 사람이 수의사에게 치료받는다는 문장이 의미상 이상해도, 셰이프에 그 규칙이 없으면 거르지 못합니다. 이것이 가드레일의 한계입니다. 걸러 내는 규칙은 사람이 설계한 만큼만 작동합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>뽑고, 넣고, 거르고, 검수</b> 그래프 활용 4동작입니다. 하위 그래프를 뽑고, 문맥에 넣고, 출력을 거르고, 사람이 검수합니다.</p>
+    <p><b>통과는 접수, 진실은 검수</b> SHACL 통과는 모양이 맞다는 뜻이지 사실이라는 보증이 아닙니다.</p>
+    <p><b>지우지 말고 폐기 표시</b> 옛 용어는 deprecated 로 두고 대체어를 적습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">환각 범인 찾기</p>
+      <p>LLM 이 낸 트리플 셋 중 실습의 TreatShape(treatedBy 의 값은 Vet)가 걸러 내는 것과 못 걸러 내는 것을 나누세요. (가) ex:bori ex:treatedBy ex:drKim (나) ex:mina ex:treatedBy ex:choco (다) ex:bori ex:treatedBy ex:drPark. 단 drPark 는 그래프에 Vet 으로 있지만 실제로 보리를 본 적은 없습니다.</p>
+      <details><summary>힌트 1</summary><p>셰이프가 검사하는 것은 값의 클래스입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(다)의 문제는 모양일까요, 내용일까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(나)만 걸러집니다. choco 는 Dog 이지 Vet 이 아니기 때문입니다. (가)와 (다)는 값이 Vet 이라 모양이 맞아 통과합니다. 그런데 (다)가 거짓일 수 있으므로 검증이 못 잡습니다. 그래서 가드레일 뒤에 근거 확인이나 사람 검수 단계가 필요합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">온톨로지를 만들까 말까</p>
+      <p>세 팀이 각각 온톨로지를 요청했습니다. (A) 한 개 지점의 일일 매출 표를 월별로 합산, (B) 병원 세 곳의 진료 기록을 같은 용어로 합쳐 질의, (C) 옛 용어를 수시로 바꾸지만 관리 담당자가 없는 임시 목록. 판단하고 이유를 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>공유와 뜻 맞추기가 필요한가요?</p></details>
+      <details><summary>힌트 2</summary><p>유지할 소유자가 있나요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(A)는 표와 집계로 충분하므로 만들지 않습니다. (B)는 여러 조직의 용어를 맞춰 질의해야 하므로 온톨로지가 후보입니다. (C)는 소유자가 없고 자주 바뀌어 유지 비용만 늘 가능성이 큽니다. 소유자를 먼저 정하고 나서 판단합니다. 경험칙 기준이므로 상황에 따라 달라집니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>지식 그래프가 LLM 의 약점 중 가장 직접 보완하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="문장을 부드럽게 쓰는 일은 오히려 LLM 의 강점입니다. 그래프가 보완하는 것은 근거와 정확한 사실입니다.">문장을 더 매끄럽게 쓰는 능력</button>
+        <button class="opt" type="button" data-why="모델 안의 숫자(파라미터)를 줄이는 것은 경량화 기법의 일이며 지식 그래프 연결과는 다른 이야기입니다.">모델의 파라미터 수</button>
+        <button class="opt" type="button" data-ok>답의 근거와 출처를 댈 수 있는 검증된 사실</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 그래프는 근거 있는 사실을 줍니다. 뽑고, 넣고, 거르고, 검수 순서로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>TransE 에서 h = (0, 1), r = (1, 1), t = (1, 3) 일 때 거리 ‖h + r − t‖ 는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0 이 되려면 h + r 이 t 와 같아야 합니다. h + r 은 (1, 2) 이고 t 는 (1, 3) 이라 다릅니다.">0</button>
+        <button class="opt" type="button" data-ok>1</button>
+        <button class="opt" type="button" data-why="√2 는 차이 벡터가 (1, 1) 처럼 두 성분이 모두 1 일 때입니다. 여기서는 (0, −1) 이라 거리는 1 입니다.">약 1.41</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. h + r = (1, 2), 거기서 t = (1, 3) 을 빼면 (0, −1), 길이는 1 입니다. 더하고, 빼고, 길이를 재면 됩니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>LLM 이 문서에서 뽑은 트리플을 운영 지식 그래프에 반영하는 가장 알맞은 절차는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="바로 넣으면 틀린 사실이 섞여 쌓입니다. 모양이 맞아도 내용이 틀릴 수 있으므로 검증과 검수 단계가 필요합니다.">LLM 이 확신하면 바로 운영 그래프에 넣는다</button>
+        <button class="opt" type="button" data-ok>후보 그래프에 모아 SHACL 로 거르고 사람이 검수한 뒤 병합한다</button>
+        <button class="opt" type="button" data-why="SHACL 만으로 사실을 확인할 수는 없습니다. 통과해도 틀린 내용이 있을 수 있으니 사람 검수를 생략하면 안 됩니다.">SHACL 을 통과하면 검수 없이 병합한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 후보, 자동 검증, 사람 검수, 병합 순서입니다. 통과는 접수, 진실은 검수입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 실전 유형</small>지식 그래프와 LLM 의 결합에 관한 설명으로 옳지 않은 것은? (설계 리뷰 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 질문 속 개체의 이웃 사실을 SPARQL 로 뽑아 문맥으로 주는 것이 그래프 기반 RAG 의 기본입니다.">질문에 필요한 하위 그래프를 뽑아 프롬프트 문맥으로 쓸 수 있다</button>
+        <button class="opt" type="button" data-ok>GraphRAG 논문의 그래프는 사람이 설계한 OWL 온톨로지이다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 임베딩으로 제안한 연결은 근거가 약한 후보이므로 검수가 필요합니다.">TransE 의 링크 예측 결과는 검수 전까지 후보로 다룬다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 옛 용어는 지우지 않고 owl:deprecated 로 표시하고 대체어를 남기는 것이 좋습니다.">폐기할 용어는 deprecated 로 표시하고 대체어를 적는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>옳지 않은 것은 두 번째입니다. GraphRAG 는 LLM 이 문서에서 엔티티 그래프를 만듭니다. 설계된 온톨로지와는 다릅니다. 같은 말 그래프에 속지 않기.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Azure AI Engineer</span><span class="chip">Google ML Engineer</span></div>
+    <p>직접 출제는 드뭅니다. 맞닿는 개념은 지식 기반을 붙이는 RAG 구성과 근거 있는 생성(grounding)입니다. 어떤 시험의 어느 영역에 들어가는지는 공식 시험 안내에서 확인하세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>GraphRAG 구현체</b> 논문과 공개 구현을 읽고 엔티티 추출, 커뮤니티 요약 단계를 직접 따라가 보세요. 검색 방식별 차이는 <a href="rag.html#l10">rag.html#l10</a>에 있습니다.</li>
+      <li><b>Text-to-SPARQL 평가</b> 생성한 질의가 실행되는지, 결과가 맞는지를 나누어 재는 방법을 찾아보세요.</li>
+      <li><b>KG 임베딩 평가</b> 정답이 몇 위에 오는지(Hits@k) 등 링크 예측 지표를 알아보세요.</li>
+      <li><b>온톨로지 정렬 대회</b> 매칭 시스템을 비교하는 평가 사례를 찾아 정밀도·재현율을 읽어 보세요.</li>
+      <li><b>SHACL 1.2</b> 2026-12 확인 기준 작업 초안입니다. 진행 상태를 w3.org 에서 확인하고 달라지는 점을 정리해 보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>온톨로지로 뜻을 붙이고, 추론하고, 검증하고, LLM 과 묶어 운영하는 길까지 왔습니다. 이어서 LLM 쪽을 더 깊게 보려면 <a href="llm.html#l6">llm.html#l6</a> RAG 와 <a href="llm.html#l8">llm.html#l8</a> 에이전트로 가세요. 아래 <a href="#glossary">용어집과 한 장 요약</a>으로 전체를 정리합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

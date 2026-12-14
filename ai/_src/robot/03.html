@@ -1,0 +1,177 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>좌표와 운동학: 팔은 어디에 있나</h2>
+  <p class="hook">관절 각도를 알면 손끝 위치는 공식 한 줄로 딱 하나 나옵니다. 거꾸로 손끝 위치에서 각도를 구하면 답이 두 개일 수도, 하나도 없을 수도 있습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>창고 선반 위의 상자를 집으려면 팔 끝이 그 좌표에 가야 합니다. 그런데 모터가 움직이는 것은 손끝이 아니라 관절입니다. 그러므로 관절 각도와 손끝 위치를 오가는 계산이 필요합니다.</p><p>이 계산을 운동학(kinematics, 힘은 따지지 않고 움직임의 기하만 다루는 분야)이라 합니다. 이 계산이 되어야 다음 레슨의 제어도, 레슨 6 의 경로 계획도 가능합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>사람이 어깨와 팔꿈치를 굽혀 컵에 손을 뻗는 장면을 떠올리세요. 어깨와 팔꿈치 각도를 알면 손이 어디 있는지 정해집니다(정기구학). 반대로 컵 위치만 알고 어깨·팔꿈치를 어떻게 굽힐지 정하는 것은 어렵고, 팔꿈치를 위로 들거나 아래로 내리는 두 가지 방법이 있습니다(역기구학). 다만 사람은 이 계산을 의식하지 않고 몸이 알아서 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">좌표계(프레임)</span>. 위치와 방향을 재는 기준입니다. 바닥에 붙은 세계 프레임, 팔 뿌리의 베이스 프레임, 손끝의 도구 프레임처럼 여러 개를 겹쳐 씁니다.</li>
+      <li><span class="term">정기구학(FK)과 역기구학(IK)</span>. FK 는 관절 각도 → 손끝 위치, 답이 하나입니다. IK 는 손끝 위치 → 관절 각도, 답이 0 개, 1 개, 여러 개일 수 있습니다.</li>
+      <li><span class="term">작업공간·특이점·자코비안</span>. 닿을 수 있는 영역이 작업공간, 특정 방향으로 움직이기 어려워지는 자세가 특이점, 관절 속도와 손끝 속도를 이어 주는 행렬이 자코비안(Jacobian)입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 길이 1 인 막대 두 개를 핀으로 이은 자를 책상 위 원점에 고정합니다. 첫 막대를 x 축 방향(0°)에 놓고, 둘째를 위로 직각(90°)으로 꺾으면 끝점은 어디일까요?</p><p>첫 막대가 오른쪽으로 1, 둘째가 위로 1 이므로 끝점은 (1, 1) 입니다. 이렇게 각도에서 끝점을 구하는 것이 <b>정기구학</b>이고, (1, 1) 에서 각도를 거꾸로 찾는 것이 <b>역기구학</b>입니다. 아미의 팔이 바로 이 자입니다(L1 = L2 = 1).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1955 · 드나비·하르텐베르크</b>자크 드나비(Denavit)와 리처드 하르텐베르크(Hartenberg)가 기계 연결부를 행렬로 쓰는 표기법을 논문(Journal of Applied Mechanics, 1955)에 발표했습니다. 지금의 DH 파라미터입니다. <em>그런데</em> 이것을 컴퓨터 제어 로봇 팔에 어떻게 쓸지는 아직 열려 있었습니다.</li>
+      <li><b>1969 · 스탠퍼드 팔</b>빅터 샤인먼이 스탠퍼드에서 만든 전기식 6축 팔은 닫힌 형태(closed-form)의 역기구학 해가 나오도록 설계되어 교육 예제로 자주 쓰입니다. <em>그런데</em> 팔마다 계산 방식이 제각각이었습니다.</li>
+      <li><b>1981 · 리처드 폴의 교재</b>리처드 폴(Paul)의 책 「Robot Manipulators: Mathematics, Programming, and Control」(MIT Press, 1981)이 동차변환(homogeneous transformation)으로 로봇 팔 계산을 정리했습니다. <em>그런데</em> 목표 각도를 알아도 모터가 그 각도로 정확히 가게 하는 일은 따로 남습니다. 다음 레슨의 제어입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">회전행렬과 동차변환</div>
+    <p>평면에서 점을 각도 θ 만큼 돌리는 2D 회전행렬은 아래와 같습니다. 행렬이 낯설면 <a href="math.html#l2">math.html#l2</a>를 보세요.</p>
+    <div class="formula">R(θ) = [ cosθ  −sinθ ; sinθ  cosθ ]<small>행은 세미콜론으로 구분. 점 (x, y) 에 곱하면 원점 기준 θ 만큼 반시계로 회전한 점이 나옵니다</small></div>
+    <p>숫자 예: 점 (1, 0) 을 90° 돌리면 cos90 = 0, sin90 = 1 이므로 (0×1 − 1×0, 1×1 + 0×0) = <b>(0, 1)</b>. 맞습니다. x 축 위의 점이 y 축 위로 올라왔습니다.</p>
+    <p>회전만으로는 이동을 못 쓰므로 3D 에서는 회전 R(3×3)과 이동 p(3×1)를 한 개의 4×4 행렬 T = [ R p ; 0 0 0 1 ]로 묶습니다. 이것이 <span class="term">동차변환</span>입니다. 이 행렬들을 곱하면 프레임 사이의 변환이 이어지므로, 팔뿌리에서 손끝까지 링크마다 T 를 곱하면 정기구학이 됩니다. 이 방식이 레슨 7 의 tf2 와 같은 아이디어입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">2링크 평면 팔의 정·역기구학</div>
+    <div class="formula">x = L1 cos q1 + L2 cos(q1+q2) , y = L1 sin q1 + L2 sin(q1+q2)<small>정기구학. q1 은 어깨, q2 는 팔꿈치 각도(앞 링크 기준), L1, L2 는 링크 길이</small></div>
+    <p>숫자 예(FK): L1 = L2 = 1, q1 = 30°, q2 = 60° 이면 x = cos30 + cos90 = 0.866 + 0 = <b>0.866</b>, y = sin30 + sin90 = 0.5 + 1 = <b>1.5</b>.</p>
+    <div class="formula">cos q2 = (x² + y² − L1² − L2²) ÷ (2 L1 L2) , q1 = atan2(y, x) − atan2(L2 sin q2, L1 + L2 cos q2)<small>역기구학 닫힌 해. q2 의 부호가 ± 두 가지라 해가 2개가 나옵니다</small></div>
+    <p>숫자 예(IK): 목표 (1, 1). cos q2 = (1 + 1 − 1 − 1) ÷ 2 = 0 이므로 q2 = ±90°. q2 = +90° 면 q1 = 45° − atan2(1, 1) = 45° − 45° = <b>0°</b>. q2 = −90° 면 q1 = 45° − atan2(−1, 1) = 45° + 45° = <b>90°</b>. 해가 두 개입니다(팔꿈치 아래 / 위).</p>
+    <p>도달 범위: 손끝 거리 r 는 |L1 − L2| ≤ r ≤ L1 + L2 이어야 합니다. L1 = L2 = 1 이면 0 ≤ r ≤ 2 이고, 작업공간은 반지름 2 인 원판입니다. 목표 (2, 1) 은 r² = 5 &gt; 4 라 cos q2 = 1.5 이고, −1 과 1 사이를 벗어나므로 <b>해가 없습니다</b>.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>정기구학은 각도가 정해지면 손끝이 딱 하나, 역기구학은 해가 0 개, 1 개, 2 개 또는 무한히 많을 수 있습니다. 순서를 바꿔 말하지 마세요. 또 해가 두 개일 때 둘 다 수학적으로 맞으므로, 장애물과 관절 한계를 보고 하나를 고르는 것은 계획의 몫입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">특이점, 자코비안, 그리고 바퀴 로봇</div>
+    <p>자코비안 J 는 관절 속도에서 손끝 속도를 만드는 행렬입니다(손끝 속도 = J × 관절 속도). 2링크 평면 팔에서 J 의 행렬식은 <b>L1 L2 sin q2</b> 입니다. q2 = 90° 이면 1×1×1 = 1, q2 = 0°(완전히 뻗음)이면 0 입니다. 0 이면 특이점이라 손끝이 팔 방향으로는 속도를 낼 수 없고, 같은 속도를 내려면 관절이 매우 빨리 돌아야 합니다. 완전히 뻗거나 접은 자세 근처를 피하는 이유입니다.</p>
+    <p>DH 파라미터는 링크마다 4개 값(a, α, d, θ)으로 프레임 사이의 관계를 쓰는 규칙이라는 이름만 기억하면 됩니다.</p>
+    <p>토리 같은 차동 구동(바퀴 두 개를 따로 돌리는 방식)의 기구학은 한 줄입니다. 바퀴 간격 b, 오른쪽·왼쪽 바퀴 속도 vR, vL 이면 몸 앞쪽 속도 v = (vR + vL) ÷ 2, 회전 속도 ω = (vR − vL) ÷ b 입니다. 숫자 예: vR = 0.6, vL = 0.4 m/s, b = 0.4 m 이면 v = 0.5 m/s, ω = 0.2 ÷ 0.4 = 0.5 rad/s 로 왼쪽으로 호를 그리며 갑니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>팔의 특이점은 해가 없는 곳이 아니라 해는 있는데 움직이기 어려운 자세입니다. IK 해가 없는 것(도달 불가)과 혼동하지 마세요. (2, 0)은 도달 가능하지만 q2 = 0 이라 특이점입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>스탠퍼드 팔: 풀기 쉽게 만든 팔</b>1969년 스탠퍼드에서 빅터 샤인먼이 만든 6축 팔은 전기 모터만 쓰고 컴퓨터로 제어되며, 역기구학의 닫힌 해가 나오도록 설계되었습니다. 이 설계는 이후 로봇 운동학 교재의 단골 예제가 되었습니다. 손끝 좌표를 계산하는 수식이 단순해야 당시 컴퓨터로도 실시간에 풀 수 있었다는 점이 교훈입니다.<small class="src">출처: Wikipedia Stanford arm 항목, Robohub, Victor Scheinman 추모글</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">아미의 정기구학과 역기구학 직접 풀어 보기</p>
+      <p class="pm">준비물: 파이썬 + numpy · 약 12분</p>
+      <ol class="steps">
+        <li>L1 = L2 = 1 인 2링크 팔의 FK 와 IK 함수를 만듭니다.
+<pre class="code"><code>import numpy as np
+L1 = L2 = 1.0
+def fk(q1, q2):
+    x = L1*np.cos(q1) + L2*np.cos(q1+q2)
+    y = L1*np.sin(q1) + L2*np.sin(q1+q2)
+    return x, y
+def ik(x, y):
+    c2 = (x*x + y*y - L1*L1 - L2*L2) / (2*L1*L2)
+    if abs(c2) &gt; 1:
+        return []
+    out = []
+    for s in (1, -1):
+        q2 = s*np.arccos(c2)
+        a = np.arctan2(L2*np.sin(q2), L1 + L2*np.cos(q2))
+        out.append((np.arctan2(y, x) - a, q2))
+    return out</code></pre></li>
+        <li>q1 = 30°, q2 = 60° 의 손끝 위치를 구합니다.
+<pre class="code"><code>x, y = fk(np.radians(30), np.radians(60))
+print(round(x, 3), round(y, 3))</code></pre><span class="out">예상 결과: 0.866 1.5</span></li>
+        <li>목표 (1, 1) 의 IK 해를 모두 구하고, 각각을 FK 에 넣어 되돌려 봅니다.
+<pre class="code"><code>for q1, q2 in ik(1.0, 1.0):
+    x, y = fk(q1, q2)
+    print(round(np.degrees(q1)), round(np.degrees(q2)),
+          round(x, 2), round(y, 2))</code></pre><span class="out">예상 결과: 0 90 1.0 1.0 / 90 -90 1.0 1.0</span></li>
+        <li>닿지 않는 점과 토리의 바퀴 속도입니다.
+<pre class="code"><code>print(ik(2.0, 1.0))
+vR, vL, b = 0.6, 0.4, 0.4
+print((vR + vL) / 2, round((vR - vL) / b, 2))</code></pre><span class="out">예상 결과: [] / 0.5 0.5</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 3번의 목표를 (2.0, 0.0) 으로 바꾸고 돌려 보세요. 해는 몇 개처럼 보이고, 왜 그럴까요?</p>
+      <details><summary>결과 확인</summary><p>두 해가 모두 q1 = 0, q2 = 0 으로 같습니다(c2 = 1 이라 ±arccos 가 둘 다 0). 팔이 일직선으로 쭉 뻗은 경계이고 해가 하나로 합쳐진 특이점입니다. 해 하나, 그러나 자코비안 행렬식 L1 L2 sin q2 = 0 입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>정은 하나, 역은 여럿</b> 정기구학(각도 → 위치)은 답이 하나, 역기구학(위치 → 각도)은 0, 1, 2, 무한. 팔꿈치 위·아래가 두 해의 모습입니다.</p><p><b>뻗으면 특이, 닿으면 해</b> 완전히 뻗거나 접으면 sin q2 = 0 이라 특이점입니다.</p><p><b>차동은 평균과 차이</b> 속도는 두 바퀴의 평균, 회전은 두 바퀴의 차이를 간격으로 나눈 값입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">손으로 FK</p>
+      <p>L1 = L2 = 1 인 아미가 q1 = 60°, q2 = −60° 일 때 손끝 위치를 구하세요. (cos60 = 0.5, sin60 = 0.866)</p>
+      <details><summary>힌트 1</summary><p>q1 + q2 = 0° 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>x = cos60 + cos0, y = sin60 + sin0 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>x = 0.5 + 1 = <b>1.5</b>, y = 0.866 + 0 = <b>0.866</b>. 손끝은 (1.5, 0.87)입니다. 둘째 링크가 x 축과 나란히 누운 모양입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">토리 역할극: 제자리 회전</p>
+      <p>토리(바퀴 간격 b = 0.3 m)가 제자리에서 돌려면 두 바퀴 속도를 어떻게 정해야 할까요? vR = 0.3, vL = −0.3 m/s 이면 v 와 ω 는 얼마인가요?</p>
+      <details><summary>힌트 1</summary><p>앞으로 가는 속도 v = 0 이어야 제자리입니다. 두 바퀴가 서로 반대 방향이면 평균은?</p></details>
+      <details><summary>힌트 2</summary><p>ω = (vR − vL) ÷ b 에 대입해 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>v = (0.3 + (−0.3)) ÷ 2 = <b>0</b>. ω = (0.3 − (−0.3)) ÷ 0.3 = 0.6 ÷ 0.3 = <b>2 rad/s</b> 로 제자리에서 왼쪽으로 돕니다. 한쪽을 멈추면 v ≠ 0 이어서 호를 그립니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>정기구학(FK)이 하는 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="손끝 위치에서 관절 각도를 구하는 것은 역기구학입니다. 정기구학은 반대 방향 계산입니다.">손끝 위치로 관절 각도를 구한다</button>
+        <button class="opt" type="button" data-ok>관절 각도로 손끝 위치를 구한다</button>
+        <button class="opt" type="button" data-why="모터가 내는 힘과 속도를 다루는 것은 동역학과 제어입니다. 운동학은 힘을 따지지 않는 기하 계산입니다.">모터 토크로 가속도를 구한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. 각도를 넣으면 손끝이 하나로 정해집니다. 기억 한 줄: 정은 각도에서 위치, 답은 하나.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>L1 = L2 = 1 인 평면 2링크 팔이 목표점 (3, 0) 에 닿을 수 있는가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="해가 2개인 경우는 목표가 작업공간 안쪽에 있을 때입니다. 이 팔의 최대 도달 거리는 2 이므로 3 은 범위 밖입니다.">닿을 수 있고 해가 2개다</button>
+        <button class="opt" type="button" data-why="해가 1개인 경우는 팔을 완전히 뻗은 경계(거리 2)일 때입니다. 3 은 그보다 멀어 닿지 못합니다.">닿을 수 있고 해가 1개다</button>
+        <button class="opt" type="button" data-ok>닿을 수 없다. 최대 도달 거리가 L1 + L2 = 2 이기 때문이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. cos q2 = (9 − 2) ÷ 2 = 3.5 로 1 을 넘어 해가 없습니다. 기억 한 줄: 두 팔 길이의 합이 도달 한계.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>L1 = L2 = 1 인 팔로 목표 (2, 0) 의 역기구학을 풀면?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>해가 하나(q1 = q2 = 0)이며 완전히 뻗은 특이 자세다</button>
+        <button class="opt" type="button" data-why="두 해는 q2 의 부호 ± 에서 나오는데 q2 = 0 이면 두 값이 같아져 하나로 합쳐집니다. 그래서 2 개가 아닙니다.">해가 2개다</button>
+        <button class="opt" type="button" data-why="거리 2 는 L1 + L2 와 같아 경계에 있고, cos q2 = 1 로 범위 안입니다. 해가 있으므로 도달 가능합니다.">해가 없다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. cos q2 = (4 − 2) ÷ 2 = 1, q2 = 0, q1 = 0. 자코비안 행렬식 sin q2 = 0 이라 특이점입니다. 기억 한 줄: 경계 위 해는 하나.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 실전 유형</small>운동학에 대한 설명으로 옳지 않은 것은? (설계 리뷰 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 관절 각도가 주어지면 링크 길이로 끝단 위치가 하나로 정해지므로 정기구학의 해는 유일합니다.">정기구학의 해는 하나로 정해진다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 목표가 작업공간 밖이면 해가 없고 안쪽이면 대개 여러 개이므로 역기구학은 해의 수가 달라집니다.">역기구학은 해가 없거나 여러 개일 수 있다</button>
+        <button class="opt" type="button" data-ok>작업공간 안의 모든 점에서 역기구학 해는 정확히 2개다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 자코비안 행렬식이 0 에 가까워지면 손끝을 한 방향으로 움직이려는 관절 속도가 매우 커져 특이점을 피해야 합니다.">특이점에서는 자코비안의 행렬식이 0 이 된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것)입니다. 경계에서는 1 개, 7축처럼 자유도가 남는 팔에서는 무한히 많습니다. 기억 한 줄: 역기구학은 0, 1, 2, 무한.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <p>좌표 변환, 정·역기구학, 자코비안, DH 파라미터는 로봇기구개발기사와 로봇소프트웨어개발기사 계열의 로봇공학 과목에서 자주 다루는 주제로 알려져 있으나, Q-Net 출제기준의 과목명을 직접 확인하지 못해 칩은 달지 않았습니다(확인 필요). 회전행렬과 행렬 곱은 수학 쪽 기본기로도 쓰입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>3D 회전 표현</b> 오일러 각, 회전 벡터, 쿼터니언을 찾아보세요. 짐벌락이라는 문제와 쿼터니언을 쓰는 이유가 나옵니다.</li>
+      <li><b>수치 역기구학</b> 닫힌 해가 없는 팔에서 자코비안으로 반복해 푸는 방법(야코비안 유사 역행렬, 감쇠 최소제곱)입니다.</li>
+      <li><b>DH 파라미터 표 만들기</b> 3축 팔의 표를 직접 써 보면 동차변환이 연결됩니다.</li>
+      <li><b>비홀로노믹 제약</b> 차동 구동이 옆으로 못 가는 이유와 평행 주차 계획입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 손끝이 어디에 있고 어느 각도로 가야 하는지 계산할 수 있습니다. 다음 <a href="#l4">피드백 제어와 PID</a>에서는 모터가 그 각도에 정확히 도착하도록 오차를 바로잡는 방법을 봅니다. 미분이 낯설면 <a href="math.html#l4">math.html#l4</a>를 보세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

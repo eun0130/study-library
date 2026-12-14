@@ -1,0 +1,142 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>서빙·비용·멀티모달</h2>
+  <p class="hook">LLM은 토큰을 하나씩 만듭니다. 그런데 사용자가 속도를 느끼는 순간은 전체가 끝날 때보다 첫 토큰이 나오는 순간일 때가 많습니다. 왜일까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>시연(데모)에서는 잘 돌던 LLM이 실제 서비스가 되면, 비용이 폭발하고 응답이 느려져서 무너지곤 합니다. 사용자 수가 늘면 <b>토큰 한 개당 비용과 시간</b>이 모든 것을 좌우합니다. 모델을 고르고, 줄이고, 캐시(자주 쓰는 결과를 저장해 두는 일)하는 기술이 곧 서비스의 수익성입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>식당 주방입니다. 같은 재료 손질을 미리 해 두면(캐시) 주문마다 빠르고, 한 번에 여러 주문을 묶어 조리하면(배치) 효율이 오릅니다. 쉬운 주문은 보조 요리사가, 어려운 주문은 셰프가 맡는 것(라우팅)도 같은 이치입니다. 다만 이 방법들은 맛(품질)을 조금씩 희생할 수 있습니다. 그래서 균형이 맞는지 시험해 봐야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">토큰 비용</span>: 입력과 출력 토큰 수에 단가를 곱해 청구됩니다. 출력 토큰이 입력보다 비싼 경우가 일반적입니다. Anthropic 공식 가격표에서는 모델마다 출력 단가가 입력의 5배입니다(예: Sonnet 5.5 는 입력 $2, 출력 $10 / 100만 토큰, 2026-12 확인). Google Gemini API 가격표에서도 나열된 모델 모두 출력이 더 비쌉니다(2026-11 확인). 단가와 모델 이름은 몇 달마다 바뀌므로 외우지 말고, 계산하기 전에 각 제공사의 공식 가격 페이지에서 확인하세요.</li>
+      <li><span class="term">KV 캐시</span>: 이미 계산한 어텐션의 키·값(문장 속 단어끼리의 관계를 계산할 때 쓰는 중간 결과)을 저장해 두고 다음 토큰에서 다시 씁니다. 속도를 얻는 대신 메모리를 씁니다.</li>
+      <li><span class="term">양자화와 증류</span>: 양자화는 숫자의 정밀도를 낮추는 것이고, 증류는 큰 모델의 지식을 작은 모델에 옮기는 것입니다. 둘 다 모델을 가볍게 만듭니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 택배 회사에 비유해 봅니다. 받은 상자 무게(입력 토큰)와 보내는 물건 무게(출력 토큰)에 따라 요금이 나옵니다. 매번 같은 포장지를 쓴다면, 미리 잘라 둔 포장지를 다시 써서(캐시) 시간이 줄어듭니다.</p><p>숫자로는 입력 2,000, 출력 500 토큰, 가상 단가 입력 1·출력 4(100만 토큰당) 이면 요청당 0.004 입니다. 이것이 곧 <b>토큰 비용</b> 계산입니다. 그리고 첫 상자가 나오는 시간이 TTFT(첫 토큰이 나오기까지의 시간) 입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>2015 · 힌턴, 비니알스, 딘</b>지식 증류로 큰 모델의 지식을 작은 모델에 옮기는 방법을 제시했습니다. <em>그런데</em> 추론 때 메모리가 막히는 문제(병목)는 남습니다.</li>
+      <li><b>2022 · 다오 등</b>FlashAttention으로 어텐션을 계산할 때 메모리를 읽고 쓰는 횟수를 줄여 속도를 높였습니다. <em>그런데</em> 여러 사용자의 KV 캐시를 관리하느라 메모리 낭비가 큽니다.</li>
+      <li><b>2023 · Kwon 등(UC 버클리)</b>vLLM과 PagedAttention으로 KV 캐시를 책의 쪽(페이지)처럼 나눠 관리해서, 서빙 처리량(한꺼번에 처리하는 양)을 높였습니다. <em>그런데</em> 글만 다루는 모델로는 이미지와 소리를 다룰 수 없습니다.</li>
+      <li><b>2021 · 라드퍼드 등(OpenAI)</b>CLIP이 이미지와 글을 대조 학습(짝은 가깝게, 아닌 것은 멀게 배우는 방법)으로 같은 공간에 맞춰 놓았습니다. <em>그런데</em> 이미지를 만들어 내는 쪽은 다른 방법이 필요했습니다.</li>
+      <li><b>2020 · 호 등</b>DDPM이 잡음에서 이미지를 복원하는 확산 모델의 길을 열었습니다. 이는 글로 지시해서 이미지를 만드는 기술로 이어졌습니다. <em>그런데</em> 이제 이 책의 한 줄기를 닫고, 비전과 응용(apps.html), 운영(mlops.html)으로 넓혀 갈 차례입니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">비용과 지연 시간 손계산</div>
+    <div class="formula">요청 비용 = 입력 토큰 × 입력 단가 + 출력 토큰 × 출력 단가<small>단가는 보통 100만 토큰당 가격으로 표시됩니다</small></div>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">가상 단가로 계산</span></summary><div class="pbody">가상으로 입력 100만 토큰당 1달러, 출력 100만 토큰당 4달러라고 합시다(실제 가격 아님). 입력 2,000, 출력 500 이면 2,000×1÷1,000,000=0.002달러, 500×4÷1,000,000=0.002달러, 합 0.004달러. 하루 10만 건이면 400달러.</div></details>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">프롬프트 캐싱 효과</span></summary><div class="pbody">같은 앞부분 1,500 토큰을 캐시하고 캐시 읽기 단가가 입력의 10%라고 가정(가상). 입력 비용 = 500×1 + 1,500×0.1 = 650 단위. 캐시 없이는 2,000 단위. 입력 비용이 67.5% 줄어듭니다. 실제 가격표에는 조건이 붙습니다. Anthropic의 경우 캐시에 처음 쓸 때는 입력 단가의 1.25배(5분 보관)를 내고, 읽을 때는 모델에 따라 입력 단가의 2.5~10%를 냅니다(2026-12 공식 가격표). 보관 시간 안에 다시 읽지 않으면 오히려 손해입니다.</div></details>
+    <div class="formula">총 지연 = TTFT + 출력 토큰 ÷ 초당 토큰<small>TTFT는 첫 토큰이 나오기까지의 시간(Time To First Token)</small></div>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">응답 시간</span></summary><div class="pbody">TTFT 0.5초, 초당 50토큰, 출력 300토큰이면 0.5+300÷50=6.5초. 긴 출력은 스트리밍(나오는 대로 먼저 보여 주기)으로 보여 주면 기다리는 느낌이 줄어듭니다.</div></details>
+    <div class="formula">KV 캐시 = 2 × 층 × KV헤드 × 헤드차원 × 바이트 × 토큰 수<small>2는 키와 값 두 가지</small></div>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">KV 캐시 메모리</span></summary><div class="pbody">층 32, KV헤드 8, 헤드차원 128, 16비트(2바이트). 토큰당 2×32×8×128×2 = 131,072 바이트(128KiB). 4,096 토큰이면 131,072×4,096 = 536,870,912 바이트 = 512MiB. 동시 사용자와 대화 길이에 비례해 커집니다.</div></details>
+  </div>
+
+  <div class="blk"><div class="lab">비용을 줄이는 기법과 긴 컨텍스트</div>
+    <div class="tbl"><table>
+      <tr><th>기법</th><th>원리와 대가</th></tr>
+      <tr><td class="id">프롬프트 캐싱</td><td>반복되는 앞부분을 재사용함. 앞부분이 같아야 함</td></tr>
+      <tr><td class="id">배치 처리</td><td>요청을 묶어 처리량을 높임. 개별 요청은 느려질 수 있음. 급하지 않은 일을 모아 나중에 받는 배치 API는 단가가 할인됨(Anthropic은 입력·출력 50%, 2026-12 기준)</td></tr>
+      <tr><td class="id">양자화</td><td>16비트→8·4비트. 7B 모델 가중치 14GB→7GB→3.5GB, 품질 약간 하락 가능</td></tr>
+      <tr><td class="id">증류</td><td>큰 교사의 출력을 작은 학생이 모방</td></tr>
+      <tr><td class="id">모델 라우팅</td><td>쉬운 질문은 작은 모델, 어려운 질문은 큰 모델</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>양자화는 정밀도를 낮추는 것, 증류는 작은 모델을 새로 학습시키는 것입니다. 둘 다 &quot;모델을 가볍게&quot; 하지만 방법이 다릅니다. 또 KV 캐시는 계산을 줄이는 대신 메모리를 더 쓰는 맞바꿈입니다.</div>
+    <ul class="plain">
+      <li><b>긴 컨텍스트의 함정</b>: 많이 넣는다고 잘 쓰지는 않습니다. 중간에 있는 정보를 놓치기 쉽습니다(lost in the middle). 입력 비용과 지연도 커집니다. 쓸데없는 내용(잡음)이 늘면 정확도가 떨어집니다. 필요한 부분만 검색해 넣는 RAG가 여전히 쓸모 있습니다. 윈도가 100만 토큰으로 커져도 이 함정은 그대로입니다.</li>
+      <li><b>추론(사고) 모델</b>: 답하기 전에 속으로 긴 추론 토큰을 만들어서 어려운 문제의 정확도를 높입니다. 대신 지연과 비용이 늘어서 쉬운 질문에는 지나칩니다. 그래서 라우팅으로 필요할 때만 씁니다. 추론 토큰은 화면에 안 보여도 출력 토큰으로 계산되는 것이 보통이라, 비용과 TTFT를 잴 때 반드시 포함합니다. 추론 강도 설정을 낮추는 것도 비용 조절 수단입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">멀티모달과 확산 모델</div>
+    <ul class="plain">
+      <li><b>비전-언어 모델</b>: 이미지를 작은 조각(패치)으로 나누어 임베딩으로 바꿉니다. 그리고 글 토큰과 함께 모델에 넣어서 이미지에 대한 질문에 답합니다.</li>
+      <li><b>CLIP 식 정렬</b>: 이미지와 설명 글을 각각 벡터로 바꿉니다(인코딩). 그리고 짝이 맞는 쌍은 가깝게, 틀린 쌍은 멀게 대조 학습해서 같은 공간에 놓습니다. 이미지 검색과 제로샷 분류(배우지 않은 종류도 맞히는 분류)의 바탕입니다.</li>
+      <li><b>음성</b>: 음성 인식(음성→글)과 음성 합성(글→음성)을 LLM과 이어 붙입니다. 실시간 대화에서는 응답이 늦지 않는 것이 핵심입니다.</li>
+      <li><b>확산 모델</b>: 잡음에서 시작해 조금씩 걷어 내며 이미지를 만드는 생성 방식입니다. 원리는 <a href="dl.html#l9">dl.html#l9</a> 에 있습니다. 글로 하는 지시는 텍스트 임베딩으로 모델에 전달됩니다.</li>
+    </ul>
+    <div class="note"><b>핵심은 같은 공간</b> 글, 이미지, 소리를 모두 벡터로 바꾸어 같은 방식으로 다룹니다. 이것이 3강 임베딩을 넓힌 것입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>KV 캐시 메모리 낭비를 줄인 서빙 엔진</b>2023년 SOSP에서 Kwon 등은 PagedAttention을 쓴 vLLM이 당시 최신 시스템보다 서빙 처리량을 2~4배 높였다고 보고했습니다. 아이디어는 운영체제의 가상 메모리처럼 KV 캐시를 블록 단위로 나눠 관리해서 낭비를 줄이는 것입니다. 교훈은 서빙 비용이 모델 크기만이 아니라 메모리 관리에도 달려 있다는 점입니다.<small class="src">출처: Kwon 등, Efficient Memory Management for Large Language Model Serving with PagedAttention, SOSP 2023</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">비용, 지연, KV 캐시 계산기 만들기</p><p class="pm">준비물: 파이썬(표준 라이브러리만) · 약 8분</p><ol class="steps">
+        <li>가상 단가로 요청당, 하루 비용을 계산합니다.<pre class="code"><code>def cost(tin, tout, pin, pout):
+    return (tin * pin + tout * pout) / 1_000_000
+c = cost(2000, 500, 1, 4)
+print(c, c * 100_000)</code></pre><span class="out">예상 결과: 0.004 400.0</span></li>
+        <li>응답 시간과 KV 캐시 메모리를 계산합니다.<pre class="code"><code>print(0.5 + 300 / 50)
+kv = 2 * 32 * 8 * 128 * 2
+print(kv, kv * 4096 / 2**20, "MiB")</code></pre><span class="out">예상 결과: 6.5 그리고 131072 512.0 MiB</span></li>
+        <li>프롬프트 캐싱 효과를 계산합니다(캐시 단가 10%, 가상).<pre class="code"><code>print(500 * 1 + 1500 * 0.1)</code></pre><span class="out">예상 결과: 650.0  (캐시 없이는 2000)</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> cost() 의 출력 단가를 8로 바꾸고 출력 토큰을 1,000으로 늘려 비용을 비교하세요. KV 캐시 계산에서 토큰 수를 8192로 바꾸면 메모리가 정확히 2배가 되는지 확인하세요.</p><details><summary>결과 확인</summary><p>출력 단가 8, 출력 1,000 이면 (2000×1+1000×8)/1,000,000=0.01 달러로 요청당 2.5배가 됩니다. 토큰 수 8192이면 1024 MiB 로 정확히 2배입니다. KV 캐시는 토큰 수에 비례합니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>첫 토큰은 TTFT, 나머지는 속도</b> 총 지연은 TTFT에 출력 토큰 ÷ 초당 토큰을 더한 값입니다.</p><p><b>양자화는 깎고, 증류는 따라 한다</b> 양자화는 같은 모델의 숫자를 더 적은 비트로 깎고, 증류는 작은 모델이 큰 모델을 흉내 냅니다.</p><p><b>캐시는 메모리와 맞바꾼 속도</b> KV 캐시와 프롬프트 캐싱 모두 계산을 아끼는 대신 저장 공간을 씁니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">서비스 비용과 응답 시간 설계</p>
+      <p>가상 단가: 입력 100만 토큰당 2달러, 출력 100만 토큰당 8달러. 한 요청이 입력 3,000, 출력 400 토큰입니다. (1) 요청당 비용 (2) 하루 5만 건 비용 (3) TTFT 0.4초, 초당 40토큰일 때 응답 시간을 구하세요.</p>
+      <details><summary>힌트 1</summary><p>입력과 출력을 각각 단가에 곱해 더합니다.</p></details>
+      <details><summary>힌트 2</summary><p>시간은 TTFT에 출력 토큰÷초당 토큰을 더합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 3,000×2÷1,000,000=0.006, 400×8÷1,000,000=0.0032, 합 0.0092달러. (2) 0.0092×50,000=460달러. (3) 0.4+400÷40=0.4+10=10.4초. 출력을 줄이거나 짧은 답을 유도하면 시간과 비용이 함께 줄어듭니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>TTFT가 뜻하는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="전체 응답 완료 시간은 총 지연입니다. TTFT는 그중 첫 토큰이 나오기까지만을 뜻합니다.">응답 전체가 끝나는 시간</button>
+        <button class="opt" type="button" data-why="학습에 걸리는 시간이 아닙니다. TTFT는 추론 요청을 보낸 뒤 첫 토큰이 나오는 시간입니다.">모델 학습에 걸리는 시간</button>
+        <button class="opt" type="button" data-ok>요청 후 첫 토큰이 나오기까지의 시간</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>Time To First Token 입니다. 사용자가 느끼는 반응 속도를 좌우하고, 그 뒤의 속도는 초당 토큰으로 봅니다. 한 줄 정리: 첫 토큰이 나올 때 사용자는 안심한다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>매 요청마다 같은 긴 시스템 지시를 앞에 붙입니다. 입력 비용과 지연을 줄이는 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>프롬프트 캐싱으로 공통 앞부분을 재사용한다</button>
+        <button class="opt" type="button" data-why="temperature는 출력의 무작위성만 바꿀 뿐 입력 토큰 처리 비용과 관계가 없습니다.">temperature를 낮춘다</button>
+        <button class="opt" type="button" data-why="max tokens는 출력 길이 상한입니다. 반복되는 입력 앞부분의 비용을 줄이지 못합니다.">max tokens를 줄인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>앞부분이 똑같을 때 그 계산을 다시 쓰는 것이 캐싱입니다. 공통 부분을 프롬프트 맨 앞에 두는 것이 요령입니다. 앞부분에 날짜나 사용자 이름처럼 매번 바뀌는 글이 한 글자라도 끼면 캐시가 깨집니다. 한 줄 정리: 안 바뀌는 것은 앞에, 바뀌는 것은 뒤에.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>간단한 FAQ 질문과 복잡한 분석 질문이 섞여 들어옵니다. 비용을 줄이면서 품질을 지키는 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모든 요청에 가장 큰 모델을 쓰면 품질은 좋지만 쉬운 질문에도 비용을 낭비합니다. 라우팅이 더 효율적입니다.">모든 요청에 가장 큰 모델을 쓴다</button>
+        <button class="opt" type="button" data-ok>난이도에 따라 작은 모델과 큰 모델로 라우팅한다</button>
+        <button class="opt" type="button" data-why="모든 요청에 가장 작은 모델만 쓰면 어려운 질문에서 품질이 무너집니다. 단순화가 아니라 분기가 필요합니다.">모든 요청에 가장 작은 모델만 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>쉬운 질문이 많을수록 라우팅의 이득이 큽니다. 라우터(질문을 나눠 보내는 장치)가 잘못 나누지 않는지 평가 세트로 점검해야 합니다. 한 줄 정리: 쉬운 건 작은 모델, 어려운 건 큰 모델.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>양자화에 대한 설명으로 옳은 것은? (NVIDIA Gen AI 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이것은 증류의 설명입니다. 양자화는 새 모델을 학습하지 않고 같은 모델의 숫자 정밀도를 낮춥니다.">큰 모델의 출력을 모방하는 작은 모델을 새로 학습한다</button>
+        <button class="opt" type="button" data-why="양자화는 정밀도를 낮춰 오히려 메모리를 줄입니다. 파라미터를 늘리는 기법이 아닙니다.">파라미터 수를 늘려 정확도를 높인다</button>
+        <button class="opt" type="button" data-why="이것은 RAG의 설명입니다. 양자화는 외부 문서와 무관하게 가중치의 표현만 바꿉니다.">외부 문서를 검색해 프롬프트에 붙인다</button>
+        <button class="opt" type="button" data-ok>가중치를 낮은 비트로 표현해 메모리와 지연을 줄인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>16비트를 8비트나 4비트로 줄여서 메모리와 속도를 얻습니다. 대신 품질이 약간 떨어질 수 있습니다. 압축은 양자화, 모방은 증류로 구분하세요. 한 줄 정리: 깎으면 양자화, 따라 하면 증류.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">NVIDIA Gen AI</span><span class="chip">AWS AI Practitioner</span><span class="chip">AWS ML Engineer</span><span class="chip">Google Gen AI Leader</span><span class="chip">Azure AI-103</span></div>
+    <p>토큰으로 매기는 비용의 개념, 비용과 지연 사이의 균형, 양자화와 증류의 구분, 멀티모달 서비스 고르기가 상황 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>연속 배칭·PagedAttention</b> 서빙 엔진이 GPU(계산용 그래픽 장치)를 효율적으로 쓰는 방법을 찾아보세요.</li>
+      <li><b>추측 디코딩</b> 작은 모델이 초안을 쓰고 큰 모델이 검증해서 속도를 높이는 방법입니다.</li>
+      <li><b>의미 캐시</b> 비슷한 질문이 오면 앞서 만든 답을 다시 쓰는, 서비스 차원의 캐시입니다.</li>
+      <li><b>직접 서빙하기</b> 양자화 실전은 <a href="llmeng.html#l7">llmeng.html#l7</a>, 내 PC에서 돌리기는 <a href="llmeng.html#l8">llmeng.html#l8</a>, vLLM 서빙은 <a href="llmeng.html#l9">llmeng.html#l9</a> 에 있습니다.</li>
+      <li><b>배포 운영</b> 모니터링과 비용 관측은 <a href="mlops.html#l7">mlops.html#l7</a> 에서 이어 봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 책 전체를 정리합니다. 용어집과 한 장 요약에서 핵심을 복습하고, 이어서 <a href="algo.html#l10">algo.html#l10</a> 의 근사 최근접 탐색과 <a href="mlops.html#l9">mlops.html#l9</a> 를 공부해 보세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

@@ -1,0 +1,252 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 12</span></div>
+  <h2>재고와 발주: 예측을 결정으로</h2>
+  <p class="hook">도시락 평균 수요가 68개라고 68개만 주문하면 이길까요, 질까요? 품절 손해가 폐기 손해의 3배라면 평균만 믿는 것이 가장 비싼 선택일 수 있습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>수요 예측의 목적은 정확한 숫자가 아니라 <b>얼마를 주문할지</b> 정하는 것입니다. 그런데 틀리는 방향마다 손해가 다릅니다. 모자라면 팔 기회를 잃고, 남으면 돈 주고 산 물건을 버립니다. 이 레슨은 앞 레슨의 예측(<a href="forecast.html#l3">레슨 3</a>)을 <b>주문량 결정</b>으로 바꾸는 법을 배웁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>소풍 가는 날 도시락 수를 정하는 반장을 떠올려 보세요. 평균 참석 인원이 30명이라고 30개를 주문했는데 35명이 오면 5명은 굶고, 25명이 오면 5개가 남습니다. 굶는 친구의 원성이 남은 도시락보다 훨씬 크다면 반장은 일부러 넉넉히 시킵니다. 얼마나 넉넉히 시킬지 정하는 규칙이 <b>최적 분위수</b>입니다. 비유의 한계: 실제 업무는 공급 기간, 최소 주문 단위 같은 제약이 더 붙습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">분위수 예측(quantile forecast)</span>: 평균 하나 대신 「수요가 이 값 이하일 확률이 90%」 같은 값을 예측합니다. 0.1 분위수와 0.9 분위수를 같이 내면 <span class="term">예측 구간(prediction interval)</span>이 됩니다.</li>
+      <li><span class="term">안전재고(safety stock)</span>: 예측이 빗나갈 때를 대비한 여유분입니다. 예측 오차의 표준편차 σ, 목표 서비스 수준에 대응하는 z, 공급 기간 L일로 z · σ · √L 입니다.</li>
+      <li><span class="term">뉴스벤더 문제(newsvendor problem)</span>: 하루 장사로 끝나는 물건을 얼마나 준비할지 정하는 문제입니다. 최적 분위수 = 품절비용 ÷ (품절비용 + 재고비용)이고, 이 값을 <span class="term">임계 비율(critical ratio)</span>이라 부릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 편의점 도시락 수요가 40, 50, 60개 중 하나로, 셋 다 확률 1/3이라고 합시다. 팔면 1개당 1,200원이 남고(품절 손실), 남으면 1개당 400원이 손해입니다.</p>
+    <p>평균인 50개를 시키면: 수요 40일 때 10개 남아 4,000원 손해, 50일 때 0원, 60일 때 10개 모자라 12,000원 손해. 평균 (4,000 + 0 + 12,000) ÷ 3 = 약 5,333원입니다. 60개를 시키면: 8,000 + 4,000 + 0 = 12,000, 3으로 나누면 4,000원입니다.</p>
+    <p>임계 비율은 1,200 ÷ (1,200 + 400) = 0.75이고, 누적확률이 처음 0.75 이상이 되는 수요가 60입니다. 평균이 아니라 <b>0.75 분위수</b>를 시키는 것이 더 쌌습니다. 이것이 곧 뉴스벤더 해법입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1888 · Edgeworth</b>경제학자 Edgeworth 가 은행이 인출에 대비해 현금을 얼마나 쌓아 둘지를 통계로 다뤘습니다(Journal of the Royal Statistical Society, 「The Mathematical Theory of Banking」). 뉴스벤더 문제의 가장 이른 형태로 꼽힙니다. <em>그런데</em> 물건 재고 이야기는 아니었습니다.</li>
+      <li><b>1913 · Harris</b>Ford W. Harris 가 한 번에 몇 개씩 만들어야 준비 비용과 보관 비용이 가장 적은지(경제적 주문량, EOQ)를 계산했습니다. <em>그런데</em> 수요가 확정된 값이라고 가정했습니다.</li>
+      <li><b>1951 · Arrow, Harris, Marschak</b>논문 「Optimal Inventory Policy」(Econometrica)가 수요가 불확실한 재고 문제를 수학으로 정리했고, 임계 비율 해법은 이 계열에서 나왔습니다. <em>그런데</em> 이 해법은 수요의 분포를 알아야 씁니다.</li>
+      <li><b>1978 · Koenker, Bassett</b>「Regression Quantiles」(Econometrica)가 평균이 아니라 분위수를 회귀로 맞추는 방법을 내놓았습니다. 이것이 오늘의 분위수 손실(핀볼 손실)입니다. <em>그런데</em> 재고는 수량 결정이었고, 다음은 사람 하나하나를 보고 결정해야 합니다. 다음 레슨 고객 이탈이 그 주제입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">심화 1: 분위수 손실(핀볼 손실)</div>
+    <div class="formula">손실 = α · (y − ŷ) (y ≥ ŷ 일 때), (1 − α) · (ŷ − y) (y &lt; ŷ 일 때)<small>α 분위수를 맞추는 학습 규칙입니다. α = 0.9 이면 예측이 모자란 쪽(y &gt; ŷ)에 벌점 0.9, 넘친 쪽에 0.1 을 줍니다. 그래서 모델이 값을 위로 올립니다.</small></div>
+    <p>sklearn 의 <code>GradientBoostingRegressor(loss="quantile", alpha=0.9)</code> 가 이 손실로 학습합니다. α = 0.5 이면 양쪽 벌점이 같아 <b>중앙값</b> 예측이 됩니다. 분위수마다 모델을 하나씩 따로 만듭니다.</p>
+    <div class="tbl"><table>
+      <tr><th>품절 vs 재고비용</th><th>임계 비율, 발주 위치</th></tr>
+      <tr><td class="id">품절 1200, 재고 400</td><td>0.75, 평균보다 많이</td></tr>
+      <tr><td class="id">품절 400, 재고 1200</td><td>0.25, 평균보다 적게</td></tr>
+      <tr><td class="id">품절 600, 재고 600</td><td>0.50, 중앙값</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">심화 2: 안전재고와 서비스 수준</div>
+    <div class="formula">안전재고 = z · σ · √L<small>σ 는 하루 예측 오차의 표준편차, L 은 발주 후 도착까지 걸리는 일수, z 는 서비스 수준에 대응하는 정규분포 값입니다. 서비스 수준 95% 면 z ≈ 1.645.</small></div>
+    <p>예: σ = 10개, L = 4일, 95% 면 1.645 × 10 × √4 = 32.9, 약 33개를 더 쌓아 둡니다. √L 인 이유는 하루하루의 오차가 서로 상쇄되기 때문입니다(독립이라고 가정). 서비스 수준을 90%에서 99%로 올리면 z 는 약 1.28에서 약 2.33으로 커져, 재고 비용이 크게 늡니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>(1) 서비스 수준 95% 는 「95%의 날에 품절이 없다」는 뜻이고, 「95% 정확한 예측」이 아닙니다. (2) 최적 분위수는 높을수록 좋은 것이 아니라 비용 비율이 정합니다. 품절비용이 작으면 평균보다 <b>낮게</b> 시키는 것이 정답입니다. (3) 여기서 말한 서비스 수준은 "품절이 없는 주기의 비율"(주기 서비스 수준)입니다. "수요 수량 중 바로 채운 비율"인 충족률(fill rate)과는 다른 숫자이니 회사 KPI 가 어느 쪽인지 확인합니다.</div>
+    <div class="note"><b>점검은 필수</b> 분위수 모델은 시험 기간에서 「실제가 예측 이하였던 비율」이 α 와 비슷한지 확인해야 합니다(보정, calibration). 아래 실습에서 보듯 수요 수준이 올라가면 어긋날 수 있습니다. 분위수 예측끼리 비교할 때는 MAE 가 아니라 같은 α 의 핀볼 손실 평균으로 채점하고, 구간은 포함률(80% 구간이 실제로 80%를 담는가)과 폭을 함께 봅니다. 분위수마다 모델이 따로라 0.9 예측이 0.5 예측보다 작게 나오는 뒤집힘(quantile crossing)이 생기면 정렬해서 씁니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>허리케인 앞 딸기맛 팝타르트</b>2004년 미국 월마트는 과거 허리케인 때의 판매 기록을 분석했고, 당시 정보 책임자 Linda Dillman 은 딸기맛 팝타르트가 허리케인 전에 평소의 약 7배로 팔린다는 것을 전에는 몰랐다고 말했습니다. 평균 수요만 보는 예측은 이런 특수 상황의 급증을 놓칩니다. 상황별로 수요 분포가 달라진다는 교훈입니다.<small class="src">출처: Constance L. Hays, What Wal-Mart Knows About Customers' Habits, The New York Times, 2004 (기사 재게시본으로 확인, 원문 쪽수 확인 필요).</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">분위수 예측으로 도시락 발주량 정하기</p>
+      <p class="pm">준비물: Google Colab 또는 <code>pip install numpy pandas scikit-learn</code> · 약 15분 · 데이터는 <b>가상 예시 데이터</b>(난수로 만든 2년치 일별 도시락 수요)</p>
+      <ol class="steps">
+        <li>데이터를 만들고 시간 순서로 학습(앞 580일)과 시험(뒤 143일)으로 자릅니다. 섞지 않는 이유는 <a href="forecast.html#l3">레슨 3</a>의 미래 누수 때문입니다.
+<pre class="code">import numpy as np, pandas as pd
+
+def make_demand(days=730, seed=7):
+    """가상 예시: 편의점 도시락 일별 수요(개)."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(days)
+    dow = t % 7                                  # 0=월 ... 6=일
+    week = np.array([0, 0, 2, 3, 6, 18, 12])[dow]
+    mu = (60 + 0.01 * t + week) * rng.gamma(25, 1 / 25, days)
+    return pd.DataFrame({"dow": dow, "demand": rng.poisson(mu)})
+
+df = make_demand()
+df["lag1"] = df["demand"].shift(1)               # 어제
+df["lag7"] = df["demand"].shift(7)               # 지난주 같은 요일
+df["ma7"] = df["demand"].shift(1).rolling(7).mean()
+df = df.dropna().reset_index(drop=True)
+print(df.shape, round(df["demand"].mean(), 1), round(df["demand"].std(), 1))
+print(df.groupby("dow")["demand"].mean().round(1).tolist())
+feats = ["dow", "lag1", "lag7", "ma7"]
+tr, te = df.iloc[:580], df.iloc[580:]            # 시간 순서로 자름
+print("학습 평균", round(tr["demand"].mean(), 1),
+      "시험 평균", round(te["demand"].mean(), 1))</pre>
+        <span class="out">예상 결과: (723, 5) 67.9 17.4 / [62.2, 61.2, 61.5, 64.9, 68.9, 80.5, 76.3] / 학습 평균 66.8 시험 평균 72.3</span></li>
+        <li>분위수 0.1, 0.5, 0.9 모델을 만들고, 실제가 예측 이하였던 비율을 셉니다.
+<pre class="code">from sklearn.ensemble import GradientBoostingRegressor
+
+def fit_q(alpha):
+    m = GradientBoostingRegressor(loss="quantile", alpha=alpha,
+        n_estimators=200, max_depth=2, min_samples_leaf=25,
+        learning_rate=0.1, random_state=0)
+    return m.fit(tr[feats], tr["demand"]).predict(te[feats])
+
+y = te["demand"].to_numpy()
+q = {a: fit_q(a) for a in (0.1, 0.5, 0.9)}
+for a in q:
+    print("alpha", a, "실제가 예측 이하인 비율", round((y &lt;= q[a]).mean(), 3))
+inside = (y &gt;= q[0.1]) &amp; (y &lt;= q[0.9])
+print("10~90 구간 포함률", round(inside.mean(), 3))
+mae = lambda p: round(np.abs(y - p).mean(), 2)
+print("MAE 중앙값 모델", mae(q[0.5]), "지난주 같은 요일", mae(te["lag7"]))</pre>
+        <span class="out">예상 결과: alpha 0.1 → 0.119 / alpha 0.5 → 0.385 / alpha 0.9 → 0.783 / 10~90 구간 포함률 0.664 / MAE 중앙값 모델 15.52, 지난주 같은 요일 20.63 (sklearn 버전에 따라 끝자리가 조금 다를 수 있습니다)</span></li>
+        <li>품절 1,200원, 남음 400원으로 발주 방식별 총비용을 비교합니다. 앞 단계의 <code>fit_q</code>, <code>q</code>, <code>y</code> 를 그대로 씁니다.
+<pre class="code">from statistics import NormalDist
+cu, co = 1200, 400                 # 품절 1개 손실, 남은 1개 손실(원)
+cr = cu / (cu + co)
+print("최적 분위수 cr =", cr)
+
+def cost(order):
+    short = np.maximum(y - order, 0)
+    over = np.maximum(order - y, 0)
+    return int((cu * short + co * over).sum())
+
+plans = {"중앙값 q0.5": q[0.5], f"분위수 q{cr:.2f}": fit_q(cr),
+         "분위수 q0.9": q[0.9], "지난주 같은 요일": te["lag7"].to_numpy()}
+for name, p in plans.items():
+    o = np.ceil(p)
+    print(f"{name:12s} 비용 {cost(o):&gt;9,}원 품절일 {(y &gt; o).mean():.2f}")
+sig = np.std(y - q[0.5], ddof=1)
+z = NormalDist().inv_cdf(cr)
+print("잔차 sd", round(sig, 1), "z", round(z, 3), "안전재고", round(z * sig))</pre>
+        <span class="out">예상 결과: 최적 분위수 cr = 0.75 / 중앙값 q0.5 비용 2,055,200원 품절일 0.60 / 분위수 q0.75 1,498,800원 0.39 / 분위수 q0.9 1,474,400원 0.20 / 지난주 같은 요일 2,341,600원 0.48 / 잔차 sd 18.9 z 0.674 안전재고 13</span></li>
+        <li>숫자를 해석합니다. q0.5 에서 q0.75 로 바꾸면 143일 동안 2,055,200 − 1,498,800 = 556,400원, 약 27% 를 아낍니다. 지난주 같은 요일 방식과 비교하면 842,800원 차이입니다.<span class="out">관찰할 점: 시험 기간 평균(72.3)이 학습 평균(66.8)보다 높아, 분위수 모델이 목표 비율보다 자주 모자랐습니다(0.9 목표에 0.783)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>cu, co = 400, 1200</code> 으로 바꾸면 임계 비율이 0.25 가 됩니다. 어떤 발주 방식이 가장 싸질까요? 또 <code>make_demand</code> 의 <code>seed=7</code> 을 11 로 바꿔 q0.75 와 q0.9 의 순서가 유지되는지도 보세요.</p>
+      <details><summary>결과 확인</summary><p>품절이 싸고 재고가 비싸면 낮은 분위수가 이깁니다. 이론상 최적은 q0.75 인데 seed=7 시험 기간에는 q0.9 가 조금 더 쌌습니다(seed=11 에서는 q0.75 1,342,000원, q0.9 1,370,800원으로 순서가 뒤집힙니다). 시험 기간 수요가 올라 모델이 계속 낮게 예측했기 때문입니다. 분위수 모델의 보정과 재학습 주기(<a href="forecast.html#l11">레슨 11</a>)가 중요한 이유입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">휴대폰으로 읽는 분위수 계산 2가지</p>
+      <p class="pm">위 실습 전체는 PC에서 돌리는 편이 편합니다. 아래 짧은 코드는 눈으로 읽고 결과를 먼저 예측해 보세요.</p>
+
+      <p><b>예시 1. 비용 비율이 바뀌면 발주량은?</b> 수요가 평균 68, 표준편차 19 인 정규분포라고 가정합니다.</p>
+<pre class="code">from statistics import NormalDist
+for cu, co in ((1200, 400), (400, 1200), (600, 600)):
+    cr = cu / (cu + co)
+    print(cu, co, cr, round(68 + NormalDist().inv_cdf(cr) * 19, 1))</pre>
+      <ol class="walk">
+        <li><code>cr = cu / (cu + co)</code> 임계 비율, 곧 목표 분위수입니다.</li>
+        <li><code>inv_cdf(cr)</code> 그 분위수에 해당하는 z 값입니다. 0.5 면 0 입니다.</li>
+        <li><code>68 + z * 19</code> 평균에 z 표준편차를 더한 발주량입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 품절 1200, 재고 400 일 때 발주량은 68보다 클까요, 작을까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">1200 400 0.75 80.8
+400 1200 0.25 55.2
+600 600 0.5 68.0</pre></div><p>해설: 품절이 비싸면 평균보다 많이(80.8), 재고가 비싸면 적게(55.2) 시킵니다. 두 비용이 같으면 평균(여기서는 중앙값과 같음) 그대로입니다.</p></details>
+
+      <p><b>예시 2. 핀볼 손실 손으로 보기</b> 실제값 10, 20, 30 을 22 로 예측했을 때 α 에 따른 손실입니다.</p>
+<pre class="code">import numpy as np
+y = np.array([10, 20, 30])
+pred = 22
+for a in (0.9, 0.5):
+    e = y - pred
+    loss = np.where(e &gt;= 0, a * e, (a - 1) * e)
+    print(a, round(loss.mean(), 3))</pre>
+      <ol class="walk">
+        <li><code>e = y - pred</code> 실제 − 예측. 음수는 예측이 넘친 날입니다.</li>
+        <li><code>np.where(e &gt;= 0, a * e, (a - 1) * e)</code> 모자란 날은 a 배, 넘친 날은 (1 − a) 배로 벌점을 줍니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> α = 0.9 와 0.5 중 어느 쪽 손실이 작을까요? (오차는 −12, −2, +8)</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">0.9 2.867
+0.5 3.667</pre></div><p>해설: α = 0.9 에서 넘친 날 벌점이 0.1 배라 −12 와 −2 가 싸게 처리됩니다(0.1 × 14 = 1.4, 0.9 × 8 = 7.2, 합 8.6, 3으로 나누면 2.867). α = 0.5 는 (12 + 2 + 8) × 0.5 ÷ 3 = 3.667 입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>비싼 쪽으로 기운다</b> 품절이 더 아프면 평균보다 많이, 재고가 더 아프면 적게 시킵니다.</p><p><b>분수는 「품절 ÷ (품절 + 재고)」</b> 분자는 항상 부족해서 생기는 손해입니다. 분모는 두 손해의 합입니다.</p><p><b>z·σ·√L</b> 「젯(z) 시그마 루트 엘」처럼 소리 내어 외웁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">손계산: 균등 분포 뉴스벤더</p>
+      <p>하루 수요가 50개에서 90개 사이에서 모두 같은 확률(균등)입니다. 품절 손실 1,200원, 재고 손실 400원일 때 최적 발주량은?</p>
+      <details><summary>힌트 1</summary><p>임계 비율은 1,200 ÷ (1,200 + 400) 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>균등 분포의 p 분위수는 50 + p × (90 − 50) 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>임계 비율 0.75. 50 + 0.75 × 40 = 80개입니다. 평균 70개보다 10개 더 시키는 것이 최적입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기 (게임)</p>
+      <p>팀장이 말합니다. 「예측 평균이 68개니 68개만 주문하죠. 평균이 제일 정확하니까요. 안전재고는 서비스 수준이 95% 니까 예측이 95% 맞는다는 뜻이고, 따로 필요 없습니다.」 틀린 곳을 둘 이상 찾아보세요.</p>
+      <details><summary>힌트 1</summary><p>품절 손해와 재고 손해가 같은지부터 확인하세요.</p></details>
+      <details><summary>힌트 2</summary><p>서비스 수준이 무엇의 비율인지 다시 떠올려 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>첫째, 평균이 정확하다는 것과 평균을 주문하는 것이 이득이라는 것은 다릅니다. 비용이 비대칭이면 분위수를 시켜야 합니다. 둘째, 서비스 수준 95% 는 「95% 의 주기에 품절이 없다」는 뜻이지 예측 정확도가 아닙니다. 예측이 틀리는 만큼 안전재고가 필요합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 3</div>
+    <div class="mission">
+      <p class="mt">내기와 역할극</p>
+      <p>실습 3단계를 돌리기 전에 내기를 합시다. 비용을 <code>cu, co = 400, 1200</code> 로 바꾸면 q0.5 와 q0.9 중 어느 쪽이 더 쌀까요? 예측을 적은 뒤 돌려 보고, 점장에게 두 문장으로 결과를 설명하세요.</p>
+      <details><summary>힌트 1</summary><p>이제 남는 쪽이 3배 비쌉니다. 많이 시키는 쪽이 유리할까요?</p></details>
+      <details><summary>힌트 2</summary><p>임계 비율은 0.25 라서 중앙값보다도 낮은 분위수가 목표입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>q0.5 가 훨씬 쌉니다. 실행해 보면 q0.5 1,480,800원, q0.9 3,178,400원이고, 목표 분위수 0.25 모델이 1,402,000원으로 가장 쌉니다(표의 이름 칸에는 q0.25 로 나옵니다). 점장 설명 예: 「남는 도시락이 더 아프니 평균 이하로 시키는 것이 이익이고, 품절은 일부 감수합니다.」</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>품절 손실 200원, 재고 손실 800원일 때 임계 비율(최적 분위수)은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.8 은 800 ÷ 1000 으로 분자에 재고 손실을 넣은 값입니다. 분자는 품절 손실이어야 합니다.">0.8</button>
+        <button class="opt" type="button" data-ok>0.2</button>
+        <button class="opt" type="button" data-why="0.5 는 두 손실이 같을 때의 값입니다. 여기서는 재고가 4배 비쌉니다.">0.5</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>200 ÷ (200 + 800) = 0.2 입니다. 재고가 훨씬 아프니 평균보다 적게 시킵니다. 분자는 「품절」이라고 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>α = 0.9 분위수 예측을 학습할 때 핀볼 손실의 특징은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="양쪽을 같은 벌점으로 다루는 것은 α = 0.5, 곧 중앙값 예측입니다.">예측이 넘친 쪽과 모자란 쪽을 똑같이 벌한다</button>
+        <button class="opt" type="button" data-why="넘친 쪽에 더 큰 벌점을 주면 예측값이 내려가 낮은 분위수가 됩니다. 0.9 는 반대입니다.">예측이 넘친 쪽에 더 큰 벌점을 준다</button>
+        <button class="opt" type="button" data-ok>예측이 모자란 쪽에 더 큰 벌점을 줘서 값이 위로 올라간다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>α 가 모자란 쪽 벌점이고 1 − α 가 넘친 쪽 벌점입니다. 모자란 쪽이 9배 아프니 실제값의 90% 가 예측 아래에 오도록 올라갑니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>하루 오차 표준편차 σ = 10개, 공급 기간 L = 4일, 서비스 수준 95%(z ≈ 1.645)일 때 안전재고는 약 몇 개인가요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="16.45 는 √L 를 곱하지 않고 z · σ 만 곱한 값입니다. 공급 기간 4일의 불확실성이 빠졌습니다.">약 16개</button>
+        <button class="opt" type="button" data-why="65.8 은 L 을 그대로 곱한 값입니다. 오차는 서로 상쇄되어 √L 로 늘어납니다.">약 66개</button>
+        <button class="opt" type="button" data-ok>약 33개</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>1.645 × 10 × √4 = 1.645 × 10 × 2 = 32.9 입니다. 공급 기간이 4배가 되면 안전재고는 2배가 됩니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>수요 예측과 재고에 관한 설명으로 옳지 않은 것은? (ADsP·빅데이터분석기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="올바른 설명입니다. 서비스 수준 95% 는 주기의 95% 에서 품절이 없도록 하는 목표입니다.">서비스 수준은 품절이 나지 않는 주기의 목표 비율이다</button>
+        <button class="opt" type="button" data-ok>품절 비용이 재고 비용보다 크면 평균 예측보다 적게 발주하는 것이 최적이다</button>
+        <button class="opt" type="button" data-why="올바른 설명입니다. 같은 목표 서비스 수준이면 예측 오차 σ 가 커질수록 안전재고가 늘어납니다.">예측 오차의 표준편차가 커지면 필요한 안전재고도 커진다</button>
+        <button class="opt" type="button" data-why="올바른 설명입니다. 0.1 과 0.9 분위수 예측을 함께 쓰면 80% 예측 구간이 됩니다.">0.1 과 0.9 분위수 예측으로 예측 구간을 만들 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>품절이 더 아프면 임계 비율이 0.5 보다 커서 평균보다 많이 발주합니다. 「옳지 않은 것」 문제는 방향 반대 보기를 먼저 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span></div><p>ADsP 와 빅데이터분석기사는 시계열 예측 평가와 신뢰구간 개념을 묻습니다. AWS ML Engineer 와 Google ML Engineer 는 수요 예측 서비스에서 분위수 예측과 비용 기반 평가를 시나리오로 묻는 유형입니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>(s, S) 재고 정책</b> 재고가 s 아래로 내려가면 S 까지 채우는 정책입니다. 여러 날에 걸친 재고 결정을 찾아보세요.</li>
+    <li><b>적합 예측(conformal prediction)</b> 모델과 무관하게 예측 구간의 포함률을 보장하려는 방법입니다.</li>
+    <li><b>가중 스케일 핀볼 손실(WSPL)</b> 여러 상품의 분위수 예측을 한 점수로 비교하는 지표입니다.</li>
+    <li><b>간헐적 수요</b> 거의 안 팔리는 상품은 정규분포 가정이 깨져 z · σ · √L 을 쓸 수 없습니다. Croston 계열과 분위수 발주는 <a href="forecast.html#l2">레슨 2</a>의 설명에서 출발하세요.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>수량 결정을 배웠으니, 다음 레슨은 사람 하나하나를 대상으로 결정합니다. <a href="forecast.html#l5">레슨 5</a> 고객 이탈 예측에서 쿠폰을 누구에게 줄지 기대이익으로 고릅니다. 시계열 기초는 <a href="ml.html#l9">ml.html#l9</a> 를 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

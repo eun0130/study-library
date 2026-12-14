@@ -1,0 +1,110 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>CRISP-DM 6단계: 업무 이해, 데이터 이해, 데이터 준비, 모델링, 평가, 배포. 순환 구조. SEMMA는 5단계, 배포 없음</li>
+    <li>성공 지표는 사업 지표와 모델 지표 두 층으로 정하고, 모델 목표는 사업 지표에서 거꾸로 계산한다</li>
+    <li>데이터 품질 5차원: 정확성, 완전성, 일관성, 적시성, 유일성. 가명은 복원 가능, 익명은 불가능. k-익명성의 k는 최소 그룹 크기</li>
+    <li>MapReduce는 Map, Shuffle, Reduce. Spark는 변환은 지연, 행동에서 실행. ETL은 변환 후 적재, ELT는 적재 후 변환</li>
+    <li>DW는 정형, 쓰기 전 스키마. 레이크는 원본, 읽을 때 스키마. 레이크하우스는 둘을 합친 것. CAP는 분할이 생기면 C와 A 중 하나를 고름</li>
+    <li>클라우드: IaaS, PaaS, SaaS. 데이터와 권한은 항상 고객 책임. AI 3계층은 사전 구축 API, ML 플랫폼, 파운데이션 모델 서비스</li>
+    <li>재현성은 코드, 데이터, 환경. 피처 스토어는 학습-서빙 편향을 막는다. 성숙도는 수준 0, 1, 2</li>
+    <li>배포: 배치, 실시간, 스트리밍, 엣지. 블루그린, 카나리, 섀도, A/B. 동시 요청 = 처리량 × 지연</li>
+    <li>드리프트: P(X) 데이터, P(Y|X) 컨셉, P(Y) 라벨 이동. PSI 0.1, 0.25 경험칙. 정답 지연 시 대리 지표</li>
+    <li>공정성 지표는 서로 충돌한다. 기회 균등은 TPR, 균등화 오즈는 TPR과 FPR. 모델 카드와 데이터시트로 문서화</li>
+    <li>보안: 학습 시점은 중독과 백도어, 추론 시점은 회피와 인젝션. OWASP LLM Top 10 2025판은 LLM01 프롬프트 인젝션부터 LLM10</li>
+    <li>규제: EU AI Act 4단계(금지, 고위험, 투명성, 최소). 한국 인공지능기본법 2026.1.22 시행. NIST는 Govern, Map, Measure, Manage. EU 고위험 의무는 2027.12.2(단독형), 2028.8.2(제품 내장형)로 연기</li>
+  </ul>
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>이름</th><th>식 또는 기준</th></tr>
+    <tr><td class="id">PSI</td><td>Σ (a − e) × ln(a ÷ e). 0.1 미만 안정, 0.25 초과 큰 변화(경험칙)</td></tr>
+    <tr><td class="id">KS 통계량</td><td>D = 두 누적분포 차이의 최댓값</td></tr>
+    <tr><td class="id">리틀의 법칙</td><td>동시 요청 수 = 처리량 × 지연</td></tr>
+    <tr><td class="id">복제본 수</td><td>올림(요청률 ÷ (복제본 처리율 × 목표 사용률))</td></tr>
+    <tr><td class="id">80% 규칙</td><td>낮은 선택률 ÷ 높은 선택률 &lt; 0.8 이면 불리한 영향 징후</td></tr>
+    <tr><td class="id">EU 벌금(금지 관행)</td><td>3,500만 유로 또는 연 매출 7% 중 큰 금액</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>구분</th><th>핵심 차이</th></tr>
+    <tr><td class="id">DW / 레이크 / 레이크하우스</td><td>정제 정형 / 원본 모두 / 레이크 위 트랜잭션</td></tr>
+    <tr><td class="id">블루그린 / 카나리 / 섀도 / A/B</td><td>통째 전환 / 소수 노출 / 결과 숨김 / 효과 비교</td></tr>
+    <tr><td class="id">데이터 / 컨셉 / 라벨 이동</td><td>P(X) / P(Y|X) / P(Y)</td></tr>
+    <tr><td class="id">가명 / 익명</td><td>복원 가능 / 복원 불가능</td></tr>
+  </table></div>
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">CRISP-DM</span></dt><dd>업무 이해부터 배포까지 6단계의 데이터 마이닝 표준 프로세스</dd>
+    <dt><span class="mono">KDD</span></dt><dd>데이터베이스에서 지식을 발견하는 절차. 선택, 전처리, 변환, 마이닝, 해석</dd>
+    <dt><span class="mono">SEMMA</span></dt><dd>Sample, Explore, Modify, Model, Assess의 5단계</dd>
+    <dt><span class="mono">PoC</span> 개념 증명</dt><dd>실현 가능성을 작은 규모로 확인하는 시험. 실제 운영과는 별개</dd>
+    <dt><span class="mono">DIKW</span></dt><dd>데이터, 정보, 지식, 지혜의 피라미드</dd>
+    <dt>데이터 계보 <span class="mono">lineage</span></dt><dd>데이터의 원천과 변환 이력</dd>
+    <dt>메타데이터</dt><dd>데이터에 대한 설명 데이터(의미, 스키마, 갱신 주기)</dd>
+    <dt><span class="mono">k-anonymity</span> k-익명성</dt><dd>준식별자 조합이 같은 레코드(한 줄의 데이터)가 최소 k개 되도록 하는 기준</dd>
+    <dt>준식별자</dt><dd>단독으로는 식별이 안 되지만 조합하면 개인을 가리키는 속성(나이, 지역 등)</dd>
+    <dt><span class="mono">MapReduce</span></dt><dd>Map, Shuffle, Reduce로 나누어 동시에 처리하는 모델</dd>
+    <dt><span class="mono">HDFS</span></dt><dd>파일을 블록으로 나눠 여러 노드에 복제 저장하는 분산 파일 시스템</dd>
+    <dt><span class="mono">Spark</span></dt><dd>메모리 기반 분산 처리 엔진. 지연 평가, RDD와 DataFrame</dd>
+    <dt><span class="mono">ETL / ELT</span></dt><dd>추출, 변환, 적재의 순서 차이</dd>
+    <dt><span class="mono">OLTP / OLAP</span></dt><dd>거래 처리 / 분석 처리</dd>
+    <dt><span class="mono">CAP</span> 정리</dt><dd>분산 시스템은 일관성, 가용성, 분할 내성을 동시에 보장할 수 없다는 정리</dd>
+    <dt><span class="mono">Parquet</span></dt><dd>열 기반 이진 파일 형식. 압축과 부분 읽기에 유리</dd>
+    <dt>공동 책임 모델</dt><dd>클라우드 사업자와 고객이 보안 책임을 나누는 모델</dd>
+    <dt><span class="mono">IaaS / PaaS / SaaS</span></dt><dd>인프라, 플랫폼, 소프트웨어를 서비스로 제공하는 모델</dd>
+    <dt>파운데이션 모델 서비스</dt><dd>대형 사전학습 모델을 API로 제공하는 서비스(예: Bedrock, Foundry)</dd>
+    <dt><span class="mono">egress</span></dt><dd>클라우드 밖으로 나가는 데이터 전송. 요금이 붙어서 눈에 잘 안 띄는 비용</dd>
+    <dt>재현성 <span class="mono">reproducibility</span></dt><dd>같은 코드, 데이터, 환경으로 같은 결과를 내는 성질</dd>
+    <dt>모델 레지스트리</dt><dd>모델 버전과 상태, 승인 이력을 관리하는 저장소</dd>
+    <dt>피처 스토어 <span class="mono">feature store</span></dt><dd>오프라인과 온라인에 같은 피처를 공급하는 저장소</dd>
+    <dt>학습-서빙 편향 <span class="mono">skew</span></dt><dd>학습과 서빙의 피처 계산 불일치로 생기는 입력 차이</dd>
+    <dt><span class="mono">CI / CD / CT</span></dt><dd>지속적 통합, 배포, 학습(자동 재학습)</dd>
+    <dt>카나리 <span class="mono">canary</span></dt><dd>소수 트래픽에 먼저 새 모델을 적용해 검증하는 배포</dd>
+    <dt>섀도 <span class="mono">shadow</span></dt><dd>새 모델이 요청을 받아 예측만 하고 결과는 사용자에게 숨기는 배포</dd>
+    <dt>롤백 <span class="mono">rollback</span></dt><dd>문제가 생기면 이전 모델 버전으로 되돌림</dd>
+    <dt><span class="mono">ONNX</span></dt><dd>프레임워크 사이 모델 교환용 포맷</dd>
+    <dt>데이터 드리프트 <span class="mono">data drift</span></dt><dd>입력 분포 P(X)의 변화</dd>
+    <dt>컨셉 드리프트 <span class="mono">concept drift</span></dt><dd>입력과 정답의 관계 P(Y|X)의 변화</dd>
+    <dt><span class="mono">PSI</span></dt><dd>두 분포의 구간별 비율 차이를 요약한 안정성 지표</dd>
+    <dt><span class="mono">KS</span> 검정</dt><dd>두 누적분포의 최대 차이로 분포 차이를 판정</dd>
+    <dt>정답 지연 <span class="mono">delayed labels</span></dt><dd>정답이 나중에 도착해 성능을 바로 못 재는 문제</dd>
+    <dt>인구통계적 동등성</dt><dd>집단별로 좋은 결과(승인 등)를 받는 비율이 같아야 한다는 공정성 정의</dd>
+    <dt>기회 균등 <span class="mono">equal opportunity</span></dt><dd>집단별 진짜 양성의 TPR이 같아야 한다는 정의</dd>
+    <dt>균등화 오즈 <span class="mono">equalized odds</span></dt><dd>집단별 TPR과 FPR이 모두 같아야 한다는 정의</dd>
+    <dt><span class="mono">SHAP / LIME</span></dt><dd>개별 예측의 근거를 설명하는 사후 설명 기법</dd>
+    <dt>모델 카드 <span class="mono">model card</span></dt><dd>모델의 용도, 한계, 집단별 성능을 정리한 문서</dd>
+    <dt>데이터시트 <span class="mono">datasheet</span></dt><dd>데이터셋의 출처와 구성, 권장 용도를 정리한 문서</dd>
+    <dt>차등 프라이버시 <span class="mono">differential privacy</span></dt><dd>노이즈로 한 개인의 영향을 가리는 수학적 보장. ε이 작을수록 보호가 강함</dd>
+    <dt>연합 학습 <span class="mono">federated learning</span></dt><dd>데이터를 모으지 않고 각자 학습한 업데이트만 합쳐서 학습하는 방식</dd>
+    <dt><span class="mono">HITL</span> 사람 개입</dt><dd>위험이 큰 결정을 사람이 검토하고 뒤집을 수 있게 하는 설계</dd>
+    <dt>적대적 예제 <span class="mono">adversarial example</span></dt><dd>작은 변형으로 모델을 속이는 입력(회피 공격)</dd>
+    <dt>데이터 중독 <span class="mono">poisoning</span></dt><dd>학습 데이터를 오염시켜 모델을 망가뜨리는 공격</dd>
+    <dt>백도어 <span class="mono">backdoor</span></dt><dd>특정 트리거에서만 작동하는 숨은 동작</dd>
+    <dt>멤버십 추론</dt><dd>특정 데이터가 학습에 쓰였는지 알아내는 공격</dd>
+    <dt>프롬프트 인젝션 <span class="mono">prompt injection</span></dt><dd>입력이나 외부 문서의 지시로 LLM 동작을 가로채는 공격</dd>
+    <dt>레드팀 <span class="mono">red team</span></dt><dd>공격자 입장에서 약점을 찾는 시험 활동</dd>
+    <dt><span class="mono">EU AI Act</span></dt><dd>위험 등급 4단계로 의무를 달리하는 EU의 AI 규정</dd>
+    <dt>고영향 AI</dt><dd>한국 인공지능기본법에서 생명, 안전, 기본권에 중대한 영향을 줄 수 있는 AI</dd>
+    <dt><span class="mono">NIST AI RMF</span></dt><dd>Govern, Map, Measure, Manage 네 기능으로 이루어진, 스스로 따르는 AI 위험관리 프레임워크. 현행은 1.0(2023), 개정 초안은 2026년 12월 공개</dd>
+    <dt><span class="mono">ISO/IEC 42001</span></dt><dd>인증을 받을 수 있는 AI 경영시스템 표준(2023)</dd>
+  </dl>
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>모델 자체가 약하다면 <a href="ml.html">ml.html</a>에서 평가 지표와 과적합부터 다시 봅니다</li>
+    <li>LLM 서비스의 안전과 평가는 <a href="llm.html#l9">llm.html#l9</a>, 서빙과 비용은 <a href="llm.html#l10">llm.html#l10</a></li>
+    <li>MLflow로 실험 하나를 직접 기록하고 모델 레지스트리에 등록해 본다</li>
+    <li>작은 데이터로 PSI와 KS를 직접 계산하는 코드를 짜 본다</li>
+    <li>Fairlearn 같은 도구로 집단별 TPR, FPR을 비교해 지표 충돌을 확인한다</li>
+    <li>OWASP LLM Top 10 최신판(2026판 공개됨)과 EU AI Act 공식 일정을 시험 직전에 다시 확인한다</li>
+    <li>직접 만들어 보기: 데이터 파이프라인은 <a href="dataeng.html">dataeng.html</a>, 서빙과 CI/CD는 <a href="aiback.html">aiback.html</a>, 보안 실습은 <a href="aisec.html">aisec.html</a></li>
+    <li>자격증 준비는 <a href="cert.html">cert.html</a>에서 시험별 범위와 학습 계획을 확인한다</li>
+  </ul>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 법과 서비스 이름은 2026년 11월 공식 자료 확인, 2026년 12월 13일 재확인 기준이며 개정과 개편이 잦으므로 EU AI Act 일정, 한국 법령, OWASP 항목, 클라우드 서비스 이름은 공식 문서에서 다시 확인하세요. 작성일 2026-11-24. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
+</footer>

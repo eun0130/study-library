@@ -1,0 +1,62 @@
+<section class="lesson" id="l13">
+<div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 13 / 15</span></div>
+<h2>B Track RAG 비교 실험</h2>
+<p class="hook">가상 답변이 원문보다 그럴듯하다면 어느 것을 믿어야 할까요? 비교 실험의 첫 규칙은 더 멋진 답을 고르는 것이 아니라, 같은 질문으로 실제 근거를 확인하는 것입니다.</p>
+<div class="blk"><div class="lab">왜 필요할까?</div><div class="why-box"><p>앞에서 배운 청킹·검색·재순위화를 B Track의 rag-sim 코드에 대응시켜 봅니다. 실습 요약의 아이디어, 현재 구현, 개선 권고를 구분해야 앱이 실제로 하는 일을 알 수 있습니다. 이 레슨은 소스를 읽은 학습 자료이며 앱이나 API를 실행한 성능 검증 보고서가 아닙니다. 문서·질문·기대 근거를 고정한 뒤 한 가지 설정씩 비교하는 평가표를 만듭니다.</p></div></div>
+<div class="blk"><div class="lab">비유</div><div class="analogy"><p>가상 예시로 도서관 직원이 책 20권을 고른 뒤 목차를 읽어 5권을 다시 추린다고 생각해 보세요. 첫 후보에 없던 책은 순서를 아무리 바꾸어도 돌아오지 않습니다. HyDE의 가상 문서는 원하는 책의 특징을 적은 메모에 가깝습니다. 그 메모를 실제 책의 내용인 것처럼 인용하면 안 됩니다.</p></div></div>
+<div class="blk"><div class="lab">핵심 개념 3가지</div><ol class="key">
+<li><span class="term">비교 조건</span>은 문서 버전·질문·기대 근거·청크 크기·K를 고정하고 바꿀 설정 하나를 지정하는 약속입니다. K는 답변에 전달할 검색 결과 수입니다. 웹 기본 K는 5이지만 별도 검색 함수 <code>retrieve.search</code>의 기본값은 3입니다.</li>
+<li><span class="term">HyDE(Hypothetical Document Embeddings, 가상 문서 임베딩)</span>는 생성한 가상 문서를 검색용 표현으로 씁니다. 현재 앱은 영문 3~5문장, 최대 출력 300토큰으로 요청하고 그 벡터로 다시 검색합니다. 최종 근거는 검색된 원문 청크여야 합니다.</li>
+<li><span class="term">리랭킹(reranking, 후보 재순위화)</span>은 질문과 후보 청크의 관련성을 다시 평가합니다. 앱은 기본 후보 20개에서 최종 K개를 고르며 Decisions와 Jev 중 하나를 선택합니다. 높은 관련성은 사실성이나 답변 가능성을 보장하지 않습니다.</li>
+</ol></div>
+<div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 문서 A의 2쪽에 ‘취소 신청은 접수 후 7일 이내’가 있고 B에는 배송비만 있습니다. 질문 ‘취소는 언제까지?’의 기대 근거를 A 2쪽으로 정합니다. 기본 검색에서 A가 18위라면 후보 20개 재순위화가 A를 상위 5개로 올릴 기회는 있습니다. 후보가 15개뿐이면 이번 후보 목록에서는 A를 되살릴 수 없습니다. 이것이 후보 확보와 재순위화를 따로 평가하는 이유입니다.</p></div></div>
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+<li><b>2020 · Lewis 등의 RAG</b>검색 근거와 생성을 결합하는 모델을 연구했습니다. <em>그런데</em> 짧은 질문만으로 관련 문서를 찾기 어려운 경우도 살펴야 했습니다.</li>
+<li><b>2022 · Gao 등의 HyDE</b>가상 문서를 거쳐 실제 자료를 검색하는 접근과 실험 결과를 발표했습니다. <em>그런데</em> 특정 논문의 결과를 모든 모델과 도메인에 그대로 적용할 수는 없습니다.</li>
+<li><b>2026 · 사용자 제공 B Track 실습 확장</b>현재 코드는 기본 검색·HyDE·재순위화 결과를 비교하도록 구성되어 있습니다. <em>그런데</em> 기능이 있다는 사실과 이 자료에서 성능이 좋아졌다는 결론은 다릅니다. 다음 레슨에서는 검색 기능을 도구로 연결할 때의 경계를 봅니다.</li>
+</ol></div>
+<div class="blk"><div class="lab">코드에서 확인하는 청킹</div><div class="tbl"><table>
+<tr><th>전략</th><th>현재 구현</th></tr>
+<tr><td>fixed</td><td>문자 수로 연속 절단. 구조를 고려하지 않습니다.</td></tr>
+<tr><td>structure</td><td>절 번호·제목 정규식 경계. 짧은 조각 병합 및 긴 조각 재분할도 합니다.</td></tr>
+<tr><td>paragraph</td><td>빈 줄 경계로 묶습니다. 긴 문단은 길이로 다시 자를 수 있습니다.</td></tr>
+<tr><td>semantic</td><td>문장 임베딩 후 인접 코사인 유사도가 하위 20백분위 값 이하인 경계와 길이 조건으로 나눕니다.</td></tr>
+</table></div><div class="note"><p>앞의 세 방식은 이 분할 코드에서 로컬 텍스트 처리입니다. semantic은 문장 벡터가 캐시에 없으면 임베딩 API를 호출하며, 같은 문서의 동일 문장 구간은 벡터를 재사용합니다. ‘청킹은 모두 무료 로컬 작업’이라고 묶으면 안 됩니다. 기본 크기는 500자, 입력 범위는 100~2000자입니다. 다만 일부 방식의 짧은 꼬리 병합 때문에 크기가 항상 엄격한 최댓값이 된다고 단정하지 마세요.</p><p><b>구현과 확장 구분</b> 현재 청킹에는 overlap(겹침)이 없습니다. Parent–Child(작은 자식 조각으로 검색하고 큰 부모 문맥을 전달)는 학습 요약의 설계 아이디어이며, 이 청킹·검색 경로의 구현 사실이 아닙니다. 제목 정규식 기반 structure를 표·그림을 보존하는 완전한 구조 인식 파서로 설명해서도 안 됩니다.</p></div></div>
+<div class="blk"><div class="lab">질문 변형과 근거 경계</div><div class="note"><p><b>용어 구분</b> rewriting(재작성)은 질문의 뜻을 유지하면서 표현을 고치는 일입니다. expansion(확장)은 동의어·관련 표현이나 추가 질의를 보태 검색 범위를 넓히는 일입니다. decomposition(분해)은 여러 요구가 섞인 질문을 하위 질문으로 나눕니다. 요약 문서에서 expansion 아래 ‘복잡한 질문을 여러 단순 질문으로’라고 설명한 부분은 분해와 겹칩니다. 이 세 용어를 구분하며, 현재 확인한 검색 경로에 세 기능이 모두 구현되었다고 읽지 않습니다.</p><p>현재 HyDE는 기본 질문 검색 결과를 남기고, 영문 가상 문서의 임베딩으로 얻은 결과를 따로 구성합니다. 가상 문서에는 거짓 세부 내용이 들어갈 수 있으므로 검색용 메모와 원문 증거를 분리합니다. ‘HyDE가 2025년 이후에만 효과가 있다’거나 ‘소형 모델에서는 항상 악화된다’는 일반화는 하지 않습니다. 2022년 원논문도 개선 실험을 보고했습니다. 해당 모델·자료·질문에서의 효과는 고정 평가로 다시 확인해야 합니다.</p></div></div>
+<div class="blk"><div class="lab">재순위화와 오류를 읽기</div><div class="note"><p><b>코드 사실</b> 후보 선택지는 15·20·25·30, 기본 20이며 웹 K 기본값은 5, 상한은 20입니다. <code>web._api_search</code>는 재순위화 때 후보를 먼저 검색하고, 엔진이 반환한 순위의 상위 K개를 근거로 씁니다. 엔진 기본은 Decisions이며 Jev는 SDK와 키가 있을 때 선택 가능하도록 검사합니다. 현재 설정 문자열은 Decisions <code>gpt-6-luna</code>, Jev <code>jev-latest</code>입니다. 이는 로컬 코드의 설정 관찰이며 서비스 이용 가능성을 직접 시험한 결과가 아닙니다.</p><p><code>rerank.rerank</code>는 받은 관련성 값으로 정렬하고 동점이면 원래 벡터 순위를 유지합니다. 누락된 판정은 0점과 <code>rerank_refused</code> 표시를 붙입니다. Jev SDK 오류는 <code>LLMError</code>로 변환되고 요청 처리 경계는 예외를 HTTP 500 오류로 반환합니다. 따라서 통신 실패를 ‘관련 없음’ 판정과 동일하게 설명하면 안 됩니다. 핵심 문장 강조의 실패는 별도 <code>key_error</code>와 함께 검색 결과를 남깁니다.</p><p><b>권장 설계</b> 현재 코드에는 관련성 최저 기준으로 전부 탈락시켜 ‘근거 없음’으로 전환하는 규칙이 없습니다. 개선한다면 정상 판정·판정 누락·요청 실패를 구분하고, 부족한 근거를 명시할 기준을 평가표와 함께 정하세요. 핵심 문장 강조는 추가 문장 임베딩을 호출하므로 ‘답변 생성 끔’도 외부 호출이 전혀 없다는 뜻은 아닙니다. HyDE와 리랭킹은 현재 하나의 mode 분기로 선택하며 동시 적용 경로가 아닙니다.</p></div></div>
+<div class="blk"><div class="lab">실제 사례</div><div class="case"><p>사용자 제공 B Track 저장소의 rag-sim은 청킹 비교와 HyDE·재순위화 비교를 단계별로 관찰하도록 구현되어 있습니다. 현재 웹 서버 설정은 127.0.0.1:8765, 임베딩 설정은 text-embedding-3-small·1536차원입니다. README의 ‘파싱과 청킹은 로컬’이라는 요약에는 semantic의 외부 호출 예외가 있으며 같은 README 뒤에서 이를 명시합니다. 코드 주석의 ‘세 가지 방식’과 달리 실제 전략 등록은 네 개입니다. 문서 제목보다 실행 경로와 상수를 우선해 읽는 사례입니다.</p><small class="src">출처: <a href="#btrack-sources">사용자 제공 B Track 저장소, 2026-11-28 코드확인</a>: rag-sim/lab/config.py:14–62, chunking.py:2–8·236–245, web.py:252–338, README.md:31–43. 역사: <a href="https://arxiv.org/abs/2005.11401">Lewis 등 RAG, 2020</a>, <a href="https://arxiv.org/abs/2212.10496">Gao 등 HyDE, 2022</a>.</small></div></div>
+<div class="blk"><div class="lab">따라 하는 실습</div><div class="practice">
+<p class="pt">실행 없이 비교 조건과 근거표 만들기</p><p class="pm">준비물: 이 레슨·허용된 소스 텍스트·종이 또는 편집기 · 약 15분 · 앱/API 실행 불필요</p>
+<ol class="steps">
+<li>가상 예시 원문 A ‘취소 신청은 접수 후 7일 이내입니다. 배송 완료 후에는 별도 확인이 필요합니다.’와 B ‘기본 배송비는 3천 원입니다.’를 적고 A 1쪽·B 1쪽이라는 출처를 붙입니다.</li>
+<li>질문 세 개 ‘취소 신청 기한은?’, ‘기본 배송비는?’, ‘전화 상담 시작 시각은?’를 씁니다. 기대 근거는 각각 A·B·없음으로 고정합니다.</li>
+<li>평가표에 ‘질문 / 기대 근거 / 비교 조건 / 실제 검색 근거 / 근거 충족 / 근거 밖 주장 / 호출·오류’를 열 이름으로 적습니다. 아직 실행하지 않은 결과 칸은 ‘미측정’으로 둡니다.</li>
+<li>이 레슨의 청킹 표와 chunking.py의 해당 함수를 대조합니다. fixed 500자와 paragraph 500자를 비교할 경우 바꿀 값은 전략 하나뿐이라고 적습니다. 별도 비교 항목으로 semantic의 임베딩 호출 경계를 표시합니다.</li>
+<li>HyDE 비교는 ‘가상 문서 / 검색된 원문’을 별도 칸에 둡니다. 재순위화 비교는 ‘후보 20 / 최종 K=5 / 엔진’을 적고, 기대 근거가 후보에 없으면 재순위화로 복구할 수 없다는 판정 기준을 씁니다.</li>
+</ol>
+<p class="try"><b>바꿔 보기</b> 후보 수만 20에서 15로 바꾸는 비교를 추가해 보세요. 전략·K·질문을 동시에 바꾸면 무엇 때문에 결과가 달라졌는지 판단하기 어려워집니다.</p>
+<details><summary>결과 확인</summary><p>완성물은 성능 결과가 아니라 재현 가능한 평가표입니다. 세 번째 질문의 기대값은 ‘근거 없음’이며 가상 문서의 전화 시각은 근거로 인정하지 않습니다. 앱 실험을 별도로 선택할 때에는 외부 전송 자료와 비용을 확인한 뒤 검색 근거·호출 수·지연·오류를 관찰합니다. 여기서는 유료 호출과 자체 실행을 하지 않았습니다.</p></details>
+</div></div>
+<div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>가상은 길잡이, 원문은 증거</b> HyDE가 만든 내용과 찾아온 자료를 섞지 않습니다.</p><p><b>후보에 있어야 다시 고른다</b> 재순위화 전에 기대 근거의 후보 포함 여부부터 확인합니다.</p></div></div>
+<div class="blk"><div class="lab">미션 13</div><div class="mission"><p class="mt">실험 보고서의 오류 세 개 찾기</p><p>가상 예시입니다. 동료가 ‘semantic도 전부 로컬이고, HyDE 문서가 상세하니 그대로 출처로 쓰자. 현재 앱은 Parent–Child까지 구현했으니 성능 향상은 확정이다’라고 썼습니다. 코드 사실과 아직 검증하지 않은 판단을 나누어 고쳐 주세요.</p>
+<details><summary>힌트 1</summary><p>semantic의 문장 벡터 생성 함수와 HyDE가 반환하는 내용의 출처를 살펴보세요.</p></details>
+<details><summary>힌트 2</summary><p>학습 요약의 확장 아이디어가 현재 함수에 구현되어 있는지, 결과가 미측정인데 향상을 말할 수 있는지 확인하세요.</p></details>
+<details class="ans"><summary>모범 답안</summary><p>semantic은 캐시가 없으면 문장 임베딩 API를 호출합니다. HyDE 가상 문서는 검색용 표현이며 최종 출처는 검색된 원문이어야 합니다. Parent–Child는 이 경로의 구현 사실이 아니라 확장 설계이고, 성능 향상 여부는 기대 근거를 고정한 실제 비교 전에는 미확인입니다.</p></details>
+</div></div>
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>현재 코드의 청킹 호출 경계로 맞는 것은?</p><div class="opts">
+<button class="opt" type="button" data-why="fixed는 이 분할 코드에서 문자 수로 텍스트를 자릅니다. 이 전략 자체가 문장 임베딩을 요청하지는 않습니다.">fixed는 분할 때마다 생성 API를 호출합니다</button>
+<button class="opt" type="button" data-why="네 가지 전략 중 semantic에는 임베딩 호출 경로가 있습니다. 청킹 단계 전체를 로컬 전용이라고 일반화하면 안 됩니다.">네 전략은 모두 외부 호출이 없습니다</button>
+<button class="opt" type="button" data-ok>semantic은 캐시가 없으면 문장 임베딩 API를 호출합니다</button></div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>분할 메뉴의 이름보다 함수 안의 호출을 보세요. 같은 ‘청킹’도 처리 경계가 다릅니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>HyDE 가상 문서를 다루는 올바른 방법은?</p><div class="opts">
+<button class="opt" type="button" data-why="가상 문서에는 사실과 다른 내용이 들어갈 수 있습니다. 답변 근거는 검색된 원문에서 확인해야 합니다.">그럴듯하면 최종 답변의 출처로 인용합니다</button>
+<button class="opt" type="button" data-ok>검색용 표현으로 쓰고 실제 원문 증거와 분리합니다</button>
+<button class="opt" type="button" data-why="2022년 HyDE 원논문도 개선 결과를 보고했습니다. 모델 크기만으로 항상 좋거나 나쁘다고 결론낼 수 없습니다.">소형 모델이면 언제나 악화된다고 판정합니다</button></div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>길을 찾는 메모는 도착한 책이 아닙니다. 가상 내용과 원문 증거를 다른 칸에 둡니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q3 응용</small>기대 근거가 후보 20개에 없을 때 적절한 판단은?</p><div class="opts">
+<button class="opt" type="button" data-ok>일차 검색의 후보 확보를 먼저 점검하고 오류와 무관 판정을 구분합니다</button>
+<button class="opt" type="button" data-why="재순위화는 전달된 후보만 정렬합니다. 후보에 없는 자료는 현재 재순위화 요청에서 평가할 수 없습니다.">Jev로 바꾸면 누락된 원문을 반드시 복원합니다</button>
+<button class="opt" type="button" data-why="현재 코드는 누락 판정을 0점과 표시로 다루지만, 누락은 정상적인 무관 판정과 같지 않습니다. 요청 실패도 별도 오류입니다.">판정 누락·통신 실패를 모두 관련 없음으로 기록합니다</button></div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>줄 세우기는 없는 책을 만들지 못합니다. 후보 포함 여부와 평가 실패를 따로 기록하세요.</p></div></div>
+</div>
+<div class="blk"><div class="link"><b>연결 고리</b><span>비교 가능한 검색기를 읽었다면 다음에는 이를 Agent의 도구로 연결할 때 반환 근거·권한·실패를 어떻게 전달하는지 살펴봅니다.</span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

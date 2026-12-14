@@ -1,0 +1,172 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>AI 프로젝트 생애주기</h2>
+  <p class="hook">시연에서는 훌륭했던 AI가 현장에서는 쓰이지 못하고 사라지는 일이 흔합니다. 모델 말고 무엇이 빠졌을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI 프로젝트의 상당수는 시연(PoC, 작게 먼저 해 보는 시험)에서는 잘 되다가 실제 업무에 들어가지 못하고 멈춥니다. 모델 정확도가 낮아서가 아닙니다. 문제 정의가 흐리거나, 데이터를 계속 공급할 길이 없거나, 운영 담당이 없어서인 경우가 많습니다.</p><p>그래서 모델 만들기 앞뒤의 전체 흐름(생애주기)을 먼저 그려 두는 것이 이 책의 출발점입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>식당 창업과 같습니다. 어떤 손님에게 무엇을 팔지 정하고(문제 정의), 재료를 구하고(데이터), 레시피를 개발하고(모델링), 시식으로 확인하고(평가), 가게를 열고(배포), 열고 나서도 맛과 위생을 계속 점검합니다(운영). 요리 실력만 좋아도 가게가 망할 수 있습니다. 다만 식당은 메뉴를 바꾸면 끝이지만, AI는 손님 취향(데이터)이 바뀌면 같은 레시피가 저절로 나빠진다는 점이 다릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">CRISP-DM</span>(Cross-Industry Standard Process for Data Mining). 데이터 분석 프로젝트의 업계 표준 6단계 순환 프로세스입니다.</li>
+      <li><span class="term">성공 지표 두 층</span>. 사업 지표(매출, 비용 절감)와 모델 지표(정확도, 재현율)를 따로 정하고 둘을 이어야 합니다. 재현율은 찾아야 할 것 중 실제로 찾아낸 비율입니다.</li>
+      <li><span class="term">PoC → 운영 간극</span>. 개념 증명(Proof of Concept)에서 운영(Production)으로 넘어갈 때 데이터 공급, 기존 시스템과의 연결, 책임질 사람이 빠지면 멈춥니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 카페 사장님이 &quot;다음 달에 발길을 끊을 손님을 AI가 맞혀 줬으면&quot; 합니다. 손님 100명 중 실제로 끊을 사람은 5명입니다. 그런데 AI가 &quot;전부 계속 온다&quot;고만 답해도 95명을 맞혀 정확도는 95%입니다.</p><p>점수는 높은데 사장님이 얻은 것은 0입니다. 끊을 5명을 한 명도 찾지 못했기 때문입니다. 이것이 곧 <b>모델 지표(정확도)와 사업 지표(붙잡은 손님 수)가 다르다</b>는 뜻입니다. 그래서 문제 정의 단계에서 둘을 함께 적습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1996~2000 · CRISP-DM</b>1996년 말 다임러벤츠 등 몇몇 회사가 데이터 마이닝(데이터에서 쓸모 있는 패턴을 찾는 일)의 표준 절차를 만들기 시작했습니다. 1997년에는 EU 지원 프로젝트가 되었고, 1.0 가이드는 2000년 8월자입니다. <em>그런데</em> 이후 갱신이 멈췄습니다.</li>
+      <li><b>2006~2015 · 갱신 시도</b>2006년에 고치려는 노력이 시작됐지만 2015년 6월까지 새 버전은 나오지 않았다고 알려져 있습니다. <em>그런데</em> 그 사이 머신러닝이 실제 서비스에 대거 들어왔습니다.</li>
+      <li><b>2015 · 숨은 기술 부채 논문</b>Sculley 등이 논문 「Hidden Technical Debt in Machine Learning Systems」(NIPS 2015, 지금의 NeurIPS)에서 ML 시스템을 계속 관리하는 데 드는 비용을 지적했습니다(Advances in Neural Information Processing Systems 28, 2015 기준). <em>그런데</em> 모델에 넣을 데이터가 믿을 만한지부터 따져야 했습니다. 다음 레슨에서 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">CRISP-DM 6단계와 비교 방법론</div>
+    <div class="tbl"><table>
+      <tr><th>CRISP-DM 단계</th><th>하는 일</th></tr>
+      <tr><td class="id">1 업무 이해</td><td>목표, 성공 기준, 제약 정리</td></tr>
+      <tr><td class="id">2 데이터 이해</td><td>수집, 탐색, 품질 확인</td></tr>
+      <tr><td class="id">3 데이터 준비</td><td>정제, 변환, 피처 생성</td></tr>
+      <tr><td class="id">4 모델링</td><td>알고리즘 선택, 학습, 튜닝</td></tr>
+      <tr><td class="id">5 평가</td><td>모델이 업무 목표에 맞는지 확인</td></tr>
+      <tr><td class="id">6 배포</td><td>운영 적용, 모니터링, 보고</td></tr>
+    </table></div>
+    <p>피처(모델에 넣는 입력 값)를 만드는 일도 3단계에 들어갑니다. 6단계는 한 방향 직선이 아니라 <b>순환</b>입니다. 평가에서 업무 이해로, 모델링에서 데이터 준비로 되돌아가는 일이 정상입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방법론</th><th>단계</th></tr>
+      <tr><td class="id">KDD</td><td>선택 → 전처리 → 변환 → 데이터 마이닝 → 해석/평가</td></tr>
+      <tr><td class="id">SEMMA(SAS)</td><td>Sample → Explore → Modify → Model → Assess</td></tr>
+    </table></div>
+    <div class="note"><b>비교 포인트</b> KDD와 SEMMA는 데이터 처리와 모델 만들기에 치우쳐 있고, 업무 이해와 배포 단계가 약합니다. CRISP-DM만 맨 앞 업무 이해와 맨 뒤 배포를 명시합니다.</div>
+    <div class="note"><b>생성형 AI 프로젝트라면</b> 모델을 직접 학습하지 않고 이미 만들어진 대형 모델을 골라 쓰는 경우가 많습니다. 이때 &quot;모델링&quot;은 모델 선택, 프롬프트, 문서 검색(RAG) 설계로 바뀌고, &quot;평가&quot;는 우리 업무 질문으로 만든 평가 세트로 점수를 매기는 일이 됩니다. 업무 이해가 먼저이고 순환한다는 뼈대는 같습니다. 평가 방법은 <a href="llm.html#l9">llm.html#l9</a>를 보세요.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>CRISP-DM의 평가 단계는 정확도 같은 기술 평가만이 아니라 <b>업무 목표 달성 여부</b>까지 보는 단계입니다. 또 SEMMA의 M은 Modify(변수 수정)와 Model 두 개입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">문제 정의와 성공 지표: 손으로 따라가기</div>
+    <p>이탈 예측 예: 고객 1,000명 중 실제 이탈자 100명(10%). 쿠폰 1장 비용 1만원, 쿠폰을 받은 이탈 예정자의 절반이 남고, 남은 고객의 가치는 10만원이라고 가정합니다. 모델이 상위 100명에게 쿠폰을 보냅니다.</p>
+    <div class="formula">순이익 = (이탈 방지 인원 × 10만) − (발송 인원 × 1만)<small>사업 지표인 순이익은 모델 지표인 정밀도(발송 대상 중 실제 이탈자 비율)에 달려 있습니다.</small></div>
+    <ul class="plain">
+      <li>모델 정밀도 40%: 실제 이탈자 40명, 방지 20명. 20×10만 − 100×1만 = 200만 − 100만 = <b>+100만원</b></li>
+      <li>무작위 발송(정밀도 10%): 이탈자 10명, 방지 5명. 5×10만 − 100만 = <b>−50만원</b></li>
+    </ul>
+    <p>같은 정밀도 숫자라도 비용 구조(쿠폰 값, 고객 가치)에 따라 이익이 날지 손해일지 갈립니다. 그래서 모델 지표의 목표치는 사업 지표에서 역산해야 합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">분석 과제 발굴, 성숙도, 역할</div>
+    <div class="tbl"><table>
+      <tr><th>접근</th><th>출발점</th></tr>
+      <tr><td class="id">하향식(Top-down)</td><td>전략과 문제에서 시작해 필요한 분석을 찾아냄. 문제가 분명할 때</td></tr>
+      <tr><td class="id">상향식(Bottom-up)</td><td>데이터를 먼저 살펴 패턴에서 기회를 찾음. 문제가 분명하지 않을 때</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>분석 성숙도</b>: 도입, 활용, 확산, 최적화의 4단계 모형이 널리 쓰입니다. 단계 이름은 교재마다 조금 다릅니다. ADsP 시험은 한국데이터산업진흥원 「데이터 분석 전문가 가이드」의 표기(도입, 활용, 확산, 최적화)를 씁니다.</li>
+      <li><b>데이터 엔지니어</b>: 데이터를 모아 쌓는 길(파이프라인)과 저장소를 만듭니다</li>
+      <li><b>데이터 과학자</b>: 분석하고, 실험하고, 모델을 만듭니다</li>
+      <li><b>ML 엔지니어</b>: 모델을 서비스로 만들어 배포하고, 점검을 자동화합니다</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>하향식은 &quot;문제 해결&quot;, 상향식은 &quot;문제 탐색&quot;에 가깝습니다. 둘을 섞은 디자인 사고식 접근(발산 후 수렴)도 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>자동차 회사가 만든 데이터 분석 표준</b>CRISP-DM은 1996년 말 다임러벤츠를 포함한 3개 회사가 만들기 시작했습니다. 특정 도구가 아니라 어떤 업종, 어떤 도구에서도 쓸 수 있는 절차를 목표로 했습니다. 그 결과가 업무 이해에서 시작해 배포로 끝나는 순환 구조입니다. 교훈은 분석의 출발점이 알고리즘이 아니라 업무라는 점입니다.<small class="src">출처: CRISP-DM 1.0 Step-by-step data mining guide 및 SPSS CRISP-DM 백서(2000)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">문제 정의서 한 장 쓰기</p>
+      <p class="pm">준비물: 메모장 · 약 15분</p>
+      <ol class="steps">
+        <li>아래 빈 양식을 메모장에 복사합니다. <pre class="code"><code>문제: (누구의 어떤 문제인가)
+사업 지표: (돈, 시간, 건수)
+모델 지표: (정밀도, 재현율 등)
+역산: 본전이 되는 모델 지표는?
+데이터: (어디서, 몇 건, 정답은 누가?)
+운영: (누가 얼마나 자주 점검하나?)
+중단 기준: (언제 쓰지 않기로 하나?)
+</code></pre></li>
+        <li>내가 일하거나 공부하는 곳의 업무 하나를 골라 &quot;문제&quot;와 &quot;사업 지표&quot;부터 채웁니다.</li>
+        <li>레슨 1의 이탈 예측 계산처럼 사업 지표가 0이 되는 모델 지표를 역산해 &quot;역산&quot; 칸에 적습니다.</li>
+        <li>&quot;중단 기준&quot;을 반드시 채웁니다. 모델이 나빠졌을 때 누가 끌 수 있는지가 운영의 출발입니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 모델 지표를 정밀도에서 재현율로 바꾸면 역산 식이 어떻게 달라질지 생각해 보세요.</p>
+      <details><summary>결과 확인</summary><p>채운 예(가상): 문제 = 카페 앱 단골 이탈 / 사업 지표 = 쿠폰 비용을 뺀 순이익 0원 이상 / 모델 지표 = 정밀도 / 역산 = 이탈자의 절반이 방지되고 가치 10만원, 쿠폰 1만원이면 정밀도 20%가 본전 / 데이터 = 앱 결제 기록 1,000건, 이탈 여부는 다음 달 방문 기록으로 자동 판정 / 운영 = 매주 월요일 담당자가 정밀도 확인 / 중단 기준 = 정밀도가 2주 연속 20% 미만이면 발송 중지.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>업·데·준·모·평·배</b> 업무 이해, 데이터 이해, 데이터 준비, 모델링, 평가, 배포의 앞글자(6단계)입니다.</p><p><b>SEMMA = 글자 그대로</b> Sample, Explore, Modify, Model, Assess의 앞글자를 이으면 SEMMA 자체가 됩니다. 5단계이고 배포는 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">이익이 나는 정밀도 찾기</p>
+      <p>위 이탈 예측 예에서 100명에게 쿠폰을 보낼 때, 순이익이 0원이 되는 정밀도(발송 대상 중 실제 이탈자 비율)는 몇 %입니까? (이탈자의 절반이 방지되고 가치 10만원, 쿠폰 1만원)</p>
+      <details><summary>힌트 1</summary><p>정밀도를 p라 하면 이탈자는 100p명, 방지 인원은 그 절반입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(100p/2)×10만 = 100×1만 을 풀어 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>50p × 10만 = 100만 → 50p = 10 → p = 0.2. 즉 <b>20%</b>입니다. 검산: 20명 이탈자 → 10명 방지 → 100만원 − 100만원 = 0. 무작위 정밀도 10%보다 두 배 높아야 본전이라는 뜻이고, 이것이 모델 지표 목표를 사업 지표에서 역산하는 방법입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>CRISP-DM의 첫 단계는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모델링은 네 번째 단계입니다. 목표가 정해지기 전에 알고리즘을 고르면 엉뚱한 문제를 푸는 위험이 큽니다.">모델링</button>
+        <button class="opt" type="button" data-ok>업무 이해</button>
+        <button class="opt" type="button" data-why="배포는 마지막 단계입니다. 다만 배포 이후에도 업무 이해로 되돌아가는 순환 구조가 있다는 점은 맞습니다.">배포</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. 업무 이해 → 데이터 이해 → 데이터 준비 → 모델링 → 평가 → 배포 순서입니다. 앞 두 단계가 이해라는 점으로 외우세요. 업무 이해가 맨 앞, 모델링은 네 번째.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>SEMMA 방법론의 5단계에 포함되지 않는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="Explore(탐색)는 SEMMA의 두 번째 단계입니다. 데이터 분포와 이상치를 살펴보는 단계입니다.">Explore</button>
+        <button class="opt" type="button" data-why="Assess(평가)는 SEMMA의 마지막 단계로, 모델 성능을 비교합니다.">Assess</button>
+        <button class="opt" type="button" data-ok>Deploy</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>SEMMA는 Sample, Explore, Modify, Model, Assess입니다. 배포 단계가 없다는 것이 CRISP-DM과의 차이입니다. SEMMA에는 D가 없다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>데이터는 풍부하지만 어떤 문제를 풀지 아직 모르는 팀이 분석 과제를 찾는 가장 적절한 접근은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="하향식은 풀 문제가 이미 있을 때 맞습니다. 이 팀은 문제가 불분명하므로 데이터에서 출발하는 접근이 더 어울립니다.">하향식 접근</button>
+        <button class="opt" type="button" data-why="모델 배포는 문제 정의 이후의 단계입니다. 풀 문제가 없는 상태에서 배포를 논하는 것은 순서가 맞지 않습니다.">모델 배포 자동화</button>
+        <button class="opt" type="button" data-ok>상향식 접근</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>상향식은 데이터 탐색에서 기회를 발굴합니다. 실무에서는 상향식으로 후보를 뽑고 하향식으로 사업 가치를 검증하는 혼합이 흔합니다. 문제가 불분명하면 데이터에서 위로.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>데이터 분석 프로젝트 방법론에 대한 설명으로 옳지 않은 것은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. CRISP-DM은 단계 사이를 오가는 순환 구조이고 평가 결과에 따라 앞 단계로 돌아갑니다.">CRISP-DM은 단계 간 반복과 되돌아감을 허용한다</button>
+        <button class="opt" type="button" data-ok>KDD와 SEMMA는 모두 업무 이해로 시작해 배포로 끝난다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 사업 지표와 모델 지표는 별도로 정의하고 서로 연결해야 합니다.">성공 지표는 사업 지표와 모델 지표를 구분해 정한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 데이터 엔지니어는 파이프라인과 저장소, 데이터 과학자는 분석과 모델 개발을 맡습니다.">데이터 엔지니어는 데이터 파이프라인 구축을 주로 맡는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>KDD는 데이터 선택, SEMMA는 Sample에서 시작하며 둘 다 배포 단계가 없습니다. 업무 이해와 배포를 명시하는 것은 CRISP-DM뿐이라고 기억하세요. 배포 단계가 있으면 CRISP-DM.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AWS AI Practitioner</span></div>
+    <p>CRISP-DM과 KDD, SEMMA 단계 나열 및 비교, 하향식과 상향식 과제 발굴이 단골로 나옵니다. 클라우드 시험에서는 ML 생애주기 단계 순서를 묻습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>ML 프로젝트 캔버스</b> 문제, 데이터, 지표, 위험을 한 장에 적는 도구를 찾아보세요.</li>
+      <li><b>기술 부채(technical debt)</b> ML 시스템은 모델 코드가 전체의 작은 부분이라는 점을 알려 줍니다.</li>
+      <li><b>베이스라인</b> 복잡한 모델 전에 규칙 기반 기준선을 먼저 세우는 이유를 보세요.</li>
+      <li><b>데이터 중심 AI</b> 모델 개선보다 데이터 개선이 효과적인 경우를 살펴보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>방법론의 두 번째 단계가 데이터 이해입니다. 다음 레슨에서 데이터 품질과 거버넌스를 봅니다. 모델 자체는 <a href="ml.html">ml.html</a>을 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

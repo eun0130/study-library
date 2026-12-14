@@ -1,0 +1,117 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>AI ⊃ ML ⊃ DL입니다. 학습 방식에는 지도(정답 있음), 비지도(정답 없음), 강화(보상), 준지도, 자기지도가 있습니다.</li>
+    <li>회귀는 연속된 숫자를, 분류는 범주를 맞힙니다. 파라미터는 학습으로 정해지고, 하이퍼파라미터는 사람이 정합니다.</li>
+    <li>학습·검증·시험은 역할이 다릅니다. 시험은 마지막에 한 번만 씁니다. k-겹에서 학습에 쓰이는 비율은 (k−1)/k입니다. 같은 사람의 행이 여러 줄이면 그룹 k-겹, 시간 순서가 있으면 시계열 분할을 씁니다.</li>
+    <li>과적합은 학습 오차가 낮고 검증 오차가 높은 상태(고분산)이고, 과소적합은 둘 다 높은 상태(고편향)입니다. 오차 = 편향² + 분산 + 잡음입니다.</li>
+    <li>선형 회귀는 SSE를 가장 작게 만듭니다. R² = 1 − SSE/SST입니다. Ridge는 L2, Lasso는 L1 벌점이며 Lasso는 변수 선택도 합니다.</li>
+    <li>로지스틱은 시그모이드로 확률을 만듭니다. 계수에 e를 씌운 값이 오즈비입니다.</li>
+    <li>정밀도 = TP/(TP+FP), 재현율 = TP/(TP+FN), F1 = 2TP/(2TP+FP+FN)입니다. 불균형 데이터에서는 정확도를 의심해야 합니다.</li>
+    <li>k-NN은 스케일링이 필수입니다. 나이브 베이즈는 조건부 독립과 라플라스 스무딩을 씁니다. SVM은 마진을 최대로 만들며 C와 커널이 중요합니다.</li>
+    <li>트리는 지니나 엔트로피로 데이터를 나눕니다. 배깅은 병렬로 분산을 줄이고, 부스팅은 차례로 편향을 줄입니다.</li>
+    <li>k-평균은 점 배정과 중심 갱신을 반복합니다. DBSCAN은 eps와 minPts를 정합니다. PCA는 분산을 보고, LDA는 라벨을 씁니다.</li>
+    <li>연관 규칙은 지지도, 신뢰도, 향상도로 평가합니다. 향상도가 1을 넘으면 양의 연관입니다.</li>
+    <li>불균형 데이터는 지표 바꾸기, 임계값 이동, 가중치, 샘플링(학습 세트에만) 순서로 다룹니다. 가중치와 샘플링은 확률을 부풀립니다. 튜닝에서 그리드는 곱셈으로 늘고, 랜덤·베이지안은 더 효율적입니다.</li>
+    <li>시계열은 정상성과 차분이 핵심입니다. AR은 PACF, MA는 ACF로 차수를 읽고, 검증은 시간 순서를 지킵니다.</li>
+    <li>모델 설명에는 순열 중요도·PDP·LIME·SHAP을 씁니다. 확률은 보정하고, 효과는 A/B 테스트로 확인합니다. 상관 ≠ 인과입니다.</li>
+  </ul>
+
+  <h3>공식·비교표 모음</h3>
+  <div class="tbl"><table>
+    <tr><th>이름</th><th>공식</th></tr>
+    <tr><td class="id">단순회귀</td><td>b₁ = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)², b₀ = ȳ − b₁x̄</td></tr>
+    <tr><td class="id">R², 수정 R²</td><td>1 − SSE/SST, 1 − (1−R²)(n−1)/(n−p−1)</td></tr>
+    <tr><td class="id">VIF</td><td>1/(1−R²ⱼ), 10 이상이면 의심</td></tr>
+    <tr><td class="id">AIC, BIC</td><td>2k − 2lnL, k·ln n − 2lnL (작을수록 좋음)</td></tr>
+    <tr><td class="id">시그모이드·오즈</td><td>1/(1+e⁻ᶻ), p/(1−p), 오즈비 = eᵇ</td></tr>
+    <tr><td class="id">정확도·정밀도·재현율</td><td>(TP+TN)/N, TP/(TP+FP), TP/(TP+FN)</td></tr>
+    <tr><td class="id">특이도, FPR</td><td>TN/(TN+FP), FP/(FP+TN)</td></tr>
+    <tr><td class="id">지니, 엔트로피</td><td>1 − Σp², −Σp log₂p</td></tr>
+    <tr><td class="id">SVM 마진</td><td>2/‖w‖, RBF = exp(−γ‖x−x′‖²)</td></tr>
+    <tr><td class="id">지지도·신뢰도·향상도</td><td>P(A∩B), P(B|A), 신뢰도/P(B)</td></tr>
+    <tr><td class="id">실루엣</td><td>(b − a)/max(a, b)</td></tr>
+    <tr><td class="id">지수평활</td><td>sₜ = αyₜ + (1−α)sₜ₋₁</td></tr>
+    <tr><td class="id">SMOTE</td><td>x + λ(이웃 − x)</td></tr>
+    <tr><td class="id">A/B 표본</td><td>n ≈ 16·p(1−p)/δ² (그룹당)</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>비교</th><th>핵심 차이</th></tr>
+    <tr><td class="id">Ridge vs Lasso</td><td>L2는 0 근처로 줄임, L1은 정확히 0으로 만듦(변수 선택)</td></tr>
+    <tr><td class="id">배깅 vs 부스팅</td><td>병렬·분산 감소 / 순차·편향 감소</td></tr>
+    <tr><td class="id">CART · C4.5 · CHAID</td><td>지니·이진 / 정보 이득비 / 카이제곱</td></tr>
+    <tr><td class="id">k-평균 vs GMM</td><td>하드 군집 / 소프트 군집(확률)</td></tr>
+    <tr><td class="id">PCA vs LDA</td><td>비지도 분산 최대 / 지도 클래스 분리 최대</td></tr>
+    <tr><td class="id">필터·래퍼·임베디드</td><td>통계 점수 / 모델 반복 평가 / 학습하며 함께 선택</td></tr>
+    <tr><td class="id">ROC vs PR</td><td>균형 데이터에 무난함 / 불균형 데이터에서 더 잘 드러남</td></tr>
+  </table></div>
+
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">Feature</span> 특성</dt><dd>모델이 입력으로 보는 변수(독립변수, 설명변수)</dd>
+    <dt><span class="mono">Label</span> 라벨</dt><dd>맞히려는 정답 값(타깃, 종속변수)</dd>
+    <dt><span class="mono">Hyperparameter</span></dt><dd>학습 전에 사람이 정하는 설정값(k, 학습률, 트리 깊이)</dd>
+    <dt><span class="mono">Overfitting</span> 과적합</dt><dd>학습 데이터에만 잘 맞고 새 데이터에서 성능이 떨어지는 상태</dd>
+    <dt><span class="mono">Bias</span> 편향</dt><dd>모델이 너무 단순해서 평균적으로 한쪽으로 빗나가는 오차</dd>
+    <dt><span class="mono">Variance</span> 분산</dt><dd>학습 데이터가 바뀔 때 예측이 크게 흔들리는 정도</dd>
+    <dt><span class="mono">Cross-validation</span></dt><dd>데이터를 나눠 돌려 가며 검증하고 그 점수를 평균 내는 평가법</dd>
+    <dt><span class="mono">Data leakage</span> 데이터 누수</dt><dd>시험 때 알 수 없는 정보가 학습에 새어 들어가는 것</dd>
+    <dt><span class="mono">Regularization</span> 정규화</dt><dd>계수 크기에 벌점을 주어 과적합을 막는 방법(L1, L2)</dd>
+    <dt><span class="mono">VIF</span></dt><dd>다중공선성(독립변수끼리 닮은 정도)을 재는 값. 분산팽창계수라고 부름</dd>
+    <dt><span class="mono">Odds</span> 오즈</dt><dd>p/(1−p). 성공 확률 대 실패 확률의 비</dd>
+    <dt><span class="mono">Confusion matrix</span> 혼동행렬</dt><dd>TP, FP, FN, TN으로 분류 결과를 정리한 표</dd>
+    <dt><span class="mono">Recall</span> 재현율</dt><dd>실제 양성 중 찾아낸 비율(민감도, TPR)</dd>
+    <dt><span class="mono">Precision</span> 정밀도</dt><dd>양성이라 예측한 것 중 진짜 양성인 비율</dd>
+    <dt><span class="mono">AUC</span></dt><dd>ROC 곡선 아래의 넓이. 0.5는 무작위, 1은 완벽</dd>
+    <dt><span class="mono">Softmax</span></dt><dd>여러 점수를 합이 1인 확률로 바꾸는 함수</dd>
+    <dt><span class="mono">Lazy learning</span> 게으른 학습</dt><dd>따로 학습하지 않고 예측할 때 계산하는 방식(k-NN)</dd>
+    <dt><span class="mono">Laplace smoothing</span></dt><dd>횟수에 1을 더해 확률이 0이 되는 것을 막는 방법</dd>
+    <dt><span class="mono">Support vector</span> 서포트 벡터</dt><dd>마진 경계에 놓여 결정 경계를 정하는 샘플</dd>
+    <dt><span class="mono">Kernel trick</span> 커널 트릭</dt><dd>차원을 직접 높이지 않고 내적(두 점이 얼마나 비슷한지)만 계산해 곡선 경계를 만드는 기법</dd>
+    <dt><span class="mono">Gini impurity</span> 지니 불순도</dt><dd>1 − Σp². 트리의 한 칸(노드)에 클래스가 섞인 정도</dd>
+    <dt><span class="mono">Information gain</span> 정보 이득</dt><dd>나눈 뒤에 줄어든 엔트로피(섞여 있는 정도)</dd>
+    <dt><span class="mono">Pruning</span> 가지치기</dt><dd>트리를 줄여 과적합을 막는 과정</dd>
+    <dt><span class="mono">OOB</span> Out-Of-Bag</dt><dd>부트스트랩에서 뽑히지 않은 표본(약 36.8%). 검증에 씀</dd>
+    <dt><span class="mono">Boosting</span> 부스팅</dt><dd>앞 모델의 실수를 고쳐 가며 차례로 학습하는 앙상블</dd>
+    <dt><span class="mono">GBDT</span> 기울기 부스팅 트리</dt><dd>앞 트리의 오차를 다음 트리가 고쳐 가는 부스팅. XGBoost, LightGBM, CatBoost, HistGradientBoosting 이 여기에 속함</dd>
+    <dt><span class="mono">Tabular foundation model</span> 표 데이터 기초 모델</dt><dd>수많은 표로 미리 학습해 두고, 내 데이터를 예시로 넣어 추가 학습 없이 예측하는 신경망(TabPFN 등)</dd>
+    <dt><span class="mono">Group k-fold</span> 그룹 k-겹</dt><dd>같은 사람·설비의 행을 학습과 검증에 갈라 넣지 않는 교차검증</dd>
+    <dt><span class="mono">Stacking</span> 스태킹</dt><dd>여러 모델의 예측을 모아 메타 모델이 다시 학습하는 방법</dd>
+    <dt><span class="mono">Elbow method</span> 엘보 방법</dt><dd>군집 수를 늘릴 때 SSE가 꺾이는 곳을 보고 k를 정하는 방법</dd>
+    <dt><span class="mono">Silhouette</span> 실루엣</dt><dd>군집이 얼마나 뭉쳐 있고 서로 떨어져 있는지를 −1~1로 재는 값</dd>
+    <dt><span class="mono">DBSCAN</span></dt><dd>점이 빽빽한 정도(밀도)로 묶는 군집 방법. eps와 minPts를 정하고, 노이즈도 가려냄</dd>
+    <dt><span class="mono">EM algorithm</span></dt><dd>군집에 속하는 정도를 계산하는 단계(E)와 모수를 새로 구하는 단계(M)를 반복해 GMM을 학습</dd>
+    <dt><span class="mono">PCA</span> 주성분분석</dt><dd>분산이 큰 직교(서로 수직) 축으로 차원을 줄이는 직선 방식(선형) 기법</dd>
+    <dt><span class="mono">Lift</span> 향상도</dt><dd>연관 규칙의 신뢰도를 결과(B)가 평소 나올 확률로 나눈 값</dd>
+    <dt><span class="mono">SMOTE</span></dt><dd>소수 클래스의 이웃 사이에 합성 샘플을 만들어 수를 늘리는 방법(오버샘플링)</dd>
+    <dt><span class="mono">Nested CV</span> 중첩 교차검증</dt><dd>안쪽에서는 튜닝하고 바깥쪽에서는 성능을 재는 검증</dd>
+    <dt><span class="mono">Stationarity</span> 정상성</dt><dd>평균·분산·자기공분산이 시간에 따라 변하지 않는 성질</dd>
+    <dt><span class="mono">ARIMA</span></dt><dd>자기회귀(p), 차분(d), 이동평균(q)을 합친 시계열 모형</dd>
+    <dt><span class="mono">Cold start</span> 콜드 스타트</dt><dd>새 사용자나 새 아이템은 기록이 없어 추천하기 어려운 문제</dd>
+    <dt><span class="mono">Isolation Forest</span></dt><dd>무작위로 쪼갰을 때 금방 혼자 남는 점을 이상으로 보는 방법</dd>
+    <dt><span class="mono">SHAP</span></dt><dd>섀플리 값을 바탕으로 각 특성의 기여를 나누는 설명 기법</dd>
+    <dt><span class="mono">Calibration</span> 보정</dt><dd>예측 확률이 실제로 일어나는 비율과 맞도록 고치는 일</dd>
+    <dt><span class="mono">Simpson's paradox</span> 심슨의 역설</dt><dd>전체를 합친 결과와 하위 그룹별 결과의 결론이 서로 뒤집히는 현상</dd>
+    <dt><span class="mono">Covariate shift</span> 공변량 이동</dt><dd>입력의 분포 P(x)가 학습 때와 달라지는 분포 이동</dd>
+  </dl>
+
+  <h3>전체 학습 체크리스트</h3>
+  <ul class="plain">
+    <li>코드로 직접 돌려 봅니다. <a href="python.html#l7">python.html#l7</a>의 전처리와 Pipeline으로 이 책의 모델을 실습하세요.</li>
+    <li>확률과 선형대수가 약한 부분은 <a href="math.html">math.html</a>에서 보충하세요.</li>
+    <li>신경망과 표현 학습은 <a href="dl.html">dl.html</a>에서 퍼셉트론부터 Transformer까지 이어서 배웁니다.</li>
+    <li>모델 운영, 모니터링, 책임 있는 AI는 <a href="mlops.html">mlops.html</a>에서 배웁니다.</li>
+    <li>한 문제를 처음부터 끝까지 풀어 보려면 <a href="defect.html">defect.html</a>(분류), <a href="forecast.html">forecast.html</a>(업무 예측), <a href="dataeng.html#l9">dataeng.html#l9</a>(시간 누수)로 이어 가세요.</li>
+    <li>혼동행렬, 지니, 지지도, k-겹 계산을 시간을 재면서 손으로 다시 풀어 보세요.</li>
+    <li>각 레슨의 "더 공부할 것" 키워드를 하나씩 검색해서 공식 문서(scikit-learn 등)에서 확인하세요.</li>
+  </ul>
+  <button class="btn done-btn" type="button">용어집 확인 완료</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 요약 자료입니다. 자격증 출제 범위와 유형은 바뀔 수 있으니 반드시 각 시험의 공식 안내를 확인하세요. 역사와 사례는 인용한 논문·자료를 기준으로 합니다. "가상 예시"로 표시한 것은 설명을 위해 만든 예입니다. 라이브러리 동작은 scikit-learn 1.9.1 에서 실행해 확인했고, 모델·제품 현황에는 기준 연월을 붙였습니다. 작성일 2026-11-24, 검토일 2026-12-13.</p>
+</footer>

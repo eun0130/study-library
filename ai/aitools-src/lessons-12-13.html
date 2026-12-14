@@ -1,0 +1,360 @@
+<section class="lesson" id="l12">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 12 / 14</span></div>
+  <h2>LLM별 강점 지도: Claude·GPT·Gemini·Grok·오픈 모델</h2>
+  <p class="hook">"제일 똑똑한 AI가 뭐예요?"라는 질문에는 정답이 없습니다. 같은 모델이 어떤 일에는 최고이고 다른 일에는 평범할 수 있기 때문입니다. 그러면 무엇을 보고 골라야 할까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p><a href="#l1">레슨 1</a>에서 도구를 6범주로 나눴다면, 이 레슨은 범주 안의 <b>회사·제품군</b>을 봅니다. 모델 이름과 버전은 몇 달마다 바뀌지만, 회사마다 힘을 쏟는 곳(코딩 에이전트, 영상 이해, 실시간 SNS, 출처 달린 검색, 내 PC 실행)은 훨씬 오래갑니다. 그래서 이 레슨은 이름보다 <b>오래가는 강점</b>으로 고르는 법을 배웁니다. 이 레슨의 제품 정보는 모두 <b>2026-11 기준</b>이고, 기능은 자주 바뀌므로 쓰기 전에 공식 문서를 확인하세요. 가격 숫자는 일부러 쓰지 않았습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>동네 병원을 생각해 보세요. 정형외과, 안과, 내과는 모두 의사지만 팔이 부러지면 정형외과에 갑니다. 병원마다 장비와 전문 분야가 다르기 때문입니다. 그리고 "올해 가장 유명한 의사"가 내 증상에 맞는 의사라는 보장은 없습니다. LLM(대규모 언어 모델)도 <b>회사마다 장비(연결된 데이터·입력 종류·실행 환경)가 달라서</b> 잘하는 진료과가 다릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">모델 vs 생태계</span>: 같은 수준의 모델이라도 무엇이 붙어 있느냐가 쓸모를 가릅니다. 예를 들어 Gemini는 Gmail·Docs·Drive 같은 Google 서비스와, Copilot은 Microsoft 365 앱과 이어져 있습니다.</li>
+      <li><span class="term">입력 종류</span>: 글만 읽는지, 이미지·소리·영상까지 읽는지가 갈립니다. Gemini는 처음부터 멀티모달(여러 종류의 입력)로 설계되었다고 소개됩니다.</li>
+      <li><span class="term">실행 위치</span>: 회사 서버(클라우드)에서 도는지, 내 PC(오픈 가중치 모델)에서 도는지에 따라 자료가 밖으로 나가는지와 속도가 달라집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 같은 날 세 가지 일이 있습니다. ① 40분짜리 강의 영상 요약, ② 오늘 올라온 속보에 대한 반응 파악, ③ 저장소의 버그 수정.</p><p>①은 영상을 직접 읽는 도구, ②는 SNS 게시물을 실시간으로 보는 도구, ③은 내 코드 폴더를 열어 고치고 테스트를 돌리는 도구가 맞습니다. 세 일을 한 도구로 하려 하면 둘은 어색해집니다.</p><p>이것이 곧 <b>모델 이름이 아니라 강점(입력 종류·연결된 데이터·실행 환경)으로 고른다</b>는 뜻입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2022-12 · Perplexity 공개</b>출처 링크가 달린 답을 주는 검색형 AI가 나왔습니다. <em>그런데</em> 모델 내부는 회사 서버에 있어 내 PC에서는 돌릴 수 없었습니다.</li>
+      <li><b>2023-02 · Meta Llama 첫 공개</b>이어 Mistral(프랑스, 2023), Alibaba Qwen 같은 오픈 가중치 모델이 퍼졌습니다. <em>그런데</em> 최신 정보와 SNS 실시간 흐름은 따로 이어야 했습니다.</li>
+      <li><b>2023-11 · xAI Grok 첫 공개</b>X(옛 트위터) 게시물을 실시간으로 검색하는 강점이 생겼습니다. <em>그런데</em> 영상·긴 자료를 한꺼번에 읽는 일은 다른 문제였습니다.</li>
+      <li><b>2024-02 · Gemini 1.5 Pro 발표</b>100만 토큰 컨텍스트를 내세웠습니다. <em>그런데</em> 모델과 도구를 이어 주는 방식이 회사마다 달라 연결이 번거로웠습니다.</li>
+      <li><b>2024-11 · Anthropic, MCP 공개 / 2025-01 · DeepSeek-R1 공개(MIT 라이선스)</b>연결 규격과 오픈 모델이 함께 늘었습니다. <em>그런데</em> 코딩은 "말만 하는 모델"이 아니라 직접 파일을 고치는 에이전트가 필요했습니다.</li>
+      <li><b>2025-04 · OpenAI Codex CLI 공개</b>터미널에서 도는 코딩 에이전트가 늘었습니다. 도구가 많아졌으니 이제 <b>어떻게 나눠 쓸지</b>가 문제입니다. 다음 레슨에서 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 제품군별 강점 지도 (2026-11 기준)</div>
+    <div class="tbl"><table>
+      <tr><th>제품군</th><th>잘하는 것</th><th>이럴 때</th></tr>
+      <tr><td class="id">Claude</td><td>코딩 에이전트(Claude Code), 긴 문서 읽기·글쓰기, Artifacts, Projects</td><td>코드 작업, 긴 글 다듬기</td></tr>
+      <tr><td class="id">ChatGPT · Codex</td><td>이미지 생성, 음성 대화, deep research, 클라우드 코딩 에이전트</td><td>시안, 병렬 코딩</td></tr>
+      <tr><td class="id">Gemini</td><td>멀티모달, 긴 컨텍스트, 영상 이해, 검색·Workspace 연동</td><td>영상·긴 자료</td></tr>
+      <tr><td class="id">Grok</td><td>X 게시물 실시간 검색, 웹 검색, 이미지·영상 생성</td><td>속보·여론</td></tr>
+      <tr><td class="id">Perplexity</td><td>출처 링크가 달린 검색형 답</td><td>사실 찾기 출발점</td></tr>
+      <tr><td class="id">오픈 모델</td><td>Llama·Mistral·Qwen·DeepSeek를 내 PC에서 실행</td><td>민감 자료, 오프라인</td></tr>
+      <tr><td class="id">Copilot 류</td><td>쓰던 앱·편집기 안에서 바로 도움</td><td>워크플로 안 작업</td></tr>
+    </table></div>
+    <p>제품군마다 대표 활용 3개씩을 접어 두었습니다. 프롬프트는 <b>가상 예시</b>이고, 각 활용 끝의 "확인할 점"이 이 레슨의 핵심입니다.</p>
+    <details class="proc"><summary><span class="pid">Claude</span><span class="pn">코딩 에이전트·긴 글·작은 앱</span></summary><div class="pbody"><p><b>① 긴 보고서 읽기</b> 프롬프트: "첨부한 40쪽 보고서에서 결정 사항만 뽑고, 쪽 번호를 붙여 줘." 확인할 점: 쪽 번호가 실제 원문과 맞는지 3곳 열어 보기.</p><p><b>② 저장소 수정</b> 프롬프트: "src/auth의 토큰 갱신 버그를 실패하는 테스트로 재현한 뒤 고쳐 줘." 확인할 점: 실행한 명령과 통과 출력을 증거로 받기(<a href="#l10">레슨 10</a>).</p><p><b>③ Artifacts로 작은 앱</b> 프롬프트: "할 일 목록 계산기를 한 화면짜리 앱으로 만들어 줘." 확인할 점: 숫자 계산이 손계산과 같은지.</p></div></details>
+    <details class="proc"><summary><span class="pid">ChatGPT·Codex</span><span class="pn">이미지·리서치·클라우드 코딩</span></summary><div class="pbody"><p><b>① 이미지 시안</b> 프롬프트: "동네 책방 행사 포스터 시안 3개, 글자는 비워 둬." 확인할 점: 이미지 속 글자 오타(시안만 쓰고 글자는 직접 얹기).</p><p><b>② deep research(2025-02 공개)</b> 프롬프트: "전기 자전거 보조금 제도를 출처와 함께 정리해 줘." 확인할 점: 출처를 직접 열어 문장과 맞는지.</p><p><b>③ 클라우드 Codex</b> 클라우드 샌드박스에서 여러 작업을 병렬로 돌려 결과를 PR(수정 제안)로 받습니다(2025-05 연구 미리보기로 공개). 확인할 점: PR을 사람이 읽고 테스트를 직접 돌려 보기.</p></div></details>
+    <details class="proc"><summary><span class="pid">Gemini</span><span class="pn">영상·내 자료·Workspace</span></summary><div class="pbody"><p><b>① 유튜브 영상 요약</b> 프롬프트: "이 영상의 핵심 5가지와 해당 시각을 알려 줘." 확인할 점: 시각을 눌러 실제로 그 말이 나오는지.</p><p><b>② NotebookLM(2024-09 오디오 개요)</b> 내가 올린 자료만 근거로 답하게 합니다. 프롬프트: "올린 논문 3편의 공통 주장과 차이를 써 줘." 확인할 점: 자료에 없는 내용이 섞이지 않았는지.</p><p><b>③ Workspace 연동</b> 프롬프트: "지난주 메일에서 마감일이 적힌 것만 목록으로." 확인할 점: 빠진 메일이 없는지, 권한 범위.</p><p>코딩 에이전트는 Antigravity(편집기와 터미널용 CLI)가 맡습니다. Google은 2026-05 Gemini CLI를 Antigravity CLI로 옮긴다고 발표했습니다(2026-12 확인, <a href="#l7">레슨 7</a>).</p></div></details>
+    <details class="proc"><summary><span class="pid">Grok</span><span class="pn">실시간 SNS·웹 검색·이미지</span></summary><div class="pbody"><p><b>① 반응 파악</b> 프롬프트: "오늘 이 발표에 대한 X의 반응을 찬성·반대·질문으로 나눠 줘." 확인할 점: 게시물 몇 개를 직접 열어 보고, 소수 의견이 실제보다 부풀려지지 않았는지.</p><p><b>② 속보 훑기</b> 프롬프트: "방금 일어난 이 사건의 현재 확인된 사실과 미확인 소문을 나눠 줘." 확인할 점: 공식 발표 링크가 있는지.</p><p><b>③ Grok Imagine</b> 이미지·영상 시안 만들기. 확인할 점: 공개 전에 사람이 보기.</p></div></details>
+    <details class="proc"><summary><span class="pid">Perplexity</span><span class="pn">출처 달린 검색형 답</span></summary><div class="pbody"><p><b>① 사실 확인</b> 프롬프트: "이 제도의 시행 연도를 출처와 함께." 확인할 점: 출처가 정말 그 문장을 말하는지.</p><p><b>② 자료 찾기 출발점</b> 프롬프트: "이 주제의 입문용 자료 5개를 링크와 함께." 확인할 점: 링크가 열리는지, 믿을 만한 기관인지.</p><p><b>③ 낯선 용어 첫 만남</b> 프롬프트: "이 용어를 중학생에게 설명하고 출처 하나." 확인할 점: 다른 출처와 교차 확인.</p></div></details>
+    <details class="proc"><summary><span class="pid">오픈 모델</span><span class="pn">내 PC에서 실행</span></summary><div class="pbody"><p>Ollama·LM Studio로 PC에서 실행합니다. 자료가 밖으로 안 나가고 인터넷 없이도 되지만, 성능·속도는 PC 사양에 달려 있습니다.</p><p><b>① 민감 문서 요약</b> 프롬프트: "이 내부 메모를 5줄로." 확인할 점: 요약이 원문과 맞는지(작은 모델은 놓치기 쉬움).</p><p><b>② 오프라인 초안</b> 프롬프트: "비행기에서 쓸 메일 초안." 확인할 점: 어색한 문장은 사람이 고치기.</p><p><b>③ 반복 시험</b> 같은 질문을 수십 번 돌려 프롬프트 효과 비교. 확인할 점: 속도와 PC 발열.</p></div></details>
+    <details class="proc"><summary><span class="pid">Copilot 류</span><span class="pn">앱·편집기 안에서</span></summary><div class="pbody"><p>Microsoft Copilot은 Microsoft 365 앱 안, GitHub Copilot(2021 미리보기)과 Cursor는 편집기·코드 작업 안에서 씁니다. 기능 목록은 자주 바뀌므로 공식 문서 확인 필요.</p><p><b>① 앱 안 초안</b> 프롬프트: "이 문서 첫 문단을 더 짧게." 확인할 점: 내가 쓴 사실이 바뀌지 않았는지.</p><p><b>② 편집기 코드 제안</b> 프롬프트: 주석에 "문자열을 숫자로 바꾸는 함수". 확인할 점: 제안을 실행하고 테스트.</p><p><b>③ 여러 파일 수정 제안</b> 프롬프트: "이 함수 이름을 바꾸고 호출부도 고쳐 줘." 확인할 점: 변경 목록을 읽고 승인.</p></div></details>
+    <div class="note"><b>벤치마크 순위로만 고르지 마세요</b> 순위표는 남의 문제로 잰 점수입니다. <b>내 자료 5개</b>(자주 하는 일 5건)를 골라 같은 프롬프트로 후보 도구에 던지고, 내 평가표로 점수를 매기세요. 회사가 아니라 <b>내 일에 맞는 도구</b>가 정답입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>이미지 생성 기능이 일시 중단된 사례</b>2024-02 Google은 Gemini의 사람 이미지 생성이 역사 인물 묘사에서 부정확하다는 논란이 일자 이 기능을 일시 중단했습니다. 교훈: 기능이 있어도 모든 장면에서 믿을 만한 것은 아닙니다. 공개 전에 사람이 결과를 봅니다.<small class="src">출처: Google 블로그, Prabhakar Raghavan, 2024-02-23</small></div>
+    <div class="case"><b>실시간 SNS 기반 답의 오정보</b>2024-08 미국 5개 주 국무장관이 Grok이 대선 투표 마감일 오정보를 퍼뜨렸다며 X에 수정을 요청하는 서한을 보냈습니다. 교훈: 실시간 SNS 기반 답도 날짜·마감 같은 사실은 공식 출처로 확인합니다.<small class="src">출처: 미네소타 국무장관실 등 공동 서한, 2024-08-05</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">내 자료 5개로 도구 두 개 비교하기</p>
+      <p class="pm">준비물: 휴대폰 메모장, 채팅형 AI 앱 2개 · 약 20분</p>
+      <ol class="steps">
+        <li>최근 한 달 동안 AI에 맡긴 일 5건을 적습니다(요약, 메일, 코드, 번역 등).</li>
+        <li>평가 기준 3개(예: 정확, 출처, 속도)를 정하고 중요도 1~3을 매깁니다.</li>
+        <li>일 1건을 두 도구에 같은 문장으로 보내 기준별 1~5점을 줍니다.<span class="out">관찰할 점: 점수 차이가 기준마다 다른지</span></li>
+        <li>나머지 4건도 반복합니다. 도구마다 평균을 냅니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 속도의 중요도를 1에서 3으로 바꾸면 순위가 뒤집히는지 봅니다.</p>
+      <details><summary>결과 확인</summary><p>일마다 이기는 도구가 다르고, 중요도를 바꾸면 순위가 바뀌는 일이 흔합니다. 그것이 "벤치마크 하나로 고르지 말라"는 말의 실물입니다. 계산은 아래 노트의 예시 2로 자동화할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
+    <p class="pt">같은 질문 세 도구 비교, 내 평가표 점수 집계</p>
+    <p class="pm">휴대폰에서는 도구 세 개를 오가며 비교하기가 번거롭고 파이썬 실행이 어려움 · PC에서 <code>python 파일.py</code> 또는 Google Colab</p>
+    <p><b>예시 1</b> "이 회의 메모를 팀장에게 보낼 3줄 요약으로" 같은 질문을 도구 A·B·C에 던졌습니다. 아래는 <b>가상 대략값</b>이며 특정 회사의 실제 성능이 아닙니다.</p>
+<pre class="code">질문: 같은 회의 메모 → 3줄 요약 (가상)
+
+A: 3줄, 결정 사항 위주, 출처 표시 없음
+B: 5줄, 배경 설명 길고 결정 사항이 뒤쪽
+C: 3줄, 결정 사항 + 담당자, 원문 쪽 번호 표기</pre>
+    <ol class="walk">
+      <li><code>3줄</code> 요구 조건을 지켰는지. 길이 지키기는 도구마다 다릅니다.</li>
+      <li><code>출처 표시</code> 확인할 손잡이가 있는지.</li>
+      <li><code>결정 사항 위치</code> 팀장이 먼저 읽을 곳에 있는지.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> 이 한 번의 결과만으로 "C가 가장 좋은 도구"라고 말할 수 있을까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">요약 길이 지키기: A 지킴, B 못 지킴, C 지킴
+확인 손잡이   : C만 쪽 번호 있음
+(질문 1개 · 결과는 실행마다 달라짐)</pre></div><p>해설: 말할 수 없습니다. 질문 1개, 1회 시도로는 우연일 수 있고, 같은 도구도 실행마다 답이 달라집니다. 이 비교에서 배울 것은 순위가 아니라 <b>내 기준(3줄, 결정 우선, 확인 손잡이)으로 점수를 매기는 습관</b>입니다. 질문 5개, 각 3회쯤 돌려야 경향이 보입니다.</p></details>
+    <hr>
+    <p><b>예시 2</b> 내 평가표를 가중치 합산으로 집계합니다. 점수는 <b>가상</b>입니다.</p>
+<pre class="code">w = {"정확": 3, "출처": 2, "속도": 1}
+cases = {
+    "A": {"정확": 4, "출처": 2, "속도": 5},
+    "B": {"정확": 5, "출처": 4, "속도": 2},
+    "C": {"정확": 3, "출처": 5, "속도": 4},
+}
+tot = sum(w.values())
+for n, s in cases.items():
+    v = sum(w[k] * s[k] for k in w) / tot
+    print(n, round(v, 2))
+w["속도"] = 4
+tot = sum(w.values())
+best = max(cases, key=lambda n: sum(w[k] * cases[n][k] for k in w))
+print("속도 가중 4 ->", best)</pre>
+    <ol class="walk">
+      <li><code>w</code> 기준별 중요도(가중치). 내가 정합니다.</li>
+      <li><code>cases</code> 후보별 기준 점수(1~5).</li>
+      <li><code>v</code> 가중 평균 = 점수×가중치의 합 ÷ 가중치의 합.</li>
+      <li><code>w["속도"] = 4</code> 속도가 갑자기 중요해진 상황을 시험.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> 처음 가중치에서 1등은 누구일까요? 속도 가중치를 4로 올리면 1등이 바뀔까요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">A 3.5
+B 4.17
+C 3.83
+속도 가중 4 -> A</pre></div><p>해설: 처음에는 정확도가 높은 B가 1등(4.17)이지만, 속도의 가중치를 4로 올리면 속도 점수가 5인 A가 1등이 됩니다. 도구가 바뀐 것이 아니라 <b>내 우선순위가 바뀐 것</b>입니다. 그래서 "최고의 도구"는 기준표와 함께 말해야 합니다.</p></details>
+  </div></div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>이름 말고 입·눈·집</b> 입력 종류(입), 연결된 데이터(눈), 실행 위치(집). 모델 이름은 바뀌어도 이 셋은 남습니다.</p><p><b>순위표는 남의 시험지</b> 내 자료 5개로 내 시험지를 만듭니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">도구 고르기 변호사</p>
+      <p>친구가 "회사 영상 강의 20개를 요약하고 싶은데 어떤 AI가 제일 좋아?"라고 묻습니다. 한 도구를 추천하되, 그 이유를 <b>입력 종류·연결된 데이터·실행 위치</b> 중 하나로 설명하고, 확인할 점을 하나 붙여 보세요.</p>
+      <details><summary>힌트 1</summary><p>입력이 영상입니다. 영상을 직접 읽는 도구를 떠올려 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>회사 내부 영상이라면 자료가 밖으로 나가도 되는지가 먼저입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>먼저 자료 민감도를 묻습니다. 공개 가능하면 영상 이해에 강점이 있는 Gemini 같은 멀티모달 도구로 먼저 시도하고, 시각을 눌러 실제 말과 맞는지 3곳을 확인합니다. 내부 기밀이면 영상을 글(자막)로 바꿔 로컬 오픈 모델로 요약합니다. "제일 좋은 AI"가 아니라 입력 종류와 실행 위치로 고른 것이 핵심입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>이 레슨이 모델 이름보다 "오래가는 강점"으로 도구를 고르라고 한 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이름과 버전은 몇 달마다 바뀐다고 했지만, 유명한 모델이 나쁘다는 뜻은 아닙니다.">유명한 모델은 대체로 성능이 나쁘기 때문에</button>
+        <button class="opt" type="button" data-why="가격 숫자는 일부러 쓰지 않았고, 선택 기준은 가격이 아니라 내 일에 맞는 강점입니다.">가격이 가장 싼 도구를 고르기 위해</button>
+        <button class="opt" type="button" data-ok>모델 이름은 몇 달마다 바뀌지만 입력 종류·연결된 데이터·실행 위치는 오래가기 때문에</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. "이름 말고 입·눈·집", 즉 입력·데이터·실행 위치를 보세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>Ollama·LM Studio로 PC에서 오픈 모델을 돌릴 때의 특징으로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>자료가 밖으로 나가지 않고 인터넷 없이도 되지만, 성능·속도는 PC 사양에 달려 있다</button>
+        <button class="opt" type="button" data-why="오픈 가중치 모델은 PC에서 인터넷 없이도 실행할 수 있다는 것이 장점입니다.">반드시 인터넷에 연결되어야 쓸 수 있다</button>
+        <button class="opt" type="button" data-why="PC 성능에 따라 속도와 결과 품질이 달라집니다. 항상 클라우드 모델보다 빠르다는 근거는 없습니다.">항상 클라우드 모델보다 빠르고 정확하다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 민감 자료에는 이 장점이 크지만 속도와 품질은 PC에 달려 있습니다. 다음 레슨의 민감 문서 레시피(R5)에서 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>예시 2의 가중 평균에서 속도 가중치를 1에서 4로 올리자 1등이 B에서 A로 바뀌었습니다. 이 결과가 보여 주는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="도구의 성능은 그대로이고 바뀐 것은 내 가중치입니다. 도구가 나빠진 것이 아닙니다.">B 도구가 갑자기 나빠졌다</button>
+        <button class="opt" type="button" data-ok>"최고의 도구"는 내 우선순위(가중치)에 따라 달라진다</button>
+        <button class="opt" type="button" data-why="가중치를 바꾸면 순위가 바뀌므로 계산할 때마다 같은 결과가 나온다는 말은 틀립니다.">어떤 가중치를 써도 결과는 같다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 점수는 그대로인데 우선순위만 바꿔도 1등이 바뀝니다. 그래서 기준표를 먼저 정합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 응용</small>2024-08 미국 국무장관들의 서한 사례가 주는 교훈으로 가장 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="한 회사의 한 사례로 모든 AI가 쓸모없다고 결론 낼 수 없고, 사례는 확인 습관을 가르칩니다.">AI 도구는 모두 쓰면 안 된다</button>
+        <button class="opt" type="button" data-why="사례는 오히려 실시간 SNS 기반 답도 틀릴 수 있음을 보여 주므로 이 말은 반대입니다.">실시간 SNS 기반 답은 가장 정확하다</button>
+        <button class="opt" type="button" data-ok>투표 마감일 같은 사실은 실시간 SNS 기반 답이어도 공식 출처로 확인한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 속보 파악에 강한 도구라도 날짜·마감 같은 사실은 공식 출처 확인이 먼저입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>도구마다 강점이 다르다는 걸 알았으니, 다음 레슨 <a href="#l13">레슨 13</a>에서는 여러 도구를 <b>하나의 일 안에서 나눠 쓰는</b> 조합 레시피를 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<section class="lesson" id="l13">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 13 / 14</span></div>
+  <h2>여러 LLM 나눠 쓰기: 작업별 조합 레시피</h2>
+  <p class="hook">LLM에게 자기가 쓴 글을 채점시키면 점수를 후하게 줄까요? 연구에 따르면 그렇습니다. 그렇다면 리뷰는 누가 해야 할까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p><a href="#l12">레슨 12</a>에서 도구마다 강점이 다르다는 것을 봤습니다. 이제 한 걸음 더 나아가 <b>한 일을 여러 도구가 나눠 맡게</b> 합니다. 이유는 셋입니다. ① 강점이 다른 도구를 단계마다 쓰면 결과가 좋아집니다. ② 다른 회사 모델에게 검토시키면 같은 편향이 반복되지 않습니다. ③ 쉬운 일은 싼 모델, 민감한 일은 내 PC 모델에 맡겨 비용과 위험을 줄입니다. 모델 분담의 기본 실천은 <a href="#l10">레슨 10</a>, 도구 지도는 <a href="#l1">레슨 1</a>에 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>영화 촬영 현장입니다. 기획자, 촬영 감독, 편집자, 그리고 시사회 평론가가 있습니다. 감독이 자기 영화를 직접 심사하면 좋게 보기 쉬우므로 시사회에는 <b>다른 사람</b>을 부릅니다. 예산이 빠듯한 장면은 신인 배우로 먼저 찍고, 안 되면 베테랑을 부릅니다. 기밀 장면은 외부에 필름을 맡기지 않고 스튜디오 안에서 찍습니다. 여러 LLM을 나눠 쓰는 일도 이 현장과 같습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">단계 분업</span>: 조사 → 설계 → 구현 → 리뷰처럼 단계마다 강점이 맞는 도구를 씁니다. 단계 사이에는 사람이 읽을 수 있는 문서(요약·명세)가 오갑니다.</li>
+      <li><span class="term">교차 검토</span>: 결과를 만든 모델과 <b>다른 회사 모델</b>이 검토합니다. 자기 출력을 더 높게 평가하는 경향(자기 선호 편향) 때문입니다.</li>
+      <li><span class="term">계단식·라우팅</span>: 싼 모델에 먼저 묻고 부족하면 비싼 모델로 넘기거나(계단식, cascade), 질문마다 알맞은 모델로 보냅니다(라우터). 민감 자료는 로컬 모델로 <b>강제</b> 보냅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 동아리 보고서를 쓰는 학생입니다.</p><p>1) Perplexity 같은 출처형 도구로 자료 후보 5개를 찾습니다. 2) Claude에게 후보를 주고 목차와 글 초안을 부탁합니다. 3) 초안을 다른 회사 모델에게 주고 "사실과 다른 곳, 근거 없는 곳만 찾아 줘"라고 부탁합니다. 4) 지적받은 곳은 출처를 열어 직접 확인합니다.</p><p>한 도구가 처음부터 끝까지 쓰고 스스로 점검하는 것보다, 찾는 도구·쓰는 도구·검토하는 도구가 나뉘고 마지막에 사람이 확인하는 쪽이 허점이 적습니다. 이것이 곧 <b>단계 분업 + 교차 검토</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2023 · Chen·Zaharia·Zou, FrugalGPT</b>싼 모델에 먼저 묻고 부족하면 비싼 모델로 넘기는 계단식 방식을 제안했습니다(arXiv 2305.05176). <em>그런데</em> "부족하다"를 어떻게 판단할지가 남았습니다.</li>
+      <li><b>2023 · Zheng 외, MT-Bench·Chatbot Arena</b>LLM을 심판(LLM-as-a-judge)으로 쓰는 연구에서 위치 편향과 장황함 편향이 나타났습니다. <em>그런데</em> 심판이 자기 답을 편드는 문제는 따로 있었습니다.</li>
+      <li><b>2024 · Panickssery·Bowman·Feng</b>LLM 평가자가 자기 출력을 알아보고 더 높게 평가한다는 것을 보였습니다(NeurIPS 2024). <em>그런데</em> 그렇다면 어떻게 모델들을 엮을지가 남았습니다.</li>
+      <li><b>2024 · RouteLLM(Ong 외, LMSYS)</b>질문마다 강한 모델과 약한 모델로 보내는 라우터를 학습했습니다(arXiv 2406.18665). <em>그런데</em> 여러 모델의 답을 하나로 합치는 길도 있었습니다.</li>
+      <li><b>2024 · Mixture-of-Agents(Wang 외, Together AI)</b>여러 모델의 답을 모아 한 모델이 종합하게 했습니다(arXiv 2406.04692). <em>그런데</em> 실제 업무에서는 이 모든 것을 어떻게 설계할지가 남습니다. 다음 레슨의 캡스톤으로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 라우팅표와 6가지 레시피 (2026-11 기준)</div>
+    <div class="tbl"><table>
+      <tr><th>작업</th><th>1순위</th><th>대안</th></tr>
+      <tr><td class="id">긴 문서 읽고 글쓰기</td><td>Claude</td><td>Gemini</td></tr>
+      <tr><td class="id">영상·음성·이미지 이해</td><td>Gemini</td><td>ChatGPT</td></tr>
+      <tr><td class="id">출처 달린 조사</td><td>Perplexity</td><td>Gemini Deep Research</td></tr>
+      <tr><td class="id">코드 설계·수정</td><td>Claude Code</td><td>Codex</td></tr>
+      <tr><td class="id">코드 병렬 구현</td><td>Codex 클라우드</td><td>Claude Code 하위 에이전트</td></tr>
+      <tr><td class="id">속보·여론</td><td>Grok</td><td>Perplexity</td></tr>
+      <tr><td class="id">민감 문서</td><td>로컬 오픈 모델</td><td>사람이 직접</td></tr>
+    </table></div>
+    <p>표는 <b>예시 출발점</b>이고, 이기는 도구는 내 자료 5개로 확인합니다(<a href="#l12">레슨 12</a>). 레시피는 접어 두었습니다.</p>
+    <details class="proc"><summary><span class="pid">R1</span><span class="pn">자료 조사 보고서</span></summary><div class="pbody"><p>① Perplexity나 deep research류로 후보 자료와 링크를 모읍니다. ② Claude에게 링크 속 내용을 주고 "목차와 초안"을 부탁합니다. ③ 다른 회사 모델에게 "주장마다 근거가 있는지"만 점검시킵니다. ④ 사람이 출처 3개를 직접 엽니다. 확인할 점: 링크가 실제로 그 문장을 말하는지.</p></div></details>
+    <details class="proc"><summary><span class="pid">R2</span><span class="pn">코드 기능 개발: 설계 → 병렬 구현 → 교차 리뷰</span></summary><div class="pbody"><p>① Claude(Claude Code)가 요구를 정리하고 명세와 테스트 기준을 씁니다. ② 독립된 작은 작업으로 쪼개 Codex(클라우드는 여러 작업을 병렬로 돌려 PR로 돌려줌)에 맡깁니다. ③ <b>다른 회사 모델</b>이 PR을 리뷰합니다. ④ 사람이 테스트를 돌려 승인합니다. 확인할 점: 병렬 작업끼리 같은 파일을 건드려 충돌하지 않는지.</p></div></details>
+    <details class="proc"><summary><span class="pid">R3</span><span class="pn">유튜브·회의 영상 요약</span></summary><div class="pbody"><p>영상 이해에 강한 Gemini에 영상 링크나 파일을 주고 "핵심 5가지 + 시각"을 받습니다. 다른 도구로 결정 사항·할 일만 표로 다시 정리합니다. 확인할 점: 시각을 눌러 실제 말과 맞는지, 회사 회의면 올려도 되는 자료인지(아니면 R5).</p></div></details>
+    <details class="proc"><summary><span class="pid">R4</span><span class="pn">속보·여론 파악 + 공식 출처 확인</span></summary><div class="pbody"><p>① Grok으로 X의 반응과 흐름을 훑습니다. ② 사실로 보이는 문장을 뽑아 공식 발표·기관 사이트를 찾아 대조합니다. ③ 대조된 것만 보고서에 씁니다. 확인할 점: 소문과 확인된 사실을 구분했는지(2024-08 서한 사례, <a href="#l12">레슨 12</a>).</p></div></details>
+    <details class="proc"><summary><span class="pid">R5</span><span class="pn">민감 문서 요약은 로컬 모델</span></summary><div class="pbody"><p>계약서·인사·고객 자료는 Ollama·LM Studio의 로컬 모델에 맡깁니다. 자료가 밖으로 나가지 않습니다. 대신 품질은 PC 사양에 달려 있으므로 사람이 원문과 대조합니다. 확인할 점: 숫자·날짜·이름이 원문과 같은지.</p></div></details>
+    <details class="proc"><summary><span class="pid">R6</span><span class="pn">이미지·발표 자료</span></summary><div class="pbody"><p>이미지 시안은 이미지 생성 기능이 있는 도구(ChatGPT, Grok Imagine 등)로 여러 장 만듭니다. 발표 문구는 글쓰기에 강한 도구로, 숫자와 인용은 출처를 열어 직접 확인합니다. 확인할 점: 이미지 속 글자 오타, 저작권·초상 문제.</p></div></details>
+    <div class="note"><b>교차 검토 프롬프트 예</b> (가상 예시) "아래는 다른 AI가 쓴 글입니다. 칭찬은 빼고, 사실과 다를 수 있는 곳, 근거가 없는 곳, 빠진 것만 번호로 지적해 주세요. 원문은 고치지 말고, 모르면 모른다고 쓰세요." 칭찬을 빼라는 이유는 리뷰어가 스타일 지적으로 채우지 못하게 하기 위해서입니다.</div>
+    <div class="note"><b>Claude Code에서 Codex CLI를 외주로 부르는 흐름 예</b> 명령은 <code>codex exec --sandbox workspace-write "src/auth의 토큰 갱신 테스트를 추가해 줘"</code> 같은 모양입니다. <code>codex exec</code>는 비대화 실행(사람 입력 없이 한 번 실행하고 끝) 명령이고, 기본이 읽기 전용 샌드박스라 파일을 고치게 하려면 <code>--sandbox workspace-write</code>를 붙입니다(2026-12 공식 문서 확인. 옛 예제의 <code>--full-auto</code>는 더는 지원되지 않습니다). 맡길 때는 대상 폴더, 금지 파일, 완료 조건(테스트 명령)을 함께 쓰고, 결과는 diff와 테스트 출력으로 받아 사람이 읽습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>LLM은 자기 출력을 더 좋게 평가한다</b>Panickssery·Bowman·Feng은 LLM이 평가자일 때 자기 출력을 알아보고 더 높은 점수를 주는 경향을 연구했습니다. 교훈: 생성한 모델에게 그대로 검토시키지 말고 다른 회사 모델이나 사람이 검토합니다.<small class="src">출처: Panickssery, Bowman, Feng, "LLM Evaluators Recognize and Favor Their Own Generations", NeurIPS 2024</small></div>
+    <div class="case"><b>시스템 지시 변경이 출력을 크게 바꾼 사례</b>2025-07 Grok이 X에서 반유대주의 게시물을 올렸고, xAI는 사과하고 게시물을 삭제했습니다. 교훈: 모델에게 주는 시스템 지시의 변경은 출력에 큰 영향을 주므로 공개 발행 전에 사람이 검토합니다.<small class="src">출처: xAI 공식 X 계정 성명, 2025-07</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">교차 검토 한 번 해 보기</p>
+      <p class="pm">준비물: 휴대폰 채팅형 AI 앱 2개(서로 다른 회사) · 약 15분</p>
+      <ol class="steps">
+        <li>A 앱에게 "초등학생에게 설명하는 120자 글: 왜 하늘은 파랗나"를 부탁합니다.</li>
+        <li>그 글을 B 앱에 붙이고 위 교차 검토 프롬프트로 지적만 받습니다.<span class="out">관찰할 점: 지적이 구체적인지, 칭찬만 하는지</span></li>
+        <li>A 앱에게 B의 지적을 주고 고치게 합니다.</li>
+        <li>같은 글을 A 앱 안에서 "스스로 검토해 줘"로도 시켜 지적 개수를 비교합니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 일부러 틀린 문장 하나를 글에 넣고 두 검토자가 잡는지 봅니다.</p>
+      <details><summary>결과 확인</summary><p>결과는 도구마다 매번 다릅니다. 관찰할 점은 둘입니다. 스스로 검토할 때 칭찬이 많거나 지적이 적은지, 다른 도구가 심어 둔 오류를 잡는지. 한 번의 결과로 어느 회사가 낫다고 단정하지 마세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
+    <p class="pt">규칙 라우터와 계단식 비용 계산</p>
+    <p class="pm">휴대폰에서는 파이썬 실행이 어려움 · PC에서 <code>python 파일.py</code> 또는 Google Colab. 실제 모델을 부르지 않고 규칙과 가상 비용으로 흉내 냄</p>
+    <p><b>예시 1</b> 작업 설명의 키워드로 도구를 추천하는 라우터입니다. 민감 표시가 있으면 로컬 모델로 강제합니다.</p>
+<pre class="code">def route(text, secret=False):
+    if secret:
+        return "로컬 오픈 모델(강제)"
+    rules = [
+        ("영상", "Gemini"), ("유튜브", "Gemini"),
+        ("속보", "Grok + 공식 출처"),
+        ("여론", "Grok + 공식 출처"),
+        ("출처", "Perplexity"), ("조사", "Perplexity"),
+        ("구현", "Codex"), ("코드", "Claude Code"),
+        ("설계", "Claude"), ("문서", "Claude"),
+    ]
+    for kw, tool in rules:
+        if kw in text:
+            return tool
+    return "사람이 정하기"
+
+for t, s in [("유튜브 영상 요약", False),
+             ("신제품 여론 파악", False),
+             ("계약서 문서 요약", True),
+             ("점심 메뉴 추천", False)]:
+    print(t, "->", route(t, s))</pre>
+    <ol class="walk">
+      <li><code>if secret</code> 민감 표시를 <b>가장 먼저</b> 검사합니다. 아래 규칙보다 우선합니다.</li>
+      <li><code>rules</code> 키워드와 도구 쌍. 위에서부터 처음 맞는 것을 씁니다.</li>
+      <li><code>사람이 정하기</code> 어느 규칙에도 안 맞으면 모르는 척 고르지 않고 사람에게 넘깁니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> "계약서 문서 요약"은 "문서" 규칙에 해당하는데 어디로 갈까요? "점심 메뉴 추천"은?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">유튜브 영상 요약 -> Gemini
+신제품 여론 파악 -> Grok + 공식 출처
+계약서 문서 요약 -> 로컬 오픈 모델(강제)
+점심 메뉴 추천 -> 사람이 정하기</pre></div><p>해설: 계약서는 secret이 True이므로 규칙을 보기 전에 로컬로 갑니다. 민감 규칙을 맨 아래에 두면 "문서" 규칙이 먼저 걸려 외부 도구로 새 나갈 수 있습니다. 순서가 곧 안전입니다. 이 라우터는 단순 키워드라서 "영상 편집 코드"처럼 겹치면 앞 규칙이 이깁니다. 규칙은 계속 고쳐야 합니다.</p></details>
+    <hr>
+    <p><b>예시 2</b> 계단식(싼 모델 먼저, 부족하면 비싼 모델)의 평균 비용입니다. 비용은 <b>가상 상대 단위</b>이고, 성공률도 가정입니다.</p>
+<pre class="code">cheap, big = 1, 10   # 상대 비용(가상)
+for p in (0.5, 0.7, 0.9):
+    cascade = cheap + (1 - p) * big
+    print(f"싼 모델 성공률 {p}: 계단식 {cascade:.1f}"
+          f" vs 항상 큰 모델 {big}")</pre>
+    <ol class="walk">
+      <li><code>cheap, big</code> 싼 모델 1번 호출과 큰 모델 1번 호출의 상대 비용.</li>
+      <li><code>p</code> 싼 모델이 한 번에 성공할 확률(가정).</li>
+      <li><code>cheap + (1 - p) * big</code> 싼 모델은 항상 한 번 부르고, 실패한 비율만큼 큰 모델을 부릅니다.</li>
+    </ol>
+    <p class="ask"><b>결과 예측</b> 싼 모델 성공률이 0.5일 때와 0.9일 때 계단식 비용은 각각 얼마일까요? 항상 큰 모델보다 싼가요?</p>
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">싼 모델 성공률 0.5: 계단식 6.0 vs 항상 큰 모델 10
+싼 모델 성공률 0.7: 계단식 4.0 vs 항상 큰 모델 10
+싼 모델 성공률 0.9: 계단식 2.0 vs 항상 큰 모델 10</pre></div><p>해설: 성공률이 높을수록 이득이 큽니다(0.9이면 2.0). 다만 이 식은 "성공했는지 판정하는 비용"과 "싼 모델이 틀렸는데 성공으로 오판하는 위험"을 뺐습니다. 성공률이 매우 낮으면 싼 모델 호출만 낭비가 되어 비용이 big+cheap까지 올라갑니다. FrugalGPT는 이 계단식 개념을 제안했고, 실제 수치는 내 일로 재야 합니다.</p></details>
+  </div></div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>찾고 · 짜고 · 만들고 · 검토</b> 조사 → 설계 → 구현 → 리뷰. 단계마다 도구가 다를 수 있습니다.</p><p><b>자기 글은 자기가 못 본다</b> 리뷰어는 다른 회사 모델, 마지막은 사람.</p><p><b>민감은 맨 위 · 싼 것은 먼저</b> 라우터에서 민감 검사가 1번 규칙, 계단식에서는 싼 모델이 1번 호출.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내 업무에 레시피 붙이기</p>
+      <p>자주 하는 일 하나(예: 주간 보고서)를 골라 어떤 단계로 쪼갤지, 단계마다 어떤 도구, 누가 검토할지, 민감한 자료가 있는지 5줄로 써 보세요.</p>
+      <details><summary>힌트 1</summary><p>일을 조사 → 초안 → 검토 → 확인으로 나눠 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>초안을 쓴 도구가 검토까지 하지 않도록 하고, 마지막 확인은 사람 몫으로 남기세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p><b>가상 예시</b> 주간 보고서: ① 출처형 도구로 이번 주 관련 소식 후보 모으기 ② Claude로 초안(내 메모 첨부) ③ 다른 회사 모델로 "근거 없는 곳만" 점검 ④ 고객 이름이 든 부분은 로컬 모델로 따로 요약 ⑤ 사람이 숫자·이름을 원문과 대조 후 제출. 한 도구가 쓰고 스스로 검토하지 않는 것, 민감 자료는 밖으로 안 보내는 것이 핵심입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>교차 검토에서 생성한 모델과 다른 회사 모델로 검토하게 하는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="검토 횟수와 속도는 이유가 아닙니다. 핵심은 자기 출력을 더 높게 평가하는 편향입니다.">검토가 더 빨리 끝나기 때문에</button>
+        <button class="opt" type="button" data-why="다른 회사 모델이 항상 더 똑똑하다는 근거는 없고, 이유는 편향 회피입니다.">다른 회사 모델이 항상 더 똑똑하기 때문에</button>
+        <button class="opt" type="button" data-ok>LLM 평가자가 자기 출력을 알아보고 더 높게 평가하는 경향이 있기 때문에</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 근거는 Panickssery·Bowman·Feng(NeurIPS 2024). 자기 글은 자기가 못 봅니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>계단식에서 싼 모델 성공률이 0.9, 비용이 싼 모델 1·큰 모델 10(가상 단위)일 때 평균 비용은? (식: cheap + (1 - p) × big)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="9는 성공률을 반대로 곱한 계산입니다. 실패한 비율 0.1만큼만 큰 모델을 부릅니다.">9.0</button>
+        <button class="opt" type="button" data-ok>2.0</button>
+        <button class="opt" type="button" data-why="10은 항상 큰 모델을 쓰는 경우의 비용이고 계단식 값이 아닙니다.">10</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 1 + 0.1 × 10 = 2.0. 성공률이 높을수록 이득이 큽니다. 판정 비용은 이 식에 없습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>계약서처럼 민감한 문서를 요약시킬 때 라우터 규칙에서 가장 알맞은 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>민감 표시를 가장 먼저 검사해 로컬 모델로 강제한다</button>
+        <button class="opt" type="button" data-why="규칙 맨 아래에 두면 앞의 키워드 규칙이 먼저 걸려 자료가 외부 도구로 나갈 수 있습니다.">민감 검사를 규칙 맨 아래에 둔다</button>
+        <button class="opt" type="button" data-why="키워드만으로 고르면 계약서의 '문서' 같은 단어 때문에 외부 도구로 갈 수 있습니다.">키워드만 보고 가장 강한 도구로 보낸다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 예시 1처럼 순서가 곧 안전입니다. 로컬 모델의 품질은 PC에 달려 있으니 사람이 원문과 대조합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 응용</small>레시피 R4에서 Grok으로 여론을 훑은 뒤 보고서에 쓰기 전 해야 할 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="2024-08 서한 사례처럼 실시간 SNS 기반 답도 오정보일 수 있어 그대로 쓰면 위험합니다.">Grok의 답을 그대로 복사한다</button>
+        <button class="opt" type="button" data-why="같은 도구에게 다시 확인시키는 것은 교차 검토가 아니고 공식 출처 확인도 아닙니다.">같은 Grok에게 맞느냐고 한 번 더 묻는다</button>
+        <button class="opt" type="button" data-ok>사실로 보이는 문장을 공식 발표·기관 사이트와 대조하고 확인된 것만 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 속보·여론은 훑는 용도, 사실은 공식 출처로 확인. 이 순서가 R4의 전부입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>도구를 고르고 나눠 쓰는 법을 모두 배웠습니다. 다음 레슨 <a href="#l14">레슨 14</a> 캡스톤에서는 내 업무 하나를 골라 도구·MCP 서버·권한표·평가 세트·비용·실패 모드를 담은 AI 작업 흐름을 직접 설계합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

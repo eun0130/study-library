@@ -1,0 +1,40 @@
+{
+  "status": "local_ready_online_not_published",
+  "artifact_url": "https://claude.ai/artifact/RwJ8BK7VhTHRd5Xcv6mn9a",
+  "home_url": "https://claude.ai/artifact/N81iUU2eDHXYX62C9gEHLZ",
+  "entry_file": "D:\\0.study\\ai\\index.html",
+  "files": {
+    "basic.html": "D:\\0.study\\ai\\basic.html",
+    "math.html": "D:\\0.study\\ai\\math.html",
+    "python.html": "D:\\0.study\\ai\\python.html",
+    "algo.html": "D:\\0.study\\ai\\algo.html",
+    "ml.html": "D:\\0.study\\ai\\ml.html",
+    "dl.html": "D:\\0.study\\ai\\dl.html",
+    "llm.html": "D:\\0.study\\ai\\llm.html",
+    "apps.html": "D:\\0.study\\ai\\apps.html",
+    "mlops.html": "D:\\0.study\\ai\\mlops.html",
+    "cert.html": "D:\\0.study\\ai\\cert.html",
+    "ontology.html": "D:\\0.study\\ai\\ontology.html",
+    "rag.html": "D:\\0.study\\ai\\rag.html",
+    "robot.html": "D:\\0.study\\ai\\robot.html",
+    "defect.html": "D:\\0.study\\ai\\defect.html"
+  },
+  "sha256": {
+    "index.html": "8261f53070430837cf8b01e26b3f9b146fbd9343288c6d5500ed1c5d371736ba",
+    "basic.html": "404a3100dcba4dd2adf5e4f8d2a0be3d562f4e0d3b7d837749302261d4650e80",
+    "math.html": "e9b9e5d9dda78a6d2b77068d6c746752ab073b2227f745600af817e8410d492e",
+    "python.html": "40235b60739b51ef9c1b9654a4fe5416faad12665ae1fdfc2abe258e55b39872",
+    "algo.html": "600d30fe7b1af7e083822aacd4faba06420849dbc4cc35bd8d79fa2104602c1b",
+    "ml.html": "f1884d5a0ecaed51fda49bd53dff3e525677a2df6503910a1d55051a870ac820",
+    "dl.html": "0aa48c0b04ad663555d8813b4dc5e78ae55cbc2b04c70c6162c6d3c646783bbd",
+    "llm.html": "15115f96d3743b55a796d08e4bd4cc965a21f7f46f3dba1862802a6e98ecc960",
+    "apps.html": "f01ad43c7fef531ddbf702d4e3c3974e2cd5570414c03f716e81ec80eda075a9",
+    "mlops.html": "2318f82c589aeabdfe16a6d952ef77430d781c2a040aeba08bdc348060cea116",
+    "cert.html": "bbf065db76792e3c9dfbc32844d9beafd9a05d23359ffeace01fe6bbe46ff4af",
+    "ontology.html": "a27ea33a2086db3b42b705cadb7f37ab27780aeaf821d61793dd367efd7eb38b",
+    "rag.html": "72f9b6521cc347f9adc16377f3a8993a6fad7043911b6b9140ae37960a8a3001",
+    "robot.html": "967e467a5f37ff3533bf7510344e0d7509aa5dd8ec3fe0449aa3afb414650ea6",
+    "defect.html": "8844883e09c4c4f3b5243269528e12114c5d34ddc706ce89836fd96cec7ef538"
+  },
+  "pending_home_description": "수학·파이썬·ML·DL·LLM·MLOps·로봇·온톨로지·자격증·결함 예측·RAG 14권 144레슨, 전문가 트랙 포함"
+}

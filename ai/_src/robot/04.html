@@ -1,0 +1,183 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>피드백 제어와 PID</h2>
+  <p class="hook">목표를 유지하는 데 힘이 계속 드는 기계에서는, 목표와 현재 값의 차이에 "비례해서만" 힘을 주면 그 차이가 끝내 0이 되지 않습니다. 모터를 돌리는 가장 기본 공식에 이런 약점이 있습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>지난 레슨에서 역기구학으로 아미(2링크 팔)의 목표 관절 각도를 계산했습니다. 그런데 모터에 "이 각도로 가"라고 한 번 명령한다고 정확히 그 각도에 가지 않습니다. 팔의 무게, 마찰, 바닥의 경사 때문에 늘 조금씩 어긋납니다.</p><p>그래서 <b>실제 값을 계속 재서 목표와 비교하고, 차이만큼 다시 명령</b>하는 구조가 필요합니다. 이것이 피드백 제어(feedback control)이고, 가장 널리 쓰는 형태가 PID 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>샤워기 온도를 맞추는 일을 떠올려 보세요. 물이 차가우면 온수 쪽으로 많이 돌리고(P), 오랫동안 미지근하면 조금씩 더 돌리고(I), 온도가 빨리 오르고 있으면 미리 손을 멈춥니다(D). 비유의 한계: 사람은 눈치로 하지만 PID 는 세 숫자(Kp, Ki, Kd)로 같은 일을 기계적으로 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">폐루프(closed loop)와 오차</span>. 출력을 센서로 다시 입력 쪽으로 돌려보내는 구조입니다. 오차 e = 목표값 r − 측정값 y. 명령만 내보내고 확인하지 않는 구조는 <span class="term">개루프(open loop)</span>입니다.</li>
+      <li><span class="term">PID 세 항</span>. P(비례)는 지금 오차, I(적분)는 오차의 누적, D(미분)는 오차가 변하는 속도에 반응합니다.</li>
+      <li><span class="term">응답 평가 지표</span>. 오버슈트(목표를 넘는 정도), 정착 시간(목표 근처에 자리 잡는 시간), 정상상태 오차(끝까지 남는 오차).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 에어컨을 24도로 맞췄습니다. 지금 방 온도가 30도면 오차는 6도, 26도면 2도입니다. 오차가 클수록 세게 틀고, 작을수록 약하게 트는 것이 P 입니다.</p><p>그런데 약하게 틀다 보니 방이 24.8도에서 더 안 내려갑니다. 약한 바람이 바깥에서 들어오는 열과 딱 균형을 이루기 때문입니다. 이때 "0.8도 차이가 계속 남아 있네"를 쌓아서 바람을 점점 세게 하는 것이 I 입니다. 이것이 곧 <b>PID 의 P 와 I</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>18세기 후반 · 와트의 원심 조속기</b>증기기관의 회전이 빨라지면 회전추가 벌어져 밸브를 닫는 장치가 쓰였습니다. 사람 없이 속도를 맞추는 첫 대표 사례입니다. <em>그런데</em> 어떤 조속기는 속도가 오르내리며 흔들렸습니다.</li>
+      <li><b>1868 · 맥스웰 「On Governors」</b>제임스 클러크 맥스웰이 조속기의 안정성을 수학(방정식의 근)으로 분석했습니다. 제어 이론의 출발점으로 자주 꼽힙니다. <em>그런데</em> 현장 기사는 방정식 없이 손으로 값을 맞추고 있었습니다.</li>
+      <li><b>1942 · 지글러와 니콜스</b>Taylor Instruments 의 두 엔지니어가 시험 결과로 조절기 값을 정하는 규칙을 논문으로 냈습니다. <em>그런데</em> 이 규칙은 시작 값일 뿐, 제어기는 "현재 상태를 정확히 안다"는 가정 위에 서 있습니다.</li>
+      <li><b>오늘 · 관절 서보 루프</b>로봇 관절은 위치 → 속도 → 전류의 겹 루프(캐스케이드 제어)로 PID 를 여러 겹 씁니다. 다음 레슨에서는 그 "현재 상태"를 모를 때 어떻게 추정하는지 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">PID 공식과 세 항의 역할</div>
+    <div class="formula">u = Kp·e + Ki·∫e dt + Kd·(de/dt)<small>u 는 모터에 보내는 명령, e 는 오차. 세 항을 더한 값이 명령입니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>항</th><th>올리면 좋은 점 / 부작용</th></tr>
+      <tr><td class="id">P (Kp)</td><td>빨리 반응. 너무 크면 진동·오버슈트</td></tr>
+      <tr><td class="id">I (Ki)</td><td>정상상태 오차 제거. 너무 크면 오버슈트·와인드업</td></tr>
+      <tr><td class="id">D (Kd)</td><td>진동을 눌러 줌. 센서 노이즈를 증폭</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정 1: 개루프 vs 폐루프</b>토스터는 시간만 정해 두고 빵 색깔을 보지 않으니 개루프입니다. 센서로 결과를 재서 다시 반영해야 폐루프입니다. 로봇 팔에 각도 명령만 주고 엔코더를 읽지 않으면 개루프입니다. 스테퍼 모터를 "탈조 없다고 믿고" 쓰는 것이 흔한 개루프 예입니다.</div>
+    <div class="trap"><b>자주 틀리는 함정 2: P 만으로는 정상상태 오차가 남는다</b>목표를 유지하는 데 일정한 힘이 필요한 시스템에서는 P 만 쓰면 오차가 0이 될 수 없습니다. 오차가 0이면 P 명령도 0이기 때문입니다. 아래 숫자 예제에서 확인합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: P 제어의 정상상태 오차</div>
+    <p>토리의 바퀴 속도 모델(가상 예시): 명령 u 를 주면 속도 y 가 y' = (−y + 2u) ÷ 0.5 로 변합니다. 즉 최종 속도는 u 의 2배(K = 2), 반응 속도의 시간 상수 τ = 0.5 초입니다. 목표 속도 r = 1, Kp = 4 입니다.</p>
+    <details class="proc" open><summary><span class="pid">계산</span><span class="pn">끝에 어디에 멈출까</span></summary>
+      <div class="pbody"><p>멈췄다면 y' = 0 이므로 y = 2u = 2·4·(1 − y) = 8 − 8y. 정리하면 9y = 8, <b>y = 8/9 ≈ 0.889</b>. 오차는 1 − 0.889 = 0.111 입니다. 일반식은 e_ss = r ÷ (1 + K·Kp) = 1 ÷ 9 ≈ 0.111.</p>
+      <p>한 걸음씩(0.05초 간격, 오일러 근사): 첫 걸음 e = 1, u = 4, y = 0 + 0.05·8/0.5 = 0.8. 둘째 e = 0.2, u = 0.8, y = 0.8 + 0.05·(−0.8 + 1.6)/0.5 = 0.88. 셋째 y ≈ 0.888. 0.889 로 다가갑니다.</p></div>
+    </details>
+    <ul class="plain">
+      <li><b>Kp 를 올리면</b> 오차는 줄지만(Kp = 19 이면 2·19 ÷ 39 ≈ 0.974) 0이 되지는 않고, 진동 위험이 커집니다.</li>
+      <li><b>I 를 더하면</b> 남은 오차를 계속 쌓아 u 를 올리므로 오차가 0으로 갑니다(아래 실습).</li>
+      <li><b>적분 와인드업(windup)</b>: 모터가 최대 출력에 걸려(포화) 오차가 안 줄어드는 동안 적분이 계속 쌓이면, 풀린 뒤에 목표를 크게 넘습니다. 포화 중 적분을 멈추면(anti-windup) 막을 수 있습니다.</li>
+      <li><b>D 항의 실무 처리</b>: 목표값을 갑자기 바꾸면 오차의 미분이 순간적으로 튀어 명령이 크게 뜁니다(derivative kick). 그래서 오차 대신 측정값의 변화를 미분하고, 센서 노이즈가 커지지 않게 저역 통과 필터(빠른 떨림을 걸러 내는 필터)를 함께 씁니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">튜닝과 제어 주기</div>
+    <ul class="plain">
+      <li><b>지글러-니콜스 닫힌 루프 방법</b>: I·D 를 끄고 Kp 를 올려 지속 진동이 생기는 값 Ku 와 진동 주기 Pu 를 잰 뒤 Kp = 0.6·Ku, Ti = Pu/2, Td = Pu/8 로 시작합니다. 예: Ku = 10, Pu = 2 초이면 Kp = 6, Ti = 1, Td = 0.25 이고 Ki = Kp/Ti = 6, Kd = Kp·Td = 1.5. 결과는 시작점이며 손으로 다시 다듬습니다.</li>
+      <li><b>제어 주기</b>: 컴퓨터는 일정 간격으로만 계산합니다. 간격이 너무 길면 같은 Kp 라도 불안정해집니다. 로봇 관절의 안쪽 루프는 바깥 루프보다 훨씬 빠르게 돌립니다(주기는 제품마다 다릅니다).</li>
+      <li><b>캐스케이드 제어</b>: 바깥 루프(위치)의 출력이 안쪽 루프(속도)의 목표가 되고, 그 출력이 전류 루프의 목표가 되는 겹 구조입니다. 안쪽이 바깥보다 빨라야 합니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>1942 년 지글러-니콜스 논문</b>J. G. Ziegler 와 N. B. Nichols 는 Taylor Instruments 의 엔지니어였고, 「Optimum Settings for Automatic Controllers」를 ASME 의 학술지에 냈습니다. 시험으로 조절기 값을 정하는 방법을 열린 루프(계단 응답)와 닫힌 루프(한계 진동) 두 가지로 제시했습니다. 저자들도 규칙이 어떤 경우에는 고쳐 써야 한다고 적어 두었으니, 지금도 "출발점"으로 쓰는 것이 맞습니다.<small class="src">출처: Ziegler, Nichols, Transactions of the ASME 64권 759-768쪽, 1942</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">P, PI 제어와 와인드업을 시뮬레이션하기</p>
+      <p class="pm">준비물: 파이썬 + numpy · 약 12분 (실행 확인함)</p>
+      <ol class="steps">
+        <li>1차 시스템과 PID(P, I 만) 시뮬레이터를 만듭니다. umax 는 출력 한계입니다.
+<pre class="code"><code>import numpy as np
+def run(kp, ki=0.0, r=1.0, T=3.0, dt=0.01, umax=99, aw=False):
+    K, tau = 2.0, 0.5
+    y = i = 0.0
+    ys = []
+    for _ in range(int(T/dt)):
+        e = r - y
+        u = kp*e + ki*i
+        us = max(-umax, min(umax, u))
+        if not (aw and us != u):
+            i += e*dt
+        y += dt*(-y + K*us)/tau
+        ys.append(y)
+    return np.array(ys)
+print(round(run(4)[0], 3))</code></pre><span class="out">예상 결과: 0.16 (첫 0.01 초에 0.01·8/0.5)</span></li>
+        <li>P 만, PI 두 가지로 끝값과 최댓값을 봅니다.
+<pre class="code"><code>for kp, ki in [(4, 0), (4, 8), (4, 20)]:
+    ys = run(kp, ki)
+    print(kp, ki, round(ys[-1], 3), round(ys.max(), 3))</code></pre><span class="out">예상 결과: 4 0 0.889 0.889 / 4 8 1.0 1.0 / 4 20 1.0 1.086</span></li>
+        <li>출력 한계 0.6 에서 와인드업과 anti-windup 을 비교합니다.
+<pre class="code"><code>for aw in (False, True):
+    ys = run(4, 20, umax=0.6, aw=aw, T=6)
+    print(aw, round(ys.max(), 3))</code></pre><span class="out">예상 결과: False 1.194 / True 1.0</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> (1) 2단계에서 ki = 40 으로 올려 최댓값을 보세요. (2) <code>run(9, 0, dt=0.12)</code> 의 앞 값을 찍어 보세요.</p>
+      <details><summary>결과 확인</summary><p>(1) 최댓값이 약 1.19 로 더 커집니다. I 가 클수록 오버슈트가 커집니다. (2) 제어 주기 0.12 초에서는 값이 4.32, −11.06, 39.12 처럼 부호를 바꾸며 커집니다. 같은 Kp 라도 주기가 길면 불안정해진다는 뜻입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>P 는 지금, I 는 과거, D 는 미래</b> 지금의 오차 / 쌓인 오차 / 변해 가는 속도로 앞을 내다봅니다.</p><p><b>정상상태 오차는 I 가 지운다</b> P 는 0에서 힘이 사라지고, I 는 오차가 남아 있는 한 계속 쌓입니다.</p><p><b>D 는 브레이크, 노이즈에는 확성기</b> 진동을 잡지만 센서 떨림도 키웁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 로봇 팔 튜닝 일지</p>
+      <p>아미의 어깨 관절 튜닝 일지입니다. 틀린 해석을 찾으세요. (가) P 만 썼더니 목표에서 2도 모자란 채 멈춤, "마찰 탓이니 I 를 더하자". (나) I 를 더했더니 목표를 10도 넘어갔다가 돌아옴, "I 는 오버슈트를 만들 수 있으니 Ki 를 낮추자". (다) 값이 덜덜 떠는 이유가 노이즈라서 "D 를 올려 진동을 잡자".</p>
+      <details><summary>힌트 1</summary><p>D 항은 노이즈에 강한가요, 약한가요?</p></details>
+      <details><summary>힌트 2</summary><p>(가)와 (나)는 각각 I 의 장점과 단점을 말하고 있습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p><b>(다)가 틀렸습니다.</b> D 는 오차의 변화율을 쓰므로 노이즈를 증폭합니다. 노이즈 떨림에는 D 를 낮추거나 필터를 붙입니다. (가) 는 맞고(I 가 정상상태 오차를 지움), (나)도 맞습니다(Ki 과다는 오버슈트).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">손 계산: 정상상태 오차 예측</p>
+      <p>플랜트 이득 K = 2, 목표 r = 1, P 제어만 씁니다. Kp = 1 일 때 최종 속도와 오차는? 그리고 오차를 0.05 이하로 만들려면 Kp 는 최소 얼마여야 할까요?</p>
+      <details><summary>힌트 1</summary><p>e_ss = r ÷ (1 + K·Kp) 를 씁니다.</p></details>
+      <details><summary>힌트 2</summary><p>1 ÷ (1 + 2·Kp) ≤ 0.05 를 풀어 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>Kp = 1 이면 e_ss = 1 ÷ 3 ≈ 0.333, 최종 속도 ≈ 0.667. 조건: 1 + 2Kp ≥ 20 이므로 Kp ≥ 9.5. 단 Kp 를 크게 올리면 진동·불안정 위험이 있어 실제로는 I 를 쓰는 편이 낫습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>폐루프 제어의 특징으로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="명령만 보내고 결과를 확인하지 않는 것은 개루프입니다. 폐루프는 센서로 측정한 값을 입력 쪽으로 되돌려 오차를 계산하는 구조입니다.">명령을 한 번 보내고 결과는 확인하지 않는다</button>
+        <button class="opt" type="button" data-why="센서가 없으면 오차를 계산할 수 없습니다. 폐루프는 오히려 센서(엔코더 같은 것)를 꼭 필요로 하는 구조입니다.">센서 없이 시간만으로 동작한다</button>
+        <button class="opt" type="button" data-ok>측정한 값을 목표와 비교해 오차로 다시 명령한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. 오차 e = r − y 를 계속 만들어 명령에 반영하는 것이 핵심입니다. 기억 한 줄: 닫힌 고리는 눈이 있다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>플랜트 이득 K = 2, Kp = 4 의 P 제어로 목표 1 을 줄 때 충분히 시간이 지난 속도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1.0 은 적분항이 있을 때의 결과입니다. P 만 쓰면 오차가 0일 때 명령도 0이 되어 정확히 1.0 에는 닿을 수 없습니다.">1.0</button>
+        <button class="opt" type="button" data-why="0.667 은 같은 식에서 Kp = 1 일 때의 값(2÷3)입니다. Kp 가 4 이므로 8÷9 이고, 값을 혼동한 보기입니다.">약 0.667</button>
+        <button class="opt" type="button" data-ok>약 0.889</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. y = K·Kp ÷ (1 + K·Kp) = 8 ÷ 9 ≈ 0.889 이고 오차는 1/9 입니다. 기억 한 줄: P 는 목표에 다가가지만 닿지는 못한다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>모터가 최대 출력에 닿아 오래 포화된 뒤, 풀리자 목표를 크게 넘었다. 가장 의심할 원인은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>포화 중 적분항이 계속 쌓인 적분 와인드업</button>
+        <button class="opt" type="button" data-why="D 항 노이즈는 떨림을 만들 뿐, 포화 해제 뒤 크게 넘는 현상의 원인이 아닙니다. 적분이 쌓인 것이 원인입니다.">D 항의 노이즈 증폭</button>
+        <button class="opt" type="button" data-why="개루프라면 애초에 오차가 계산되지 않아 적분도 쌓이지 않습니다. 적분이 쌓였다는 것은 폐루프라는 증거입니다.">제어기가 개루프라서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답입니다. 포화 중에는 출력이 안 늘어 오차가 남고, 그동안 적분만 커집니다. 해결은 포화 중 적분 멈춤(anti-windup). 기억 한 줄: 막힌 동안 쌓인 빚이 한꺼번에 터진다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 실전 유형</small>PID 제어에 대한 설명으로 옳지 않은 것은? (설계 리뷰 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 오차가 0이 아닌 한 적분이 계속 쌓여 명령이 바뀌므로 정상상태 오차를 지울 수 있습니다.">I 항은 정상상태 오차를 줄이는 데 쓴다</button>
+        <button class="opt" type="button" data-ok>D 항은 센서 노이즈를 줄여 주므로 노이즈가 큰 환경일수록 Kd 를 크게 한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 지글러-니콜스는 시험으로 Kp, Ti, Td 의 시작 값을 정하는 규칙이고, 그 뒤 손으로 다듬는 것이 보통입니다.">지글러-니콜스 규칙은 튜닝의 시작 값을 준다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 위치 루프의 출력이 속도 루프의 목표가 되는 캐스케이드 구조이며, 안쪽 루프가 더 빨라야 합니다.">캐스케이드 제어는 위치, 속도, 전류 루프를 겹쳐 쓴다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것)입니다. D 는 변화율을 쓰기 때문에 노이즈를 오히려 증폭합니다. 기억 한 줄: D 는 브레이크이자 노이즈 확성기.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <p>로봇소프트웨어개발기사 등 로봇·메카트로닉스 국가기술자격은 제어 이론을 다룰 가능성이 크지만, 과목과 출제기준을 이번 조사에서 확인하지 못해 칩을 달지 않았습니다. Q-Net 의 해당 종목 출제기준에서 직접 확인하세요(확인 필요). PID 의 정의, 개루프와 폐루프의 구분, 오버슈트·정상상태 오차의 뜻은 공학 계열 필기에서 흔히 묻는 유형입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>전달함수와 라플라스 변환</b> 제어 이론이 plant 를 수식으로 다루는 언어입니다. 극점(pole)이 안정성을 정합니다.</li>
+      <li><b>보드 선도와 이득·위상 여유</b> 불안정해지기 전 여유가 얼마인지 재는 방법입니다.</li>
+      <li><b>피드포워드 제어</b> 알고 있는 힘(중력 보상 등)을 먼저 더해 PID 부담을 줄입니다.</li>
+      <li><b>MPC(모델 예측 제어)</b> 앞으로 몇 걸음을 예측해 최적 명령을 정하는 방식입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>PID 는 "현재 값 y 를 안다"는 가정 위에 있습니다. 바퀴는 미끄러지고 센서는 흔들립니다. 다음 <a href="#l5">위치 추정과 SLAM</a>에서 불확실한 값을 확률로 다루는 법을 봅니다. 미분의 뜻이 헷갈리면 <a href="math.html#l4">math.html#l4</a>.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

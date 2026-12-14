@@ -1,0 +1,170 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>역전파 계산과 기울기 문제</h2>
+  <p class="hook">기울기를 0.25 배씩 열 번만 곱해도 100만 분의 1 이 됩니다. 깊은 망의 앞쪽 층이 아무것도 배우지 못한 이유가 이 곱셈 하나였습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>층이 깊어지면 학습이 멈추거나(기울기 소실) 값이 폭발합니다(기울기 폭주). 원인은 역전파가 <b>작은 숫자를 계속 곱하는 구조</b>이기 때문입니다. 연쇄법칙(겹친 함수를 미분하는 규칙)을 손으로 한 번 해 보면 ReLU, 잔차 연결(층을 건너뛰는 지름길), 초기화 같은 처방이 왜 나왔는지 바로 이해됩니다. 미분 복습은 <a href="math.html#l4">AI 수학 4</a>에 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>귓속말 전달 놀이입니다. 열 명을 거치면서 매번 목소리가 절반으로 줄면 끝사람은 아무것도 못 듣습니다(소실). 매번 두 배로 커지면 마지막엔 귀가 터집니다(폭주). 다만 실제 망에서는 줄어드는 비율이 층마다 다르고, 시그모이드는 가장 좋을 때도 4분의 1 로 줄어 절반보다 훨씬 빨리 사라집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">연쇄법칙(chain rule)</span>: ∂L/∂w = (∂L/∂a)·(∂a/∂z)·(∂z/∂w). 계산 경로를 따라 국소 미분(한 단계만 떼어 낸 미분)을 곱합니다.</li>
+      <li><span class="term">기울기 소실·폭주(vanishing/exploding gradient)</span>: 층마다 곱하는 값이 1보다 작거나 크면 거듭제곱으로 급격히 줄거나 커집니다.</li>
+      <li><span class="term">가중치 초기화</span>: 신호와 기울기의 크기가 층을 지나도 유지되도록 가중치의 시작 값을 정합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 밀가루 값이 1원 오르면 빵 값이 0.5원 오르고, 빵 값이 1원 오르면 빵 세트 가격이 0.2원 오릅니다. 그럼 밀가루가 1원 오를 때 세트 가격은? 두 비율을 곱해 0.5 × 0.2 = 0.1원입니다.</p><p>이것이 곧 <b>연쇄법칙</b>입니다. 사슬이 길어질수록 곱할 값이 늘어나고, 비율이 0.25 처럼 1 보다 작으면 곱할수록 0 에 가까워집니다. 이것이 기울기 소실입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1991 · 호크라이터</b>학위 논문에서 순환 망(순서가 있는 데이터를 다루는 망)의 기울기가 시간이 갈수록 급격히 사라지는 문제를 분석했습니다. <em>그런데</em> 해결책은 아직 없었습니다.</li>
+      <li><b>1994 · 벤지오, 시마르, 프라스코니</b>멀리 떨어진 정보의 관계(장기 의존성)를 경사하강법으로 학습하기 어렵다는 점을 보였습니다. <em>그런데</em> 깊은 순방향 망에서도 비슷한 어려움이 있었습니다.</li>
+      <li><b>2010 · 글로럿과 벤지오</b>활성화와 초기화를 분석해 Xavier 초기화를 제안했습니다. <em>그런데</em> ReLU에는 이 방식의 분산(값이 퍼진 정도) 보정이 맞지 않았습니다.</li>
+      <li><b>2015 · 허 등의 He 초기화, ResNet</b>ReLU용 초기화와 잔차 연결 덕분에 매우 깊은 망도 학습할 수 있게 됐습니다. 다음 레슨은 기울기를 따라 어떻게 내려가야 하는지를 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">연쇄법칙 손계산</div>
+    <p>뉴런 하나: z = wx + b, a = σ(z), 손실 L = ½(a − t)². x=2, w=0.5, b=0.5, 정답 t=1 입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>순전파</th><th>값</th></tr>
+      <tr><td class="id">z</td><td>0.5×2 + 0.5 = 1.5</td></tr>
+      <tr><td class="id">a</td><td>σ(1.5) ≈ 0.8176</td></tr>
+      <tr><td class="id">L</td><td>½(0.8176−1)² ≈ 0.0166</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>역전파 (국소 미분)</th><th>값</th></tr>
+      <tr><td class="id">∂L/∂a</td><td>a − t = −0.1824</td></tr>
+      <tr><td class="id">∂a/∂z</td><td>a(1−a) = 0.8176×0.1824 ≈ 0.1491</td></tr>
+      <tr><td class="id">∂z/∂w, ∂z/∂b</td><td>x = 2, 1</td></tr>
+      <tr><td class="id">∂L/∂w</td><td>−0.1824 × 0.1491 × 2 ≈ <b>−0.0544</b></td></tr>
+      <tr><td class="id">∂L/∂b</td><td>−0.1824 × 0.1491 × 1 ≈ <b>−0.0272</b></td></tr>
+    </table></div>
+    <p>기울기가 음수이므로 w와 b를 늘리면 손실이 줄어듭니다. 학습률 1이라면 w ← 0.5 − (−0.0544) = 0.5544 입니다. 국소 미분은 그 노드만 알면 구할 수 있습니다. 그래서 컴퓨터는 <span class="term">계산 그래프(computational graph)</span>, 곧 계산 과정을 이은 그림의 각 노드에 자기 미분만 저장해 두고 뒤에서 앞으로 곱해 나갑니다. 이것이 자동 미분(autograd)의 원리입니다.</p>
+    <div class="note"><b>합류하는 경로</b> 한 값이 여러 곳에 쓰이면(예: 잔차 연결) 각 경로의 기울기를 <b>더합니다</b>. 한 줄로 이어진 경로는 곱하고, 나란한 경로는 더합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">기울기 소실과 폭주</div>
+    <p>시그모이드의 미분 σ′(z) = σ(1−σ) 는 최대 <b>0.25</b>(z=0)입니다. 층 10개를 지나면 최대로 잡아도 0.25¹⁰ ≈ 1×10⁻⁶ 으로 줄어 앞쪽 층은 사실상 학습이 안 됩니다. 반대로 가중치가 1보다 크면 1.5¹⁰ ≈ 57.7 처럼 폭주합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>대처</th><th>원리</th></tr>
+      <tr><td class="id">ReLU 계열</td><td>양수 구간 미분이 1이라 곱해도 안 줄어듦</td></tr>
+      <tr><td class="id">잔차 연결</td><td>y = x + F(x). 미분에 +1 경로가 생겨 기울기가 직통</td></tr>
+      <tr><td class="id">정규화</td><td>배치·층 정규화(입력 크기를 맞추는 일)로 각 층 입력을 안정시킴. 요즘 깊은 망은 잔차 + 정규화를 기본으로 함께 씀</td></tr>
+      <tr><td class="id">기울기 클리핑</td><td>기울기 크기(노름)가 임계값을 넘으면 잘라서 폭주를 막음</td></tr>
+      <tr><td class="id">적절한 초기화</td><td>Xavier, He로 층별 분산 유지</td></tr>
+    </table></div>
+    <p>클리핑(크기 자르기) 예: 기울기 노름이 10, 임계값이 5 이면 모든 성분에 5/10 = 0.5 를 곱해 방향은 그대로 두고 크기만 5로 줄입니다. 폭주 대처(클리핑)와 소실 대처(ReLU, 잔차)는 서로 다른 문제의 처방입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>기울기 클리핑은 폭주(exploding)를 막는 장치이며 소실(vanishing)은 고치지 못합니다. RNN 학습에서 자주 쓰입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">가중치 초기화</div>
+    <div class="formula">Xavier: Var(w) = 2/(n_in + n_out)<small>시그모이드·tanh용. 입력과 출력의 분산(값이 퍼진 정도)이 비슷하게 유지되도록 합니다.</small></div>
+    <div class="formula">He: Var(w) = 2/n_in<small>ReLU용. ReLU가 절반을 0으로 만들므로 분산을 2배로 보정합니다.</small></div>
+    <p>n_in=256 이면 He의 표준편차는 √(2/256) = √0.0078 ≈ <b>0.088</b> 입니다. Xavier에서 n_in=256, n_out=64 면 분산 2/320 = 0.00625, 표준편차 ≈ 0.079 입니다.</p>
+    <p><b>0 초기화가 안 되는 이유</b>: 모든 가중치가 같으면 같은 층의 뉴런이 똑같은 출력과 똑같은 기울기를 받아, 계속 똑같이 갱신됩니다. 뉴런이 100개여도 1개와 같습니다(대칭성 문제). 그래서 무작위로 시작해 대칭을 깹니다. 편향은 0으로 시작해도 괜찮습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>ResNet이 152층을 학습한 방법</b>2015년 허카이밍 등은 잔차 연결을 넣어 최대 152층의 망을 학습시켰고, 앙상블(여러 모델을 합치는 방법)로 ILSVRC 2015 분류에서 top-5 오차 3.57% 를 기록했습니다. 층을 더 쌓았더니 훈련 오차가 오히려 나빠지던 문제(degradation)를 항등 경로(입력을 그대로 넘기는 길)로 풀었습니다.<small class="src">출처: He et al., Deep Residual Learning for Image Recognition, CVPR 2016 (arXiv 2015)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">NumPy로 역전파 한 스텝과 수치 검산</p>
+      <p class="pm">준비물: Python과 NumPy · 약 10분</p>
+      <ol class="steps">
+        <li>레슨 손계산의 순전파와 기울기를 코드로 옮깁니다.<pre class="code"><code>import numpy as np
+sig = lambda z: 1 / (1 + np.exp(-z))
+x, w, b, t = 2.0, 0.5, 0.5, 1.0
+a = sig(w * x + b)
+dz = (a - t) * a * (1 - a)
+print(round(a, 4), round(dz * x, 4), round(dz, 4))</code></pre><span class="out">예상 결과: 0.8176 -0.0544 -0.0272</span></li>
+        <li>손으로 구한 기울기가 맞는지 값을 아주 조금 바꿔 검산합니다(수치 미분).<pre class="code"><code>loss = lambda w, b: 0.5 * (sig(w * x + b) - t) ** 2
+e = 1e-6
+print(round((loss(w + e, b) - loss(w - e, b)) / (2 * e), 4))</code></pre><span class="out">예상 결과: -0.0544 (위의 dw 와 같음)</span></li>
+        <li>학습률 1 로 한 번 갱신하고 손실이 줄었는지 봅니다.<pre class="code"><code>w, b = w - 1.0 * dz * x, b - 1.0 * dz
+print(round(w, 4), round(b, 4), round(loss(w, b), 4))</code></pre><span class="out">예상 결과: 0.5544 0.5272 0.0133</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 학습률 1.0 을 10.0 으로 바꿔 보세요. 손실이 얼마가 되나요?</p>
+      <p class="try"><b>바꿔 보기</b> x=2.0 을 x=0.0 으로 바꾸면 dw 는 얼마가 될까요?</p>
+      <details><summary>결과 확인</summary><p>갱신 뒤 손실이 0.0166 에서 0.0133 으로 줄었습니다. 수치 미분과 손계산이 같으므로 연쇄법칙 계산이 맞습니다. 학습률 10 이면 손실이 약 0.0015 로 더 줄지만, 뉴런 하나짜리 쉬운 문제라서 그렇고 큰 망에서는 학습률이 크면 발산하기 쉽습니다(레슨 4). x=0 이면 dw=0 이 되어 가중치는 학습되지 않고 편향만 바뀝니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>σ′ 최대는 반의 반</b> σ(0)=0.5 이고 미분은 0.5×0.5=0.25 입니다.</p><p><b>He는 2/n_in, ReLU가 절반을 죽이니 2배</b> Xavier는 2/(n_in+n_out), He는 입력 수만.</p><p><b>소실은 ReLU·잔차, 폭주는 클리핑</b> 증상과 처방을 짝지어 외우세요.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 3</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 기울기를 죽인 곱셈</p>
+      <p>사건: 20층 망의 첫 층이 전혀 학습되지 않습니다. 용의자는 층마다 곱해진 시그모이드 미분(최대 0.25)입니다. 시그모이드 은닉층을 20개 쌓았고, 각 층의 미분이 최댓값 0.25 라고 가정합니다. 이때 첫 층까지 전달되는 기울기 배율은? (0.25¹⁰ ≈ 9.54×10⁻⁷)</p>
+      <details><summary>힌트 1</summary><p>0.25²⁰ = (0.25¹⁰)² 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>9.54×10⁻⁷ 을 제곱하면 (9.54)² × 10⁻¹⁴ 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>0.25²⁰ ≈ (9.54×10⁻⁷)² ≈ 91×10⁻¹⁴ = <b>약 9.1×10⁻¹³</b>. 최선의 경우가 이 정도이니 실제로는 더 작고, 첫 층은 거의 학습되지 않습니다. 그래서 깊은 망에서는 ReLU와 잔차 연결을 씁니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>시그모이드 미분의 최댓값은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1은 ReLU가 양수 구간에서 갖는 미분 값입니다. 시그모이드는 이보다 훨씬 작은 값이 최대입니다.">1</button>
+        <button class="opt" type="button" data-ok>0.25</button>
+        <button class="opt" type="button" data-why="0.5는 σ(0)의 함수값입니다. 미분 σ(1−σ)는 0.5×0.5 = 0.25 로 더 작습니다.">0.5</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>σ′ = σ(1−σ) 이고 σ=0.5 일 때 0.25 로 최대입니다. 「함수값 0.5, 미분 최대 0.25」로 구분해 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>가중치를 모두 0으로 초기화하면 생기는 문제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="폭주는 가중치가 큰 경우에 생깁니다. 0 초기화의 문제는 크기가 아니라 뉴런이 서로 구분되지 않는 점입니다.">기울기가 폭주한다</button>
+        <button class="opt" type="button" data-why="계산 속도와는 무관합니다. 0 초기화는 같은 층 뉴런의 기울기가 똑같아 다양성이 생기지 않는 학습상의 문제입니다.">연산 속도가 느려진다</button>
+        <button class="opt" type="button" data-ok>같은 층의 뉴런이 똑같이 갱신되어 대칭이 깨지지 않는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>대칭성(symmetry) 문제입니다. 무작위 초기화로 뉴런마다 다른 역할을 갖게 합니다. 똑같이 시작하면 똑같이 자랍니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>ReLU 은닉층에 n_in=512 일 때 He 초기화의 분산은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1/512는 He가 아니라 LeCun 초기화에 가까운 값입니다. He는 ReLU의 절반 소멸을 보정하려 분자가 2 입니다.">1/512</button>
+        <button class="opt" type="button" data-why="2/(n_in+n_out) 꼴은 Xavier 공식입니다. He는 입력 수만 사용합니다.">2/(512+n_out)</button>
+        <button class="opt" type="button" data-ok>2/512 ≈ 0.0039</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>He는 Var = 2/n_in 입니다. 2/512 = 0.00390625. 「He = ReLU = 입력만 사용, 분자 2」로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>기울기 소실 문제를 완화하는 방법으로 옳지 않은 것은? (필기시험 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 방법입니다. ReLU는 양수에서 미분이 1이라 곱셈으로 기울기가 줄어드는 것을 막습니다.">ReLU 활성화 사용</button>
+        <button class="opt" type="button" data-why="옳은 방법입니다. 잔차 연결은 기울기가 건너뛰는 직통 경로를 만들어 줍니다.">잔차 연결 도입</button>
+        <button class="opt" type="button" data-why="옳은 방법입니다. 배치 정규화는 층 입력의 분포를 안정시켜 기울기 크기를 유지하는 데 도움을 줍니다.">배치 정규화 적용</button>
+        <button class="opt" type="button" data-ok>모든 층을 시그모이드로 바꾸고 층을 더 깊게 쌓는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>시그모이드를 깊게 쌓으면 0.25의 곱이 쌓여 소실이 오히려 심해집니다. 기울기 클리핑은 폭주 대처라는 점도 함께 기억하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADP</span><span class="chip">정보처리기사</span><span class="chip">Google ML Engineer</span><span class="chip">AICE</span></div>
+    <p>기울기 소실의 원인과 해결책 짝짓기, Xavier와 He의 차이를 묻는 개념 문항이 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>자동 미분(autograd)</b> PyTorch의 .backward()가 계산 그래프를 거슬러 가는 모습을 직접 실행해 보세요.</li>
+      <li><b>LeCun 초기화</b> SELU 같은 활성화와 짝인 Var = 1/n_in 초기화입니다.</li>
+      <li><b>야코비안</b> 벡터 함수의 미분을 모아 놓은 행렬입니다. 실제 역전파는 스칼라가 아니라 행렬을 곱합니다.</li>
+      <li><b>ResNet의 항등 경로</b> 레슨 6에서 잔차 연결을 구조로 봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>기울기를 구했으니 그 기울기로 어떻게 가중치를 옮길지가 남았습니다. 다음 레슨 <a href="#l4">옵티마이저와 학습률</a>으로 갑니다. 경사하강법 기초는 <a href="math.html#l5">AI 수학 5</a>입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

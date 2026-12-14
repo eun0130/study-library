@@ -1,0 +1,81 @@
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="#top" aria-label="맨 위로">↑</a>
+    <span class="name">AI-Native 추적성과 KPI</span>
+    <span class="prog"><span class="bar"><i id="prog-bar"></i></span><span id="prog-n">0/13</span></span>
+    <button class="btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  </div>
+  <nav id="toc" hidden>
+    <div class="wrap">
+      <ol>
+        <li><a href="#pre"><span class="lvd">먼저</span>정해진 전제와 아직 모르는 것</a></li>
+        <li><a href="#l1"><span class="lvd">L1</span>Polarion과 codebeamer가 대신 해 주던 일</a></li>
+        <li><a href="#l2"><span class="lvd">L1</span>Jira·Confluence·GitHub에 있는 것과 없는 것</a></li>
+        <li><a href="#l3"><span class="lvd">L2</span>자작 체계의 뼈대: 원본 하나, 번호, 링크 종류</a></li>
+        <li><a href="#l4"><span class="lvd">L3</span>suspect와 baseline을 직접 만드는 알고리즘</a></li>
+        <li><a href="#l5"><span class="lvd">L3</span>inner loop와 outer loop</a></li>
+        <li><a href="#l6"><span class="lvd">L4</span>outer loop agent 만들기·관리하기와 governance</a></li>
+        <li><a href="#l7"><span class="lvd">L4</span>전통 KPI 열 개를 AI 시대에 다시 읽기</a></li>
+        <li><a href="#l8"><span class="lvd">L5</span>밖에서는 무엇을 재나</a></li>
+        <li><a href="#l9"><span class="lvd">L5</span>새 KPI 수식과 모으는 방법</a></li>
+        <li><a href="#l10"><span class="lvd">L6</span>시뮬레이션으로 기대치 보기</a></li>
+        <li><a href="#glossary"><span class="lvd">+</span>용어집 · 한 장 요약 · 출처</a></li>
+        <li><a href="#setup"><span class="lvd">+</span>부록 2: 두 가지 구성 실행 안내</a></li>
+        <li><a href="simulator.html"><span class="lvd">도구</span>AI-Native KPI 시뮬레이터 열기</a></li>
+      </ol>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero" id="top">
+  <div class="eyebrow">Traceability · Governance · KPI — 펌웨어 과제 기준</div>
+  <h1>AI-Native 추적성과 KPI</h1>
+  <p class="lede">Polarion이나 codebeamer 없이 Jira·Confluence·GitHub로 추적성과 일관성을 지키는 방법, 개발자의 코드 agent(inner loop)와 SE 파트의 독립 검사 agent(outer loop)를 나눠 운영하는 방법, 그리고 AI와 함께 일할 때 KPI를 어떻게 다시 재는지를 10개 레슨으로 올라갑니다.</p>
+  <div class="how">
+    <div><b>공부 방법</b> 레슨 하나 = 약 15~20분. 왜 필요한지 → 비유 → 핵심 개념 → 예시 → 실습 → 미션 → 퀴즈 순서입니다.</div>
+    <div><b>사실과 제안의 구분</b> 회사 이름·숫자·인용은 출처가 확인된 것만 실었습니다. 벤더·자사 발표와 2차 요약은 그렇게 표시했습니다. "제안"이라고 적힌 설계와 수식은 이 학습서의 권장안이며 표준이 아닙니다.</div>
+    <div><b>실습 환경</b> Python 3만 있으면 됩니다(추가 설치 없음). 브라우저의 Google Colab도 됩니다.</div>
+    <div><b>시뮬레이터</b> 레슨 10에서 쓰는 <a href="simulator.html">AI-Native KPI 시뮬레이터</a>는 언제든 열어 볼 수 있습니다.</div>
+    <div><b>진도</b> 레슨 끝의 "완료 표시"를 누르면 이 기기 브라우저에 저장됩니다.</div>
+  </div>
+  <div class="ladder" aria-hidden="true"><span class="lv1">L1</span><span class="lv2">L2</span><span class="lv3">L3</span><span class="lv4">L4</span><span class="lv5">L5</span><span class="lv6">L6</span></div>
+  <div class="ladder-cap"><span>입문</span><span>초급</span><span>중급</span><span>실무</span><span>심화</span><span>전문가</span></div>
+</section>
+
+<section id="pre" class="lesson" style="border-style:dashed">
+  <div class="lhead"><span class="lv lv6">먼저 읽기</span></div>
+  <h2>이 학습서가 모르는 것과 놓치기 쉬운 것</h2>
+  <div class="blk"><div class="lab">놓치기 쉬운 것 (blindspot)</div>
+    <ul class="plain">
+      <li><b>자작 도구의 신뢰 근거</b> Jira와 GitHub로 직접 만든 추적 체계는 심사 때 그 도구가 믿을 만하다는 근거를 우리가 직접 대야 합니다.</li>
+      <li><b>suspect 기능의 빈자리</b> 상위가 바뀌면 하위를 의심 표시하는 기능은 Jira 기본 기능 문서에서 찾지 못했습니다. 직접 만들거나 앱으로 채워야 합니다.</li>
+      <li><b>100% KPI의 함정</b> AI는 링크와 시험을 싸게 대량으로 만듭니다. 추적성 100%가 "링크가 있다"만 뜻하면 숫자는 채워지고 의미는 사라집니다.</li>
+      <li><b>생산성 숫자의 출처</b> 공개된 수치 대부분이 벤더나 자사 발표입니다. 독립 실험에는 반대 결과도 있습니다.</li>
+      <li><b>펌웨어의 차이</b> HW 의존 시험, MISRA, Coverity가 있는 환경에 웹 서비스 회사의 숫자를 그대로 옮길 수 없습니다.</li>
+      <li><b>검사의 독립성</b> 검사하는 agent가 만든 agent와 같은 모델·같은 규칙이면 같은 실수를 같이 통과시킵니다.</li>
+    </ul>
+  </div>
+  <div class="blk"><div class="lab">정해진 전제 (2026-11-24 반영)</div>
+    <ul class="plain">
+      <li><b>표준</b> ASPICE 심사는 받지 않고 추적성·일관성 노하우만 씁니다.</li>
+      <li><b>Jira</b> Data Center 10.3.17. 이 판의 지원은 2026-12-05에 이미 끝났고(2026-12-13 재확인), Data Center 제품은 2029-03-28에 끝납니다(Atlassian 공식 문서). 다음 장기 지원 판은 11.3입니다.</li>
+      <li><b>요구 원본</b> 사내 시스템이 사라질 예정입니다. 추천은 레슨 3의 "요구사항을 어디에 쓸까"에 있습니다.</li>
+      <li><b>KPI 기준선</b> 기존 열 개 KPI는 목표값을 달성 중입니다.</li>
+      <li><b>AI 도구</b> 사내 Claude만 허용, 코드 반출 금지. 레슨 6에 같은 모델을 쓸 때의 보완책이 있습니다.</li>
+    </ul>
+  </div>
+  <div class="blk"><div class="lab">아직 모르는 것 (unknowns)</div>
+    <ul class="plain">
+      <li>Jira에 마켓플레이스 앱을 설치할 수 있는지</li>
+      <li>2029년 이후 Jira를 어디로 옮길 계획인지</li>
+      <li>링크 정확율의 실제 값(지금의 100%는 존재율로 가정했습니다)</li>
+      <li>요구를 쓰는 사람이 git과 PR에 익숙한지</li>
+      <li>SK hynix 등 경쟁사의 펌웨어 개발 내부 KPI: 공개 자료를 찾지 못했습니다</li>
+    </ul>
+    <div class="note"><b>읽는 법</b> 레슨 10에서 이 목록을 다시 다룹니다.</div>
+  </div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

@@ -1,0 +1,242 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>에이전트 아키텍처 패턴</h2>
+  <p class="hook">에이전트를 만드는 가장 좋은 첫 단계는, 에이전트를 만들지 않는 것일 수 있습니다. 코드가 정해 둔 길을 LLM 이 따라가게만 해도 풀리는 문제가 놀랍도록 많습니다.</p>
+  <p class="note">먼저 읽기: <a href="llm.html#l8">llm.html#l8</a> 에서 에이전트 루프·함수 호출·멀티 에이전트·사람 승인을 배웠고, <a href="https://claude.ai/artifact/2i6S1pBLEPuamKghBAtM5i">AI 활용 마스터 레슨 6</a>에서 에이전트 원리를 쉬운 판으로 봤습니다. 여기서는 그다음 단계, 곧 "어떤 구조를 고를 것인가"라는 설계 판단만 다룹니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>에이전트는 스스로 단계를 정하기 때문에 유연하지만, 그만큼 호출 수·지연·비용이 늘고 결과가 매번 달라집니다. 반면 순서가 정해진 일은 코드로 길을 깔아 주면 더 빠르고 싸고 예측 가능합니다. 그래서 만들기 전에 "이 일에 자율이 정말 필요한가"를 먼저 묻고, 필요한 만큼만 자율을 주는 구조를 고릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>새로 온 직원에게 일을 맡기는 두 방법을 떠올려 보세요. 하나는 "1번 접수, 2번 분류, 3번 답장" 같은 <b>업무 매뉴얼</b>을 주는 것입니다. 다른 하나는 목표만 말하고 <b>재량</b>을 주는 것입니다. 매뉴얼은 빠르고 실수가 적지만 예외에 약하고, 재량은 예외에 강하지만 무엇을 할지 예측하기 어렵습니다. 비유의 한계: 사람은 스스로 멈출 줄 알지만, LLM 은 멈추는 조건을 설계자가 정해 줘야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">워크플로(workflow)</span>는 LLM 과 도구가 미리 정해진 코드 경로를 따라 움직이는 시스템이고, <span class="term">에이전트(agent)</span>는 LLM 이 스스로 처리 과정과 도구 사용을 정하는 시스템입니다. 이 구분은 Anthropic 의 글에서 널리 퍼졌습니다.</li>
+      <li>워크플로에는 다섯 가지 대표 패턴이 있습니다. <span class="term">프롬프트 체이닝</span>(순서대로), <span class="term">라우팅</span>(분류 후 갈래), <span class="term">병렬화</span>(동시에, 또는 여러 번 시켜 투표), <span class="term">오케스트레이터-워커</span>(중앙 LLM 이 동적으로 쪼개 위임), <span class="term">평가자-최적화</span>(만들고 평가하고 고치기 반복).</li>
+      <li>고르는 원칙은 "단순한 것부터"입니다. 단일 호출로 안 될 때 워크플로, 워크플로로도 안 될 때 에이전트로 올라가고, 올라갈 때마다 측정으로 이득을 확인합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 쇼핑몰 고객 문의 시스템입니다. 문의가 오면 먼저 "배송 문의인가, 환불 문의인가"를 분류합니다(라우팅). 배송이면 초안을 쓰고(체이닝 1단계) 말투를 다듬습니다(2단계). 환불이면 사람에게 넘깁니다.</p><p>이 시스템은 LLM 이 무엇을 할지 매번 고르지 않습니다. 길은 코드가 정했고 LLM 은 각 칸의 일만 합니다. 이것이 곧 <b>워크플로</b>입니다. 만약 "고객 문제를 알아서 해결해 줘"라고만 맡기고 LLM 이 주문 조회, 재고 확인, 환불 처리 도구를 스스로 골라 쓴다면 그때가 <b>에이전트</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2022 · ReAct 논문(Yao 등)</b>추론과 행동을 번갈아 하는 LLM 루프가 제안되었습니다. <em>그런데</em> 루프, 프롬프트, 도구 호출 코드를 모두 직접 짜야 했습니다.</li>
+      <li><b>2022년 말 · LangChain 공개</b>모델·프롬프트·도구를 잇는 라이브러리가 나와 반복 코드를 줄였습니다. <em>그런데</em> 추상화가 두꺼워질수록 실제로 모델에 무슨 프롬프트가 갔는지 보기 어려워졌습니다.</li>
+      <li><b>2024-12 · Anthropic, Building effective agents</b>워크플로와 에이전트를 나누고 다섯 패턴을 정리했습니다. 간단한 패턴은 API 를 직접 호출해도 몇 줄이면 된다고 권했습니다. <em>그런데</em> 에이전트가 길을 스스로 짜려면 "계획"을 어떻게 세우는지가 숙제였습니다.</li>
+      <li><b>다음 레슨</b>계획과 추론의 방식(ReAct, Plan-and-Execute, Reflection, 추론 모델)을 비교합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">다섯 패턴 한눈에 비교</div>
+    <div class="tbl"><table>
+      <tr><th>패턴</th><th>쓰는 때</th></tr>
+      <tr><td class="id">체이닝</td><td>일을 고정 단계로 나눌 수 있을 때. 단계 사이에 코드 검사를 넣기 좋음</td></tr>
+      <tr><td class="id">라우팅</td><td>입력 종류가 뚜렷이 갈릴 때. 종류마다 전문 프롬프트·모델 사용</td></tr>
+      <tr><td class="id">병렬화</td><td>독립 하위 작업(분할) 또는 같은 일 여러 번(투표)으로 속도·신뢰를 높일 때</td></tr>
+      <tr><td class="id">오케스트레이터-워커</td><td>하위 작업이 입력마다 달라 미리 못 정할 때(코드 여러 파일 수정 등)</td></tr>
+      <tr><td class="id">평가자-최적화</td><td>평가 기준이 분명하고 반복 개선이 실제로 품질을 올릴 때</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>라우팅과 오케스트레이터-워커는 둘 다 "나눠 보낸다"지만 다릅니다. 라우팅은 미리 정한 갈래 중 하나를 고르고, 오케스트레이터는 하위 작업 자체를 그때그때 만들어 냅니다. 병렬화의 분할(sectioning, 서로 다른 일을 동시에)과 투표(voting, 같은 일을 여러 번)도 구분하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">호출 수와 지연을 손으로 세기</div>
+    <p>패턴마다 LLM 호출 수가 다릅니다. 호출 한 번이 2초 걸린다고 하고 세어 봅시다.</p>
+    <ul class="plain">
+      <li><b>체이닝 3단계</b> 2초 × 3 = 6초, 호출 3회.</li>
+      <li><b>병렬 3갈래 + 합치기</b> 동시에 2초, 합치기 2초 = 4초, 호출 4회. 시간은 줄지만 호출 수(비용)는 늘 수 있습니다.</li>
+      <li><b>평가자-최적화 최대 3턴</b> 초안 1회 + 매 턴 평가 1회·수정 1회 = 최악 1 + 3 + 3 = 7회, 14초.</li>
+    </ul>
+    <div class="formula">최악 호출 수 = 1 + 2 × 최대 턴<small>평가자-최적화는 턴 수에 비례해 비용이 커지므로 반드시 최대 턴 상한을 둡니다</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">에이전트로 올라가도 되는 신호</div>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">단계 수를 미리 알 수 없다</span></summary><div class="pbody"><p>문제마다 필요한 도구 호출 횟수와 순서가 크게 다릅니다. 고정 체인으로는 못 담습니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">중간 결과에 따라 다음 행동이 달라진다</span></summary><div class="pbody"><p>검색 결과가 비었으면 다른 도구를 쓰는 식의 분기가 너무 많아 규칙으로 못 씁니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">실패해도 되돌릴 수 있고 비용 상한이 있다</span></summary><div class="pbody"><p>샌드박스, 최대 단계, 사람 승인 지점이 갖춰져 있을 때만 자율을 허용합니다. 이 세 가지가 없다면 올라가지 않습니다.</p></div></details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>"API 를 직접 호출해 보라"는 권고</b>Anthropic 은 2024년 12월 글에서, 많은 패턴이 LLM API 를 직접 쓰면 몇 줄 코드로 구현된다고 하며 먼저 직접 써 보라고 권했습니다. 프레임워크는 흔한 작업을 단순화하지만 추상 계층이 프롬프트와 응답을 가려 디버깅을 어렵게 할 수 있고, 프레임워크를 쓴다면 내부 코드를 이해하라고 했습니다. 교훈은 "도구를 쓰기 전에 원리를 손으로 한 번 짜 본다"입니다.<small class="src">출처: Anthropic, Building effective agents, 2024-12-19</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">가짜 LLM 으로 네 가지 패턴 짜기</p>
+      <p class="pm">준비물: 파이썬 3 (표준 라이브러리만) · 약 15분. 단계 1~4 를 같은 파일에 이어 붙입니다.</p>
+      <ol class="steps">
+        <li>호출 기록을 남기는 가짜 LLM 을 만듭니다. 규칙 함수라 키도 인터넷도 필요 없습니다.<pre class="code"><code>import concurrent.futures as cf
+calls = []
+def llm(prompt):
+    kind, _, text = prompt.partition(":")
+    calls.append(kind)
+    if kind == "classify":
+        return "refund" if "환불" in text else "faq"
+    if kind == "draft":
+        return "답변: " + text.strip()
+    if kind == "review":
+        return "OK" if "감사" in text else "감사 인사 추가"
+    if kind == "revise":
+        return text + " 감사합니다."
+    return "?"
+print(llm("draft:배송 문의"), calls)</code></pre><span class="out">예상 결과: 답변: 배송 문의 ['draft']</span></li>
+        <li>체이닝과 라우팅을 만듭니다. 환불 문의는 분류만 하고 끝납니다.<pre class="code"><code>def chain(q):
+    d = llm("draft:" + q)
+    return llm("revise:" + d)
+def route(q):
+    if llm("classify:" + q) == "refund":
+        return "환불팀 큐로 이관"
+    return chain(q)
+calls.clear()
+print(route("배송은 며칠 걸려요?"))
+print(route("환불해 주세요"))
+print(calls)</code></pre><span class="out">예상 결과:<pre class="code">답변: 배송은 며칠 걸려요? 감사합니다.
+환불팀 큐로 이관
+['classify', 'draft', 'revise', 'classify']</pre></span></li>
+        <li>병렬 처리(분할)를 만듭니다.<pre class="code"><code>calls.clear()
+qs = ["배송 문의", "환불 문의", "교환 문의"]
+with cf.ThreadPoolExecutor(3) as ex:
+    outs = list(ex.map(lambda q: llm("draft:" + q), qs))
+print(outs)
+print(calls)</code></pre><span class="out">예상 결과:<pre class="code">['답변: 배송 문의', '답변: 환불 문의', '답변: 교환 문의']
+['draft', 'draft', 'draft']</pre></span></li>
+        <li>평가자-최적화를 만듭니다. 평가가 OK 를 줄 때까지 고치되 최대 턴이 있습니다.<pre class="code"><code>calls.clear()
+def eval_opt(q, max_turns=3):
+    ans = llm("draft:" + q)
+    for turn in range(max_turns):
+        if llm("review:" + ans) == "OK":
+            return ans, turn
+        ans = llm("revise:" + ans)
+    return ans, max_turns
+print(eval_opt("배송 문의"))
+print(calls)</code></pre><span class="out">예상 결과:<pre class="code">('답변: 배송 문의 감사합니다.', 1)
+['draft', 'review', 'revise', 'review']</pre></span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 4단계에서 review 규칙을 항상 "수정"만 반환하게 바꿔 보세요. 최대 턴까지 돌고 호출이 몇 번 쌓이는지 위 식과 맞는지 확인합니다.</p>
+      <details><summary>결과 확인</summary><p>항상 수정만 받으면 draft 1회 + review 3회 + revise 3회 = 7회가 됩니다. 라우팅에서 환불 문의는 classify 한 번으로 끝나므로 호출 수가 줄어든다는 점도 기록에서 보입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">실제 모델 API 로 라우팅과 투표 짜기 (시뮬레이션)</p>
+      <p class="pm">휴대폰에는 API 키와 파이썬이 없어 읽고 예측합니다 · PC에서는 해당 SDK 를 설치하고 키를 환경 변수로 넣어 실행하세요. SDK 와 모델 이름은 버전 확인.</p>
+      <p><b>예시 1</b> 분류 호출로 갈래를 고르는 라우팅입니다. 모델 이름 자리는 문서의 현재 모델명으로 바꿉니다.</p>
+      <pre class="code">def ask(prompt, model="MODEL_ID"):
+    r = client.messages.create(
+        model=model, max_tokens=300,
+        messages=[{"role": "user", "content": prompt}])
+    return r.content[0].text
+
+kind = ask("한 단어로 분류: refund 또는 faq\n" + q)
+if kind.strip() == "refund":
+    handoff(q)
+else:
+    answer = ask("정중하게 답하세요:\n" + q)</pre>
+      <ol class="walk">
+        <li><code>client.messages.create</code> 한 번이 LLM 호출 1회입니다. 위 가짜 LLM 의 llm() 과 같은 역할입니다.</li>
+        <li><code>"한 단어로 분류"</code> 출력 형식을 좁혀야 코드가 분기할 수 있습니다. 엉뚱한 문장이 나올 때를 대비해 허용 값 검사가 필요합니다.</li>
+        <li><code>handoff(q)</code> 환불은 LLM 이 처리하지 않고 사람·다른 시스템으로 보냅니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> "환불해 주세요"가 들어오면 LLM 호출은 몇 번 일어날까요? "배송은 며칠 걸려요?"는 몇 번일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">환불 문의 : 호출 1회 (분류만)
+배송 문의 : 호출 2회 (분류 + 답변)</pre></div><p>해설: 분류는 항상 1회, 답변은 faq 갈래에서만 1회 더 부릅니다. 갈래가 늘수록 평균 호출 수와 비용이 입력 분포에 따라 달라집니다.</p></details>
+      <p><b>예시 2</b> 같은 질문을 세 번 병렬로 시켜 다수결로 정하는 투표 병렬화입니다.</p>
+      <pre class="code">with ThreadPoolExecutor(3) as ex:
+    votes = list(ex.map(
+        lambda _: ask("안전한 요청이면 YES, 아니면 NO:\n" + q),
+        range(3)))
+final = max(set(votes), key=votes.count)</pre>
+      <ol class="walk">
+        <li><code>ThreadPoolExecutor(3)</code> 같은 일을 세 번 동시에 보내 시간은 한 번 분량에 가깝게 유지합니다.</li>
+        <li><code>max(set(votes), key=votes.count)</code> 가장 많이 나온 값을 고릅니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 결과가 YES, NO, YES 라면 final 은 무엇이고, 비용은 단일 호출의 몇 배일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">final = YES
+비용 약 3배, 지연은 약 1배(동시 실행)</pre></div><p>해설: 투표는 신뢰를 사는 대신 호출 수(비용)를 곱으로 늘립니다. 같은 입력에 출력이 매번 달라지는 문제에서만 가치가 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>줄 세우고, 갈라 보내고, 동시에 시키고, 팀장이 쪼개고, 검수한다</b> 체이닝, 라우팅, 병렬화, 오케스트레이터-워커, 평가자-최적화 순서입니다. 다섯 가지가 맞습니다.</p><p><b>길을 누가 정하나</b> 코드가 정하면 워크플로, LLM 이 정하면 에이전트입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 설계 찾기 (게임)</p>
+      <p>팀원이 "월말 정산 보고서를 만드는 일에 자율 에이전트를 쓰겠다. 단계는 항상 같고 순서도 고정이다"라고 합니다. 이 설계의 문제를 한 문장으로 말하고 더 맞는 패턴을 제안하세요.</p>
+      <details><summary>힌트 1</summary><p>단계 수와 순서를 미리 아는 일인가요?</p></details>
+      <details><summary>힌트 2</summary><p>자율의 대가는 비용, 지연, 예측 불가입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>단계가 고정이면 자율이 필요 없고 비용·지연·변동만 늘어납니다. 프롬프트 체이닝(워크플로)으로 단계마다 코드 검사를 넣는 편이 더 맞습니다. 효과는 정확도와 비용을 단일 호출 및 에이전트와 비교해 확인합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">호출 수 계산</p>
+      <p>호출 1회 = 2초로 가정합니다. 평가자-최적화를 최대 4턴으로 두면 최악의 호출 수와 총 시간은?</p>
+      <details><summary>힌트 1</summary><p>초안 1회 + 턴마다 평가와 수정.</p></details>
+      <details><summary>힌트 2</summary><p>1 + 2 × 4 를 계산하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>1 + 2 × 4 = 9회, 9 × 2 = 18초입니다. 턴 상한을 4에서 2로 줄이면 1 + 4 = 5회, 10초가 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>워크플로(workflow)를 가장 잘 설명한 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="LLM 이 스스로 처리 과정과 도구 사용을 정하는 쪽은 에이전트입니다. 워크플로는 길이 코드로 미리 정해져 있다는 점이 다릅니다.">LLM 이 스스로 단계와 도구를 정하는 시스템</button>
+        <button class="opt" type="button" data-ok>LLM 과 도구가 미리 정해진 코드 경로를 따라 움직이는 시스템</button>
+        <button class="opt" type="button" data-why="여러 모델을 쓴다고 워크플로인 것은 아닙니다. 모델 수가 아니라 흐름을 누가 정하는지가 기준입니다.">모델을 두 개 이상 쓰는 시스템</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 길을 코드가 정하면 워크플로, LLM 이 정하면 에이전트입니다. 기억법: 길 주인이 누구냐.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>입력이 환불, 배송, 기술지원처럼 뚜렷이 갈리고 종류마다 전문 프롬프트를 쓰고 싶다. 가장 알맞은 패턴은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="체이닝은 모든 입력이 같은 단계를 순서대로 거치는 구조입니다. 입력 종류에 따라 갈래를 나누는 일은 하지 않습니다.">프롬프트 체이닝</button>
+        <button class="opt" type="button" data-why="평가자-최적화는 결과물을 평가하고 고치는 반복입니다. 입력 종류별로 길을 나누는 문제와는 다릅니다.">평가자-최적화</button>
+        <button class="opt" type="button" data-ok>라우팅</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답은 라우팅입니다. 분류 후 갈래별 전문 처리로 보냅니다. 오케스트레이터는 하위 작업을 동적으로 만들 때 쓰므로 혼동하지 마세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>호출 1회가 2초이고, 평가자-최적화를 최대 3턴으로 두었다. 최악의 LLM 호출 수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="3회는 턴 수만 센 값입니다. 초안 1회와 매 턴의 평가·수정 2회씩을 빠뜨렸습니다.">3회</button>
+        <button class="opt" type="button" data-ok>7회</button>
+        <button class="opt" type="button" data-why="6회는 평가 3회와 수정 3회만 더한 값입니다. 맨 앞의 초안 생성 1회가 빠졌습니다.">6회</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>초안 1 + 평가 3 + 수정 3 = 7회입니다. 식은 1 + 2 × 최대 턴. 턴 상한이 비용 상한과 같다고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>에이전트 설계에 관한 설명으로 옳지 않은 것은? (생성형 AI 활용 자격 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="오케스트레이터-워커는 중앙 LLM 이 하위 작업을 동적으로 나눠 워커에게 맡기는 구조가 맞습니다. 옳은 설명입니다.">오케스트레이터-워커는 중앙 LLM 이 하위 작업을 동적으로 나눠 위임한다</button>
+        <button class="opt" type="button" data-why="병렬화의 투표는 같은 작업을 여러 번 실행해 다양한 출력으로 신뢰를 높이는 방식이 맞습니다. 옳은 설명입니다.">병렬화에는 같은 작업을 여러 번 시키는 투표 방식이 있다</button>
+        <button class="opt" type="button" data-ok>에이전트는 항상 워크플로보다 빠르고 저렴하므로 먼저 선택한다</button>
+        <button class="opt" type="button" data-why="평가자-최적화는 한 LLM 이 만들고 다른 LLM 이 평가해 반복하는 구조가 맞습니다. 옳은 설명입니다.">평가자-최적화는 생성과 평가를 반복하는 구조다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>에이전트는 보통 호출이 늘어 더 느리고 비쌉니다. 단순한 구조부터 시작하는 것이 원칙입니다. 시험 팁: "항상, 무조건"이 들어간 보기는 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Google Gen AI Leader</span><span class="chip">AWS AI Practitioner</span><span class="chip">NVIDIA Gen AI</span><span class="chip">Azure AI Engineer</span></div>
+    <p>생성형 AI 활용 시험은 "이 요구사항에 에이전트가 필요한가, 단순 워크플로로 충분한가"를 시나리오로 묻습니다. 패턴 이름과 용도를 연결하는 문제가 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Building effective agents</b> Anthropic 의 원문입니다. 다섯 패턴과 에이전트 설계 원칙을 직접 읽어 보세요.</li>
+      <li><b>프롬프트 캐싱과 컨텍스트 공학</b> 체인이 길어질수록 같은 앞부분을 반복 전송하는 비용이 큽니다. 캐싱은 <a href="llmeng.html#l3">llmeng.html#l3</a>, 에이전트의 컨텍스트 관리는 <a href="#l3">레슨 3</a>에서 봅니다.</li>
+      <li><b>MCP(Model Context Protocol)</b> 도구를 에이전트마다 새로 붙이지 않고 표준 규약으로 연결하는 방법입니다. 요즘 에이전트의 도구는 대부분 이 규약으로 붙습니다. <a href="aitools.html#l4">aitools.html#l4</a> 에서 배웁니다.</li>
+      <li><b>구조화 출력</b> 갈래를 코드가 안전하게 고르려면 출력 형식을 강제해야 합니다.</li>
+      <li><b>서브에이전트 설정 파일</b> 활용 마스터 레슨 7에서 맛본 서브에이전트가 오케스트레이터-워커의 실제 형태입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>길을 고르는 법을 알았습니다. 이제 에이전트가 길을 스스로 짤 때 쓰는 계획과 추론 방식을 <a href="#l2">다음 레슨</a>에서 비교합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

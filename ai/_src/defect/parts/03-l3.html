@@ -1,0 +1,180 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 12</span></div>
+  <h2>첫 모델</h2>
+  <p class="hook">정확도 85%인 모델을 만들었는데, 알고 보니 "버그 없음"만 외치는 모델이었다면 믿으시겠어요? 이 레슨에서 그 함정을 직접 눈으로 봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>앞으로 12개 레슨 내내 쓸 뼈대를 먼저 만듭니다. 데이터를 불러 살펴보고(탐색), 학습용과 시험용으로 나누고, 가장 단순한 분류 모델인 로지스틱 회귀로 결함 확률을 구하고, 결과를 혼동 행렬로 읽는 순서입니다. 이 순서가 몸에 배면 알고리즘이 바뀌어도 같은 틀로 비교할 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>공부와 시험을 생각해 보세요. 문제집(학습 데이터)으로 공부하고, 처음 보는 시험지(시험 데이터)로 실력을 재야 합니다. 시험지를 미리 보고 공부하면 점수는 높아도 실력이 아닙니다. 또 학교 전체에 결함 학생이 15%뿐이라면 시험지도 학습지도 15% 비율로 맞춰 섞어 줘야 공평합니다. 이것이 <b>stratify</b>(층화)입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">학습/시험 분할(train_test_split)</span>: 데이터를 학습용 70%, 시험용 30%로 나눕니다. <code>stratify=y</code>를 쓰면 결함 비율(약 15%)이 양쪽에 똑같이 유지되고, <code>random_state</code>로 나뉘는 방식을 고정해 같은 결과를 재현합니다.</li>
+      <li><span class="term">로지스틱 회귀와 predict_proba</span>: 이름은 회귀지만 분류 모델입니다. 특성들의 가중합을 0~1 사이 확률로 바꿔 줍니다. <code>predict</code>는 확률이 0.5 이상이면 1(결함)이라고 답하고, <code>predict_proba</code>는 확률 자체를 줍니다. 확률이 있어야 나중에 기준선(임계값)을 조절할 수 있습니다.</li>
+      <li><span class="term">혼동 행렬(confusion matrix)</span>: 예측과 실제를 2x2로 센 표입니다. <b>TP</b>(결함을 결함이라 함), <b>TN</b>(정상을 정상이라 함), <b>FP</b>(정상을 결함이라 함, 헛수고), <b>FN</b>(결함을 놓침)입니다. 모든 평가 지표는 이 네 숫자에서 나옵니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 시험용 파일이 10개이고 그중 결함 파일이 2개라고 합시다. 모델이 "결함 있음"이라고 3개를 골랐는데 그중 1개만 진짜 결함이었습니다. 그러면 TP = 1, FP = 2, FN = 1(놓친 결함), TN = 6입니다.</p><p>맞힌 개수는 TP + TN = 7이니 정확도 70%이고, 결함 2개 중 1개를 찾았으니 재현율(recall)은 50%입니다. 이것이 곧 <b>혼동 행렬 읽기</b>입니다. 정확도 한 숫자로는 "결함을 몇 개 놓쳤나"가 가려집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>통계학의 로지스틱 회귀</b>결과가 0/1일 때 가중합을 확률로 바꿔 분류하는 방법이 오래전부터 통계학에서 쓰였습니다(통계학자 David Cox 가 1958년 논문 "The Regression Analysis of Binary Sequences"에서 체계화했습니다). <em>그런데</em> 결함 데이터처럼 1이 드문 경우 확률이 한쪽으로 쏠립니다.</li>
+      <li><b>2007 · Menzies 등</b>NASA 데이터의 정적 코드 지표로 학습한 예측기가 쓸 만한 탐지율을 낼 수 있음을 보였습니다(IEEE TSE, 평균 탐지율 71%, 오경보율 25% 보고). <em>그런데</em> "정확도"만 보면 결함이 드문 데이터에서 착시가 생깁니다.</li>
+      <li><b>이 레슨 · 가상 데이터 실험</b>기본 로지스틱은 정확도는 높아도 결함을 거의 놓치고, 기준선을 낮추거나 <code>class_weight</code>를 쓰면 달라집니다. 다음 레슨에서는 이를 제대로 재는 지표들을 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 기본값 0.5의 함정</div>
+    <div class="tbl"><table>
+      <tr><th>설정</th><th>ROC-AUC</th><th>recall</th></tr>
+      <tr><td class="id">기본 로지스틱</td><td>0.747</td><td>0.111</td></tr>
+      <tr><td class="id">class_weight=balanced</td><td>0.748</td><td>0.667</td></tr>
+    </table></div>
+    <div class="note"><b>가상 예시 데이터</b>로 이 레슨 실습에서 직접 실행해 얻은 값입니다. ROC-AUC(순위를 매기는 능력)는 거의 같은데 recall(결함을 찾는 비율)은 크게 다릅니다. 모델의 "순위 능력"과 "기준선 0.5에서의 행동"은 다른 문제라는 뜻입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>데이터 이해 먼저</b>Shepperd 등(2013)은 NASA 결함 데이터셋을 쓴 연구들을 살펴보고, 데이터 두 버전의 차이와 말이 안 되는 값을 보고하면서 "학습기를 적용하기 전에 데이터를 이해하는 데 노력을 들이라"고 권했습니다. 이 레슨에서 모델 전에 pandas로 데이터를 먼저 보는 이유입니다.<small class="src">출처: Shepperd, Song, Sun, Mair, Data Quality: Some Comments on the NASA Software Defect Data Sets, IEEE TSE 39(9), pp. 1208-1215, 2013.</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">탐색, 분할, 로지스틱 회귀, 혼동 행렬까지 한 번에</p>
+      <p class="pm">준비물: 브라우저의 Google Colab 또는 <code>pip install numpy pandas scikit-learn</code> · 약 15분 · 데이터는 <b>가상 예시 데이터</b>(난수로 만든 파일 2000개)</p>
+      <ol class="steps">
+        <li>아래 전체를 한 파일로 복사해 실행합니다. 앞의 <code>make_defect_data</code>는 이 책 전체가 공유하는 가상 데이터 생성 함수입니다.
+<pre class="code">import numpy as np
+import pandas as pd
+
+def make_defect_data(n=2000, seed=42):
+    """가상 예시: 파일 단위 코드 지표와 결함 여부(1=결함)."""
+    rng = np.random.default_rng(seed)
+    loc = np.round(rng.lognormal(5.0, 0.8, n)).astype(int) + 10      # 코드 줄 수
+    cc = np.round(loc / 25 + rng.poisson(2, n)).astype(int) + 1      # 순환 복잡도
+    churn = rng.poisson(loc * 0.08)                                  # 최근 3개월 바뀐 줄 수
+    devs = rng.integers(1, 9, n)                                     # 고친 개발자 수
+    age = rng.integers(1, 61, n)                                     # 파일 나이(개월)
+    past = rng.poisson(0.3 + churn / 150)                            # 과거 버그 수정 횟수
+    z = (-3.6 + 0.05 * cc + 0.006 * churn + 0.22 * devs + 0.7 * past
+         - 0.02 * age + 1.3 * ((churn &gt; 30) &amp; (devs &gt;= 6))      # 많이 바뀌고 여럿이 고친 파일
+         + rng.normal(0, 0.4, n))
+    defect = (rng.random(n) &lt; 1 / (1 + np.exp(-z))).astype(int)
+    return pd.DataFrame({"loc": loc, "cc": cc, "churn": churn, "devs": devs,
+                         "age": age, "past_bugs": past, "defect": defect})
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score, confusion_matrix, recall_score, precision_score
+
+df = make_defect_data()
+print(df.shape)
+print(df.head(3))
+print("결함 비율:", round(df["defect"].mean(), 3))
+print(df.groupby("defect")[["loc", "churn", "devs", "past_bugs"]].mean().round(1))
+
+X, y = df.drop(columns="defect"), df["defect"]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+print("학습 결함 비율:", round(ytr.mean(), 3), "시험 결함 비율:", round(yte.mean(), 3))
+
+model = LogisticRegression(max_iter=1000).fit(Xtr, ytr)
+proba = model.predict_proba(Xte)[:, 1]
+print("확률 앞 5개:", proba[:5].round(3))
+print("ROC-AUC:", round(roc_auc_score(yte, proba), 3))
+for th in (0.5, 0.2):
+    pred = (proba &gt;= th).astype(int)
+    tn, fp, fn, tp = confusion_matrix(yte, pred).ravel()
+    print("임계값", th, "TN FP FN TP =", tn, fp, fn, tp,
+          "recall", round(recall_score(yte, pred), 3),
+          "precision", round(precision_score(yte, pred, zero_division=0), 3))
+bal = LogisticRegression(max_iter=1000, class_weight="balanced").fit(Xtr, ytr)
+pb = bal.predict_proba(Xte)[:, 1]
+print("balanced ROC-AUC", round(roc_auc_score(yte, pb), 3),
+      "recall", round(recall_score(yte, (pb &gt;= 0.5).astype(int)), 3))
+print("항상 '결함 없음' 정확도:", round(1 - yte.mean(), 3))</pre>
+        <span class="out">예상 결과(앞부분): (2000, 7) / 결함 비율: 0.15 / 학습 결함 비율: 0.15 시험 결함 비율: 0.15 / 확률 앞 5개: [0.451 0.031 0.073 0.139 0.229] / ROC-AUC: 0.747 (sklearn 버전에 따라 끝자리가 조금 다를 수 있습니다)</span></li>
+        <li>탐색 표를 읽습니다. 결함 파일(1)은 평균 loc 313.4, churn 25.5, devs 5.6, past_bugs 0.7이고, 정상 파일(0)은 185.9, 14.8, 4.3, 0.4입니다.<span class="out">관찰할 점: 결함 파일이 더 길고, 더 많이 바뀌고, 더 많은 사람이 고쳤습니다</span></li>
+        <li>혼동 행렬을 읽습니다. 임계값 0.5에서 <span class="out">예상 결과: TN FP FN TP = 507 3 80 10, recall 0.111, precision 0.769</span> 임계값 0.2에서 <span class="out">예상 결과: TN FP FN TP = 421 89 38 52, recall 0.578, precision 0.369</span></li>
+        <li>마지막 두 줄을 봅니다.<span class="out">예상 결과: balanced ROC-AUC 0.748 recall 0.667 / 항상 '결함 없음' 정확도: 0.85</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 임계값 목록을 <code>(0.5, 0.3, 0.1)</code>로 바꿔 recall과 precision이 어떻게 움직이는지 보세요. <code>test_size=0.3</code>을 0.5로 바꾸면 결과가 얼마나 흔들리나요?</p>
+      <details><summary>결과 확인</summary><p>임계값을 낮추면 recall은 오르고 precision은 내려갑니다. 놓친 결함(FN)이 줄어드는 대신 헛수고(FP)가 늘기 때문입니다. 시험용 결함 파일이 90개뿐이라 test_size를 바꾸면 recall 숫자가 꽤 흔들립니다. 그래서 숫자 하나에 일희일비하지 않는 것이 중요합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>FP는 헛걸음, FN은 놓침</b> Positive(결함이라고 함)가 틀리면 헛걸음, Negative(정상이라고 함)가 틀리면 놓침입니다.</p><p><b>85%의 착시</b> 결함이 15%면 "전부 정상"만 외쳐도 정확도 85%입니다(이 데이터 시험 세트에서 0.85).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기 (게임)</p>
+      <p>실습 코드를 실행하기 전에 내기를 합시다. 기본 로지스틱의 정확도는 0.85보다 높을까요, 낮을까요? 예측을 적고 <code>accuracy_score(yte, model.predict(Xte))</code>를 추가해 확인하세요.</p>
+      <details><summary>힌트 1</summary><p>혼동 행렬 TN 507, FP 3, FN 80, TP 10을 이용하면 계산됩니다.</p></details>
+      <details><summary>힌트 2</summary><p>(TN + TP) / 전체. 시험 데이터는 600개입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(507 + 10) / 600 = 0.862입니다. "전부 정상"의 0.85보다 겨우 조금 높습니다. 결함은 90개 중 10개만 찾았으니, 정확도만 보면 좋아 보이지만 실용성은 낮습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">내 말로 설명하기</p>
+      <p>팀 리더가 "balanced로 바꾸니 ROC-AUC는 그대로인데 recall이 크게 올랐어요. 뭐가 달라진 거죠?"라고 묻습니다. 두 문장으로 답해 보세요.</p>
+      <details><summary>힌트 1</summary><p>ROC-AUC는 기준선 0.5를 쓰나요?</p></details>
+      <details><summary>힌트 2</summary><p>balanced는 드문 클래스(결함)의 오류에 더 큰 벌점을 줍니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>ROC-AUC는 점수의 순위 능력을 재서 기준선과 무관한데, class_weight=balanced는 결함 쪽 확률을 전반적으로 높여 기준선 0.5를 넘는 결함 파일이 많아지게 합니다. 순위는 비슷해도 같은 0.5에서의 행동이 달라진 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small><code>stratify=y</code>를 쓰는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>학습과 시험 양쪽에서 결함 비율을 같게 유지하려고</button>
+        <button class="opt" type="button" data-why="stratify는 속도와 무관합니다. 클래스 비율을 맞추는 옵션입니다.">학습 속도를 빠르게 하려고</button>
+        <button class="opt" type="button" data-why="결측치 채우기는 별도 전처리 도구가 하는 일이며 stratify와 관계없습니다.">결측치를 자동으로 채우려고</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 결함이 드물수록 우연히 한쪽에 몰리는 일을 막아 줍니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>혼동 행렬에서 FN(거짓 음성)의 뜻은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="정상 파일을 결함이라 한 것은 FP입니다. 헛걸음 쪽입니다.">정상을 결함이라고 예측</button>
+        <button class="opt" type="button" data-ok>결함을 정상이라고 예측(놓침)</button>
+        <button class="opt" type="button" data-why="결함을 결함이라고 맞힌 것은 TP(진짜 양성)입니다.">결함을 결함이라고 예측</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. FN은 사용자에게 버그가 가는 가장 아픈 오류입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>임계값을 0.5에서 0.2로 낮추면 일반적으로 어떻게 되나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="임계값을 낮추면 결함이라고 답하는 경우가 늘어 recall은 오르는 쪽입니다.">recall이 내려간다</button>
+        <button class="opt" type="button" data-ok>recall은 오르고 precision은 내려가기 쉽다</button>
+        <button class="opt" type="button" data-why="임계값은 예측 라벨만 바꾸며 학습된 모델과 ROC-AUC는 그대로입니다.">모델이 다시 학습되어 ROC-AUC가 바뀐다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 이 레슨 실습에서 recall 0.111이 0.578로 올랐고 precision은 0.769에서 0.369로 내려갔습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 함정</small>"정확도 86%니까 이 모델은 우수하다"는 말에 대한 올바른 반응은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="86%라는 숫자만으로 우수하다고 단정하면 결함이 15%인 데이터의 착시에 속은 것입니다.">맞다. 86%면 충분히 높다</button>
+        <button class="opt" type="button" data-ok>"전부 정상"도 85%이니, recall과 혼동 행렬을 함께 보자</button>
+        <button class="opt" type="button" data-why="정확도가 낮다고 말한 것이 아니라 불균형 데이터에서 의미가 약하다는 점이 문제입니다.">정확도는 항상 틀린 지표다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 불균형 데이터에서는 다수 클래스만 찍어도 정확도가 높게 나옵니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div><div class="chips"><span class="chip">빅데이터분석기사</span><span class="chip">ADsP</span><span class="chip">AWS ML Engineer</span></div><p>빅데이터분석기사 실기와 ADsP에서는 혼동 행렬로 정확도·재현율·정밀도를 계산하는 문제가 자주 나옵니다. 학습/시험 분할과 과적합 개념도 단골입니다.</p></div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div><ul class="more">
+    <li><b>로지스틱 회귀 수식</b> 시그모이드와 로그 오즈는 <a href="ml.html">ml.html</a> 에서 복습하세요.</li>
+    <li><b>교차 검증</b> 분할 한 번의 우연을 줄이는 방법은 레슨 6에서 다룹니다.</li>
+    <li><b>sklearn 문서</b> <code>train_test_split</code>, <code>confusion_matrix</code> 공식 문서의 인자를 읽어 보세요.</li>
+  </ul></div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>첫 모델이 결함을 거의 놓친다는 것을 봤습니다. 다음 레슨에서는 정확도 대신 precision, recall, F1, MCC, ROC-AUC, PR-AUC와 노력 고려 지표로 모델을 제대로 재는 법을 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

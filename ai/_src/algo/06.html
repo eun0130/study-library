@@ -1,0 +1,261 @@
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>그래프</h2>
+  <p class="hook">1736년 오일러는 쾨니히스베르크의 일곱 다리를 한 번씩만 건널 수 있느냐는 질문을 점과 선으로 바꿔 풀었다고 합니다. 이것이 그래프 이론의 출발로 알려져 있습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>지하철 노선도, 친구 관계, 웹 링크, 추천 시스템의 사용자-상품 관계, 신경망의 계산 그래프, 지식 그래프(개념 사이의 관계를 이은 그림)는 모두 "점과 선"으로 나타낼 수 있습니다. 이런 문제가 AI 곳곳에 있습니다. 그래프(graph)는 정점(vertex, 점)과 간선(edge, 선)으로 이루어진 구조입니다. 이 레슨의 탐색, 최단 경로, 신장 트리(뒤에서 설명)가 이후 AI 탐색(레슨 8)의 뼈대입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>BFS(너비 우선 탐색)는 호수에 돌을 던졌을 때 퍼지는 물결처럼 가까운 곳부터 한 겹씩 넓혀 갑니다. DFS(깊이 우선 탐색)는 미로에서 한 길로 끝까지 가 보고 막히면 돌아오는 탐험가입니다. 최단 경로는 내비게이션이고, 최소 신장 트리는 모든 마을을 가장 싼 도로 비용으로 잇는 공사 계획입니다. 다만 실제 그래프에는 방향과 가중치(선마다 붙은 값)가 있고, 지도처럼 평면이 아닐 수도 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">그래프 G = (V, E)</span>는 정점의 모임(V)과 간선의 모임(E)으로 이루어집니다. 간선에 방향이 있으면 <b>방향 그래프</b>, 값(비용)이 있으면 <b>가중치 그래프</b>입니다.</li>
+      <li><span class="term">표현 방법</span>은 <b>인접 행렬</b>(V×V 표)과 <b>인접 리스트</b>(정점마다 이웃 목록) 두 가지입니다. 간선이 적은 듬성한(희소한) 그래프에는 리스트가 유리합니다.</li>
+      <li><span class="term">BFS</span>(너비 우선, 큐)는 간선 수로 잰 최단 거리를 구할 때 씁니다. <span class="term">DFS</span>(깊이 우선, 스택·재귀)는 경로 찾기, 사이클(한 바퀴 도는 길) 찾기, 위상 정렬에 씁니다. 둘 다 O(V + E)입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 지하철 노선도에서 A역에서 B역으로 가려 합니다. 환승 횟수가 가장 적은 길을 찾는 것은 <b>BFS</b>(가까운 역부터 한 겹씩)입니다. 이번에는 걸리는 시간을 따져 봅시다. A에서 B로 바로 가면 4분이고, A에서 C를 거쳐 가면 2분 + 1분 = 3분입니다.</p><p>직접 가는 길이 항상 빠른 것은 아닙니다. 이렇게 구간마다 시간(가중치)이 다를 때 가장 빠른 길을 찾는 것이 <b>다익스트라</b>입니다. 역은 정점, 선로는 간선, 걸리는 시간은 가중치입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1736 · 오일러</b>다리 건너기 문제를 점(땅)과 선(다리)으로 단순화했습니다. <em>그런데</em> 점 사이의 가장 짧은 길은 어떻게 구할까요?</li>
+      <li><b>1956 · 다익스트라</b>다익스트라가 암스테르담의 카페에서 20분쯤 만에 떠올렸다고 회고한 최단 경로 알고리즘입니다(1959 발표). <em>그런데</em> 값이 음수인 간선이 있으면 틀립니다.</li>
+      <li><b>1950년대 · 벨먼과 포드</b>모든 간선을 반복해서 검사하며 거리를 줄여 가는(완화) 방법으로 음수 간선도 처리할 수 있게 되었습니다. <em>그런데</em> 최단 경로가 아니라 모든 점을 가장 싸게 잇는 문제도 있습니다.</li>
+      <li><b>1956 · 크루스칼, 1957 · 프림</b>최소 신장 트리를 그리디(그때그때 가장 좋아 보이는 것을 고르는 방법)로 만드는 두 방법입니다. <em>그런데</em> 크루스칼은 사이클 검사가 느립니다.</li>
+      <li><b>1975 · 타잔</b>유니온 파인드(같은 묶음인지 빠르게 알아내는 구조)의 시간을 분석해서 사실상 상수에 가깝다고 보였습니다. <em>그런데</em> 같은 하위 문제를 되풀이해 계산하는 문제는 그래프 탐색만으로 풀기 어렵습니다. 다음 레슨의 동적 계획법으로 이어집니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">인접 행렬 vs 인접 리스트</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>행렬</th><th>리스트</th></tr>
+      <tr><td>공간</td><td>O(V²)</td><td>O(V + E)</td></tr>
+      <tr><td>간선 (u,v) 있나?</td><td>O(1)</td><td>O(deg(u))</td></tr>
+      <tr><td>u 의 이웃 모두 나열</td><td>O(V)</td><td>O(deg(u))</td></tr>
+      <tr><td>알맞은 경우</td><td>촘촘한(dense) 그래프</td><td>듬성한(sparse) 그래프</td></tr>
+    </table></div>
+<pre class="code"><code>adj = {                # 인접 리스트 (dict)
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E'],
+}</code></pre>
+    <p>정점이 100만 개인 소셜 네트워크를 행렬로 나타내면 10¹² 칸이 필요합니다. 친구가 평균 수백 명인 듬성한 그래프이므로 리스트를 씁니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: BFS와 DFS</div>
+    <p>위 그래프(A에 B, C / B에 D, E / C에 F / E와 F 연결)에서 A 부터 출발하고 이웃은 알파벳 순서로 봅니다.</p>
+    <details class="proc"><summary><span class="pid">BFS</span><span class="pn">큐로 겹겹이 확장</span></summary><div class="pbody"><ol>
+      <li>큐 [A]. A 를 꺼내고 이웃 B, C 를 넣습니다. 큐 [B, C]</li>
+      <li>B 를 꺼내고 새 이웃 D, E 를 넣습니다(A는 이미 방문했습니다). 큐 [C, D, E]</li>
+      <li>C 를 꺼내고 F 를 넣습니다. 큐 [D, E, F]</li>
+      <li>D, E, F 를 차례로 꺼냅니다(새 이웃이 없습니다). 방문 순서는 <b>A B C D E F</b> 입니다.</li>
+      <li>거리는 A=0, B·C=1, D·E·F=2 입니다. 이것이 가중치 없는 그래프의 최단 거리입니다. A→F 의 최단 경로는 A-C-F 로 2칸입니다.</li>
+    </ol></div></details>
+    <details class="proc"><summary><span class="pid">DFS</span><span class="pn">한 길로 끝까지, 막히면 되돌아옴</span></summary><div class="pbody"><ol>
+      <li>A 를 방문하고 첫 이웃 B 로 갑니다. B 의 첫 이웃 A 는 이미 방문했으므로 다음 이웃 D 로 갑니다.</li>
+      <li>D 의 이웃은 B 뿐이고 이미 방문했으므로 막힙니다. B 로 <b>되돌아옵니다</b>.</li>
+      <li>B 의 다음 이웃 E 를 방문합니다. E 의 이웃 B 는 이미 방문했으므로 F 를 방문하고, F 의 이웃 C 를 방문합니다.</li>
+      <li>C 의 이웃 A, F 는 모두 방문했으므로 끝납니다. 방문 순서는 <b>A B D E F C</b> 입니다.</li>
+    </ol></div></details>
+<pre class="code"><code>from collections import deque
+
+def bfs(adj, s):
+    seen, q, order = {s}, deque([s]), []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in adj[u]:
+            if v not in seen:
+                seen.add(v)
+                q.append(v)
+    return order      # DFS: popleft 를 pop 으로 바꾸면 스택</code></pre>
+    <div class="trap"><b>자주 틀리는 함정: 최단 경로는 BFS인가 다익스트라인가</b>BFS가 최단 경로를 주는 것은 모든 간선 비용이 같을 때(간선 수 기준)뿐입니다. 비용이 제각각이면 다익스트라를 씁니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">위상 정렬(topological sort)</div>
+    <p>방향이 있고 사이클이 없는 그래프(DAG)에서 <b>모든 간선이 앞에서 뒤로 향하게</b> 줄 세우는 일입니다. 먼저 들어야 하는 과목의 순서, 프로그램을 만드는 순서, 신경망의 계산 순서가 예입니다. 진입 차수(들어오는 간선 수)가 0 인 것부터 꺼내는 Kahn 알고리즘을 따라가 봅니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">간선 A→C, B→C, C→D, B→E, D→F, E→F</span></summary><div class="pbody"><ol>
+      <li>진입 차수는 A0, B0, C2, D1, E1, F2 입니다. 큐 [A, B]</li>
+      <li>A 를 꺼내면 C 의 차수가 1 이 됩니다. B 를 꺼내면 C 의 차수가 0 이 되어 큐에 넣고, E 의 차수도 0 이 되어 넣습니다. 큐 [C, E]</li>
+      <li>C 를 꺼내면 D 의 차수가 0 이 되어 넣습니다. E 를 꺼내면 F 의 차수가 1 이 됩니다. D 를 꺼내면 F 의 차수가 0 이 되어 넣고, 마지막으로 F 를 꺼냅니다.</li>
+      <li>결과는 <b>A B C E D F</b> 입니다. 답은 여러 개일 수 있습니다. 꺼낸 정점 수가 V 보다 적으면 사이클이 있다는 뜻입니다.</li>
+    </ol></div></details>
+  </div>
+
+  <div class="blk"><div class="lab">최단 경로: 다익스트라 손계산</div>
+    <p>간선 A-B 4, A-C 2, B-C 1, B-D 5, C-D 8, C-E 10, D-E 2, D-F 6, E-F 3 (무방향). A 에서 각 정점까지 최단 거리를 구합니다. 규칙은 "아직 확정하지 않은 정점 중 거리가 가장 작은 것을 확정하고, 그 이웃의 거리를 새로 계산한다"입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>단계</th><th>확정</th><th>갱신</th></tr>
+      <tr><td>1</td><td>A(0)</td><td>B=4, C=2</td></tr>
+      <tr><td>2</td><td>C(2)</td><td>B=3(2+1), D=10, E=12</td></tr>
+      <tr><td>3</td><td>B(3)</td><td>D=8(3+5)</td></tr>
+      <tr><td>4</td><td>D(8)</td><td>E=10(8+2), F=14</td></tr>
+      <tr><td>5</td><td>E(10)</td><td>F=13(10+3)</td></tr>
+      <tr><td>6</td><td>F(13)</td><td>끝</td></tr>
+    </table></div>
+    <p>결과는 B=3, C=2, D=8, E=10, F=13 이고 F 로 가는 경로는 A-C-B-D-E-F 입니다. 직접 이어진 A-B(4)보다 C 를 거치는 3 이 더 짧습니다. 우선순위 큐(힙)를 쓰면 시간은 O((V + E) log V)입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>알고리즘</th><th>언제 쓰나</th><th>복잡도</th></tr>
+      <tr><td class="id">다익스트라</td><td>한 출발점, <b>음수 간선 없음</b></td><td>O((V+E) log V)</td></tr>
+      <tr><td class="id">벨만-포드</td><td>한 출발점, <b>음수 간선 허용</b>, 음수 사이클 탐지</td><td>O(V·E)</td></tr>
+      <tr><td class="id">플로이드-워셜</td><td><b>모든 쌍</b> 최단 거리, 정점 수가 작을 때</td><td>O(V³)</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정: 음수 간선과 다익스트라</b>다익스트라는 한 번 확정한 거리가 다시 줄지 않는다는 전제를 씁니다. 음수 간선이 있으면 이 전제가 깨져서 틀린 답이 나옵니다. 음수가 있으면 벨만-포드를 씁니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">최소 신장 트리와 유니온 파인드</div>
+    <p><b>신장 트리(spanning tree)</b>는 모든 정점을 사이클 없이 잇는 V−1 개의 간선으로 이루어진 그래프입니다. 가중치(비용)의 합이 가장 작은 것이 <b>MST</b>(최소 신장 트리)입니다. 같은 그래프로 두 알고리즘을 비교합니다.</p>
+    <ul class="plain">
+      <li><b>크루스칼(Kruskal)</b> 간선을 비용이 작은 순서로 정렬한 뒤, 사이클이 생기지 않으면 하나씩 추가합니다. 사이클 검사에는 유니온 파인드를 쓰고 시간은 O(E log E)입니다.</li>
+      <li><b>프림(Prim)</b> 한 정점에서 시작해, 지금의 트리에 이어진 간선 중 가장 싼 것을 하나씩 추가합니다. 힙을 쓰면 시간은 O(E log V)입니다.</li>
+    </ul>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">크루스칼 (위 다익스트라 그래프)</span></summary><div class="pbody"><ol>
+      <li>비용순: B-C 1, A-C 2, D-E 2, E-F 3, A-B 4, B-D 5, D-F 6, C-D 8, C-E 10</li>
+      <li>B-C 1, A-C 2, D-E 2, E-F 3 을 차례로 채택합니다.</li>
+      <li>A-B 4: A 와 B 는 이미 같은 묶음(A-C-B)이라 사이클이 생깁니다. 그래서 <b>건너뜁니다</b>.</li>
+      <li>B-D 5: {A,B,C} 와 {D,E,F} 를 처음 연결하므로 채택합니다. 간선이 5개로 V−1 과 같아서 끝납니다.</li>
+      <li>총합 1 + 2 + 2 + 3 + 5 = <b>13</b>. 프림으로 A 에서 시작해도 2, 1, 5, 2, 3 을 골라 같은 13 입니다.</li>
+    </ol></div></details>
+<pre class="code"><code>parent = list(range(6))        # 정점 0~5, 각자 자기 대표
+
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])   # 경로 압축
+    return parent[x]
+
+def union(a, b):
+    ra, rb = find(a), find(b)
+    if ra == rb: return False         # 이미 같은 묶음 = 사이클
+    parent[rb] = ra
+    return True</code></pre>
+    <p>union(0,1), union(2,3), union(1,2) 를 한 뒤 find(3)은 0 입니다. 경로 압축(대표를 찾으며 길을 짧게 만드는 일)과 랭크 합치기(작은 묶음을 큰 묶음에 붙이는 일)를 쓰면 연산 하나가 사실상 상수 시간입니다.</p>
+  </div>
+
+    <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>인터넷 라우터와 다익스트라</b>OSPF 는 한 조직의 네트워크 안에서 길 찾기를 하는 규칙(라우팅 프로토콜)입니다. 라우터(길을 안내하는 장비)들이 링크 상태 정보를 서로 주고받습니다. 각 라우터는 그 지도를 바탕으로 다익스트라 계열의 최단 경로 계산(SPF)을 해서 경로표를 만듭니다.<small class="src">출처: IETF, RFC 2328, OSPF Version 2, 1998</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">다익스트라와 크루스칼 직접 돌려 보기</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>레슨의 그래프를 만들고 C의 이웃을 확인합니다.<pre class="code"><code>import heapq
+
+edges = [(&quot;A&quot;, &quot;B&quot;, 4), (&quot;A&quot;, &quot;C&quot;, 2), (&quot;B&quot;, &quot;C&quot;, 1),
+         (&quot;B&quot;, &quot;D&quot;, 5), (&quot;C&quot;, &quot;D&quot;, 8), (&quot;C&quot;, &quot;E&quot;, 10),
+         (&quot;D&quot;, &quot;E&quot;, 2), (&quot;D&quot;, &quot;F&quot;, 6), (&quot;E&quot;, &quot;F&quot;, 3)]
+g = {}
+for u, v, w in edges:
+    g.setdefault(u, []).append((v, w))
+    g.setdefault(v, []).append((u, w))
+print(g[&quot;C&quot;])</code></pre><span class="out">예상 결과: [(&#x27;A&#x27;, 2), (&#x27;B&#x27;, 1), (&#x27;D&#x27;, 8), (&#x27;E&#x27;, 10)]</span></li>
+        <li>우선순위 큐로 A에서 모든 정점까지의 최단 거리를 구합니다.<pre class="code"><code>def dijkstra(s):
+    dist = {s: 0}
+    pq = [(0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist[u]:
+            continue
+        for v, w in g[u]:
+            if d + w &lt; dist.get(v, 1e9):
+                dist[v] = d + w
+                heapq.heappush(pq, (d + w, v))
+    return dist
+
+print(dijkstra(&quot;A&quot;))</code></pre><span class="out">예상 결과: {&#x27;A&#x27;: 0, &#x27;B&#x27;: 3, &#x27;C&#x27;: 2, &#x27;D&#x27;: 8, &#x27;E&#x27;: 10, &#x27;F&#x27;: 13}</span></li>
+        <li>간선을 비용순으로 보며 크루스칼로 최소 신장 트리를 만듭니다.<pre class="code"><code>parent = {x: x for x in g}
+
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])
+    return parent[x]
+
+total = 0
+for u, v, w in sorted(edges, key=lambda e: e[2]):
+    if find(u) != find(v):
+        parent[find(v)] = find(u)
+        total += w
+        print(u, v, w)
+print(&quot;합계&quot;, total)</code></pre><span class="out">예상 결과: B C 1 / A C 2 / D E 2 / E F 3 / B D 5 / 합계 13</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> edges 에서 ("C", "D", 8) 을 ("C", "D", 1) 로 바꾸고 1~3단계를 다시 실행해 보세요. 최단 거리와 MST 합계가 어떻게 달라질까요?</p>
+      <details><summary>결과 확인</summary><p>C-D 가 1이 되면 D 까지의 최단 거리가 8에서 3(A-C-D)으로, F 는 13에서 8로 줄어듭니다. MST 는 B-C, C-D, A-C, D-E, E-F 로 합계가 9가 됩니다. 간선 비용 하나만 바뀌어도 최단 경로와 MST 가 모두 바뀔 수 있습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>BFS 는 물결, DFS 는 미로</b> BFS 는 큐로 겹겹이 넓히고, DFS 는 스택으로 한 길 끝까지 갑니다.</p><p><b>음수면 벨만, 모든 쌍이면 플로이드</b> 다익스트라 = 음수 없음, 벨만-포드 = 음수 가능, 플로이드-워셜 = 모든 쌍 O(V³).</p><p><b>신장 트리 간선은 V−1</b> 정점마다 간선 하나씩으로 잇는데 첫 정점은 공짜라서 V−1 개입니다.</p></div>
+  </div>
+
+<div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 다익스트라를 이겨라</p>
+      <p>친구가 "다익스트라는 절대 안 틀린다"며 내기를 겁니다. 먼저 방향 없는 간선 S-A 7, S-B 2, B-A 3, A-T 1, B-T 8 에서 S 에서 T 까지 최단 거리와 경로를 구하세요. 그다음 친구를 이길 반례(틀리는 예)를 만드세요. 방향 간선 S→A 2, S→B 3, B→A −2 에서, 한 번 확정한 정점을 다시 고치지 않는 다익스트라가 내놓는 S→A 거리와 실제 최단 거리는 각각 얼마일까요?</p>
+      <details><summary>힌트 1</summary><p>S 에서 가장 가까운 정점은 B(2)입니다. B 를 확정하고 A, T 를 갱신해 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>B 확정 후 A = min(7, 2+3) = 5, T = 2+8 = 10 입니다. 다음은 A(5)를 확정합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>S(0) → B(2) 확정, A=5, T=10 → A(5) 확정, T = min(10, 5+1) = 6 → T(6). 최단 거리 <b>6</b>, 경로 <b>S-B-A-T</b> (2+3+1)입니다. 내기: A 가 2 로 먼저 확정되어서 다익스트라는 <b>2</b>를 답합니다. 하지만 S→B→A 는 3 + (−2) = <b>1</b>이라서 내기에서 이깁니다. 음수 간선이 있으면 벨만-포드를 쓰세요. 참고로 실습 2단계의 코드는 더 짧은 거리가 나오면 정점을 큐에 다시 넣는 방식이라 이 작은 예에서는 1 을 냅니다. 하지만 그것은 다익스트라의 보장이 아니며, 음수 사이클이 있으면 끝나지 않습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>BFS가 방문 순서를 관리하기 위해 쓰는 자료구조는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="스택은 DFS에서 쓰는 구조입니다. 후입선출이라 가장 최근 정점부터 깊이 들어가 BFS의 겹겹 확장과 반대입니다.">스택</button>
+        <button class="opt" type="button" data-ok>큐</button>
+        <button class="opt" type="button" data-why="힙(우선순위 큐)은 다익스트라처럼 가장 작은 거리를 먼저 꺼낼 때 씁니다. BFS는 단순 선입선출이면 충분합니다.">힙</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>먼저 발견한 정점을 먼저 처리하는 FIFO 큐라서 가까운 것부터 한 겹씩 넓혀 갑니다. BFS = 큐, DFS = 스택입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>음수 가중치 간선이 있는 그래프에서 한 점으로부터의 최단 경로를 구할 때 쓸 수 있는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>벨만-포드</button>
+        <button class="opt" type="button" data-why="다익스트라는 음수 간선이 없다는 전제에서만 맞습니다. 음수가 있으면 확정한 거리가 나중에 더 줄 수 있어 틀립니다.">다익스트라</button>
+        <button class="opt" type="button" data-why="크루스칼은 최소 신장 트리를 만드는 알고리즘이며 최단 경로 알고리즘이 아닙니다. 목적 자체가 다릅니다.">크루스칼</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>벨만-포드는 모든 간선을 V−1 번 완화(relax, 거리를 줄일 수 있으면 줄이기)해서 음수 간선을 처리하고 음수 사이클도 찾아냅니다. 음수가 있으면 벨만-포드를 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>정점이 V개인 연결 무방향 그래프의 신장 트리는 간선이 몇 개인가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="V개는 정점 수와 같아 사이클이 하나 생깁니다. 트리는 사이클이 없으므로 한 개 모자란 간선을 갖습니다.">V</button>
+        <button class="opt" type="button" data-why="V+1 개는 사이클이 여러 개 생기는 수입니다. 신장 트리는 최소한의 간선으로 모두 연결합니다.">V + 1</button>
+        <button class="opt" type="button" data-ok>V − 1</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정점을 하나씩 잇는 데 간선 하나씩 쓰고 첫 정점은 공짜이므로 V−1 개입니다. 크루스칼이 멈추는 시점도 V−1 개 채택입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>간선이 1-2, 1-3, 2-4, 3-4, 4-5 인 무방향 그래프를 정점 1에서 시작해 DFS할 때 방문 순서는? (번호가 작은 이웃부터 방문) (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1 2 3 4 5 는 BFS의 방문 순서입니다. DFS는 2 에서 멈추지 않고 이웃 4 로 깊이 들어가야 합니다.">1 2 3 4 5</button>
+        <button class="opt" type="button" data-why="1 3 4 2 5 는 처음에 큰 번호 이웃 3 부터 간 순서입니다. 문제 조건은 작은 번호 이웃(2)부터입니다.">1 3 4 2 5</button>
+        <button class="opt" type="button" data-why="1 2 4 5 3 은 4 에서 작은 이웃 3 을 건너뛰고 5 로 간 순서입니다. 4 의 이웃 중 3 이 5 보다 작으니 3 이 먼저입니다.">1 2 4 5 3</button>
+        <button class="opt" type="button" data-ok>1 2 4 3 5</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>1 → 2 → 4 로 내려가고 4 의 이웃은 2(방문함), 3, 5 순이므로 3 을 방문하고 막혀 4 로 되돌아와 5 를 방문합니다. 결과 1 2 4 3 5. 깊이 들어갔다가 되돌아오는 순서를 그려 보세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">AICE</span><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span></div>
+    <p>정보처리기사는 BFS·DFS 방문 순서, 최단 경로 알고리즘과 최소 신장 트리 알고리즘의 구분, 인접 행렬 표현을 묻습니다. ADsP·빅데이터분석기사에는 네트워크 분석(누가 관계의 중심인지 보는 일, 중심성) 개념으로 가볍게 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>강연결 요소(SCC)</b> 방향 그래프에서 서로 오갈 수 있는 정점 묶음을 찾는 방법입니다.</li>
+      <li><b>이분 그래프 판정</b> 이웃끼리 다른 색이 되도록 두 색으로 칠할 수 있는지 BFS로 확인하는 대표 응용입니다.</li>
+      <li><b>최대 유량</b> 네트워크에서 흘려보낼 수 있는 가장 큰 양을 구하는 포드-풀커슨 알고리즘입니다.</li>
+      <li><b>PageRank와 그래프 신경망(GNN)</b> AI가 그래프 구조를 활용하는 대표 방법입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>그래프 탐색은 "상태를 정점, 행동을 간선"으로 보면 AI 탐색 그 자체입니다. 다음 레슨 7에서는 겹치는 하위 문제를 저장해 두는 동적 계획법과 그리디를 배웁니다. 다익스트라와 MST 가 그리디라는 점도 확인합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

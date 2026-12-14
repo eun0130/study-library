@@ -1,0 +1,240 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>벡터 DB 고르기: Pinecone·Weaviate·Milvus·Qdrant·pgvector</h2>
+  <p class="hook">1천만 개의 1536차원 벡터는 숫자(float32)만 계산해도 약 61GB 입니다. 벡터 DB 를 고를 때 "빠른가"보다 먼저 "내 메모리에 올라가는가"를 계산해야 하는 이유입니다.</p>
+  <p class="note">먼저 읽기: <a href="#l7">레슨 7</a>에서 HNSW·IVF·거리 척도·메타데이터 필터의 원리를, <a href="rag.html#l9">rag.html#l9</a> 에서 권한과 최신성 운영을 배웠습니다. 여기서는 제품 이름이 아니라 "무엇을 기준으로 고르고 무엇을 운영해야 하는가"를 다룹니다. 제품 사실은 2026년 11월 공식 저장소·문서 기준이며 자주 바뀝니다. 가격은 다루지 않습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>벡터 DB 는 종류가 많고 소개 글은 서로 자기가 가장 빠르다고 말합니다. 하지만 실제 선택을 가르는 것은 속도 자랑이 아니라 내 상황입니다. 이미 쓰는 DB 가 있는지, 데이터가 몇 개인지, 필터가 얼마나 많이 붙는지, 운영 인력이 있는지에 따라 정답이 달라집니다. 잘못 고르면 나중에 임베딩을 모두 다시 만들고 옮기는 큰 비용이 듭니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>짐을 보관할 곳을 고르는 일과 같습니다. 집 안 수납장을 더 쓰는 것(기존 DB 에 확장), 짐 전용 창고를 직접 빌려 관리하는 것(전용 DB 자체 운영), 창고 회사에 맡기고 월 이용료를 내는 것(관리형 서비스)이 있습니다. 비유의 한계: 짐은 옮겨도 그대로이지만, 벡터는 DB 마다 인덱스와 기능이 달라 옮기면 검색 품질이 바뀔 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">선택 축</span>은 여섯 가지입니다. 규모(벡터 수·차원), 필터(조건이 얼마나 복잡한가), 하이브리드 검색(키워드+벡터), 운영 형태(관리형/자체/임베디드), 기존 스택과의 접점, 보안·멀티테넌시(사용자별 분리)입니다. 가격은 이 축들이 정해진 뒤 마지막에 비교합니다.</li>
+      <li><span class="term">제품 형태 세 갈래</span>: 기존 DB 의 확장(pgvector 는 PostgreSQL 확장), 전용 오픈소스 DB(Qdrant, Milvus, Weaviate, Chroma), 완전 관리형 서비스(Pinecone). 같은 제품도 자체 호스팅과 관리형 클라우드를 함께 내놓는 경우가 많아(Qdrant Cloud, Zilliz Cloud 등) 경계는 흐립니다.</li>
+      <li><span class="term">운영 과제</span>는 네 가지입니다. 메모리 계산, 필터 걸린 recall 점검, 임베딩 모델을 바꿀 때의 재색인(전체 다시 임베딩), 접근 통제와 백업입니다. 고른 뒤에도 정답 세트로 recall 을 주기적으로 재야 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 사내 규정 검색 서비스입니다. 문서 조각은 5만 개이고, 이미 회사에는 PostgreSQL 이 있고, 사용자의 부서별로 접근 가능한 문서가 다릅니다.</p><p>5만 × 768 × 4바이트 = 약 154MB 라서 메모리 걱정이 없고, 부서·권한 필터가 SQL 조건으로 자연스럽게 붙으며, 새 서버를 늘리지 않아도 됩니다. 그래서 PostgreSQL 확장(pgvector)이 첫 후보가 됩니다. 이것이 곧 <b>내 상황에서 축을 따져 고른다</b>는 뜻입니다. 데이터가 수십억 건으로 커지면 결론이 달라질 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2010년대 후반 · FAISS 같은 ANN 라이브러리</b>빠른 근사 검색 알고리즘을 라이브러리로 쓸 수 있게 되었습니다. <em>그런데</em> 저장, 필터, 복제, 접근 통제 같은 DB 기능은 직접 만들어야 했습니다.</li>
+      <li><b>2019~2021년 무렵 · 전용 벡터 DB 등장</b>Milvus, Weaviate, Qdrant, Pinecone 등이 저장·필터·확장을 갖춘 형태로 나왔습니다(예: Milvus 공개 저장소는 2019-09, Qdrant 는 2020-05 에 GitHub 에서 만들어졌습니다. 제품별 시점은 각 공식 저장소와 릴리스 노트에서 보세요). <em>그런데</em> 이미 쓰는 DB 와 따로 운영해야 하고 데이터가 이중으로 관리되었습니다.</li>
+      <li><b>기존 DB 의 벡터 기능 추가</b>PostgreSQL 의 pgvector 확장이 HNSW 와 IVFFlat 인덱스를 제공하는 등 기존 DB 에 벡터를 얹는 길이 열렸습니다. <em>그런데</em> 필터가 인덱스 스캔 뒤에 적용되어 recall 이 떨어질 수 있어, 반복 스캔 같은 보완 기능이 추가되었습니다(0.8.0, 2024-10 공개, 공식 README).</li>
+      <li><b>다음 레슨</b>저장소를 정했다면 이 위에서 여러 에이전트가 협업하는 오케스트레이션을 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">제품 한 줄 지도 (2026-11 기준, 버전 확인)</div>
+    <div class="tbl"><table>
+      <tr><th>제품</th><th>공식 문서에서 확인한 특징</th></tr>
+      <tr><td class="id">pgvector</td><td>PostgreSQL 확장. HNSW·IVFFlat 인덱스, vector·halfvec·bit·sparsevec 타입, SQL 로 필터</td></tr>
+      <tr><td class="id">Qdrant</td><td>Rust, Apache 2.0. JSON 페이로드 필터(must/should/must_not), 양자화, RRF 등 융합 하이브리드, 샤딩·복제</td></tr>
+      <tr><td class="id">Milvus</td><td>Go·C++, Apache 2.0. 쿠버네티스 친화, 계산과 저장 분리, HNSW·IVF·DiskANN 등, Lite/Standalone/Distributed</td></tr>
+      <tr><td class="id">Weaviate</td><td>Go. 저장소 대부분 BSD-3, 일부 폴더·기업 기능은 별도 라이선스. 벡터+BM25 하이브리드, 멀티테넌시, 압축</td></tr>
+      <tr><td class="id">Pinecone</td><td>관리형 서비스(AWS·GCP·Azure). 서버리스, 네임스페이스 분리, 메타데이터 필터</td></tr>
+      <tr><td class="id">Chroma</td><td>Apache 2.0. 메모리·영구 저장·클라이언트-서버·클라우드. 프로토타입 시작이 쉬움</td></tr>
+    </table></div>
+    <div class="note"><b>라이선스</b> pgvector 의 라이선스는 공식 저장소 LICENSE 파일 기준 PostgreSQL License 입니다(2026-11 기준). Pinecone 의 라이선스와 자체 호스팅 여부는 공식 문서에서 직접 보세요. 가격은 의도적으로 다루지 않습니다.</div>
+    <div class="note"><b>표 밖의 후보</b> 이미 Elasticsearch 나 OpenSearch 같은 검색 엔진을 쓰고 있다면 그 안의 벡터 검색이, 클라우드를 쓰고 있다면 그 회사의 관리형 벡터 검색이 pgvector 와 같은 "기존 스택 확장" 후보입니다. 고르는 축은 같습니다. 제품별 기능은 각 공식 문서로 확인하세요(이 책에서는 확인하지 않았습니다).</div>
+    <div class="trap"><b>자주 틀리는 함정</b>(1) "오픈소스 = 무료 운영"이 아닙니다. 서버, 백업, 업그레이드, 모니터링 인건비가 듭니다. (2) 벤치마크 순위는 데이터·차원·필터 조건에 따라 뒤집힙니다. 내 데이터로 recall 과 지연을 재세요. (3) "하이브리드 검색 지원"이라고 같지 않습니다. 융합 방식(RRF 등)과 가중 조절 가능 여부를 확인하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">메모리와 필터를 손으로 계산하기</div>
+    <div class="formula">원본 크기 = 벡터 수 × 차원 × 4바이트(float32)<small>int8 로 줄이면 약 1/4. 그래프 연결 정보는 별도(HNSW 는 아래층 이웃 번호 약 2×M×4바이트씩)</small></div>
+    <ul class="plain">
+      <li><b>100만 × 1536</b> 6.1GB. int8 이면 약 1.5GB, 그래프 연결 약 0.1GB(M=16 가정).</li>
+      <li><b>1천만 × 768</b> 30.7GB. 차원이 절반이면 크기도 절반입니다.</li>
+      <li><b>사후 필터 기대 개수</b> 선택도 10% 에 100개를 가져오면 평균 10개, 1% 에 100개를 가져오면 1개가 남습니다.</li>
+    </ul>
+    <p>pgvector 의 공식 README 는 필터가 근사 인덱스 스캔 뒤에 적용되므로, 기본 hnsw.ef_search 40 에서 조건 일치율이 10% 이면 평균 약 4개가 남는다고 설명합니다. 일치율이 낮으면 부분 인덱스(partial index)나 파티셔닝을 권합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>기본 설치에 인증이 없다는 경고</b>Qdrant 공식 저장소 README 는 도커로 띄우는 기본 설정에 인증이 없고 모든 네트워크 인터페이스에 열려 있다고 경고하며, 운영 전에 보안 가이드를 보라고 안내합니다. 개발 편의로 띄운 서버가 그대로 외부에 노출되면 벡터와 원문 조각이 새어 나갈 수 있습니다. 교훈은 "고른 DB 의 기본값이 안전하다고 믿지 말고 인증·네트워크 범위를 직접 설정한다"입니다.<small class="src">출처: Qdrant 공식 GitHub README, 2026-11 확인</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">메모리·필터·선택 기준을 계산으로 따져 보기</p>
+      <p class="pm">준비물: 파이썬 3 + numpy · 약 15분. 단계 1~3 을 이어 붙입니다. 3단계의 점수표는 이해를 위한 가상 값이며 실제 제품 평가가 아닙니다.</p>
+      <ol class="steps">
+        <li>벡터 수와 차원으로 메모리를 계산합니다.<pre class="code"><code>def gb(n_bytes):
+    return round(n_bytes / 1e9, 1)
+def memory(n, dim, m=16):
+    raw = n * dim * 4              # float32
+    links = n * 2 * m * 4          # 아래층 이웃 번호(근사)
+    int8 = n * dim                 # 스칼라 양자화 int8
+    return gb(raw), gb(links), gb(int8)
+for n in (1_000_000, 10_000_000):
+    print(n, "원본, 그래프, int8:", memory(n, 1536))
+print("차원 768, 1천만:", memory(10_000_000, 768))</code></pre><span class="out">예상 결과:<pre class="code">1000000 원본, 그래프, int8: (6.1, 0.1, 1.5)
+10000000 원본, 그래프, int8: (61.4, 1.3, 15.4)
+차원 768, 1천만: (30.7, 1.3, 7.7)</pre></span></li>
+        <li>사후 필터가 남기는 결과 수를 선택도와 가져온 개수별로 시뮬레이션합니다.<pre class="code"><code>import numpy as np
+rng = np.random.default_rng(1)
+def survivors(sel, fetch, trials=2000):
+    hits = rng.random((trials, fetch)) &lt; sel
+    return round(float(hits.sum(1).mean()), 1)
+print("선택도  top10  top100  top1000 (필터 통과 평균 개수)")
+for sel in (0.5, 0.1, 0.01):
+    print(sel, [survivors(sel, f) for f in (10, 100, 1000)])</code></pre><span class="out">예상 결과:<pre class="code">선택도  top10  top100  top1000 (필터 통과 평균 개수)
+0.5 [5.0, 50.1, 500.2]
+0.1 [1.0, 10.0, 99.8]
+0.01 [0.1, 1.0, 10.1]</pre></span></li>
+        <li>가중치로 후보를 점수 매겨 요구가 달라지면 순위가 바뀌는 것을 봅니다(가상 점수).<pre class="code"><code>cands = {
+    "pgvector": {"운영": 5, "규모": 2, "필터": 4, "비용": 5},
+    "Qdrant":   {"운영": 4, "규모": 4, "필터": 5, "비용": 4},
+    "Pinecone": {"운영": 5, "규모": 5, "필터": 4, "비용": 2},
+}
+def rank(w):
+    sc = {n: sum(w[k] * v for k, v in s.items())
+          for n, s in cands.items()}
+    return sorted(sc.items(), key=lambda x: -x[1])
+print(rank({"운영": 1, "규모": 1, "필터": 1, "비용": 1}))
+print(rank({"운영": 1, "규모": 3, "필터": 1, "비용": 0}))
+print(rank({"운영": 3, "규모": 0, "필터": 1, "비용": 3}))</code></pre><span class="out">예상 결과:<pre class="code">[('Qdrant', 17), ('pgvector', 16), ('Pinecone', 16)]
+[('Pinecone', 24), ('Qdrant', 21), ('pgvector', 15)]
+[('pgvector', 34), ('Qdrant', 29), ('Pinecone', 25)]</pre></span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계에서 memory(10_000_000, 1536) 를 int8 로 줄이는 계산(세 번째 값)을 보고, 메모리가 16GB 인 서버에 올라가는지 판단해 보세요. 3단계의 가중치 {"운영": 3, "규모": 0, "필터": 1, "비용": 3} 을 바꿔 1위가 바뀌는 조합을 찾아보세요.</p>
+      <details><summary>결과 확인</summary><p>1천만 × 1536 은 원본 61.4GB, int8 은 15.4GB 라서 16GB 서버에는 간신히 올라가지만 그래프와 운영 여유를 생각하면 부족합니다. 2단계는 선택도 0.1 에 100개를 가져오면 평균 10.0개, 0.01 에 100개면 1.0개가 남는 것을 보여 줍니다. 3단계는 가중치만 바꿔도 1위가 Qdrant, Pinecone, pgvector 로 바뀝니다. 점수 자체가 가상이므로 "방법"만 가져가고, 실제로는 내 데이터로 측정한 값을 넣으세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">pgvector SQL 로 인덱스·검색·필터 읽기 (시뮬레이션)</p>
+      <p class="pm">PostgreSQL 서버와 확장 설치가 필요해 휴대폰에서는 읽고 예측합니다 · 연산자와 설정 이름은 pgvector 공식 README 를 따랐습니다. 버전 확인.</p>
+      <p><b>예시 1</b> 테이블, HNSW 인덱스, 코사인 거리 검색입니다.</p>
+      <pre class="code">CREATE EXTENSION vector;
+CREATE TABLE items (
+  id bigserial PRIMARY KEY,
+  team text,
+  embedding vector(3));
+INSERT INTO items (team, embedding) VALUES
+  ('ops', '[1,0,0]'), ('cs', '[0.6,0.8,0]');
+CREATE INDEX ON items
+  USING hnsw (embedding vector_cosine_ops);
+SELECT id, embedding &lt;=&gt; '[1,0,0]' AS dist
+FROM items ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 2;</pre>
+      <ol class="walk">
+        <li><code>vector(3)</code> 차원 수를 정한 벡터 열입니다. 인덱스가 되는 vector 타입은 최대 2000차원입니다(README).</li>
+        <li><code>&lt;=&gt;</code> 코사인 거리 연산자입니다. L2 는 &lt;-&gt;, 음의 내적은 &lt;#&gt; 입니다.</li>
+        <li><code>vector_cosine_ops</code> 인덱스가 쓸 척도를 쿼리의 연산자와 맞춥니다. 다르면 인덱스를 쓰지 못합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 두 행의 코사인 거리는 각각 얼마일까요? (코사인 거리 = 1 − 코사인 유사도)</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code"> id | dist
+----+------
+  1 | 0
+  2 | 0.4</pre></div><p>해설: 행 1 은 질의 [1,0,0] 과 같아 유사도 1, 거리 0 입니다. 행 2 [0.6, 0.8, 0] 은 길이가 1이고 내적이 0.6 이라 유사도 0.6, 거리 1 − 0.6 = 0.4 입니다. 표시 형식은 서버에 따라 다를 수 있습니다.</p></details>
+      <p><b>예시 2</b> 필터가 붙은 검색에서 결과가 모자랄 때의 대책입니다.</p>
+      <pre class="code">SET hnsw.ef_search = 100;
+SET hnsw.iterative_scan = relaxed_order;
+
+SELECT id FROM items
+WHERE team = 'ops'
+ORDER BY embedding &lt;=&gt; '[1,0,0]'
+LIMIT 10;
+
+-- 값이 적은 조건이면 부분 인덱스
+CREATE INDEX ON items
+  USING hnsw (embedding vector_cosine_ops)
+  WHERE (team = 'ops');</pre>
+      <ol class="walk">
+        <li><code>hnsw.ef_search = 100</code> 기본 40 보다 후보 폭을 넓혀 recall 을 올립니다.</li>
+        <li><code>hnsw.iterative_scan = relaxed_order</code> 필터로 결과가 모자라면 인덱스를 더 스캔합니다. 0.8.0 에서 추가되었고 순서가 약간 어긋날 수 있습니다(strict_order 는 정확한 순서).</li>
+        <li><code>WHERE (team = 'ops')</code> 부분 인덱스는 조건에 맞는 행만 인덱싱해, 값이 몇 종류뿐인 필터에 어울립니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> team='ops' 가 전체의 1% 인 큰 테이블에서 반복 스캔 없이 LIMIT 10 을 하면 어떻게 될까요? 반복 스캔을 켜면?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">반복 스캔 끔 : 10개를 못 채우고 0~수 개 반환 가능
+반복 스캔 켬 : 상한(hnsw.max_scan_tuples 기본 20000)까지
+               더 스캔해 10개를 채울 가능성 증가</pre></div><p>해설: 필터는 인덱스 스캔 뒤에 적용되기 때문에 일치율이 낮으면 모자랍니다. 반복 스캔은 상한까지 더 훑어 줍니다. 그래도 일치율이 극단적으로 낮으면 부분 인덱스나 파티셔닝이 낫습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>규·필·하·운·접·보</b> 규모, 필터, 하이브리드, 운영 형태, 접점(기존 스택), 보안 여섯 축입니다. 가격은 마지막입니다.</p><p><b>수납장, 창고, 창고 회사</b> 기존 DB 확장, 전용 DB 자체 운영, 관리형 서비스.</p><p><b>숫자부터 곱한다</b> 벡터 수 × 차원 × 4바이트로 메모리부터 확인합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">역할극: 후보 추천하기</p>
+      <p>세 팀이 각각 묻습니다. (가) 이미 PostgreSQL 을 쓰고 문서가 10만 개, 부서 권한 필터가 핵심. (나) 운영 인력이 없고 빨리 출시하고 싶음. (다) 수억 개 규모에 직접 클러스터를 운영할 수 있는 플랫폼 팀이 있음. 각각 어떤 형태를 첫 후보로 추천하고 어떤 점을 확인하라고 하겠습니까?</p>
+      <details><summary>힌트 1</summary><p>기존 스택과의 접점, 운영 인력, 규모를 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>정답은 하나가 아니라 "첫 후보와 확인할 것"입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) pgvector 같은 기존 DB 확장. 확인: 필터 걸린 recall, 인덱스 크기. (나) 관리형 서비스(예: Pinecone, 각 사의 클라우드 제품). 확인: 데이터 위치·보안, 비용, 이전 가능성. (다) Milvus 나 Qdrant 같은 분산 구성이 가능한 전용 오픈소스. 확인: 운영 복잡도, 필터 recall, 백업과 재색인 절차. 어느 경우든 내 데이터로 recall 과 지연을 재어 최종 결정합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">메모리 계산</p>
+      <p>500만 개, 768차원 float32 벡터의 원본 크기와 int8 로 줄였을 때 크기는?</p>
+      <details><summary>힌트 1</summary><p>5,000,000 × 768 × 4 바이트.</p></details>
+      <details><summary>힌트 2</summary><p>int8 은 값 하나가 1바이트입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>원본 5,000,000 × 768 × 4 = 15,360,000,000 바이트, 약 15.4GB. int8 은 5,000,000 × 768 × 1 = 3,840,000,000 바이트, 약 3.8GB 입니다. 그래프 연결 정보와 운영 여유는 따로 더해야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>pgvector 는 무엇인가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="완전 관리형 서비스는 Pinecone 같은 제품입니다. pgvector 는 직접 설치하는 확장 모듈입니다.">완전 관리형 벡터 클라우드 서비스</button>
+        <button class="opt" type="button" data-why="Rust 로 쓴 전용 벡터 DB 는 Qdrant 입니다. pgvector 는 별도 서버가 아니라 PostgreSQL 에 붙이는 확장입니다.">Rust 로 만든 전용 벡터 DB</button>
+        <button class="opt" type="button" data-ok>PostgreSQL 에 벡터 타입과 인덱스를 추가하는 확장</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>pgvector 는 PostgreSQL 안에서 벡터를 다루게 해 주는 확장입니다. 기존 DB 수납장에 선반을 단 셈입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>선택도가 낮은 필터를 근사 인덱스 스캔 뒤에 적용해 결과가 모자랄 때 쓸 수 있는 대책으로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>반복 스캔을 켜거나, 부분 인덱스·파티셔닝·사전 필터를 쓴다</button>
+        <button class="opt" type="button" data-why="인덱스를 지우면 매번 전체를 비교하는 정확 검색이 되어 느려집니다. 결과 수 문제의 일반적 대책이 아닙니다.">인덱스를 지우고 항상 전체를 비교한다</button>
+        <button class="opt" type="button" data-why="벡터 차원을 줄이는 것은 필터로 결과가 모자란 문제와 직접 관련이 없습니다. 원인은 선택도와 스캔 범위입니다.">벡터 차원을 반으로 줄인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>필터가 스캔 뒤에 적용되는 것이 원인이므로 스캔을 늘리거나 필터를 먼저 쓰는 쪽으로 바꿉니다. 원인(선택도)에 대책을 맞추세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>100만 개의 1536차원 float32 벡터 원본 크기는 약 얼마인가? (1GB = 10억 바이트)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1.5GB 는 int8 로 줄인 크기에 가깝습니다. float32 는 값당 4바이트라 4배인 6.1GB 입니다.">약 1.5GB</button>
+        <button class="opt" type="button" data-ok>약 6.1GB</button>
+        <button class="opt" type="button" data-why="61.4GB 는 1천만 개일 때의 값입니다. 100만 개이면 10분의 1인 6.1GB 입니다.">약 61.4GB</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>1,000,000 × 1536 × 4 = 6,144,000,000 바이트, 약 6.1GB 입니다. 개수 × 차원 × 4바이트를 습관으로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>벡터 DB 선택·운영에 관한 설명으로 옳지 않은 것은? (생성형 AI 시험 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="벤치마크 순위가 데이터와 필터 조건에 따라 달라지므로 자기 데이터로 측정해야 한다는 설명은 맞습니다. 옳은 설명입니다.">벤치마크 순위는 데이터와 조건에 따라 달라지므로 내 데이터로 재야 한다</button>
+        <button class="opt" type="button" data-why="임베딩 모델을 바꾸면 전체를 다시 임베딩해 재색인해야 한다는 설명은 맞습니다. 옳은 설명입니다.">임베딩 모델을 바꾸면 전체 재색인이 필요하다</button>
+        <button class="opt" type="button" data-why="멀티테넌시와 접근 통제가 중요한 선택 축이라는 설명은 맞습니다. 옳은 설명입니다.">사용자별 분리(멀티테넌시)와 접근 통제도 선택 기준이다</button>
+        <button class="opt" type="button" data-ok>오픈소스 벡터 DB 는 운영 비용이 들지 않으므로 항상 관리형보다 저렴하다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>오픈소스는 라이선스 비용이 없어도 서버·백업·모니터링·인건비가 듭니다. 규모와 인력에 따라 관리형이 더 쌀 수도 있습니다. 시험 팁: "항상 저렴/항상 빠름" 보기는 오답 신호입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Google Gen AI Leader</span><span class="chip">AWS AI Practitioner</span><span class="chip">AWS ML Engineer</span><span class="chip">Azure AI Engineer</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>클라우드 시험은 "관리형 벡터 검색을 쓸지, 기존 DB 확장을 쓸지"를 요구사항(규모, 운영 인력, 보안)으로 고르는 시나리오가 나옵니다. 제품 이름보다 선택 축과 트레이드오프를 외우세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>필터 걸린 recall 측정</b> 내 데이터와 실제 필터 조건으로 정확 검색 대비 recall 을 재는 스크립트를 만들어 보세요.</li>
+      <li><b>양자화와 DiskANN</b> 메모리를 줄이는 방법과 recall 손실을 각 DB 문서에서 비교하세요.</li>
+      <li><b>임베딩 버전 관리</b> 모델을 바꿀 때 새 컬렉션을 만들고 점진 전환하는 운영 절차를 설계해 보세요.</li>
+      <li><b>보안 설정</b> 인증, 네트워크 범위, 암호화, 사용자별 분리를 선택한 DB 의 보안 문서로 점검하세요(<a href="aisec.html#l1">aisec.html#l1</a>).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>저장소까지 갖췄으니 에이전트를 여럿 묶는 단계입니다. <a href="#l9">다음 레슨</a>에서 상태·재시도·타임아웃·병렬·감독자를 다룹니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

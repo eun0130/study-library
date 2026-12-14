@@ -1,0 +1,202 @@
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>결정 트리와 앙상블</h2>
+  <p class="hook">1907년 프랜시스 골턴은 장터에서 소 무게를 어림한 사람들의 값을 모았더니 군중의 중앙값이 전문가 못지않게 정확했다고 보고했습니다. 모델도 모으면 강해질까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>표 형태(정형) 데이터 대회와 실무에서 오랫동안 가장 강한 기본 선택은 트리 기반 앙상블(여러 모델을 합친 모델)이었고, 지금도 운영에서 가장 널리 씁니다. 랜덤 포레스트, XGBoost, LightGBM이 여기에 들어갑니다. (2025년부터 등장한 경쟁자는 아래 "표 데이터 모델의 현재 위치"에서 봅니다.) 값의 크기를 맞추는 스케일링이 필요 없고, 곧은 직선이 아닌 관계도 알아서 잡습니다. 한 그루의 트리는 약하지만 여러 그루를 모으면 강해집니다. 이 원리를 이해하면 자격증 문제 대부분이 풀립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>스무고개입니다. "크기가 1m보다 큰가요?" 같은 질문으로 정답 후보를 계속 쪼갭니다. 한 사람보다 여러 사람이 각자 다른 경험으로 푼 뒤 다수결을 하면(배깅) 더 정확합니다. 앞사람이 틀린 문제를 뒷사람이 집중해서 고쳐 나가도(부스팅) 더 정확해집니다. 단, 모두가 같은 편견을 가지면 모아 봐야 소용이 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">결정 트리(decision tree)</span>는 특성에 대한 질문으로 데이터를 계속 나눕니다. 나눌 때마다 <b>불순도(impurity, 클래스가 섞여 있는 정도)가 가장 많이 줄어드는</b> 질문을 고릅니다.</li>
+      <li><span class="term">배깅(bagging)</span>은 부트스트랩 표본(복원추출로 만든 표본)으로 모델을 서로 따로 여러 개 학습합니다. 그 결과를 평균 내거나 다수결로 정해서 <b>분산</b>(데이터가 바뀔 때 예측이 흔들리는 정도)을 줄입니다. 랜덤 포레스트가 대표입니다.</li>
+      <li><span class="term">부스팅(boosting)</span>은 모델을 <b>차례차례</b> 학습하며 앞 모델의 실수를 고쳐 <b>편향</b>(예측이 한쪽으로 치우친 정도)을 줄입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 영화를 볼지 고민할 때 친구 한 명에게 물으면 그 친구 취향에 치우칩니다. 친구 100명에게 각자 다른 일부 정보를 주고 물어 다수결을 내면 훨씬 믿을 만합니다.</p><p>트리 한 그루가 한 친구이고 여러 그루의 다수결이 <b>랜덤 포레스트</b>입니다. 각자 다른 표본과 특성으로 보기 때문에 서로의 실수가 지워집니다. 이것이 곧 <b>배깅</b>의 효과인 분산 감소입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1984 · 브레이먼 등의 CART</b>분류 트리와 회귀 트리를 체계적으로 정리했습니다. <em>그런데</em> 한 그루의 트리는 데이터가 조금만 바뀌어도 모양이 크게 달라집니다.</li>
+      <li><b>1996 · 브레이먼의 배깅</b>부트스트랩 표본마다 트리를 만들어 평균을 내서 분산을 줄였습니다. <em>그런데</em> 트리들이 서로 비슷해서 효과가 크지 않았습니다.</li>
+      <li><b>2001 · 브레이먼의 랜덤 포레스트</b>노드(트리에서 질문이 놓인 자리)마다 특성 일부만 후보로 써서 트리들이 서로 닮은 정도를 낮췄습니다. <em>그런데</em> 편향이 큰 약한 모델은 어떻게 강하게 만들까요?</li>
+      <li><b>1997~2001 · 프로인트·샤피레의 AdaBoost, 프리드먼의 GBM</b>틀린 것에 집중하며 차례로 학습하는 AdaBoost(1997)와, 오차가 줄어드는 방향(기울기)으로 모델을 더해 가는 기울기 부스팅(GBM, 2001)이 나왔습니다. <em>그런데</em> 느리고 과적합하기 쉬웠습니다.</li>
+      <li><b>2016~2017 · XGBoost, LightGBM</b>정규화, 병렬 계산, 히스토그램(값을 구간으로 묶는 방법) 기법으로 빠르고 강하게 만들었습니다(CatBoost도 같은 시기). 이제 정답 없는 데이터를 다루는 다음 레슨으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">불순도와 정보 이득 손계산</div>
+    <div class="formula">지니 = 1 − Σpᵢ²     엔트로피 = −Σpᵢ log₂pᵢ     정보 이득 = 부모 불순도 − Σ(nₖ/n)·자식 불순도<small>불순도는 클래스가 섞인 정도. 한 클래스뿐이면 0이고, 이진에서 5:5일 때 최대(지니 0.5, 엔트로피 1). 정보 이득은 나눈 뒤 불순도가 줄어든 양</small></div>
+    <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">부모 노드: 예 6, 아니오 4</span></summary>
+      <div class="pbody"><p>부모 지니 = 1 − (0.6² + 0.4²) = 1 − 0.52 = <b>0.48</b>. 엔트로피 = −0.6 log₂0.6 − 0.4 log₂0.4 = 0.442 + 0.529 ≈ <b>0.971</b>.</p>
+      <p>어떤 질문으로 왼쪽 4개(예 4, 아니오 0)와 오른쪽 6개(예 2, 아니오 4)로 나눴습니다. 왼쪽 지니 = 0. 오른쪽 지니 = 1 − (1/9 + 4/9) = <b>0.444</b>. 가중 평균 = 0.4 × 0 + 0.6 × 0.444 = <b>0.267</b>. 지니 감소 = 0.48 − 0.267 = <b>0.213</b>.</p>
+      <p>엔트로피로는 오른쪽 = 0.918, 가중 = 0.6 × 0.918 = 0.551, <b>정보 이득</b> = 0.971 − 0.551 = <b>0.420</b>.</p></div>
+    </details>
+    <div class="tbl"><table>
+      <tr><th>알고리즘</th><th>분리 기준 · 특징</th></tr>
+      <tr><td class="id">CART</td><td>지니(분류), 분산 감소(회귀). <b>항상 둘로 나눔(이진 분할)</b>. 가지치기에 비용복잡도 사용</td></tr>
+      <tr><td class="id">C4.5</td><td>정보 이득비(gain ratio). 여러 갈래로 나눌 수 있고, 연속형·결측(빠진 값)도 다룸</td></tr>
+      <tr><td class="id">CHAID</td><td>카이제곱 검정(범주형 타깃) 또는 F 검정. 여러 갈래 분할, 통계 검정으로 나눔</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>가지치기(pruning)</b>는 너무 깊어진 트리를 줄여 과적합을 막는 일입니다. 사전 가지치기(max_depth, min_samples_leaf로 미리 제한)와 사후 가지치기(다 키운 뒤 잘라 냄)가 있습니다.</li>
+      <li>장점은 결과를 설명하기 쉽고, 스케일링이 필요 없고, 범주와 수치를 섞어 다룰 수 있다는 점입니다. 단점은 데이터가 조금만 바뀌어도 모양이 크게 변하고(불안정) 깊으면 과적합된다는 점입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>정보 이득비는 정보 이득을 분할 정보량으로 나눈 값이며 C4.5가 씁니다. 값의 종류가 많은 변수(예: ID)가 유리해지는 쏠림을 줄이려는 것입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">배깅과 랜덤 포레스트</div>
+    <ul class="plain">
+      <li><b>랜덤 포레스트</b>는 배깅에 <b>노드마다 특성 일부만 무작위로 후보로 쓰는 방법</b>을 더한 것입니다. 그러면 트리들이 서로 덜 닮아서 분산이 더 줄어듭니다.</li>
+      <li><b>OOB(Out-Of-Bag)</b>는 부트스트랩에 뽑히지 않은 약 36.8% 표본입니다. 이것으로 별도 검증 세트 없이 성능을 어림해 볼 수 있습니다. n = 10이면 한 번도 안 뽑힐 확률은 0.9¹⁰ ≈ 0.349.</li>
+      <li><b>특성 중요도</b>는 특성이 분할에서 불순도를 줄인 양의 합입니다. 값의 종류가 많은 변수가 유리하게 나올 수 있습니다(레슨 10).</li>
+      <li>주요 하이퍼파라미터는 트리 수(n_estimators), 최대 깊이, 후보 특성 수(max_features)입니다. scikit-learn 의 max_features 기본값은 분류가 "sqrt"(특성 수의 제곱근), 회귀가 1.0(전부)입니다. 즉 RandomForestRegressor 를 기본값으로 쓰면 특성을 고르지 않는 단순 배깅이 됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">부스팅과 비교</div>
+    <div class="formula">AdaBoost: α = ½ ln((1−ε)/ε)     오분류 가중치 × eᵅ, 정분류 × e⁻ᵅ<small>ε는 가중 오류율(틀린 표본의 가중치 합). 오류가 작을수록 그 모델의 투표권 α가 커짐</small></div>
+    <p>손계산: 표본 5개 가중치 각 0.2, 약한 모델이 1개 틀리면 ε = 0.2, α = ½ ln 4 = <b>0.693</b>(eᵅ = 2). 틀린 표본 0.2 × 2 = 0.4, 맞힌 4개는 0.2 × 0.5 = 0.1씩 = 0.4. 합 0.8로 나누어 가중치의 합을 1로 맞추면(정규화) 틀린 표본 <b>0.5</b>, 맞힌 표본 각 <b>0.125</b>입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>핵심 특징</th></tr>
+      <tr><td class="id">AdaBoost</td><td>틀린 표본의 가중치를 올려 다음 약한 학습기가 집중하게 함</td></tr>
+      <tr><td class="id">GBM</td><td>이전 모델이 남긴 <b>잔차(음의 기울기)</b>를 다음 트리가 학습</td></tr>
+      <tr><td class="id">XGBoost</td><td>GBM + 정규화 항, 2차 근사, 병렬 분할 탐색, 결측값 자동 처리</td></tr>
+      <tr><td class="id">LightGBM</td><td>히스토그램, <b>leaf-wise</b>(잎 하나씩 키움) 성장, 큰 데이터에 빠름. 작은 데이터에서는 과적합 주의</td></tr>
+      <tr><td class="id">CatBoost</td><td><b>범주형 변수 자동 처리</b>, ordered boosting으로 정답 정보가 새는 것(타깃 누수)을 줄임</td></tr>
+      <tr><td class="id">HistGradientBoosting</td><td>scikit-learn 에 들어 있는 히스토그램 부스팅. 결측값과 범주형을 직접 다루고 조기 종료가 내장. 따로 설치하지 않고 쓰는 첫 선택(<a href="defect.html#l6">defect.html#l6</a>)</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>배깅 vs 부스팅</th></tr>
+      <tr><td class="id">학습 방식</td><td>병렬(서로 독립) vs 순차(앞 모델에 기댐)</td></tr>
+      <tr><td class="id">줄이는 것</td><td>분산 vs 편향(분산도 일부)</td></tr>
+      <tr><td class="id">기본 학습기</td><td>깊은 트리(저편향·고분산) vs 얕은 트리(고편향)</td></tr>
+      <tr><td class="id">과적합</td><td>비교적 안전 vs 반복이 많으면 주의, 이상치(튀는 값)에 민감</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>보팅(voting)</b>은 서로 다른 모델의 결과를 합치는 방법입니다. 하드(다수결)와 소프트(확률 평균)가 있습니다. 예를 들어 세 모델이 A, A, B라고 답하면 하드 보팅의 답은 A입니다.</li>
+      <li><b>스태킹(stacking)</b>은 여러 모델의 예측을 새 특성으로 삼고, 메타 모델(그 예측을 입력으로 받는 모델)이 최종 예측을 내는 방법입니다. 누수를 막으려고 교차 예측(out-of-fold, 학습에 안 쓴 조각으로 낸 예측)을 씁니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>랜덤 포레스트는 "병렬 + 분산 감소", 부스팅은 "순차 + 편향 감소"입니다. 둘을 반대로 쓴 보기가 시험에 자주 나옵니다.</div>
+    <details class="proc"><summary><span class="pid">현황</span><span class="pn">표 데이터 모델의 현재 위치 (2026-12 기준)</span></summary>
+      <div class="pbody"><p><b>부스팅 트리(GBDT)</b> 2022년 그린슈타인 등은 표본 약 1만 건 규모의 표 데이터 45개에서 트리 모델이 당시 딥러닝보다 여전히 낫다고 보고했습니다(NeurIPS 2022). 지금도 운영의 기본입니다. 무료이고, CPU 로 빠르게 예측하며, 수백만 행도 다루고, 도구가 잘 갖춰져 있기 때문입니다.</p>
+      <p><b>표 데이터 기초 모델</b> 수많은 가상 표로 미리 학습해 둔 신경망에 내 학습 데이터를 "예시"로 통째로 넣어, 추가 학습 없이 바로 예측하는 방식입니다. TabPFN v2 가 2025년 1월 네이처에 실리며(표본 1만 건 이하에서 튜닝한 트리보다 좋았다는 보고) 판이 바뀌기 시작했습니다. 개발사는 2026년 5월 TabPFN-3 기술 보고서에서 100만 행 × 200 특성 규모까지 8시간 튜닝한 부스팅 트리를 앞섰다고 밝혔습니다. 이 수치는 개발사 자체 보고이며, 9월의 3.5 판은 2차 자료(위키백과)로만 확인했습니다.</p>
+      <p><b>고르는 법</b> ① 먼저 기본값 GBDT 로 기준선을 만듭니다. ② 데이터가 작거나 중간 크기이고 GPU 가 있으면 기초 모델도 같은 교차검증으로 비교합니다. ③ 쓰기 전에 사용 조건을 확인합니다. TabPFN 2.5 판 이후의 가중치는 비상업 라이선스이고 상업 이용은 별도 계약이나 API 가 필요하다고 알려져 있습니다(공식 라이선스 문서 확인 필요). ④ 예측 속도, 설명 요구, 데이터를 밖으로 내보내도 되는지를 함께 따집니다. 벤치마크 순위가 내 데이터의 순위를 보장하지는 않습니다.</p>
+      <p><small>출처: L. Grinsztajn 외, NeurIPS 2022 · N. Hollmann 외, Nature 2025 · "TabPFN-3: Technical Report", arXiv 2605.13986 (2026-05) · 위키백과 TabPFN 항목(2026-12 열람)</small></p></div>
+    </details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>키넥트의 몸 부위 인식</b>마이크로소프트 연구진은 2011년 깊이 영상(거리를 담은 영상)의 각 픽셀(점)이 몸의 어느 부위인지 결정 트리 숲으로 가려냈습니다. 이렇게 한 장의 깊이 영상만으로 사람의 자세를 실시간으로 알아맞혔습니다. 단순한 트리를 많이 모으면 빠르고 정확한 시스템이 된다는 사례입니다.<small class="src">출처: J. Shotton 외, "Real-time human pose recognition in parts from single depth images", CVPR, 2011</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">트리 한 그루, 랜덤 포레스트, 부스팅 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>유방암 데이터를 층화 분할(클래스 비율을 맞춰 나누기)합니다.
+<pre class="code"><code>from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+X, y = load_breast_cancer(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, random_state=0, stratify=y)</code></pre></li>
+        <li>세 모델을 학습하고 시험 점수를 비교합니다. OOB 점수도 봅니다.
+<pre class="code"><code>from sklearn.tree import DecisionTreeClassifier as DT
+from sklearn.ensemble import RandomForestClassifier as RF
+from sklearn.ensemble import GradientBoostingClassifier
+GB = GradientBoostingClassifier
+t = DT(random_state=0).fit(Xtr, ytr)
+rf = RF(n_estimators=200, oob_score=True,
+        random_state=0).fit(Xtr, ytr)
+gb = GB(random_state=0).fit(Xtr, ytr)
+for m in (t, rf, gb):
+    print(round(m.score(Xte, yte), 3))
+print(round(rf.oob_score_, 3))</code></pre><span class="out">예상 결과: 0.906, 0.953, 0.936, 그리고 OOB 0.97 (한 줄씩 출력)</span></li>
+        <li>레슨의 지니 손계산(예 6, 아니오 4)을 코드로 확인합니다.
+<pre class="code"><code>import numpy as np
+def gini(a, b):
+    p = np.array([a, b]) / (a + b)
+    return 1 - (p ** 2).sum()
+print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">예상 결과: 0.48 0.444</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> n_estimators 를 10, 50, 500 으로 바꿔 RF 점수가 어떻게 변하는지 보세요. 트리 수가 늘어도 과적합이 심해지지 않는 편입니다.</p>
+      <details><summary>결과 확인</summary><p>트리 한 그루는 약 0.906 인데 랜덤 포레스트는 약 0.953 으로 올라 분산 감소 효과가 보입니다. OOB 점수는 별도 검증 세트 없이 얻은 어림값입니다(학습 세트 안에서 구한 값이라 시험 점수와 다를 수 있습니다). 지니 값은 손계산 0.48, 0.444 와 같습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>배깅은 병렬, 부스팅은 순차</b> 배깅은 분산을, 부스팅은 편향을 줄입니다.</p><p><b>CART · C4.5 · CHAID</b> CART는 지니와 이진 분할, C4.5는 정보 이득비, CHAID는 카이제곱의 순서로 외웁니다.</p><p><b>지니는 1에서 뺀다</b> 지니 = 1 − Σp². 이진 5:5이면 최대 0.5입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">분할 선택</p>
+      <p>부모 노드는 예 8, 아니오 8(총 16)입니다. 분할 X는 왼쪽(예 6, 아니오 2)과 오른쪽(예 2, 아니오 6), 분할 Y는 왼쪽(예 8, 아니오 4)과 오른쪽(예 0, 아니오 4)입니다. 지니로 계산해서 어느 분할이 더 좋은지 구하세요.</p>
+      <details><summary>힌트 1</summary><p>부모 지니 = 1 − (0.5² + 0.5²) = 0.5. 자식 지니는 각각 계산해 크기로 가중합니다.</p></details>
+      <details><summary>힌트 2</summary><p>X: 두 자식 모두 (6,2) 구성으로 지니 = 1 − (0.75² + 0.25²). Y: 왼쪽 크기 12, 오른쪽 크기 4.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>X: 자식 지니 = 1 − (0.5625 + 0.0625) = 0.375, 가중 평균 = 0.375, 감소 = 0.5 − 0.375 = <b>0.125</b>. Y: 왼쪽(8,4) 지니 = 1 − (4/9 + 1/9) = 0.444, 오른쪽 순수 = 0. 가중 = (12/16) × 0.444 = 0.333, 감소 = 0.5 − 0.333 = <b>0.167</b>. 따라서 <b>Y</b>가 더 좋은 분할입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>부트스트랩 표본으로 여러 트리를 독립적으로 학습해 결과를 평균·다수결하는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>배깅(랜덤 포레스트)</button>
+        <button class="opt" type="button" data-why="부스팅은 모델을 차례차례 학습하며 앞 모델의 오류를 고쳐 나갑니다. 서로 따로 나란히 학습하는 방식이 아닙니다.">부스팅</button>
+        <button class="opt" type="button" data-why="가지치기는 한 트리가 과적합되지 않도록 가지를 줄이는 방법입니다. 여러 모델을 합치는 앙상블 방식이 아닙니다.">가지치기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 배깅은 복원추출한 표본마다 따로 모델을 만들어 모읍니다. 랜덤 포레스트는 여기에 노드마다 특성을 무작위로 고르는 방법을 더한 것입니다. 기억 한 줄: 배깅은 각자 풀고 다수결.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>AdaBoost에서 이번 약한 학습기가 틀린 표본의 가중치는 다음 단계에서 어떻게 되는가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="가중치가 줄면 틀린 표본이 더 무시됩니다. 부스팅은 틀린 표본에 더 집중하도록 가중치를 올려 줍니다.">감소한다</button>
+        <button class="opt" type="button" data-why="모든 표본의 가중치가 그대로면 앞 모델의 오류를 고치지 못합니다. AdaBoost는 매 단계 가중치를 새로 계산합니다.">변하지 않는다</button>
+        <button class="opt" type="button" data-ok>증가한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 틀린 표본은 eᵅ배로 커져서 다음 학습기가 집중합니다. 부스팅은 틀린 것에 집중한다고 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>노드에 예 6개, 아니오 4개가 있을 때 지니 불순도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.52는 pᵢ²의 합(0.36 + 0.16)입니다. 지니 불순도는 1에서 이 값을 빼야 하므로 0.48입니다.">0.52</button>
+        <button class="opt" type="button" data-ok>0.48</button>
+        <button class="opt" type="button" data-why="0.24는 0.6 × 0.4 하나만 계산한 값입니다. 지니는 1 − Σp²이며 이진에서는 2p(1−p) = 0.48입니다.">0.24</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 1 − (0.36 + 0.16) = 0.48. 이진 분류에서는 2p(1−p)로 빠르게 계산할 수 있고, 5:5일 때 가장 커서 0.5입니다. 기억 한 줄: 5:5가 가장 섞인 상태, 지니 0.5.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>의사결정나무 알고리즘에 대한 설명으로 옳지 않은 것은? (빅데이터분석기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. CART는 분류에서 지니 지수, 회귀에서 분산 감소를 쓰며 항상 이진 분할을 합니다.">CART는 지니 지수를 사용하고 이진 분할을 한다</button>
+        <button class="opt" type="button" data-ok>CHAID는 지니 지수로 이진 분할만 수행한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. C4.5는 정보 이득을 분할 정보량으로 나눈 정보 이득비를 분리 기준으로 사용합니다.">C4.5는 정보 이득비를 분리 기준으로 사용한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 가지치기는 과적합을 줄이기 위해 지나치게 깊은 트리의 가지를 제거하는 과정입니다.">가지치기는 과적합을 줄이기 위한 과정이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). CHAID는 카이제곱 통계량으로 여러 갈래 분할을 하며 지니와 관계가 없습니다. CART는 지니와 이진, C4.5는 정보 이득비, CHAID는 카이제곱으로 짝지어 외우세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">Databricks ML</span></div>
+    <p>지니·엔트로피 계산, CART·C4.5·CHAID 구분, 배깅과 부스팅 비교, 랜덤 포레스트의 OOB와 XGBoost 계열의 특징이 시험에 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>비용복잡도 가지치기</b> 오류와 잎(트리의 맨 끝 칸) 개수에 α 벌점을 주어 트리를 줄이는 CART의 방식입니다.</li>
+      <li><b>극단 랜덤 트리(Extra Trees)</b> 나누는 기준값(임계값)까지 무작위로 골라서 분산을 더 줄입니다.</li>
+      <li><b>XGBoost 주요 하이퍼파라미터</b> learning_rate, max_depth, subsample, colsample_bytree, early_stopping_rounds 입니다. 학습률을 낮추면 트리가 더 많이 필요하므로, 트리 수는 넉넉히 주고 검증 점수가 멈추면 끊는 조기 종료로 정합니다. 튜닝 실습은 <a href="defect.html#l7">defect.html#l7</a>에 있습니다.</li>
+      <li><b>히스토그램 기반 분할</b> 연속값을 구간으로 묶어서 나눌 지점을 빨리 찾게 하는, LightGBM의 핵심 기술입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>지금까지는 정답이 있는 지도학습이었습니다. 다음 <a href="#l7">비지도 학습</a>에서는 정답 없이 구조를 찾습니다. 딥러닝 쪽 앙상블 감각은 <a href="dl.html#l5">dl.html#l5</a>에서 만납니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

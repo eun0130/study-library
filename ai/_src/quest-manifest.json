@@ -1,0 +1,433 @@
+[
+ {
+  "file": "agenteng.html",
+  "key": "ai-agenteng-study-v1",
+  "title": "에이전트 공학 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "aiback.html",
+  "key": "ai-aiback-study-v1",
+  "title": "AI 백엔드·인프라 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "aisec.html",
+  "key": "ai-aisec-study-v1",
+  "title": "AI 보안·실전 프로젝트 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "aitools.html",
+  "key": "aitools-study-v1",
+  "title": "AI 도구·MCP 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10",
+   "l11",
+   "l12",
+   "l13",
+   "l14"
+  ],
+  "quiz": 44
+ },
+ {
+  "file": "algo.html",
+  "key": "ai-algo-study-v1",
+  "title": "AI 알고리즘 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "apps.html",
+  "key": "ai-apps-study-v1",
+  "title": "비전 강화학습 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "basic.html",
+  "key": "ai-basic-study-v1",
+  "title": "AI 기초 산수 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "cert.html",
+  "key": "ai-cert-study-v1",
+  "title": "AI 자격증 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 50
+ },
+ {
+  "file": "dataeng.html",
+  "key": "ai-dataeng-study-v1",
+  "title": "데이터 엔지니어링 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "defect.html",
+  "key": "ai-defect-study-v1",
+  "title": "결함 예측 실전",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10",
+   "l11",
+   "l12"
+  ],
+  "quiz": 48
+ },
+ {
+  "file": "devbase.html",
+  "key": "ai-devbase-study-v1",
+  "title": "AI 개발 환경 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "dl.html",
+  "key": "ai-dl-study-v1",
+  "title": "딥러닝 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "forecast.html",
+  "key": "ai-forecast-study-v1",
+  "title": "업무 예측 실전",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10",
+   "l11",
+   "l12"
+  ],
+  "quiz": 48
+ },
+ {
+  "file": "llm.html",
+  "key": "ai-llm-study-v1",
+  "title": "LLM 생성형AI 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "llmeng.html",
+  "key": "ai-llmeng-study-v1",
+  "title": "LLM 엔지니어링 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "math.html",
+  "key": "ai-math-study-v1",
+  "title": "AI 수학 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "ml.html",
+  "key": "ai-ml-study-v1",
+  "title": "머신러닝 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "mlops.html",
+  "key": "ai-mlops-study-v1",
+  "title": "MLOps 책임AI 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "ontology.html",
+  "key": "ai-ontology-study-v1",
+  "title": "온톨로지 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "python.html",
+  "key": "ai-python-study-v1",
+  "title": "AI 파이썬 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ },
+ {
+  "file": "rag.html",
+  "key": "rag-study-v1",
+  "title": "RAG 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10",
+   "l11",
+   "l12",
+   "l13",
+   "l14",
+   "l15",
+   "l16",
+   "l17"
+  ],
+  "quiz": 51
+ },
+ {
+  "file": "report.html",
+  "key": "ai-report-study-v1",
+  "title": "데이터 보고서 실전",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10",
+   "l11",
+   "l12"
+  ],
+  "quiz": 48
+ },
+ {
+  "file": "robot.html",
+  "key": "ai-robot-study-v1",
+  "title": "AI 로봇 완전 정복",
+  "lessons": [
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l9",
+   "l10"
+  ],
+  "quiz": 40
+ }
+]

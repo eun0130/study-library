@@ -1,0 +1,198 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>특성 공학 · 불균형 · 튜닝</h2>
+  <p class="hook">신용카드 거래 약 28만 건 중 사기는 492건(약 0.17%). 전부 "정상"이라고 답해도 정확도가 약 99.8%입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>실무에서 모델 성능을 가장 크게 바꾸는 것은 알고리즘 선택이 아니라 데이터를 어떻게 다듬느냐입니다. "쓰레기를 넣으면 쓰레기가 나온다(garbage in, garbage out)"는 말 그대로입니다. 이 레슨의 주제는 세 가지입니다. 어떤 특성을 넣을지, 수가 적은 클래스(소수 클래스)를 어떻게 다룰지, 설정값을 어떻게 찾을지입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>요리에서 레시피(알고리즘)가 같아도 재료 손질(특성 공학)이 맛을 좌우합니다. 불균형 데이터는 반 학생 100명 중 지각생 2명을 찾는 일과 같습니다. "전원 정시 출석"이라고 답하면 98점이지만 쓸모없습니다. 튜닝은 오븐 온도와 시간을 조금씩 바꿔 가며 맛을 보는 일입니다. 다만 맛 평가(검증)가 부정확하면 엉뚱한 설정을 고르게 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">특성 선택(feature selection)</span>은 쓸모 있는 특성만 고르는 일입니다. 필터, 래퍼, 임베디드 세 방식이 있습니다. 특성 공학은 이렇게 특성을 고르고 새로 만드는 작업 전체를 말합니다.</li>
+      <li><span class="term">불균형 데이터(imbalanced data)</span>는 클래스 비율이 크게 치우친 데이터입니다. 샘플링(데이터를 뽑거나 늘리는 일), 가중치, 임계값(양성과 음성을 가르는 기준값), 평가 지표로 다룹니다.</li>
+      <li><span class="term">하이퍼파라미터 튜닝</span>은 그리드, 랜덤, 베이지안 탐색으로 알맞은 설정을 찾는 일입니다. 설정은 검증으로 평가합니다. 이때 성능이 실제보다 좋게 나오는 쏠림은 <b>중첩 교차검증</b>으로 막습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 사과 97개와 썩은 사과 3개가 섞인 상자에서 썩은 것을 찾습니다. "전부 멀쩡하다"고 답하면 정확도가 97%지만 썩은 사과를 하나도 못 찾았습니다.</p><p>썩은 사과를 놓칠 때 벌점을 크게 주면(클래스 가중치) 모델이 썩은 쪽에 더 신경 씁니다. 정확도는 조금 내려가도 <b>재현율</b>이 크게 오릅니다. 이것이 곧 <b>불균형 대처</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1997 · 코하비와 존의 래퍼 방식</b>모델 성능으로 특성 묶음(부분집합)을 평가하는 방법을 정리했습니다. <em>그런데</em> 만들 수 있는 조합이 많아 계산이 오래 걸립니다.</li>
+      <li><b>2002 · 차울라 등의 SMOTE</b>소수 클래스의 합성 샘플(인공으로 만든 샘플)을 만들어 불균형을 줄였습니다. <em>그런데</em> 데이터를 다듬어도 모델의 설정값을 잘못 고르면 소용이 없었고, 모든 조합을 다 해 보기에는 경우가 너무 많았습니다.</li>
+      <li><b>2012 · 버그스트라와 벤지오의 랜덤 탐색</b>그리드(모든 조합을 해 보는 방식)보다 무작위 탐색이 같은 시간으로 더 효율적임을 보였습니다. <em>그런데</em> 한 번 평가하는 데 드는 비용이 크면 무작위도 낭비입니다.</li>
+      <li><b>2012 · 스눅 등의 베이지안 최적화</b>지금까지의 결과를 보고 잘될 것 같은 설정을 골라 시도하는 방식을 소개했습니다. <em>그런데</em> 나쁜 시도를 일찍 버리는 방법이 더 필요했습니다.</li>
+      <li><b>2017 · 리 등의 Hyperband</b>성과가 나쁜 시도를 일찍 멈춰 시간과 계산 자원을 아낍니다. 이제 시간 순서가 있는 데이터를 다루는 다음 레슨으로 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">특성 선택과 변환</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>원리 · 예</th></tr>
+      <tr><td class="id">필터(filter)</td><td>모델과 상관없이 통계로 점수를 매김. 상관계수, 카이제곱, ANOVA F, 상호정보량, 분산 임계. 빠름</td></tr>
+      <tr><td class="id">래퍼(wrapper)</td><td>모델을 실제로 학습해 특성 조합을 평가. 전진·후진 선택, RFE(특성을 하나씩 빼 가며 반복). 정확하지만 느림</td></tr>
+      <tr><td class="id">임베디드(embedded)</td><td>학습하는 중에 선택이 함께 일어남. Lasso, 트리 기반 중요도, 엘라스틱넷. 필터와 래퍼의 중간</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>파생 변수</b>는 기존 변수를 조합해 새 의미를 가진 변수를 만든 것입니다. 예로 몸무게 ÷ 키²(BMI), 날짜에서 뽑은 요일·월·공휴일 여부, 구매 횟수 ÷ 방문 횟수(전환율)가 있습니다.</li>
+      <li><b>구간화(binning)</b>는 연속된 값을 구간으로 묶는 일입니다. 등폭(0~100을 4구간이면 폭 25)과 등빈도(8개 값을 4구간이면 구간당 2개)가 있습니다. 이상치(튀는 값)의 영향을 줄이고 곡선 같은 관계도 나타낼 수 있지만, 세부 정보가 사라집니다.</li>
+      <li><b>인코딩</b>은 글자로 된 범주를 숫자로 바꾸는 일입니다. 원-핫은 범주를 0/1 열로, 레이블은 정수로 바꾸고, 타깃 인코딩은 범주별 정답 평균으로 바꿉니다(누수 주의). 종류가 수백 개인 범주(우편번호 등)에 원-핫을 쓰면 열이 폭발하므로 타깃 인코딩이나 범주형을 직접 받는 부스팅 모델을 씁니다. scikit-learn 의 TargetEncoder 는 fit_transform 때 조각을 나눠 계산해(교차 적합) 자기 정답이 자기 값에 새는 것을 막아 줍니다.</li>
+      <li><b>스케일링</b>은 값의 크기를 맞추는 일입니다. 표준화는 z = (x − μ) ÷ σ, 정규화(min-max)는 (x − min) ÷ (max − min)로 계산합니다. 예: 범위 10~60에서 x = 20은 (20−10)/50 = <b>0.2</b>, 평균 60·표준편차 5에서 x = 70은 z = <b>2</b>. 이상치가 많으면 중앙값과 IQR(중간 50%가 퍼진 폭)을 쓰는 RobustScaler를 씁니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>트리 기반 모델은 스케일링이 필요 없지만, k-NN·SVM·로지스틱(정규화)·신경망은 필요합니다. 결측치(빠진 값)를 평균으로 채울 때도 학습 세트의 평균만 써야 누수가 생기지 않습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">불균형 데이터 대처</div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>내용 · 주의</th></tr>
+      <tr><td class="id">언더샘플링</td><td>다수 클래스를 줄임. 빠르지만 정보를 잃음</td></tr>
+      <tr><td class="id">오버샘플링</td><td>소수 클래스를 복제. 과적합 위험</td></tr>
+      <tr><td class="id">SMOTE</td><td>소수 샘플과 이웃 사이 <b>선분 위에 합성 샘플</b>을 만듦</td></tr>
+      <tr><td class="id">클래스 가중치</td><td>소수 클래스 오류에 큰 벌점. 데이터는 그대로</td></tr>
+      <tr><td class="id">임계값 이동</td><td>확률 임계값을 0.5보다 낮춰 재현율을 높임</td></tr>
+    </table></div>
+    <div class="formula">SMOTE: x_new = x + λ(x_neighbor − x),  0 ≤ λ ≤ 1<small>예: x = (2, 3), 이웃 (4, 7), λ = 0.5이면 새 점 (3, 5)</small></div>
+    <p>클래스 가중치는 보통 w = n ÷ (클래스 수 × 클래스별 개수)로 정합니다. n = 1000, 소수 50, 다수 950이면 소수 가중치 = 1000 ÷ (2 × 50) = <b>10</b>, 다수 = 1000 ÷ (2 × 950) ≈ <b>0.526</b>입니다.</p>
+    <ul class="plain">
+      <li>평가는 정확도 대신 재현율, 정밀도, F1, PR-AUC를 쓰고, 층화 분할(클래스 비율을 맞춰 나누기)을 합니다.</li>
+      <li><b>샘플링은 학습 세트에만</b> 적용합니다. 나누기 전에 하면 합성 샘플이 검증 세트로 새어 나가 성능이 부풀려집니다. 교차검증에서는 각 학습 폴드(나눈 조각)에만 적용하세요(파이프라인).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>SMOTE는 소수 데이터 사이에 새 점을 끼워 넣는 것(보간)이지 복제가 아닙니다. 단순 복제는 랜덤 오버샘플링입니다. 또 검증·시험 세트의 비율은 실제 분포 그대로 둬야 합니다.</div>
+    <div class="note"><b>샘플링부터 하지 않습니다</b> 불균형은 그 자체가 병이 아닙니다. 순서는 ① 지표를 바꾸고(PR-AUC, 재현율) ② 임계값을 검증 데이터로 고르고(<a href="#l4">레슨 4</a>) ③ 그래도 부족하면 가중치, 마지막으로 샘플링입니다. 부스팅 같은 강한 모델에서는 임계값만 잘 골라도 SMOTE 와 비슷하다는 비교 연구가 있습니다(Elor·Averbuch-Elor, 2022). 또 가중치와 샘플링은 예측 확률을 실제보다 부풀립니다(van den Goorbergh 외, JAMIA 2022). 확률을 비용 계산에 쓸 거라면 가중치 없이 학습하거나 보정합니다(<a href="#l10">레슨 10</a>). 결함 데이터의 비교는 <a href="defect.html#l5">defect.html#l5</a>에 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">하이퍼파라미터 탐색과 중첩 교차검증</div>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>특징</th></tr>
+      <tr><td class="id">그리드 탐색</td><td>모든 조합을 하나도 빠짐없이 시도. 파라미터가 늘면 조합이 폭발적으로 늘어남</td></tr>
+      <tr><td class="id">랜덤 탐색</td><td>범위에서 무작위로 뽑음. 같은 시간으로 중요한 파라미터를 더 다양하게 살피며, 보통 그리드보다 효율적</td></tr>
+      <tr><td class="id">베이지안 탐색</td><td>지금까지의 결과로 대리 모델(결과를 어림해 주는 모델, GP·TPE)을 만들고 잘될 곳을 골라 시도. 평가가 비쌀 때 유리</td></tr>
+    </table></div>
+    <p>손계산: 파라미터 3개의 후보가 4, 5, 3개이면 조합 4 × 5 × 3 = <b>60</b>, 5-겹 교차검증이면 모델 학습 60 × 5 = <b>300</b>회입니다. (합 4 + 5 + 3 = 12가 아닙니다.)</p>
+    <ul class="plain">
+      <li><b>조기 종료(early stopping)</b>는 검증 오차가 정해 둔 횟수(patience) 동안 나아지지 않으면 학습을 멈추는 방법입니다. 과적합과 시간을 함께 줄이며, 부스팅의 트리 수를 정할 때도 씁니다.</li>
+      <li><b>중첩 교차검증(nested CV)</b>은 안쪽 반복에서 튜닝하고 바깥쪽 반복에서 성능을 재는 방법입니다. 튜닝에 쓴 검증 점수를 최종 성능으로 말하면 실제보다 좋게 나오므로 둘을 나눕니다. 바깥 5, 안쪽 3, 후보 10이면 약 5 × 3 × 10 = <b>150</b>회 학습합니다.</li>
+      <li><b>튜닝의 분할도 데이터 구조를 따릅니다.</b> GridSearchCV 의 cv 에 숫자만 주면 무작위(층화) k-겹입니다. 한 사람의 행이 여러 줄이면 GroupKFold, 시간 순서가 있으면 TimeSeriesSplit 을 cv 에 넘깁니다. 그렇지 않으면 누수된 점수로 설정을 고르게 됩니다. 전처리는 Pipeline 에 넣어 통째로 탐색에 넘깁니다(SMOTE 같은 샘플링은 imbalanced-learn 의 Pipeline 을 써야 들어갑니다).</li>
+    </ul>
+    <div class="note"><b>실무 순서</b> 먼저 기준선 모델(baseline, 비교의 기준이 되는 단순한 모델)을 만들고, 특성 공학, 알고리즘 비교, 튜닝을 거쳐 마지막에 시험 세트로 최종 평가합니다. 튜닝부터 시작하지 않습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>신용카드 사기 탐지 공개 데이터</b>ULB 머신러닝 그룹이 공개한 데이터는 2013년 9월 유럽 카드 거래 이틀 치 284,807건 중 사기가 492건(0.172%)입니다. 이 정도로 치우치면 정확도는 의미가 없습니다. 그래서 PR 곡선, 재현율, 클래스 가중치, 샘플링이 꼭 필요하다는 것을 보여 주는, 교육에 자주 쓰이는 대표 사례입니다.<small class="src">출처: ULB Machine Learning Group 공개 데이터와 A. Dal Pozzolo 등의 연구, 2015</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">불균형 데이터에서 정확도, 클래스 가중치, 임계값 비교</p>
+      <p class="pm">준비물: 파이썬 + scikit-learn · 약 10분</p>
+      <ol class="steps">
+        <li>양성이 약 3%인 5000건 데이터를 만들고 층화 분할(클래스 비율을 맞춰 나누기)합니다.
+<pre class="code"><code>from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+X, y = make_classification(n_samples=5000, weights=[0.97],
+    flip_y=0, class_sep=1.0, random_state=0)
+Xtr, Xte, ytr, yte = train_test_split(
+    X, y, test_size=0.3, stratify=y, random_state=0)
+print(y.mean().round(3))</code></pre><span class="out">예상 결과: 0.03</span></li>
+        <li>전부 0(정상)으로 예측할 때의 정확도를 봅니다.
+<pre class="code"><code>import numpy as np
+from sklearn.metrics import accuracy_score
+print(round(accuracy_score(yte, np.zeros_like(yte)), 3))</code></pre><span class="out">예상 결과: 0.97</span></li>
+        <li>클래스 가중치 없음과 balanced 의 정확도와 재현율을 비교합니다.
+<pre class="code"><code>from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import recall_score
+for cw in (None, "balanced"):
+    m = LogisticRegression(class_weight=cw).fit(Xtr, ytr)
+    p = m.predict(Xte)
+    print(cw, round(accuracy_score(yte, p), 3),
+          round(recall_score(yte, p), 3))</code></pre><span class="out">예상 결과: None 0.993 0.867 / balanced 0.963 0.978</span></li>
+        <li>가중치 없는 모델에서 임계값만 낮춰 재현율을 봅니다.
+<pre class="code"><code>m = LogisticRegression().fit(Xtr, ytr)
+pp = m.predict_proba(Xte)[:, 1]
+for th in (0.5, 0.2, 0.1):
+    print(th, round(recall_score(yte, pp &gt;= th), 3))</code></pre><span class="out">예상 결과: 0.5 0.867 / 0.2 0.956 / 0.1 0.978</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> weights=[0.99] 로 더 불균형하게 만들어 같은 실행을 하고, 재현율이 어떻게 변하는지 보세요. 또 3단계의 두 모델에서 m.predict_proba(Xte)[:, 1].mean() 을 찍어 실제 양성 비율 0.03과 비교해 보세요.</p>
+      <details><summary>결과 확인</summary><p>전부 정상으로 답해도 정확도가 약 0.97 이라 정확도는 믿을 수 없습니다. 클래스 가중치를 주면 재현율이 약 0.87 에서 약 0.98 로 오르고 정확도는 약 0.96 으로 내려갑니다. 임계값만 낮춰도 비슷한 효과가 납니다. 평균 예측 확률은 가중치 없는 모델이 약 0.03 으로 실제 비율과 맞고, balanced 모델은 약 0.08 로 부풀어 있습니다. 가중치는 순위는 살리지만 확률 값은 틀어 놓는다는 뜻입니다. SMOTE 는 imbalanced-learn 라이브러리가 필요해 이 실습에서 쓰지 않았습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>필터 · 래퍼 · 임베디드</b> 체(통계)로 거르면 필터, 직접 먹어 보면(모델 학습) 래퍼, 반죽에 섞여 있으면 임베디드입니다.</p><p><b>샘플링은 학습에만</b> SMOTE와 스케일링의 fit은 항상 데이터를 나눈 뒤 학습 세트에서만 합니다.</p><p><b>그리드는 곱셈</b> 조합 수는 후보 수를 곱한 값이고, 학습 횟수는 거기에 폴드 수를 또 곱한 값입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기: 파이프라인의 세 가지 실수</p>
+      <p>신입이 사기 탐지(사기 0.2%) 실험 계획서를 냈습니다. (가상 예시) 틀린 곳 세 군데를 찾아 고치세요. 또 계획대로 그리드 탐색(learning_rate 3개, max_depth 4개, n_estimators 5개)을 3-겹 교차검증하면 모델을 몇 번 학습하게 되는지 답하세요.</p>
+      <ul class="plain">
+        <li>(가) 전체 데이터에 SMOTE를 적용한 뒤 학습·시험 세트로 나눕니다.</li>
+        <li>(나) 시험 세트 점수가 가장 높은 하이퍼파라미터 조합을 최종으로 고릅니다.</li>
+        <li>(다) 평가는 정확도 하나로 합니다.</li>
+      </ul>
+      <details><summary>힌트 1</summary><p>(가)는 합성 샘플이 어디로 새는지, (나)는 시험 세트의 역할이 무엇인지 떠올리세요.</p></details>
+      <details><summary>힌트 2</summary><p>사기가 0.2%이면 전부 정상이라 답해도 정확도는 몇 %일까요? 조합 수는 곱셈입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) 나눈 뒤 <b>학습 세트에만</b> SMOTE를 적용합니다(교차검증이면 각 학습 폴드 안에서). (나) 조합은 <b>검증 세트·교차검증</b>으로 고르고, 시험 세트는 마지막에 한 번만 씁니다. (다) 전부 정상이라고 답해도 99.8%이므로 재현율, 정밀도, F1, PR-AUC를 씁니다. 학습 횟수 = 3 × 4 × 5 = 60조합, × 3 = <b>180회</b>.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>SMOTE의 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="다수 클래스를 줄이는 것은 언더샘플링입니다. SMOTE는 데이터를 줄이지 않고 소수 클래스를 늘립니다.">다수 클래스 샘플을 무작위로 제거한다</button>
+        <button class="opt" type="button" data-why="소수 샘플을 그대로 복사하는 것은 랜덤 오버샘플링입니다. SMOTE는 복사가 아니라 새로 합성합니다.">소수 클래스 샘플을 그대로 복제한다</button>
+        <button class="opt" type="button" data-ok>소수 클래스 샘플과 이웃 사이에 합성 샘플을 만든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. x + λ(이웃 − x)로 두 소수 샘플을 잇는 선분 위에 새 점을 만듭니다. 복제가 아니라 사이에 끼워 넣는 것(보간)이라고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>Lasso 회귀로 계수가 0인 특성을 제거하는 방식은 특성 선택의 어느 유형인가?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="필터는 모델 학습 없이 통계 점수로 거릅니다. Lasso는 모델 학습 과정 안에서 선택이 일어나므로 필터가 아닙니다.">필터(filter) 방식</button>
+        <button class="opt" type="button" data-ok>임베디드(embedded) 방식</button>
+        <button class="opt" type="button" data-why="래퍼는 특성 조합마다 모델을 반복 학습해 비교하는 방식(RFE, 전진 선택)입니다. Lasso는 한 번의 학습으로 선택이 끝납니다.">래퍼(wrapper) 방식</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 학습 중 L1 벌점이 선택을 내장하므로 임베디드입니다. 필터는 통계 점수, 래퍼는 조합 시도, 임베디드는 학습에 섞여 있음으로 정리하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>후보 수가 각각 4, 5, 3개인 하이퍼파라미터 3개를 그리드 탐색하며 5-겹 교차검증할 때 모델 학습 총 횟수는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>300회</button>
+        <button class="opt" type="button" data-why="60은 조합 수 4 × 5 × 3만 계산한 값입니다. 각 조합을 5-겹으로 검증하므로 5를 더 곱해야 합니다.">60회</button>
+        <button class="opt" type="button" data-why="12는 후보 수를 더한 값입니다. 그리드 탐색은 모든 조합을 시도하므로 합이 아니라 곱을 씁니다.">12회</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 조합 4 × 5 × 3 = 60, 각각 5-겹이므로 60 × 5 = 300회. 그리드 탐색은 곱, 폴드 수도 곱입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>불균형 데이터 처리에 대한 설명으로 옳지 않은 것은? (AICE 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 클래스 가중치는 데이터를 건드리지 않고 소수 클래스 오류에 더 큰 손실을 주어 학습을 바로잡습니다.">클래스 가중치로 소수 클래스 오류에 더 큰 손실을 준다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 분류 임계값을 0.5보다 낮추면 양성으로 더 많이 판정해 재현율을 높일 수 있습니다.">임계값을 낮춰 소수 클래스의 재현율을 높일 수 있다</button>
+        <button class="opt" type="button" data-ok>전체 데이터에 SMOTE를 적용한 뒤 학습·검증 세트로 나눈다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 언더샘플링은 다수 클래스를 줄여 균형을 맞추지만 정보가 손실될 수 있습니다.">언더샘플링은 다수 클래스의 일부를 제거한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답(옳지 않은 것). 분할 전에 SMOTE를 적용하면 합성 샘플이 검증 세트에 들어가 데이터 누수가 생깁니다. 샘플링은 반드시 학습 세트에만 적용하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">ADP</span><span class="chip">빅데이터분석기사</span><span class="chip">AICE</span><span class="chip">Google ML Engineer</span></div>
+    <p>필터·래퍼·임베디드 구분, 스케일링과 인코딩 고르기, 오버·언더샘플링과 SMOTE, 그리드·랜덤 탐색 비교가 시험에 나옵니다. AICE는 직접 코드를 짜는 실습이 중심이므로 파이프라인 순서가 핵심입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Pipeline과 ColumnTransformer</b> 전처리와 모델을 한 줄로 묶어 두어 누수가 생기지 않게 막습니다. <a href="python.html#l7">python.html#l7</a>을 참고하세요.</li>
+      <li><b>Hyperband·Optuna</b> 성과가 나쁜 시도를 일찍 버려 계산 자원을 아끼는 요즘 튜닝 도구입니다.</li>
+      <li><b>Borderline-SMOTE·ADASYN</b> 경계 근처의 소수 샘플에 집중하는 SMOTE 변형입니다.</li>
+      <li><b>피처 스토어</b> 학습할 때와 서비스에서 예측할 때(서빙) 같은 방식으로 특성을 계산하도록 해 주는 시스템입니다. <a href="mlops.html#l5">mlops.html#l5</a>를 참고하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>이제 표 형태 데이터를 다루는 전 과정을 배웠습니다. 다음 <a href="#l9">시계열 · 추천 · 이상 탐지</a>에서는 순서가 있는 데이터와 특별한 과제를 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

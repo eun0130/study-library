@@ -1,0 +1,104 @@
+<section class="lesson" id="l14">
+<div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">프로젝트 실습 2 · 레슨 14 / 15</span></div>
+<h2>RAG를 MCP와 Agent에 연결하기</h2>
+<p class="hook">가상 예시: 모델이 “검색했습니다”라고 말했습니다. 검색 도구를 고른 기록만 있고 실행 결과가 없다면, 정말 검색한 것일까요?</p>
+
+<div class="blk"><div class="lab">왜 필요할까?</div><div class="why-box"><p>앞 실습에서는 사람이 RAG에 질문하는 흐름을 보았습니다. 이번에는 Agent(다음 행동을 선택하는 AI 앱)가 필요에 따라 문서 검색을 요청하는 구조로 확장합니다. <b>모델이 도구와 인자를 선택하는 일</b>과 <b>앱이 실제 함수를 실행하는 일</b>을 구분해야 검색 실패·비용·권한 문제를 찾을 수 있습니다.</p><p>이 레슨은 사용자 제공 프로젝트의 <b>2026-11-28 소스 정적 확인</b>을 바탕으로 합니다. 앱·서버·모델을 실행하지 않고 파일 읽기와 종이 추적만 합니다. 현재 연결 상태·적재된 문서·실제 응답 품질은 확인한 사실에 포함하지 않습니다.</p></div></div>
+
+<div class="blk"><div class="lab">비유</div><div class="analogy"><p><b>가상 예시</b> 안내 담당자가 “자료실에서 이 문서를 찾아 주세요”라는 주문서를 씁니다. 실제 자료를 찾는 사람은 자료실 직원입니다. 주문서에 이름·검색어가 맞아도 자료실이 닫혔다면 검색은 실패합니다. 모델은 주문을 제안하고, 앱은 등록된 도구를 실행하며, MCP 서버는 검색 기능을 제공하는 창구입니다.</p></div></div>
+
+<div class="blk"><div class="lab">핵심 개념 3가지</div><ol class="key">
+<li><b>Agent의 네 가지 재료</b>는 지침(역할·규칙), 모델(행동 선택), tools(도구 이름·설명·인자 형식), context(질문·이력·근거·실행 결과)입니다. 모델의 선택에는 이 재료들이 함께 영향을 줍니다. 도구 설명문만 유일하게 본다고 일반화하지 마세요. 이 실습의 텍스트 중심 인터페이스가 모든 모델의 입력을 텍스트로 제한한다는 뜻도 아닙니다.</li>
+<li><b>MCP(Model Context Protocol, 도구 연결 규약)</b>의 <code>tools/list</code>는 도구 목록을, <code>tools/call</code>은 도구 실행 요청을 다룹니다. 이 프로젝트의 서버는 기본 검색 함수 하나를 읽기 전용 도구로 내보냅니다. MCP와 Agent끼리 협업하는 A2A를 같은 규약으로 취급하지 않습니다. 여기의 연구원 위임은 프로젝트 자체의 HTTP <code>/task</code> 방식이지 A2A 구현 확인이 아닙니다.</li>
+<li><b>실행 경계는 앱 코드로 만듭니다.</b> 역할 지침에 “조사만 하세요”라고 쓰는 것과 실행 도구를 아예 주지 않는 것은 다릅니다. 앱은 허용된 도구 목록·인자·반복 한도·중지 조건을 관리하고, 반환된 근거를 모델 맥락에 넣습니다. 모델의 역할과 도구의 권한을 함께 설계하세요.</li>
+</ol></div>
+
+<div class="blk"><div class="lab">쉬운 예시</div><div class="ex">
+<p><b>가상 예시</b> 질문은 “SRAM 소프트 에러 문서 근거를 찾아 주세요”입니다. 모델이 <code>search_semiconductor_documents</code>와 <code>{"query":"SRAM soft error","k":3}</code>을 선택합니다. 여기까지는 실행 요청일 뿐입니다.</p>
+<p>앱이 등록된 호출 함수를 실행하고 MCP 서버가 기본 검색을 수행한 뒤, 문서명·쪽·청크·유사도·본문을 돌려줍니다. 앱은 결과를 같은 <code>call_id</code>의 <code>function_call_output</code>으로 연결하고 모델이 근거를 읽어 답합니다. 이것이 곧 RAG를 Agent의 도구로 연결한 호출 흐름입니다.</p>
+<p><b>이 가상 예시에서 모델이 도구를 정확히 1번 요청하고, 결과 뒤 바로 최종 답변한다면 모델 요청은 2번</b>입니다. 2번이 모든 Agent 요청의 고정 호출 수는 아닙니다. 도구를 쓰지 않거나 반복할 수 있고, 이 검색 내부의 질문 임베딩 API 호출은 별도로 셉니다. 실제 모델 호출 수와 비용은 실행 기록·사용량을 확인해야 합니다.</p>
+</div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+<li><b>2020 · RAG 연구</b> Lewis 등의 연구는 외부 검색과 생성을 결합했습니다. <em>그런데</em> 검색을 매번 고정 실행할지, 다음 행동에 따라 선택할지라는 앱 설계 문제는 남습니다. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">원 논문</a>을 이 개념의 출처로 삼습니다.</li>
+<li><b>2026-11-27 · 사용자 제공 B Track 수업 정리</b> 수업 노트는 기본 검색 함수를 도구로 감싸고 MCP로 Agent에 연결하는 실습을 기록합니다. <em>그런데</em> 노트 속 예시 도구명·포트가 현재 프로젝트 코드와 같은지는 별도 확인해야 합니다.</li>
+<li><b>2026-11-28 · 현재 코드 정적 확인</b> <code>mcp_server.py</code>의 실제 도구명과 주소, <code>runner.run()</code>의 호출·결과 연결을 대조했습니다. <em>그런데</em> 텍스트 근거만으로 그림·표를 충분히 이해하기 어려운 질문이 남습니다. 다음 프로젝트 실습에서 멀티모달 검색·답변을 비교합니다.</li>
+</ol><small class="src">수업 진행의 기록과 코드 확인 시점을 잇는 연표입니다. 2026년은 MCP나 Agent 기술의 최초 발표 연도가 아닙니다. 출처: <a href="#btrack-sources">B Track 자료 근거</a>, study/261127_summary.md:270, rag-sim/mcp_server.py:34.</small></div>
+
+<div class="blk"><div class="lab">코드로 따라가는 호출 경로</div>
+<div class="tbl"><table><thead><tr><th>지점</th><th>소스에서 확인할 일</th></tr></thead><tbody>
+<tr><td>기본 RAG 검색</td><td><code>rag-sim/lab/retrieve.py</code>의 <code>search()</code>: 질문을 임베딩해 저장소를 조회합니다. 기본 k=3이며 이 경로에는 HyDE·리랭킹이 없습니다.</td></tr>
+<tr><td>MCP 창구</td><td><code>rag-sim/mcp_server.py</code>: <code>tools/list</code>가 <code>search_semiconductor_documents</code>를 알리고, <code>tools/call</code>이 <code>_call_search()</code>로 연결됩니다. query는 비어 있지 않은 문자열, k는 1~10 정수인지 검사합니다.</td></tr>
+<tr><td>Agent 등록</td><td><code>registry.build()</code>는 MCP 연결 도구를 모읍니다. <code>declarations()</code>는 모델에 이름·설명·매개변수를 제공하고, 실행 함수는 앱 쪽 항목에 남깁니다.</td></tr>
+<tr><td>앱의 실제 실행</td><td><code>runner.run()</code>은 선택된 이름을 등록 목록에서 찾고 <code>entry["call"](...)</code>을 실행합니다. 결과를 같은 call_id로 입력에 붙여 다음 모델 요청에 사용합니다.</td></tr>
+</tbody></table></div>
+<p class="cap"><b>주소 구분</b> 코드의 RAG MCP HTTP 기본 주소는 <code>http://127.0.0.1:8780/mcp</code>입니다. Agent 앱은 8770, 자료조사 연구원은 8771, 실험수행 연구원은 8772입니다. 생산라인 실습 서버는 8800입니다. 여기서는 주소를 호출하지 않습니다.</p>
+<div class="note"><b>문서와 현재 코드의 차이</b> 수업 정리의 교안 버전은 <code>rag_search(question, top_k)</code>와 8790을 예로 듭니다. 현재 코드의 <code>search_semiconductor_documents(query, k)</code>와 8780을 그대로 확인하세요. “목록에 등록됨”과 “연결 성공”, “실제 검색 성공”은 다른 단계입니다. stdio 방식에는 이 HTTP 포트가 필요하지 않습니다.</div>
+<small class="src">출처: <a href="#btrack-sources">B Track 자료 근거</a>, rag-sim/lab/retrieve.py:17, rag-sim/mcp_server.py:96·127·194, agent-sim/lab/registry.py:68·92, agent-sim/lab/runner.py:129, agent-sim/lab/config.py:57, line-sim/server.py:97.</small>
+</div>
+
+<div class="blk"><div class="lab">계기판과 Supervisor를 읽는 법</div>
+<p><b>Context Window(한 요청의 맥락 용량) 게이지</b>는 누적 요금계가 아닙니다. <code>context_window.measure()</code>는 응답에 input/output usage가 있으면 마지막 호출의 입력+출력 합계를 사용하고, Instructions·Tools·Context의 세부 비중은 길이 기반 추정값에 비례해 배분합니다. 응답 대기 중이나 도구 결과를 추가한 직후에는 추정치입니다. API 기반 합계와 항목별 실제 측정을 혼동하지 마세요.</p>
+<p><b>가상 예시</b> 마지막 모델 요청의 입력 100, 출력 20이라면 게이지 합계는 120입니다. 앞선 요청 80토큰이 있었다고 게이지를 200으로 읽으면 안 됩니다. 80+120은 두 요청 토큰 합계 예시이며 실제 요금은 모델·입출력 구분·청구 규칙 등을 추가로 확인해야 합니다. 현재 소스의 용량 상수도 프로젝트 설정값이지 여기서 검증한 모든 모델의 공식 사양은 아닙니다.</p>
+<p><b>Supervisor(총괄 역할)</b>인 연구책임자는 <code>delegate_research</code>와 <code>delegate_experiment</code>로 일을 나눕니다. 자료조사 역할은 MCP 도구와 웹 검색, 실험수행 역할은 <code>run_python</code>과 <code>read_data_file</code>을 받도록 코드에서 나눕니다. 총괄이 보고를 검토하라는 지침이 있어도 보고의 정확성까지 자동 보장하지는 않습니다.</p>
+<p><b>중지의 한계</b>는 중요합니다. 이 구현은 다음 단계·도구 호출 직전 <code>should_stop</code>을 검사합니다. 이미 시작된 모델 호출이나 연구원 작업을 중간에 끊는 즉시 취소 기능은 아닙니다. 기본 루프 한도는 일반 도구 6단계, 총괄·연구원 10단계입니다. 반복·시간·외부 행동의 허용 범위는 별도로 검토해야 합니다.</p>
+<small class="src">출처: <a href="#btrack-sources">B Track 자료 근거</a>, agent-sim/lab/context_window.py:26, agent-sim/lab/roles.py:82, agent-sim/lab/orchestrator.py:171·235, agent-sim/lab/config.py:48.</small>
+</div>
+
+<div class="blk"><div class="lab">실제 사례</div><div class="case">
+<p><b>사용자 제공 프로젝트 사례 · 2026-11-28 정적 확인</b> 이 B Track 프로젝트에는 기본 RAG 검색을 MCP 도구로 내보내는 코드와 도구 실행 결과를 모델 입력으로 되돌리는 Agent 루프가 있습니다. 한 검색 기능을 별도 창구로 제공하고 여러 역할에 필요한 도구만 나누는 구조를 소스에서 확인했습니다. 연결·검색 실행의 성공률을 측정했다는 의미는 아닙니다.</p>
+<p>함께 제공된 <code>line-sim</code>은 <b>교육용 합성 이벤트 재생기</b>입니다. 실제 공정의 물리적 인과를 재현한 장치가 아닙니다. 현재 확인한 <code>server.py</code>에는 상태·이벤트·Lot·정비 조회와 재생 제어가 있고, <code>API_GUIDE.md</code> 2부의 감시·판정·조사 Agent는 수업에서 추가할 <b>명세</b>입니다. 명세를 읽었다고 구현 완료로 표시하면 안 됩니다.</p>
+<p>그 설계의 교훈은 판정과 조사를 분리하는 것입니다. “조사가 필요한가” 판정이 성공하고 기준을 넘은 경우에만 조사 Agent가 자료를 찾도록 설계합니다. <b>실패 상태는 확률 0이 아닙니다.</b> 조회한 이벤트와 정비 기록은 원인 가설·추가 점검의 재료이며, 실제 고장 원인을 확정하는 정답 자료는 아닙니다. <code>sim.Playback.snapshot()</code>은 run_id와 공개 seq 범위를 검사하므로 미래 정보를 이미 아는 것처럼 조사하지 않는 경계도 확인할 수 있습니다.</p>
+<small class="src">출처: <a href="#btrack-sources">B Track 자료 근거</a>, rag-sim/mcp_server.py:127, agent-sim/lab/runner.py:154, line-sim/README.md:3·19·39, line-sim/API_GUIDE.md:46·54·147, line-sim/server.py:42·70, line-sim/sim.py:68. 사용자 제공 자료이며 독립 운영 성과를 주장하지 않습니다.</small>
+</div></div>
+
+<div class="blk"><div class="lab">따라 하는 실습</div><div class="practice">
+<p class="pt">파일만 읽고 검색 주문서의 왕복 경로 그리기</p><p class="pm">준비물: 종이·펜·소스 읽기용 편집기 · 15분 · 설치·실행·API·외부 전송 불필요</p>
+<ol class="steps">
+<li>프로젝트 루트 <code>D:/1.AI/AI_Agent_BTrack/ai-agent/</code> 아래의 <code>rag-sim/mcp_server.py</code>를 읽기 전용으로 여세요. TOOL_NAME·입력 스키마·HTTP_PORT를 찾아 종이에 적으세요. 파일을 실행하거나 설정을 바꾸지 않습니다.</li>
+<li><b>가상 예시</b> 질문을 “SRAM 소프트 에러 근거 찾기”로 정하세요. <code>tools/list → 모델의 도구·인자 선택 → 앱 실행 → tools/call → 검색 결과 → function_call_output → 최종 답변</code>을 한 줄로 그리세요. 모델 선택과 실제 검색 실행 사이에 선을 그어 구분하세요.</li>
+<li><code>lab/retrieve.py</code>의 <code>search()</code>와 <code>agent-sim/lab/runner.py</code>의 <code>run()</code>을 읽으세요. 모델 요청, 앱 실행, 결과 연결 지점을 표시하세요. 가상 인자는 <code>{"query":"SRAM soft error","k":3}</code>로 씁니다. DB·비밀 설정·실제 자료는 열지 않습니다.</li>
+<li><code>agent-sim/lab/context_window.py</code>의 <code>measure()</code>를 읽고 가상 사용량 입력100·출력20을 대입하세요. 합계120 옆에 “마지막 요청”, 세부 비중 옆에 “추정 배분”이라고 쓰세요. 앞 요청80을 포함한 200과 구분하세요.</li>
+<li><code>line-sim/server.py</code>의 GET·POST 경로와 <code>API_GUIDE.md</code> 2부를 대조하세요. “현재 코드: 생산라인 조회·제어 / 추가 명세: 감시·판정·조사” 두 칸을 채우고, 오류를 0으로 바꾸지 않는다는 규칙을 적으세요.</li>
+</ol>
+<p class="try"><b>바꿔 보기</b> k=11 또는 빈 query로 주문서를 바꾸면 어디서 거부될까요? 모델이 아니라 <code>_call_search()</code>의 검사 위치를 찾아보세요.</p>
+<details><summary>결과 확인</summary><p>실제 도구명은 <code>search_semiconductor_documents</code>, 인자는 query와 k, HTTP 기본 포트는 8780입니다. k=11·빈 query는 <code>_call_search()</code>에서 오류 결과로 반환되며 검색 함수 실행 전에 멈춥니다. 정상 흐름에서는 앱이 실행 결과를 call_id로 연결합니다. 가상 단일 도구 호출 뒤 바로 답하는 흐름은 모델 요청2회지만 임베딩 호출까지 모두 합친 수는 아닙니다. 게이지120은 누적200과 다릅니다. 생산라인의 감시·판정·조사는 현재 확인한 서버 경로가 아니라 추가 명세입니다.</p></details>
+</div></div>
+
+<div class="blk"><div class="lab">외우는 법</div><div class="memo">
+<p><b>선택은 모델, 실행은 앱, 근거는 결과.</b> 도구 이름을 출력했다고 검색이 끝난 것은 아닙니다.</p>
+<p><b>게이지는 마지막 짐, 요금은 여행 기록.</b> API 합계와 항목별 추정, 마지막 요청과 누적 청구를 나눠 읽습니다.</p>
+<p><b>역할은 지침, 도구 경계는 코드.</b> 명세·구현·실행 성공도 따로 확인합니다.</p>
+</div></div>
+
+<div class="blk"><div class="lab">미션 14</div><div class="mission">
+<p class="mt">게임: 보고서의 증거 없는 도장 찾기</p>
+<p><b>가상 예시</b> 검토자가 다음 보고서를 받았습니다. ① “rag_search를 8790으로 호출하면 현재 코드와 같습니다.” ② “Agent가 검색 도구를 선택했으니 검색 성공입니다.” ③ “조사 실패는 확률0으로 저장했습니다.” ④ “중지를 눌렀으니 진행 중 호출도 즉시 취소됐습니다.” 네 문장 각각에 정정 한 줄을 쓰세요.</p>
+<details><summary>힌트 1</summary><p>도구명·포트는 수업의 교안 버전과 현재 코드를 대조하세요. 선택 기록 뒤에 실제 도구 결과가 있는지도 확인하세요.</p></details>
+<details><summary>힌트 2</summary><p>실패는 판정 결과와 다른 상태입니다. <code>request_stop()</code>과 <code>runner.run()</code>의 중지 설명은 “다음 차례”를 강조합니다.</p></details>
+<details class="ans"><summary>모범 답안</summary><p>① 현재 코드는 <code>search_semiconductor_documents</code>, HTTP 8780입니다. ② 선택은 실행 전 단계이며 실제 도구 실행·오류 여부·반환 근거를 확인해야 합니다. ③ 실패 상태를 기록하고 확률값으로 위장하지 않습니다. ④ 중지는 다음 단계 시작을 막으며 진행 중 호출을 즉시 취소한다고 보장하지 않습니다. 네 도장은 모두 근거를 다시 확인해야 합니다.</p></details>
+</div></div>
+
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>현재 프로젝트에서 모델이 도구 이름과 인자를 고른 뒤 실제 등록 함수를 실행하는 주체는?</p><div class="opts">
+<button class="opt" type="button" data-ok>앱의 runner가 등록 항목을 찾아 실행합니다.</button>
+<button class="opt" type="button" data-why="모델의 호출 요청 출력은 실행 자체가 아닙니다. 앱이 등록된 호출 함수를 실행합니다.">모델이 이름을 출력하는 순간 PC 파일을 직접 검색합니다.</button>
+<button class="opt" type="button" data-why="tools/list는 도구 목록 제공 단계입니다. 검색 실행은 tools/call 경로에서 이뤄집니다.">tools/list가 자동으로 모든 문서를 검색합니다.</button>
+</div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>앱이 등록 항목을 실행합니다. 주문서를 쓴 일과 자료실에서 찾은 일은 다른 사건입니다.</p></div></div>
+
+<div class="quiz"><p class="q"><small>Q2 중간</small>계기판에 API 기반 합계120이 표시됩니다. 올바른 해석은?</p><div class="opts">
+<button class="opt" type="button" data-why="세부 항목은 길이 기반 추정 후 비례 배분됩니다. API가 지침별 토큰을 직접 측정한 값은 아닙니다.">지침·도구·맥락의 항목별 수치도 모두 API의 직접 측정값입니다.</button>
+<button class="opt" type="button" data-ok>마지막 호출 입력+출력 합계이며, 항목별 비중은 추정 배분입니다.</button>
+<button class="opt" type="button" data-why="이 계기판은 마지막 호출의 점유량을 표시합니다. 누적 사용량·실제 요금은 별도 자료가 필요합니다.">모든 호출의 누적 청구량이 반드시120입니다.</button>
+</div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>마지막 요청의 합계와 항목 추정을 구분하세요. 계기판을 영수증으로 읽지 않는 것이 핵심입니다.</p></div></div>
+
+<div class="quiz"><p class="q"><small>Q3 응용</small>사용자 제공 line-sim의 현재 코드와 추가 설계를 올바르게 구분한 설명은?</p><div class="opts">
+<button class="opt" type="button" data-why="API_GUIDE 2부는 추가할 기능의 명세이고, 현재 확인한 server.py에는 감시·판정·조사 경로가 없습니다.">설계 문서에 조사 API가 있으므로 현재 서버에도 구현되어 있습니다.</button>
+<button class="opt" type="button" data-why="교육용 합성 이벤트·정비 기록은 원인 확정 정답이 아닙니다. 판정 실패도 확률0으로 바꾸면 안 됩니다.">합성 이벤트의 정비 기록만 읽으면 실제 고장 원인이 확정됩니다.</button>
+<button class="opt" type="button" data-ok>현재는 합성 이벤트 재생·조회이며, 감시·판정·조사는 추가 명세로 확인합니다.</button>
+</div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>현재 구현과 추가 명세를 분리하세요. 설계도가 있다는 사실과 그 기능이 완공됐다는 사실은 다릅니다.</p></div></div>
+</div>
+
+<div class="blk"><div class="link"><b>연결 고리</b><span>검색을 도구로 연결하고 실행 경계를 추적했습니다. 다음 실습에서는 그림·표가 많은 문서를 텍스트만 읽었을 때와 페이지 이미지까지 읽었을 때를 비교하겠습니다.</span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

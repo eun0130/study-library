@@ -1,0 +1,231 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 12</span></div>
+  <h2>Jira 에서 데이터 뽑기: JQL, 내보내기, 이력</h2>
+  <p class="hook">Jira 검색 결과가 3,000건인데 CSV 를 내려받으면 몇 건이 나올까요? Jira Cloud 의 기본 내보내기는 오랫동안 1,000건에서 멈췄습니다(Atlassian 지원 문서). 나머지 2,000건은 경고 없이 빠질 수 있었습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>임원 보고의 결함 숫자는 대부분 Jira 에서 옵니다. 그런데 같은 Jira 에서도 "생성 기준이냐 해결 기준이냐", "지금 상태냐 그때 상태냐"에 따라 숫자가 달라집니다. 검색 조건을 글(JQL)로 남겨 두면 누구나 같은 숫자를 다시 뽑을 수 있습니다.</p><p>또 "고치는 데 얼마나 걸리나"는 지금 상태만으로는 알 수 없고, 상태가 언제 바뀌었는지 기록한 <b>변경 이력</b>이 있어야 잴 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>택배 조회를 생각해 보세요. "배송 완료"라는 지금 상태 하나만 보면 언제 출발했는지, 어느 터미널에서 이틀 묵었는지 모릅니다. 조회 화면의 "집하 → 간선 상차 → 배송 출발 → 완료" 시각 목록이 있어야 어디서 늦었는지 압니다. Jira 의 changelog(변경 이력)가 그 목록입니다.</p><p>비유의 한계: 택배는 단계가 정해져 있지만, Jira 는 팀마다 상태 이름과 흐름(워크플로)이 달라 먼저 확인해야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">JQL(Jira Query Language)</span>: "필드 연산자 값"을 AND·OR 로 잇고 ORDER BY 로 정렬하는 검색 문장입니다. 예: <code>project = FW AND type = Bug AND created &gt;= -4w ORDER BY created DESC</code></li>
+      <li><span class="term">필터와 내보내기</span>: JQL 을 이름 붙여 저장한 것이 필터입니다. 검색 결과는 CSV 로 내보내고, 보고에 꼭 필요한 필드(키, 유형, 우선순위, 컴포넌트, 상태, 생성일, 해결일, 해결 방식)를 빠짐없이 고릅니다.</li>
+      <li><span class="term">리드 타임(lead time)과 사이클 타임(cycle time)</span>: 리드 타임은 생성부터 해결까지, 사이클 타임은 작업 시작(In Progress)부터 해결까지 걸린 시간입니다. 사이클 타임은 변경 이력이 있어야 잽니다.</li>
+    </ol>
+    <p class="note">먼저 읽기: <a href="python.html#l8">파이썬 8강 SQL</a> 의 WHERE·ORDER BY 와 JQL 의 생김새가 닮았습니다. 다만 JQL 은 이슈를 고르기만 하고 GROUP BY 같은 집계는 하지 않습니다. 집계는 내보낸 뒤 Excel(레슨 3)이나 pandas 로 합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 버그 FW-2001 이 12월 1일 화요일 등록되었습니다. 아무도 안 보다가 12월 3일에 작업 시작(In Progress), 12월 5일에 해결(Resolved).</p><p>1단계 리드 타임: 1일 → 5일, 4일. 2단계 사이클 타임: 3일 → 5일, 2일. 3단계 기다린 시간: 4 − 2 = 2일.</p><p>임원에게 "버그 처리가 느리다"고 보고할 때, 고치는 속도가 느린지 손대기까지 오래 기다리는지에 따라 처방이 다릅니다. 이것이 곧 <b>리드 타임과 사이클 타임</b>을 나눠 재는 이유입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2002 · Atlassian, Jira 출시</b>호주의 Atlassian 이 이슈 추적 도구 Jira 를 내놓았습니다. 결함을 한 건씩 기록하는 사실표가 생긴 셈입니다. <em>그런데</em> 원하는 이슈를 고르려면 화면의 검색 칸을 하나하나 골라야 했습니다.</li>
+      <li><b>2009 · Jira 4.0 과 JQL</b>검색 조건을 문장으로 쓰는 JQL 이 들어와, 조건을 저장·공유할 수 있게 되었습니다. <em>그런데</em> 화면 내보내기는 건수 제한이 있어 큰 데이터를 뽑기 어려웠습니다.</li>
+      <li><b>2010년대 · Jira Cloud 와 REST API</b>클라우드판이 널리 쓰이며 프로그램으로 이슈와 변경 이력을 가져오는 REST API 가 보고 자동화의 길이 되었습니다. <em>그런데</em> API 도 바뀝니다.</li>
+      <li><b>2025 · 검색 API 교체</b>Atlassian 은 Jira Cloud 의 옛 검색 엔드포인트 <code>/rest/api/3/search</code> 를 없애고 <code>/rest/api/3/search/jql</code> 로 옮기게 했습니다. 쪽 넘김 방식도 nextPageToken 으로 바뀌었습니다. Jira 다음으로 보고에 자주 쓰는 원천은 로그입니다. 다음 레슨은 Splunk 입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 보고용 JQL 모음 (가상 프로젝트 FW)</div>
+    <div class="tbl"><table>
+      <tr><th>보고 질문</th><th>JQL</th></tr>
+      <tr><td class="id">최근 4주 새 버그</td><td><code>project = FW AND type = Bug AND created &gt;= -4w ORDER BY created DESC</code></td></tr>
+      <tr><td class="id">지난주 해결된 버그</td><td><code>project = FW AND type = Bug AND resolved &gt;= startOfWeek(-1) AND resolved &lt; startOfWeek()</code></td></tr>
+      <tr><td class="id">지금 열린 버그</td><td><code>project = FW AND type = Bug AND statusCategory != Done</code></td></tr>
+      <tr><td class="id">FTL 고위험</td><td><code>project = FW AND component = FTL AND priority in (Highest, High)</code></td></tr>
+      <tr><td class="id">2주 넘게 안 움직인 것</td><td><code>project = FW AND statusCategory != Done AND updated &lt;= -2w</code></td></tr>
+    </table></div>
+    <p class="note">메뉴·필드 이름은 2026-12 Jira Cloud 기준이며, 버전과 사이트 설정에 따라 메뉴 이름이 다를 수 있습니다. Jira Cloud 화면은 2025년부터 issue 를 work item(작업 항목)으로 부르기 시작했습니다. JQL 함수 목록은 Atlassian 공식 문서 "JQL functions"에서 확인하세요.</p>
+    <div class="trap"><b>자주 틀리는 함정</b> <code>created &gt;= -4w</code> 는 "지금부터 28일 전"이라 실행 시각마다 결과가 바뀝니다. 금요일 보고와 월요일 재확인 숫자가 다를 수 있습니다. 주 단위 보고는 <code>startOfWeek()</code> 처럼 달력 경계를 쓰거나 날짜를 직접 적습니다. 단, <code>startOfWeek()</code> 의 주 시작 요일(일요일 또는 월요일)은 실행하는 사람의 언어·지역 설정을 따르므로, 여러 사람이 같은 숫자를 내야 하는 보고에는 날짜를 직접 적는 쪽이 더 안전합니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b> "status = Done"과 "statusCategory = Done"은 다릅니다. 팀마다 완료 상태 이름(Closed, Resolved, 완료)이 달라, 상태 이름으로 세면 빠지는 이슈가 생깁니다. 범주(statusCategory)로 세면 이름이 달라도 함께 잡힙니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 내보내기, 이력, API, 가젯의 한계</div>
+    <ul class="plain">
+      <li><b>CSV 내보내기</b>: 검색 화면의 내보내기에서 "모든 필드" 또는 "현재 필드" CSV 를 고릅니다. 기본 내보내기는 1,000건 제한이 있었고, Atlassian 은 비동기 CSV 내보내기로 최대 10,000건을 지원한다고 안내합니다. 내려받은 행 수를 검색 결과 건수와 꼭 비교합니다.</li>
+      <li><b>꼭 챙길 필드</b>: Key, Issue Type, Priority, Component/s, Status, Created, Resolved, Resolution, Labels, Fix Version/s. 담당자 이름은 보고에 필요할 때만(레슨 2 개인정보).</li>
+      <li><b>변경 이력(changelog)</b>: 이슈마다 "누가 언제 어떤 필드를 무엇에서 무엇으로" 바꿨는지 기록됩니다. 화면에서는 이슈의 활동 &gt; 기록(History) 탭, API 로는 <code>GET /rest/api/3/issue/{키}/changelog</code> 입니다. CSV 에는 보통 들어 있지 않습니다.</li>
+      <li><b>REST 검색</b>: 2026-12 기준 <code>GET /rest/api/3/search/jql?jql=…&amp;fields=…</code>, 다음 쪽은 응답의 nextPageToken 을 다시 넘깁니다. 인증은 Atlassian 계정 이메일 + API 토큰. 정확한 인수는 공식 API 문서에서 확인하세요.</li>
+      <li><b>대시보드 가젯의 한계</b>: "생성 대 해결 차트" 같은 가젯은 빠르지만 지표 정의가 화면 뒤에 숨고, 다른 원천(테스트, Splunk)과 합칠 수 없으며, 과거 시점 상태를 다시 계산하기 어렵습니다. 임원 보고 숫자는 내보낸 데이터로 계산하고, 가젯은 팀 내부 확인용으로 씁니다.</li>
+    </ul>
+    <div class="note"><b>나쁜 예 (가상 예시)</b> "Jira 대시보드 기준 미해결 24건, 평균 처리 9일." 어떤 필터인지, 평균이 무엇의 평균인지 모릅니다.</div>
+    <div class="note"><b>고친 예</b> "미해결 버그 19건(필터 'FW 열린 버그', type = Bug AND statusCategory != Done, 12/13 추출). 해결된 버그 131건의 해결까지 걸린 날 수는 중앙값 6일이고, 느린 쪽 10% 경계(P90)는 HOST 가 약 19일로 가장 깁니다." 정의와 분포가 함께 있어 다음 질문이 줄어듭니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>1,000건에서 멈추는 내보내기</b>Atlassian 지원 문서는 Jira Cloud 이슈 검색이 기본적으로 최대 1,000건의 결과만 돌려주어 CSV 내보내기도 처음 1,000건만 담긴다고 설명하고, 시작 위치를 바꿔 여러 번 내보내는 방법을 안내했습니다. 이후 문서는 비동기 CSV 내보내기로 10,000건까지 지원한다고 갱신되었습니다. 교훈: 내려받은 파일의 행 수를 화면 건수와 맞춰 보는 검산이 필요합니다.<small class="src">출처: Atlassian Support, Export over 10,000 work items in Jira Cloud (구 제목 Export over 1000 results in Jira Cloud), 2025 갱신 기준</small></div>
+    <div class="case"><b>바뀐 검색 API</b>Atlassian 지원 문서는 옛 엔드포인트 <code>/rest/api/3/search</code> 가 폐기되어 Jira Cloud 에서 완전히 제거되었고, <code>/rest/api/3/search/jql</code> 로 옮겨야 하며, 쪽 넘김은 startAt 대신 nextPageToken 을 쓴다고 안내합니다. 교훈: 주간 보고 자동화 스크립트는 API 변경 공지(Jira Cloud changelog)를 구독하고, 실패하면 숫자를 내지 말고 멈추게 짭니다.<small class="src">출처: Atlassian Support, Run JQL search query using Jira Cloud REST API (2025). 폐기 공지 2024-10-31, 제거 시작 2025-05-01 로 알려져 있으며 정확한 날짜는 Jira Cloud platform changelog(CHANGE-2046)에서 확인 필요</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">내보낸 Jira CSV 로 JQL 흉내, 리드 타임, 에이징, 사이클 타임 재기</p>
+      <p class="pm">준비물: 레슨 2에서 만든 <code>jira_issues.csv</code>, Colab 또는 PC 파이썬 · 약 15분. 1~3단계는 이어서 실행하고, 4단계는 따로 실행해도 됩니다.</p>
+      <ol class="steps">
+        <li>JQL <code>type = Bug AND created &gt;= -4w</code> 를 흉내 냅니다. 오늘은 가상 보고일 2026-12-13 으로 고정합니다.<pre class="code"><code>import pandas as pd
+
+j = pd.read_csv("jira_issues.csv",
+                parse_dates=["created", "resolved"])
+today = pd.Timestamp("2026-12-13")
+recent = j[(j["type"] == "Bug") &amp;
+           (j["created"] &gt;= today - pd.Timedelta(weeks=4))]
+print("최근 4주 Bug", len(recent))</code></pre><span class="out">예상 결과 (실행 결과): 최근 4주 Bug 62</span></li>
+        <li>해결된 버그의 리드 타임(해결일 − 생성일)을 컴포넌트별 중앙값과 P90(느린 쪽 10% 경계)으로 봅니다.<pre class="code"><code>done = j[j["type"] == "Bug"].dropna(subset=["resolved"])
+lead = (done["resolved"] - done["created"]).dt.days
+g = lead.groupby(done["component"])
+print(pd.DataFrame({"중앙값": g.median(),
+                    "P90": g.quantile(0.9).round(1),
+                    "건수": g.size()}))</code></pre><span class="out">예상 결과 (실행 결과)</span><pre class="code"><code>           중앙값   P90  건수
+component
+BOOT       8.0  15.4  17
+FTL        7.0  12.0  49
+HOST       5.0  19.2  25
+NAND       7.0  16.8  33
+POWER      4.0  15.0   7</code></pre></li>
+        <li>미해결 이슈의 에이징(열려 있는 날 수)을 셉니다.<pre class="code"><code>op = j[j["resolved"].isna()]
+age = (today - op["created"]).dt.days
+print("미해결", len(op), "건, 최장", age.max(), "일")</code></pre><span class="out">예상 결과 (실행 결과): 미해결 24 건, 최장 19 일</span></li>
+        <li>변경 이력에서 사이클 타임과 재오픈 횟수를 셉니다. 응답 모양은 Jira changelog 를 줄여 흉내 낸 <b>가상 예시</b>입니다.<pre class="code"><code>import json
+from datetime import datetime
+
+raw = """{"values": [
+ {"created": "2026-12-01T09:00", "items": [{"field":
+  "status", "toString": "In Progress"}]},
+ {"created": "2026-12-03T17:00", "items": [{"field":
+  "status", "toString": "Resolved"}]},
+ {"created": "2026-12-05T10:00", "items": [{"field":
+  "status", "toString": "Reopened"}]},
+ {"created": "2026-12-08T15:00", "items": [{"field":
+  "status", "toString": "Resolved"}]}]}"""
+moves = [(datetime.fromisoformat(v["created"]),
+          it["toString"])
+         for v in json.loads(raw)["values"]
+         for it in v["items"] if it["field"] == "status"]
+start = min(t for t, s in moves if s == "In Progress")
+end = max(t for t, s in moves if s == "Resolved")
+print("사이클 타임", (end - start).total_seconds() / 86400, "일")
+print("재오픈", sum(s == "Reopened" for t, s in moves), "번")</code></pre><span class="out">예상 결과 (실행 결과)</span><pre class="code"><code>사이클 타임 7.25 일
+재오픈 1 번</code></pre></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 4단계에서 <code>max</code> 를 <code>min</code> 으로 바꾸면 첫 해결(12월 3일)까지 약 2.33일이 됩니다. 재오픈을 무시하면 처리가 세 배 빨라 보입니다. 보고서에 "마지막 해결 기준"인지 적어야 하는 이유입니다.</p>
+      <p class="try"><b>바꿔 보기</b> 1단계의 <code>weeks=4</code> 를 <code>weeks=3</code> 으로 바꿔 보세요. 결과가 51 이면 레슨 1의 "최근 3주 51건"과 같은 숫자입니다.</p>
+      <details><summary>결과 확인</summary><p>HOST 는 중앙값(5일)이 가장 짧은데 P90(19.2일)은 가장 깁니다. 대부분 빨리 닫히지만 일부가 오래 끌고, 레슨 2에서 심어 둔 대로 재오픈도 많습니다. 평균 하나로 보고했다면 이 모양이 가려졌을 것입니다(평균과 백분위는 레슨 7). 1단계의 62건은 날짜 경계가 실행 시각에 따라 달라지는 상대 기간이라, 보고서에는 날짜를 직접 적습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">실제 Jira 화면과 API 로 같은 숫자 뽑기</p>
+      <p class="pm">회사 Jira 는 사내 계정·권한이 필요하고, API 는 토큰을 써야 해 휴대폰에서 하기 어렵습니다. PC 에서 회사 Jira 의 "이슈 검색 &gt; JQL 로 전환"에 붙여 넣어 봅니다. 아래 결과는 레슨 2 가상 데이터로 계산한 대략값입니다.</p>
+      <pre class="code"><code>project = FW AND type = Bug
+  AND created &gt;= "2026-11-23" AND created &lt;= "2026-12-13"
+ORDER BY component ASC, created DESC</code></pre>
+      <ol class="walk">
+        <li><code>created &gt;= "2026-11-23"</code> 상대 기간(-3w) 대신 날짜를 적어, 언제 실행해도 같은 범위가 됩니다.</li>
+        <li><code>ORDER BY component ASC, created DESC</code> 컴포넌트별로 묶고 그 안에서 최신순으로 정렬합니다. 집계는 하지 않습니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 결과 건수와, 첫 화면에 몰려 나오는 컴포넌트는 무엇일까요? 날짜만 적으면 12월 13일 하루 중 늦게 만든 이슈가 빠질 수 있을까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code"><code>약 51건 (BOOT 6, FTL 28, HOST 8, NAND 7, POWER 2)
+정렬상 BOOT 가 먼저, 가장 긴 덩어리는 FTL</code></pre></div><p>해설: 숫자는 레슨 2 가상 데이터의 10~12주차 버그를 센 것입니다. JQL 에서 시각 없이 "2026-12-13"만 쓰면 그날 0시로 해석되어 13일 낮에 만든 이슈가 빠질 수 있으니, 끝 경계는 <code>created &lt; "2026-12-14"</code> 처럼 다음 날 미만으로 적는 편이 안전합니다(사이트 시간대 설정도 확인).</p></details>
+      <pre class="code"><code>import os, requests
+url = "https://내사이트.atlassian.net/rest/api/3/search/jql"
+auth = (os.environ["JIRA_EMAIL"], os.environ["JIRA_TOKEN"])
+q = {"jql": "project = FW AND type = Bug",
+     "fields": "key,priority,components,created,resolutiondate",
+     "maxResults": 100}
+rows = []
+while True:
+    r = requests.get(url, params=q, auth=auth, timeout=30)
+    r.raise_for_status()
+    data = r.json()
+    rows += data["issues"]
+    tok = data.get("nextPageToken")
+    if not tok:                  # 다음 쪽 없음 = 끝
+        break
+    q["nextPageToken"] = tok
+print(len(rows))</code></pre>
+      <ol class="walk">
+        <li><code>os.environ[...]</code> 이메일과 API 토큰을 코드에 쓰지 않고 환경 변수에서 읽습니다. 토큰은 비밀번호와 같습니다.</li>
+        <li><code>nextPageToken</code> 한 번에 다 오지 않으므로, 응답이 준 토큰을 다음 요청에 넘겨 다음 쪽을 받습니다. 마지막 쪽에는 토큰이 없습니다. 이 주소는 옛 주소와 달리 전체 건수(total)를 주지 않습니다.</li>
+        <li><code>raise_for_status()</code> 권한 오류나 폐기된 주소면 여기서 멈춥니다. 반쯤 받은 데이터로 보고서를 만들지 않게 합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 가상 프로젝트 FW 의 버그가 150건이고 maxResults 가 100 이면 요청은 몇 번 가고, 마지막에 무엇이 출력될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b> (실행 확인 못 함: 실제 Jira 사이트와 토큰이 필요)<pre class="code"><code>요청 2번 (100건 + 50건)
+150</code></pre></div><p>해설: 첫 응답이 100건과 nextPageToken 을, 둘째 응답이 50건을 토큰 없이 준다고 가정했습니다. 서버가 한 쪽에 주는 최대 건수, 응답 필드 이름, 날짜 필드 이름은 공식 API 문서에서 확인하세요. 받은 건수를 화면 검색 건수와 비교하는 검산은 API 에서도 똑같이 필요합니다. 응답에 total 이 없으므로 건수는 화면이나 <code>/rest/api/3/search/approximate-count</code> 로 따로 확인합니다(2026-12 기준, 확인 필요).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>리드는 등록부터, 사이클은 착수부터</b> 리드 타임 = 생성 → 해결, 사이클 타임 = 작업 시작 → 해결.</p><p><b>상대 기간은 움직이는 자</b> -4w 는 실행할 때마다 자가 움직입니다. 보고서에는 날짜를 박습니다.</p><p><b>내려받으면 센다</b> CSV·API 결과 행 수를 화면 건수와 맞춰 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 금요일 51건, 월요일 47건</p>
+      <p><b>가상 예시</b> 김 과장이 금요일 보고에 "최근 3주 버그 51건(JQL: type = Bug AND created &gt;= -3w)"이라고 썼습니다. 월요일에 임원이 같은 필터를 눌러 보니 47건입니다. 이슈를 지운 사람은 없습니다. 범인은?</p>
+      <details><summary>힌트 1</summary><p>-3w 는 언제를 기준으로 3주일까요?</p></details>
+      <details><summary>힌트 2</summary><p>금요일과 월요일 사이에 3주 창의 앞쪽 끝이 어디로 움직였는지 생각하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 상대 기간 <code>-3w</code> 입니다. 월요일에 실행하면 창이 사흘 뒤로 밀려, 금요일 기준 창의 맨 앞 사흘에 생긴 버그가 빠지고 주말에 새로 생긴 것만 더해집니다. 보고서에는 <code>created &gt;= "2026-11-23" AND created &lt; "2026-12-14"</code> 처럼 날짜를 적고, 추출 시각을 함께 남깁니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>JQL 이 하는 일로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="JQL 은 이슈를 고르고 정렬할 뿐 GROUP BY 같은 집계는 하지 않습니다. 집계는 내보낸 뒤 Excel 이나 pandas 로 합니다.">컴포넌트별 평균 처리 시간을 계산한다</button>
+        <button class="opt" type="button" data-ok>조건에 맞는 이슈를 고르고 정렬한다</button>
+        <button class="opt" type="button" data-why="여러 원천을 잇는 일은 JQL 범위 밖입니다. Jira 안의 이슈만 검색합니다. 합치기는 레슨 6에서 다룹니다.">Jira 이슈와 Splunk 로그를 이어 붙인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. JQL 은 고르기(WHERE)와 정렬(ORDER BY)까지. SQL 처럼 보여도 집계는 없습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>12월 1일 생성, 12월 3일 작업 시작, 12월 5일 해결된 버그의 리드 타임과 사이클 타임은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="두 값을 바꿔 적었습니다. 리드 타임이 생성부터라 더 길고, 사이클 타임이 착수부터라 더 짧습니다.">리드 2일, 사이클 4일</button>
+        <button class="opt" type="button" data-why="같은 값이 되려면 생성과 동시에 작업을 시작해야 합니다. 이 버그는 이틀을 기다렸습니다.">둘 다 4일</button>
+        <button class="opt" type="button" data-ok>리드 4일, 사이클 2일</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 리드는 등록부터, 사이클은 착수부터. 차이 2일이 기다린 시간입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>검색 결과는 3,000건인데 내려받은 CSV 는 1,000행입니다. 가장 먼저 할 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>내보내기 건수 제한을 의심하고, 비동기 내보내기·기간 나눠 받기·API 중 하나로 전체를 받은 뒤 행 수를 다시 맞춘다</button>
+        <button class="opt" type="button" data-why="1,000행은 표본이 아니라 정렬 순서상 앞쪽만 잘린 것입니다. 오래된 이슈나 특정 컴포넌트가 통째로 빠질 수 있습니다.">1,000건도 충분한 표본이므로 그대로 쓴다</button>
+        <button class="opt" type="button" data-why="화면 건수가 맞고 파일이 잘린 것입니다. 숫자를 맞추려면 빠진 행을 받아야지 화면 숫자를 바꿀 일이 아닙니다.">보고서의 총건수를 1,000 으로 고친다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 내려받으면 센다. 딱 떨어지는 1,000 은 제한에 걸렸다는 신호입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 함정</small>Jira 데이터로 보고할 때 설명으로 <b>옳지 않은</b> 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 팀마다 완료 상태 이름이 달라도 statusCategory 는 할 일·진행 중·완료 세 범주로 묶어 줍니다.">완료 여부는 상태 이름보다 statusCategory 로 세는 편이 안전하다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 작업 시작 시각은 지금 상태에 남지 않고 변경 이력에만 있습니다.">사이클 타임을 재려면 변경 이력이 필요하다</button>
+        <button class="opt" type="button" data-ok>대시보드 가젯 숫자는 정의가 분명하므로 임원 보고에 그대로 옮기면 된다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 토큰은 비밀번호와 같아 코드나 문서에 적으면 유출됩니다. 환경 변수나 비밀 저장소에 둡니다.">API 토큰은 코드에 적지 않고 환경 변수 등에 보관한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 가젯은 정의가 화면 뒤에 숨고 다른 원천과 합칠 수 없습니다. 보고 숫자는 저장한 필터와 내보낸 데이터로 계산하고, 정의를 문서에 남깁니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">SQLD</span><span class="chip">정보처리기사</span><span class="chip">빅데이터분석기사</span></div>
+    <p>SQLD 의 WHERE·ORDER BY 와 날짜 조건은 JQL 과 같은 사고방식입니다. 정보처리기사에서는 형상·변경 관리와 결함 관리 흐름, 빅데이터분석기사에서는 데이터 수집과 API 활용이 연결됩니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>JQL 함수 목록</b> startOfWeek, endOfMonth, membersOf 같은 함수를 Atlassian 공식 문서에서 찾아 내 보고 필터를 날짜 경계로 바꿔 보세요.</li>
+      <li><b>Jira Cloud platform changelog</b> 검색·이력 API 변경 공지를 구독하면 자동화 스크립트가 갑자기 깨지는 일을 줄입니다.</li>
+      <li><b>워크플로와 상태 범주</b> 내 팀의 상태 이름이 어느 범주(할 일·진행 중·완료)에 속하는지 표로 정리해 두세요. 레슨 8 지표 정의서의 재료입니다.</li>
+      <li><b>DORA 의 변경 리드 타임</b> 커밋부터 배포까지를 재는 다른 리드 타임입니다. 이름이 같아 헷갈리니 레슨 8에서 구분합니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>Jira 에서 결함을 정확히 뽑고 리드 타임을 쟀습니다. 그런데 결함은 등록되기 전에 기기 로그에서 먼저 신호를 보내기도 합니다. 다음 레슨 <a href="#l5">Splunk 에서 보고용 숫자 뽑기</a>에서 그 신호를 셉니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

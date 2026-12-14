@@ -1,0 +1,137 @@
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>전처리와 Pipeline</h2>
+  <p class="hook">시험 문제를 미리 보고 공부하면 점수가 높게 나옵니다. 전처리(모델에 넣기 전에 데이터를 손보는 일)에서도 같은 일이 소리 없이 일어나, 모델 성능이 실제보다 좋아 보입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>머신러닝 모델은 숫자만 받아들이고, 숫자의 크기에 민감합니다. 나이(0~100)와 연봉(0~1억)을 그대로 넣으면 연봉이 거리 계산을 좌우해 버립니다. 문자로 된 범주(종류)도 숫자로 바꿔야 하고, 빈칸도 메워야 합니다.</p><p>더 무서운 것은 <b>데이터 누수(data leakage)</b>입니다. 시험 문제를 미리 보고 공부한 것처럼 평가 점수가 실제보다 높게 나와, 실제 서비스에서는 성능이 급격히 떨어집니다. 이 레슨은 그것을 막는 표준 방법, <b>scikit-learn(사이킷런) Pipeline</b> 까지 다룹니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>전처리는 <b>요리 전 재료 손질</b>입니다. 양파는 같은 크기로 썰고(스케일링, 값의 크기 맞추기), 생선은 뼈를 바르고(인코딩, 문자를 숫자로 바꾸기), 상한 부분은 도려냅니다(결측·이상치 처리). 데이터 누수는 <b>손님(테스트셋, 평가용 데이터)이 먹을 음식을 미리 맛보고 간을 맞추는 것</b>입니다. 간은 주방(학습셋, 공부용 데이터)에서만 맞춰야 합니다. 한계: 요리는 손질 순서가 자유롭지만 전처리는 순서가 바뀌면 결과가 달라집니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key"><li><span class="term">fit / transform / fit_transform</span>: <code>fit</code> 은 데이터에서 규칙(평균, 최솟값, 범주 목록)을 <b>배웁니다</b>. <code>transform</code> 은 배운 규칙으로 <b>변환만</b> 합니다. <code>fit_transform</code> 은 둘을 연달아 합니다. 규칙은 <b>학습셋에서만</b> 배웁니다.</li><li><span class="term">데이터 누수</span>: 학습할 때는 알 수 없는 정보(테스트셋 통계, 미래 값, 정답에서 만든 열)가 학습에 스며드는 것입니다. 가장 흔한 형태는 데이터를 나누기 전에 전체 데이터로 <code>fit</code> 하는 것입니다.</li><li><span class="term">Pipeline / ColumnTransformer</span>: Pipeline 은 전처리와 모델을 한 줄로 묶어 <code>fit</code> 한 번으로 학습셋만 보게 합니다. ColumnTransformer 는 열 종류(숫자, 범주)마다 다른 전처리를 적용하는 도구입니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 모의고사 5명의 점수가 60, 70, 80, 90, 100 입니다. 평균은 80, 표준편차(평균에서 퍼진 정도)는 약 14.14 입니다. 95점을 받은 새 학생의 표준 점수는 (95-80)/14.14 ≈ 1.06 이고, 이것은 "평균보다 표준편차 1.06개만큼 높다"는 뜻입니다.</p><p>이때 새 학생의 95점을 평균 계산에 먼저 섞어 버리면 평균이 80 보다 올라가서 점수가 덜 높아 보입니다. 시험 문제를 미리 본 것과 같습니다. 이것이 곧 <b>fit 은 학습셋에서만, 테스트는 transform 만</b> 하는 이유입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain"><li><b>2007~2010년 · scikit-learn</b>데이비드 쿠르나포가 2007년 Google Summer of Code 로 시작한 프로젝트를 프랑스 INRIA 팀이 2010년에 공개했습니다. 이때 통일된 fit/transform/predict 사용법(인터페이스)이 자리 잡았습니다. <em>그런데</em> 전처리 단계를 하나씩 따로 호출하다 보니 학습셋만으로 fit 해야 한다는 규칙을 어기기 쉬웠습니다.</li><li><b>2012년 · 누수 연구</b>카우프만 등이 데이터 마이닝(데이터에서 쓸모 있는 패턴을 캐내는 일)에서 누수가 무엇인지, 어떻게 찾고 피하는지를 정리한 논문을 발표했습니다. <em>그런데</em> 규칙은 알려졌지만 사람이 매번 지키기에는 번거로웠습니다.</li><li><b>2018년 무렵 · ColumnTransformer</b>scikit-learn 0.20 에서 ColumnTransformer 가 추가되어 숫자열·범주열마다 다른 전처리를 Pipeline 에 넣을 수 있게 되었습니다. <em>그런데</em> 전처리된 표 데이터를 보관·조회하는 곳이 필요합니다. 다음은 SQL 입니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">스케일링</div>
+    <div class="formula">표준화 z = (x - μ) / σ   ·   정규화 x′ = (x - min) / (max - min)   ·   로버스트 x′ = (x - 중앙값) / IQR<small>표준화는 평균 0 표준편차 1, 정규화(Min-Max)는 0~1 구간, 로버스트는 이상치에 강한 중앙값·IQR(사분위 범위) 기준</small></div><div class="tbl"><table><tr><th>스케일러</th><th>적합한 상황</th><th>주의</th></tr><tr><td><code>StandardScaler</code></td><td>대체로 기본 선택. 선형모델, SVM, 신경망, kNN, PCA</td><td>이상치가 평균·표준편차를 흔듦</td></tr><tr><td><code>MinMaxScaler</code></td><td>범위가 정해져야 할 때(이미지 픽셀, 신경망 입력)</td><td>이상치 하나가 나머지를 한쪽에 몰아붙임</td></tr><tr><td><code>RobustScaler</code></td><td>이상치가 많을 때</td><td>결과 범위가 일정하지 않음</td></tr></table></div><details class="proc"><summary><span class="pid">손으로 따라가기</span><span class="pn">학습셋 [10, 20, 30, 40] 으로 표준화</span></summary><div class="pbody"><ol><li>평균 μ = (10+20+30+40)/4 = 25</li><li>편차 제곱: 225, 25, 25, 225, 평균 = 500/4 = 125, σ = √125 ≈ 11.18</li><li>z = (x - 25) / 11.18 → -1.342, -0.447, 0.447, 1.342 (평균 0, 표준편차 1)</li><li>테스트 값 50 은 <b>학습셋의 μ=25, σ=11.18 로</b> 변환: (50-25)/11.18 = <b>2.236</b></li><li>Min-Max 였다면 (50-10)/(40-10) = 1.333. 0~1 밖의 값이 나오는 것은 정상입니다.</li></ol></div></details><div class="trap"><b>자주 틀리는 함정</b>트리 계열(결정트리, 랜덤포레스트, 부스팅)은 값의 <b>순서</b>만 보므로 스케일링이 필요 없습니다. 반면 거리나 경사하강법(조금씩 값을 고쳐 가며 답을 찾는 방법)을 쓰는 모델은 필요합니다. 또 sklearn 의 <code>StandardScaler</code> 는 모집단 표준편차(n 으로 나눔)를 씁니다. pandas 의 <code>.std()</code> 는 표본 표준편차(n-1 로 나눔)라서 값이 약간 다릅니다.</div>
+  </div>
+  <div class="blk"><div class="lab">인코딩, 결측, 이상치</div>
+    <pre class="code"><code>s = pd.Series(["a", "b", "a"])
+print(pd.get_dummies(s))
+#        a      b
+# 0   True  False
+# 1  False   True
+# 2   True  False</code></pre><div class="tbl"><table><tr><th>인코딩</th><th>방식</th><th>쓰는 곳 / 주의</th></tr><tr><td>라벨(Label/Ordinal)</td><td>a→0, b→1, c→2</td><td>순서가 있는 범주(상·중·하). 순서 없는 범주에 쓰면 거리 오해</td></tr><tr><td>원핫(One-Hot)</td><td>범주마다 0/1 열</td><td>순서 없는 범주. 범주가 많으면 열 폭발. <code>drop_first</code> 로 다중공선성(열끼리 정보가 겹침) 방지</td></tr><tr><td>타깃(Target)</td><td>범주를 그 범주의 타깃(정답 값) 평균으로 치환</td><td>범주가 매우 많을 때. <b>누수 위험</b>이 커서 교차검증(여러 번 나눠 평가) 안에서 계산. scikit-learn 1.3 이상의 <code>TargetEncoder</code> 는 이 나눠 계산하기를 안에서 해 줌</td></tr></table></div><ul class="plain"><li><b>결측 대치</b>(빈 값을 채우는 일):<code>SimpleImputer(strategy="median")</code>(수치), <code>"most_frequent"</code>(범주), 고급으로 <code>KNNImputer</code>. 대치값도 <b>학습셋에서만</b> 계산합니다.</li><li><b>이상치 처리</b>: IQR 규칙(Q1-1.5·IQR 미만, Q3+1.5·IQR 초과) 또는 z 점수(|z| &gt; 3). 처리 방법은 제거, 상·하한으로 자르기(winsorizing), 로그 변환 등이 있습니다.</li><li><b>알 수 없는 범주</b>: 테스트에만 있는 범주는 <code>OneHotEncoder(handle_unknown="ignore")</code> 로 모두 0 처리합니다.</li></ul><div class="trap"><b>자주 틀리는 함정</b>z 점수로 이상치를 찾을 때, <b>표본(뽑아 놓은 데이터)이 작으면</b> 극단값이 평균과 표준편차를 같이 끌어당겨 z 가 작아집니다. 4개짜리 <code>[1, 2, 3, 100]</code> 에서 100 의 z 는 약 1.73 뿐이라 |z| &gt; 3 규칙으로는 못 잡습니다. 이럴 때는 IQR 이 낫습니다.</div>
+  </div>
+  <div class="blk"><div class="lab">분할과 데이터 누수</div>
+    <pre class="code"><code>from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+sc = StandardScaler()
+X_tr_s = sc.fit_transform(X_tr)   # 학습셋에서만 배움
+X_te_s = sc.transform(X_te)       # 배운 값으로 변환만
+# 나쁜 예: sc.fit_transform(X) 로 전체를 먼저 변환</code></pre><ul class="plain"><li><b>train_test_split</b>: 데이터를 학습용과 평가용으로 나눕니다. <code>random_state</code> 로 같은 결과를 다시 얻게 하고, <code>stratify=y</code> 로 클래스(정답 종류) 비율을 유지합니다(한쪽이 적은 분류에서는 꼭 필요합니다). 시계열은 섞지 않고 시간 순으로 자릅니다.</li><li><b>누수 사례</b>: ① 분할 전 전체 스케일링·대치 ② 정답에서 만든 열을 특징(입력 열)으로 사용 ③ 같은 사람의 행이 학습·평가에 나뉘어 들어감 ④ 시계열에서 미래 정보 사용.</li><li><b>누수 증상</b>: 평가 점수가 비현실적으로 높고, 실서비스에서 크게 떨어집니다.</li></ul><details class="proc"><summary><span class="pid">손으로 따라가기</span><span class="pn">누수가 값에 미치는 영향</span></summary><div class="pbody"><ol><li>전체 데이터 [10, 20, 30, 40, 50], 학습셋은 앞 4개, 테스트 값은 50</li><li><b>올바른 방법</b>: 학습셋 μ=25, σ=11.18 → z = (50-25)/11.18 = 2.236</li><li><b>누수 방법</b>: 전체 5개로 fit, μ=30, σ=√200 = 14.14 → z = (50-30)/14.14 = 1.414</li><li>테스트 값 50 이 평균·표준편차 계산에 섞여 들어가서 덜 극단적으로 보입니다. 모델은 "미래를 미리 본" 유리한 입력을 받게 됩니다.</li></ol></div></details>
+  </div>
+  <div class="blk"><div class="lab">Pipeline 과 ColumnTransformer</div>
+    <pre class="code"><code>from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import (StandardScaler,
+                                   OneHotEncoder)
+from sklearn.linear_model import LogisticRegression</code></pre><pre class="code"><code>num = Pipeline([("imp", SimpleImputer(strategy="median")),
+                ("sc", StandardScaler())])
+pre = ColumnTransformer([
+    ("num", num, ["age", "income"]),
+    ("cat", OneHotEncoder(handle_unknown="ignore"),
+     ["city"])])
+model = Pipeline([("pre", pre),
+                  ("clf", LogisticRegression())])
+model.fit(X_tr, y_tr)            # 전처리도 학습셋만 보고 fit
+print(model.score(X_te, y_te))   # 테스트는 transform 만 적용</code></pre><ul class="plain"><li><b>Pipeline</b>: <code>(이름, 객체)</code> 목록입니다. 마지막만 모델(estimator)이고 앞은 변환기(transformer)입니다. <code>fit</code> 은 앞에서부터 <code>fit_transform</code> 으로 차례로 흘려 내려갑니다.</li><li><b>ColumnTransformer</b>: 열 묶음마다 다른 변환을 하고 결과를 가로로 이어 붙입니다.</li><li><b>교차검증과 함께</b>: <code>cross_val_score(model, X, y, cv=5)</code> 는 폴드(나눈 조각)마다 전처리를 다시 fit 하므로 누수를 막아 줍니다. 전체를 먼저 변환하고 교차검증하면 누수입니다.</li><li><b>그대로 저장</b>: 파이프라인 전체를 저장하면 서비스에 올릴 때(배포) 전처리 규칙도 함께 갑니다. <code>joblib.dump(model, "model.joblib")</code> 로 저장하고 <code>joblib.load</code> 로 불러옵니다. 함정 두 가지: 저장할 때와 같은 scikit-learn 버전에서 불러와야 하고, 출처를 모르는 파일은 불러오는 순간 코드가 실행될 수 있으니 열지 않습니다(<a href="mlops.html#l6">mlops.html 레슨 6</a>).</li></ul>
+  </div>
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>데이터 누수 연구 (2012)</b>카우프만과 동료들은 학습 때 쓸 수 없는 정보가 모델 학습에 스며드는 문제를 누수라고 정의했습니다. 그리고 이를 찾아내고 피하는 방법을 논문으로 정리했습니다. 누수가 있으면 평가 점수는 높은데 실제 환경에서는 성능이 크게 떨어집니다. 교훈: 분할을 먼저 하고, 변환 규칙은 학습셋에서만 배웁니다.<small class="src">출처: Kaufman, Rosset, Perlich, Stitelman, Leakage in Data Mining: Formulation, Detection, and Avoidance, ACM TKDD 6(4), 2012</small></div>
+  </div>
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice"><p class="pt">누수 실험: 학습셋만으로 fit 하기</p><p class="pm">준비물: 파이썬 + scikit-learn · 약 15분</p><ol class="steps"><li>내장 와인 데이터를 불러와 학습·평가로 나눕니다. 비율을 유지(stratify)합니다.<pre class="code"><code>from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+X, y = load_wine(return_X_y=True)
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y)
+print(X_tr.shape, X_te.shape)</code></pre><span class="out">예상 결과: (124, 13) (54, 13)</span></li><li>올바른 방법: 학습셋으로만 평균을 배우고(fit) 두 곳에 적용합니다(transform).<pre class="code"><code>from sklearn.preprocessing import StandardScaler
+sc = StandardScaler().fit(X_tr)
+print(sc.mean_[:2].round(2))
+Z_tr, Z_te = sc.transform(X_tr), sc.transform(X_te)
+print(Z_tr.mean(axis=0)[:2].round(2))
+print(Z_te.mean(axis=0)[:2].round(2))</code></pre><span class="out">예상 결과: [12.96  2.29]<br>[0. 0.]<br>[0.18 0.15]</span></li><li>나쁜 방법: 전체로 fit 하면 평균이 달라집니다. 테스트 정보가 섞인 것입니다.<pre class="code"><code>sc_all = StandardScaler().fit(X)
+print(sc_all.mean_[:2].round(2))</code></pre><span class="out">예상 결과: [13.    2.34]</span></li><li>Pipeline 으로 묶으면 같은 일이 자동으로 올바르게 됩니다.<pre class="code"><code>from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+clf = LogisticRegression(max_iter=1000)
+pipe = Pipeline([("sc", StandardScaler()), ("clf", clf)])
+pipe.fit(X_tr, y_tr)
+print(round(pipe.score(X_te, y_te), 2))</code></pre><span class="out">예상 결과: 0.98</span></li></ol><p class="try"><b>바꿔 보기</b> <code>test_size</code> 를 0.5 로 바꿔 보세요. 학습셋 평균과 전체 평균의 차이가 어떻게 달라지나요? Pipeline 점수는 얼마나 변하나요?</p><details><summary>결과 확인</summary><p>올바른 방법에서 학습셋 변환 결과의 평균은 0, 테스트셋은 0 이 아닌 값(약 0.18, 0.15)입니다. 테스트셋 평균이 0 이 아닌 것이 정상입니다. 전체로 fit 하면 평균이 13.00, 2.34 로 학습셋 평균(12.96, 2.29)과 달라지는데, 그 차이가 테스트 정보가 섞인 흔적입니다. 평가 점수는 약 0.98 입니다.</p></details></div>
+  </div>
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>분할 먼저, fit 은 학습만, 테스트는 transform 만</b> 이 한 줄이 누수 방지의 전부입니다. Pipeline 이 이 순서를 자동으로 지켜 줍니다.</p><p><b>표준화는 0·1, 정규화는 0~1</b> 표준화 = 평균 0, 표준편차 1. 정규화(Min-Max) = 최소 0, 최대 1.</p></div>
+  </div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 누수가 값을 얼마나 바꿀까</p>
+      <p>[내기] 친구는 "누수가 있어도 값은 거의 같다"고 합니다. 계산으로 판가름하세요. 전체 데이터가 <code>[10, 20, 30, 40, 50]</code> 입니다. 앞 4개를 학습셋, 마지막 50 을 테스트로 쓸 때, (가) 올바르게 학습셋만으로 표준화한 50 의 z 값과 (나) 전체로 fit 해 누수가 생긴 z 값을 각각 구하세요. 표준편차는 모집단(n 으로 나눔) 기준입니다.</p>
+      <details><summary>힌트 1</summary><p>(가)의 평균은 25 입니다. 편차 제곱의 평균은 (225+25+25+225)/4 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(나)는 5개의 평균 30 과 편차 제곱 (400+100+0+100+400)/5 = 200 을 씁니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) σ = √125 = 11.18, z = (50-25)/11.18 = <b>2.236</b>. (나) σ = √200 = 14.14, z = (50-30)/14.14 = <b>1.414</b>. 누수가 있으면 같은 테스트 값이 덜 극단적으로 보입니다. 실제로는 테스트 값이 학습 범위를 많이 벗어나 있는데도 모델이 알아채기 어려워집니다.</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small><code>StandardScaler</code> 로 변환한 열의 평균과 표준편차는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>평균 0, 표준편차 1</button>
+        <button class="opt" type="button" data-why="이것은 MinMaxScaler(정규화)의 결과입니다. StandardScaler 는 구간을 맞추는 것이 아니라 평균과 표준편차를 맞춥니다.">최솟값 0, 최댓값 1</button>
+        <button class="opt" type="button" data-why="표준편차가 0 이면 모든 값이 같다는 뜻이라 변환의 의미가 없습니다. 표준화는 평균 0, 표준편차 1 로 맞춥니다.">평균 1, 표준편차 0</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>z = (x - 평균) / 표준편차 이므로 변환 후 평균은 0, 표준편차는 1 입니다. 값의 범위는 정해지지 않아 -3 ~ 3 밖도 나옵니다. 표준화는 평균 0, 표준편차 1.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>학습셋 <code>[10, 20, 30, 40]</code> 으로 <code>MinMaxScaler</code> 를 fit 한 뒤 테스트 값 50 을 변환하면?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="MinMaxScaler 는 기본적으로 범위를 자르지 않습니다. 학습셋 최댓값 40 을 넘는 값은 1 을 넘어 그대로 나옵니다."><code>1.0</code></button>
+        <button class="opt" type="button" data-why="50 을 40 으로 나눈 값입니다. 공식은 (x - min)/(max - min) 이므로 최솟값 10 을 먼저 빼야 합니다."><code>1.25</code></button>
+        <button class="opt" type="button" data-ok><code>1.33</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>(50 - 10) / (40 - 10) = 40/30 = 1.333 입니다. 테스트 값이 학습 범위를 벗어나면 0~1 밖이 나오는 것이 정상이며, 학습셋의 min/max 를 쓰는 것이 올바른 방식입니다. 새 값은 학습셋의 min, max 로 잰다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>다음 중 <b>데이터 누수</b>가 생기는 순서는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 순서가 올바른 방법입니다. 규칙(평균 등)을 학습셋에서만 배우고 테스트에는 적용만 하므로 누수가 없습니다.">분할 후 학습셋에 <code>fit_transform</code>, 테스트셋에 <code>transform</code></button>
+        <button class="opt" type="button" data-ok>전체 데이터에 <code>fit_transform</code> 을 한 뒤 학습/테스트로 분할</button>
+        <button class="opt" type="button" data-why="Pipeline 은 폴드마다 학습 부분으로만 전처리를 fit 하므로 누수를 막아 줍니다. 안전한 방법입니다.">Pipeline 으로 묶어 <code>cross_val_score</code> 실행</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>분할 전에 전체로 fit 하면 테스트 데이터의 통계가 학습에 섞입니다. 규칙은 "split 먼저, fit 은 학습셋만"입니다. 먼저 나누고, 그다음에 배운다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>범주형 변수의 원핫 인코딩에 대한 설명으로 <b>옳지 않은 것</b>은? (ADsP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 범주 사이에 크기 관계를 만들지 않아 순서 없는 범주에 알맞습니다. 정답이 아닙니다.">순서가 없는 범주형 변수에 적합하다</button>
+        <button class="opt" type="button" data-why="이 보기도 옳은 설명입니다. 범주 하나당 열 하나가 생겨 고유값이 많은 열에서는 차원이 폭발합니다. 정답이 아닙니다.">범주 수가 많으면 열이 크게 늘어 차원이 커질 수 있다</button>
+        <button class="opt" type="button" data-ok>범주 수만큼 열이 1개로 합쳐져 차원이 줄어든다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 나머지 열로 빠진 열이 결정되므로 선형모델에서 중복 정보를 제거합니다. 정답이 아닙니다."><code>drop_first</code> 로 한 열을 빼면 다중공선성을 줄일 수 있다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>원핫은 범주 하나당 0/1 열 하나를 만들기 때문에 차원이 <b>늘어납니다</b>. 줄이려면 범주 묶기, 타깃 인코딩, 임베딩 등을 씁니다. 원핫은 열이 늘어난다.</p></div>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AICE</span><span class="chip">빅데이터분석기사</span><span class="chip">ADP</span><span class="chip">Google ML Engineer</span><span class="chip">Databricks ML</span></div>
+    <p>빅데이터분석기사·AICE 실기는 스케일링·인코딩·결측 처리 코드를, ADsP 와 ADP 는 이상값·결측 처리 개념을, Google ML Engineer 와 Databricks ML 은 학습할 때와 서비스할 때(서빙)의 전처리가 맞는지(training-serving skew)와 누수를 사례 문제로 묻습니다.</p>
+  </div>
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more"><li><b>training-serving skew</b> 학습 때와 서빙 때 전처리가 달라 생기는 문제입니다. 파이프라인 저장과 피처스토어(입력 열을 모아 두는 저장소)가 해법입니다.</li><li><b>시계열 분할</b> TimeSeriesSplit 처럼 시간 순으로 자르는 교차검증입니다. ml.html 레슨 9 에서 이어집니다.</li><li><b>PowerTransformer</b> 치우친 분포를 종 모양(정규분포)에 가깝게 바꿉니다. 로그 변환과 비교해 보세요.</li><li><b>그룹 분할</b> 같은 사용자의 데이터가 학습과 평가에 나뉘어 들어가지 않게 하는 GroupKFold 를 찾아보세요.</li></ul>
+  </div>
+  <div class="blk"><div class="link"><b>연결 고리</b><span>전처리와 Pipeline 으로 누수 없는 입력을 만들었습니다. 다음 레슨은 이 데이터를 저장·조회하는 <b>SQL</b> 입니다. 이후 모델 평가는 <a href="ml.html#l2">ml.html 레슨 2</a>, 특성공학은 <a href="ml.html#l8">레슨 8</a> 에서 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

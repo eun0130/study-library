@@ -1,0 +1,256 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>계획과 추론: ReAct·Plan-and-Execute·Reflection</h2>
+  <p class="hook">모델에게 "단계별로 생각해 보자(Let's think step by step)"라고 덧붙이는 한 문장이 추론 문제의 정확도를 올린다는 보고가 2022년에 나왔습니다(Kojima 등의 zero-shot chain-of-thought 논문). 그렇다면 에이전트에게는 어떤 "생각 방식"을 줘야 할까요?</p>
+  <p class="note">먼저 읽기: <a href="llm.html#l4">llm.html#l4</a> 에서 단계별 추론과 ReAct 프롬프트를, <a href="llm.html#l8">llm.html#l8</a> 에서 에이전트 루프를 배웠습니다. 여기서는 루프 안에서 "계획을 언제, 몇 번 세우는가"를 비교하는 설계 판단만 다룹니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>에이전트의 품질은 도구 목록보다 "다음에 무엇을 할지 정하는 방식"에서 갈립니다. 매 걸음마다 새로 생각하면 유연하지만 호출이 많고 길을 잃기 쉽습니다. 처음에 계획을 세우면 싸고 빠르지만 중간에 틀어지면 못 고칩니다. 일의 성격에 맞는 방식을 골라야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>낯선 도시에서 길을 찾는 세 방법입니다. 한 걸음마다 지도 앱을 확인하며 걷는 것이 <b>ReAct</b>, 출발 전에 경로를 다 짜 두고 따라가는 것이 <b>Plan-and-Execute</b>, 도착한 뒤 "왜 돌아왔지"를 적어 두고 다음엔 고쳐 가는 것이 <b>Reflection</b>입니다. 비유의 한계: 사람의 지도 앱은 틀린 길을 알려 주지 않지만, LLM 의 계획은 그럴듯하게 틀릴 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">ReAct</span>(Reasoning + Acting)는 생각(Thought) → 행동(Action) → 관찰(Observation)을 번갈아 반복합니다. 관찰을 보고 매번 다음 걸음을 정하므로 적응력이 높고, 걸음 수만큼 LLM 을 부릅니다.</li>
+      <li><span class="term">Plan-and-Execute</span>는 계획자(planner)가 단계 목록을 한 번에 만들고 실행자(executor)가 순서대로 처리합니다. 실행 중에는 큰 LLM 호출이 적어 싸지만, 계획이 어긋나면 <span class="term">재계획(replan)</span> 단계가 필요합니다.</li>
+      <li><span class="term">Reflection</span>은 결과를 비평가(critic)가 점검하고 피드백을 넣어 다시 시도하는 방식입니다. 한편 <span class="term">추론 모델(reasoning model)</span>은 답하기 전에 긴 내부 추론을 하도록 훈련되어, 계획 일부를 모델 안으로 옮깁니다. 대가는 추론에 쓰는 토큰 비용과 지연입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> "사과 3개와 배 2개를 사면 얼마?"를 풀려면 가격 두 개를 조회하고 계산해야 합니다. 사과 1200원, 배 1500원이면 3 × 1200 + 2 × 1500 = 3600 + 3000 = 6600원입니다.</p><p>ReAct 는 "사과 가격이 필요하다 → 조회 → 배 가격이 필요하다 → 조회 → 계산 → 끝"으로 걸음마다 LLM 을 부르니 4번입니다. Plan-and-Execute 는 처음에 "사과 조회, 배 조회, 계산" 목록을 한 번에 만들고 코드가 실행하니 계획 호출은 1번입니다. 이것이 곧 두 방식의 <b>호출 수 차이</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2022 · Chain-of-Thought(Wei 등, Kojima 등)</b>풀이 과정이 담긴 예시를 보여 주거나(Wei 등) "단계별로 생각하자"는 한 문장을 붙이면(Kojima 등) 추론 문제 정확도가 올랐습니다. <em>그런데</em> 생각만 하고 바깥 정보를 얻지 못해 사실을 지어낼 수 있었습니다.</li>
+      <li><b>2022 · ReAct(Yao 등)</b>생각과 도구 호출을 번갈아 하게 해 외부 정보로 추론을 받쳤습니다. <em>그런데</em> 매 걸음 LLM 을 부르니 느리고 비쌌습니다.</li>
+      <li><b>2023 · Plan-and-Solve, ReWOO 등</b>계획을 먼저 만들고 실행하는 방식이 나왔습니다(논문 이름과 연도만 확인했고 세부 수치는 원문 참고). <em>그런데</em> 계획이 틀리면 스스로 고치지 못했습니다.</li>
+      <li><b>2023 · Reflexion(Shinn 등)</b>실패 뒤 언어로 반성문을 쓰고 기억해 다음 시도에 쓰게 했습니다. <em>그런데</em> 시도를 반복하느라 비용이 늘었습니다.</li>
+      <li><b>2024-09 · OpenAI o1, 2025-01 · DeepSeek-R1</b>답하기 전에 길게 추론하도록 학습된 추론 모델이 등장해 계획 일부를 모델이 맡게 되었습니다. <em>그런데</em> 에이전트는 이전 대화와 경험을 "기억"해야 합니다. 다음 레슨 주제입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">네 방식 비교표</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>강점 / 약점</th></tr>
+      <tr><td class="id">ReAct</td><td>예상 밖 관찰에 적응 / 걸음 수만큼 호출, 길 잃기 쉬움</td></tr>
+      <tr><td class="id">Plan-and-Execute</td><td>호출 적고 병렬 실행 쉬움 / 계획 오류에 취약, 재계획 필요</td></tr>
+      <tr><td class="id">Reflection</td><td>품질 개선, 틀림 교정 / 반복 비용, 비평가도 틀릴 수 있음</td></tr>
+      <tr><td class="id">추론 모델</td><td>복잡한 논리·수학·코드에 강함 / 추론 토큰 비용, 지연</td></tr>
+    </table></div>
+    <div class="trap"><b>자주 틀리는 함정</b>ReAct 의 "Reason"은 도구를 쓰지 않는 chain-of-thought 와 다릅니다. ReAct 는 중간에 도구 결과(관찰)를 받아 추론을 갱신합니다. 또 Reflection 은 같은 모델이 자기 답을 점검하는 구조라 "틀린 확신"을 못 잡을 수 있어, 가능하면 코드 검사나 별도 근거(테스트, 규칙)를 비평에 섞습니다.</div>
+    <div class="note"><b>추론 모델을 쓸 때 달라지는 것</b> 추론 모델에는 "단계별로 생각하라"를 덧붙일 필요가 없습니다. 모델이 내부에서 이미 단계별로 추론하기 때문이며, Microsoft 의 o1 계열 프롬프트 안내도 설명이나 검산을 따로 시킬 필요가 없다고 적습니다(제공사 문서로 확인 필요). 대신 추론 강도(effort)나 추론 토큰 예산을 설정값으로 조절합니다. 쉬운 단계에 높은 강도를 주면 비용과 지연만 늘어나므로, 단계 난이도에 맞춰 강도를 나눠 줍니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">호출 수 손계산과 선택 규칙</div>
+    <div class="formula">ReAct 호출 ≈ 도구 걸음 N + 1<small>걸음마다 다음 행동을 정하고, 마지막에 답을 합니다</small></div>
+    <div class="formula">Plan-and-Execute 호출 ≈ 1 + (재계획 횟수) + (최종 합성 0~1)<small>실행 단계는 코드나 작은 모델이 처리할 수 있어 큰 모델 호출이 적습니다</small></div>
+    <ul class="plain">
+      <li><b>도구 걸음 5개, 재계획 없음</b> ReAct 6회, Plan-and-Execute 1~2회.</li>
+      <li><b>단계마다 결과가 크게 달라진다</b> ReAct 가 유리합니다. 계획이 계속 무너지기 때문입니다.</li>
+      <li><b>단계가 독립이고 미리 알 수 있다</b> Plan-and-Execute 가 유리합니다. 실행을 병렬로 돌릴 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>ReAct 논문이 보인 것</b>Yao 등은 2022년에 질의응답(HotpotQA, FEVER)과 의사결정(ALFWorld, WebShop) 과제로 생각만 하는 방식과 행동만 하는 방식을 ReAct 와 비교했습니다. 논문은 추론 흔적이 행동 계획을 세우고 갱신하게 돕고, 행동이 위키백과 같은 외부 정보를 가져와 chain-of-thought 의 환각과 오류 전파를 줄인다고 주장합니다. 교훈은 추론과 행동을 따로가 아니라 섞어야 한다는 점입니다. 정확한 점수는 논문 원문에서 확인하세요.<small class="src">출처: Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, arXiv 2022</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">ReAct 와 Plan-and-Execute 호출 수 비교하기</p>
+      <p class="pm">준비물: 파이썬 3 (표준 라이브러리만) · 약 15분. 단계 1~5 를 같은 파일에 이어 붙입니다.</p>
+      <ol class="steps">
+        <li>가짜 LLM(policy)과 도구를 만듭니다. policy 는 관찰을 보고 다음 행동을 규칙으로 고르고, 부를 때마다 호출 수를 셉니다.<pre class="code"><code>PRICE = {"사과": 1200, "배": 1500}
+def lookup(name):
+    return PRICE[name]
+def calc(expr):
+    return eval(expr, {"__builtins__": {}})  # 숫자 식만
+TOOLS = {"lookup": lookup, "calc": calc}
+llm_calls = 0
+def policy(obs):
+    """가짜 LLM: 관찰을 보고 다음 행동을 고른다"""
+    global llm_calls
+    llm_calls += 1
+    for fruit in ("사과", "배"):
+        if fruit not in obs:
+            return f"{fruit} 가격 필요", "lookup", fruit
+    if "합계" not in obs:
+        e = f"3*{obs['사과']}+2*{obs['배']}"
+        return "합계 계산", "calc", e
+    return "끝", "finish", obs["합계"]</code></pre></li>
+        <li>ReAct 루프를 돌립니다.<pre class="code"><code>def react(max_steps=6):
+    obs = {}
+    for step in range(max_steps):
+        thought, act, arg = policy(obs)
+        print(step, thought, "-&gt;", act, arg)
+        if act == "finish":
+            return arg
+        out = TOOLS[act](arg)
+        obs[arg if act == "lookup" else "합계"] = out
+print(react(), "LLM 호출", llm_calls)</code></pre><span class="out">예상 결과:<pre class="code">0 사과 가격 필요 -&gt; lookup 사과
+1 배 가격 필요 -&gt; lookup 배
+2 합계 계산 -&gt; calc 3*1200+2*1500
+3 끝 -&gt; finish 6600
+6600 LLM 호출 4</pre></span></li>
+        <li>Plan-and-Execute 로 같은 일을 합니다. 계획 호출만 셉니다.<pre class="code"><code>def plan():
+    global llm_calls
+    llm_calls += 1
+    return [("lookup", "사과"), ("lookup", "배"),
+            ("calc", None)]
+def plan_execute():
+    obs = {}
+    for act, arg in plan():
+        if act == "lookup":
+            obs[arg] = lookup(arg)
+        else:
+            e = f"3*{obs['사과']}+2*{obs['배']}"
+            obs["합계"] = calc(e)
+    return obs["합계"]
+llm_calls = 0
+print(plan_execute(), "LLM 호출", llm_calls)</code></pre><span class="out">예상 결과: 6600 LLM 호출 1</span></li>
+        <li>Reflection 의 비평가를 만듭니다. 코드 규칙으로 답을 검사합니다.<pre class="code"><code>def reflect(answer):
+    """비평가: 결과가 규칙을 지키는지 검사"""
+    if not isinstance(answer, int):
+        return "정수가 아님"
+    return "OK" if answer % 100 == 0 else "100원 단위가 아님"
+print(reflect(6600), reflect(6650), reflect("6600원"))</code></pre><span class="out">예상 결과: OK 100원 단위가 아님 정수가 아님</span></li>
+        <li>가격표에서 "배"를 지운 뒤 계획 실행을 해 봅니다.<pre class="code"><code>PRICE.pop("배")
+try:
+    print(plan_execute())
+except KeyError as e:
+    print("계획 실행 실패, 없는 키:", e)</code></pre><span class="out">예상 결과: 계획 실행 실패, 없는 키: '배'</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 5단계 뒤에 react() 를 호출해 보세요. policy 가 "배"를 찾다 KeyError 로 멈춥니다. 도구가 오류를 관찰로 돌려주도록 lookup 을 고치면 ReAct 가 다른 행동을 고를 기회가 생깁니다.</p>
+      <details><summary>결과 확인</summary><p>ReAct 는 4번, Plan-and-Execute 는 1번의 LLM 호출로 같은 6600을 얻었습니다. 대신 5단계처럼 도구가 실패하면 계획은 끝까지 가다 멈추고, 재계획이 필요합니다. 비평가는 정수와 100원 단위 규칙으로 틀린 답 두 개를 잡았습니다. 값이 틀려도 규칙이 모르는 오류(예: 가격이 둘 다 잘못)는 못 잡는다는 한계도 기억하세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">LangChain 에이전트 코드와 ReAct 기록 읽기 (시뮬레이션)</p>
+      <p class="pm">설치(pip install langchain 과 모델 제공자 패키지)와 API 키가 필요해 휴대폰에서는 읽고 예측합니다 · PC 에서는 환경 변수에 키를 넣고 실행. 버전 확인.</p>
+      <p><b>예시 1</b> LangChain 1.0 계열의 create_agent 로 도구를 가진 에이전트를 만듭니다. 형태는 공식 문서의 예를 따랐고 모델 이름은 자리표시자입니다.</p>
+      <pre class="code">from langchain.agents import create_agent
+
+def get_price(name: str) -&gt; int:
+    """과일 가격을 돌려준다."""
+    return {"사과": 1200, "배": 1500}[name]
+
+agent = create_agent(
+    model="provider:MODEL_NAME",
+    tools=[get_price],
+    system_prompt="가격을 조회해 합계를 계산하라",
+)
+out = agent.invoke({"messages": [
+    {"role": "user", "content": "사과 3개 배 2개는?"}]})
+print(out["messages"][-1].content)</pre>
+      <ol class="walk">
+        <li><code>create_agent</code> 모델이 도구를 부르고 결과를 읽는 루프(ReAct 형태)를 대신 만들어 줍니다. 이 에이전트는 LangGraph 위에서 돕니다.</li>
+        <li><code>tools=[get_price]</code> 함수의 이름, 타입 힌트, 설명 문서가 모델에게 보이는 도구 정의가 됩니다.</li>
+        <li><code>messages</code> 입력과 출력이 모두 메시지 목록입니다. 도구 호출과 결과도 이 목록에 쌓입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 모델이 도구를 두 번 부른다면 out["messages"] 에는 대략 몇 종류의 메시지가 쌓일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">사용자 질문 1
+AI(도구 호출) 1
+도구 결과 2
+AI(마지막 답) 1</pre></div><p>해설: 모델이 두 도구를 한 응답에서 부르는지, 걸음을 나눠 부르는지에 따라 개수가 달라집니다. 중요한 것은 걸음마다 메시지가 쌓여 다음 호출 입력이 길어진다는 점이고, 그래서 호출 수와 입력 토큰이 함께 늘어납니다.</p></details>
+      <p><b>예시 2</b> 아래는 ReAct 기록입니다. 다음 줄을 예측해 보세요.</p>
+      <pre class="code">Thought: 사과 가격이 필요하다
+Action: get_price("사과")
+Observation: 1200
+Thought: 배 가격이 필요하다
+Action: get_price("배")
+Observation: ERROR 상품 없음
+Thought: ???</pre>
+      <ol class="walk">
+        <li><code>Observation: ERROR</code> 도구 실패가 관찰로 돌아왔습니다. 에러를 숨기지 않고 모델에게 보여 주는 것이 적응의 전제입니다.</li>
+        <li><code>Thought: ???</code> 모델은 계획을 바꿀지 판단합니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 좋은 에이전트의 다음 Thought 는 무엇일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">Thought: 배는 없는 상품이다. 사용자에게 확인하거나
+         다른 이름으로 다시 조회한다</pre></div><p>해설: 고정 계획이었다면 이 지점에서 그대로 실패했을 것입니다. 단, 무한 재시도를 막으려면 최대 걸음 수와 같은 도구·같은 인자를 반복하지 않는 규칙이 필요합니다. 이것은 레슨 9, 10에서 다시 봅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>생·행·관</b> 생각(Thought), 행동(Action), 관찰(Observation) 순서로 돕니다.</p><p><b>걸음마다 vs 지도 먼저</b> ReAct 는 걸음마다 묻고, Plan-and-Execute 는 지도를 먼저 그립니다.</p><p><b>반성문</b> Reflection 은 실패 뒤 반성문을 써서 다음 시도에 붙이는 방식입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">방식 고르기 (게임)</p>
+      <p>세 상황에 ReAct, Plan-and-Execute, Reflection 중 하나씩 짝지으세요. (가) 코드 생성 후 테스트 실패 메시지를 보고 고쳐 다시 시도. (나) 100개 문서를 같은 방식으로 요약해야 하고 단계가 미리 정해짐. (다) 웹을 검색하며 결과에 따라 다음 검색어를 바꿈.</p>
+      <details><summary>힌트 1</summary><p>단계가 미리 정해지고 독립이면 계획 먼저가 유리합니다.</p></details>
+      <details><summary>힌트 2</summary><p>실패 신호를 보고 고치는 반복은 어느 방식의 특징인가요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가) Reflection(테스트가 비평 역할), (나) Plan-and-Execute(독립 단계라 병렬 가능), (다) ReAct(관찰에 따라 다음 행동이 바뀜)입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">호출 수 계산</p>
+      <p>도구 걸음이 6개인 일을 ReAct 로 풀면 LLM 호출은 대략 몇 번일까요? Plan-and-Execute 로 재계획 1번, 최종 합성 1번이면 몇 번일까요?</p>
+      <details><summary>힌트 1</summary><p>ReAct 는 N + 1.</p></details>
+      <details><summary>힌트 2</summary><p>Plan-and-Execute 는 1 + 재계획 + 합성.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>ReAct 6 + 1 = 7번. Plan-and-Execute 1 + 1 + 1 = 3번입니다. 단 실행 단계에서 도구 결과를 읽는 작은 모델 호출을 쓴다면 그 수를 더해야 하므로, "큰 모델 호출 기준"이라고 밝히고 비교하세요.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>ReAct 가 반복하는 순서로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>생각 → 행동 → 관찰</button>
+        <button class="opt" type="button" data-why="계획을 먼저 세우고 실행하는 순서는 Plan-and-Execute 에 가깝습니다. ReAct 는 걸음마다 생각과 행동과 관찰을 번갈아 합니다.">계획 → 실행 → 요약</button>
+        <button class="opt" type="button" data-why="관찰을 먼저 하는 순서가 아닙니다. ReAct 는 생각으로 행동을 정하고 그 결과인 관찰을 받아 다시 생각합니다.">관찰 → 행동 → 생각</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>생·행·관입니다. 행동의 결과가 관찰이므로 관찰이 항상 행동 뒤에 옵니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>독립적인 단계가 미리 정해져 있고 병렬로 실행하고 싶다. 가장 알맞은 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="ReAct 는 걸음마다 다음을 정하므로 단계가 이미 정해진 일에서는 호출만 늘고 병렬화도 어렵습니다.">ReAct</button>
+        <button class="opt" type="button" data-ok>Plan-and-Execute</button>
+        <button class="opt" type="button" data-why="Reflection 은 결과를 점검해 다시 시도하는 방식입니다. 독립 단계를 병렬로 나눠 처리하는 문제와는 다릅니다.">Reflection</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>계획이 먼저 나와 있으면 코드가 독립 단계를 동시에 실행할 수 있습니다. 지도를 먼저 그리면 동시에 갈 수 있다고 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>도구 걸음 5개짜리 일을 ReAct 로 풀 때 LLM 호출 수는 대략?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="5회는 도구 걸음 수만 센 값입니다. 마지막에 최종 답을 내는 호출 1회가 빠졌습니다.">5회</button>
+        <button class="opt" type="button" data-why="1회는 Plan-and-Execute 에서 계획 한 번만 센 경우의 값입니다. ReAct 는 걸음마다 호출합니다.">1회</button>
+        <button class="opt" type="button" data-ok>6회</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>N + 1 = 6회입니다. 걸음마다 한 번씩 정하고 마지막에 답을 합니다. 걸음이 늘면 호출과 입력 토큰이 함께 커집니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>에이전트의 계획·추론 방식에 관한 설명으로 옳지 않은 것은? (생성형 AI 시험 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="ReAct 가 생각과 도구 호출을 번갈아 하며 관찰로 계획을 갱신한다는 설명은 맞습니다. 옳은 설명입니다.">ReAct 는 생각과 행동을 번갈아 하며 관찰로 계획을 갱신한다</button>
+        <button class="opt" type="button" data-why="Plan-and-Execute 는 계획을 먼저 만들고 실행하며 계획이 틀리면 재계획이 필요하다는 설명은 맞습니다. 옳은 설명입니다.">Plan-and-Execute 는 계획이 틀리면 재계획이 필요하다</button>
+        <button class="opt" type="button" data-why="Reflection 이 결과를 점검하고 피드백으로 재시도하는 방식이라는 설명은 맞습니다. 옳은 설명입니다.">Reflection 은 결과를 점검하고 피드백으로 재시도한다</button>
+        <button class="opt" type="button" data-ok>추론 모델을 쓰면 도구 호출 루프가 필요 없고 추론 비용도 들지 않는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>추론 모델도 외부 정보와 행동이 필요하면 도구 루프가 필요하고, 추론 토큰 때문에 비용과 지연이 늘 수 있습니다. 시험 팁: "필요 없다, 들지 않는다"처럼 한쪽을 지워 버리는 보기는 오답일 때가 많습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">Google Gen AI Leader</span><span class="chip">AWS AI Practitioner</span><span class="chip">NVIDIA Gen AI</span><span class="chip">Azure AI Engineer</span></div>
+    <p>에이전트의 추론·계획 방식(ReAct, 계획 후 실행, 자기 점검)을 이름과 특징으로 짝짓는 문제와, 추론 모델의 비용·지연 트레이드오프를 묻는 문제가 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>ReAct 원문</b> 논문의 예시 기록(Thought/Action/Observation)을 직접 읽어 보세요.</li>
+      <li><b>Reflexion</b> 실패 뒤 언어 피드백을 기억에 넣는 방식입니다. 에피소드 기억(다음 레슨)과 이어집니다.</li>
+      <li><b>추론 모델의 사용 지침</b> 모델 제공사의 문서에서 추론 예산 설정, 프롬프트 요령, 비용 계산 방법을 확인하세요(버전 확인).</li>
+      <li><b>도구 실패를 관찰로 돌려주기</b> 오류 메시지를 구조화해 모델이 복구하게 만드는 설계입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>계획을 세우려면 이전에 한 일을 기억해야 합니다. <a href="#l3">다음 레슨</a>에서 단기·장기·에피소드 메모리를 설계합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

@@ -1,0 +1,3147 @@
+{
+  "target": "D:\\0.study\\ai\\rag.html",
+  "time": "2026-11-27T21:57:09.335890+00:00",
+  "checks": [
+    {
+      "name": "target exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "15 lesson IDs in order",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "unique IDs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "45 quizzes",
+      "pass": true,
+      "detail": 45
+    },
+    {
+      "name": "l1: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l1: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l2: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l3: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l4: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l5: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l6: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l7: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l8: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l9: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l10: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l11: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l12: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: 3 quizzes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .hook",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .why-box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .analogy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: ol.key",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .ex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: ol.chain",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .case .src",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .practice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .memo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .mission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: .link",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: button.done-btn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: at most 3 concepts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: 3–6 history links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: label 쉬운 예시",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: label 꼬리에 꼬리를 무는 역사",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: label 실제 사례",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: label 따라 하는 실습",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: label 외우는 법",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: 3–6 practice steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: practice .pt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: practice .pm",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: practice .try",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: practice details > summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: result disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: two hints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: model answer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 1: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 1: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 1: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 2: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 2: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 2: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 3: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 3: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 3: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 4: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 4: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 4: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 5: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 5: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 5: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 6: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 6: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 6: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 7: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 7: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 7: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 8: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 8: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 8: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 9: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 9: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 9: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 10: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 10: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 10: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 11: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 11: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 11: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 12: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 12: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 12: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 13: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 13: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 13: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 14: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 14: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 14: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 15: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 15: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 15: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 16: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 16: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 16: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 17: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 17: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 17: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 18: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 18: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 18: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 19: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 19: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 19: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 20: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 20: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 20: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 21: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 21: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 21: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 22: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 22: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 22: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 23: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 23: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 23: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 24: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 24: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 24: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 25: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 25: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 25: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 26: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 26: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 26: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 27: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 27: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 27: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 28: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 28: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 28: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 29: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 29: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 29: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 30: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 30: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 30: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 31: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 31: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 31: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 32: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 32: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 32: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 33: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 33: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 33: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 34: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 34: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 34: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 35: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 35: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 35: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 36: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 36: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 36: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 37: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 37: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 37: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 38: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 38: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 38: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 39: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 39: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 39: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 40: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 40: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 40: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 41: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 41: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 41: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 42: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 42: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 42: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 43: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 43: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 43: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 44: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 44: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 44: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 45: exactly one correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 45: explained wrong options",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "quiz 45: feedback and explanation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "correct positions distributed",
+      "pass": true,
+      "detail": {
+        "1": 15,
+        "2": 15,
+        "3": 15
+      }
+    },
+    {
+      "name": "TOC and menu controls",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "TOC covers all lessons",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "15 completion buttons",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "internal and relative links exist",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "isolated Edge launch",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "fresh isolated progress is 0/15",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "storage key unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "legacy 12 completions preserved with new denominator",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "new lessons initially incomplete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13 quiz 1: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13 quiz 1: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13 quiz 2: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13 quiz 2: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13 quiz 3: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13 quiz 3: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: menu opens",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: TOC navigates and closes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l13: target in viewport",
+      "pass": true,
+      "detail": {
+        "x": 16,
+        "y": 71.6875,
+        "width": 358,
+        "height": 8593.234375
+      }
+    },
+    {
+      "name": "l13: new completion advances progress",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14 quiz 1: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14 quiz 1: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14 quiz 2: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14 quiz 2: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14 quiz 3: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14 quiz 3: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: menu opens",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: TOC navigates and closes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l14: target in viewport",
+      "pass": true,
+      "detail": {
+        "x": 16,
+        "y": 71.921875,
+        "width": 358,
+        "height": 10532.6875
+      }
+    },
+    {
+      "name": "l14: new completion advances progress",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15 quiz 1: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15 quiz 1: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15 quiz 2: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15 quiz 2: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15 quiz 3: wrong feedback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15 quiz 3: correct after wrong",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: menu opens",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: TOC navigates and closes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "l15: target in viewport",
+      "pass": true,
+      "detail": {
+        "x": 16,
+        "y": 71.609375,
+        "width": 358,
+        "height": 9293.75
+      }
+    },
+    {
+      "name": "l15: new completion advances progress",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all 15 completions survive reload",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "legacy and new stored flags all preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no horizontal overflow 390 light",
+      "pass": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "bg": "rgb(243, 245, 248)"
+      }
+    },
+    {
+      "name": "open menu no overflow 390 light",
+      "pass": true,
+      "detail": 390
+    },
+    {
+      "name": "no horizontal overflow 390 dark",
+      "pass": true,
+      "detail": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "bg": "rgb(15, 21, 29)"
+      }
+    },
+    {
+      "name": "open menu no overflow 390 dark",
+      "pass": true,
+      "detail": 390
+    },
+    {
+      "name": "no horizontal overflow 360 light",
+      "pass": true,
+      "detail": {
+        "viewport": 360,
+        "document": 360,
+        "body": 360,
+        "bg": "rgb(243, 245, 248)"
+      }
+    },
+    {
+      "name": "open menu no overflow 360 light",
+      "pass": true,
+      "detail": 360
+    },
+    {
+      "name": "no horizontal overflow 360 dark",
+      "pass": true,
+      "detail": {
+        "viewport": 360,
+        "document": 360,
+        "body": 360,
+        "bg": "rgb(15, 21, 29)"
+      }
+    },
+    {
+      "name": "open menu no overflow 360 dark",
+      "pass": true,
+      "detail": 360
+    },
+    {
+      "name": "no horizontal overflow 1280 light",
+      "pass": true,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "bg": "rgb(243, 245, 248)"
+      }
+    },
+    {
+      "name": "open menu no overflow 1280 light",
+      "pass": true,
+      "detail": 1280
+    },
+    {
+      "name": "no horizontal overflow 1280 dark",
+      "pass": true,
+      "detail": {
+        "viewport": 1280,
+        "document": 1280,
+        "body": 1280,
+        "bg": "rgb(15, 21, 29)"
+      }
+    },
+    {
+      "name": "open menu no overflow 1280 dark",
+      "pass": true,
+      "detail": 1280
+    },
+    {
+      "name": "no JavaScript runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": [
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-390-light.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-l13-390-light.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-l14-390-light.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-l15-390-light.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-390-dark.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-l13-390-dark.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-l14-390-dark.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-l15-390-dark.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-360-light.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-360-dark.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-1280-light.png",
+    "D:\\0.study\\ai\\rag-src\\qa-btrack-1280-dark.png"
+  ],
+  "browser_errors": [],
+  "correct_position_distribution": {
+    "1": 15,
+    "2": 15,
+    "3": 15
+  },
+  "browser": "Isolated headless Edge",
+  "status": "pass"
+}

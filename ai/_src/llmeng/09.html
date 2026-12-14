@@ -1,0 +1,214 @@
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>서빙 엔진: vLLM</h2>
+  <p class="hook">그래픽카드 한 장이 한 사람의 요청을 처리할 때와 서른 명의 요청을 함께 처리할 때, 토큰 하나를 만드는 시간은 거의 같습니다. 그러면 서른 명을 한꺼번에 받지 않을 이유가 없습니다. 문제는 그 서른 명이 끝나는 시각이 제각각이라는 점입니다.</p>
+
+  <p class="note">먼저 읽기: <a href="llm.html#l10">llm.html#l10</a> 에서 KV 캐시 메모리 식과 PagedAttention 의 처리량 개선, 비용·지연 손계산을, <a href="mlops.html#l6">mlops.html#l6</a> 에서 동시 요청 = 처리량 × 지연 을 배웠습니다. 여기서는 그 위에서 정적 배칭과 연속 배칭의 차이를 직접 시뮬레이션하고, 서빙 엔진 설정이 처리량과 지연에 어떻게 이어지는지 계산합니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>혼자 쓰는 로컬 실행과 달리 서비스는 요청이 동시에 몰립니다. 요청마다 모델을 따로 돌리면 GPU 가 놀고, 요청을 모아 한꺼번에 돌리면 GPU 가 바쁘지만 기다림이 생깁니다. 서빙 엔진은 이 균형을 자동으로 잡아 같은 하드웨어로 더 많은 사용자를 받게 해 줍니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>식당 주방으로 생각해 보세요. 정적 배칭은 손님 네 팀을 한꺼번에 받아 가장 늦게 끝나는 팀이 나갈 때까지 새 손님을 받지 않는 방식입니다. 연속 배칭은 한 팀이 나가면 그 자리에 바로 새 팀을 앉히는 방식입니다. PagedAttention 은 좌석을 처음부터 큰 룸으로 예약하지 않고 필요한 만큼 작은 칸막이 좌석만 내주는 일입니다. 한계: 칸막이가 너무 작으면 관리 비용이 늘어납니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">연속 배칭(continuous batching)</span>. 토큰을 한 단계 만들 때마다 끝난 요청은 빼고 대기 중인 요청을 넣어 배치를 계속 채웁니다. 반복(iteration) 단위 스케줄링이라고도 합니다.</li>
+      <li><span class="term">PagedAttention</span>. KV 캐시를 고정 크기 블록(페이지)으로 나눠 필요할 때만 할당합니다. 최대 길이를 미리 통째로 예약하는 낭비와 조각난 빈 공간을 줄여 더 큰 배치를 가능하게 합니다.</li>
+      <li><span class="term">처리량 대 지연(throughput vs latency)</span>. 배치를 키우면 전체 처리량은 늘지만 개별 요청의 기다림이 늘 수 있습니다. 목표 지연(SLO) 안에서 처리량을 최대로 만드는 지점을 찾습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 출력 길이가 10, 50, 20, 90 토큰인 요청 네 개를 한꺼번에 시작합니다. 정적 배칭은 가장 긴 90 토큰이 끝날 때까지 90단계를 쓰고, 그동안 10 토큰짜리가 끝난 자리는 80단계 동안 비어 있습니다.</p><p>연속 배칭은 10 토큰짜리가 끝나는 즉시 대기 중이던 새 요청이 그 자리에 들어갑니다. 이것이 곧 <b>같은 GPU 로 더 많은 토큰을 만드는 연속 배칭</b> 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2022 · FlashAttention(Dao 등)</b>어텐션 계산의 메모리 읽기와 쓰기를 줄여 속도를 높였습니다. <em>그런데</em> 여러 요청을 묶어 서비스하는 방식은 여전히 비효율적이었습니다.</li>
+      <li><b>2022 · Yu 등, Orca(OSDI 2022)</b>요청 전체가 아니라 모델 반복 한 번 단위로 스케줄링해 끝난 요청이 일찍 빠지고 새 요청이 들어오게 했습니다. 같은 지연 수준에서 FasterTransformer 대비 처리량이 36.9배(GPT-3 175B 기준)라고 보고했습니다. <em>그런데</em> KV 캐시 메모리 낭비가 배치 크기를 막았습니다.</li>
+      <li><b>2023 · Kwon 등, vLLM 과 PagedAttention(SOSP 2023)</b>KV 캐시를 블록 단위로 관리해 낭비를 줄이고 배치를 키웠습니다. <em>그런데</em> 같은 앞부분(시스템 프롬프트 등)을 요청마다 다시 계산하는 낭비가 남았습니다.</li>
+      <li><b>2023 이후 · 접두 캐싱과 SGLang 의 RadixAttention</b>공통 접두사의 KV 를 요청 사이에 공유해 재계산을 줄였습니다(레슨 3 의 캐싱이 서버 안에서 구현된 것). <em>그런데</em> 이제 텍스트뿐 아니라 이미지와 소리를 만드는 모델이 늘어났습니다. 다음 레슨은 생성형 미디어입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">배칭과 메모리 손계산</div>
+    <p>디코드 한 단계 시간이 가중치 읽기에 묶여 배치 크기와 거의 무관하다고 가정하면(이상적인 단순화), 처리량은 배치 크기에 비례합니다.</p>
+    <div class="formula">처리량(토큰/초) ≈ 배치 크기 ÷ 단계 시간<small>단계 시간 20밀리초이면 배치 1 은 50, 배치 32 는 약 1,600 토큰/초입니다. 실제로는 KV 읽기와 계산이 늘어 이보다 낮습니다.</small></div>
+    <p>배치를 무한정 키울 수 없는 이유는 KV 캐시 메모리입니다.</p>
+    <div class="formula">최대 동시 요청 ≈ (GPU 메모리 × 사용률 − 가중치) ÷ 요청당 KV<small>vLLM 같은 엔진에서는 gpu-memory-utilization 옵션이 사용률(기본 약 0.9, 버전 확인)입니다.</small></div>
+    <p><b>가상 숫자</b>: GPU 80GB, 사용률 0.9 이면 72GB. 가중치 16GB 이면 KV 풀 56GB. 토큰당 KV 128KiB(층 32, KV 헤드 8, 헤드 차원 128, 16비트)이고 요청당 평균 2,048 토큰이면 요청당 약 0.27GB 라서 약 208개까지 동시 처리가 가능합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>요청 4개(실제 길이 100, 300, 700, 1500 토큰)의 KV</th></tr>
+      <tr><td class="id">최대 길이 2048 로 미리 예약</td><td>4 × 2048 토큰 = 1,024 MiB</td></tr>
+      <tr><td class="id">16토큰 블록으로 필요한 만큼</td><td>112 + 304 + 704 + 1504 = 2,624 토큰 = 328 MiB</td></tr>
+    </table></div>
+    <p>블록으로 나누면 마지막 블록의 남는 자리 정도만 낭비되어 약 68% 의 메모리가 절약됩니다. 아낀 메모리만큼 더 많은 요청이 동시에 들어갑니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">지표와 엔진 고르기</div>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>뜻</th></tr>
+      <tr><td class="id">TTFT</td><td>첫 토큰이 나오기까지 시간. prefill 길이와 대기열에 좌우</td></tr>
+      <tr><td class="id">TPOT</td><td>이후 토큰 하나당 시간. decode 속도</td></tr>
+      <tr><td class="id">처리량</td><td>전체가 초당 만드는 토큰 수</td></tr>
+      <tr><td class="id">p95, p99 지연</td><td>느린 쪽 5%, 1% 요청의 지연. 평균보다 서비스 품질을 잘 보여 줌</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>엔진</th><th>특징 (현황은 공식 저장소에서 확인)</th></tr>
+      <tr><td class="id">vLLM</td><td>PagedAttention, 연속 배칭, OpenAI 호환 서버, 폭넓은 모델 지원</td></tr>
+      <tr><td class="id">SGLang</td><td>접두 공유(RadixAttention)와 구조화 출력에 강점</td></tr>
+      <tr><td class="id">TensorRT-LLM</td><td>NVIDIA GPU 에 최적화. 설정과 빌드가 더 복잡</td></tr>
+      <tr><td class="id">TGI (Hugging Face)</td><td>한때 널리 쓰인 서빙 서버. 지금은 유지보수 모드(작은 버그 수정만, 공식 문서 2026-12 확인)라 새 배포는 vLLM 이나 SGLang 을 먼저 검토</td></tr>
+      <tr><td class="id">llama.cpp 서버 / Ollama</td><td>소규모, 로컬, CPU 혼합에 적합. 대량 동시 처리는 한계</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>vLLM 기본 사용</b> <code>vllm serve 모델</code> 로 OpenAI 호환 서버를 열고(기본 포트 8000), 클라이언트는 주소만 바꿔 기존 코드를 씁니다. <code>--api-key</code> 로 키 검사를 켤 수 있습니다. 다만 이 키는 <code>/v1</code> 같은 OpenAI 호환 경로만 막고 그 밖의 일부 경로는 열려 있다고 vLLM 보안 문서가 경고합니다(2026-12 확인). 서버를 인터넷에 직접 내놓지 말고 인증을 맡는 프록시와 방화벽 뒤에 둡니다(<a href="aiback.html">aiback.html</a>, <a href="aisec.html">aisec.html</a>).</li>
+      <li><b>주요 옵션</b> <code>--max-model-len</code> 최대 문맥, <code>--gpu-memory-utilization</code> 메모리 사용률, <code>--tensor-parallel-size</code> 여러 GPU 에 나눠 올리기(버전 확인).</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>PagedAttention 은 계산을 빠르게 하는 기법이 아니라 <b>KV 메모리 낭비를 줄여 더 큰 배치를 가능하게</b> 하는 기법입니다. 속도 이득은 배치가 커진 결과입니다. 또 연속 배칭과 정적 배칭의 차이는 배치를 요청 단위로 묶느냐, 반복 단위로 갈아 끼우느냐입니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>처리량이 높다고 사용자가 빠르다고 느끼지는 않습니다. 배치를 키우면 요청 한 개의 TPOT 가 늘 수 있습니다. 목표는 처리량 최대가 아니라 목표 지연(p95 등)을 지키는 선에서 처리량을 높이는 것입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Orca 의 반복 단위 스케줄링</b>서울대학교와 FriendliAI 의 Yu 등은 OSDI 2022 에서 Orca 를 발표했습니다. 요청 전체가 끝날 때까지 배치를 고정하는 대신 모델 반복 한 번마다 배치를 다시 구성하는 반복 단위 스케줄링과, 일부 연산에만 배칭을 적용하는 선택적 배칭을 제안했습니다. 논문은 GPT-3 175B 모델에서 같은 지연 수준으로 NVIDIA FasterTransformer 대비 처리량이 36.9배 높았다고 보고했습니다. 교훈: 같은 하드웨어에서도 스케줄링 방식이 처리량을 크게 바꿉니다.<small class="src">출처: Yu 등, Orca: A Distributed Serving System for Transformer-Based Generative Models, OSDI 2022</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">정적 배칭과 연속 배칭 시뮬레이션</p>
+      <p class="pm">준비물: 파이썬 표준 라이브러리 · 약 12분</p>
+      <ol class="steps">
+        <li>요청 8개(출력 길이 다양)를 슬롯 4개에서 처리하는 단계 수를 비교합니다.
+<pre class="code"><code>lens = [10, 50, 20, 90, 30, 10, 60, 40]
+B = 4
+static = sum(max(lens[i:i + B]) for i in range(0, len(lens), B))
+slots, queue, steps = [], list(lens), 0
+while queue or slots:
+    while queue and len(slots) &lt; B:
+        slots.append(queue.pop(0))
+    steps += 1
+    slots = [n - 1 for n in slots if n - 1 &gt; 0]
+print(static, steps, round(sum(lens) / (static * B), 2),
+      round(sum(lens) / (steps * B), 2))</code></pre><span class="out">예상 결과: 150 90 0.52 0.86 (정적 단계 수, 연속 단계 수, 정적 슬롯 이용률, 연속 슬롯 이용률)</span></li>
+        <li>KV 캐시를 미리 예약할 때와 블록으로 나눌 때의 메모리를 비교합니다.
+<pre class="code"><code>import math
+max_len, block = 2048, 16
+reqs = [100, 300, 700, 1500]
+per_tok = 128 * 1024
+pre = len(reqs) * max_len * per_tok
+paged = sum(math.ceil(n / block) * block for n in reqs) * per_tok
+print(pre / 2**20, paged / 2**20, round(1 - paged / pre, 2))</code></pre><span class="out">예상 결과: 1024.0 328.0 0.68</span></li>
+        <li>결과를 읽습니다. 연속 배칭은 같은 일을 150단계 대신 90단계에 끝내고, 블록 할당은 메모리의 약 68% 를 아낍니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> lens 의 90 을 20 으로 바꾸면 두 방식의 차이가 어떻게 달라지는지 보세요. 길이가 고를수록 차이가 줄어듭니다.</p>
+      <p class="try"><b>바꿔 보기</b> block 을 64 로 키우면 절약률이 줄어드는지 확인해 보세요. 블록이 클수록 마지막 블록의 낭비가 커집니다.</p>
+      <details><summary>결과 확인</summary><p>정적 배칭의 단계 수는 묶음마다 가장 긴 요청을 따라가므로 90 + 60 = 150 입니다. 연속 배칭은 끝난 자리를 바로 채워 90단계에 끝나며, 총 토큰 310 을 슬롯 4개 × 단계로 나눈 이용률이 0.52 에서 0.86 으로 올라갑니다. 이 시뮬레이션은 한 단계에 모든 슬롯이 한 토큰씩 만든다고 단순화했습니다(prefill 시간과 실제 GPU 시간은 무시). (실행 확인)</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">vLLM 서버 띄우기와 부하 시험 결과 읽기</p>
+      <p class="pm">NVIDIA GPU 와 큰 설치가 필요해 휴대폰에서 어렵습니다. PC(GPU)에서는 <code>pip install vllm</code> 후 실행합니다(버전 확인). 아래 숫자는 모두 가상입니다.</p>
+
+      <p><b>예시 1. 서버 실행과 호출</b></p>
+<pre class="code"><code>vllm serve 모델이름 --max-model-len 8192 \
+    --gpu-memory-utilization 0.90
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "모델이름",
+       "messages": [{"role": "user", "content": "안녕"}]}'</code></pre>
+      <ol class="walk">
+        <li><code>--max-model-len 8192</code> 요청 하나가 쓸 수 있는 최대 토큰 수입니다. 작을수록 KV 예약이 줄어 더 많은 동시 요청이 가능합니다.</li>
+        <li><code>--gpu-memory-utilization 0.90</code> GPU 메모리의 90% 까지 가중치와 KV 풀로 씁니다.</li>
+        <li><code>/v1/chat/completions</code> OpenAI 호환 주소입니다. 클라이언트 코드의 주소만 바꾸면 됩니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> max-model-len 을 8192 에서 32768 로 늘리면 동시에 처리 가능한 요청 수는 어떻게 될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">8192 일 때: 동시 약 60 요청 가능
+32768 일 때: 동시 약 15 요청 가능 (한 요청이 쓰는 최대 KV 가 4배)</pre></div><p>해설: 엔진은 한 요청이 최대 길이까지 쓸 수 있다고 가정해 동시 가능 수를 안내하는 경우가 많습니다. 실제 요청이 짧으면 페이징 덕분에 더 많이 들어갈 수 있으나, 긴 요청이 몰릴 때를 위해 값을 정합니다. 로그 문구는 버전에 따라 다릅니다.</p></details>
+
+      <p><b>예시 2. 부하 시험 표 해석</b></p>
+<pre class="code"><code>동시 요청   처리량(tok/s)   p95 지연(s)
+   1            50             2.1
+   8           330             2.6
+  32           900             4.0
+ 128          1100            14.5</code></pre>
+      <ol class="walk">
+        <li>동시 요청이 늘수록 처리량은 오르다가 완만해집니다. GPU 가 포화되기 시작한 것입니다.</li>
+        <li>p95 지연은 늘다가 128 에서 급증합니다. 대기열이 쌓이는 구간입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 목표 p95 지연이 5초라면 동시 요청을 얼마 정도까지 받는 것이 좋을까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">동시 32 근처(p95 4.0초, 처리량 약 900)</pre></div><p>해설: 128 은 처리량이 조금 더 높지만 p95 가 14.5초로 목표를 넘습니다. 목표 지연을 지키는 가장 큰 동시 요청 수가 운영 한도입니다. 더 필요하면 GPU 를 늘려 요청을 나눕니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>끝나면 바로 채운다</b> 연속 배칭은 끝난 요청의 자리에 새 요청을 바로 넣습니다. 정적 배칭은 가장 느린 요청을 기다립니다.</p><p><b>쪽으로 나눠 낭비를 줄인다</b> PagedAttention 은 책을 쪽(페이지)으로 나누듯 KV 캐시를 블록으로 나눠 씁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 9</div>
+    <div class="mission">
+      <p class="mt">내기: 우리 서버가 버틸까</p>
+      <p>요청이 초당 4건 들어오고 평균 지연이 10초입니다. GPU 메모리 72GB(사용률 적용 후), 가중치 16GB, 요청당 평균 KV 0.5GB 입니다(가상). 감당할 수 있을까요? 평균 지연이 30초로 늘면 어떻게 될까요?</p>
+      <details><summary>힌트 1</summary><p>리틀의 법칙으로 동시 요청 수 = 도착률 × 평균 지연 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>동시 요청 × 요청당 KV 가 KV 풀(72 − 16 = 56GB) 안에 들어가는지 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>지연 10초: 동시 4 × 10 = 40개, KV 40 × 0.5 = 20GB 라서 56GB 안에 들어가 감당합니다. 지연 30초: 동시 4 × 30 = 120개, KV 60GB 로 56GB 를 넘어 메모리가 부족합니다. 지연이 늘수록 동시 요청이 늘고 KV 가 더 필요해져 악순환이 생깁니다. 대응: 요청당 최대 길이 제한, KV 양자화, GPU 추가, 대기열 상한과 거절 정책입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>연속 배칭(continuous batching)의 핵심은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모든 요청이 끝날 때까지 기다리는 것은 정적 배칭입니다. 연속 배칭은 끝난 요청을 즉시 빼고 새 요청을 넣습니다.">배치의 모든 요청이 끝날 때까지 새 요청을 받지 않는다</button>
+        <button class="opt" type="button" data-ok>토큰 한 단계마다 끝난 요청을 빼고 대기 중인 요청을 넣는다</button>
+        <button class="opt" type="button" data-why="모델 크기를 줄이는 것은 양자화나 증류입니다. 연속 배칭은 모델을 바꾸지 않고 요청을 배치하는 방식입니다.">모델의 가중치를 줄인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 「끝나면 바로 채운다」로 기억하세요. 반복(iteration) 단위 스케줄링이라고도 합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>요청 4개를 최대 길이 2,048 토큰으로 예약하면 8,192 토큰분의 KV 가 필요합니다. 실제 길이 합이 2,624 토큰(16 토큰 블록 기준)이면 약 몇 % 가 절약되나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="32% 는 실제 사용 비율 2,624 ÷ 8,192 에 가까운 값입니다. 절약 비율은 1 에서 이 비율을 뺀 것이므로 혼동한 것입니다.">약 32%</button>
+        <button class="opt" type="button" data-ok>약 68%</button>
+        <button class="opt" type="button" data-why="절약이 없다면 실제 길이와 예약 길이가 같아야 합니다. 여기서는 2,624 와 8,192 로 크게 달라 절약이 큽니다.">약 0%</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 1 − 2,624 ÷ 8,192 = 약 0.68 입니다. 예약 방식의 낭비가 이만큼이라는 뜻입니다. 절약률은 「1 에서 사용 비율을 뺀다」로 계산하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>서비스의 p95 지연이 목표를 넘었는데 GPU 사용률은 이미 높습니다. 가장 먼저 검토할 조치는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="동시 요청을 더 받으면 대기열과 KV 압박이 늘어 p95 가 더 나빠집니다. 이미 포화인 상황에서 받는 양을 늘리는 것은 해법이 아닙니다.">동시 요청 한도를 더 높인다</button>
+        <button class="opt" type="button" data-why="temperature 는 샘플링 설정이라 서빙 처리량과 지연에 영향이 거의 없습니다. 지연 문제와 관련된 조치가 아닙니다.">temperature 를 낮춘다</button>
+        <button class="opt" type="button" data-ok>동시 요청 한도와 최대 길이를 줄이거나 GPU 를 늘려 요청을 나눈다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 이미 포화라면 받는 양을 줄이거나 자원을 늘려야 합니다. 목표 지연을 지키는 최대 동시 수가 운영 한도입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>LLM 서빙에 대한 설명으로 옳지 않은 것은? (NVIDIA Gen AI 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 연속 배칭은 반복마다 배치를 갈아 끼워 GPU 이용률을 높입니다.">연속 배칭은 반복마다 끝난 요청을 빼고 새 요청을 넣는다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. PagedAttention 은 KV 캐시를 블록으로 나눠 필요할 때 할당합니다.">PagedAttention 은 KV 캐시를 블록으로 나눠 관리한다</button>
+        <button class="opt" type="button" data-ok>배치 크기를 키우면 처리량과 개별 요청 지연이 항상 함께 좋아진다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. TTFT 는 첫 토큰이 나올 때까지의 시간이고 prefill 과 대기에 영향을 받습니다.">TTFT 는 prefill 길이와 대기열의 영향을 받는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>배치를 키우면 처리량은 늘지만 개별 지연은 늘 수 있어 트레이드오프입니다. 「항상 함께 좋아진다」 같은 단정 보기를 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">NVIDIA Gen AI</span><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">Azure AI Engineer</span></div>
+    <p>배칭과 지연·처리량의 관계, 엔드포인트 용량 산정, 오토스케일 기준, 서빙 최적화 기법(양자화, KV 캐시 관리, 배칭) 선택 시나리오로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>prefill 과 decode 분리</b> 두 단계를 서로 다른 장비에서 돌려 지연을 안정시키는 설계입니다.</li>
+      <li><b>청크 prefill</b> 긴 입력을 쪼개 처리해 다른 요청의 지연을 덜 해치는 방법을 찾아보세요.</li>
+      <li><b>오토스케일링</b> 요청량에 따라 서버 수를 조절하는 일은 <a href="mlops.html#l6">mlops.html#l6</a> 과 <a href="aiback.html#l7">aiback.html#l7</a> 에서 이어집니다.</li>
+      <li><b>모델 병렬</b> 한 GPU 에 안 들어가는 모델을 여러 GPU 에 나누는 방법입니다. <a href="aiback.html#l8">aiback.html#l8</a></li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>텍스트 모델을 만들고 줄이고 돌리고 서비스하는 흐름을 마쳤습니다. 마지막 레슨은 이미지, 소리, 영상을 만드는 모델의 원리와 엔지니어링입니다. <a href="#l10">레슨 10</a></span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

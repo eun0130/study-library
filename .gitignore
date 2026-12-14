@@ -1,0 +1,16 @@
+# 화이트리스트: 아래 폴더만 저장소에 들어간다 (개인 폴더 보호)
+/*
+!/.gitignore
+!/README.md
+!/ai/
+!/ai-master/
+!/splunk/
+!/ai-dlc/
+!/ai-native-kpi/
+!/index.html
+!/.nojekyll
+*.bak*
+__pycache__/
+node_modules/
+*.pyc
+/splunk/data/

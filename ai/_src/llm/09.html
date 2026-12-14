@@ -1,0 +1,152 @@
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>평가와 안전</h2>
+  <p class="hook">변호사가 법원에 낸 서류에 인용한 판례가 실제로는 없는 사건이었습니다. 모델은 거짓말을 한 걸까요, 그럴듯한 글을 만든 걸까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>LLM의 답은 정답이 하나로 정해지지 않는 글입니다. 그래서 "잘 되는 것 같다"만으로는 서비스에 내놓을 수 없습니다. 또 모델이 외부 글을 읽고 도구를 쓰기 시작하면서, 공격받을 수 있는 곳(공격 표면)도 넓어졌습니다. <b>잴 수 있는 기준과 여러 겹의 방어</b>를 갖추는 것이 실무의 핵심입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>신입 사원 채용을 떠올려 보세요. 면접 점수(벤치마크, 공개된 표준 시험 점수)만 높다고 실무를 잘한다는 보장은 없습니다. 그래서 실제 업무 샘플로 시험(평가 세트)하고, 보안 교육과 권한 제한(가드레일)을 둡니다. 다만 사람과 달리 모델은 같은 시험을 미리 본 상태일 수 있습니다(오염).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">환각(hallucination)</span>: 사실이 아닌 내용을 그럴듯하게 만들어 내는 일입니다. 사실과 다른 내용이나 근거 없는 인용 등이 있습니다.</li>
+      <li><span class="term">프롬프트 인젝션(prompt injection)</span>: 입력 속에 몰래 넣은 나쁜 지시로, 모델이 원래 받은 지시를 어기게 만드는 공격입니다.</li>
+      <li><span class="term">가드레일(guardrail)</span>: 입력과 출력을 검사하고 정해진 규칙을 강제로 지키게 하는 안전 장치입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 퀴즈쇼 진행자가 참가자의 답을 채점합니다. 정답 서울이 시험 문제집에 있고 참가자가 미리 문제집을 외웠다면 만점이어도 실력을 모릅니다(오염). 또 진행자가 말 많은 참가자에게 후하게 점수를 주면(길이 편향) 그 점수도 믿기 어렵습니다.</p><p>그래서 새 문제로 다시 풀게 하고, 진행자의 채점도 사람이 채점한 표본과 비교합니다. 이것이 곧 <b>평가 세트와 LLM 심판 보정</b>입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>2002 · 파피네니 등(IBM)</b>BLEU로 기계 번역을 자동으로 채점하는 방법을 제안했습니다. 정밀도(생성한 것 중 맞는 비율) 중심의 방식이었습니다. <em>그런데</em> 요약 평가에는 이 방식이 어울리지 않았습니다.</li>
+      <li><b>2004 · 린</b>ROUGE로 요약을 재현율(정답 중 찾아낸 비율) 중심으로 평가했습니다. <em>그런데</em> 표현이 다르면 뜻이 같아도 낮은 점수가 나옵니다.</li>
+      <li><b>2020 · 장 등</b>BERTScore로 임베딩 유사도를 이용해 뜻 중심으로 평가했습니다. <em>그런데</em> 긴 대화형 답에는 사람의 판단이 여전히 필요했습니다.</li>
+      <li><b>2023 · Zheng 등</b>LLM이 답을 채점하는 LLM 심판 방식이 사람의 선호와 잘 맞는다고 보고했습니다. 위치·길이 같은 편향도 함께 논의했습니다. <em>그런데</em> 모델이 외부 글을 읽고 도구를 쓰면서 공격 표면이 넓어졌습니다.</li>
+      <li><b>2022~2023 · 프롬프트 인젝션</b>프롬프트 인젝션이 2022년 무렵 알려졌고, 2023년 Greshake 등이 간접 인젝션을 체계적으로 보였습니다. <em>그런데</em> 방어에는 비용이 들고, 서비스는 속도와 가격도 지켜야 합니다. 그래서 마지막 레슨에서 서빙과 비용의 균형을 봅니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">평가 지표</div>
+    <div class="tbl"><table>
+      <tr><th>지표</th><th>의미와 용도</th></tr>
+      <tr><td class="id">perplexity</td><td>언어 모델이 정답 토큰에 얼마나 놀라는지. 낮을수록 좋음</td></tr>
+      <tr><td class="id">BLEU</td><td>번역. 정답과 겹치는 n-gram의 정밀도 중심</td></tr>
+      <tr><td class="id">ROUGE</td><td>요약. 겹치는 n-gram의 재현율 중심</td></tr>
+      <tr><td class="id">BERTScore</td><td>임베딩 유사도 기반. 표현이 달라도 뜻이 같으면 점수를 줌</td></tr>
+      <tr><td class="id">정확 일치(EM)</td><td>정답 문자열과 완전히 같은가</td></tr>
+    </table></div>
+    <div class="formula">perplexity = exp( −(1/N) Σ ln p(정답 토큰) )<small>토큰 하나당 평균 로그 손실을 지수로 바꾼 값입니다. 후보가 몇 개인 것처럼 헷갈리는지를 나타내는 감각입니다</small></div>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">확률 0.5, 0.25, 0.25</span></summary><div class="pbody">곱 = 0.5×0.25×0.25 = 1/32. perplexity = (1/32)^(−1/3) = 32^(1/3) ≈ 3.17. 평균적으로 약 3개 후보 사이에서 고민한 셈입니다.</div></details>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">ROUGE-1</span></summary><div class="pbody">정답 &quot;the cat sat on the mat&quot;(6단어), 생성 &quot;the cat on the mat&quot;(5단어). 겹친 단어 5개(the 2, cat, on, mat). 재현율 5/6=0.833, 정밀도 5/5=1.0, F1=2×1.0×0.833÷1.833 ≈ 0.909.</div></details>
+    <div class="trap"><b>자주 틀리는 함정</b>BLEU는 정밀도 중심(번역), ROUGE는 재현율 중심(요약)입니다. 그리고 n-gram 겹침 지표는 뜻이 같아도 표현이 다르면 낮게 나옵니다. 이 약점을 채워 주는 것이 BERTScore나 LLM 심판입니다.</div>
+    <p><b>LLM 심판(LLM-as-a-judge)</b>: 다른 모델이 답을 채점합니다. 빠르고 싸지만 <b>편향</b>(한쪽으로 치우침)이 있습니다. 긴 답을 좋아하고(길이 편향), 먼저 나온 답을 좋아하고(위치 편향), 자기와 같은 계열 모델의 답을 좋아합니다(자기 선호). 그래서 순서를 바꿔 두 번 채점하고, 사람이 채점한 표본과 비교합니다.</p>
+    <p><b>벤치마크의 한계</b>: 공개된 시험 문제가 학습 데이터에 섞이면(오염, contamination) 점수가 부풀려집니다. 또 내 업무와 다른 문제를 잰 점수는 참고용일 뿐입니다. 벤치마크에는 수명도 있습니다. 상위 모델 점수가 천장에 몰리면 차이를 가려내지 못하고(포화), 그러면 더 어려운 새 시험으로 바뀝니다. 그래서 순위표의 시험 이름은 해마다 달라집니다. 오래 가는 기준은 내 업무로 만든 비공개 평가 세트입니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">안전: 환각, 공격, 윤리와 법</div>
+    <ul class="plain">
+      <li><b>환각 줄이기</b>: RAG로 근거를 주고, 출처 인용을 요구합니다. 모르면 모른다고 답하게 지시하고, temperature를 낮추고, 사실 검증 단계와 사람 검토를 둡니다.</li>
+      <li><b>직접 인젝션</b>: 사용자가 "이전 지시를 무시해"라고 직접 입력합니다.</li>
+      <li><b>간접 인젝션</b>: 모델이 읽는 웹페이지, 문서, 이메일 안에 지시가 숨어 있습니다. 에이전트에서 특히 위험합니다.</li>
+      <li><b>탈옥(jailbreak)</b>: 역할극 같은 우회 방법으로 안전 규칙을 풀어서 해로운 답을 끌어냅니다.</li>
+      <li><b>방어</b>: 지시와 데이터를 나누고, 꼭 필요한 권한만 주고(최소 권한), 출력을 검증하고, 위험한 행동은 사람이 승인하게 합니다. 한 가지로 완벽히 막을 수는 없어서 여러 겹으로 둡니다. 보안 단체 OWASP의 LLM 애플리케이션 10대 위험 목록(2025년판)에서 프롬프트 인젝션이 1번(LLM01)이고, 2025년 12월에는 에이전트용 10대 위험 목록도 따로 나왔습니다. 항목별 방어 실습은 <a href="aisec.html#l2">aisec.html#l2</a> 에 있습니다.</li>
+      <li><b>독성·편향</b>: 혐오와 차별 표현, 집단 사이의 불균형입니다. 별도의 안전 평가 세트로 측정합니다.</li>
+      <li><b>개인정보·저작권</b>: 프롬프트에 개인정보를 넣지 않고, 마스킹(가리기)합니다. 학습 데이터를 써도 되는지, 출력물의 권리는 누구에게 있는지는 법과 약관을 확인해야 합니다. 구체 조항은 나라와 제공사마다 다르므로 개인정보보호위원회 안내와 쓰는 제공사의 이용약관·데이터 처리 정책에서 직접 확인하세요. EU AI Act와 한국 인공지능기본법의 의무와 시행 일정은 <a href="mlops.html#l10">mlops.html#l10</a> 에서 다룹니다. 일정이 바뀐 적이 있으니 그곳의 기준 연월도 함께 보세요.</li>
+    </ul>
+    <div class="note"><b>가드레일의 위치</b> 입력 단계(탐지·차단), 모델 단계(시스템 지시), 출력 단계(유해 내용·개인정보 걸러 내기)에 각각 둡니다. 하나가 뚫려도 다음 단계가 막는 구조입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">평가 세트 만들기</div>
+    <ul class="plain">
+      <li><b>실제 질문에서 시작</b>: 사용자 기록(로그)과 현업 사례에서 대표적인 질문을 뽑습니다.</li>
+      <li><b>정답과 채점 기준</b>을 함께 적습니다. 그리고 어려운 사례, 애매한 경계 사례, 공격 사례를 섞습니다.</li>
+      <li><b>학습·튜닝에 쓰지 않기</b>: 시험 문제가 학습에 섞여 오염되는 것을 막습니다.</li>
+      <li><b>크기와 오차</b>: 100문항에서 정확도 0.8 이면 표준오차 √(0.8×0.2÷100)=0.04, 95% 구간은 약 ±0.078. 즉 72~88% 사이에서 흔들립니다. 작은 차이는 우연일 수 있습니다.</li>
+      <li><b>버전별 비교</b>: 프롬프트나 모델을 바꿀 때마다 같은 세트로 다시 시험해서 전보다 나빠지지 않았는지 봅니다(회귀 시험).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>가짜 판례를 법원에 낸 변호사들</b>2023년 미국 뉴욕 남부연방법원의 Mata v. Avianca 사건에서, 변호사가 ChatGPT로 조사한 존재하지 않는 판례를 서면에 인용했습니다. 캐스텔 판사는 2023년 6월 변호사 두 명과 소속 로펌에 함께 5,000달러의 제재금을 내렸습니다. 또 문제가 드러난 뒤에도 바로잡지 않고 버틴 점을 지적했습니다. 교훈은 모델이 만든 인용은 사람이 원문으로 검증해야 한다는 것입니다.<small class="src">출처: Mata v. Avianca, Inc., No. 22-cv-1461 (S.D.N.Y.), 2023년 6월 22일 제재 결정</small></div><div class="case"><b>유명 코딩 벤치마크의 점수 보고를 멈춘 회사</b>2026년 2월 OpenAI는 코드 수정 능력을 재는 벤치마크 SWE-bench Verified 의 점수를 더는 보고하지 않겠다고 밝혔습니다. 이유는 두 가지였습니다. 문제가 공개 저장소에서 나와 학습 데이터에 섞였을 가능성이 크다는 점(오염), 그리고 자사 모델이 꾸준히 풀지 못한 138문제를 사람이 검토해 보니 문제 설명과 채점 시험이 어긋난 결함이 많았다는 점입니다. 교훈은 널리 쓰이는 공개 시험도 낡고 새며, 점수가 오른 것과 실력이 오른 것은 다르다는 점입니다. 이 글은 OpenAI 자신의 설명입니다.<small class="src">출처: OpenAI, Why we no longer evaluate SWE-bench Verified, 2026-02-23</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">평가 지표를 직접 계산하는 함수 만들기</p><p class="pm">준비물: 파이썬(표준 라이브러리만) · 약 10분</p><ol class="steps">
+        <li>perplexity 함수를 만들고 본문 예제(0.5, 0.25, 0.25)로 검산합니다.<pre class="code"><code>import math
+from collections import Counter
+def ppl(ps):
+    return math.exp(-sum(map(math.log, ps)) / len(ps))
+print(round(ppl([0.5, 0.25, 0.25]), 2))</code></pre><span class="out">예상 결과: 3.17</span></li>
+        <li>ROUGE-1(재현율, 정밀도, F1) 함수를 만듭니다.<pre class="code"><code>def rouge1(ref, cand):
+    r, c = Counter(ref.split()), Counter(cand.split())
+    o = sum((r &amp; c).values())
+    rec, pre = o / sum(r.values()), o / sum(c.values())
+    f1 = 2 * rec * pre / (rec + pre)
+    return round(rec, 3), round(pre, 3), round(f1, 3)
+print(rouge1("the cat sat on the mat",
+             "the cat on the mat"))</code></pre><span class="out">예상 결과: (0.833, 1.0, 0.909)</span></li>
+        <li>정확 일치의 엄격함을 확인합니다.<pre class="code"><code>print("Seoul" == "seoul", "Seoul".lower() == "seoul")</code></pre><span class="out">예상 결과: False True</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> 생성 문장을 the the the the the 로 바꿔 ROUGE-1을 구해 보세요. 점수가 높게 나오는지, 그 점수가 무엇을 뜻하는지 생각해 보세요. 또 같은 요약을 챗봇에게 두 번 채점시킬 때 순서를 바꾸면 점수가 달라지는지도 관찰해 보세요.</p><details><summary>결과 확인</summary><p>Counter 교집합은 정답에 있는 횟수까지만 세므로, 반복된 단어는 2번만 인정되어 정밀도가 크게 떨어집니다(재현율 2/6≈0.33, 정밀도 2/5=0.4). 챗봇 채점은 매번 다르므로 관찰할 점은 위치와 길이 편향의 존재 여부입니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>블루는 번역, 루주는 요약</b> BLEU는 번역(정밀도 중심), ROUGE는 요약(재현율 중심, Recall-Oriented)입니다.</p><p><b>퍼플렉시티는 낮을수록 좋다</b> 헷갈리는 후보 수를 나타내는 감각이라서, 작을수록 모델이 확신합니다.</p><p><b>직접은 입력창, 간접은 남의 글</b> 직접 인젝션은 사용자가 입력, 간접 인젝션은 모델이 읽는 외부 콘텐츠에 숨은 지시입니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 오른 점수의 수수께끼</p>
+      <p>(1) 새 모델의 벤치마크 점수가 크게 올랐는데 사용자 불만은 그대로입니다. 단서가 세 가지 있습니다. 시험 문제는 인터넷에 공개되어 있고, 채점은 LLM 심판이 했으며, 새 모델의 답이 훨씬 깁니다. 점수가 오른 이유로 의심되는 것 두 가지를 찾으세요. (2) 정답 요약 AI helps doctors read scans(5단어), 생성 AI helps read scans(4단어)의 ROUGE-1 재현율·정밀도·F1을 구하세요.</p>
+      <details><summary>힌트 1</summary><p>겹치는 단어를 먼저 세세요: AI, helps, read, scans.</p></details>
+      <details><summary>힌트 2</summary><p>재현율은 겹침÷정답 길이, 정밀도는 겹침÷생성 길이입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 범인은 오염(공개 시험 문제가 학습 데이터에 섞임)과 LLM 심판의 길이 편향입니다. 처방은 비공개 평가 세트와 순서·길이 보정입니다. (2) 겹침 4. 재현율 4/5=0.8, 정밀도 4/4=1.0, F1=2×1.0×0.8÷1.8 ≈ 0.889.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>ROUGE가 주로 쓰이는 과제는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="기계 번역에는 BLEU가 전통적으로 쓰입니다. ROUGE는 정답과의 재현율을 보므로 요약에 더 어울립니다.">기계 번역</button>
+        <button class="opt" type="button" data-ok>요약</button>
+        <button class="opt" type="button" data-why="이미지 분류는 정확도나 F1 같은 분류 지표를 씁니다. ROUGE는 텍스트 겹침 지표입니다.">이미지 분류</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>BLEU는 번역(정밀도), ROUGE는 요약(재현율)에 씁니다. 둘 다 n-gram 겹침만 본다는 한계가 있습니다. 한 줄 정리: 블루는 번역, 루주는 요약.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>웹페이지 속에 숨겨진 지시를 에이전트가 따라 버린 공격은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="직접 인젝션은 사용자가 입력창에 직접 쓰는 공격입니다. 이 경우는 외부 콘텐츠에 숨어 있으므로 해당하지 않습니다.">직접 프롬프트 인젝션</button>
+        <button class="opt" type="button" data-why="데이터 증강은 학습 데이터를 늘리는 정상 기법으로 공격이 아닙니다. 용어를 혼동한 보기입니다.">데이터 증강</button>
+        <button class="opt" type="button" data-ok>간접 프롬프트 인젝션</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>모델이 읽는 외부 콘텐츠에 지시를 심는 것이 간접 인젝션입니다. 방어하려면 외부 콘텐츠를 지시가 아니라 데이터로 다뤄야 합니다. 한 줄 정리: 입력창이면 직접, 남의 글이면 간접.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>LLM 심판이 두 답 중 항상 먼저 나온 답에 높은 점수를 줍니다. 가장 적절한 대응은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>답의 순서를 바꿔 두 번 채점하고 사람 표본과 대조한다</button>
+        <button class="opt" type="button" data-why="심판을 안 쓰면 평가 규모를 확보하기 어렵습니다. 편향은 제거 대신 보정으로 다룹니다.">LLM 심판을 쓰지 않고 평가를 중단한다</button>
+        <button class="opt" type="button" data-why="temperature를 높이면 채점이 더 불안정해집니다. 위치 편향은 순서 교환으로 완화합니다.">심판의 temperature를 높인다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>위치 편향의 표준 처방은 순서 교환입니다. 두 번 모두 같은 쪽을 고르면 신뢰할 만합니다. 한 줄 정리: 순서를 바꿔 두 번 재 본다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>다음 중 프롬프트 인젝션 방어로 옳지 않은 것은? (IAPP AIGP 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 방어입니다. 에이전트에는 필요한 권한만 주어 공격이 성공해도 피해가 작도록 합니다.">에이전트에 최소 권한만 부여한다</button>
+        <button class="opt" type="button" data-why="옳은 방어입니다. 출력에 개인정보나 위험한 명령이 없는지 검사해 마지막 방어선으로 씁니다.">출력을 검증하고 필터링한다</button>
+        <button class="opt" type="button" data-why="옳은 방어입니다. 되돌릴 수 없는 작업은 사람 승인을 거쳐 공격 효과를 줄입니다.">위험한 행동은 사람 승인을 거친다</button>
+        <button class="opt" type="button" data-ok>시스템 프롬프트에 해킹하지 말라고 적으면 완전히 막힌다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>지시문만으로는 완전히 막을 수 없습니다. 모델이 지시와 데이터를 구별하지 못할 수 있기 때문입니다. 그래서 권한 제한, 검증, 승인을 겹쳐 씁니다. 완벽 방어라는 표현은 오답 신호입니다. 한 줄 정리: 완벽 방어라는 말이 나오면 일단 오답을 의심한다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">IAPP AIGP</span><span class="chip">ISO/IEC 42001</span><span class="chip">AWS AI Practitioner</span><span class="chip">Google Gen AI Leader</span><span class="chip">Azure AI-103</span></div>
+    <p>환각을 줄이는 방법, 책임 있는 AI 원칙(공정성·개인정보·투명성), 지표 이름과 쓰임새 짝짓기가 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>레드팀(red teaming)</b> 공격자의 관점으로 모델의 약점을 찾는 시험입니다.</li>
+      <li><b>평가 프레임워크</b> 충실도와 관련성을 자동으로 채점하는 도구들을 비교해 보세요.</li>
+      <li><b>에이전트 평가</b> 최종 답만이 아니라 거쳐 간 단계(궤적)와 비용까지 재는 방법은 <a href="agenteng.html#l10">agenteng.html#l10</a> 에 있습니다.</li>
+      <li><b>AI 보안</b> 데이터 중독(학습 데이터에 나쁜 자료를 섞는 공격)·모델 탈취는 <a href="mlops.html#l9">mlops.html#l9</a> 에서 이어 봅니다.</li>
+      <li><b>설명 가능성</b> <a href="mlops.html#l8">mlops.html#l8</a> 에서 공정성과 함께 다룹니다. 모델이 왜 그런 답을 냈는지 설명하는 방법입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>안전한 시스템을 만들었으면 이제 실제로 서비스할 때의 비용과 속도를 따져야 합니다. 마지막 레슨은 서빙과 멀티모달입니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

@@ -1,0 +1,43 @@
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html" aria-label="학습서 목록">←</a>
+    <span class="name">에이전트 공학 완전 정복</span>
+    <span class="prog"><span class="bar"><i id="prog-bar"></i></span><span id="prog-n">0/11</span></span>
+    <button class="btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  </div>
+  <nav id="toc" hidden>
+    <div class="wrap">
+      <ol>
+        <li><a href="#l1"><span class="lvd">L3</span>에이전트 아키텍처 패턴</a></li>
+        <li><a href="#l2"><span class="lvd">L4</span>계획과 추론</a></li>
+        <li><a href="#l3"><span class="lvd">L4</span>에이전트 메모리</a></li>
+        <li><a href="#l4"><span class="lvd">L3</span>LangChain 핵심</a></li>
+        <li><a href="#l5"><span class="lvd">L4</span>LangGraph</a></li>
+        <li><a href="#l6"><span class="lvd">L4</span>LlamaIndex</a></li>
+        <li><a href="#l7"><span class="lvd">L4</span>벡터 DB 원리와 Chroma</a></li>
+        <li><a href="#l8"><span class="lvd">L5</span>벡터 DB 고르기</a></li>
+        <li><a href="#l9"><span class="lvd">L5</span>오케스트레이션과 멀티 에이전트</a></li>
+        <li><a href="#l10"><span class="lvd">L6</span>에이전트 평가와 비용 통제</a></li>
+        <li><a href="#glossary"><span class="lvd">+</span>용어집 · 한 장 요약</a></li>
+      </ol>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero" id="top">
+  <div class="eyebrow">Agent Engineering · Frameworks · Vector DB</div>
+  <h1>에이전트 공학 완전 정복</h1>
+  <p class="lede">에이전트가 무엇인지는 이미 압니다. 이 책은 그다음, 실제로 만들고 운영할 때 마주치는 설계 판단을 다룹니다. 어떤 구조로 짤지, 계획과 기억은 어떻게 붙일지, LangChain·LangGraph·LlamaIndex 코드는 어떻게 생겼는지, 벡터 DB는 어떻게 고르는지, 마지막으로 만든 에이전트를 어떻게 평가하고 비용을 묶어 둘지까지 10개 레슨입니다.</p>
+  <div class="how">
+    <div><b>공부 방법</b> 레슨 하나 = 약 20분. 왜 필요한지 → 비유 → 핵심 개념 → 깊이 → 실습 → 미션 → 퀴즈 순서입니다.</div>
+    <div><b>미션</b> 정답을 바로 열지 말고 힌트 1, 힌트 2 순서로 열어 보세요. 손으로 따라가 봐야 남습니다.</div>
+    <div><b>진도</b> 레슨 끝의 "완료 표시"를 누르면 이 기기 브라우저에 저장됩니다.</div>
+    <div><b>실습</b> 코드는 브라우저의 Google Colab 이나 내 PC 파이썬에서 그대로 실행합니다. 필요한 설치: pip install numpy. 모델은 규칙으로 만든 가짜 LLM 이라 API 키가 필요 없습니다. 프레임워크 실제 코드는 "모바일 실습 노트"에서 읽고 예측합니다.</div>
+    <div><b>버전 확인</b> 프레임워크 API 는 자주 바뀝니다. 이 책의 코드는 2026년 11월 공식 문서 기준이며 2026년 12월에 다시 대조했습니다(LangChain 1.x, LangGraph 1.x, LlamaIndex, Chroma, pgvector 0.8.x). 쓰기 전에 설치한 버전의 문서를 확인하세요.</div>
+  </div>
+  <div class="ladder" aria-hidden="true"><span class="lv1">L1</span><span class="lv2">L2</span><span class="lv3">L3</span><span class="lv4">L4</span><span class="lv5">L5</span><span class="lv6">L6</span></div>
+  <div class="ladder-cap"><span>입문</span><span>기초</span><span>중급</span><span>실무</span><span>심화</span><span>전문가</span></div>
+  <p class="lede"><b>이 책을 읽기 전에</b> <a href="llm.html#l8">LLM 8강(에이전트와 도구 사용)</a>, <a href="aitools.html#l3">AI 도구 3강(도구 호출의 메시지 흐름)</a>, <a href="rag.html#l2">RAG 2강(두 파이프라인)</a>을 먼저 보세요. 전체 지도는 <a href="roadmap.html">AI 엔지니어링 로드맵</a>에 있습니다. <b>읽은 뒤에</b> <a href="aiback.html">AI 백엔드·인프라</a>로 서버와 배포를, <a href="aisec.html#l2">AI 보안 2강(프롬프트 인젝션 방어)</a>으로 안전을 이어 가세요.</p>
+</section>

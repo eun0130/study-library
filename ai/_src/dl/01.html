@@ -1,0 +1,165 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>퍼셉트론과 활성화 함수</h2>
+  <p class="hook">뇌세포를 흉내 낸 수식 한 줄이 1958년에 나왔는데, 「직선 하나」라는 한계 때문에 10년 넘게 외면받았습니다. 그 한계는 XOR(둘 중 하나만 참일 때 참이 되는 논리 게이트) 하나였습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>딥러닝은 거대해 보이지만 뼈대는 <b>작은 계산 단위(뉴런)</b>를 수없이 쌓은 것입니다. 뉴런 하나가 무슨 계산을 하는지 알면 CNN(그림을 다루는 신경망)도 Transformer(글을 다루는 신경망)도 같은 부품을 바꾼 것으로 보입니다. 특히 <b>활성화 함수</b>가 왜 필요한지는 시험에 자주 나오는 단골 주제입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>뉴런은 투표 심사위원 같습니다. 입력마다 중요도(가중치)를 곱해 점수를 합산하고, 기준선(편향)을 넘으면 "찬성"을 내보냅니다. 다만 실제 뇌의 뉴런은 훨씬 복잡하므로 이 비유는 수식으로 단순하게 만든 모델로서만 맞습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">뉴런 = 가중합 + 활성화</span>. 출력 = f(w·x + b). w는 가중치(weight), b는 편향(bias), f는 활성화 함수(activation function, 합친 점수를 출력으로 바꾸는 함수)입니다.</li>
+      <li><span class="term">퍼셉트론(perceptron)</span>은 f가 계단 함수(0 이상이면 1, 아니면 0을 내는 함수)인 가장 단순한 뉴런입니다. 직선(평면) 하나로 두 부류를 나눕니다.</li>
+      <li><span class="term">비선형 활성화</span>(곧게 뻗지 않고 굽은 함수)가 없으면 층을 아무리 쌓아도 결국 선형 함수(곧은 직선 꼴 함수) 하나와 같습니다. 그래서 깊게 쌓은 보람이 있으려면 비선형이 꼭 필요합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 주말에 놀러 갈지 정합니다. 조건은 두 가지, 날씨가 좋은가(x₁)와 친구 시간이 되는가(x₂)입니다. 둘 다 되면 1, 아니면 0 입니다.</p><p>「둘 다 되어야 간다」면 두 점수를 더한 값이 1.5 를 넘을 때만 갑니다. 합이 0, 1 이면 못 가고 2 이면 갑니다. 이것이 곧 <b>가중합 + 계단 활성화</b>, 즉 AND 퍼셉트론입니다. 「정확히 하나만 되면 간다」(XOR)는 합이 1 일 때만 가야 해서, 문턱 하나로는 만들 수 없습니다. 이것이 직선 하나의 한계입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1943 · 매컬러크와 피츠</b>뉴런을 입력의 합이 문턱을 넘으면 켜지는 논리 소자(참과 거짓을 계산하는 부품)로 단순화했습니다. <em>그런데</em> 이 모델은 스스로 학습하지 못했습니다.</li>
+      <li><b>1958 · 로젠블랫의 퍼셉트론</b>가중치를 데이터로 자동 조정하는 학습 규칙을 만들었습니다. <em>그런데</em> 직선 하나로 가를 수 없는 문제는 풀지 못했습니다.</li>
+      <li><b>1969 · 민스키와 페퍼트 「Perceptrons」</b>단층 퍼셉트론이 XOR을 못 푼다는 점을 수학적으로 정리했습니다. <em>그런데</em> 층을 쌓으면 풀리는데, 쌓은 망을 학습시킬 방법이 마땅치 않았습니다.</li>
+      <li><b>1986 · 러멜하트, 힌턴, 윌리엄스</b>역전파(오차를 거꾸로 보내 가중치를 고치는 방법)로 다층 망을 학습시키는 법을 널리 알렸습니다. 다음 레슨에서 이 순전파와 손실, 역전파를 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">퍼셉트론으로 논리 게이트 만들기</div>
+    <div class="formula">y = 1 (w₁x₁ + w₂x₂ + b ≥ 0), 아니면 0<small>계단 함수 퍼셉트론. 0 이상이면 1을 냅니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>게이트</th><th>w₁, w₂, b</th></tr>
+      <tr><td class="id">AND</td><td>1, 1, −1.5</td></tr>
+      <tr><td class="id">OR</td><td>1, 1, −0.5</td></tr>
+      <tr><td class="id">NAND</td><td>−1, −1, 1.5</td></tr>
+    </table></div>
+    <p>AND에 (1,1)을 넣으면 1+1−1.5 = 0.5 ≥ 0 이라 1이고, (1,0)은 1−1.5 = −0.5 라 0입니다. OR는 기준선이 −0.5라 둘 중 하나만 켜져도 0.5 이상이 됩니다.</p>
+    <p><b>XOR 한계</b>: XOR은 (0,1)과 (1,0)이 1, (0,0)과 (1,1)이 0입니다. 한 직선으로는 이 둘을 가를 수 없습니다(선형 분리 불가능). 1969년 민스키와 페퍼트가 이 점을 지적했고, 신경망 연구가 한동안 식는 계기 가운데 하나가 됐습니다.</p>
+    <p><b>해결 = 다층 퍼셉트론(MLP, 층을 여러 개 쌓은 퍼셉트론)</b>: XOR = AND(OR, NAND). 입력 (1,0)이면 OR=1, NAND=1 이므로 AND=1. 입력 (1,1)이면 OR=1, NAND=0 이므로 AND=0. 입력과 출력 사이에 은닉층(중간에 끼우는 층)을 하나 더 쌓아 직선을 두 개 쓰는 셈입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>단층 퍼셉트론은 AND, OR, NAND는 풀지만 XOR은 못 풉니다. 「퍼셉트론은 비선형 문제를 푼다」는 틀린 문장입니다. 은닉층을 쌓은 MLP부터 가능합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">활성화 함수 비교</div>
+    <div class="tbl"><table>
+      <tr><th>함수</th><th>범위 · 특징</th></tr>
+      <tr><td class="id">계단</td><td>0 또는 1. 미분이 0이라 역전파(경사하강법)로는 학습 불가</td></tr>
+      <tr><td class="id">시그모이드 σ(z)=1/(1+e⁻ᶻ)</td><td>(0,1). 확률 해석 가능. 양 끝에서 기울기 소실, 출력이 0 중심 아님</td></tr>
+      <tr><td class="id">tanh</td><td>(−1,1). 0 중심이라 시그모이드보다 낫지만 양 끝 포화는 같음</td></tr>
+      <tr><td class="id">ReLU max(0,z)</td><td>[0,∞). 계산 빠르고 기울기 소실 완화. z&lt;0 이면 기울기 0이라 죽은 뉴런 가능</td></tr>
+      <tr><td class="id">Leaky ReLU</td><td>z&lt;0 에서 작은 기울기 α(예: 0.01). 죽은 뉴런 완화</td></tr>
+      <tr><td class="id">GELU</td><td>대략 z·Φ(z). 부드러운 ReLU. Transformer 계열에서 많이 씀</td></tr>
+      <tr><td class="id">소프트맥스</td><td>각 (0,1), 합 1. 다중 클래스 출력층용. 한 뉴런이 아닌 벡터 전체에 적용</td></tr>
+    </table></div>
+    <div class="note"><b>손계산</b> σ(0)=0.5, σ(2)≈0.881, tanh(0.5)≈0.462. 시그모이드의 미분은 σ(1−σ) 이고 최댓값은 z=0 에서 0.25입니다(레슨 3에서 다시 씁니다). 기울기 소실은 층을 지나며 기울기(곡선의 가파른 정도)가 거의 사라져 학습이 멈추는 문제입니다. 포화는 곡선이 평평해져 값이 더 변하지 않는 구간이고, 죽은 뉴런은 늘 같은 값만 내서 학습에 참여하지 못하는 뉴런입니다.</div>
+    <div class="note"><b>요즘 고르는 법 (2026-12 기준)</b> 은닉층은 CNN·작은 망이면 ReLU, Transformer 면 GELU 나 SiLU(Swish, z·σ(z)) 계열이 기본입니다. 최근 LLM 은 SiLU 로 문을 여닫는 SwiGLU 를 많이 씁니다(<a href="#l8">레슨 8</a>). 시그모이드와 tanh 는 은닉층이 아니라 출력층과 게이트(레슨 7)에 남아 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">비선형이 필요한 이유</div>
+    <p>두 층이 모두 선형이면 y = W₂(W₁x) = (W₂W₁)x 로 <b>행렬 하나</b>와 같습니다. 층을 100개 쌓아도 직선 하나의 표현력입니다. 사이사이에 ReLU 같은 비선형을 끼워야 곡선 경계와 복잡한 패턴을 만들 수 있습니다. 이론적으로는 은닉층 하나에 뉴런이 충분히 많으면 어떤 연속 함수(끊김 없이 이어진 함수)도 원하는 만큼 비슷하게 흉내 낼 수 있다는 <span class="term">보편 근사 정리(universal approximation theorem)</span>가 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>GELU가 BERT에 쓰인 사연</b>2016년 헨드릭스와 김펠이 ReLU를 부드럽게 만든 GELU를 제안했고, 2018년 BERT 논문(Devlin 등)이 은닉층 활성화로 GELU를 채택했습니다. 이후 Transformer 계열에서 널리 쓰입니다. 활성화 함수 선택도 모델 성능과 안정성에 영향을 주는 설계 선택이라는 점을 보여 줍니다.<small class="src">출처: Hendrycks and Gimpel, Gaussian Error Linear Units, 2016 / Devlin et al., BERT, 2018</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">NumPy로 AND, OR, NAND, XOR 만들기</p>
+      <p class="pm">준비물: Python과 NumPy(pip install numpy) · 약 10분</p>
+      <ol class="steps">
+        <li>게이트 세 개를 가중치로 만듭니다.<pre class="code"><code>import numpy as np
+X = np.array([[0,0],[0,1],[1,0],[1,1]])
+def neuron(x, w, b):
+    return (x @ w + b &gt;= 0).astype(int)
+and_ = neuron(X, np.array([1, 1]), -1.5)
+or_  = neuron(X, np.array([1, 1]), -0.5)
+nand = neuron(X, np.array([-1, -1]), 1.5)
+print(and_, or_, nand)</code></pre><span class="out">예상 결과: [0 0 0 1] [0 1 1 1] [1 1 1 0]</span></li>
+        <li>OR 와 NAND 의 출력을 다음 뉴런에 넣어 XOR 를 만듭니다. 앞 단계 변수를 그대로 씁니다.<pre class="code"><code>H = np.stack([or_, nand], axis=1)
+xor = neuron(H, np.array([1, 1]), -1.5)
+print(xor)</code></pre><span class="out">예상 결과: [0 1 1 0]</span></li>
+        <li>같은 입력에 활성화 함수 세 개를 적용해 비교합니다.<pre class="code"><code>z = np.array([-2.0, 0.0, 2.0])
+print(np.round(1 / (1 + np.exp(-z)), 3))
+print(np.maximum(0, z), np.round(np.tanh(z), 3))</code></pre><span class="out">예상 결과: [0.119 0.5 0.881] 다음 줄 [0. 0. 2.] [-0.964 0. 0.964]</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 첫 단계에서 AND 의 편향을 −0.5 로 바꾸면 OR 와 같은 결과가 나옵니다. 왜일까요?</p>
+      <p class="try"><b>바꿔 보기</b> neuron(X, w, b) 에 w, b 를 직접 바꿔 XOR 출력 [0 1 1 0] 을 한 번에 만들어 보세요. 어떤 값으로도 안 됩니다.</p>
+      <details><summary>결과 확인</summary><p>문턱(편향)만 바꿔도 AND 가 OR 로 바뀝니다. XOR 는 뉴런 하나로 불가능하고, 은닉층(OR, NAND)을 거친 뒤 AND 하면 풀립니다. 층을 쌓는 이유를 코드로 확인했습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>AND는 높은 문턱, OR는 낮은 문턱</b> AND는 둘 다 켜져야 하므로 편향 −1.5, OR는 하나면 되므로 −0.5. 조건이 까다로울수록 문턱이 높습니다.</p><p><b>시(0,1) 탄(−1,1) 렐(0 이상)</b> 범위를 세 글자로 외웁니다. tanh는 0을 중심으로 대칭입니다.</p><p><b>XOR은 선 두 개</b> (0,1), (1,0)이 대각선으로 놓여 직선 하나로 못 가릅니다. 은닉층 = 직선 추가.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">뉴런 하나 계산하기</p>
+      <p>가중치 w=(2, −1), 편향 b=0.5, 입력 x=(1, 3) 입니다. 가중합 z와, 활성화가 ReLU일 때·시그모이드일 때의 출력을 구하세요. (e^0.5 ≈ 1.649)</p>
+      <details><summary>힌트 1</summary><p>z = 2·1 + (−1)·3 + 0.5 를 먼저 계산합니다.</p></details>
+      <details><summary>힌트 2</summary><p>시그모이드는 1/(1+e^(−z)) 이고 z가 음수이므로 e^(0.5)가 나옵니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>z = 2 − 3 + 0.5 = <b>−0.5</b>. ReLU(−0.5) = <b>0</b>. 시그모이드 = 1/(1+e^0.5) = 1/2.649 ≈ <b>0.377</b>. 같은 z라도 활성화에 따라 출력이 전혀 다릅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>단층 퍼셉트론이 풀 수 없는 논리 게이트는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="AND는 가중치 (1,1), 편향 −1.5 로 직선 하나로 나눌 수 있어 단층 퍼셉트론이 풉니다.">AND</button>
+        <button class="opt" type="button" data-ok>XOR</button>
+        <button class="opt" type="button" data-why="OR도 가중치 (1,1), 편향 −0.5 로 직선 하나면 분리됩니다. 풀 수 있는 게이트입니다.">OR</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>XOR은 선형 분리가 불가능해 은닉층이 필요합니다. 「XOR = 직선 하나로 못 나눔」으로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>활성화 함수 없이 선형 층만 3개 쌓은 망은 표현력이 어떻게 되나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="층 수만으로 표현력이 늘지 않습니다. 선형 변환의 합성은 다시 선형 변환 하나로 합쳐집니다.">층이 3개라 3배 복잡한 함수를 표현한다</button>
+        <button class="opt" type="button" data-why="비선형 곡선은 활성화 함수가 있을 때 생깁니다. 선형 층만으로는 곡선 경계를 만들 수 없습니다.">XOR도 풀 수 있게 된다</button>
+        <button class="opt" type="button" data-ok>선형 층 하나와 같은 표현력이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>W₃W₂W₁ 은 행렬 하나입니다. 비선형 활성화가 층 사이에 있어야 깊이가 의미를 가집니다. 선형만 쌓으면 한 장짜리와 같습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>은닉층이 깊은 망에서 기울기 소실이 걱정될 때 은닉층 활성화로 가장 먼저 고려할 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="시그모이드는 미분 최댓값이 0.25 이고 양 끝에서 거의 0이라 깊은 망에서 기울기 소실의 원인이 됩니다.">시그모이드</button>
+        <button class="opt" type="button" data-ok>ReLU 계열</button>
+        <button class="opt" type="button" data-why="계단 함수는 거의 모든 점에서 미분이 0이라 기울기가 전달되지 않아 학습이 불가능합니다.">계단 함수</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>ReLU는 양수 구간 기울기가 1이라 신호가 덜 줄어듭니다. 출력층은 과제에 맞춰 따로 고릅니다. 은닉은 ReLU, 출력은 과제별입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>활성화 함수에 대한 설명으로 옳지 않은 것은? (필기시험 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="맞는 설명입니다. 시그모이드는 (0,1) 범위라 이진 분류 확률 출력에 쓰입니다.">시그모이드의 출력은 0과 1 사이이다</button>
+        <button class="opt" type="button" data-ok>ReLU는 입력이 음수일 때 −1을 출력한다</button>
+        <button class="opt" type="button" data-why="맞는 설명입니다. 소프트맥스는 출력 전체 합이 1이 되어 다중 클래스 확률로 해석합니다.">소프트맥스의 출력 합은 1이다</button>
+        <button class="opt" type="button" data-why="맞는 설명입니다. tanh는 (−1,1) 범위로 0을 중심으로 대칭입니다.">tanh의 출력 범위는 −1에서 1이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>ReLU는 음수 입력에 0을 냅니다(max(0,z)). −1을 내는 것은 tanh의 한쪽 끝입니다. 「옳지 않은」 문제는 범위 숫자를 바꿔치기하는 방식으로 자주 나옵니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADP</span><span class="chip">AICE</span><span class="chip">정보처리기사</span><span class="chip">Azure AI-901</span><span class="chip">AWS AI Practitioner</span></div>
+    <p>활성화 함수의 범위와 용도 짝짓기, XOR과 다층 퍼셉트론의 관계가 개념 문항으로 자주 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Swish·SiLU</b> x·σ(x) 형태의 부드러운 활성화. 0 근처에서 꺾이지 않아 깊은 모델에서 학습이 매끄럽다는 점을 ReLU 그래프와 겹쳐 그려 확인해 보세요.</li>
+      <li><b>죽은 ReLU(dying ReLU)</b> 학습률이 크면 뉴런이 영원히 0만 내는 현상입니다.</li>
+      <li><b>보편 근사 정리</b> 은닉층 하나로 충분한데 왜 깊게 쌓는지(효율) 알아보세요.</li>
+      <li><b>PyTorch nn.Linear</b> 이 뉴런 계산이 코드 한 줄로 어떻게 나오는지 봅니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>뉴런 하나를 알았으니 다음 레슨에서는 뉴런을 층으로 쌓아 계산(순전파)하고, 틀린 정도(손실)를 재는 방법을 봅니다. 미분 기초는 <a href="math.html#l4">AI 수학 4</a>를 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+

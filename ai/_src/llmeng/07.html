@@ -1,0 +1,212 @@
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>양자화 실전</h2>
+  <p class="hook">숫자 4096개 중 딱 하나가 크면, 눈금 하나로 4비트로 줄인 나머지 4095개가 거의 전부 0 으로 뭉개집니다. 큰 모델 압축의 핵심 어려움이 이 한 줄에 들어 있습니다.</p>
+
+  <p class="note">먼저 읽기: <a href="dl.html#l10">dl.html#l10</a> 에서 대칭 양자화(s = max|w|/127, q = round(w/s)), PTQ 와 QAT, 가중치 크기 표를, <a href="llm.html#l10">llm.html#l10</a> 에서 KV 캐시 식을 배웠습니다. 여기서는 그룹 양자화와 이상치가 오차에 미치는 영향을 직접 재고, 형식(GPTQ, AWQ, GGUF, bitsandbytes)을 고르고, 메모리를 가중치와 KV 캐시로 나눠 손으로 계산합니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>70억 개 파라미터 모델도 16비트로는 약 14GB 라서 흔한 그래픽카드에 빠듯합니다. 4비트로 줄이면 4분의 1 수준이 되어 노트북과 작은 서버에서도 돌릴 수 있습니다. 그런데 품질을 지키려면 어떻게 줄이는지가 중요합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>사진을 줄여서 저장하는 일과 같습니다. 해상도를 낮추면 파일이 작아지지만 얇은 선이 뭉개집니다. 한 장 전체에 한 가지 밝기 눈금(스케일)을 쓰면 가장 밝은 점 하나 때문에 나머지가 어두운 쪽으로 눌립니다. 작은 조각마다 눈금을 따로 쓰면(그룹 양자화) 훨씬 덜 뭉개집니다. 한계: 눈금 정보도 저장해야 하므로 조각이 작을수록 파일이 조금 커집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">그룹 양자화(group-wise quantization)</span>. 가중치를 32~128개씩 묶어 묶음마다 스케일을 따로 둡니다. 정확도는 오르고 스케일 저장 때문에 실효 비트가 약간 늘어납니다.</li>
+      <li><span class="term">이상치(outlier)</span>. 값이 유난히 큰 가중치나 활성값은 스케일을 키워 나머지를 0 으로 몰아 정확도를 해칩니다. 형식마다 이를 다루는 방법이 다릅니다.</li>
+      <li><span class="term">가중치 전용 양자화(weight-only)</span>. 가중치만 4~8비트로 저장하고 계산 때 16비트로 되돌려 씁니다. 메모리 읽기가 병목인 생성(decode) 단계에서 속도 이득이 큽니다(레슨 2).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 가중치가 [0.3, −0.5, 0.2, 40] 이고 4비트(−8~7)로 저장한다고 합시다. 전체에 한 스케일을 쓰면 40 ÷ 7 = 약 5.7 이 눈금 간격이라 0.3, −0.5, 0.2 는 모두 0 으로 반올림됩니다.</p><p>앞의 셋과 40 을 따로 묶으면, 앞 묶음의 최대는 0.5 라서 눈금 간격이 0.5 ÷ 7 = 약 0.07 이고 세 값이 거의 살아남습니다. 이것이 곧 <b>그룹 양자화가 이상치를 가두는 방식</b> 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2016 · Han 등, Deep Compression</b>가지치기, 양자화, 부호화로 신경망을 크게 줄였습니다. <em>그런데</em> 수십억 파라미터 LLM 에서는 단순 반올림이 잘 통하지 않았습니다.</li>
+      <li><b>2022 · Dettmers 등, LLM.int8()</b>약 67억 파라미터 규모부터 특정 차원에 값이 아주 큰 활성값(이상치)이 체계적으로 나타나 8비트 양자화를 망친다고 보였고, 이상치만 16비트로 따로 계산하는 방법을 냈습니다. <em>그런데</em> 4비트로는 더 정교한 방법이 필요했습니다.</li>
+      <li><b>2022 · Frantar 등, GPTQ</b>층별로 오차를 줄이도록 가중치를 하나씩 보정하며 반올림해 3~4비트 사후 양자화를 가능하게 했습니다. <em>그런데</em> 활성값이 큰 채널의 가중치가 더 중요하다는 점이 빠져 있었습니다.</li>
+      <li><b>2023 · Lin 등, AWQ</b>중요한 채널을 보호하도록 크기를 조정한 뒤 양자화해 품질을 지켰습니다. <em>그런데</em> 이것을 노트북 CPU 에서도 돌리는 배포 형식이 필요했습니다.</li>
+      <li><b>2023 · llama.cpp 와 GGUF</b>CPU 에서 4비트 모델을 돌리는 도구와 파일 형식이 퍼졌습니다. <em>그런데</em> 파일을 받은 뒤 실제로 실행하는 방법이 남습니다. 다음 레슨은 로컬 실행입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실효 비트와 메모리 손계산</div>
+    <p>4비트 그룹 양자화는 그룹마다 16비트 스케일 하나를 저장한다고 가정하면 한 가중치당 실효 비트는 4 + 16 ÷ 그룹 크기 입니다.</p>
+    <div class="tbl"><table>
+      <tr><th>그룹 크기</th><th>실효 비트</th></tr>
+      <tr><td class="id">32</td><td>4 + 16/32 = 4.5</td></tr>
+      <tr><td class="id">64</td><td>4 + 16/64 = 4.25</td></tr>
+      <tr><td class="id">128</td><td>4 + 16/128 = 4.125</td></tr>
+    </table></div>
+    <p>GGUF 의 Q4_K_M 같은 K-양자화는 스케일을 더 복잡하게 저장하므로 정확한 비트 수는 종류마다 다릅니다. 파일 크기는 실제 파일에서 확인하세요.</p>
+    <div class="formula">가중치 GB ≈ 파라미터(십억) × 실효 비트 ÷ 8<small>여기에 KV 캐시, 활성값, 프레임워크 여유(대략 10~20%)를 더해야 실제 필요 메모리입니다.</small></div>
+    <div class="tbl"><table>
+      <tr><th>모델</th><th>FP16 / INT8 / 4.5비트</th></tr>
+      <tr><td class="id">8B</td><td>16 / 8 / 4.5 GB</td></tr>
+      <tr><td class="id">70B</td><td>140 / 70 / 약 39.4 GB</td></tr>
+    </table></div>
+    <p>KV 캐시는 토큰당 2 × 층 × KV헤드 × 헤드차원 × 바이트 입니다. 층 80, KV 헤드 8, 헤드 차원 128, 16비트인 모델(가상 구성)이면 토큰당 327,680 바이트라 8,192 토큰에 약 2.68GB 이고, 동시 요청이 10개면 약 26.8GB 입니다. 가중치를 4비트로 줄여도 KV 캐시는 그대로(기본 16비트)이므로 긴 문맥과 동시 사용자가 늘면 병목이 KV 로 옮겨 갑니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">형식 고르기</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>특징</th></tr>
+      <tr><td class="id">bitsandbytes (INT8, NF4)</td><td>불러올 때 즉석 양자화. 설정이 쉬워 QLoRA 미세조정에 많이 쓰임</td></tr>
+      <tr><td class="id">GPTQ</td><td>보정 데이터로 층별 오차를 줄이는 사후 양자화. GPU 추론용 파일로 배포</td></tr>
+      <tr><td class="id">AWQ</td><td>활성값이 큰 중요 채널을 보호. 4비트 GPU 추론에서 품질이 좋은 편</td></tr>
+      <tr><td class="id">GGUF</td><td>llama.cpp 계열 파일 형식. CPU 와 GPU 를 섞어 쓰고 여러 비트 수(Q4, Q5, Q8 등) 제공</td></tr>
+      <tr><td class="id">FP8 등 저정밀 부동소수점</td><td>가중치와 활성값 모두 낮추는 방식. 지원하는 최신 GPU 가 필요. 예: NVIDIA H100(Hopper)에 FP8 텐서 코어가 추가됨 (사용할 GPU 는 제조사 사양서에서 확인)</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>PTQ</b> 학습 후 변환이라 빠르고 싸지만 4비트 이하에서는 품질 손실이 커질 수 있습니다.</li>
+      <li><b>품질 확인</b> perplexity(언어 모델이 글을 얼마나 잘 예측하는지)로 대략 비교하되, 최종 판단은 내 업무 질문 세트로 합니다.</li>
+      <li><b>보정 데이터</b> GPTQ, AWQ 는 보정(calibration) 데이터가 필요합니다. 내 도메인과 다르면 품질이 달라질 수 있습니다.</li>
+      <li><b>도구 이름 주의 (2026-12 확인)</b> 옛 글에 나오는 AutoGPTQ, AutoAWQ 는 지원이 끝났습니다. GPTQ 는 GPTQModel(Transformers 문서가 안내), AWQ 를 비롯한 GPU 서빙용 양자화는 vLLM 프로젝트의 llm-compressor 로 옮겨 갔습니다. 옛 도구로 만든 파일과 그대로 호환되지 않을 수 있으니 서빙 엔진 문서에서 지원 형식을 먼저 확인하세요.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>가중치를 4비트로 줄인다고 속도가 4배가 되지는 않습니다. 이득이 큰 곳은 메모리 읽기가 병목인 생성 단계이고, 읽은 뒤 16비트로 되돌려 계산하는 비용이 있습니다. 또 4비트라도 KV 캐시와 활성값은 따로 메모리를 씁니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>PTQ 와 QAT 를 섞기 쉽습니다. PTQ 는 학습이 끝난 모델을 변환(재학습 없음)하고, QAT 는 학습 중에 양자화 오차를 흉내 내며 학습합니다. QLoRA 의 4비트는 얼려 둔 본체를 양자화하고 그 위에 LoRA 만 학습하는 것이라 QAT 와 다릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>이상치가 8비트 양자화를 망친 이유</b>Dettmers 등은 모델이 약 67억 파라미터 규모에 이르면 모든 층에 걸쳐 극단적으로 큰 활성값이 몇몇 특정 차원에 집중해 나타난다고 보고했습니다. 이 이상치 차원만 16비트로 계산하고 나머지 99.9% 를 8비트로 계산하는 LLM.int8() 로 1750억 파라미터 모델까지 성능 저하 없이 추론했다고 밝혔습니다. 교훈: 평균적으로 좋은 방법이 가장 큰 값 하나 때문에 무너질 수 있습니다.<small class="src">출처: Dettmers 등, LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale, NeurIPS 2022</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">그룹 크기와 이상치가 오차를 바꾸는 모습 재기</p>
+      <p class="pm">준비물: 파이썬, numpy · 약 12분. 가중치는 표준정규분포 난수 4,096개입니다.</p>
+      <ol class="steps">
+        <li>대칭 absmax 양자화 함수를 만들고 비트와 그룹 크기별 평균 제곱 오차를 잽니다.
+<pre class="code"><code>import numpy as np
+rng = np.random.default_rng(0)
+w = rng.normal(size=4096).astype(np.float32)
+def quant(w, bits, group):
+    qmax = 2 ** (bits - 1) - 1
+    g = w.reshape(-1, group)
+    s = np.abs(g).max(1, keepdims=True) / qmax
+    q = np.clip(np.round(g / s), -qmax - 1, qmax)
+    return (q * s).reshape(-1)
+for bits in (8, 4):
+    for grp in (4096, 128, 32):
+        e = quant(w, bits, grp) - w
+        print(bits, grp, f"{(e ** 2).mean():.2e}")</code></pre><span class="out">예상 결과: 8비트 7.91e-05, 3.83e-05, 2.77e-05 / 4비트 2.62e-02, 1.32e-02, 9.05e-03 (그룹 4096, 128, 32 순)</span></li>
+        <li>가중치 하나를 40 으로 바꿔 이상치를 만들고, 이상치를 뺀 나머지의 평균 절대 오차를 봅니다(이어서 실행).
+<pre class="code"><code>w[7] = 40.0
+ok = np.arange(4096) != 7
+for grp in (4096, 128):
+    e = quant(w, 4, grp) - w
+    print(grp, round(float(np.abs(e[ok]).mean()), 3))</code></pre><span class="out">예상 결과: 4096 0.8 / 128 0.121</span></li>
+        <li>스케일 저장까지 포함한 실효 비트를 손으로 계산합니다: 그룹 128 이면 4 + 16/128 = 4.125 비트, 그룹 32 이면 4.5 비트.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계에서 비트를 3 이나 2 로 낮추면 오차가 어떻게 커지는지 보세요(2비트는 qmax 가 1 이라 거의 값이 뭉개집니다).</p>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 그룹 크기를 32 로 바꾸면 이상치가 영향을 주는 가중치가 몇 개로 줄까요?</p>
+      <details><summary>결과 확인</summary><p>그룹이 작을수록 오차가 줄고(4비트 기준 0.0262, 0.0132, 0.0091), 이상치가 있으면 그룹이 큰 쪽이 무너집니다. 스케일 하나가 40 ÷ 7 = 약 5.7 이라 거의 모든 가중치가 0 으로 반올림되어, 오차는 가중치 크기의 평균 약 0.8 과 같아집니다. 그룹 128 에서는 이상치가 든 128개만 영향을 받습니다. 그룹 32 로 바꾸면 영향 받는 가중치가 32개로 줄고 평균 절대 오차는 약 0.084 입니다. (실행 확인: numpy 2.x)</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">양자화 파일 만들기와 4비트 불러오기 읽기</p>
+      <p class="pm">대형 모델 파일과 GPU 가 필요해 휴대폰에서 어렵습니다. PC 에서는 llama.cpp 도구와 <code>pip install transformers bitsandbytes accelerate</code>(NVIDIA GPU 환경) 가 필요합니다(버전 확인).</p>
+
+      <p><b>예시 1. GGUF 양자화 명령</b></p>
+<pre class="code"><code>python convert_hf_to_gguf.py ./model --outtype f16 \
+    --outfile model-f16.gguf
+./llama-quantize model-f16.gguf model-Q4_K_M.gguf Q4_K_M</code></pre>
+      <ol class="walk">
+        <li><code>convert_hf_to_gguf.py</code> 허브 형식 모델을 16비트 GGUF 파일로 바꿉니다.</li>
+        <li><code>llama-quantize ... Q4_K_M</code> 그 파일을 Q4_K_M 방식 4비트급으로 줄입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 80억 파라미터 모델의 f16 파일이 약 16GB 라면 Q4_K_M 파일은 대략 얼마일까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">model-f16.gguf      약 16 GB
+model-Q4_K_M.gguf   약 4.5~5 GB</pre></div><p>해설: 4비트에 스케일 정보가 더해져 실효 4.5~5비트 안팎이므로 16GB 의 약 28~31% 입니다. 정확한 크기는 모델 구조에 따라 달라지니 실제 파일을 확인하세요.</p></details>
+
+      <p><b>예시 2. 4비트로 불러오기 설정</b></p>
+<pre class="code"><code>cfg = BitsAndBytesConfig(
+    load_in_4bit=True, bnb_4bit_quant_type="nf4",
+    bnb_4bit_compute_dtype=torch.bfloat16)
+m = AutoModelForCausalLM.from_pretrained(name,
+    quantization_config=cfg, device_map="auto")</code></pre>
+      <ol class="walk">
+        <li><code>load_in_4bit=True</code> 불러오면서 가중치를 4비트로 저장합니다.</li>
+        <li><code>bnb_4bit_quant_type="nf4"</code> QLoRA 에서 쓰인 NormalFloat 4 형식입니다.</li>
+        <li><code>bnb_4bit_compute_dtype</code> 계산할 때 되돌려 쓰는 정밀도입니다. 메모리와 계산 정밀도가 다르다는 뜻입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 16비트로 불러올 때와 비교해 가중치 메모리가 얼마나 줄까요? 속도는 4배 빨라질까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">가중치 메모리: 약 1/3 ~ 1/4 로 감소
+속도: 상황에 따라 비슷하거나 약간 느릴 수도 있음</pre></div><p>해설: 4비트 저장으로 메모리는 크게 줄지만 계산 전에 되돌리는 비용이 있어 속도가 같은 비율로 늘지 않습니다. 이 방식은 메모리를 아껴 큰 모델을 올리는 데 쓰는 것이지 속도 최적화가 주목적이 아닙니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>묶음마다 눈금, 큰 놈은 따로</b> 그룹 양자화는 묶음마다 스케일을 두고, 이상치는 분리하거나 보호합니다.</p><p><b>가중치는 줄어도 KV 는 그대로</b> 가중치를 줄여도 KV 캐시는 따로 늘어납니다. 메모리는 둘로 나눠 계산하세요.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 7</div>
+    <div class="mission">
+      <p class="mt">내기: 80GB 카드 한 장에 몇 명까지?</p>
+      <p>70B 모델을 4.5비트로 양자화해 80GB GPU 한 장에 올립니다. KV 캐시는 사용자 한 명당 8,192 토큰에 2.68GB 라고 합니다(층 80, KV 헤드 8, 헤드 차원 128, 16비트; 가상 구성). 여유분을 무시하면 동시 사용자는 몇 명까지 가능할까요? 친구는 「20명」이라고 합니다.</p>
+      <details><summary>힌트 1</summary><p>가중치는 70 × 4.5 ÷ 8 = 약 39.4GB 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>남은 메모리를 사용자 한 명의 KV 로 나누고 내림하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>가중치 약 39.4GB 이므로 KV 에 쓸 수 있는 메모리는 80 − 39.4 = 40.6GB 입니다. 40.6 ÷ 2.68 = 약 15.1 이므로 최대 15명입니다. 20명이 되려면 KV 53.6GB 가 필요해 불가능합니다. 실제로는 프레임워크 여유 10~20% 를 빼야 하므로(80GB 의 80~90% 인 64~72GB 로 다시 계산하면 9~12명) 10명 안팎으로 잡는 것이 안전합니다. KV 를 8비트로 줄이거나 문맥 길이를 줄이면 더 늘어납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>그룹 양자화가 전체에 스케일 하나를 쓰는 방식보다 정확한 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="비트 수는 같습니다. 그룹마다 스케일이 따로라서 큰 값 하나가 다른 묶음의 눈금을 키우지 않는 것이 이유입니다.">비트 수가 늘어나기 때문</button>
+        <button class="opt" type="button" data-ok>큰 값(이상치)의 영향이 그 묶음 안에만 머물기 때문</button>
+        <button class="opt" type="button" data-why="학습을 다시 하는 것은 QAT 입니다. 그룹 양자화는 학습 후 변환(PTQ)에서도 쓰며 재학습과 관계가 없습니다.">학습을 다시 하기 때문</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 묶음마다 눈금(스케일)을 따로 써서 이상치를 가둡니다. 「묶음마다 눈금」으로 기억하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>13B 모델을 실효 4.5비트로 양자화하면 가중치 메모리는 대략 얼마인가요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="6.5GB 는 스케일 저장을 빼고 순수 4비트(13 × 4 ÷ 8)로 계산한 값입니다. 실효 4.5비트이므로 7.3GB 로 계산해야 합니다.">약 6.5GB</button>
+        <button class="opt" type="button" data-why="26GB 는 16비트(13 × 2) 기준입니다. 양자화 후 크기가 아니라 양자화 전 크기입니다.">약 26GB</button>
+        <button class="opt" type="button" data-ok>약 7.3GB</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 13 × 4.5 ÷ 8 = 7.3125 입니다. 「십억 × 비트 ÷ 8」이 GB 가 됩니다. 실제로는 KV 캐시와 여유를 더 잡습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>가중치를 4비트로 줄였는데 긴 문서를 동시에 여러 명이 처리하면 메모리가 부족해집니다. 가장 가능성 높은 원인은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="가중치는 이미 줄었고 요청 수와 무관하게 고정입니다. 사용자와 문맥 길이에 따라 커지는 것은 가중치가 아닙니다.">가중치가 더 커졌기 때문</button>
+        <button class="opt" type="button" data-ok>요청 수와 문맥 길이에 비례해 커지는 KV 캐시 때문</button>
+        <button class="opt" type="button" data-why="스케일 정보는 가중치 크기에 포함된 고정 비용이며 사용자 수에 비례해 늘지 않습니다.">스케일 정보가 사용자마다 쌓이기 때문</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. KV 캐시는 토큰과 동시 요청에 비례합니다. 가중치 양자화만으로는 한계가 있어 KV 양자화, 문맥 제한, 페이징 서빙(레슨 9)을 함께 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>LLM 양자화에 대한 설명으로 옳지 않은 것은? (NVIDIA Gen AI 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 스케일 저장 때문에 4비트 양자화의 실효 비트는 4보다 큽니다.">그룹마다 스케일을 저장하므로 실효 비트는 명목 비트보다 커진다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. 이상치는 스케일을 키워 나머지 값을 0 에 가깝게 뭉개 정확도를 해칩니다.">이상치는 양자화 오차를 키울 수 있다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. PTQ 는 학습이 끝난 모델을 재학습 없이 변환하는 방법입니다.">PTQ 는 학습이 끝난 모델을 재학습 없이 변환한다</button>
+        <button class="opt" type="button" data-ok>가중치를 4비트로 줄이면 KV 캐시도 자동으로 4비트가 되어 4분의 1 이 된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>가중치 양자화와 KV 캐시 양자화는 별개 설정입니다. 「자동으로」라는 단정 보기를 의심하고, 메모리를 가중치와 KV 로 나눠 생각하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">NVIDIA Gen AI</span><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">Databricks ML</span></div>
+    <p>PTQ 와 QAT 의 차이, 비트 수에 따른 메모리 계산, 양자화와 증류·가지치기의 구분, 배포 비용 절감 방법 선택 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>KV 캐시 양자화</b> 캐시를 8비트로 저장해 긴 문맥과 동시 사용자 한도를 넓히는 방법입니다.</li>
+      <li><b>SmoothQuant 와 W8A8</b> 가중치와 활성값을 함께 8비트로 낮추는 방식을 찾아보세요.</li>
+      <li><b>imatrix</b> llama.cpp 에서 중요도 행렬을 써서 저비트 양자화 품질을 높이는 옵션입니다.</li>
+      <li><b>QAT 와 증류</b> 정밀도가 정말 중요하면 양자화를 고려한 학습이나 증류를 함께 검토합니다. <a href="dl.html#l10">dl.html#l10</a></li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>줄인 모델 파일을 내 PC 에서 직접 돌려 볼 차례입니다. 다음 레슨은 Ollama 와 llama.cpp 로 하는 로컬 실행입니다. <a href="#l8">레슨 8</a></span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

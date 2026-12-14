@@ -1,0 +1,180 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>실험 관리와 피처 스토어</h2>
+  <p class="hook">모델 코드는 ML 시스템 전체에서 작은 부분일 뿐이라는 지적이 있습니다. 나머지는 데이터, 설정, 서빙, 모니터링입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>&quot;지난달 그 모델이 제일 좋았는데 어떻게 만들었더라?&quot; 노트북 파일명이 final_v3_진짜최종.ipynb로 쌓이는 팀은 같은 성능을 다시 낼 수 없습니다. 감사나 사고 조사에서 &quot;이 모델은 어떤 데이터로 만들었나&quot;에 답하지 못하면, 책임 있는 AI도 할 수 없습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>요리 연구 노트와 같습니다. 레시피(코드), 재료와 분량(데이터), 오븐 온도와 도구(환경)를 전부 적어야 같은 맛을 다시 냅니다. 실험 추적은 매번의 시도 기록이고, 모델 레지스트리는 정식 메뉴판입니다. 다만 요리는 재료 상태가 매번 조금씩 달라도 넘어갈 수 있지만, 모델은 난수 시드(무작위 값의 출발점) 하나만 달라도 결과가 달라질 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">재현성 3요소</span>. 코드, 데이터, 환경이 모두 같아야 같은 결과가 나옵니다. 난수 시드와 설정(하이퍼파라미터, 사람이 미리 정하는 값)도 기록합니다.</li>
+      <li><span class="term">모델 레지스트리</span>. 학습된 모델과 메타데이터, 상태(스테이징은 시험 단계, 운영은 실제 서비스 중)를 버전별로 관리하는 저장소입니다.</li>
+      <li><span class="term">피처 스토어</span>. 피처(모델에 넣는 입력 값)를 한 번만 정의해, 학습(오프라인)과 서빙(온라인, 실제 서비스에서 답을 내는 일)이 같은 값을 쓰게 하는 저장소입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 빵 레시피 노트에 &quot;소금 2g&quot;을 적은 날과 안 적은 날이 있고, 오븐을 새것으로 바꿨습니다. 같은 사람이 똑같이 구웠다고 믿었는데 맛이 다릅니다. 레시피(코드), 재료 분량(데이터), 오븐(환경)을 다 적어야 다시 같은 빵이 나옵니다.</p><p>또 두 제빵사가 &quot;평균 구매액&quot;을 각각 30일 평균, 7일 평균으로 다르게 계산했다고 해 봅시다. 같은 이름으로 다른 값을 쓰는 것입니다. 이것이 곧 <b>재현성 3요소</b>와 <b>학습-서빙 편향</b>입니다. 계산 정의를 한 곳에 두는 저장소가 피처 스토어입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2015 · 숨은 기술 부채</b>Sculley 등이 ML 시스템에서 모델 코드 밖에 있는 관리 부담을 정리했습니다(논문 「Hidden Technical Debt in Machine Learning Systems」, NIPS 2015). <em>그런데</em> 실험을 재현하고 피처를 공유하는 방법이 없었습니다.</li>
+      <li><b>2010년대 후반 · 사내 ML 플랫폼과 피처 스토어</b>Uber는 2017년 9월 ML 플랫폼 Michelangelo를 공개하며 피처 스토어를 소개했습니다. 이 피처 스토어는 Palette라는 이름으로 불립니다. 이처럼 기업들이 피처를 공유하는 저장소를 만들었습니다(Palette라는 이름이 처음 쓰인 시점은 Uber 공개 자료에서 확인하지 못했습니다). <em>그런데</em> 저장소의 메타데이터 관리가 허술하면 새로운 사고가 났습니다.</li>
+      <li><b>2021 · Palette 메타 스토어 사고</b>Uber는 스키마 검증이 약했던 메타데이터 때문에 사고가 났고, 이를 계기로 다시 설계했다고 2024년 블로그에서 밝혔습니다. 이제 학습한 모델을 안전하게 서비스로 내보내는 배포가 다음 주제입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">재현성과 버전 관리</div>
+    <div class="tbl"><table>
+      <tr><th>대상</th><th>방법과 도구 예</th></tr>
+      <tr><td class="id">코드</td><td>Git. 학습할 때마다 커밋 해시(코드 버전의 고유 번호)를 기록</td></tr>
+      <tr><td class="id">데이터</td><td>DVC, lakeFS, 테이블 스냅샷(그 시점의 복사본). 큰 파일은 해시로 가리킴</td></tr>
+      <tr><td class="id">환경</td><td>컨테이너 이미지(실행 환경 통째 포장), 의존성 잠금 파일(lock)</td></tr>
+      <tr><td class="id">실험</td><td>MLflow, Weights &amp; Biases 등: 파라미터, 지표, 결과물 기록</td></tr>
+    </table></div>
+    <pre class="code"><code>import mlflow
+with mlflow.start_run():
+    mlflow.log_param("lr", 0.01)
+    mlflow.log_param("data_ver", "v12")
+    mlflow.log_metric("auc", 0.87)
+    mlflow.sklearn.log_model(model, name="m")
+</code></pre>
+    <p>위 코드는 흐름을 보여 주는 예시입니다(model은 미리 학습해 둔 모델, 실행 확인 못 함). MLflow 3부터는 모델 이름을 <code>name=</code>으로 넘기고, 옛 <code>artifact_path=</code>는 사용 중단 예고 상태입니다(MLflow 3 공식 이전 안내, 2026-12 확인).</p>
+    <p>핵심은 <b>한 번의 실행(run)에 코드 커밋, 데이터 버전, 파라미터, 지표, 모델 파일이 함께 묶이는 것</b>입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>Git은 코드 버전 관리용이라 대용량 데이터와 모델을 관리하기에는 맞지 않습니다. 데이터 버전은 별도 도구가 필요합니다. 또 코드만 같아도 데이터나 라이브러리 버전이 다르면 결과가 달라집니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">피처 스토어와 학습-서빙 편향</div>
+    <p><b>오프라인 스토어</b>는 과거 전체 이력(데이터 웨어하우스, 레이크)으로 학습 데이터를 만듭니다. <b>온라인 스토어</b>는 키-값 DB처럼 밀리초 단위로 최신 피처를 줍니다. 같은 정의가 두 저장소에 똑같이 맞춰집니다.</p>
+    <p><b>학습-서빙 편향(training-serving skew)</b>은 학습 때와 서빙 때 피처 계산이 달라 성능이 떨어지는 문제입니다. 손계산 예를 봅시다. 고객 최근 구매액이 [10, 20, 30]일 때입니다.</p>
+    <ul class="plain">
+      <li>학습(데이터 과학자가 SQL로 계산): 평균 = (10+20+30)/3 = 20</li>
+      <li>서빙(엔지니어가 다시 구현): 최근 1건만 사용 = 30</li>
+    </ul>
+    <p>같은 이름의 피처가 20과 30으로 달라서, 모델이 학습한 것과 다른 입력을 받습니다. 피처 스토어는 정의를 한 곳에 두어 이를 막습니다. 또 <b>시점 정확성(point-in-time correctness)</b>도 제공합니다. 학습할 때 예측 시점 이후의 값이 새어 들어가지 않게(데이터 누수 방지), 과거 시점 기준으로 조인(두 표를 이어 붙이기)하는 기능입니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>학습-서빙 편향은 &quot;시간이 지나 데이터 분포가 변하는 드리프트&quot;와 다릅니다. 편향은 배포 첫날부터 코드가 서로 달라서 생기고, 드리프트는 세상이 변해서 서서히 생깁니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">파이프라인 오케스트레이션과 MLOps 성숙도</div>
+    <ul class="plain">
+      <li><b>파이프라인</b>: 데이터 수집 → 검증 → 전처리 → 학습 → 평가 → 등록 → 배포를 단계(DAG, 방향 비순환 그래프)로 정해 둡니다. 도구 예는 Airflow, Kubeflow Pipelines, SageMaker Pipelines입니다.</li>
+      <li><b>오케스트레이터</b>(파이프라인 지휘 도구)는 순서, 의존성, 재시도, 스케줄, 실패 알림을 관리합니다.</li>
+      <li><b>모델 레지스트리</b>: 평가를 통과한 모델만 등록하고, 단계(스테이징 → 운영)와 승인 이력을 기록합니다. 도구마다 표시 방식이 다릅니다. MLflow는 고정된 단계(Staging, Production) 기능을 사용 중단 예고로 돌리고, 버전에 붙였다 옮기는 별칭(alias, 예: champion)과 태그를 권합니다. 개념은 같고 이름표를 옮겨 다는 방식으로 바뀐 것입니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>수준(구글 모형)</th><th>특징</th></tr>
+      <tr><td class="id">0 수동</td><td>노트북에서 직접 학습하고, 개발자가 모델을 넘겨 배포</td></tr>
+      <tr><td class="id">1 ML 파이프라인 자동화</td><td>학습 파이프라인을 자동화하고, 새 데이터로 계속 학습(CT)</td></tr>
+      <tr><td class="id">2 CI/CD 파이프라인 자동화</td><td>코드가 바뀌면 파이프라인 자체를 자동으로 빌드, 테스트, 배포</td></tr>
+    </table></div>
+    <p>마이크로소프트는 0~4의 5단계 모형을 씁니다. 단계 수와 이름은 모형마다 다르므로 시험에서는 어느 모형인지 확인하세요.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Uber Palette 메타 스토어 재설계</b>Uber는 Michelangelo 위의 피처 스토어 Palette가 쓰는 메타데이터 저장소에서 2021년에 사고가 있었다고 밝혔습니다. 원인 중 하나는 약한 스키마 검증이었고, 2024년 1월 기술 블로그에 공개했습니다. 이후 저장소를 다시 설계했습니다. 교훈은 피처 스토어의 정의와 스키마도 코드처럼 검증하고 버전 관리해야 한다는 점입니다.<small class="src">출처: Uber Engineering Blog, Palette Meta Store Journey (2024.1)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">시드 고정 재현성 확인과 모델 저장</p>
+      <p class="pm">준비물: 파이썬, scikit-learn · 약 10분 (pip install scikit-learn)</p>
+      <ol class="steps">
+        <li>같은 데이터 생성 설정(시드)으로 모델을 두 번 학습해 비교합니다. <pre class="code"><code>import numpy as np, joblib
+from sklearn.linear_model import LogisticRegression
+from sklearn.datasets import make_classification
+def run(seed):
+    X, y = make_classification(
+        n_samples=200, random_state=seed)
+    m = LogisticRegression(max_iter=200).fit(X, y)
+    return m, X
+m1, X = run(0)
+m2, _ = run(0)
+m3, _ = run(1)
+</code></pre></li>
+        <li>계수가 같은지 확인합니다. <pre class="code"><code>print("같은 시드:", np.allclose(m1.coef_, m2.coef_))
+print("다른 시드:", np.allclose(m1.coef_, m3.coef_))
+</code></pre><span class="out">예상 결과: 같은 시드: True / 다른 시드: False</span></li>
+        <li>모델을 파일로 저장하고 다시 불러와 같은 예측을 하는지 봅니다. <pre class="code"><code>joblib.dump(m1, "model_v1.joblib")
+back = joblib.load("model_v1.joblib")
+print((back.predict(X) == m1.predict(X)).all())
+</code></pre><span class="out">예상 결과: True (현재 폴더에 model_v1.joblib 파일이 생깁니다)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 파일 이름을 model_v2.joblib로 저장하고 어떤 시드와 데이터 버전으로 만들었는지 메모 파일에 같이 적어 보세요. 이것이 가장 작은 모델 레지스트리입니다. joblib 파일은 믿을 수 있는 출처의 것만 여세요.</p>
+      <details><summary>결과 확인</summary><p>시드가 같으면 결과가 같고, 다르면 달라진다는 것이 재현성의 핵심입니다. 코드뿐 아니라 시드와 데이터 버전도 기록해야 합니다. 저장했다가 불러와도 예측이 같으니, 파일 하나가 모델의 한 버전이 됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>코·데·환</b> 재현성 3요소: 코드, 데이터, 환경.</p><p><b>편향은 첫날, 드리프트는 서서히</b> 학습-서빙 편향은 배포 첫날부터 피처 계산 불일치로, 드리프트는 세상이 변해 서서히 생깁니다.</p><p><b>0 수동, 1 학습 자동, 2 배포까지 자동</b> 구글 MLOps 성숙도 세 수준을 숫자로 외웁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">게임: 범인 찾기</p>
+      <p>배포 첫날부터 성능이 낮습니다. 용의자는 (가) 데이터 드리프트 (나) 학습-서빙 편향 (다) 컨셉 드리프트입니다. 단서가 있습니다. 학습에서는 최근 30일 평균 주문액을 쓰고, 서빙 코드는 최근 7일 평균을 씁니다. 주문액이 30일 중 앞 23일은 각 10, 최근 7일은 각 30일 때 두 값을 계산하고 문제를 설명하세요.</p>
+      <details><summary>힌트 1</summary><p>30일 평균 = (23×10 + 7×30)/30 입니다.</p></details>
+      <details><summary>힌트 2</summary><p>7일 평균은 최근 7일만 봅니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>30일 평균 = (230 + 210)/30 = 440/30 ≈ <b>14.7</b>, 7일 평균 = <b>30</b>. 같은 피처 이름인데 값이 두 배 가까이 달라서, 모델이 학습한 것과 다른 입력이 들어갑니다. 이것이 학습-서빙 편향입니다. 피처 정의를 피처 스토어 한 곳에 두어 해결합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>재현성을 위해 함께 기록해야 하는 세 가지는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모델 이름과 팀과 일정은 재현성과 직접 관련이 없습니다. 같은 결과를 내려면 입력 요소를 고정해야 합니다.">모델 이름, 담당 팀, 마감일</button>
+        <button class="opt" type="button" data-ok>코드, 데이터, 환경</button>
+        <button class="opt" type="button" data-why="정확도, 재현율, F1은 결과 지표입니다. 결과 지표만 있고 입력 정보가 없으면 같은 모델을 다시 만들 수 없습니다.">정확도, 재현율, F1</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>코드, 데이터, 환경이 같아야 같은 결과를 냅니다. 여기에 난수 시드와 하이퍼파라미터를 더하면 더 안전합니다. 코데환 세 글자.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>학습과 서빙에서 같은 피처 정의를 쓰게 해 편향을 막아 주는 구성 요소는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모델 레지스트리는 학습된 모델 버전을 관리합니다. 피처 계산 정의를 공유하는 역할은 아닙니다.">모델 레지스트리</button>
+        <button class="opt" type="button" data-why="데이터 카탈로그는 데이터를 찾는 목록입니다. 학습과 서빙에 같은 값을 공급하는 기능은 없습니다.">데이터 카탈로그</button>
+        <button class="opt" type="button" data-ok>피처 스토어</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>피처 스토어는 정의를 한 곳에서 관리하고 오프라인과 온라인에 같은 값을 공급합니다. 레지스트리는 모델, 스토어는 피처로 구분하세요. 피처는 스토어, 모델은 레지스트리.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>새 데이터가 들어올 때마다 학습 파이프라인이 자동으로 돌지만, 파이프라인 코드의 배포는 사람이 직접 합니다. 구글 모형 기준 수준은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="수준 0은 학습 자체가 수동입니다. 이 팀은 학습은 자동이므로 이미 한 단계 위입니다.">수준 0</button>
+        <button class="opt" type="button" data-ok>수준 1</button>
+        <button class="opt" type="button" data-why="수준 2는 파이프라인 코드의 빌드와 배포까지 CI/CD로 자동화한 단계입니다. 이 팀은 배포가 수동이라 해당하지 않습니다.">수준 2</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>학습 파이프라인 자동화가 수준 1, 파이프라인 자체의 CI/CD까지 자동화가 수준 2입니다. 학습만 자동이면 수준 1.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>학습-서빙 편향에 대한 설명으로 옳은 것은? (AWS ML Engineer 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="시간이 지나 입력 분포가 변하는 현상은 드리프트입니다. 편향은 계산 방식의 불일치로 생기며 시간과 무관할 수 있습니다.">시간 경과로 입력 분포가 변해 생기는 현상이다</button>
+        <button class="opt" type="button" data-why="과적합은 학습 데이터에만 맞춰진 상태입니다. 학습과 서빙의 피처 생성 불일치와는 원인이 다릅니다.">모델이 학습 데이터에 과적합되어 생기는 현상이다</button>
+        <button class="opt" type="button" data-why="라벨이 늦게 도착하는 문제는 정답 지연입니다. 피처 계산 코드가 두 곳에 따로 있어 생기는 편향과 다릅니다.">정답 라벨이 늦게 도착해 평가가 지연되는 문제이다</button>
+        <button class="opt" type="button" data-ok>학습과 서빙에서 피처 계산 방식이 달라 입력 값이 달라지는 문제이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>원인이 두 환경의 피처 로직 불일치라는 점이 핵심입니다. 해결은 공통 피처 정의와 파이프라인 재사용입니다. 같은 이름 다른 계산이 편향.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span><span class="chip">Azure AI-300</span><span class="chip">Databricks ML</span></div>
+    <p>실험 추적, 레지스트리, 피처 스토어, 파이프라인 구성을 시나리오로 묻습니다. 옛 DP-100과 Databricks는 MLflow가 자주 등장했습니다. DP-100의 대체 시험인 AI-300도 ML 수명주기 영역을 다룹니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>MLflow</b> 추적, 레지스트리, 모델 패키징을 한 번 직접 실행해 보세요.</li>
+      <li><b>데이터 누수</b> 미래 정보가 학습에 새는 문제와 시점 조인을 찾아보세요.</li>
+      <li><b>메타데이터 저장소</b> 파이프라인의 계보(어디서 왔고 어떻게 바뀌었는지)를 남기는 방법입니다.</li>
+      <li><b>모델 승인 워크플로</b> 사람이 승인하는 단계와 감사 기록을 레지스트리에 이어 두는 방식입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>등록된 모델을 이제 서비스로 내보냅니다. 다음 레슨은 배포 전략입니다. 파이썬 재현성은 <a href="python.html#l10">python.html#l10</a>, MLflow와 DVC를 직접 돌려 보는 실습은 <a href="aiback.html#l9">aiback.html#l9</a>, 피처 스토어 실전은 <a href="dataeng.html#l9">dataeng.html#l9</a>를 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

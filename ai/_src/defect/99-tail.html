@@ -1,0 +1,56 @@
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv3">부록</span></div>
+  <h2>용어집과 한 장 요약</h2>
+  <h3>한 장 요약</h3>
+  <ul class="plain">
+    <li>결함 예측은 "검사할 곳의 우선순위"를 정하는 도구입니다. 파일 단위와 커밋 단위(JIT)가 있습니다.</li>
+    <li>특성은 코드 지표(LOC, 복잡도)와 프로세스 지표(churn, 개발자 수, 과거 버그)로 나뉩니다. 프로세스 지표가 더 강한 신호를 준다는 연구가 많습니다(예: Rahman·Devanbu, How, and Why, Process Metrics Are Better, ICSE 2013).</li>
+    <li>회사 데이터는 기준일을 정해 특성은 그 이전 기록만으로, 라벨은 성숙 기간이 지난 것만 씁니다. 전체 기간으로 센 특성은 정답을 베낍니다.</li>
+    <li>공개 데이터(NASA MDP, PROMISE)는 연습용입니다. 중복 행과 라벨 잡음이 알려져 있고, 남의 프로젝트로 배운 모델은 크기 순 같은 단순 규칙도 잘 못 이깁니다.</li>
+    <li>결함은 드물어(불균형) 정확도는 쓸모없습니다. recall, precision, F1, MCC, PR-AUC, 노력 고려 지표를 봅니다.</li>
+    <li>임계값은 0.5가 아니라 비용(놓침 대 헛걸음)이나 팀이 볼 수 있는 개수로 정합니다. 노력 고려 지표(20% 노력 재현율, Popt)를 함께 봅니다.</li>
+    <li>불균형 처리(class_weight, 리샘플링)는 반드시 학습 데이터 안에서만 합니다. 분할 전에 하면 누수입니다. 처리 뒤의 확률은 부풀어 있으니 그대로 보여 주지 않습니다.</li>
+    <li>알고리즘은 교차 검증으로 같은 조건에서 비교합니다. 기본값 트리가 로지스틱을 못 이길 수도 있습니다.</li>
+    <li>튜닝은 교차 검증 안에서, 시간 순서 데이터는 과거로 학습하고 미래로 시험합니다.</li>
+    <li>해석(permutation importance, SHAP)이 없으면 개발자가 믿지 않습니다. 모델 카드로 한계를 적습니다.</li>
+    <li>LLM 파인튜닝: 깨끗한 JSONL → LoRA/QLoRA(r, alpha, lr) → 검증 손실과 시험 세트 평가. 기준선(TF-IDF+로지스틱)부터 이겨야 의미가 있습니다.</li>
+    <li>배포는 조용히 돌려 보기, 한 팀 시범, 경고 수 상한, 개인 평가 금지 순서로 합니다. 정확해도 안 쓰면 가치가 없습니다.</li>
+    <li>배포 후에는 드리프트를 감시하고 주기적으로 재학습합니다. 정답이 늦게 오고, 모델의 경고가 다음 라벨을 바꾼다는 점이 결함 예측의 특징입니다.</li>
+  </ul>
+  <h3>용어집</h3>
+  <dl class="gl">
+    <dt><span class="mono">SDP</span> 소프트웨어 결함 예측</dt><dd>코드나 변경 이력으로 결함이 생길 곳을 미리 맞히는 일</dd>
+    <dt><span class="mono">JIT</span> 적시 결함 예측</dt><dd>커밋 하나하나가 결함을 들여올지 커밋 시점에 예측하는 방식</dd>
+    <dt><span class="mono">LOC</span> 코드 줄 수</dt><dd>Lines of Code. 가장 단순한 크기 지표</dd>
+    <dt><span class="mono">Cyclomatic complexity</span> 순환 복잡도</dt><dd>코드 안 독립 실행 경로 수. 분기가 많을수록 큽니다</dd>
+    <dt><span class="mono">Churn</span> 변경량</dt><dd>일정 기간 추가·삭제·수정된 줄 수</dd>
+    <dt><span class="mono">SZZ</span></dt><dd>버그 수정 커밋에서 거꾸로 거슬러 올라가 버그를 들여온 커밋을 찾는 라벨링 알고리즘</dd>
+    <dt><span class="mono">Class imbalance</span> 클래스 불균형</dt><dd>한쪽 정답(결함)이 다른 쪽보다 훨씬 적은 상태</dd>
+    <dt><span class="mono">Recall / Precision</span> 재현율 / 정밀도</dt><dd>실제 결함 중 찾은 비율 / 결함이라고 한 것 중 맞은 비율</dd>
+    <dt><span class="mono">MCC</span></dt><dd>혼동 행렬 네 칸을 모두 쓰는 상관 지표. 불균형에 강합니다</dd>
+    <dt><span class="mono">ROC-AUC / PR-AUC</span></dt><dd>임계값 전체에서의 순위 성능 / 불균형에서 더 정직한 정밀도-재현율 곡선 면적</dd>
+    <dt><span class="mono">Effort-aware</span> 노력 고려 평가</dt><dd>검사한 코드 양 대비 찾은 결함 수로 평가하는 방식</dd>
+    <dt><span class="mono">Popt</span></dt><dd>검사한 줄 비율 대 찾은 결함 비율 곡선의 면적을 최선 1, 최악 0으로 맞춘 노력 고려 지표</dd>
+    <dt><span class="mono">Calibration</span> 보정</dt><dd>모델이 낸 확률이 실제 비율과 맞는 정도. 가중치·리샘플링을 쓰면 깨집니다</dd>
+    <dt><span class="mono">Snapshot date</span> 기준일</dt><dd>특성을 계산하는 시점. 이 날 이후의 기록은 특성에 넣지 않습니다</dd>
+    <dt><span class="mono">Label maturation</span> 성숙 기간</dt><dd>결함이 발견되어 라벨이 채워질 때까지 기다리는 기간</dd>
+    <dt><span class="mono">Cross-project</span> 프로젝트 간 예측</dt><dd>다른 프로젝트 데이터로 배워 내 프로젝트를 맞히는 방식. 그대로는 잘 안 됩니다</dd>
+    <dt><span class="mono">PSI</span></dt><dd>입력 분포가 기준 시점에서 얼마나 달라졌는지 재는 지표. 라벨 없이 바로 계산됩니다</dd>
+    <dt><span class="mono">SMOTE</span></dt><dd>소수 클래스 이웃 사이에 가상 샘플을 만들어 늘리는 오버샘플링</dd>
+    <dt><span class="mono">Data leakage</span> 데이터 누수</dt><dd>시험 때 알 수 없는 정보가 학습에 섞여 성능이 부풀려지는 실수</dd>
+    <dt><span class="mono">Cross-validation</span> 교차 검증</dt><dd>데이터를 k조각으로 나눠 번갈아 시험하는 평가 방법</dd>
+    <dt><span class="mono">Hyperparameter</span> 하이퍼파라미터</dt><dd>학습 전에 사람이 정하는 설정값(트리 깊이, 학습률, LoRA rank 등)</dd>
+    <dt><span class="mono">Permutation importance</span> 순열 중요도</dt><dd>특성 하나를 섞었을 때 성능이 얼마나 떨어지는지로 잰 중요도</dd>
+    <dt><span class="mono">SHAP</span></dt><dd>예측 하나에 각 특성이 얼마나 기여했는지 나눠 보여 주는 해석 방법</dd>
+    <dt><span class="mono">LoRA / QLoRA</span></dt><dd>작은 저랭크 행렬만 학습하는 파인튜닝 / 원래 모델을 4비트로 줄여 메모리를 아끼는 LoRA</dd>
+    <dt><span class="mono">Rank r / alpha</span></dt><dd>LoRA 행렬의 크기 / LoRA 변화량을 얼마나 크게 반영할지 정하는 배율</dd>
+    <dt><span class="mono">Concept drift</span> 개념 드리프트</dt><dd>시간이 지나며 데이터와 정답의 관계가 바뀌어 모델이 낡는 현상</dd>
+  </dl>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>학습용 자료입니다. 작성일 2026-11-27, 검수 2026-12-14. 실습 데이터는 설명용으로 만든 가상 예시이며, 실제 프로젝트 성능을 뜻하지 않습니다. 연구 수치는 각 출처의 값입니다. 라이브러리 함수 이름과 인자는 버전에 따라 바뀔 수 있으니 공식 문서를 확인하세요.</p>
+</footer>

@@ -1,0 +1,149 @@
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>임베딩: 뜻을 숫자 좌표로</h2>
+  <p class="hook">king − man + woman 을 계산하면 queen 근처가 나온다고 합니다. 단어의 뜻이 벡터 덧셈과 뺄셈으로 바뀐다는 이야기, 어디까지 믿어도 될까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>1강의 BoW에서 "자동차"와 "차량"은 아무 관계 없는 칸이었습니다. 검색창에 "차량 수리"를 넣었는데 "자동차 정비" 문서를 못 찾으면 곤란합니다. <b>뜻이 비슷하면 숫자도 비슷해지게</b> 만드는 방법이 임베딩(embedding)입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>지도 위의 좌표를 생각해 보세요. 서울과 인천은 가깝고 서울과 부산은 멉니다. 임베딩은 단어와 문장에 "의미 지도"의 좌표를 주는 일입니다. 비슷한 뜻은 가까운 곳에 모입니다. 다만 실제 지도는 2차원이지만 의미 지도는 수백~수천 차원이라서, 눈으로 볼 수 없다는 점이 다릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">분포 가설(distributional hypothesis)</span>: 비슷한 문맥에 나오는 단어는 비슷한 뜻을 가진다. "You shall know a word by the company it keeps."</li>
+      <li><span class="term">임베딩</span>: 단어나 문장을 보통 수백 차원의 <b>밀집(dense) 실수 벡터</b>(칸이 거의 다 소수로 채워진 숫자 목록)로 나타낸 것입니다. 의미가 가까우면 벡터도 가깝습니다.</li>
+      <li><span class="term">코사인 유사도(cosine similarity)</span>: 두 벡터가 가리키는 방향이 얼마나 같은지를 −1에서 1 사이 값으로 재는, 대표적인 유사도(비슷한 정도)입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 지도 대신 점수표로 단어의 위치를 정해 봅니다. 왕족 정도와 성별 두 칸만 쓰고 king=(0.9, 0.6), man=(0.1, 0.6), woman=(0.1, −0.6) 이라고 합시다. king − man 은 왕족만 남기고 성별을 지운 (0.8, 0)이고, 여기에 woman을 더하면 (0.9, −0.6) 입니다.</p><p>그 좌표 가까이에 있는 단어가 queen 입니다. 이것이 곧 <b>임베딩</b>이 뜻을 좌표로 담는다는 말이며, 가까움은 <b>코사인 유사도</b>로 잽니다. 위의 숫자는 설명을 위해 만든 값입니다.</p></div></div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
+      <li><b>1954 · 젤리그 해리스</b>단어가 어떤 말과 함께 나오는지(분포)가 뜻의 차이를 보여 준다는 분포 구조 이론을 발표했습니다. <em>그런데</em> 분포를 어떻게 숫자로 만들지는 다른 문제였습니다.</li>
+      <li><b>1957 · J. R. 퍼스</b>단어는 그 곁에 있는 말로 알 수 있다는 분포 가설을 널리 알렸습니다. <em>그런데</em> 큰 말뭉치(모아 놓은 많은 글)에서 이를 자동으로 뽑아낼 방법이 필요했습니다.</li>
+      <li><b>2013 · 미콜로프 등(구글)</b>Word2Vec으로 CBOW와 Skip-gram을 빠르게 학습하는 방법을 공개했습니다. <em>그런데</em> 단어마다 벡터가 하나뿐이라 동음이의어가 섞입니다.</li>
+      <li><b>2014~2016 · GloVe, FastText</b>스탠퍼드 연구진의 GloVe는 두 단어가 함께 나온 횟수(동시 출현 통계)를 활용했습니다. 페이스북 연구진의 FastText는 글자 조각을 활용했습니다. <em>그런데</em> 여전히 문맥에 따라 달라지는 뜻은 담지 못했습니다.</li>
+      <li><b>2018 · 문맥 임베딩</b>ELMo와 BERT가 문장 속 위치에 따라 달라지는 벡터를 내놓았습니다. <em>그런데</em> 벡터를 만드는 방법은 풀렸지만, 모델에게 어떻게 일을 시킬지가 남았습니다. 다음 레슨 프롬프트가 그 답입니다.</li>
+    </ol></div>
+  
+  <div class="blk"><div class="lab">Word2Vec, GloVe, FastText</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>핵심 아이디어</th></tr>
+      <tr><td class="id">CBOW</td><td>주변 단어들로 가운데 단어를 맞힘</td></tr>
+      <tr><td class="id">Skip-gram</td><td>가운데 단어로 주변 단어를 맞힘. 드문 단어에 강함</td></tr>
+      <tr><td class="id">GloVe</td><td>전체 말뭉치의 동시 출현 통계를 분해해 학습</td></tr>
+      <tr><td class="id">FastText</td><td>단어를 글자 n-gram 조각의 합으로 표현. 처음 보는 단어도 벡터 가능</td></tr>
+    </table></div>
+    <p>Skip-gram은 창 크기 2로 "나는 매운 라면을 먹었다"에서 중심 "매운"의 정답 쌍을 이렇게 만듭니다.</p>
+    <pre class="code"><code>중심=매운, 창=2
+(매운, 나는)
+(매운, 라면을)
+(매운, 먹었다)</code></pre>
+    <p><b>네거티브 샘플링</b>: 어휘 5만 개 전체에 소프트맥스(모든 후보의 점수를 확률로 바꾸는 계산)를 하면 너무 느립니다. 그래서 진짜 이웃 1개와 가짜 이웃 k개만 구분하도록 바꿉니다.</p>
+    <div class="formula">계산 대상 5만 개 → (1+k)개 , k=5 이면 50,000 ÷ 6 ≈ 8,333배 적음<small>정확한 이득은 구현마다 다르지만 규모감을 보여 주는 계산입니다</small></div>
+    <div class="formula">임베딩 표 크기 = 어휘 수 V × 차원 d<small>V=50,000, d=300 이면 15,000,000 개의 숫자</small></div>
+    <div class="note"><b>유명한 유추</b> 벡터 계산으로 king − man + woman ≈ queen 이 나온다고 알려져 있습니다. 하지만 항상 성립하는 법칙은 아닙니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">정적 임베딩 vs 문맥 임베딩, 문장 임베딩</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>특징</th></tr>
+      <tr><td class="id">정적 static</td><td>단어마다 벡터 하나. "배"(과일/선박/신체)가 한 벡터로 섞임</td></tr>
+      <tr><td class="id">문맥 contextual</td><td>문장 속 위치에 따라 벡터가 달라짐. BERT, GPT 계열</td></tr>
+    </table></div>
+    <p><b>문장 임베딩</b>은 문장 전체를 벡터 하나로 요약합니다. 그러면 질문과 문서를 같은 공간에 놓고 가까운 것을 찾는 <b>의미 검색(semantic search)</b>을 할 수 있습니다. 키워드가 달라도 뜻이 같으면 찾습니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b>Word2Vec은 정적 임베딩입니다. 문맥에 따라 벡터가 바뀌는 것은 BERT 같은 문맥 임베딩입니다. 또 FastText가 새 단어를 다루는 이유는 글자 조각을 쓰기 때문입니다.</div>
+    <div class="note"><b>실무 함정: 임베딩 모델은 섞어 쓸 수 없습니다</b> 모델이 다르면 좌표계가 달라서, 서로 다른 모델로 만든 벡터끼리는 유사도를 비교할 수 없습니다. 질문과 문서는 같은 모델로 임베딩하고, 모델을 바꾸면 저장해 둔 문서를 전부 다시 임베딩해야 합니다. 한국어 문서라면 다국어를 지원하는 모델인지도 먼저 확인합니다. 고르는 기준과 실습은 <a href="rag.html#l4">rag.html#l4</a> 에 있습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">코사인 유사도 손계산</div>
+    <div class="formula">cos(a,b) = a·b ÷ (‖a‖ ‖b‖)<small>내적(같은 칸끼리 곱해서 더한 값)을 두 벡터의 길이 곱으로 나눕니다. 길이에는 영향받지 않고 방향만 봅니다</small></div>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">a=(1,2,2), b=(2,1,2)</span></summary><div class="pbody">내적 a·b = 1×2+2×1+2×2 = 2+2+4 = 8. 길이 ‖a‖=√(1+4+4)=3, ‖b‖=√(4+1+4)=3. cos = 8÷9 ≈ 0.889. 꽤 비슷한 방향입니다.</div></details>
+    <details class="proc"><summary><span class="pid">예</span><span class="pn">직교 벡터</span></summary><div class="pbody">a=(1,0), c=(0,1) 이면 내적 0, cos=0. 서로 무관합니다. 반대 방향이면 −1.</div></details>
+    <ul class="plain">
+      <li>벡터를 길이 1로 정규화(크기를 맞추는 일)해 두면 코사인 유사도는 내적과 같아져 계산이 빠릅니다.</li>
+      <li>유클리드 거리(두 점 사이의 직선 거리)는 작을수록 비슷하고, 코사인은 클수록 비슷합니다. 서로 방향이 반대입니다.</li>
+    </ul>
+    <p><b>편향</b>: 임베딩은 학습한 글 속의 편견도 배웁니다. 직업과 성별이 한쪽으로 치우쳐 연결되는 것이 대표적인 예입니다. 검색과 추천에 쓸 때는 점검이 필요합니다(9강).</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>단어 벡터에 스며든 성별 고정관념</b>2016년 Bolukbasi 등은 구글 뉴스 글로 학습한 단어 임베딩에 성별 고정관념이 담겨 있음을 보였습니다. 그리고 성별 방향을 찾아 고정관념 연관을 줄이는 방법을 제안했습니다. 교훈은 임베딩을 검색과 추천에 쓰기 전에 편향을 측정해야 한다는 것입니다.<small class="src">출처: Bolukbasi, Chang, Zou, Saligrama, Kalai, Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings, NIPS 2016</small></div></div>
+  <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">장난감 단어 벡터로 유추와 코사인 해 보기</p><p class="pm">준비물: 파이썬과 NumPy(pip install numpy) · 약 10분</p><ol class="steps">
+        <li>가상의 2차원 벡터와 코사인 함수를 만듭니다.<pre class="code"><code>import numpy as np
+E = {"king": [0.9, 0.6], "queen": [0.9, -0.6],
+     "man": [0.1, 0.6], "woman": [0.1, -0.6],
+     "apple": [-0.8, 0.0]}
+E = {k: np.array(v) for k, v in E.items()}
+def cos(a, b):
+    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))</code></pre></li>
+        <li>king − man + woman 을 계산하고 모든 단어와 비교합니다.<pre class="code"><code>q = E["king"] - E["man"] + E["woman"]
+print(q)
+for w in E:
+    print(w, round(cos(q, E[w]), 2))</code></pre><span class="out">예상 결과: [ 0.9 -0.6] 에 이어 king 0.38, queen 1.0, man -0.41, woman 0.68, apple -0.83</span></li>
+      </ol><p class="try"><b>바꿔 보기</b> apple을 (0.9, 0.1) 처럼 king 가까이로 옮기면 순위가 어떻게 바뀌는지 보세요. 또 q에 2를 곱한 벡터와의 코사인이 그대로인지 확인해 보세요.</p><details><summary>결과 확인</summary><p>apple이 q와 가까워지면 queen 다음으로 높아질 수 있고, 가까움은 벡터 방향에 달려 있음을 알 수 있습니다. q에 2를 곱해도 코사인은 그대로 1.0 입니다. 길이를 무시하고 방향만 보기 때문입니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>같은 방향 1, 직각 0, 반대 −1</b> 코사인 유사도 세 지점을 한 줄로 외웁니다.</p><p><b>CBOW는 가방, Skip-gram은 건너뛴다</b> CBOW는 주변 단어 가방으로 중심을 맞히고, Skip-gram은 중심에서 주변으로 건너뛰며 맞힙니다.</p><p><b>정적은 한 칸, 문맥은 상황별</b> Word2Vec은 단어당 벡터 하나, BERT는 문장마다 다른 벡터입니다.</p></div></div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기 한 판: 거리냐 방향이냐</p>
+      <p>친구와 내기입니다. 친구는 거리가 가까운 쪽이 q와 더 비슷하다고, 나는 코사인이 큰 쪽이 더 비슷하다고 합니다. q=(3,4), d1=(6,8), d2=(4,3) 일 때 두 방식의 승자를 각각 구하세요.</p>
+      <details><summary>힌트 1</summary><p>d1은 q를 몇 배 늘린 벡터인가요?</p></details>
+      <details><summary>힌트 2</summary><p>방향이 같으면 cos=1 입니다. d2는 직접 계산하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>d1=2q 라 방향이 같아 cos=1. d2는 q·d2=12+12=24, ‖q‖=‖d2‖=5, cos=24÷25=0.96. 코사인 승자는 d1입니다. 유클리드 거리는 q와 d1이 √(9+16)=5, q와 d2가 √(1+1)≈1.41 이라 거리 승자는 d2입니다. 두 방식의 결론이 갈립니다. 길이를 무시하고 방향만 보는 것이 코사인의 성질입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>분포 가설을 가장 잘 요약한 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>비슷한 문맥에 나오는 단어는 비슷한 뜻을 가진다</button>
+        <button class="opt" type="button" data-why="글자 수는 뜻과 관계가 없습니다. 분포 가설은 단어 주변에 어떤 단어가 오는지를 봅니다.">글자 수가 같은 단어는 같은 뜻이다</button>
+        <button class="opt" type="button" data-why="빈도가 높다고 뜻이 같아지는 것이 아닙니다. 이 설명은 TF 같은 빈도 개념에 더 가깝습니다.">자주 나오는 단어끼리 뜻이 같다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>Word2Vec이 작동하는 근거입니다. 기억법: 사람은 어울리는 친구로 안다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>CBOW와 Skip-gram의 차이는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="방향이 거꾸로입니다. CBOW가 주변으로 중심을 맞히고, Skip-gram이 중심으로 주변을 맞힙니다.">CBOW는 중심으로 주변을, Skip-gram은 주변으로 중심을 맞힌다</button>
+        <button class="opt" type="button" data-why="둘 다 신경망 기반 학습입니다. 규칙표와 신경망으로 나뉘는 구분이 아닙니다.">CBOW는 규칙 기반, Skip-gram은 신경망 기반이다</button>
+        <button class="opt" type="button" data-ok>CBOW는 주변으로 중심을, Skip-gram은 중심으로 주변을 맞힌다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>CBOW = Continuous Bag Of Words 이므로 주변 단어 가방으로 중심을 예측합니다. Skip-gram은 중심에서 주변으로 건너뛰며 예측합니다. 한 줄 정리: 가방은 주변, 건너뛰기는 중심.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>a=(1,0), b=(0,1) 일 때 코사인 유사도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="1은 두 벡터의 방향이 같을 때입니다. 이 둘은 축이 서로 직각이라 방향이 같지 않습니다.">1</button>
+        <button class="opt" type="button" data-ok>0</button>
+        <button class="opt" type="button" data-why="−1은 정반대 방향일 때입니다. 직각인 두 벡터는 반대가 아니라 무관한 관계입니다.">−1</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>내적은 1×0+0×1=0 이라 분자가 0입니다. 직각은 0, 같은 방향 1, 반대 방향 −1로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>임베딩 기반 의미 검색에 대한 설명으로 옳지 않은 것은? (AWS AI Practitioner 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 질문과 문서를 같은 벡터 공간에 놓고 거리가 가까운 것을 찾는 것이 의미 검색의 핵심입니다.">질문과 문서를 벡터로 바꿔 가까운 것을 찾는다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 뜻이 비슷한 문장은 벡터가 가까워 단어가 달라도 검색됩니다. 이것이 키워드 검색과의 차이입니다.">키워드가 다른 비슷한 의미의 문서도 찾을 수 있다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 유사도로 코사인이나 내적을 많이 쓰고 정규화하면 두 값이 일치합니다.">코사인 유사도 등 벡터 거리로 순위를 매긴다</button>
+        <button class="opt" type="button" data-ok>단어가 정확히 일치하는 문서만 반환한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정확히 일치하는 것만 찾는 것은 키워드 검색의 특징입니다. 의미 검색의 장점은 표현이 달라도 뜻으로 찾는다는 점입니다. 약점은 고유명사나 코드명을 놓칠 수 있다는 것(6강 하이브리드). 한 줄 정리: 뜻은 잘 찾고 철자는 가끔 놓친다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AWS AI Practitioner</span><span class="chip">Google Gen AI Leader</span><span class="chip">NVIDIA Gen AI</span><span class="chip">Azure AI-103</span></div>
+    <p>임베딩이 무엇인지, 벡터 DB와 함께 의미 검색에 쓰인다는 점을 상황 문제로 묻습니다. 유사도 지표(비슷한 정도를 재는 기준)의 이름과 성질도 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>대조 학습(contrastive learning)</b> 문장 임베딩을 잘 만드는 학습 방식입니다. 가까워야 할 쌍과 멀어야 할 쌍을 보여 주며 훈련합니다.</li>
+      <li><b>차원 수 선택</b> 차원이 크면 표현력은 좋지만 저장·검색 비용이 늘어납니다.</li>
+      <li><b>t-SNE·UMAP</b> 고차원 임베딩을 2차원으로 줄여서 눈에 보이게 그리는 도구입니다.</li>
+      <li><b>임베딩 편향 점검</b> 직군·성별 연관성을 재는 방법을 찾아보세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>좌표가 생겼으니 이제 모델에게 말을 거는 기술이 필요합니다. 다음은 프롬프트 엔지니어링입니다. 벡터 기초는 <a href="math.html#l3">math.html#l3</a> 에 있습니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

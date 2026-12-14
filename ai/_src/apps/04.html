@@ -1,0 +1,190 @@
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>강화학습 기초와 MDP</h2>
+  <p class="hook">바둑 한 판에서 이겼다는 신호는 마지막에 딱 한 번 옵니다. 수백 수 중 어느 수 덕분인지, 에이전트는 어떻게 알아낼까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>차선 유지, 로봇 팔 잡기, 에너지 절약 주행에는 "한 번의 정답"이 없습니다. <b>여러 행동이 모여 결과가 나오는</b> 문제이기 때문입니다. 정답 라벨(정답 이름표)을 사람이 일일이 달 수도 없습니다. 강화학습(RL, Reinforcement Learning)은 행동의 결과로 받는 점수(보상)만으로 좋은 행동 방침을 스스로 찾습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>강아지 훈련입니다. 앉으라는 말에 앉으면 간식(보상)을 줍니다. 강아지는 규칙을 모른 채 시행착오로 어떤 행동이 간식으로 이어지는지 배웁니다. 한계: 간식이 몇 번의 행동 뒤에 늦게 나오면 어느 행동 덕분인지 알기 어렵습니다(신용 할당). 또 사람과 달리 AI 는 위험한 시도도 그대로 해 버릴 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">에이전트(agent)</span>가 <span class="term">환경(environment)</span>에서 <span class="term">상태(state) s</span>를 보고 <span class="term">행동(action) a</span>를 하면, 환경은 <span class="term">보상(reward) r</span>과 다음 상태 s'를 돌려줍니다.</li>
+      <li>목표는 한 번의 보상이 아닙니다. 미래까지 합친 <span class="term">반환값(return) G</span>을 가장 크게 만드는 <span class="term">정책(policy) π</span>, 곧 행동 규칙을 찾는 것입니다.</li>
+      <li>이 문제를 수학으로 쓴 것이 <span class="term">MDP (Markov Decision Process, 마르코프 결정 과정)</span>입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 오늘 받는 용돈 10만 원과 내일 받는 10만 원 중 어느 쪽이 좋을까요? 내일 받는 돈을 하루에 0.9배로 깎아서 생각해 봅니다. 내일은 10×0.9 = 9만 원, 모레는 9×0.9 = 8.1만 원입니다.</p><p>이처럼 먼 미래 보상일수록 곱해서 줄이는 숫자 0.9 가 곧 <b>할인율 γ</b>이고, 줄인 값을 모두 더한 것이 <b>반환값</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1957 · 리처드 벨만</b>동적 계획법(큰 문제를 작게 나눠 푸는 방법)과 단계별 의사결정의 틀(MDP 의 뿌리)을 세웠습니다. <em>그런데</em> 상태가 늘면 계산이 폭발하는 차원의 저주가 있습니다.</li>
+      <li><b>1960 · 로널드 하워드</b>마르코프 과정에서 정책을 반복해 개선하는 방법을 내놓았습니다. <em>그런데</em> 전이 확률 같은 환경 모델을 미리 알아야 합니다.</li>
+      <li><b>1988 · 리처드 서튼</b>모델 없이 경험으로 예측을 조금씩 고치는 시간차(TD) 학습을 제안했습니다. <em>그런데</em> 처음에는 예측이 중심이었습니다. 행동 선택까지 이어 줄 알고리즘이 필요했습니다.</li>
+      <li><b>1990년대 초 · 제럴드 테사우로의 TD-Gammon</b>신경망과 TD 학습으로 백개먼(주사위 보드게임)을 자기 자신과 대국하며 배웠습니다. <em>그런데</em> TD-Gammon 은 상태의 가치만 배우고, 수를 고를 때는 게임 규칙(모델)으로 다음 판을 미리 펼쳐 보았습니다. 규칙을 모르는 환경에서는 행동마다 가치를 직접 배워야 합니다. 그 방법이 1989년에 이미 나온 Q-learning 이고, 다음 레슨에서 배웁니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">용어를 자동차에 대응시키기</div>
+    <div class="tbl"><table>
+      <tr><th>RL 용어</th><th>차선 유지 예</th></tr>
+      <tr><td class="id">에이전트</td><td>주행 제어 소프트웨어</td></tr>
+      <tr><td class="id">환경</td><td>도로, 다른 차, 차량 동역학(시뮬레이터 또는 실차)</td></tr>
+      <tr><td class="id">상태 s</td><td>카메라 영상, 속도, 차선 중심 오차</td></tr>
+      <tr><td class="id">행동 a</td><td>조향각, 가속·제동 값</td></tr>
+      <tr><td class="id">보상 r</td><td>중심 유지 +, 이탈·급조향 −</td></tr>
+      <tr><td class="id">에피소드</td><td>출발부터 도착 또는 충돌까지 한 번의 주행</td></tr>
+    </table></div>
+    <p><span class="term">에피소드(episode)</span>는 시작에서 끝까지 한 판입니다. 끝이 없는 문제는 <b>연속적(continuing)</b> 과제라고 부릅니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">반환값과 할인율 손계산</div>
+    <div class="formula">G₀ = r₁ + γ·r₂ + γ²·r₃ + …  = Σ γᵏ r(k+1)<small>γ(감마)는 0~1 의 할인율. 먼 미래 보상을 덜 믿는 정도</small></div>
+    <p>보상이 차례로 1, 0, 2, 3 이고 γ = 0.9 라고 합시다. G₀ 를 직접 계산하면 1 + 0.9×0 + 0.81×2 + 0.729×3 = 1 + 0 + 1.62 + 2.187 = 4.807 입니다.</p>
+    <p>뒤에서부터 계산하는 재귀식 G(t) = r(t+1) + γ·G(t+1) 이 더 편합니다.</p>
+    <ul class="plain">
+      <li>G₃ = 3</li>
+      <li>G₂ = 2 + 0.9×3 = 4.7</li>
+      <li>G₁ = 0 + 0.9×4.7 = 4.23</li>
+      <li>G₀ = 1 + 0.9×4.23 = 4.807 (일치)</li>
+    </ul>
+    <ul class="plain">
+      <li>γ = 0 이면 눈앞 보상만 봅니다(근시안). γ 가 1 에 가까울수록 먼 미래를 중시합니다.</li>
+      <li>끝없는 과제에서는 γ &lt; 1 이어야 합이 무한히 커지지 않습니다. 매번 보상 1 이고 γ = 0.9 이면 G = 1/(1−0.9) = 10 입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">정책과 가치 함수</div>
+    <ul class="plain">
+      <li><b>정책 π(a|s)</b>는 상태 s 에서 행동 a 를 고를 확률입니다. 확률 없이 행동을 하나로 정하는 결정적 정책은 a = π(s) 로 쓰기도 합니다.</li>
+      <li><b>상태 가치 V<sup>π</sup>(s)</b>는 s 에서 시작해 정책 π 를 따를 때 기대되는 반환값입니다.</li>
+      <li><b>행동 가치 Q<sup>π</sup>(s,a)</b>는 s 에서 a 를 먼저 하고 그 뒤로 π 를 따를 때 기대되는 반환값입니다.</li>
+    </ul>
+    <div class="formula">V(s) = Σₐ π(a|s) · Q(s,a)<small>상태 가치는 정책 확률로 가중한 행동 가치의 평균</small></div>
+    <div class="note"><b>숫자 예제</b> 어떤 상태에서 π(좌)=0.7, π(우)=0.3, Q(좌)=10, Q(우)=4 이면 V = 0.7×10 + 0.3×4 = 7 + 1.2 = 8.2 입니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b> V 는 상태만의 가치이고 Q 는 상태와 행동의 가치입니다. V 는 어떤 정책을 따르느냐에 따라 값이 달라지므로 V<sup>π</sup> 처럼 정책이 붙습니다. 보상(r)은 한 번 받는 즉시 점수입니다. 가치(V, Q)는 미래까지 합친 기대값이라 서로 다릅니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">MDP 구성 요소와 마르코프 성질</div>
+    <div class="tbl"><table>
+      <tr><th>기호</th><th>의미</th></tr>
+      <tr><td class="id">S</td><td>상태의 집합</td></tr>
+      <tr><td class="id">A</td><td>행동의 집합</td></tr>
+      <tr><td class="id">P(s'|s,a)</td><td>전이 확률: s 에서 a 를 했을 때 s' 가 될 확률</td></tr>
+      <tr><td class="id">R(s,a,s')</td><td>보상 함수</td></tr>
+      <tr><td class="id">γ</td><td>할인율</td></tr>
+    </table></div>
+    <p><span class="term">마르코프 성질(Markov property)</span>은 「미래는 현재 상태에만 달려 있고 과거 기록에는 달려 있지 않다」는 가정입니다. 즉 P(s(t+1) | s(t), a(t)) 만 알면 됩니다. 카메라 한 장만 보면 물체의 속도를 알 수 없어서 이 가정이 깨집니다. 그래서 최근 프레임 여러 장을 쌓아 상태로 쓰거나(DQN 이 4프레임을 쌓은 이유), 순환 신경망(앞의 입력을 기억하는 신경망)을 씁니다. 상태를 완전히 보지 못하는 경우는 POMDP(부분 관측 MDP)라고 부릅니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">지도학습과의 차이</div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>지도학습</th><th>강화학습</th></tr>
+      <tr><td class="id">피드백</td><td>정답 라벨</td><td>스칼라 보상(좋고 나쁨만)</td></tr>
+      <tr><td class="id">데이터</td><td>고정, 독립</td><td>내 행동이 다음 데이터를 바꿈</td></tr>
+      <tr><td class="id">시점</td><td>즉시 오차</td><td>지연 보상, 신용 할당 문제</td></tr>
+      <tr><td class="id">탐험</td><td>필요 없음</td><td>새로운 행동을 시도해야 함</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>TD-Gammon 의 자기 대국</b>테사우로는 신경망이 자기 자신과 대국하며 TD 학습으로 백개먼을 배우게 했습니다. 그 결과 최상급 인간 선수에 가까운 수준에 이르렀다고 보고했습니다. 핵심은 사람의 기보(대국 기록)가 아니라 승패라는 보상만으로 배웠다는 점입니다. 교훈: 늦게 오는 보상만으로도 긴 행동 순서의 가치를 학습할 수 있습니다.<small class="src">출처: Tesauro, Temporal Difference Learning and TD-Gammon, Communications of the ACM, 1995</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">반환값과 할인율을 코드로 확인하기</p>
+      <p class="pm">준비물: Python · 약 10분</p>
+      <ol class="steps">
+        <li>뒤에서부터 계산하는 반환값 함수를 만들어 레슨 예제를 확인합니다.<pre class="code"><code>def ret(rs, g):
+    G = 0
+    for r in reversed(rs):
+        G = r + g * G
+    return G
+print(round(ret([1, 0, 2, 3], 0.9), 3))
+print(ret([2, 2, 2, 10], 0.5))</code></pre><span class="out">예상 결과: 4.807<br>4.75</span></li>
+        <li>매 스텝 보상 1 이 200번 이어질 때 할인율에 따른 반환값을 봅니다.<pre class="code"><code>for g in (0.0, 0.5, 0.9, 0.99):
+    print(g, round(ret([1] * 200, g), 2))</code></pre><span class="out">예상 결과: 0.0 1.0<br>0.5 2.0<br>0.9 10.0<br>0.99 86.6</span></li>
+        <li>정책 확률과 Q 로 상태 가치 V 를 계산합니다.<pre class="code"><code>pi = {&quot;L&quot;: 0.7, &quot;R&quot;: 0.3}
+q = {&quot;L&quot;: 10, &quot;R&quot;: 4}
+print(round(sum(pi[a] * q[a] for a in pi), 2))</code></pre><span class="out">예상 결과: 8.2</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 보상 리스트를 [10, 0, 0, 0] 과 [0, 0, 0, 10] 으로 바꾸고 γ = 0.9 로 비교해 보세요. 같은 10 이라도 언제 받느냐에 따라 값이 달라집니다.</p>
+      <details><summary>결과 확인</summary><p>[10, 0, 0, 0] 은 10.0, [0, 0, 0, 10] 은 7.29 입니다. γ = 0.99 에서 약 86.6 이고 이론값 1/(1−γ) = 100 에 아직 못 미치는 것은 200스텝에서 잘렸기 때문입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>G 는 뒤에서부터 접는다</b> G(t) = r + γ·G(t+1). 마지막 스텝부터 거꾸로 계산하면 실수가 줄어듭니다.</p><p><b>V 는 정책 평균, Q 는 행동 지정</b> V(s) = Σ π(a|s)·Q(s,a).</p><p><b>마르코프는 기억상실 OK</b> 미래는 현재 상태만 보면 됩니다. 한 장 사진으로 속도가 안 보이면 프레임을 쌓습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">반환값 계산</p>
+      <p>보상이 차례로 2, 2, 2, 10 이고 γ = 0.5 입니다. G₀ 를 직접 합과 재귀식 두 방법으로 구하세요. 또 매 스텝 보상 2 가 영원히 이어지고 γ = 0.8 이면 G 는?</p>
+      <details><summary>힌트 1</summary><p>직접 합: r₁ + γr₂ + γ²r₃ + γ³r₄. 재귀식은 마지막 스텝 G₃ = 10 부터 거꾸로 갑니다.</p></details>
+      <details><summary>힌트 2</summary><p>무한합은 r/(1−γ) 입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>직접 합: 2 + 0.5×2 + 0.25×2 + 0.125×10 = 2 + 1 + 0.5 + 1.25 = 4.75. 재귀식: G₃ = 10, G₂ = 2 + 0.5×10 = 7, G₁ = 2 + 0.5×7 = 5.5, G₀ = 2 + 0.5×5.5 = 4.75 로 일치합니다. 무한합은 2/(1−0.8) = 10 입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>강화학습에서 에이전트가 환경으로부터 받아 학습에 쓰는 신호는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>보상</button>
+        <button class="opt" type="button" data-why="정답 라벨은 지도학습의 신호입니다. 강화학습에서는 어떤 행동이 정답인지 알려 주지 않고 결과에 대한 점수만 줍니다.">정답 라벨</button>
+        <button class="opt" type="button" data-why="군집 중심은 비지도 학습의 K-means 에서 쓰는 개념입니다. 강화학습의 학습 신호와 관계없습니다.">군집 중심</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>RL 은 보상으로 배웁니다. 지도학습은 정답 라벨, 비지도학습은 라벨 없는 구조, 강화학습은 보상으로 구분합니다. 기억 한 줄: RL 은 점수 하나로 배웁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>보상이 1, 1, 1 이고 γ = 0.5 일 때 G₀ 는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="3 은 할인 없이(γ=1) 더한 값입니다. γ=0.5 이면 뒤로 갈수록 0.5 의 거듭제곱이 곱해집니다.">3</button>
+        <button class="opt" type="button" data-why="1.5 는 첫 두 항(1+0.5)만 더한 값입니다. 세 번째 항 0.25 가 빠졌습니다.">1.5</button>
+        <button class="opt" type="button" data-ok>1.75</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>1 + 0.5 + 0.25 = 1.75. 재귀로 G₂=1, G₁=1+0.5=1.5, G₀=1+0.75=1.75 도 같습니다. 기억 한 줄: 반환값은 뒤에서부터 접으면 쉽습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>한 장의 카메라 이미지로 앞차의 상대 속도를 알 수 없을 때 이를 보완하는 방법으로 가장 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="γ 를 키워도 한 장 사진에 속도 정보가 생기지 않습니다. γ 는 미래 보상의 가중치이지 관측 정보와 무관합니다.">할인율 γ 를 1 로 키운다</button>
+        <button class="opt" type="button" data-ok>연속된 여러 프레임을 쌓아 상태로 쓴다</button>
+        <button class="opt" type="button" data-why="보상을 크게 한다고 관측에 없던 속도가 보이지 않습니다. 문제는 상태 정보 부족, 즉 마르코프 성질의 위반입니다.">보상 값을 10배로 키운다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>여러 프레임을 쌓으면 변화량에서 속도를 추정할 수 있어 상태가 마르코프에 가까워집니다. 부분 관측 문제의 대표 해결책입니다. 기억 한 줄: 한 장으론 속도를 모르니 여러 장을 쌓습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>MDP 와 강화학습에 대한 설명으로 옳지 않은 것은? (AI 자격 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="MDP 의 구성은 상태, 행동, 전이 확률, 보상, 할인율이 맞습니다. 옳은 설명이라 정답이 아닙니다.">MDP 는 상태, 행동, 전이 확률, 보상, 할인율로 구성된다</button>
+        <button class="opt" type="button" data-why="할인율이 작을수록 눈앞 보상을 중시하는 것이 맞는 설명입니다. 옳은 보기이므로 정답이 아닙니다.">할인율이 0 에 가까울수록 즉각적인 보상을 중시한다</button>
+        <button class="opt" type="button" data-why="Q 는 상태와 행동을 함께 받는 행동 가치 함수가 맞는 설명입니다. 옳은 보기이므로 정답이 아닙니다.">Q(s,a) 는 상태 s 에서 행동 a 를 한 뒤의 기대 반환값이다</button>
+        <button class="opt" type="button" data-ok>마르코프 성질은 미래가 과거 전체 이력에 의존한다는 가정이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>마르코프 성질은 미래가 현재 상태에만 의존하고 과거 이력은 필요 없다는 가정입니다. 정반대로 서술한 것이 오답 보기의 함정입니다. 기억 한 줄: 마르코프는 과거를 잊어도 된다는 가정입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">AICE</span><span class="chip">ADP</span><span class="chip">Google ML Engineer</span><span class="chip">AWS ML Engineer</span></div>
+    <p>에이전트·환경·보상 용어, 할인율의 뜻, 지도학습과의 차이를 묻습니다. 알맞은 정의를 고르는 문제가 많고, 간단한 반환값 계산도 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>POMDP</b> 보이는 정보가 불완전한 현실 문제를 다루는 정식 모델입니다. 신념 상태(belief, 상태가 무엇일지에 대한 확률)를 찾아보세요.</li>
+      <li><b>에피소드 vs 연속 과제</b> 끝나는 조건과 시간 제한을 다루는 부분이 코드 오류의 흔한 원인입니다.</li>
+      <li><b>OpenAI Gym / Gymnasium</b> 환경을 다루는 방법(reset, step)을 익히면 이후 레슨 실습이 쉬워집니다.</li>
+      <li><b>다중 에이전트 RL</b> 여러 차량이 함께 학습하는 문제입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>가치 함수를 정의했으니, 다음은 그 값을 실제로 구하는 방법입니다. 바로 벨만 방정식과 Q-learning 입니다. 레슨 5 에서 작은 격자판으로 손계산합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

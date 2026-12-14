@@ -1,0 +1,248 @@
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>대규모 알고리즘</h2>
+  <p class="hook">벡터 10억 개 중에서 질문과 가장 비슷한 것 10개를 0.1초에 찾으려면 모든 벡터와 비교해서는 안 됩니다. 일부러 "틀릴 수도 있는" 방법을 써야 합니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>LLM의 RAG(관련 문서를 찾아 답에 활용하는 방식)는 질문과 가까운 문서 조각을 벡터 DB에서 찾고, 서비스 로그(기록)는 하루에 수십억 줄이 쌓입니다. 이 규모에서는 정확한 답보다 <b>"거의 맞는 답을 아주 빠르고 작게"</b> 얻는 쪽이 현실적입니다. 이 레슨은 근사 최근접 탐색, 확률 자료구조, 스트리밍(데이터를 흘려 보내며 처리하기), 그리고 "원리적으로 풀기 어려운 문제"의 경계인 NP를 정리합니다. 이 책의 마지막 레슨입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>도서관에서 "이 책과 비슷한 책"을 찾을 때 서가 전체를 뒤지지 않고, 먼저 분야별 서가(IVF)로 가거나 사서가 알려 준 인맥 지도(HNSW)를 따라갑니다. 블룸 필터는 "이 책을 빌린 적 있나요?"를 묻는 문지기입니다. "없습니다"는 확실하지만 "있을 것 같습니다"는 가끔 틀립니다. 도서관에서는 틀려도 다시 가면 되지만, 대규모 시스템에서는 그 오류율을 수식으로 조절합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">근사 최근접 탐색(ANN, Approximate Nearest Neighbor)</span>은 정확히 가장 가까운 이웃 대신 <b>거의 가장 가까운 이웃</b>을 매우 빠르게 찾는 방법입니다. 품질은 <b>재현율(recall@k)</b>로 잽니다. 진짜 가까운 이웃 중에서 실제로 찾아낸 비율입니다.</li>
+      <li><span class="term">확률 자료구조·스트리밍</span>은 데이터를 한 번만 훑으며 작은 메모리로 어림값을 구하는 방법입니다. 집합에 들어 있는지(블룸 필터), 몇 번 나왔는지(Count-Min), 서로 다른 원소가 몇 개인지(HyperLogLog)를 어림합니다. 공평한 표본(저수지 추출)도 뽑습니다.</li>
+      <li><span class="term">P·NP</span>는 "빨리 풀 수 있는가"와 "빨리 확인할 수 있는가"를 구분하는 이름입니다. NP-난해 문제는 정확한 최적해 대신 <b>근사 알고리즘</b>(답에 가까운 값을 빨리 구하는 방법)이나 휴리스틱으로 접근합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 문지기가 칸 10개짜리 메모판을 씁니다. 손님 이름마다 정해진 칸 2개에 체크합니다. 새 손님의 두 칸 중 하나라도 비어 있으면 그 손님은 확실히 온 적이 없습니다. 두 칸이 모두 체크되어 있으면 "온 적 있을 것 같다"고 말합니다. 하지만 다른 손님들이 우연히 그 칸을 채웠을 수도 있습니다.</p><p>이 메모판은 아주 작은데도 "없다는 확실"을 줍니다. 이것이 곧 <b>블룸 필터</b>입니다. 한편 줄에 몇 명이 설지 모르는 추첨에서, i번째 사람이 1/i 확률로 현재 후보를 바꾸면 모두 공평합니다. 이것이 <b>저수지 표본추출</b>입니다.</p></div></div>
+
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1971 · 쿡, 1972 · 카프</b>쿡은 SAT(논리식을 참으로 만들 수 있는지 묻는 문제)이 NP-완전임을 보였고, 카프는 이를 21개 문제로 넓혔습니다. <em>그런데</em> 이런 문제는 정확히 풀려면 지수 시간이 드는 것 같습니다. 그래서 근사 알고리즘과 휴리스틱이 필요해졌습니다.</li>
+      <li><b>1970 · 블룸</b>작은 비트 배열(0과 1의 줄)로 "있는가"만 답하는 블룸 필터가 나왔습니다. <em>그런데</em> 개수를 세거나 서로 다른 원소 수를 알 수는 없었습니다.</li>
+      <li><b>2005 · Count-Min, 2007 · HyperLogLog</b>코머드·무탈리드난과 플라졸레 등이 빈도와 고유 개수를 수 KB로 어림했습니다. <em>그런데</em> 이것들은 집합이나 개수에 관한 방법이고, "비슷한 것 찾기"는 별개의 문제였습니다.</li>
+      <li><b>1998 · 인딕·모트와니(LSH)</b>비슷한 것이 같은 통에 담기도록 해시하는 방법을 제안했습니다. <em>그런데</em> 정확도를 올리려면 해시 표가 많아져서 메모리가 커집니다.</li>
+      <li><b>2011 · 제구 등(PQ), 2016 · 말코프·야슈닌(HNSW)</b>벡터를 압축해 메모리를 줄이는 방법(PQ)과 계층 그래프로 빠르게 찾는 방법(HNSW)이 발전했습니다. 이 둘은 벡터 DB의 뼈대가 되었습니다. 이 방법들은 <a href="llm.html#l6">llm.html#l6</a> RAG 에서 다시 만납니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">근사 최근접 탐색과 벡터 DB</div>
+    <p>정확한 탐색(brute force, 무식하게 전부 비교하기)은 질문(쿼리)마다 N개 벡터와의 거리를 모두 계산하므로 O(N·d)입니다. 근사 탐색의 대표 방식 네 가지는 다음과 같습니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>아이디어</th></tr>
+      <tr><td class="id">LSH</td><td>가까운 벡터가 같은 해시 통에 들어가게 하는 해시. 임의의 초평면(벡터 공간을 가르는 면)의 어느 쪽에 있는지를 0과 1로 이어 붙이는 방법이 대표적이며, 두 벡터가 같은 비트를 가질 확률은 1 − θ/π(θ는 사이각)</td></tr>
+      <tr><td class="id">IVF</td><td>k-means(비슷한 것끼리 묶는 방법)로 벡터를 여러 셀로 나눠 두고, 쿼리와 가까운 셀 몇 개(nprobe)만 뒤진다</td></tr>
+      <tr><td class="id">HNSW</td><td>위층일수록 성긴 계층 그래프. 위에서 대략 가까운 곳을 찾고 아래층에서 촘촘히 이웃을 따라 이동</td></tr>
+      <tr><td class="id">PQ</td><td>벡터를 m 조각으로 나눠 조각마다 가까운 대표 벡터 번호로 바꿔 압축</td></tr>
+    </table></div>
+    <div class="formula">PQ 압축: 128차원 float32 = 128 × 4 = 512바이트 → m=16 조각, 조각당 1바이트(대표 256개) = 16바이트<small>512 ÷ 16 = 32배 작아집니다. 거리는 대표 벡터 표를 미리 계산해 두고 더해서 근사합니다.</small></div>
+    <ul class="plain">
+      <li>핵심 트레이드오프(하나를 얻으면 다른 하나를 잃는 관계)는 <b>속도 ↔ 재현율 ↔ 메모리</b>입니다. nprobe 나 탐색 폭을 키우면 재현율이 오르지만 느려집니다.</li>
+      <li>실무에서는 IVF+PQ(메모리가 작음)와 HNSW(빠르고 정확하지만 메모리를 많이 씀)를 섞어 씁니다. FAISS(벡터 검색 라이브러리)와 여러 벡터 DB 가 이런 인덱스를 제공합니다.</li>
+      <li>벡터가 수만 개 수준이면 전부 비교하는 정확한 탐색으로도 충분히 빠른 경우가 많습니다. ANN 은 규모가 커져 정확한 탐색이 느려질 때 씁니다. HNSW 의 손잡이(이웃 수 M, 후보 수 ef)를 직접 바꿔 재현율을 재는 실습은 <a href="agenteng.html#l7">agenteng.html#l7</a> 에 있습니다.</li>
+      <li>거리는 코사인 유사도(두 벡터가 같은 방향인 정도)나 유클리드 거리(직선 거리)로 잽니다. 임베딩(글을 숫자 벡터로 바꾼 것)은 <a href="llm.html#l3">llm.html#l3</a> 에서 다룹니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정: ANN은 정확한 탐색이 아니다</b>ANN 결과의 "1등"이 진짜 1등이 아닐 수 있습니다. 그래서 recall@k 로 품질을 따로 재고, 정확도가 중요하면 후보를 ANN 으로 뽑은 뒤 정확한 거리로 다시 줄 세웁니다(rerank).</div>
+  </div>
+
+  <div class="blk"><div class="lab">손으로 따라가기: 블룸 필터와 저수지 추출</div>
+    <p>블룸 필터는 m 비트 배열과 k 개의 해시 함수로 이루어집니다. 넣을 때는 k 개 위치를 1로 바꾸고, 물어볼 때는 k 개 위치가 모두 1 인지 확인합니다. 가상 예시로 m = 10, k = 2 입니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">거짓 양성이 생기는 순간</span></summary><div class="pbody"><ol>
+      <li>"a" 를 넣으면 해시 위치가 1, 4 이므로 비트 1, 4 가 1 이 됩니다.</li>
+      <li>"b" 를 넣으면 해시 위치가 4, 7 이므로 비트 4, 7 이 1 이 됩니다. 켜진 비트는 {1, 4, 7} 입니다.</li>
+      <li>"d" 를 물어봅니다. 위치는 2, 4 이고 비트 2 가 0 이므로 <b>확실히 없습니다</b>(거짓 음성은 없습니다).</li>
+      <li>"c" 를 물어봅니다. 위치는 1, 7 이고 둘 다 1 이라 <b>있을 수도 있다</b>고 답하지만, c 는 넣은 적이 없습니다. 이것이 <b>거짓 양성(false positive, 없는데 있다고 하는 오류)</b>입니다.</li>
+    </ol></div></details>
+    <div class="formula">거짓 양성률 ≈ (1 − e^(−kn/m))^k<small>n 은 넣은 원소 수입니다. 위 예에서 n=2, k=2, m=10 이면 (1 − e^(−0.4))² ≈ 0.11 입니다. 원소를 지울 수 없고(카운팅 블룸 필터는 지울 수 있습니다), 비트를 더 쓰면 오류가 줄어듭니다.</small></div>
+    <p><b>저수지 표본추출(reservoir sampling)</b>은 길이를 모르는 스트림에서 원소 k 개를 균등하게(공평하게) 뽑는 방법입니다. k=1 이라면 첫 원소를 담고, i 번째 원소가 오면 1/i 확률로 바꿉니다. 스트림 a, b, c 에서 a 가 끝까지 남을 확률은 (2번째에서 안 바뀔 확률 1/2) × (3번째에서 안 바뀔 확률 2/3) = <b>1/3</b>이고, b, c 도 각각 1/3 입니다. 모두 균등합니다.</p>
+<pre class="code"><code>import random
+
+def reservoir(stream, k):
+    res = []
+    for i, x in enumerate(stream):
+        if i &lt; k:
+            res.append(x)
+        else:
+            j = random.randint(0, i)     # 0..i 중 하나
+            if j &lt; k:
+                res[j] = x               # 확률 k/(i+1)로 교체
+    return res</code></pre>
+    <ul class="plain">
+      <li><b>Count-Min Sketch</b>는 d 개 해시 행 × w 열의 카운터(세는 칸)입니다. 원소가 오면 행마다 해당 칸에 1을 더하고, 물어볼 때는 d 개 칸의 <b>최솟값</b>을 답합니다. 충돌 때문에 실제보다 크게만 틀립니다(과대 추정).</li>
+      <li><b>HyperLogLog</b>는 해시값 앞쪽 0 의 개수로 "얼마나 드문 값이 나왔나"를 보고 서로 다른 원소 수를 셉니다. 레지스터(기록 칸) m 개면 표준 오차(어림값이 흔들리는 정도)는 약 1.04/√m 입니다. m = 1024 라면 약 3.25% 입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">P·NP와 근사 알고리즘</div>
+    <div class="tbl"><table>
+      <tr><th>부류</th><th>뜻</th></tr>
+      <tr><td class="id">P</td><td>다항 시간(입력 크기의 거듭제곱 정도로 늘어나는 시간)에 <b>풀 수 있는</b> 결정 문제 (정렬, 최단 경로, 2-SAT)</td></tr>
+      <tr><td class="id">NP</td><td>답이 주어지면 다항 시간에 <b>확인할 수 있는</b> 문제. P ⊆ NP</td></tr>
+      <tr><td class="id">NP-난해</td><td>NP 의 모든 문제가 이 문제로 바뀌어 풀리는(환원) 문제로, 적어도 NP 만큼 어렵다. NP 안에 없어도 된다</td></tr>
+      <tr><td class="id">NP-완전</td><td>NP 이면서 NP-난해. SAT, 부분집합 합, 외판원 문제의 결정 버전</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>NP-완전 문제 하나가 다항 시간에 풀리면 NP 전체가 풀려서 P = NP 가 됩니다. P = NP 인지는 아직 아무도 풀지 못한 난제입니다.</li>
+      <li>정확한 해를 구하기 어려우면 <b>근사 알고리즘</b>으로 "최적의 c 배 이내"라는 것을 보장합니다. 이 c 가 근사 비율입니다.</li>
+    </ul>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">정점 덮개 2-근사</span></summary><div class="pbody"><ol>
+      <li>경로 그래프 a-b, b-c, c-d 에서, 모든 간선의 한 끝을 포함하는 가장 작은 정점 집합(정점 덮개)을 찾습니다.</li>
+      <li>아직 덮이지 않은 간선 하나(a-b)를 골라 <b>양쪽 끝 a, b</b>를 모두 넣습니다. 이제 a-b, b-c 가 덮였습니다.</li>
+      <li>남은 간선 c-d 의 양쪽 끝 c, d 를 넣습니다. 결과는 {a, b, c, d} 이고 크기는 4 입니다.</li>
+      <li>최적은 {b, c} 로 크기 2 입니다. 근사 비율은 4/2 = <b>2</b> 입니다. 고른 간선들은 서로 끝점을 공유하지 않으므로 최적도 간선마다 1개 이상 필요합니다. 그래서 어떤 입력에서도 2배를 넘지 않습니다.</li>
+    </ol></div></details>
+    <div class="trap"><b>자주 틀리는 함정: NP는 Non-Polynomial 이 아니다</b>NP 는 비결정적 다항 시간(Nondeterministic Polynomial)의 약자이지 "지수 시간이 걸린다"는 뜻이 아닙니다. NP-난해가 NP-완전보다 넓은 개념이라는 점도 헷갈리기 쉽습니다. NP-완전은 NP 이면서 NP-난해인 문제입니다(NP ∩ NP-난해).</div>
+  </div>
+
+  <div class="blk"><div class="lab">빔 서치와 분산 처리(MapReduce)</div>
+    <p><b>빔 서치(beam search)</b>는 단계마다 점수가 높은 k 개(빔 폭)만 남기며 넓혀 가는 탐색입니다. 탐욕(k=1)과 완전 탐색 사이의 절충이고, 언어 모델이 다음 토큰(글 조각)을 정하는 디코딩(글을 만들어 내는 과정)의 한 방식입니다. 번역·음성 인식에서 주로 쓰고, 요즘 챗봇형 LLM 은 대개 확률에 따라 뽑는 샘플링(temperature·top-p, <a href="llm.html#l4">llm.html#l4</a>)을 씁니다. 가상 예시로 첫 토큰 확률이 A 0.5, B 0.4 이고, 다음 토큰 확률은 A 뒤에서 x 0.4, y 0.3, B 뒤에서 z 0.9, w 0.1 입니다.</p>
+    <details class="proc"><summary><span class="pid">추적</span><span class="pn">탐욕은 0.20, 빔 2는 0.36</span></summary><div class="pbody"><ol>
+      <li>탐욕: 첫 토큰으로 A(0.5)를 고르고, 다음에 x(0.4)를 골라 문장 점수는 0.5 × 0.4 = <b>0.20</b> 입니다.</li>
+      <li>빔 폭 2: 첫 단계에서 A(0.5), B(0.4) 두 개를 모두 남깁니다.</li>
+      <li>후보 점수는 A x 0.20, A y 0.15, B z 0.36, B w 0.04 입니다. 점수가 높은 2개인 <b>B z 0.36</b>과 A x 0.20 을 남깁니다.</li>
+      <li>최종 최고는 B z = <b>0.36</b> 입니다. 첫 토큰으로는 덜 유력했던 B 가 전체로는 더 좋았습니다. 실제로는 확률을 곱하는 대신 로그 확률(확률에 로그를 씌운 값)을 더하고, 긴 문장이 불리하지 않도록 길이를 보정합니다.</li>
+    </ol></div></details>
+    <p><b>MapReduce</b>는 여러 컴퓨터에 나눠(분산 환경) Map(조각마다 (키, 값) 쌍 만들기) → Shuffle(같은 키끼리 모으기) → Reduce(키별 합치기) 3단계로 처리하는 방법입니다. 단어 세기 예: 조각 1 "a b a", 조각 2 "b a". Map 이 (a,1)(b,1)(a,1)(b,1)(a,1)을 내고, Shuffle 이 a:[1,1,1], b:[1,1]로 모으고, Reduce 가 <b>a=3, b=2</b>를 냅니다. 큰 문제를 서로 독립인 조각으로 쪼개므로, 컴퓨터를 늘리면 처리량이 늘어납니다. 일부 컴퓨터가 멈춰도 그 조각만 다시 하면 됩니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>Redis 의 HyperLogLog</b>Redis(빠른 데이터 저장 프로그램)는 서로 다른 원소 수를 세는 HyperLogLog 자료형을 제공합니다. 한 키가 쓰는 메모리는 최대 약 12KB 이고 표준 오차는 0.81% 입니다. 몇 억 명이 방문해도 12KB 로 방문자 수를 어림할 수 있습니다. 이것이 확률 자료구조의 장점입니다.<small class="src">출처: Redis 공식 문서, HyperLogLog</small></div>
+    <div class="case"><b>Bigtable 의 블룸 필터</b>구글 Bigtable 논문은 디스크에 저장된 파일(SSTable)에 찾는 행·열 데이터가 들어 있을 수 있는지 블룸 필터로 미리 걸러서 디스크 읽기를 줄인다고 설명합니다. 없는 것을 있다고 착각하는 일은 가끔 있어도, 있는 것을 없다고 하지는 않으므로 안전하게 쓸 수 있습니다.<small class="src">출처: Chang 등, Bigtable: A Distributed Storage System for Structured Data, OSDI 2006</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">블룸 필터 오류율과 빔 서치 확인</p>
+      <p class="pm">준비물: Google Colab 또는 파이썬 · 약 15분</p>
+      <ol class="steps">
+        <li>원소 100개를 넣은 블룸 필터에서 거짓 양성률을 잽니다.<pre class="code"><code>import random
+m, k = 1000, 3
+bits = [0] * m
+
+def pos(x):
+    return [random.Random(f&quot;{x}-{i}&quot;).randrange(m)
+            for i in range(k)]
+
+def maybe(x):
+    return all(bits[p] for p in pos(x))
+
+for x in range(100):
+    for p in pos(x):
+        bits[p] = 1
+print(all(maybe(x) for x in range(100)))
+print(sum(maybe(x) for x in range(1000, 11000)) / 10000)</code></pre><span class="out">예상 결과: 첫 줄 True(넣은 원소는 모두 있다고 답함), 둘째 줄 0.017. 이론값 (1 − e^(−0.3))³ ≈ 0.017 과 같습니다.</span></li>
+        <li>저수지 표본추출이 a, b, c 를 공평하게 뽑는지 9000번 실험합니다.<pre class="code"><code>from collections import Counter
+random.seed(3)
+
+def reservoir(stream, k):
+    res = []
+    for i, x in enumerate(stream):
+        if i &lt; k:
+            res.append(x)
+        else:
+            j = random.randint(0, i)
+            if j &lt; k:
+                res[j] = x
+    return res
+
+print(Counter(reservoir(&quot;abc&quot;, 1)[0] for _ in range(9000)))</code></pre><span class="out">예상 결과: Counter({&#x27;a&#x27;: 3110, &#x27;c&#x27;: 2950, &#x27;b&#x27;: 2940})</span></li>
+        <li>탐욕(폭 1)과 빔 서치(폭 2)의 결과를 비교합니다.<pre class="code"><code>nxt = {&quot;&quot;: {&quot;A&quot;: .5, &quot;B&quot;: .4},
+       &quot;A&quot;: {&quot;x&quot;: .4, &quot;y&quot;: .3}, &quot;B&quot;: {&quot;z&quot;: .9, &quot;w&quot;: .1}}
+
+def beam(width):
+    beams = [(&quot;&quot;, 1.0)]
+    for _ in range(2):
+        cand = []
+        for s, p in beams:
+            for t, q in nxt[s[:1]].items():
+                cand.append((s + t, p * q))
+        beams = sorted(cand, key=lambda b: -b[1])[:width]
+    return [(s, round(p, 2)) for s, p in beams]
+
+print(beam(1), beam(2))</code></pre><span class="out">예상 결과: [(&#x27;Ax&#x27;, 0.2)] [(&#x27;Bz&#x27;, 0.36), (&#x27;Ax&#x27;, 0.2)]</span></li>
+        <li>MapReduce 의 단어 세기를 코드로 따라 합니다.<pre class="code"><code>from collections import defaultdict
+
+chunks = [&quot;a b a&quot;, &quot;b a&quot;]
+pairs = [(w, 1) for c in chunks for w in c.split()]
+groups = defaultdict(list)
+for w, one in pairs:
+    groups[w].append(one)
+print({w: sum(v) for w, v in groups.items()})</code></pre><span class="out">예상 결과: {&#x27;a&#x27;: 3, &#x27;b&#x27;: 2}</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 1단계의 <code>m, k = 1000, 3</code> 을 <code>m, k = 300, 3</code> 으로 바꾸면 거짓 양성률이 어떻게 될까요?</p>
+      <details><summary>결과 확인</summary><p>칸이 줄면 켜진 비트의 비율이 늘어나 거짓 양성률이 약 0.27 로 크게 오릅니다(이론값 (1 − e^(−1))³ ≈ 0.25). 비트를 더 쓰면 오류가 줄어드는 트레이드오프입니다. 2단계는 각각 약 3000번(1/3)씩 나와서 공평하고, 3단계는 탐욕이 Ax 0.2, 빔이 Bz 0.36 을 찾습니다.</p></details>
+    </div>
+  </div>
+
+<div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>없다는 확실, 있다는 아마</b> 블룸 필터에는 거짓 음성이 없고 거짓 양성이 있습니다.</p><p><b>P는 풀고, NP는 확인한다</b> 풀기 쉬우면 P, 확인하기 쉬우면 NP 입니다. NP-완전은 NP 중에서 가장 어려운 부류입니다.</p><p><b>CMS 는 최솟값, HLL 은 0의 개수</b> Count-Min 은 d 칸의 min 을, HyperLogLog 는 앞쪽 0 의 길이를 봅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">역할극: 당신은 검색 인프라 담당자입니다</p>
+      <p>팀장이 세 가지를 요청했습니다. 각각 어떤 도구를 쓸지 고르고 이유를 한 줄씩 쓰세요. (A) 1억 개 임베딩에서 비슷한 문서를 찾습니다. 메모리는 넉넉하고 속도가 중요합니다. (B) 오늘 접속한 서로 다른 사용자 수를 가장 작은 메모리로 어림합니다. (C) 이미 크롤링(웹 페이지 수집)한 URL 인지 빠르게 확인합니다. 오차는 조금 허용됩니다. (D) 블룸 필터 m = 10, k = 2, n = 2 의 거짓 양성률은 얼마입니까?</p>
+      <details><summary>힌트 1</summary><p>(A) 속도와 정확도가 좋은 그래프 기반 인덱스, (B) 서로 다른 개수를 어림하는 방법, (C) 들어 있는지 확인하는 비트 배열입니다.</p></details>
+      <details><summary>힌트 2</summary><p>(D) (1 − e^(−kn/m))^k 에 kn/m = 4/10 = 0.4 를 넣습니다. e^(−0.4) ≈ 0.670.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(A) <b>HNSW</b>(메모리를 더 쓰지만 빠르고 재현율이 높습니다). (B) <b>HyperLogLog</b>. (C) <b>블룸 필터</b>(없다는 확실, 있다는 아마). (D) (1 − 0.670)² = 0.33² ≈ <b>0.11</b>(약 11%)입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>블룸 필터에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="블룸 필터는 있는 것을 없다고 하는 거짓 음성이 없습니다. 오류는 없는 것을 있다고 하는 쪽(거짓 양성)에서 납니다.">있는 원소를 없다고 답할 수 있다</button>
+        <button class="opt" type="button" data-ok>없는 원소를 있다고 답할 수 있다</button>
+        <button class="opt" type="button" data-why="원소의 개수를 세는 용도가 아닙니다. 소속 여부만 답하며 개수는 Count-Min 이나 HyperLogLog 의 일입니다.">원소의 등장 횟수를 정확히 센다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>"없다"는 확실하고 "있다"는 아마입니다. 오류는 거짓 양성뿐이라고 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>IVF 인덱스에서 nprobe 값을 키우면 일반적으로 일어나는 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="더 많은 셀을 보므로 오히려 느려집니다. 빨라지는 쪽이 아니라 느려지고 재현율이 오르는 쪽입니다.">검색이 빨라지고 재현율이 떨어진다</button>
+        <button class="opt" type="button" data-ok>검색이 느려지고 재현율이 올라간다</button>
+        <button class="opt" type="button" data-why="nprobe 는 검색할 셀의 수이지 벡터 압축 정도가 아닙니다. 압축은 PQ 의 조각 수와 관련이 있습니다.">벡터가 더 작게 압축된다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>더 많은 셀을 뒤질수록 정답 이웃을 놓칠 확률이 줄지만 계산이 늘어납니다. 속도와 재현율이 서로 맞서는 관계입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>스트림 a, b, c 에서 크기 1 저수지 표본추출을 했을 때 각 원소가 최종 표본일 확률은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="a 가 3분의 1이 아니라 절반이라는 계산은 두 번째 단계에서만 따진 값입니다. 세 번째 원소가 1/3 확률로 교체하는 것도 계산해야 합니다.">a 1/2, b 1/4, c 1/4</button>
+        <button class="opt" type="button" data-why="최신 원소만 남기는 방식입니다. 저수지 추출은 모든 원소가 같은 확률로 남도록 교체 확률을 1/i 로 줄입니다.">c 만 확률 1</button>
+        <button class="opt" type="button" data-ok>모두 1/3</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>a 는 (1/2)×(2/3) = 1/3, b 는 (1/2)×(2/3) = 1/3, c 는 1/3 입니다. i 번째가 1/i 확률로 들어가는 규칙이 균등하게 만듭니다. 줄이 얼마나 길어도 모두 공평합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>복잡도 클래스에 대한 설명으로 옳지 않은 것은? (정보처리기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 다항 시간에 풀 수 있는 문제는 답을 확인하는 것도 다항 시간이라 P 는 NP 에 포함됩니다.">P 에 속하는 문제는 모두 NP 에도 속한다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. NP-완전의 정의가 NP 에 속하면서 NP-난해인 문제입니다.">NP-완전 문제는 NP 에 속하면서 NP-난해이다</button>
+        <button class="opt" type="button" data-ok>NP 는 지수 시간 알고리즘만 존재하는 문제들의 집합이다</button>
+        <button class="opt" type="button" data-why="이 문장은 옳습니다. 하나만 다항 시간에 풀 수 있으면 모든 NP 문제가 풀려 P = NP 가 됩니다.">NP-완전 문제 하나가 다항 시간에 풀리면 P = NP 이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>NP 는 답을 다항 시간에 확인할 수 있는 문제의 집합이고 P 도 포함합니다. 지수 시간 알고리즘만 있다는 설명은 틀립니다. P는 풀고, NP는 확인합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">정보처리기사</span><span class="chip">ADP</span><span class="chip">Google ML Engineer</span><span class="chip">NVIDIA Gen AI</span></div>
+    <p>정보처리기사와 ADP 는 시간 복잡도 클래스, NP, 분산 처리 개념을 묻습니다. Google ML Engineer 와 NVIDIA Gen AI 에서는 벡터 검색(ANN)과 RAG 인덱스 고르기가 실무형 문제로 나올 수 있습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>FAISS 인덱스 유형</b> Flat, IVF, HNSW, PQ 를 섞어 쓰는 방법을 알아보고, recall 측정도 직접 해 보세요.</li>
+      <li><b>Cuckoo 필터·카운팅 블룸 필터</b> 원소를 지울 수 있는, 들어 있는지 확인하는 구조입니다.</li>
+      <li><b>근사 비율과 비근사성</b> 어떤 문제는 일정 비율 이하로 근사하는 것조차 NP-난해라는 결과가 있습니다.</li>
+      <li><b>Spark 와 데이터플로</b> MapReduce 의 뒤를 이은 분산 처리 엔진입니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>알고리즘 책은 여기까지입니다. 데이터로 규칙을 배우는 방법은 <a href="ml.html">ml.html</a>, 벡터 검색을 실제 RAG 에 쓰는 방법은 <a href="llm.html#l6">llm.html#l6</a>, 벡터 DB 의 인덱스 설정은 <a href="agenteng.html#l7">agenteng.html#l7</a>에서 이어집니다. 마지막으로 용어집과 한 장 요약을 확인하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

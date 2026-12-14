@@ -1,0 +1,173 @@
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 18</span></div>
+  <h2>AI 지도: AI, 머신러닝, 딥러닝, 생성형 AI, LLM</h2>
+  <p class="hook">"인공지능"이라는 말은 1955년 8월 연구비 신청서에서 처음 쓰였다고 합니다. 그때 계획은 "여름 두 달, 10명이면 되겠지"였습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>뉴스와 광고에는 AI, 머신러닝, 딥러닝, 생성형 AI, LLM(대규모 언어 모델)이 뒤섞여 나옵니다. 모두 "AI"라고 부르지만 같은 것이 아닙니다. 용어가 어떤 관계인지 알아야 "이 도구가 무엇을 잘하고 무엇을 못 하는지" 감이 생기고, 과장 광고에 덜 속습니다. 이 책 전체를 읽는 지도가 이 레슨입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>러시아 인형(마트료시카)을 떠올려 보세요. 가장 큰 인형이 <b>AI</b>이고, 그 안에 <b>머신러닝</b>, 그 안에 <b>딥러닝</b>, 그 안에 <b>생성형 AI</b>와 <b>LLM</b>이 들어 있습니다. 안쪽 인형은 바깥 인형의 한 종류이지만, 바깥 인형이 전부 안쪽 인형인 것은 아닙니다. 체스 프로그램은 AI이지만 LLM은 아닙니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">포함 관계</span>: AI(사람처럼 생각하고 행동하는 것처럼 보이는 기술 전반) &gt; 머신러닝(데이터로 배우는 방식) &gt; 딥러닝(여러 층의 인공 신경망으로 배우는 방식) &gt; 생성형 AI(글·그림·소리를 새로 만드는 AI). LLM은 글을 다루는 생성형 AI의 대표 종류입니다.</li>
+      <li><span class="term">규칙 vs 학습</span>: 전통 프로그램은 사람이 규칙을 직접 적습니다. 머신러닝은 예시 데이터를 보여 주면 컴퓨터가 규칙을 스스로 찾아냅니다.</li>
+      <li><span class="term">학습(training)과 추론(inference)</span>: 학습은 데이터로 모델(규칙을 담은 수학 덩어리)을 만드는 단계이고, 추론은 완성된 모델에 새 질문을 넣어 답을 얻는 단계입니다. 우리가 ChatGPT에 질문하는 순간은 추론입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 문자 6통이 있습니다. 스팸 3통, 정상 3통입니다. 스팸 필터를 두 가지로 만들어 봅니다.</p>
+      <p>(1) 규칙 방식: 사람이 "무료, 당첨이 들어 있으면 스팸"이라고 적습니다. 그런데 "대출 승인 클릭"이라는 새 스팸은 이 두 단어가 없어서 통과됩니다. 규칙을 또 적어야 합니다.</p>
+      <p>(2) 학습 방식: 스팸 3통과 정상 3통을 보여 주고 단어마다 어느 쪽에 자주 나왔는지 셉니다. "대출", "클릭"이 스팸에 두 번씩 나왔으니 새 문자도 스팸 쪽으로 기웁니다. 사람이 규칙을 적지 않았는데 규칙이 생겼습니다. 이것이 곧 <b>머신러닝</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1955~1956 · 다트머스 여름 연구</b>존 매카시, 마빈 민스키, 네이선 로체스터, 클로드 섀넌이 "인공지능(artificial intelligence)"이라는 이름을 붙여 연구비를 신청했고, 1956년 여름 다트머스 대학에서 모임이 열렸습니다. <em>그런데</em> 사람이 규칙을 일일이 적어서는 세상의 복잡함을 감당하기 어려웠습니다.</li>
+      <li><b>머신러닝 · 규칙 대신 예시</b>규칙을 적지 말고 데이터에서 찾게 하자는 방향이 힘을 얻었습니다. <em>그런데</em> 사진·음성처럼 복잡한 데이터는 단순한 방법으로는 한계가 있었습니다.</li>
+      <li><b>딥러닝 · 깊은 신경망</b>층을 깊게 쌓은 인공 신경망이 이미지·음성에서 성과를 냈습니다. <em>그런데</em> 글을 길게 이해하고 쓰는 데에는 더 좋은 구조가 필요했습니다.</li>
+      <li><b>2017 · 트랜스포머(Transformer)</b>구글 연구자 8명이 논문 "Attention Is All You Need"를 NeurIPS 2017 학회에 냈습니다. 이 구조가 오늘날 LLM의 뼈대입니다.</li>
+      <li><b>2022년 11월 30일 · ChatGPT 공개</b>대화로 쓰는 생성형 AI가 일반인에게 퍼졌습니다. <em>그런데</em> 이 모델은 도대체 어떻게 글을 쓰는 걸까요? 다음 레슨(l2)에서 원리를 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">AI 지도 한눈에 보기</div>
+    <figure><div class="svgbox"><svg viewBox="0 0 320 200" role="img" aria-label="AI 안에 머신러닝, 그 안에 딥러닝, 그 안에 생성형 AI가 들어 있는 포함 관계도">
+      <rect x="6" y="6" width="308" height="188" rx="14" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <text x="18" y="26" fill="var(--ink)" font-size="13" font-weight="700">AI</text>
+      <rect x="26" y="40" width="268" height="142" rx="12" fill="none" stroke="var(--a1)" stroke-width="2"/>
+      <text x="38" y="60" fill="var(--ink)" font-size="13" font-weight="700">머신러닝</text>
+      <rect x="46" y="72" width="228" height="100" rx="10" fill="none" stroke="var(--a1)" stroke-width="2"/>
+      <text x="58" y="92" fill="var(--ink)" font-size="13" font-weight="700">딥러닝</text>
+      <rect x="66" y="104" width="188" height="58" rx="8" fill="var(--surface)" stroke="var(--a1)" stroke-width="2"/>
+      <text x="78" y="124" fill="var(--ink)" font-size="13" font-weight="700">생성형 AI</text>
+      <text x="78" y="148" fill="var(--muted)" font-size="12">LLM = 글을 다루는 종류</text>
+    </svg></div><figcaption class="cap">바깥은 넓은 개념, 안쪽은 좁은 개념입니다. (단순화한 그림이며 경계는 학자마다 조금 다르게 그립니다.)</figcaption></figure>
+  </div>
+
+  <div class="blk"><div class="lab">대표 서비스와 할 수 있는 것, 없는 것 (2026년 11월 기준)</div>
+    <div class="chips"><span>ChatGPT (OpenAI)</span><span>Claude (Anthropic)</span><span>Gemini (Google)</span><span>Copilot (Microsoft)</span><span>오픈 모델 계열 (Llama, Qwen, Gemma 등)</span></div>
+    <div class="tbl"><table>
+      <tr><th>잘하는 일</th><th>조심할 일</th></tr>
+      <tr><td>글 요약, 초안 쓰기, 번역, 말투 바꾸기</td><td>사실·숫자·출처를 그럴듯하게 지어내기(환각)</td></tr>
+      <tr><td>아이디어 목록, 질문에 대한 설명</td><td>최신 소식(검색 기능이 없으면 학습 시점까지만 앎)</td></tr>
+      <tr><td>코드 초안, 오류 원인 후보 찾기</td><td>정확한 계산, 개인정보·비밀 자료 입력</td></tr>
+    </table></div>
+    <div class="note"><b>주의</b> 서비스 이름과 모델 버전, 기능, 요금은 자주 바뀝니다. 위는 도구 군 이름이며 구체 기능은 각 공식 사이트에서 확인하세요.</div>
+    <div class="note"><b>서비스와 모델은 다릅니다</b> ChatGPT·Claude·Gemini는 서비스(앱) 이름이고, 그 안에서 답을 만드는 모델은 따로 있으며 몇 달마다 새 버전으로 바뀝니다. 같은 서비스에서도 요금제와 고른 모델, 검색 기능을 켰는지에 따라 답의 품질이 달라집니다. 그래서 "어제는 됐는데 오늘은 안 돼요"가 생깁니다. 중요한 결과에는 쓴 날짜와 모델 이름을 같이 적어 두세요.</div>
+    <details class="proc"><summary><span class="pid">활용</span><span class="pn">처음 쓸 때 쓰는 질문 3종 템플릿</span></summary><div class="pbody">
+<pre class="code">1) "[주제]를 중학생이 이해하게 5문장으로 설명해 줘."
+2) "내 글을 읽고 어색한 문장 3개만 골라 이유와 함께 알려 줘."
+3) "방금 답에서 확실하지 않은 부분을 구분해서 표시해 줘."</pre>
+      <p>세 번째는 모델에게 스스로 의심 표시를 시키는 습관입니다. 완벽하지는 않으니 중요한 사실은 따로 확인합니다.</p></div></details>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>다트머스 제안서(1955): "인공지능"이라는 이름의 첫 등장</b>매카시 등 4명은 1955년 8월 록펠러 재단에 낸 제안서에서 "인공지능"이라는 용어를 썼고, 한 여름 동안 약 10명이 연구한다는 계획을 밝혔습니다. 회의는 1956년 여름 다트머스 대학에서 열렸습니다. 매카시는 훗날 사람 수준 AI로 가는 돌파구가 거기서 나오지는 않았지만, AI를 하나의 과학 분야로 보는 생각을 퍼뜨린 것이 의미였다고 돌아보았습니다. 참석자 수와 정확한 기간은 자료마다 달라 확인 필요입니다.<small class="src">출처: Dartmouth, "Artificial Intelligence Coined at Dartmouth"; Stanford, J. McCarthy 자료(Dartmouth 회고)</small></div>
+    <div class="case"><b>ChatGPT 공개(2022)와 트랜스포머(2017)</b>ChatGPT는 2022년 11월 30일 공개되었고 GPT-3.5 계열 모델 위에서 만들어졌습니다. 그 뿌리인 트랜스포머는 Vaswani 등 구글 연구자 8명이 2017년 NeurIPS에서 발표했습니다.<small class="src">출처: Vaswani et al., "Attention Is All You Need", NeurIPS 2017; OpenAI 공개 자료(2022)와 USC Viterbi 기사(2023)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">규칙 필터 vs 학습 필터 비교하기</p>
+      <p class="pm">준비물: Python 3 (브라우저의 Google Colab 가능), 표준 라이브러리만 사용 · 약 10분</p>
+      <ol class="steps">
+        <li>아래 코드를 복사해 실행합니다.
+<pre class="code">rule_words = ["무료", "당첨"]
+
+def by_rule(text):
+    return "스팸" if any(w in text for w in rule_words) else "정상"
+
+train = [
+    ("무료 쿠폰 당첨 축하", "스팸"),
+    ("지금 클릭 대출 승인", "스팸"),
+    ("대출 한도 상향 클릭", "스팸"),
+    ("내일 점심 같이 먹자", "정상"),
+    ("숙제 제출 마감 내일", "정상"),
+    ("회의 자료 보냈어", "정상"),
+]
+
+counts = {"스팸": {}, "정상": {}}
+for text, label in train:
+    for w in text.split():
+        counts[label][w] = counts[label].get(w, 0) + 1
+
+def by_learning(text):
+    score = {"스팸": 0, "정상": 0}
+    for w in text.split():
+        for label in score:
+            score[label] += counts[label].get(w, 0)
+    return "스팸" if score["스팸"] > score["정상"] else "정상"
+
+tests = ["대출 승인 클릭", "내일 회의 같이 가자", "무료 점심 쿠폰"]
+for t in tests:
+    print(t, "| 규칙:", by_rule(t), "| 학습:", by_learning(t))
+print("스팸 단어 수:", len(counts["스팸"]), "정상 단어 수:", len(counts["정상"]))</pre>
+          <span class="out">예상 결과:<br>대출 승인 클릭 | 규칙: 정상 | 학습: 스팸<br>내일 회의 같이 가자 | 규칙: 정상 | 학습: 정상<br>무료 점심 쿠폰 | 규칙: 스팸 | 학습: 스팸<br>스팸 단어 수: 10 정상 단어 수: 10</span></li>
+        <li>첫 줄에서 규칙은 놓치고 학습은 잡았는지 확인합니다. 규칙은 사람이 쓴 두 단어만 알기 때문입니다.</li>
+        <li>세 번째 줄을 봅니다. "무료 점심 쿠폰"은 정상일까요, 스팸일까요? 두 방식 모두 스팸이라 답했습니다. 학습 방식은 쿠폰이 스팸에 있었기 때문입니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> train 목록에 "무료 점심 쿠폰 이벤트"를 정상으로 추가하고 다시 돌려 보세요. 데이터가 바뀌면 결과가 바뀝니다(학습 방식의 핵심).</p>
+      <p class="try"><b>바꿔 보기</b> tests에 "회의 자료 대출"을 넣어 보세요. 단어 몇 개로 점수가 갈리는 한계도 보입니다.</p>
+      <details><summary>결과 확인</summary><p>규칙은 사람이 미리 예상한 경우만 잡습니다. 학습은 예시가 많고 다양할수록 좋아지지만, 예시가 편향되면 판단도 편향됩니다. 실제 머신러닝은 이보다 훨씬 정교한 수학을 쓰지만 "예시에서 규칙을 얻는다"는 구조는 같습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>인형은 안으로 들어간다</b> AI, 머신러닝, 딥러닝, 생성형 AI 순으로 점점 좁아집니다.</p><p><b>규칙은 손, 학습은 눈</b> 규칙은 사람 손으로 적고, 학습은 데이터를 눈으로 보고 찾습니다.</p><p><b>학습은 공부, 추론은 시험</b> 학습은 공부하는 단계, 추론은 푸는 단계입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기</p>
+      <p>친구의 설명에서 틀린 곳을 모두 찾으세요. "AI는 곧 ChatGPT야. ChatGPT가 대답할 때마다 그 순간 새로 공부해서 답을 내는 거고, 무엇을 물어도 항상 사실만 말해."</p>
+      <details><summary>힌트 1</summary><p>AI 안에는 ChatGPT 말고도 무엇이 더 있을까요?</p></details>
+      <details><summary>힌트 2</summary><p>질문에 답하는 단계는 학습일까요, 추론일까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>세 군데가 틀렸습니다. (1) AI는 ChatGPT보다 훨씬 넓은 개념입니다(체스 프로그램, 추천 시스템 등도 AI). (2) 답하는 순간은 추론이며, 그때마다 새로 학습하지 않습니다. (3) 환각이 있어서 사실이 아닌 말도 그럴듯하게 할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">분류해서 설명하기</p>
+      <p>다음 네 가지를 "규칙 방식"과 "학습 방식" 중 어느 쪽으로 만드는 게 더 어울릴지 고르고 이유를 한 줄씩 쓰세요. (1) 윤년 판별 (2) 손글씨 숫자 인식 (3) 신호등 타이머 (4) 영화 추천</p>
+      <details><summary>힌트 1</summary><p>사람이 규칙을 정확하고 짧게 쓸 수 있는지 생각해 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>손글씨는 사람마다 모양이 다릅니다. 규칙으로 다 적을 수 있을까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 규칙: 윤년은 정확한 규칙이 있습니다. (2) 학습: 모양이 너무 다양해 규칙으로 적기 어렵고 예시가 많습니다. (3) 규칙: 정해진 시간표대로 동작하면 됩니다. (4) 학습: 사람마다 취향이 달라 시청 기록 예시에서 패턴을 찾는 편이 낫습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>머신러닝을 가장 잘 설명한 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="규칙을 사람이 일일이 적는 방식은 전통 프로그래밍입니다.">사람이 모든 규칙을 직접 적는 방식</button>
+        <button class="opt" type="button" data-ok>데이터의 예시에서 규칙을 스스로 찾아내는 방식</button>
+        <button class="opt" type="button" data-why="인터넷 연결 여부는 머신러닝의 정의와 관계가 없습니다.">인터넷에 연결된 프로그램</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 한 줄 기억: 규칙은 사람이 쓰면 프로그래밍, 데이터에서 찾으면 머신러닝입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>다음 중 포함 관계가 올바른 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="거꾸로입니다. AI가 더 넓은 개념이고, 머신러닝이 AI 안에 들어 있습니다.">머신러닝 안에 AI가 들어 있다</button>
+        <button class="opt" type="button" data-why="LLM은 생성형 AI의 한 종류이고, 모든 생성형 AI가 LLM인 것은 아닙니다. 그림 생성 AI도 있습니다.">모든 생성형 AI는 LLM이다</button>
+        <button class="opt" type="button" data-ok>LLM은 딥러닝으로 만든 생성형 AI의 한 종류다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 인형을 기억하세요. 안쪽 인형은 바깥 인형의 한 종류입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>회사가 AI 챗봇에 "오늘 환율"을 물었더니 어제 숫자를 말했습니다. 가장 알맞은 해석은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="챗봇이 일부러 속인 것이 아닙니다. 구조적 한계가 원인입니다.">챗봇이 일부러 거짓말을 한 것이다</button>
+        <button class="opt" type="button" data-ok>모델은 학습 시점까지의 지식에 기대고, 최신 값은 검색 같은 도구가 없으면 모를 수 있다</button>
+        <button class="opt" type="button" data-why="추론 때는 모델이 새로 학습하지 않습니다.">질문할 때마다 인터넷으로 다시 학습하기 때문이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 숫자·날짜처럼 변하는 정보는 반드시 원본 출처로 확인합니다. 모델은 "아는 척"도 잘합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>AI 지도를 그렸으니 이제 가장 바깥에서 쓰는 도구, LLM의 속을 들여다봅니다. 다음 레슨 l2에서 LLM이 어떻게 한 글자(토큰)씩 글을 쓰는지 직접 코드로 확인합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

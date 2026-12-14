@@ -1,0 +1,194 @@
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>데이터 품질과 거버넌스</h2>
+  <p class="hook">이름과 주민번호를 지운 의료 기록이었는데, 한 주지사의 기록이 찾아졌습니다. 남아 있던 것은 우편번호, 생년월일, 성별뿐이었습니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>모델은 받은 데이터만큼만 똑똑합니다. 쓰레기가 들어가면 쓰레기가 나옵니다(Garbage In, Garbage Out). 게다가 개인정보가 섞인 데이터를 아무나 쓰게 두면 법적 문제로 이어집니다.</p><p>그래서 데이터의 품질을 재고, 누가 어떻게 쓰는지 규칙을 세우는 거버넌스(데이터 관리 체계)가 필요합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>식재료 창고와 같습니다. 재료가 신선한지(품질), 어디서 왔는지 라벨이 붙었는지(메타데이터와 계보), 누가 꺼내 쓸 수 있는지(접근 통제)를 관리해야 좋은 요리가 나옵니다. 다만 재료는 쓰면 줄지만 데이터는 복사되어 퍼집니다. 그래서 유출을 막기가 훨씬 어렵습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">데이터 품질 차원</span>. 정확성, 완전성, 일관성, 적시성, 유일성 등 관점별로 숫자로 잴 수 있어야 합니다.</li>
+      <li><span class="term">메타데이터와 계보(lineage)</span>. 데이터에 대한 데이터, 그리고 어디서 와서 어떻게 변환되었는지의 이력입니다.</li>
+      <li><span class="term">비식별화</span>. 가명처리와 익명처리로 개인을 알아볼 수 없게 만들어 데이터를 쓸 수 있게 합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 동아리 명단 엑셀에 같은 학생이 두 줄 있고(유일성 문제), 전화번호 칸이 비어 있고(완전성 문제), 학년이 3학년, 3, 삼으로 섞여 있습니다(일관성 문제). 이 명단으로 단체 문자를 보내면 중복 발송과 누락이 생깁니다.</p><p>이름 칸을 지워 공개하면 안전할까요? 학년, 반, 안경 여부만 남겨도 &quot;3학년 5반에 안경 쓴 여학생은 한 명&quot;이면 누구인지 압니다. 이렇게 여러 개를 합치면 사람을 알아낼 수 있는 값이 <b>준식별자</b>입니다. 같은 조합의 사람이 최소 k명이 되게 만드는 것이 <b>k-익명성</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1990년대 후반 · 주지사 사례</b>Sweeney가 주 공무원 약 13만 5천 명의 의료 데이터(이름 등 제거)를 공개된 투표자 명부와 맞춰 보고, 당시 매사추세츠 주지사 Weld의 기록을 찾았습니다. <em>그런데</em> 얼마나 흔한 일인지 알 수 없었습니다.</li>
+      <li><b>2000 · 87% 논문</b>1990년 미국 센서스 기준으로 우편번호, 성별, 생년월일만으로 87%가 유일하게 식별될 수 있다고 보고했습니다. <em>그런데</em> 이름을 지우는 것만으로는 부족하다면 어느 수준까지 가려야 할까요?</li>
+      <li><b>2002 · k-익명성</b>같은 준식별자 조합을 가진 사람이 최소 k명이 되게 만드는 기준입니다. Latanya Sweeney가 2002년 논문 「k-Anonymity: A Model for Protecting Privacy」(IJUFKS 10권 5호)에서 제안했습니다. <em>그런데</em> 같은 그룹의 값이 모두 같으면 여전히 노출됩니다.</li>
+      <li><b>2006 · 재계산</b>Golle이 2000년 센서스로 다시 계산하자 63%로 낮아졌습니다. 수치는 달라도 &quot;소수의 속성 조합만으로 개인이 드러난다&quot;는 결론은 남았습니다. 이제 큰 데이터를 어떻게 저장하고 처리할지로 넘어갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">데이터 유형과 DIKW</div>
+    <div class="tbl"><table>
+      <tr><th>유형</th><th>예</th></tr>
+      <tr><td class="id">정형</td><td>관계형 DB 표, 엑셀. 스키마(칸 구조) 고정</td></tr>
+      <tr><td class="id">반정형</td><td>JSON, XML, 로그. 태그로 구조를 가지나 스키마가 유연함</td></tr>
+      <tr><td class="id">비정형</td><td>텍스트, 이미지, 음성, 영상</td></tr>
+    </table></div>
+    <p><b>DIKW 피라미드</b>: 데이터(Data, 가공 전 사실) → 정보(Information, 의미 부여) → 지식(Knowledge, 패턴과 규칙) → 지혜(Wisdom, 판단과 통찰). 예: 기온 31도(데이터) → 오늘 평년보다 높음(정보) → 기온이 오르면 음료 판매가 늘어남(지식) → 내일 재고를 늘림(지혜).</p>
+    <div class="trap"><b>자주 틀리는 함정</b>JSON과 로그는 &quot;비정형&quot;이 아니라 <b>반정형</b>입니다. 또 DIKW에서 정보와 지식의 차이는 &quot;관계와 패턴을 찾았는가&quot;입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">데이터 품질 차원: 손으로 계산하기</div>
+    <div class="tbl"><table>
+      <tr><th>차원</th><th>질문과 예</th></tr>
+      <tr><td class="id">정확성</td><td>실제 값과 맞는가. 나이 −3은 틀림</td></tr>
+      <tr><td class="id">완전성</td><td>빠진 값이 없는가. 필수 칸 결측</td></tr>
+      <tr><td class="id">일관성</td><td>표현과 규칙이 같은가. 서울/Seoul 혼재</td></tr>
+      <tr><td class="id">적시성</td><td>필요한 때 최신인가. 어제 데이터로 실시간 추천</td></tr>
+      <tr><td class="id">유일성</td><td>중복이 없는가. 같은 고객 두 줄</td></tr>
+    </table></div>
+    <p>고객 1,000건 중 필수 칸이 빈 것이 20건, 중복이 30건이라면 다음과 같습니다.</p>
+    <div class="formula">완전성 = (1000 − 20) ÷ 1000 = 98%　유일성 = (1000 − 30) ÷ 1000 = 97%<small>품질은 그 차원에서 문제 없는 비율로 잽니다. 목표 기준(예: 99%)과 비교해 합격인지 정합니다.</small></div>
+    <div class="trap"><b>자주 틀리는 함정</b>완전성(빈칸이 없음)과 정확성(값이 맞음)은 다릅니다. 칸이 채워져 있어도 틀린 값이면 완전하지만 부정확합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">라벨링과 라벨 품질</div>
+    <ul class="plain">
+      <li>지도학습(정답을 보며 배우는 학습)의 정답(라벨)은 사람이 붙이는 경우가 많습니다. 사람마다 기준이 달라 노이즈(잘못 섞인 값)가 생깁니다.</li>
+      <li><b>평가자 간 일치도</b>: 두 사람이 같은 라벨을 붙인 비율을 봅니다. 우연히 맞은 것을 빼고 계산하는 코헨의 카파(Cohen's kappa) 등을 씁니다.</li>
+      <li>라벨 가이드라인을 문서로 적어 둡니다. 애매한 사례는 합의로 정리하고, 일부는 두 사람이 따로 라벨을 붙여 품질을 점검합니다.</li>
+      <li>라벨 오류가 많으면 모델이 낼 수 있는 성능의 한계가 낮아집니다. 모델보다 라벨을 고치는 편이 이득인 경우가 많습니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">메타데이터, 계보, 거버넌스 구성 요소</div>
+    <ul class="plain">
+      <li><b>메타데이터</b>: 비즈니스(의미, 담당자), 기술(스키마, 형식), 운영(갱신 주기, 접근 기록) 세 종류가 있습니다.</li>
+      <li><b>데이터 카탈로그</b>: 메타데이터를 검색할 수 있게 모은 목록입니다.</li>
+      <li><b>데이터 계보</b>: 원천 → 변환 → 결과로 이어지는 흐름입니다. 오류의 원인을 찾고 규제에 대응할 때 꼭 필요합니다.</li>
+      <li><b>거버넌스 구성</b>: 원칙(정책), 조직(데이터 책임자, 스튜어드, 곧 데이터를 맡아 돌보는 사람), 프로세스(품질, 접근, 수명주기 관리)입니다. 세 축이 함께 있어야 작동합니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">개인정보 비식별화와 k-익명성</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>특징</th></tr>
+      <tr><td class="id">가명처리</td><td>추가 정보 없이는 개인을 알아볼 수 없게 처리함. 추가 정보(대응표)가 있으면 복원되므로 여전히 개인정보로 관리</td></tr>
+      <tr><td class="id">익명처리</td><td>어떤 수단으로도 다시 알아볼 수 없는 상태. 더 이상 개인정보가 아님</td></tr>
+    </table></div>
+    <p><b>k-익명성</b>: 준식별자(나이, 지역 등) 조합이 같은 레코드(한 줄의 데이터)가 최소 k개 이상 있게 만드는 기준입니다. 예를 들어 보겠습니다.</p>
+    <pre class="code"><code>연령대  지역   질병
+20대   서울   감기
+20대   서울   독감
+20대   서울   감기
+30대   부산   당뇨   ← 이 조합은 1명
+</code></pre>
+    <p>(20대, 서울) 그룹은 3명, (30대, 부산)은 1명이므로 이 표의 k는 가장 작은 그룹 크기인 <b>1</b>입니다. 30대를 &quot;30~40대&quot;처럼 넓은 범위로 바꿔(일반화) 같은 그룹을 늘려야 k가 올라갑니다.</p>
+    <div class="note"><b>한계</b> 한 그룹의 질병이 모두 같으면 k가 커도 질병이 드러납니다(동질성 공격). 이 약점을 채우는 개념이 l-다양성과 t-근접성입니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>가명처리한 데이터는 익명이 아닙니다. 식별자를 해시(원래 값을 알아볼 수 없는 문자열)로 바꿔도 대응 정보가 남아 있으면 가명입니다. 대응표가 없어도 전화번호나 생년월일처럼 경우의 수가 적은 값은 가능한 값을 전부 해시해 맞춰 보면 되찾을 수 있습니다. 그래서 비밀 키(솔트)를 섞어 해시하고 그 키를 따로 보관합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>이름 없는 데이터가 다시 이름을 찾은 사례</b>Sweeney는 이름을 뺀 주 공무원 건강 데이터에 있던 우편번호, 생년월일, 성별을 공개 투표자 명부와 맞춰 보고 당시 주지사의 기록을 찾아냈습니다. 그녀의 1990년 센서스 분석은 이 세 값으로 인구의 87%가 한 사람씩 가려질 수 있다고 보고했습니다. 2006년 Golle은 2000년 센서스로 63%라고 다시 계산했습니다. 교훈은 이름 같은 직접 식별자를 지운다고 익명이 되지 않는다는 점입니다.<small class="src">출처: L. Sweeney, Simple Demographics Often Identify People Uniquely (CMU, 2000); P. Golle, Revisiting the Uniqueness of Simple Demographics in the US Population (2006)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">표 데이터 품질 점검 코드</p>
+      <p class="pm">준비물: 파이썬, pandas · 약 10분 (pip install pandas)</p>
+      <ol class="steps">
+        <li>작은 표를 만듭니다. <pre class="code"><code>import pandas as pd
+df = pd.DataFrame({
+    "id":   [1, 2, 2, 4, 5, 6],
+    "age":  [25, None, 31, -3, 40, 29],
+    "city": ["Seoul", "서울", "Busan",
+             "Seoul", None, "Busan"],
+})
+n = len(df)
+</code></pre></li>
+        <li>완전성과 유일성을 계산합니다. <pre class="code"><code>print("완전성(age):",
+      round(df["age"].notna().sum() / n, 2))
+print("유일성(id):",
+      round(df["id"].nunique() / n, 2))
+</code></pre><span class="out">예상 결과: 완전성(age): 0.83 / 유일성(id): 0.83</span></li>
+        <li>정확성(나이는 0~120)과 표기 일관성을 봅니다. <pre class="code"><code>print("정확성:", df["age"].between(0, 120).sum(), "/", n)
+print(df["city"].value_counts(dropna=False))
+</code></pre><span class="out">예상 결과: 정확성: 4 / 6. 도시는 Seoul 2, Busan 2, 서울 1, 빈 값 1 (표시 순서는 다를 수 있음)</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> id 2번이 두 줄인 이유를 살피려면 <code>df[df.duplicated(&quot;id&quot;, keep=False)]</code> 를 실행해 보세요. 서울과 Seoul을 하나로 통일하는 코드를 직접 짜 봐도 좋습니다.</p>
+      <details><summary>결과 확인</summary><p>나이 칸에서 결측 1건(완전성 5/6), 음수 나이 -3(정확성 위반), 도시 표기 서울과 Seoul 혼재(일관성), id 2 중복(유일성)이 한 번에 드러납니다. 품질은 느낌이 아니라 숫자로 재야 기준과 비교할 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>정·완·일·적·유</b> 정확성, 완전성, 일관성, 적시성, 유일성의 앞글자 5개입니다.</p><p><b>가명은 가면, 익명은 지문 삭제</b> 가면(가명)은 벗기면 얼굴(대응표로 복원)이 나옵니다. 익명은 어떤 방법으로도 돌아갈 수 없습니다.</p><p><b>k는 가장 작은 그룹</b> k-익명성의 k는 같은 조합 그룹 크기 중 최솟값입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">k 값 구하기</p>
+      <p>레코드 6건의 (연령대, 지역)이 다음과 같습니다: (20대,서울) 2건, (30대,서울) 3건, (40대,부산) 1건. 이 표의 k는? k를 2 이상으로 만들려면 어떻게 처리할 수 있습니까?</p>
+      <details><summary>힌트 1</summary><p>k는 같은 조합 그룹 중 가장 작은 크기입니다.</p></details>
+      <details><summary>힌트 2</summary><p>부산 1건을 다른 그룹과 합치는 방법(일반화나 삭제)을 생각하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>그룹 크기는 2, 3, 1이므로 최솟값 <b>k = 1</b>입니다. 40대 부산 1건을 삭제(억제)하면 k = 2가 됩니다. 또는 지역을 &quot;전국&quot;으로, 연령대를 &quot;30~40대&quot;로 일반화해 합칠 수 있으나 정보 손실이 커집니다. 즉 프라이버시를 높일수록 데이터 유용성이 줄어드는 절충이 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>JSON 형식의 로그 파일은 어떤 데이터 유형입니까?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="정형은 고정된 스키마의 표 형태를 말합니다. JSON은 태그로 구조를 담지만 스키마가 유연해 정형으로 분류하지 않습니다.">정형 데이터</button>
+        <button class="opt" type="button" data-why="비정형은 이미지, 음성, 자유 텍스트처럼 구조가 없는 데이터입니다. JSON은 키와 값 구조가 있어 해당하지 않습니다.">비정형 데이터</button>
+        <button class="opt" type="button" data-ok>반정형 데이터</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>JSON, XML, 로그는 반정형입니다. 구조 태그는 있으나 고정 스키마는 없다고 기억하세요. JSON은 반쯤 정리된 상자.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>고객 테이블에 서울이 Seoul, SEOUL, 서울시로 섞여 저장되어 있습니다. 가장 직접적으로 문제가 되는 품질 차원은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>일관성</button>
+        <button class="opt" type="button" data-why="유일성은 같은 개체가 중복 저장되는 문제입니다. 표기가 다른 것은 중복 행이 아니라 표현 규칙의 불일치입니다.">유일성</button>
+        <button class="opt" type="button" data-why="적시성은 데이터가 필요한 시점에 최신인지의 문제입니다. 표기 혼재와는 상관이 없습니다.">적시성</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>같은 의미를 다른 형식으로 쓰면 일관성 문제입니다. 표준 코드 표(참조 데이터)로 통일하는 것이 해결책입니다. 철자가 다르면 일관성 문제.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>회원 이름을 해시 값으로 바꾸고, 원래 이름과 해시의 대응표를 따로 보관하고 있습니다. 이 데이터의 상태는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="대응표가 있어 복원이 가능하므로 익명이 아닙니다. 익명은 어떤 수단으로도 재식별이 불가능해야 합니다.">익명처리된 데이터</button>
+        <button class="opt" type="button" data-ok>가명처리된 데이터이며 여전히 개인정보로 관리해야 한다</button>
+        <button class="opt" type="button" data-why="이름을 바꿨으므로 처리가 된 상태입니다. 다만 완전한 비식별은 아니므로 원본 그대로라는 설명도 정확하지 않습니다.">처리 전 원본 개인정보</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>추가 정보로 복원 가능하면 가명입니다. 대응표는 분리해 접근을 통제해야 합니다. 대응표가 있으면 가면일 뿐.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>데이터 품질 관리에 대한 설명으로 옳지 않은 것은? (ADsP·빅데이터분석기사 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="옳은 설명입니다. 결측이 없는 정도가 완전성이고 품질 관리의 기본 지표입니다.">완전성은 필수 값이 비어 있지 않은 정도를 말한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 유일성은 중복 레코드가 없는 정도를 뜻합니다.">유일성은 동일 개체가 중복 저장되지 않은 정도를 말한다</button>
+        <button class="opt" type="button" data-ok>JSON 데이터는 비정형 데이터이므로 품질 관리 대상이 아니다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 계보는 원천과 변환 과정을 추적해 오류 원인과 규제 대응에 활용합니다.">데이터 계보는 원천에서 결과까지의 변환 이력을 추적한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>JSON은 반정형이며, 어떤 유형이든 품질 관리 대상입니다. 틀린 부분이 둘(유형 오분류, 관리 제외)이라 확실한 오답입니다. 관리 대상이 아닌 데이터는 없다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">IAPP AIGP</span><span class="chip">Google ML Engineer</span></div>
+    <p>DIKW, 정형·반정형·비정형 구분, 품질 차원, 가명과 익명 구분이 국내 시험의 단골입니다. 국외 시험은 데이터 계보와 거버넌스 역할을 시나리오로 묻습니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>l-다양성, t-근접성</b> k-익명성의 동질성 공격을 막는 확장 개념입니다.</li>
+      <li><b>데이터 계약(data contract)</b> 데이터를 만드는 쪽과 쓰는 쪽이 스키마와 품질을 약속하는 방식입니다. 실습은 <a href="dataeng.html#l4">dataeng.html#l4</a>에 있습니다.</li>
+      <li><b>데이터 검증 도구</b> 스키마와 분포를 자동 검사하는 도구(예: Great Expectations)가 있습니다.</li>
+      <li><b>개인정보 보호법의 가명정보 특례</b> 통계, 연구 목적 처리 조건을 법령에서 확인하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>데이터가 깨끗하다면 이제 대규모로 저장하고 처리할 차례입니다. 다음 레슨은 빅데이터 처리와 저장입니다. 특성 공학은 <a href="ml.html#l8">ml.html#l8</a>도 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

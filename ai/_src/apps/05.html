@@ -1,0 +1,188 @@
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>벨만 방정식과 Q-learning</h2>
+  <p class="hook">내비게이션의 남은 시간은 「다음 교차로까지 시간 + 그 교차로에서 남은 시간」입니다. 이 한 줄이 강화학습의 핵심 방정식입니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>가치 함수를 정의했지만, 한 상태의 가치를 구하려고 끝까지 모든 경우를 다 펼쳐 계산할 수는 없습니다. 다행히 <b>지금의 가치는 한 걸음 뒤의 가치로 쓸 수 있다</b>는 관계가 있습니다. 이 관계가 벨만 방정식입니다. 이것을 이용해 데이터로 가치를 고쳐 가는 대표 알고리즘이 Q-learning 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>내비게이션의 남은 시간 표시입니다. 지금 위치에서 목적지까지 남은 시간은 「다음 교차로까지 걸리는 시간 + 그 교차로에서 목적지까지 남은 시간」입니다. 교차로의 남은 시간도 같은 방식으로 다시 풀면 됩니다. 한계: 내비게이션은 지도(모델)를 알아야 남은 시간을 계산합니다. 하지만 강화학습은 도로 정보 없이 직접 달려 보며 추정해야 할 때가 많습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">벨만 방정식(Bellman equation)</span>은 지금 상태의 가치를 즉시 보상 + 할인한 다음 상태 가치로 쓰는 재귀식(같은 모양의 식이 안에서 되풀이되는 식)입니다.</li>
+      <li><span class="term">Q-learning</span>은 다음 상태의 최대 Q 값을 목표로 삼아 Q 표를 고쳐 가는 알고리즘입니다. 환경 모델 없이 경험만 쓰므로 모델 프리라고 부릅니다.</li>
+      <li><span class="term">탐험-활용(exploration-exploitation)</span> 균형: 아는 최선을 쓸지(활용), 모르는 것을 시도할지(탐험)를 ε-탐욕(가끔 무작위로 행동하는 방법) 등으로 조절합니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 복도 5칸의 맨 끝에 간식이 있고 저는 0번 칸에서 출발합니다. 3번 칸에서 오른쪽으로 갔더니 간식(보상 1)이 있었습니다. 학습률 α = 0.5(한 번에 얼마나 고칠지 정하는 값)로 장부를 고치면 Q(3,오른쪽) = 0 + 0.5×(1 − 0) = 0.5 입니다.</p><p>다음에 2번 칸에서 오른쪽(3번 칸)으로 갔다면, 3번 칸의 최고 점수 0.5 에 γ = 0.9 를 곱한 0.45 가 목표입니다. Q(2,오른쪽) = 0 + 0.5×0.45 = 0.225 입니다. 이 장부 고치기가 곧 <b>Q-learning 갱신</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1957 · 벨만 방정식</b>가치를 한 걸음 뒤의 가치로 되풀이해 씁니다. <em>그런데</em> 풀려면 전이 확률(모델)이 필요합니다.</li>
+      <li><b>1988 · 서튼의 TD 학습</b>모델 없이 r + γV(s') 로 한 걸음마다 값을 고칩니다. <em>그런데</em> 가치를 예측할 뿐, 최적 행동을 고르는 알고리즘은 아닙니다.</li>
+      <li><b>1989 · 크리스 왓킨스의 Q-learning</b>박사 논문에서 행동 가치 Q 를 max 로 고치는 방법을 내놓았습니다. 이후 Watkins 와 Dayan(1992)이 이 방법이 정답에 수렴함(가까워짐)을 다뤘습니다. <em>그런데</em> 표 하나에 모든 상태를 담아야 합니다.</li>
+      <li><b>1990년대 · SARSA</b>실제로 고른 다음 행동을 쓰는 on-policy(행동하는 정책을 그대로 학습하는 방식) 대안이 나왔습니다. <em>그런데</em> 상태가 이미지처럼 크면 표로 담을 수 없어 신경망이 필요합니다. 다음 레슨에서 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">벨만 방정식</div>
+    <div class="formula">기대: V<sup>π</sup>(s) = Σₐ π(a|s) Σ P(s'|s,a)[r + γV<sup>π</sup>(s')]<small>정책 π 를 따를 때의 가치를 구한다 (정책 평가)</small></div>
+    <div class="formula">최적: Q*(s,a) = Σ P(s'|s,a)[r + γ maxₐ' Q*(s',a')]<small>다음 행동을 정책 대신 최댓값으로 고른다 (최적 가치)</small></div>
+    <p>기대 방정식은 「정책이 이미 정해진 때」의 식이고, 최적 방정식은 「가장 좋은 행동만 고른다」는 식입니다. 최적 방정식은 max 때문에 한 번에 풀 수 없어(비선형) 반복해서 풉니다.</p>
+    <div class="trap"><b>자주 틀리는 함정</b> 기대 방정식은 정책 π 로 평균(Σ)을 내고, 최적 방정식은 max 를 씁니다. 「최적 방정식에는 정책 확률 π 가 들어간다」는 보기는 틀립니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">동적 계획법: 가치 반복·정책 반복</div>
+    <p>환경 모델(P, R)을 안다면 동적 계획법(DP, Dynamic Programming)으로 풉니다. 상태가 s1, s2 와 종료 g 인 일렬 3 칸 길이 있다고 합시다. s2 에서 오른쪽으로 가면 g 에 도착해 보상 1 을 받고, 그 외 보상은 0, γ = 0.9 입니다. 모든 V 를 0 으로 시작합니다.</p>
+    <ul class="plain">
+      <li>1회 갱신: V(s2) = 1 (오른쪽, 즉시 보상 1), V(s1) = 0 + 0.9×V(s2 의 이전 값 0) = 0</li>
+      <li>2회 갱신: V(s1) = 0 + 0.9×V(s2) = 0.9, V(s2) = 1 은 그대로</li>
+    </ul>
+    <p>보상이 한 칸씩 뒤로 번져 가는 모습이 보입니다. 이것이 <span class="term">가치 반복(value iteration)</span>입니다. 매번 최적 방정식으로 V 를 고칩니다.</p>
+    <div class="tbl"><table>
+      <tr><th>방법</th><th>순서</th></tr>
+      <tr><td class="id">정책 반복</td><td>정책 평가(현 정책의 V 계산) → 정책 개선(V 로 탐욕 정책) 반복</td></tr>
+      <tr><td class="id">가치 반복</td><td>평가와 개선을 합쳐 max 로 V 를 직접 갱신</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk"><div class="lab">몬테카를로 vs TD, 모델 기반 vs 모델 프리</div>
+    <div class="tbl"><table>
+      <tr><th>방식</th><th>갱신 시점·목표</th><th>특징</th></tr>
+      <tr><td class="id">DP</td><td>모델로 모든 다음 상태 평균</td><td>모델 필요</td></tr>
+      <tr><td class="id">몬테카를로 (MC)</td><td>에피소드 끝, 실제 반환 G</td><td>편향 없음, 분산 큼</td></tr>
+      <tr><td class="id">TD (시간차)</td><td>한 걸음 뒤, r + γV(s')</td><td>편향 있음, 분산 작음, 중간 갱신</td></tr>
+    </table></div>
+    <p>TD 는 다른 추정값으로 추정값을 고치는 <span class="term">부트스트랩(bootstrap)</span>을 합니다. MC 는 에피소드가 끝나야 값을 고칠 수 있어서 끝이 없는 과제에는 맞지 않습니다.</p>
+    <p><b>모델 기반</b>은 환경의 전이·보상 모델을 알거나 배워서 계획에 씁니다(DP, 월드 모델). <b>모델 프리</b>는 모델 없이 경험만으로 가치나 정책을 배웁니다(Q-learning, SARSA, 정책 경사).</p>
+  </div>
+
+  <div class="blk"><div class="lab">Q-learning 손계산과 SARSA</div>
+    <div class="formula">Q(s,a) ← Q(s,a) + α [ r + γ maxₐ' Q(s',a') − Q(s,a) ]<small>α 학습률. 대괄호 안이 TD 오차(목표 − 현재 추정)</small></div>
+    <div class="note"><b>숫자 예제</b> 격자에서 Q(s,→) = 0.5 이고 → 로 이동해 r = 1, 다음 칸 s' 의 최대 Q = 2.0, α = 0.1, γ = 0.9 입니다. 목표 = 1 + 0.9×2.0 = 2.8, TD 오차 = 2.8 − 0.5 = 2.3, 새 Q = 0.5 + 0.1×2.3 = 0.73.</div>
+    <div class="formula">SARSA: Q(s,a) ← Q(s,a) + α [ r + γ Q(s',a') − Q(s,a) ]<small>a' 는 실제로 다음에 고른 행동</small></div>
+    <p>같은 예에서 다음에 실제로 고른 행동의 Q(s',a') 가 1.0 이면 SARSA 목표 = 1 + 0.9 = 1.9, 오차 1.4, 새 Q = 0.5 + 0.14 = 0.64 입니다. Q-learning 은 최대값 2.0 을 쓰므로 더 낙관적(좋게 보는 쪽)입니다.</p>
+    <ul class="plain">
+      <li><b>off-policy (Q-learning)</b>는 행동을 고르는 정책(탐험 포함)과 학습 대상 정책(탐욕)이 다릅니다. 그래서 재현 버퍼(지난 경험을 모아 둔 저장소)의 옛 데이터로도 학습합니다.</li>
+      <li><b>on-policy (SARSA)</b>는 행동하는 정책을 그대로 평가하고 개선합니다. 탐험 행동의 위험까지 반영하므로 낭떠러지 옆을 피하는 안전한 경로를 배웁니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b> Q-learning 은 off-policy 이고 SARSA 는 on-policy 입니다. 구분 기준은 갱신식에서 「max 를 쓰는가(Q-learning)」 vs 「실제 고른 a' 를 쓰는가(SARSA)」입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">ε-탐욕</div>
+    <p>확률 ε 로는 무작위 행동을 하고, 확률 1−ε 로는 현재 Q 가 가장 큰 행동을 고릅니다. 행동이 4 개이고 ε = 0.1 이면 탐욕 행동이 뽑힐 확률은 (1−0.1) + 0.1/4 = 0.925, 나머지 행동은 각 0.1/4 = 0.025 입니다. 합은 0.925 + 3×0.025 = 1 입니다.</p>
+    <p>보통 ε 를 처음에는 크게(탐험) 두었다가 점점 줄입니다(감쇠). 탐험이 없으면 가 보지 않은 더 좋은 길을 영영 찾지 못합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>클리프 워킹 예제</b>Sutton 과 Barto 의 교재에는 격자 예제가 나옵니다. 낭떠러지 옆 최단 경로와 안전한 우회 경로가 있습니다. ε-탐욕으로 행동하면 SARSA 는 안전한 길을, Q-learning 은 낭떠러지 옆 길을 배우는 경향을 보입니다. 교훈: 탐험 중의 실수를 학습에 반영하느냐가 on-policy 와 off-policy 의 차이입니다.<small class="src">출처: Sutton, Barto, Reinforcement Learning: An Introduction, 클리프 워킹 예제(Example 6.6)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">한 줄 복도에서 Q-learning 직접 돌리기</p>
+      <p class="pm">준비물: Python, NumPy · 약 15분</p>
+      <ol class="steps">
+        <li>상태 0~4 의 복도를 만듭니다. 오른쪽 끝(4)에 닿으면 보상 1 입니다.<pre class="code"><code>import numpy as np
+rng = np.random.default_rng(0)
+Q = np.zeros((5, 2))      # 열 0 은 왼쪽, 열 1 은 오른쪽
+alpha, gamma, eps = 0.5, 0.9, 0.2
+def step(s, a):
+    s2 = max(0, min(4, s + (1 if a == 1 else -1)))
+    return s2, float(s2 == 4), s2 == 4
+s2, r, done = step(3, 1)
+Q[3, 1] += alpha * (r - Q[3, 1])
+print(Q[3, 1])</code></pre><span class="out">예상 결과: 0.5</span></li>
+        <li>ε-탐욕으로 200판을 돌리며 Q 를 갱신합니다.<pre class="code"><code>for ep in range(200):
+    s, done = 0, False
+    while not done:
+        if rng.random() &lt; eps:
+            a = int(rng.integers(2))
+        else:
+            a = int(Q[s].argmax())
+        s2, r, done = step(s, a)
+        target = r + gamma * Q[s2].max() * (not done)
+        Q[s, a] += alpha * (target - Q[s, a])
+        s = s2
+print(Q.round(2))</code></pre><span class="out">예상 결과: [[0.66 0.73]<br> [0.66 0.81]<br> [0.73 0.9 ]<br> [0.81 1.  ]<br> [0.   0.  ]]</span></li>
+        <li>학습된 정책(상태별 최선 행동)을 봅니다.<pre class="code"><code>print(Q.argmax(axis=1)[:4])</code></pre><span class="out">예상 결과: [1 1 1 1]</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> gamma 를 0.5 로 바꾸면 Q[0, 1] 은 어떻게 변할까요? eps 를 0 으로 하면 학습이 어떻게 될까요? (Q 가 모두 0 이면 argmax 는 0 번을 고릅니다)</p>
+      <details><summary>결과 확인</summary><p>오른쪽 열 값은 목표에 가까울수록 커집니다. Q[3,1] 이 1, 그다음 약 0.9, 0.81, 0.73 으로 이어집니다. 정책은 모두 1(오른쪽)입니다. eps = 0 이면 Q 가 모두 0 인 처음에 argmax 가 항상 0번(왼쪽)을 골라 목표에 닿지 못합니다. 그래서 이 코드는 첫 에피소드가 끝나지 않고 계속 돕니다. 실행했다면 Ctrl+C 로 멈추세요. 탐험이 없으면 학습이 시작조차 못 한다는 뜻입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>SARSA = S, A, R, S', A'</b> 값을 고칠 때 이 다섯 개가 그대로 들어갑니다. 다음 행동 A' 도 실제로 고른 것입니다.</p><p><b>Q-learning 은 max, SARSA 는 실제 a'</b> 갱신식에서 max 가 보이면 off-policy 입니다.</p><p><b>MC 는 끝나야, TD 는 걸으며</b> 몬테카를로는 에피소드 종료 후, TD 는 매 스텝마다 갱신합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 이름만 Q-learning 인 코드</p>
+      <p>동료가 Q-learning 이라며 target = r + γ·Q(s', a') 를 구현했습니다. a' 는 실제로 고른 다음 행동입니다. 범인(잘못된 부분)을 찾으세요. 그리고 α = 0.5, γ = 0.9, r = −1, Q(s,a) = 0, s' 의 최대 Q = 4, 실제로 고른 a' 의 Q = 2 일 때 올바른 갱신 결과와 그 코드의 결과를 각각 구하세요.</p>
+      <details><summary>힌트 1</summary><p>실제로 고른 행동을 쓰는 알고리즘의 이름을 떠올리세요.</p></details>
+      <details><summary>힌트 2</summary><p>목표 = r + γ × (다음 Q). 새 Q = 현재 + α × (목표 − 현재).</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 max 대신 실제로 고른 행동의 Q 를 쓴 것입니다. 그 식은 SARSA 입니다. 올바른 Q-learning: 목표 = −1 + 0.9×4 = 2.6, 새 Q = 0 + 0.5×2.6 = 1.3. 동료의 코드(SARSA): 목표 = −1 + 0.9×2 = 0.8, 새 Q = 0.5×0.8 = 0.4. Q-learning 이 더 큰 값을 줍니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>Q-learning 의 갱신 목표에 들어가는 항은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="즉시 보상만으로는 미래 가치를 반영하지 못합니다. 목표에는 즉시 보상에 할인된 다음 상태의 최대 Q 가 더해집니다.">즉시 보상 r 만</button>
+        <button class="opt" type="button" data-ok>r + γ × (다음 상태의 최대 Q)</button>
+        <button class="opt" type="button" data-why="정책 확률로 가중한 평균은 기대 벨만 방정식 쪽 식입니다. Q-learning 은 평균이 아니라 max 를 씁니다.">r + γ × (정책 확률로 가중한 평균 Q)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>Q-learning 은 최적 벨만 방정식을 샘플로 근사하므로 max 를 씁니다. 「max 이면 Q-learning」으로 외우세요. 기억 한 줄: Q-learning 은 최댓값을 씁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>Q(s,a)=1, r=0, γ=0.5, 다음 상태 최대 Q=4, α=0.5 일 때 갱신 후 Q 는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="2.0 은 목표값(0 + 0.5×4)입니다. 새 Q 는 목표로 바로 가지 않고 α 만큼 이동한 1 + 0.5×(2−1) = 1.5 입니다.">2.0</button>
+        <button class="opt" type="button" data-why="1.0 은 전혀 갱신하지 않은 값입니다. TD 오차 2 − 1 = 1 이 있으므로 α 를 곱해 더해야 합니다.">1.0</button>
+        <button class="opt" type="button" data-ok>1.5</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>목표 = 0 + 0.5×4 = 2, 오차 = 2 − 1 = 1, 새 Q = 1 + 0.5×1 = 1.5. 목표값과 갱신 후 값은 다릅니다. 기억 한 줄: 새 값은 목표로 바로 가지 않고 α 만큼만 움직입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>낭떠러지 옆 길과 돌아가는 안전한 길이 있을 때, 탐험 중의 실수까지 반영해 안전한 길을 배우는 경향이 있는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>SARSA</button>
+        <button class="opt" type="button" data-why="Q-learning 은 다음 행동을 max 로 가정하므로 탐험 중 낭떠러지에 떨어질 위험을 학습에 반영하지 못해 위험한 최단 경로를 택하기 쉽습니다.">Q-learning</button>
+        <button class="opt" type="button" data-why="가치 반복은 모델을 아는 동적 계획법이라 탐험이나 실수 개념이 없습니다. 경험을 통한 학습 방식이 아닙니다.">가치 반복</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>SARSA 는 실제 행동 정책(탐험 포함)의 가치를 배우므로 위험 지역을 피합니다. 이 대비는 클리프 워킹 예제로 유명합니다. 기억 한 줄: SARSA 는 탐험 중 실수까지 보고 조심스러운 길을 배웁니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>강화학습 알고리즘 분류로 옳지 않은 것은? (AI 자격 필기 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="Q-learning 이 모델 프리이면서 off-policy 인 것은 맞습니다. 옳은 보기이므로 정답이 아닙니다.">Q-learning 은 off-policy 모델 프리 알고리즘이다</button>
+        <button class="opt" type="button" data-why="몬테카를로가 에피소드 종료 후의 실제 반환으로 갱신하는 것은 맞는 설명입니다. 옳은 보기입니다.">몬테카를로 방법은 에피소드가 끝난 뒤 반환값으로 가치를 갱신한다</button>
+        <button class="opt" type="button" data-ok>TD 학습은 에피소드가 끝나야만 가치를 갱신할 수 있다</button>
+        <button class="opt" type="button" data-why="가치 반복이 전이 확률과 보상을 아는 DP 인 것은 맞는 설명입니다. 옳은 보기라 정답이 아닙니다.">가치 반복은 환경 모델을 아는 동적 계획법이다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>TD 는 매 스텝마다 r + γV(s') 로 즉시 갱신합니다. 에피소드 종료를 기다리는 것은 몬테카를로입니다. 기억 한 줄: TD 는 걸으며, 몬테카를로는 끝나고 갱신합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">ADP</span><span class="chip">AICE</span><span class="chip">Google ML Engineer</span><span class="chip">AWS ML Engineer</span></div>
+    <p>Q-learning 갱신식 계산, on-policy 와 off-policy 의 구분, 몬테카를로와 TD 의 비교, ε-탐욕의 뜻을 묻습니다. 짧은 답이나 계산 문제로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>TD(λ)·적격 흔적</b> 한 걸음 TD 와 몬테카를로 사이를 잇는 방법입니다.</li>
+      <li><b>n-step 반환</b> n 걸음 동안의 보상을 모은 뒤 부트스트랩합니다. 편향과 분산 사이의 절충안입니다.</li>
+      <li><b>수렴 조건</b> 표를 쓰는 Q-learning 이 최적 Q 로 수렴하는 조건(충분한 탐험, 학습률 조건)을 찾아보세요.</li>
+      <li><b>모델 기반 RL</b> Dyna, MuZero 가 모델을 만들고 계획에 어떻게 쓰는지 확인하세요.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>표(table)로는 상태가 많아지면 한계가 옵니다. 이미지가 상태이면 표로 담을 수 없으니 신경망으로 Q 를 대신 추정합니다. 다음은 심층 강화학습입니다. 신경망 학습은 <a href="dl.html#l6">dl.html#l6</a> 도 참고하세요.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

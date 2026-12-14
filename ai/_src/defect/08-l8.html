@@ -1,0 +1,197 @@
+<section class="lesson" id="l8">
+<div class="lhead"><span class="lv lv4">L4 실전</span><span class="lnum">레슨 8 / 12</span></div>
+<h2>해석과 보고</h2>
+<p class="hook">같은 모델에게 "어떤 특성이 중요해?"라고 두 방법으로 물으면 1등이 서로 다르게 나올 수 있습니다. 이 레슨에서 직접 확인합니다.</p>
+<div class="blk"><div class="lab">왜 필요할까?</div>
+<div class="why-box"><p>모델이 "이 파일 위험!"이라고 외쳐도 개발자는 되묻습니다. <b>"왜요?"</b> 이유를 모르면 리뷰어는 그 경고를 무시합니다. 해석은 모델이 맞는지 점검하는 도구이기도 합니다. 중요하게 나온 특성이 상식과 다르면 데이터 누수나 기록 오류를 의심해 볼 수 있습니다.</p></div>
+</div>
+<div class="blk"><div class="lab">비유</div>
+<div class="analogy"><p>축구팀에서 "누가 가장 중요한 선수인가"를 알아내는 방법을 생각해 보세요. (1) 득점 기록을 본다, (2) 한 명씩 경기에서 빼 보고 팀 성적이 얼마나 떨어지는지 본다. 앞의 것은 모델 내부 기록(계수, 불순도 중요도)이고 뒤의 것은 <b>순열 중요도</b>입니다. 두 방법이 다른 선수를 꼽을 수 있고, 어느 쪽이 맞는지는 "무엇을 알고 싶은가"에 달려 있습니다.</p></div>
+</div>
+<div class="blk"><div class="lab">핵심 개념 3가지</div>
+<ol class="key">
+<li><span class="term">전역 설명(global)</span>은 모델 전체가 어떤 특성을 중요하게 보는지, <span class="term">국소 설명(local)</span>은 파일 하나의 예측이 왜 그렇게 나왔는지 알려 줍니다. 계수·feature_importances_·순열 중요도는 전역, SHAP 의 개별 값이나 LIME 은 국소 설명에 해당합니다.</li>
+<li><span class="term">순열 중요도(permutation importance)</span>는 시험 데이터에서 한 특성 열만 무작위로 섞은 뒤 성능이 얼마나 떨어지는지 잽니다. 많이 떨어질수록 그 특성에 의존하는 모델입니다.</li>
+<li><span class="term">중요하다 &ne; 원인이다</span>. 모델이 특성에 의존한다는 것이지, 그 특성이 버그를 일으킨다는 뜻이 아닙니다.</li></ol>
+</div>
+<div class="blk"><div class="lab">쉬운 예시</div>
+<div class="ex"><p><b>가상 예시</b> 시험 점수를 맞히는 모델이 "공부 시간"과 "신발 크기"를 본다고 합시다. 시험 데이터에서 공부 시간 열만 무작위로 섞으면 예측이 크게 틀립니다(성능 큰 폭 하락). 신발 크기 열을 섞어도 거의 변하지 않습니다.</p>
+<p>그렇다면 모델은 공부 시간에 의존하고 신발 크기에는 의존하지 않습니다. 이것이 곧 <b>순열 중요도</b>의 원리입니다. 다만 공부 시간이 점수를 "만든다"고까지 말하려면 별도의 근거가 필요합니다.</p></div>
+</div>
+<div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+<ol class="chain"><li><b>2007 · Strobl 등, 랜덤 포레스트 중요도의 편향</b>랜덤 포레스트가 주는 변수 중요도가 변수의 측정 척도나 범주 수가 다르면 덜 유용한 변수를 유리하게 평가할 수 있음을 보였습니다. <em>그런데</em> 대안으로 쓸 모델 비의존적 방법이 더 필요했습니다.</li><li><b>2017 · Lundberg와 Lee, SHAP</b>예측 하나에 각 특성이 얼마씩 기여했는지 나누는 방식(Shapley 값에 뿌리를 둔 SHAP)으로 여러 기존 설명 방법을 한 틀로 묶었습니다(NIPS 2017). <em>그런데</em> 계산이 무겁고, 설명이 "이해된다"는 것과 "정확하다"는 것은 별개였습니다.</li><li><b>2019 · Mitchell 등, 모델 카드</b>모델이 어떤 용도·데이터·조건에서 얼마나 잘 되는지 1~2쪽으로 적어 함께 배포하자고 제안했습니다(FAT* 2019). <em>그런데</em> 결함 예측 도구가 실제 개발자에게 쓰일 때 어떤 설명이 도움이 되는지는 따로 조사해야 했습니다.</li><li><b>2022 · Jiarpakdee 등, 결함 예측용 설명 기법 연구(IEEE TSE 48권 1호)</b>LIME, BreakDown 등 모델 비의존 설명 기법을 결함 예측에 적용해 보고 실무자 설문을 했습니다. <em>그런데</em> 이후 연구들은 설정이 바뀌면 같은 파일의 설명이 달라질 수 있다고 지적했습니다.</li><li><b>지금 · 다음 레슨</b>지표 기반 결함 예측은 여기까지 왔습니다. 이제 완전히 다른 재료, 곧 <b>텍스트</b>(버그 리포트, 커밋 메시지)를 LLM 에게 가르치는 이야기로 넘어갑니다.</li></ol>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 해석 도구 비교</div>
+<div class="tbl"><table>
+<tr><th>도구</th><th>알려 주는 것</th><th>조심할 점</th></tr>
+<tr><td class="id">로지스틱 계수</td><td>특성 1 표준편차 증가당 로그 오즈 변화</td><td>표준화해야 크기 비교 가능. 특성끼리 상관되면 불안정</td></tr>
+<tr><td class="id">feature_importances_</td><td>트리가 분할에 쓴 정도(불순도 감소)</td><td>학습 데이터 기준. 값이 다양한 연속형이 유리할 수 있음</td></tr>
+<tr><td class="id">permutation_importance</td><td>시험 데이터에서 섞었을 때 성능 하락</td><td>상관된 특성이 있으면 서로 나눠 가져 작게 보임</td></tr>
+<tr><td class="id">부분 의존(PD)</td><td>한 특성 값을 바꿀 때 평균 예측 변화</td><td>평균이라 개별 파일에서는 다를 수 있음</td></tr>
+<tr><td class="id">SHAP (선택)</td><td>파일 하나의 예측을 특성별 기여로 분해</td><td>설치 필요. 계산이 무거울 수 있음</td></tr>
+</table></div>
+</div>
+<div class="blk"><div class="lab">조금 더 깊이: 개발자가 받아들이는 설명</div>
+<figure><div class="svgbox"><svg viewBox="0 0 320 130" width="100%" role="img" aria-label="두 중요도 비교 그림">
+<text x="10" y="16" font-size="11" fill="var(--muted)">이 레슨 실습의 수치 (위: 불순도, 아래: 순열)</text>
+<text x="10" y="40" font-size="11" fill="var(--ink)">loc</text><rect x="50" y="30" width="247" height="12" fill="var(--accent)" opacity="0.55"/>
+<text x="10" y="60" font-size="11" fill="var(--ink)">devs</text><rect x="50" y="50" width="172" height="12" fill="var(--accent)" opacity="0.55"/>
+<text x="10" y="86" font-size="11" fill="var(--ink)">loc</text><rect x="50" y="76" width="18" height="12" fill="var(--amber)"/>
+<text x="10" y="106" font-size="11" fill="var(--ink)">devs</text><rect x="50" y="96" width="65" height="12" fill="var(--amber)"/>
+<text x="150" y="86" font-size="10" fill="var(--muted)">0.018</text><text x="150" y="106" font-size="10" fill="var(--muted)">0.065</text></svg></div><figcaption class="cap">같은 모델인데 방법에 따라 1등이 바뀝니다(막대는 값의 비율을 맞춰 그린 약식 그림).</figcaption></figure>
+<ul class="plain">
+<li><b>짧게, 행동으로</b>: "위험 점수 0.73"보다 "최근 3개월 65줄 변경 + 8명 수정: 같은 조건 파일이 과거에 자주 버그를 냈음. 리뷰 우선"이 쓸모 있습니다.</li>
+<li><b>원인처럼 말하지 않기</b>: "개발자가 많아서 버그가 생긴다"가 아니라 "이 모델은 수정자 수가 많은 파일에 높은 점수를 줍니다".</li>
+<li><b>불확실성과 한계를 함께</b>: 어떤 데이터로 학습했고 어디서 틀리는지 적어야 신뢰가 쌓입니다.</li>
+<li><b>사람이 아니라 코드를 말하기</b>: 설명에 개발자 이름이나 "누가 고쳤다"를 넣지 않습니다. 개인 평가로 읽히는 순간 도구는 외면받습니다.</li>
+<li><b>설명 전에 겹치는 지표 정리</b>: 줄 수, 복잡도, 변경량처럼 함께 움직이는 지표를 다 넣으면 중요도가 서로 나뉘어 순위가 흔들립니다. 상관이 높은 묶음에서는 하나만 남기고 해석하세요(Jiarpakdee 등, The Impact of Correlated Metrics on the Interpretation of Defect Models, IEEE TSE. 권호 확인 필요).</li></ul>
+<div class="note"><b>모델 카드(Model Card) 최소 항목 예시</b> 용도와 금지 용도, 학습 데이터 기간·출처, 평가 지표(AUC, recall 등)와 시험 방법, 한계(프로젝트가 바뀌면 성능 하락 가능), 책임자 연락처. 항목 구성은 Mitchell 등의 제안을 바탕으로 한 것이며 조직 사정에 맞게 줄이거나 늘립니다.</div>
+</div>
+<div class="blk"><div class="lab">실제 사례</div>
+<div class="case"><b>실무자는 어떤 설명을 원했나</b>Jiarpakdee, Tantithamthavorn, Dam, Grundy 는 결함 예측 모델에 LIME 과 BreakDown 같은 모델 비의존 설명 기법을 적용했습니다. 32개의 정제된 데이터셋(9개 오픈소스 시스템)으로 평가했고, 설문에서 응답한 실무자의 절반 넘게가 "대조적 설명"(왜 다른 결과가 아니라 이 결과인가)을 유용하다고 봤습니다. 다만 이후 연구들은 설정에 따라 같은 사례의 설명이 일관되지 않을 수 있다고 지적했습니다. 교훈: 설명도 모델처럼 검증해야 합니다.<small class="src">출처: Jiarpakdee 등, An Empirical Study of Model-Agnostic Techniques for Defect Prediction Models, IEEE TSE 48(1), 2022, pp. 166-185. 후속 연구는 APSEC 2023 등</small></div><div class="case"><b>중요도 숫자가 틀릴 수 있다</b>Strobl, Boulesteix, Zeileis, Hothorn 은 Breiman 의 랜덤 포레스트 변수 중요도가 예측 변수의 측정 척도나 범주 수가 다를 때 덜 좋은 변수를 인위적으로 유리하게 평가할 수 있음을 보였습니다. 원인으로 개별 트리의 변수 선택 편향과 부트스트랩 표본 추출의 영향을 꼽았습니다. 교훈: 불순도 중요도는 참고만 하고 시험 데이터 기반 방법으로 교차 확인하세요.<small class="src">출처: Strobl 등, Bias in random forest variable importance measures, BMC Bioinformatics 2007</small></div>
+</div>
+<div class="blk"><div class="lab">따라 하는 실습</div>
+<div class="practice"><p class="pt">같은 모델의 중요도 세 가지를 비교하고 파일 하나를 설명해 보기</p><p class="pm">준비물: Python 3 + numpy, pandas, scikit-learn · 약 15분</p><ol class="steps"><li>아래 코드를 <code>explain.py</code> 로 저장합니다. 데이터는 <b>가상 예시 데이터</b>입니다.<pre class="code">import os
+os.environ["OMP_NUM_THREADS"] = "1"
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.inspection import permutation_importance
+from sklearn.metrics import roc_auc_score
+
+def make_defect_data(n=2000, seed=42):
+    """가상 예시: 파일 단위 코드 지표와 결함 여부(1=결함)."""
+    rng = np.random.default_rng(seed)
+    loc = np.round(rng.lognormal(5.0, 0.8, n)).astype(int) + 10      # 코드 줄 수
+    cc = np.round(loc / 25 + rng.poisson(2, n)).astype(int) + 1      # 순환 복잡도
+    churn = rng.poisson(loc * 0.08)                                  # 최근 3개월 바뀐 줄 수
+    devs = rng.integers(1, 9, n)                                     # 고친 개발자 수
+    age = rng.integers(1, 61, n)                                     # 파일 나이(개월)
+    past = rng.poisson(0.3 + churn / 150)                            # 과거 버그 수정 횟수
+    z = (-3.6 + 0.05 * cc + 0.006 * churn + 0.22 * devs + 0.7 * past
+         - 0.02 * age + 1.3 * ((churn &gt; 30) &amp; (devs &gt;= 6))      # 많이 바뀌고 여럿이 고친 파일
+         + rng.normal(0, 0.4, n))
+    defect = (rng.random(n) &lt; 1 / (1 + np.exp(-z))).astype(int)
+    return pd.DataFrame({"loc": loc, "cc": cc, "churn": churn, "devs": devs,
+                         "age": age, "past_bugs": past, "defect": defect})
+
+df = make_defect_data()
+X, y = df.drop(columns="defect"), df["defect"]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+
+# 1) 로지스틱 계수 (표준화 후: 값이 클수록 영향이 크다)
+lr = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(Xtr, ytr)
+coef = pd.Series(lr[-1].coef_[0], index=X.columns).sort_values(key=abs, ascending=False)
+print("로지스틱 표준화 계수\n", coef.round(2))
+print("오즈비(표준편차 1 증가)\n", np.exp(coef).round(2))
+
+# 2) 랜덤 포레스트 불순도 중요도 vs 순열 중요도(시험 데이터, AUC 감소량)
+rf = RandomForestClassifier(n_estimators=200, min_samples_leaf=5, random_state=0).fit(Xtr, ytr)
+print("RF 시험 AUC", round(roc_auc_score(yte, rf.predict_proba(Xte)[:, 1]), 3))
+imp = pd.Series(rf.feature_importances_, index=X.columns)
+pi = permutation_importance(rf, Xte, yte, scoring="roc_auc", n_repeats=10, random_state=0)
+out = pd.DataFrame({"impurity": imp, "perm_mean": pi.importances_mean,
+                    "perm_std": pi.importances_std}).sort_values("perm_mean", ascending=False)
+print(out.round(3))
+
+# 3) 부분 의존: past_bugs 를 0~4 로 "모두 같게" 바꿨을 때 평균 결함 확률
+#    (sklearn 의 partial_dependence 가 하는 일을 손으로 한 것. 같은 원리)
+for v in range(5):
+    Xv = Xte.copy(); Xv["past_bugs"] = v
+    print("past_bugs =", v, "평균 확률", round(rf.predict_proba(Xv)[:, 1].mean(), 3))
+
+# 4) 파일 하나 설명: 값을 평균으로 바꿨을 때 확률 변화(SHAP 흉내, 아주 단순화)
+row = Xte.iloc[[int(np.argmax(rf.predict_proba(Xte)[:, 1]))]]
+p0 = rf.predict_proba(row)[0, 1]
+print("가장 위험한 파일", row.iloc[0].to_dict(), "확률", round(p0, 3))
+for c in X.columns:
+    r2 = row.copy(); r2[c] = Xtr[c].median()
+    print(f"  {c} 를 중앙값으로 바꾸면 {rf.predict_proba(r2)[0,1]-p0:+.3f}")</pre></li><li><code>python explain.py</code> 로 실행합니다.<span class="out">예상 결과 (scikit-learn 1.9.1 기준. 끝자리는 버전에 따라 다를 수 있습니다)</span><pre class="code">로지스틱 표준화 계수
+ devs         0.69
+past_bugs    0.34
+age         -0.28
+loc          0.25
+churn        0.18
+cc           0.14
+dtype: float64
+오즈비(표준편차 1 증가)
+ devs         2.00
+past_bugs    1.41
+age          0.76
+loc          1.29
+churn        1.20
+cc           1.15
+dtype: float64
+RF 시험 AUC 0.74
+           impurity  perm_mean  perm_std
+devs          0.172      0.065     0.022
+age           0.169      0.036     0.012
+past_bugs     0.069      0.022     0.006
+loc           0.247      0.018     0.021
+churn         0.171      0.004     0.013
+cc            0.172      0.003     0.011
+past_bugs = 0 평균 확률 0.128
+past_bugs = 1 평균 확률 0.167
+past_bugs = 2 평균 확률 0.225
+past_bugs = 3 평균 확률 0.264
+past_bugs = 4 평균 확률 0.264
+가장 위험한 파일 {'loc': 825, 'cc': 36, 'churn': 65, 'devs': 8, 'age': 31, 'past_bugs': 1} 확률 0.73
+  loc 를 중앙값으로 바꾸면 -0.278
+  cc 를 중앙값으로 바꾸면 -0.204
+  churn 를 중앙값으로 바꾸면 -0.167
+  devs 를 중앙값으로 바꾸면 -0.068
+  age 를 중앙값으로 바꾸면 +0.010
+  past_bugs 를 중앙값으로 바꾸면 -0.124</pre></li><li>두 중요도 표를 비교합니다. 불순도 중요도에서는 loc 이 0.247 로 1등이지만 시험 데이터 순열 중요도에서는 devs 가 0.065 로 1등이고 loc 은 0.018 입니다. 로지스틱 표준화 계수에서도 devs 가 0.69 로 가장 큽니다.</li><li>부분 의존 출력을 읽습니다. past_bugs 를 0에서 3까지 올리면 평균 확률이 0.128 에서 0.264 로 오르다가 3과 4에서는 같은 값(0.264)입니다. 데이터가 적은 구간에서는 곡선이 평평해질 수 있습니다.</li><li>마지막 파일 설명 출력을 읽습니다. 가장 위험한 파일(확률 0.73)의 loc 을 중앙값으로 바꾸면 -0.278 로 가장 크게 줄었습니다. 한 번에 하나씩만 바꾼 단순 시험이라 SHAP 과 같은 값은 아닙니다.</li></ol><p class="try"><b>바꿔 보기</b> <code>n_repeats</code> 를 3 으로 줄이면 perm_std 가 어떻게 변하는지 보세요. 반복이 적으면 불확실성 추정이 거칩니다.</p><p class="try"><b>바꿔 보기</b> <code>min_samples_leaf</code> 를 1 로 바꿔 불순도 중요도 순위가 달라지는지 보세요.</p><details><summary>결과 확인</summary><p>이 실험에서는 loc 이 불순도 기준으로만 크게 보였습니다. 이유를 이 데이터만으로 단정할 수는 없지만, 값이 다양한 연속형 특성이 트리 분할에 많이 쓰이기 쉽다는 Strobl 등의 지적과 맞는 모습입니다. 선택 사항: <code>pip install shap</code> 후 <code>shap.TreeExplainer(rf)</code> 로 파일별 기여를 볼 수 있습니다. 이 레슨에서는 SHAP 을 실행해 확인하지 않았습니다. 아울러 이 데이터는 가상이라 devs 와 past_bugs 가 결함과 관련되도록 우리가 만든 것입니다. 실제 저장소에서는 순위를 일반화하지 마세요.</p></details></div>
+</div>
+<div class="blk"><div class="lab">외우는 법</div>
+<div class="memo"><p><b>계수는 선, 중요도는 줄, 순열은 빼 보기</b> 로지스틱은 선의 기울기, 트리는 분할 기록, 순열은 한 열을 섞어 성능 하락을 봅니다.</p><p><b>중요 &ne; 원인</b> 모델이 의존하는 것과 세상이 움직이는 이유는 다릅니다.</p><p><b>1등이 바뀌면 의심</b> 방법마다 순위가 다르면 한 가지에만 기대지 않습니다.</p></div>
+</div>
+<div class="blk"><div class="lab">미션 1</div>
+<div class="mission"><p class="mt">틀린 문장 찾기 게임</p><p>아래 해석 중 <b>틀리거나 위험한</b> 것을 모두 고르세요.<br>(가) 순열 중요도가 높은 특성은 모델이 그 특성에 의존한다.<br>(나) devs 가 1등이니 개발자 수를 줄이면 버그가 줄어든다.<br>(다) 불순도 중요도 1등은 반드시 시험 성능에도 가장 중요하다.<br>(라) 부분 의존 곡선은 평균 효과다.</p><details><summary>힌트 1</summary><p>"모델이 의존한다"와 "세상의 원인"을 구분하세요.</p></details><details><summary>힌트 2</summary><p>불순도 중요도는 학습 데이터에서 센 것이고 순열 중요도는 시험 데이터에서 잰 것입니다.</p></details><details class="ans"><summary>모범 답안</summary><p>(나)와 (다)가 틀렸습니다. (나) 상관일 뿐 개입 효과가 아닙니다. 개발자를 줄이면 오히려 지연이나 다른 문제가 생길 수도 있습니다. (다) 이 실습에서 loc 이 불순도 1등이지만 순열 중요도는 낮았습니다. (가)와 (라)는 옳습니다.</p></details></div>
+</div>
+<div class="blk"><div class="lab">미션 2</div>
+<div class="mission"><p class="mt">역할극: 리뷰어에게 설명하기</p><p>실습에서 가장 위험하게 나온 파일(loc 825, cc 36, churn 65, devs 8, age 31, past_bugs 1, 확률 0.73)을 코드 리뷰어에게 두 문장으로 설명하세요. 원인처럼 말하면 감점입니다.</p><details><summary>힌트 1</summary><p>무엇이 크고 무엇이 평균과 다른지부터 말하세요.</p></details><details><summary>힌트 2</summary><p>"리뷰를 우선하자"처럼 행동 제안으로 끝내세요.</p></details><details class="ans"><summary>모범 답안</summary><p>예: "이 파일은 코드가 길고 최근 3개월에 65줄이 바뀌었으며 8명이 건드려서 모델이 위험 점수 0.73 을 줬습니다. 비슷한 패턴의 파일에 버그가 많았던 데이터로 배운 결과이니, 이번 변경은 리뷰를 먼저 보고 테스트를 더해 주세요."</p></details></div>
+</div>
+<div class="blk"><div class="lab">퀴즈</div>
+<div class="quiz"><p class="q"><small>Q1 쉬움</small>순열 중요도는 어떻게 계산하나요?</p>
+<div class="opts">
+<button class="opt" type="button" data-ok>특성 열을 무작위로 섞고 성능이 얼마나 떨어지는지 본다</button>
+<button class="opt" type="button" data-why="삭제 후 재학습은 다른 방법입니다. 순열은 열만 섞어 같은 모델로 채점합니다.">특성을 삭제하고 모델을 매번 새로 만든다</button>
+<button class="opt" type="button" data-why="계수는 로지스틱 같은 선형 모델의 정보이고 순열 중요도와는 별개입니다.">계수의 부호만 본다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 한 열을 섞으면 그 열의 정보가 사라지는 효과가 납니다. 성능이 많이 떨어질수록 의존이 큽니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q2 중간</small>표준화한 로지스틱 계수 devs 가 0.69 일 때 오즈비(exp)가 약 2.0 이라는 말은?</p>
+<div class="opts">
+<button class="opt" type="button" data-ok>devs 가 1 표준편차 오르면 결함 오즈가 약 2배가 된다</button>
+<button class="opt" type="button" data-why="확률이 아니라 오즈(확률 대 비확률의 비)이고 단위도 표준편차 1입니다.">devs 가 1 오르면 결함 확률이 정확히 2배가 된다</button>
+<button class="opt" type="button" data-why="인과를 뜻하지 않습니다. 모델 안에서의 연관을 나타낼 뿐입니다.">devs 때문에 결함이 두 배 생긴다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 오즈비는 곱셈 효과입니다. 다른 특성이 같을 때라는 조건이 붙는 것도 기억하세요.</p></div></div>
+<div class="quiz"><p class="q"><small>Q3 응용</small>불순도 중요도 1등(loc)과 순열 중요도 1등(devs)이 다릅니다. 가장 알맞은 대응은?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="학습 기준이라 과적합과 편향의 영향을 받습니다. 무조건 믿으면 안 됩니다.">불순도 결과가 학습 데이터 기준이니 무조건 맞다</button>
+<button class="opt" type="button" data-why="버릴 필요는 없습니다. 비교해서 의심스러운 곳을 찾는 데 쓰면 됩니다.">순열 결과만 쓰고 불순도는 버린다</button>
+<button class="opt" type="button" data-ok>시험 데이터 기반 방법도 함께 보고 도메인 지식과 대조한다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 하나의 숫자로 결론 내지 않고, 방법이 갈릴 때는 이유를 찾아봅니다. 상관된 특성이 있는지도 확인합니다.</p></div></div>
+<div class="quiz"><p class="q"><small>Q4 함정</small>SHAP 값으로 "churn 이 이 파일의 버그 원인"이라고 보고서에 써도 될까요?</p>
+<div class="opts">
+<button class="opt" type="button" data-why="SHAP 은 모델 예측에 대한 기여 분해이지 현실의 인과 분석이 아닙니다.">된다. SHAP 은 인과를 계산한다</button>
+<button class="opt" type="button" data-ok>안 된다. 모델이 그렇게 예측한 이유일 뿐 실제 원인은 따로 검증해야 한다</button>
+<button class="opt" type="button" data-why="자료형은 인과 여부와 무관합니다. 문제는 해석의 범위입니다.">churn 이 정수면 된다</button>
+</div>
+<div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 설명은 모델에 대한 설명입니다. 세상에 대한 주장은 실험이나 코드 분석으로 따로 확인해야 합니다.</p></div></div>
+</div>
+<div class="blk"><div class="lab">자격증 연결</div>
+<div class="chips"><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">AWS ML Engineer Associate</span><span class="chip">Google Professional ML Engineer</span><span class="chip">ISTQB</span></div><p>변수 중요도 해석, 모델 평가와 편향, 책임 있는 AI 문서화는 머신러닝 관련 자격의 범위 안내에서 확인할 만한 주제입니다. ISTQB 는 결함 예측 결과를 테스트 우선순위에 쓰는 관점과 연결됩니다. 구체 출제 범위는 공식 안내로 확인하세요.</p>
+</div>
+<div class="blk"><div class="lab">더 공부할 것</div>
+<ul class="more"><li><b>SHAP 직접 실행</b> 선택 설치. TreeExplainer 로 파일별 기여 분해. 이 책에서는 실행 확인 못 함.</li><li><b>LIME 과 대조 설명</b> 한 파일 주변에서 단순 모델로 근사. 일관성 문제 주의.</li><li><b>모델 카드 작성 연습</b> 내 저장소 모델의 용도·한계·평가를 1쪽으로 적어 보기</li><li><b>모델 평가 복습</b> <a href="ml.html">ml.html</a> 와 이 책 레슨 4</li><li><b>보고서로 만들기</b> 예측 결과를 관리자와 임원이 읽는 한 장 보고서로 싣는 법은 <a href="report.html#l9">데이터 보고서 실전 9강</a>에서 다룹니다.</li></ul>
+</div>
+<div class="blk"><div class="link"><b>연결 고리</b><span>표 형태 지표 모델은 만들고 해석하고 보고하는 것까지 해 봤습니다. 다음은 완전히 다른 재료인 텍스트를 LLM 에게 가르치는 준비, 곧 데이터 만들기입니다.</span></div></div>
+<button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

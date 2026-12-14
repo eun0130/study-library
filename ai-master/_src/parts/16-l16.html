@@ -1,0 +1,183 @@
+<section class="lesson" id="l16">
+  <div class="lhead"><span class="lv lv4">L4 실전</span><span class="lnum">레슨 16 / 18</span></div>
+  <h2>UI/UX 디자인과 AI</h2>
+  <p class="hook">사용성 테스트는 사용자 5명이면 문제의 약 85%를 찾는다는 유명한 주장이 있습니다. 그런데 이 숫자를 그대로 믿었다가 놓친 문제는 없을까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>앱 화면(UI, 사용자가 보는 화면)과 사용 경험(UX, 쓰는 동안의 느낌과 흐름)은 "예쁘게"보다 <b>"막힘 없이 쓰이게"</b>가 목적입니다. AI는 인터뷰 메모를 요약하고, 화면 초안을 코드로 뽑고, 버튼 문구를 수십 개 제안해 줍니다. 하지만 <b>진짜 사용자가 어디서 막히는지는 AI가 대신 알 수 없습니다</b>. 이 레슨은 AI로 속도를 내되 사람이 확인할 지점을 정하는 법을 배웁니다. 도구 이름과 기능은 2026년 11월 기준으로 확인한 것만 적었습니다. 이미지 만들기 기초는 <a href="#l13">레슨 13</a>, 브랜드 색 규칙은 <a href="#l15">레슨 15</a>를 먼저 보면 좋습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>집을 짓는 과정과 같습니다. <b>와이어프레임</b>은 종이에 그린 평면도, <b>목업</b>은 색과 재질을 입힌 모델하우스 사진, <b>프로토타입</b>은 문을 열고 들어가 볼 수 있는 샘플하우스입니다. AI는 도면을 빨리 그려 주는 설계 조수이고, 살아 볼 사람(사용자)의 불편은 직접 물어봐야 알 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">리서치 → 화면 흐름</span>: 인터뷰 메모를 모아 <b>페르소나</b>(대표 사용자 가상 인물 카드)와 <b>여정 지도</b>(사용자가 목표까지 거치는 단계와 불편 지점)로 정리하면 화면이 "누구의 어떤 순간"을 위한 것인지 분명해집니다. AI는 요약과 분류를 돕고, 원문 메모에 없는 내용을 지어내지 않도록 확인합니다.</li>
+      <li><span class="term">디자인 토큰(design token)</span>: 색, 글자 크기, 간격 같은 값에 이름을 붙여 한 곳에 모아 둔 목록입니다. 값 하나(예: 대표 파란색)를 고치면 모든 화면이 함께 바뀌어 <b>일관성</b>이 지켜집니다. 보통 JSON 파일로 둡니다.</li>
+      <li><span class="term">접근성 점검</span>: 글자와 배경의 색 대비(WCAG 기준 본문 4.5:1 이상, 계산은 <a href="#l15">레슨 15</a>), 터치 영역 크기, 화면 읽기 프로그램 호환을 확인합니다. AI가 만든 화면도 예외가 아닙니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 사내 동호회 총무 지수 씨는 "회식 장소 투표 앱" 화면을 만들려 합니다. 동료 3명에게 들은 말을 메모했습니다.</p>
+      <p>메모 1: "투표 링크가 카톡에서 안 열려요." 메모 2: "누가 투표했는지 모르겠어요." 메모 3: "마감 시간을 자꾸 잊어요." AI에게 "메모에 있는 말만 근거로 불편을 2개로 묶어 줘"라고 시키면 <b>(가) 접근이 어렵다 (메모 1), (나) 상태가 안 보인다 (메모 2, 3)</b>처럼 묶입니다.</p>
+      <p>그러면 첫 화면에는 "큰 투표 버튼 + 남은 시간 + 참여 인원"이 필요하다는 결론이 나옵니다. 이것이 곧 <b>리서치 요약이 화면 설계 근거가 되는 흐름</b>입니다. 메모에 없는 "예산 입력"을 AI가 슬쩍 넣었다면 그 줄은 지웁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1993 · Nielsen과 Landauer의 수학 모델</b>사용성 문제를 찾는 데 사용자가 몇 명 필요한지를 식 N x (1-L)^n 으로 보였습니다. <em>그런데</em> 사람을 모으고 면담하는 일은 여전히 오래 걸렸습니다.</li>
+      <li><b>1990년대 말 · Alan Cooper의 페르소나</b>저서 "The Inmates Are Running the Asylum"(1999년으로 소개되는 자료가 많음)에서 가상 대표 사용자로 설계 목표를 잡는 방법이 알려졌습니다. <em>그런데</em> 화면이 늘면서 색·간격이 팀마다 달라졌습니다.</li>
+      <li><b>2015년경 · Salesforce 디자인 시스템 팀의 디자인 토큰</b>디자인 값에 이름을 붙여 여러 플랫폼용 코드로 변환하는 방식이 쓰였습니다(디자인 토큰 표준 그룹이 Salesforce 팀을 만든 곳으로 소개). <em>그런데</em> 도구마다 파일 형식이 달랐습니다.</li>
+      <li><b>2025년 5월 · Figma Make 공개</b>Figma가 Config 2025에서 글로 설명하거나 디자인을 넣으면 동작하는 프로토타입을 만들어 주는 기능을 발표했습니다. <em>그런데</em> 만들어진 화면이 실제로 쓰기 편한지는 여전히 사람이 봐야 합니다.</li>
+      <li><b>2025년 10월 28일 · 디자인 토큰 명세 2025.10</b>Design Tokens Community Group가 첫 안정 버전을 발표해 도구 간 교환 형식의 기준이 생겼습니다. <em>그런데</em> 화면이 아니라 사진과 일러스트를 정밀하게 고치는 일은 다른 기술이 필요합니다. 다음 레슨 17에서 이어 갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">AI로 UI/UX 작업하기 워크플로</div>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">리서치 요약: 메모 → 페르소나 → 여정 지도</span></summary><div class="pbody"><p>인터뷰 메모를 그대로 붙여 넣고 "메모에 있는 문장만 근거로, 근거 문장을 괄호로 인용하며 정리해 줘"라고 요청합니다. 개인정보(이름, 연락처)는 지우거나 가명으로 바꾼 뒤 넣습니다. 결과에 인용 괄호가 없는 문장은 AI의 추측일 수 있습니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">와이어프레임 → 목업 → 프로토타입</span></summary><div class="pbody"><p>① 종이나 AI로 흑백 박스 배치(와이어프레임)를 만들어 <b>흐름</b>부터 확인 ② 색·글자를 입혀 목업 ③ LLM에게 "단일 HTML 파일로 이 화면을 만들어 줘"라고 시켜 브라우저에서 눌러 보는 프로토타입을 만듭니다. Figma Make 같은 도구(2026년 11월 기준 Figma의 프롬프트 투 앱 기능으로 공개 확인)는 이 과정을 한 화면에서 해 줍니다. 순서를 건너뛰고 예쁜 화면부터 만들면 흐름의 문제를 늦게 발견합니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">토큰 JSON으로 일관성 지키기</span></summary><div class="pbody"><p>LLM에게 화면 코드를 시킬 때 "색은 아래 토큰의 변수만 쓰고 새 색을 만들지 마"라고 규칙을 줍니다. 프롬프트 기본기는 <a href="#l3">레슨 3</a>을 참고하세요. 같은 토큰을 매번 붙여 주면 화면이 늘어도 톤이 유지됩니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">4</span><span class="pn">접근성 점검 + 마이크로카피</span></summary><div class="pbody"><p>색 대비는 계산(아래 실습)으로, 터치 영역과 읽기 순서는 직접 휴대폰으로 확인합니다. 마이크로카피(버튼·오류 메시지 같은 짧은 문구)는 AI에게 후보를 여러 개 받아 사용자 말투와 맞는 것을 고릅니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">5</span><span class="pn">사용성 테스트 설계</span></summary><div class="pbody"><p>AI에게 과업 시나리오("친구 5명에게 투표를 만들어 보내세요")와 관찰 체크리스트 초안을 받습니다. 실제 테스트는 <b>사람 사용자</b>가 해야 합니다. AI가 사용자 역할을 하는 모의 테스트는 "예행연습"일 뿐 결과를 사용자 반응으로 쓰지 않습니다.</p></div></details>
+    <p><b>실전 프롬프트 템플릿 1: 리서치 요약</b>(가상 예시 입력)</p>
+<pre class="code">역할: UX 리서처 조수
+과업: 아래 인터뷰 메모에서 사용자 불편 지점을 최대 3개로 묶어 줘.
+규칙: 메모에 있는 말만 근거로 쓰고, 각 불편마다 근거 문장을 괄호로 인용해.
+      메모에 없는 내용은 "근거 없음"이라고 표시해.
+형식: 표(불편 / 근거 인용 / 화면에서 필요한 것)
+메모: (여기에 가명 처리한 메모 붙여넣기)</pre>
+    <p><b>실전 프롬프트 템플릿 2: 화면 프로토타입</b></p>
+<pre class="code">역할: 프론트엔드 개발자
+과업: 모바일 폭(360px) 기준 "회식 투표" 첫 화면을 HTML 한 파일로 만들어 줘.
+규칙: CSS 색과 간격은 아래 변수만 쓰고, 버튼 높이는 44px 이상으로.
+      외부 라이브러리와 이미지는 쓰지 마.
+변수: --color-bg, --color-text, --color-primary, --space-md
+형식: 설명 없이 코드 블록 하나</pre>
+    <div class="tbl"><table>
+      <tr><th>마이크로카피</th><th>나쁜 예</th><th>좋은 예</th></tr>
+      <tr><td class="id">오류</td><td>오류가 발생했습니다.</td><td>투표를 저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.</td></tr>
+      <tr><td class="id">버튼</td><td>확인</td><td>투표하기</td></tr>
+      <tr><td class="id">빈 화면</td><td>데이터 없음</td><td>아직 투표가 없어요. 첫 투표를 만들어 보세요.</td></tr>
+    </table></div>
+    <div class="note"><b>AI 화면 생성의 한계</b> 생성된 화면은 접근성(대비, 읽기 순서)과 실제 동작 오류를 자주 빠뜨릴 수 있으므로 반드시 직접 눌러 보고 점검합니다. 도구의 기능 범위와 요금은 자주 바뀌므로 사용 전 공식 페이지를 확인하세요.</div>
+    <div class="note"><b>터치 영역 숫자의 출처</b> 템플릿의 "버튼 높이 44px 이상"은 넉넉한 쪽 권장값입니다. WCAG 2.2(2023)의 AA 등급 최소 기준은 24x24 CSS 픽셀이고, 44x44는 더 높은 AAA 등급 기준이자 모바일 지침에서 흔히 권하는 크기입니다. 손가락으로 누르는 화면은 44 안팎으로 잡으면 안전합니다. 또 AI가 만든 화면은 겉보기에 버튼이어도 키보드나 화면 읽기 프로그램으로는 눌리지 않는 경우가 있으니, 탭(Tab) 키만으로 끝까지 써 보는 확인을 한 번 넣으세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>"사용자 5명이면 충분하다"와 그 반론</b>Jakob Nielsen은 2000년 3월 글 "Why You Only Need to Test with 5 Users"에서, 1993년 Landauer와 함께 낸 모델(찾은 문제 비율 = 1 - (1-L)^n, 글에서는 L=31%를 사용)로 5명이면 약 85%의 문제를 찾고, 15명을 한 번 하기보다 5명씩 세 번 하는 편이 낫다고 권했습니다. 이후 연구는 L이 연구마다 다르다고 지적했고, 60명 중에서 무작위로 5명 묶음을 뽑아 본 한 연구에서는 묶음에 따라 55%에서 99%까지 문제를 찾았습니다. 교훈: 5명은 "한 번에 끝"이 아니라 "고치고 다시 테스트"하는 반복의 단위입니다.<small class="src">출처: Nielsen &amp; Landauer, INTERCHI'93; Nielsen Norman Group, 2000-03-19; Behavior Research Methods, 2003 (doi 10.3758/BF03195514, 초록 기준)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">디자인 토큰 JSON을 CSS로 바꾸고 색 대비 검사하기</p>
+      <p class="pm">준비물: 파이썬 3 (표준 라이브러리만, 외부 설치 없음) · 약 15분. 저장 후 python tokens.py 로 실행</p>
+      <ol class="steps">
+        <li>아래 코드를 tokens.py 로 저장합니다. 토큰 JSON을 읽어 CSS 변수로 바꾸고, 글자색과 배경색의 대비를 WCAG 식으로 계산합니다.
+<pre class="code">import json
+
+tokens = json.loads("""
+{
+  "color": {
+    "bg":      {"$value": "#FFFFFF"},
+    "text":    {"$value": "#1F2937"},
+    "primary": {"$value": "#2563EB"},
+    "muted":   {"$value": "#9CA3AF"}
+  },
+  "space": {"sm": {"$value": "8px"}, "md": {"$value": "16px"}}
+}
+""")
+
+def flatten(node, path=()):
+    for k, v in node.items():
+        if "$value" in v:
+            yield "-".join(path + (k,)), v["$value"]
+        else:
+            yield from flatten(v, path + (k,))
+
+flat = dict(flatten(tokens))
+print(":root {")
+for name, val in flat.items():
+    print(f"  --{name}: {val};")
+print("}")
+
+def lum(hexcolor):
+    h = hexcolor.lstrip("#")
+    out = []
+    for i in (0, 2, 4):
+        c = int(h[i:i+2], 16) / 255
+        out.append(c / 12.92 if c &lt;= 0.03928 else ((c + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * out[0] + 0.7152 * out[1] + 0.0722 * out[2]
+
+def ratio(a, b):
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+for fg in ("text", "primary", "muted"):
+    r = ratio(flat["color-" + fg], flat["color-bg"])
+    print(f"{fg} on bg: {r:.2f} -&gt; {'통과' if r &gt;= 4.5 else '미달'}")</pre>
+          <span class="out">예상 결과(실제 실행 확인):<br>:root {<br>&nbsp;&nbsp;--color-bg: #FFFFFF;<br>&nbsp;&nbsp;--color-text: #1F2937;<br>&nbsp;&nbsp;--color-primary: #2563EB;<br>&nbsp;&nbsp;--color-muted: #9CA3AF;<br>&nbsp;&nbsp;--space-sm: 8px;<br>&nbsp;&nbsp;--space-md: 16px;<br>}<br>text on bg: 14.68 -&gt; 통과<br>primary on bg: 5.17 -&gt; 통과<br>muted on bg: 2.54 -&gt; 미달</span></li>
+        <li>출력된 :root 블록이 곧 화면 전체에서 쓰는 "색 변수 모음"입니다. 이 블록을 레슨 프롬프트 템플릿 2의 "변수"에 붙여 LLM에게 줍니다.</li>
+        <li>muted(연한 회색)가 4.5 미만이라 미달로 나왔습니다. 안내 문구에 이 색을 쓰면 읽기 어려운 사람이 생깁니다. 값을 더 진한 회색으로 바꿔 다시 실행해 통과시켜 보세요.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> "muted"를 #6B7280 으로 바꾸면 대비가 어떻게 달라질까요? 직접 실행해 확인해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> bg를 #111827(어두운 색)으로 바꾸고 text를 #F9FAFB로 바꾸면 다크 모드용 토큰이 됩니다. 두 세트를 각각 검사해 보세요.</p>
+      <details><summary>결과 확인</summary><p>JSON 토큰에서 CSS 변수가 자동으로 만들어지고, 대비 검사까지 코드로 한 번에 됩니다. 이것이 "토큰 한 곳 수정 → 모든 화면 반영 + 접근성 자동 점검"의 최소 형태입니다. 대비 4.5:1은 WCAG 본문 글자 기준이며 큰 글자는 기준이 다릅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>종이 → 사진 → 샘플하우스</b> 와이어프레임, 목업, 프로토타입의 순서입니다.</p><p><b>이름 붙여 한 곳에</b> 디자인 토큰은 값에 이름표를 붙여 한 파일에 모은 것입니다.</p><p><b>5명은 한 바퀴</b> 사용성 테스트 5명은 끝이 아니라 고치고 다시 도는 한 바퀴입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1 (틀린 곳 찾기)</div>
+    <div class="mission">
+      <p class="mt">AI 화면 점검 보고서에서 틀린 곳은?</p>
+      <p>(가) AI가 만든 로그인 화면이 예뻐서 접근성 점검은 생략했다. (나) 인터뷰 메모에서 AI가 뽑은 불편 3개 중 1개는 메모에 근거 문장이 없어 지웠다. (다) 디자인 토큰에 없는 새 파란색을 AI가 화면에 직접 넣어서 그대로 두었다. 틀린 문장을 모두 고르고 이유를 쓰세요.</p>
+      <details><summary>힌트 1</summary><p>토큰의 목적과 접근성 점검의 주체를 떠올려 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>(나)는 이 레슨이 권하는 행동입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가)와 (다)가 틀렸습니다. (가) 예쁜 것과 접근하기 쉬운 것은 별개이므로 색 대비와 터치 영역을 직접 점검해야 합니다. (다) 토큰 밖의 색이 섞이면 일관성이 깨지므로 토큰 변수로 바꾸거나 토큰에 정식으로 추가해야 합니다. (나)는 올바릅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2 (마이크로카피 고치기)</div>
+    <div class="mission">
+      <p class="mt">오류 문구 다시 쓰기</p>
+      <p>"잘못된 입력입니다."라는 오류 문구가 있습니다. 비밀번호가 8자 미만일 때 보여 줄 문구를 사용자 입장에서 한두 문장으로 다시 써 보세요.</p>
+      <details><summary>힌트 1</summary><p>무엇이 문제인지와 어떻게 고치면 되는지가 모두 들어가야 합니다.</p></details>
+      <details><summary>힌트 2</summary><p>사용자를 탓하는 말투는 피하세요.</p></details>
+      <details class="ans"><summary>모범 답안(예시)</summary><p>"비밀번호는 8자 이상이어야 해요. 지금은 6자라서 2자 더 입력해 주세요." 문제(8자 이상 필요)와 해결(더 입력)이 함께 있고 탓하는 표현이 없습니다. 정답은 하나가 아닙니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>디자인 토큰은 무엇인가요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="그림 파일 형식이 아니라, 색과 간격 같은 값에 이름을 붙인 목록입니다.">이미지 압축 파일 형식</button>
+        <button class="opt" type="button" data-ok>색, 글자 크기, 간격 같은 값에 이름을 붙여 한 곳에 모아 둔 목록</button>
+        <button class="opt" type="button" data-why="AI 로그인용 인증 토큰과는 전혀 다른 개념입니다.">AI 서비스 로그인에 쓰는 인증 키</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 한 줄 기억: 값에 이름표를 붙이면 한 번 고쳐 전체가 바뀝니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>AI에게 인터뷰 메모를 요약시킬 때 가장 안전한 요청은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="근거 없이 일반 지식으로 채우면 메모에 없는 내용이 섞입니다.">"사용자들이 보통 원하는 것을 알아서 채워서 정리해 줘"</button>
+        <button class="opt" type="button" data-why="메모 전체를 이름과 연락처까지 그대로 넣으면 개인정보 노출 위험이 있습니다.">이름과 연락처가 포함된 원본 그대로 붙여 넣기</button>
+        <button class="opt" type="button" data-ok>가명 처리한 메모를 넣고 "메모의 말만 근거로 쓰고 근거 문장을 인용해 줘"</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 개인정보를 줄이고 근거를 요구하면 지어낸 내용을 가려내기 쉽습니다. 한 줄 기억: 근거 없는 줄은 지운다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실습 코드에서 muted 색(#9CA3AF)의 대비가 2.54로 나왔습니다. 올바른 조치는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="대비 기준 미달은 읽기 어려운 사람을 만든다는 뜻이므로 그대로 두면 안 됩니다.">예쁘니까 그대로 둔다</button>
+        <button class="opt" type="button" data-ok>안내 문구에는 더 진한 색으로 바꿔 4.5 이상이 되는지 다시 계산한다</button>
+        <button class="opt" type="button" data-why="글자를 더 얇게 하면 대비는 더 나빠집니다.">글자를 더 얇게 만든다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 값을 토큰에서 고치면 모든 화면이 함께 개선됩니다. 한 줄 기억: 계산으로 확인하고 토큰에서 고친다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>화면을 구조와 토큰으로 다뤘으니, 다음 <a href="#l17">레슨 17</a>에서는 이미지 안을 정밀하게 고치는 인페인팅, 구도 제어, 나만의 스타일 학습으로 한 단계 깊이 들어갑니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

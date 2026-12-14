@@ -1,0 +1,139 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>SQL 핵심</h2>
+  <p class="hook">SELECT 는 쿼리(데이터베이스에 보내는 요청문)에서 가장 먼저 쓰지만 거의 마지막에 실행됩니다. 이 사실을 모르면 WHERE 에서 별칭(임시로 붙인 이름)이 안 먹히는 이유를 계속 헷갈립니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>AI 모델이 학습하는 데이터는 대부분 처음에 <b>데이터베이스</b>(데이터를 모아 두는 저장소)에 있습니다. 파일로 내려받기 전에 DB 에서 필요한 행만 골라 합치고 집계(묶어서 요약)하는 일이 먼저입니다. 이때 쓰는 언어가 <b>SQL(Structured Query Language, 구조적 질의 언어)</b>입니다.</p><p>Pandas 로 하던 필터·groupby·merge 가 SQL 에서는 SELECT 한 문장입니다. 또 SQLD, ADsP, 정보처리기사 같은 국내 자격증에서 SQL 을 매우 자주 묻습니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>데이터베이스는 <b>도서관</b>이고 SQL 은 <b>사서에게 쓰는 요청서</b>입니다. "어느 서가에서(FROM), 어떤 조건의 책만(WHERE), 분류별로 묶어(GROUP BY), 몇 권인지 세어(COUNT), 많은 순으로(ORDER BY) 알려 주세요"라고 적습니다. 어떻게 찾을지는 사서(DB 엔진)가 정합니다. 한계: 요청서의 문장 순서와 사서가 실제로 일하는 순서는 다릅니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key"><li><span class="term">SELECT 실행 순서</span>: 쓰는 순서는 SELECT → FROM → WHERE 이지만, 실행은 <b>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</b> 입니다. 그래서 WHERE 에서는 SELECT 의 별칭을 못 씁니다.</li><li><span class="term">WHERE 와 HAVING</span>: WHERE 는 <b>그룹으로 묶기 전</b> 행을 거르고, HAVING 은 <b>그룹을 만든 뒤</b> 집계 결과(예: SUM)를 거릅니다. JOIN 은 두 표를 키(서로 짝이 되는 열)로 합치고, 서브쿼리는 쿼리 안에 든 쿼리입니다.</li><li><span class="term">NULL</span>: 값이 없다는 표시이며 0 이나 빈 문자열과는 다릅니다. NULL 과의 비교는 항상 <b>알 수 없음(UNKNOWN)</b> 이 됩니다. 그래서 <code>= NULL</code> 이 아니라 <code>IS NULL</code> 을 씁니다(참·거짓·알 수 없음 세 가지로 따지는 3값 논리).</li></ol>
+  </div>
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 학교에 학생 명부와 동아리 명부가 따로 있습니다. "축구부 학생의 이름을 알려 줘"는 두 명부를 학번으로 맞붙이는 JOIN 입니다. 학년별로 인원을 세려면 학년으로 묶는 GROUP BY 입니다.</p><p>"인원이 30명 넘는 학년만"은 묶은 뒤에 거르는 HAVING 이고, "3학년만 먼저 거르고" 는 묶기 전에 거르는 WHERE 입니다. 요청서에 쓰는 순서와 사서가 일하는 순서가 다릅니다. 이것이 곧 <b>SELECT 실행 순서</b> 입니다.</p></div>
+  </div>
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain"><li><b>1970년 · 에드거 코드</b>IBM 연구원 코드가 논문 A Relational Model of Data for Large Shared Data Banks 에서 데이터를 표(관계)로 다루는 관계형 모델을 제안했습니다. <em>그런데</em> 이론만 있었고 사람이 쓸 질의 언어(데이터를 물어보는 언어)가 필요했습니다.</li><li><b>1974년 · SEQUEL</b>IBM 의 챔벌린과 보이스가 영어 문장처럼 쓰는 질의 언어 SEQUEL 을 발표했고, 이후 이름이 SQL 로 줄었습니다. <em>그런데</em> 회사마다 문법이 조금씩 달라서(방언) 다른 제품으로 옮겨 쓰기 어려웠습니다.</li><li><b>1986년 이후 · 표준화</b>SQL 은 ANSI 표준(1986)과 이어서 ISO 표준으로 정리되었습니다. <em>그런데</em> 표준은 데이터를 꺼내는 일에 강하지만 신경망(뇌를 본뜬 AI 모델)을 학습시키는 일은 못 합니다. 다음은 PyTorch 입니다.</li></ol>
+  </div>
+  <div class="blk"><div class="lab">SELECT 실행 순서, WHERE 와 HAVING</div>
+    <pre class="code"><code>-- emp(id, name, dept, salary)
+-- 1 a x 300 | 2 b x 300 | 3 c x 200
+-- 4 d y 500 | 5 e y NULL
+-- dept(dept, boss)
+-- x kim | z lee</code></pre><pre class="code"><code>SELECT dept, COUNT(*), COUNT(salary), AVG(salary)
+FROM emp
+GROUP BY dept;
+-- x | 3 | 3 | 266.67
+-- y | 2 | 1 | 500.0     (AVG 는 NULL 을 빼고 계산)
+
+SELECT dept, SUM(salary) FROM emp
+WHERE salary &gt;= 200          -- 그룹 전에 행을 거름
+GROUP BY dept
+HAVING SUM(salary) &gt; 500;    -- 그룹 후에 합계를 거름
+-- x | 800</code></pre><div class="tbl"><table><tr><th>절</th><th>역할</th><th>집계 함수 사용</th></tr><tr><td><code>WHERE</code></td><td>행 필터(그룹 전)</td><td>불가</td></tr><tr><td><code>GROUP BY</code></td><td>같은 값끼리 묶기</td><td>-</td></tr><tr><td><code>HAVING</code></td><td>그룹 필터(그룹 후)</td><td>가능</td></tr><tr><td><code>ORDER BY</code></td><td>정렬. SELECT 별칭 사용 가능</td><td>가능</td></tr></table></div><div class="trap"><b>자주 틀리는 함정</b><code>WHERE SUM(salary) &gt; 500</code> 은 오류입니다. WHERE 가 실행되는 시점에는 아직 그룹이 없어 합계가 없기 때문입니다. 반대로 개별 행 조건(<code>salary &gt;= 200</code>)을 HAVING 에 넣으면 문법상 안 되거나 비효율적입니다. <b>행 조건은 WHERE, 집계 조건은 HAVING</b> 입니다.</div>
+  </div>
+  <div class="blk"><div class="lab">JOIN 과 서브쿼리</div>
+    <pre class="code"><code>SELECT e.name, d.boss
+FROM emp e
+LEFT JOIN dept d ON e.dept = d.dept;
+-- a kim | b kim | c kim | d NULL | e NULL</code></pre><div class="tbl"><table><tr><th>JOIN</th><th>결과 행 수</th><th>설명</th></tr><tr><td><code>INNER</code></td><td>3</td><td>양쪽에 키가 있는 것만 (a, b, c)</td></tr><tr><td><code>LEFT</code></td><td>5</td><td>왼쪽 emp 전부, 짝 없으면 NULL</td></tr><tr><td><code>RIGHT</code></td><td>4</td><td>오른쪽 dept 전부: x 3행 + z 1행</td></tr><tr><td><code>FULL OUTER</code></td><td>6</td><td>합집합: 3 + (d, e) 2 + z 1</td></tr><tr><td><code>CROSS</code></td><td>10</td><td>모든 조합 5 × 2</td></tr></table></div><ul class="plain"><li><b>서브쿼리</b>: <code>WHERE salary &gt; (SELECT AVG(salary) FROM emp)</code> 는 평균(325)보다 큰 d 만 돌려줍니다. 서브쿼리가 한 값을 돌려주는지, 여러 값(<code>IN</code>)을 돌려주는지에 따라 쓰는 연산자가 다릅니다.</li><li><b>SELF JOIN</b>: 같은 표를 별칭 두 개로 합쳐 상사와 부하 같은 관계를 풉니다.</li><li><b>중복 키</b>: 한쪽 키가 겹치면 행이 곱해져 늘어납니다. Pandas merge 와 같은 함정입니다.</li></ul><div class="trap"><b>자주 틀리는 함정</b><code>NOT IN (서브쿼리)</code> 에서 서브쿼리 결과에 <b>NULL 이 하나라도 있으면 결과가 비어 버립니다</b>. <code>salary NOT IN (500, NULL)</code> 은 "500 도 아니고 NULL 도 아님"인데 NULL 과의 비교가 UNKNOWN 이라 어떤 행도 참이 되지 못합니다. 안전하게는 <code>NOT EXISTS</code> 를 쓰거나 NULL 을 제외하세요.</div>
+  </div>
+  <div class="blk"><div class="lab">윈도우 함수와 NULL</div>
+    <pre class="code"><code>SELECT name, salary,
+  ROW_NUMBER() OVER w rn,
+  RANK()       OVER w rk,
+  DENSE_RANK() OVER w dr
+FROM emp WHERE dept = 'x'
+WINDOW w AS (PARTITION BY dept ORDER BY salary DESC);
+-- a | 300 | 1 | 1 | 1
+-- b | 300 | 2 | 1 | 1
+-- c | 200 | 3 | 3 | 2</code></pre><div class="tbl"><table><tr><th>함수</th><th>동점 처리</th><th>예(300, 300, 200)</th></tr><tr><td><code>ROW_NUMBER</code></td><td>동점이어도 서로 다른 번호</td><td>1, 2, 3</td></tr><tr><td><code>RANK</code></td><td>동점은 같은 순위, 다음 순위를 건너뜀</td><td>1, 1, 3</td></tr><tr><td><code>DENSE_RANK</code></td><td>동점은 같은 순위, 건너뛰지 않음</td><td>1, 1, 2</td></tr></table></div><p><b>윈도우 함수(window function)</b>는 <code>OVER (PARTITION BY 그룹 ORDER BY 정렬)</code> 형태로 쓰며, <b>행을 줄이지 않고</b> 그룹 안의 계산 결과를 붙입니다. GROUP BY 는 행이 줄어들고, 윈도우 함수는 행이 그대로입니다. 위의 <code>WINDOW w AS (...)</code> 는 같은 창을 여러 번 쓸 때 이름을 붙이는 줄임 문법입니다. 이 문법이 없는 DB 나 시험 문제에서는 <code>RANK() OVER (PARTITION BY dept ORDER BY salary DESC)</code> 처럼 함수마다 직접 적습니다.</p><pre class="code"><code>SELECT name, COALESCE(salary, 0) FROM emp WHERE dept = 'y';
+-- d | 500
+-- e | 0
+SELECT name FROM emp WHERE salary IS NULL;   -- e
+SELECT name FROM emp WHERE salary = NULL;    -- (0 행)</code></pre><ul class="plain"><li><b>COUNT(*)</b> 는 NULL 행도 세고, <b>COUNT(열)</b> 은 그 열이 NULL 이 아닌 행만 셉니다. <b>SUM, AVG, MAX</b> 는 NULL 을 무시합니다.</li><li><b>COALESCE(a, b)</b> 는 처음으로 NULL 이 아닌 값을 돌려줍니다. Oracle 의 <code>NVL(a, b)</code>, MySQL 의 <code>IFNULL(a, b)</code> 도 같은 일을 합니다. NULL 과의 산술 결과는 NULL 입니다.</li><li><b>정수 나눗셈</b>: <code>10 / 4</code> 가 2 인지 2.5 인지는 DB 마다 다릅니다. PostgreSQL, SQLite, SQL Server 는 정수끼리 나누면 소수 부분을 버린 정수(2)를 돌려줍니다. MySQL 은 <code>/</code> 가 소수(2.5000)를 돌려주고, 정수 몫은 <code>DIV</code> 로 구합니다(각 공식 설명서, 2026-11 기준). Oracle 은 숫자를 정수·실수 구분 없이 NUMBER 형으로 다뤄 2.5 가 나온다고 알려져 있으나, 이 책에서는 실행해 확인하지 못했습니다(확인 필요).</li></ul>
+  </div>
+  <div class="blk"><div class="lab">분류, 정규화, pandas 대응</div>
+    <div class="tbl"><table><tr><th>분류</th><th>뜻</th><th>대표 명령</th></tr><tr><td>DDL</td><td>데이터 정의(표의 구조)</td><td><code>CREATE</code> <code>ALTER</code> <code>DROP</code> <code>TRUNCATE</code></td></tr><tr><td>DML</td><td>데이터 조작</td><td><code>SELECT</code> <code>INSERT</code> <code>UPDATE</code> <code>DELETE</code></td></tr><tr><td>DCL</td><td>권한 제어</td><td><code>GRANT</code> <code>REVOKE</code></td></tr><tr><td>TCL</td><td>트랜잭션(작업 묶음) 제어</td><td><code>COMMIT</code> <code>ROLLBACK</code> <code>SAVEPOINT</code></td></tr></table></div><div class="tbl"><table><tr><th>정규형</th><th>조건(핵심)</th><th>풀어야 할 문제</th></tr><tr><td>1NF</td><td>모든 칸이 <b>원자값</b>(한 칸에 값 하나)</td><td>한 칸에 "a, b, c" 처럼 여러 값</td></tr><tr><td>2NF</td><td>1NF + 기본키 <b>일부</b>에만 종속된 열 제거</td><td>복합키의 한쪽에만 달린 열(부분 종속)</td></tr><tr><td>3NF</td><td>2NF + 기본키가 아닌 열을 거쳐 <b>간접 종속</b>되는 열 제거</td><td>학번→학과→학과장 (이행 종속)</td></tr></table></div><p><b>정규화(normalization)</b>는 표를 나눠 중복을 줄이고, 수정·삭제할 때 생기는 이상(anomaly, 데이터가 어긋나는 문제)을 막는 과정입니다. 대신 JOIN 이 늘어 조회가 느려질 수 있습니다. 그래서 분석용 표는 일부러 <b>반정규화</b>(중복을 다시 허용함)하기도 합니다.</p><div class="tbl"><table><tr><th>SQL</th><th>pandas</th></tr><tr><td><code>SELECT a, b</code></td><td><code>df[["a","b"]]</code></td></tr><tr><td><code>WHERE x &gt; 1</code></td><td><code>df[df.x &gt; 1]</code></td></tr><tr><td><code>GROUP BY k</code> + 집계</td><td><code>df.groupby("k").agg(...)</code></td></tr><tr><td><code>HAVING</code></td><td>groupby 결과에 다시 필터</td></tr><tr><td><code>JOIN ... ON</code></td><td><code>df.merge(df2, on=..., how=...)</code></td></tr><tr><td><code>ORDER BY</code> / <code>LIMIT</code></td><td><code>sort_values</code> / <code>head</code></td></tr><tr><td><code>RANK</code>, <code>DENSE_RANK</code>, <code>ROW_NUMBER</code></td><td><code>rank(method="min" / "dense" / "first")</code></td></tr></table></div>
+  </div>
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>SQL 인젝션과 카드 정보 유출 (2009)</b>2009년 미 법무부는 앨버트 곤잘레스 등이 Heartland Payment Systems, 7-Eleven, Hannaford 등의 전산망에 침입해 1억 3천만 건이 넘는 카드 번호를 훔쳤다는 혐의로 기소했습니다. 수사 자료는 침입 수법으로 SQL 인젝션(입력칸에 SQL 을 몰래 끼워 넣어, 입력값 검증이 허술한 곳을 파고드는 공격)을 설명했습니다. 교훈: 사용자 입력을 SQL 문자열에 그대로 붙이지 말고, 매개변수 바인딩(준비된 문장)을 씁니다.<small class="src">출처: U.S. Department of Justice, Alleged International Hacker Indicted for Massive Attack on U.S. Retail and Banking Networks, 2009-08-17</small></div><p class="note"><b>파이썬에서 막는 법</b> 나쁜 예는 <code>con.execute("... WHERE name = '" + name + "'")</code> 처럼 글자를 이어 붙이는 것입니다. 입력이 <code>a' OR '1'='1</code> 이면 조건이 항상 참이 되어 모든 행이 나옵니다. 좋은 예는 <code>con.execute("... WHERE name = ?", (name,))</code> 입니다. 값이 SQL 문장이 아니라 그냥 글자로만 전달되어 0 행이 나옵니다(sqlite3 에서 확인). AI 가 만들어 준 SQL 코드에서도 이 점을 가장 먼저 확인하세요.</p>
+  </div>
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice"><p class="pt">SQLite 로 직접 실행하는 SELECT</p><p class="pm">준비물: 파이썬(sqlite3 는 기본 내장) · 약 15분</p><ol class="steps"><li>파이썬에 들어 있는 sqlite3 로 메모리 DB 를 만들고 표를 넣습니다.<pre class="code"><code>import sqlite3
+con = sqlite3.connect(":memory:")
+con.executescript("""
+CREATE TABLE emp(name, dept, salary);
+INSERT INTO emp VALUES
+ ('a','x',300),('b','x',300),('c','x',200),
+ ('d','y',500),('e','y',NULL);
+CREATE TABLE dept(dept, boss);
+INSERT INTO dept VALUES ('x','kim'),('z','lee');""")
+q = lambda s: print(con.execute(s).fetchall())
+q("SELECT COUNT(*), COUNT(salary) FROM emp")</code></pre><span class="out">예상 결과: [(5, 4)]</span></li><li>WHERE 와 HAVING 을 함께 씁니다.<pre class="code"><code>q("""SELECT dept, SUM(salary) FROM emp WHERE salary &gt;= 200
+    GROUP BY dept HAVING SUM(salary) &gt; 500""")</code></pre><span class="out">예상 결과: [('x', 800)]</span></li><li>LEFT JOIN 으로 짝 없는 행을 확인합니다.<pre class="code"><code>q("""SELECT e.name, d.boss FROM emp e
+    LEFT JOIN dept d ON e.dept = d.dept ORDER BY e.name""")</code></pre><span class="out">예상 결과: [('a', 'kim'), ('b', 'kim'), ('c', 'kim'), ('d', None), ('e', None)]</span></li><li>윈도우 함수로 부서 x 의 순위를 비교합니다.<pre class="code"><code>q("""SELECT name, RANK() OVER w, DENSE_RANK() OVER w
+    FROM emp WHERE dept = 'x'
+    WINDOW w AS (ORDER BY salary DESC) ORDER BY name""")</code></pre><span class="out">예상 결과: [('a', 1, 1), ('b', 1, 1), ('c', 3, 2)]</span></li><li>NULL 함정: NOT IN 에 NULL 이 섞이면 결과가 비는지 확인합니다.<pre class="code"><code>q("SELECT name FROM emp WHERE salary NOT IN (200, NULL)")
+q("SELECT name FROM emp WHERE salary NOT IN (200, 500)")</code></pre><span class="out">예상 결과: []<br>[('a',), ('b',)]</span></li></ol><p class="try"><b>바꿔 보기</b> emp 와 dept 를 <code>RIGHT JOIN</code> 이나 <code>FULL OUTER JOIN</code> 으로 합쳐 보세요(SQLite 3.39 이상 필요). 행 수가 레슨 본문의 4, 6 과 맞나요?</p><details><summary>결과 확인</summary><p>COUNT(*)=5, COUNT(salary)=4 로 NULL 한 개가 빠집니다. HAVING 은 x 의 합계 800 만 남깁니다. LEFT JOIN 에서 d, e 의 boss 는 None 입니다. 순위는 RANK 가 1, 1, 3 이고 DENSE_RANK 가 1, 1, 2 입니다. NOT IN (200, NULL) 은 결과가 비고, NULL 을 뺀 NOT IN (200, 500) 은 a, b 를 돌려줍니다. RIGHT JOIN 은 4행, FULL OUTER JOIN 은 6행이 나왔습니다(SQLite 3.50 에서 확인).</p></details></div>
+  </div>
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>프-웨-그-해-셀-오-리</b> FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT. 일곱 칸의 실행 순서입니다.</p><p><b>정조제 + 트랜잭션</b> DDL 정의(CREATE·ALTER·DROP), DML 조작(SELECT·INSERT·UPDATE·DELETE), DCL 제어(GRANT·REVOKE), TCL 트랜잭션(COMMIT·ROLLBACK).</p></div>
+  </div>
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">JOIN 행 수 맞히기</p>
+      <p>위 <code>emp</code>(5행)와 <code>dept</code>(2행: x, z)에서 <code>emp.dept = dept.dept</code> 로 JOIN 할 때, INNER / LEFT / RIGHT / FULL OUTER 결과의 행 수를 각각 구하세요. emp 의 부서는 x 3명, y 2명입니다.</p>
+      <details><summary>힌트 1</summary><p>키가 일치하는 행부터 세세요. emp 의 부서 x 3행은 dept 의 x 한 행과 짝이 됩니다.</p></details>
+      <details><summary>힌트 2</summary><p>짝이 없는 행: emp 의 y 2행은 dept 에 없고, dept 의 z 1행은 emp 에 없습니다. 방향별로 남기는 쪽이 다릅니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>INNER = 3 (x 짝 3). LEFT = 3 + 짝 없는 emp 의 y 2행 = <b>5</b>. RIGHT = 3 + 짝 없는 dept 의 z 1행 = <b>4</b>. FULL = 3 + 2 + 1 = <b>6</b>. (CROSS 는 5 × 2 = 10.) 검산: LEFT 는 왼쪽 행 수 5 이상, RIGHT 는 오른쪽이 한 행당 최소 1 행.</p></details>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>SELECT 문에서 <b>가장 먼저</b> 실행되는 절은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="SELECT 는 쓸 때는 맨 앞이지만 실행은 GROUP BY, HAVING 다음입니다. 그래서 WHERE 에서 SELECT 의 별칭을 못 씁니다."><code>SELECT</code></button>
+        <button class="opt" type="button" data-ok><code>FROM</code></button>
+        <button class="opt" type="button" data-why="WHERE 는 FROM 으로 표를 정한 다음에 행을 거릅니다. 표가 먼저 정해지지 않으면 거를 대상이 없습니다."><code>WHERE</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 순서입니다. "프-웨-그-해-셀-오-리"로 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>점수가 300, 300, 200 일 때 점수 내림차순에서 200 의 <code>DENSE_RANK</code> 값은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok><code>2</code></button>
+        <button class="opt" type="button" data-why="3 은 RANK 의 값입니다. RANK 는 동점 두 명이 1등이면 다음을 3등으로 건너뛰지만 DENSE_RANK 는 건너뛰지 않습니다."><code>3</code></button>
+        <button class="opt" type="button" data-why="1 은 300 점인 두 사람의 순위입니다. 200 은 그보다 낮아서 다음 순위가 됩니다."><code>1</code></button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>DENSE_RANK 는 촘촘히(dense) 이어서 1, 1, 2. RANK 는 건너뛰어 1, 1, 3, ROW_NUMBER 는 1, 2, 3 입니다. 촘촘히(dense)는 건너뛰지 않는다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small><code>SELECT name FROM emp WHERE salary NOT IN (500, NULL)</code> 의 결과는? (salary 가 300, 300, 200, 500, NULL 인 표)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="직관적으로는 그렇게 보이지만 NULL 과의 비교가 UNKNOWN 이라 어떤 행도 참이 되지 못합니다. 결과가 비게 됩니다."><code>a, b, c</code> (300, 300, 200 인 행)</button>
+        <button class="opt" type="button" data-why="문법상 오류는 아닙니다. 쿼리는 정상 실행되고, 결과만 0 행이 됩니다. 그래서 더 찾기 어려운 버그입니다.">오류가 발생한다</button>
+        <button class="opt" type="button" data-ok>한 행도 반환되지 않는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>x NOT IN (500, NULL) 은 x≠500 AND x≠NULL 이고, x≠NULL 은 UNKNOWN 이라 전체가 참이 못 됩니다. NOT IN 에 NULL 이 섞이면 빈 결과, 외우세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>SQL 명령어 분류에 대한 설명으로 <b>옳지 않은 것</b>은? (SQLD 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 테이블 구조를 만들고 바꾸고 지우는 명령이 DDL 입니다. 옳지 않은 보기를 찾아야 합니다."><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code> 은 DDL 에 속한다</button>
+        <button class="opt" type="button" data-why="이 보기도 옳은 설명입니다. 데이터를 조회하고 입력·수정·삭제하는 명령이 DML 입니다. 정답이 아닙니다."><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> 는 DML 에 속한다</button>
+        <button class="opt" type="button" data-why="이 보기는 옳은 설명입니다. 권한 부여와 회수가 DCL 의 핵심입니다. 옳지 않은 보기가 아닙니다."><code>GRANT</code> 와 <code>REVOKE</code> 는 권한을 제어하는 DCL 이다</button>
+        <button class="opt" type="button" data-ok><code>COMMIT</code> 과 <code>ROLLBACK</code> 은 DCL 에 속한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>COMMIT, ROLLBACK 은 트랜잭션을 제어하는 <b>TCL</b> 입니다(DCL 은 권한). 정조제: DDL 정의, DML 조작, DCL 제어(권한), TCL 트랜잭션. 권한은 DCL, 트랜잭션은 TCL.</p></div>
+    </div>
+  </div>
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">SQLD</span><span class="chip">ADsP</span><span class="chip">빅데이터분석기사</span><span class="chip">정보처리기사</span><span class="chip">AWS ML Engineer</span></div>
+    <p>SQLD 는 이 레슨 전체(실행 순서, JOIN, NULL, 윈도우 함수, 정규화, 분류)를 직접 묻습니다. ADsP 와 정보처리기사는 SQL 기본과 정규화, 빅데이터분석기사 실기는 pandas 로 같은 일을 시킵니다.</p>
+  </div>
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more"><li><b>인덱스와 실행 계획</b> 인덱스(책의 찾아보기 같은 것)가 조회를 빠르게 하는 원리와, EXPLAIN 으로 DB 가 일할 계획을 읽는 법을 찾아보세요.</li><li><b>트랜잭션과 ACID</b> 원자성·일관성·고립성·지속성이라는 네 가지 성질입니다. COMMIT 과 ROLLBACK 이 왜 필요한지와 이어집니다.</li><li><b>CTE 와 WITH</b> 복잡한 서브쿼리에 이름을 붙여 읽기 쉽게 풀어 씁니다.</li><li><b>pandas 와 SQL 잇기</b> <code>pd.read_sql(쿼리, con)</code> 은 쿼리 결과를 바로 DataFrame 으로 받습니다. 파일을 SQL 로 바로 조회하는 DuckDB 는 <a href="dataeng.html#l8">dataeng.html 레슨 8</a> 에서 다룹니다.</li><li><b>NoSQL</b> 문서·키-값 방식의 DB 가 SQL 과 어떻게 다른지, mlops.html 레슨 3 에서 이어집니다.</li></ul>
+  </div>
+  <div class="blk"><div class="link"><b>연결 고리</b><span>SQL 로 데이터를 꺼내고 pandas 로 가공하는 흐름이 잡혔습니다. 다음은 이 데이터를 모델에 먹이는 <b>PyTorch</b> 입니다. 데이터 저장·처리는 <a href="mlops.html#l3">mlops.html 레슨 3</a> 에서 이어집니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

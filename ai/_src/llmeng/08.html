@@ -1,0 +1,201 @@
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>로컬 실행: Ollama·llama.cpp</h2>
+  <p class="hook">같은 모델인데 그래픽카드가 있는 PC 에서는 초당 100토큰이 넘고, 메모리에 다 못 올린 노트북에서는 초당 몇 토큰입니다. 속도를 정하는 숫자는 의외로 계산 속도가 아니라 메모리 대역폭입니다.</p>
+
+  <p class="note">먼저 읽기: <a href="#l7">레슨 7</a> 에서 GGUF 와 양자화 메모리 계산을, <a href="#l2">레슨 2</a> 에서 생성 단계가 메모리 읽기에 묶인다는 것을 배웠습니다. 여기서는 그 둘을 합쳐 「내 PC 에서 이 모델이 들어가고 얼마나 빠를까」를 손으로 추정하고, Ollama 와 llama.cpp 로 실행하는 흐름을 봅니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>로컬 실행은 데이터를 밖으로 보내지 않고, 사용량이 많아도 요금이 늘지 않으며, 인터넷 없이도 됩니다. 대신 내 하드웨어가 한계입니다. 사기 전에 계산으로 가능 여부를 가늠하면 무거운 모델을 내려받고 실패하는 낭비를 막습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>작업장과 창고로 생각해 보세요. 작업대(계산 장치)는 빠르게 일하는데, 재료(가중치)를 창고에서 가져오는 통로(메모리 대역폭)가 좁으면 작업대가 놀게 됩니다. 한 글자(토큰)를 만들 때마다 재료 전체를 한 번 가져와야 하므로 통로 폭이 속도를 정합니다. 한계: 여러 요청을 묶으면 같은 재료로 여러 작업을 해서 통로 부담이 나뉩니다(레슨 9).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">llama.cpp</span> 와 <span class="term">Ollama</span>. llama.cpp 는 GGUF 모델을 CPU 와 GPU 에서 돌리는 C/C++ 엔진이고, Ollama 는 그 위에서 모델 내려받기와 실행, API 서버를 쉽게 묶은 도구입니다.</li>
+      <li><span class="term">메모리 적합성(fit)</span>. 가중치 + KV 캐시 + 여유가 VRAM(그래픽 메모리)이나 통합 메모리에 들어가는지가 첫 관문입니다. 모자라면 일부 층을 CPU 로 넘깁니다(오프로딩).</li>
+      <li><span class="term">대역폭 한계</span>. 생성 속도의 상한은 대략 메모리 대역폭 ÷ 토큰당 읽는 바이트 입니다. 그래서 그래픽카드가 일반 RAM 보다 빠릅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 가중치와 KV 를 합쳐 읽을 양이 토큰당 5GB 라고 합시다. 대역폭 100GB/s 인 노트북 메모리는 1초에 5GB 를 20번 읽을 수 있어 최대 초당 약 20토큰입니다. 대역폭 900GB/s 인 그래픽카드는 최대 약 180토큰입니다.</p><p>실제 속도는 계산 시간과 소프트웨어 효율 때문에 이보다 낮습니다. 이것이 곧 <b>대역폭이 정하는 생성 속도의 상한</b> 입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2023-03 · Georgi Gerganov, llama.cpp</b>공개된 LLaMA 를 순수 C/C++ 와 4비트 양자화로 노트북에서 돌리는 프로젝트가 나왔습니다. <em>그런데</em> 모델 파일 형식이 자주 바뀌어 불편했습니다.</li>
+      <li><b>2023 · GGUF 형식</b>메타데이터와 여러 양자화 방식을 한 파일에 담는 형식이 이전 GGML 을 대신했습니다. <em>그런데</em> 비전문가가 모델을 찾고 받고 실행하기에는 명령이 어려웠습니다.</li>
+      <li><b>2023 · Ollama</b>명령 한 줄로 모델을 내려받아 실행하고 로컬 API 서버까지 여는 도구로 널리 쓰였습니다. <em>그런데</em> 사용자 수십 명이 동시에 쓰면 처리량이 모자랐습니다.</li>
+      <li><b>이후 · OpenAI 호환 API</b>로컬 서버가 기존 클라이언트 코드를 그대로 받도록 호환 엔드포인트를 제공했습니다. <em>그런데</em> 동시에 많은 요청을 효율적으로 처리하려면 다른 설계의 서빙 엔진이 필요합니다. 다음 레슨은 vLLM 입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">메모리가 들어가는지 계산하기</div>
+    <div class="formula">필요 메모리 ≈ 가중치 + KV 캐시 + 여유 1~2GB<small>가중치 = 파라미터(십억) × 실효 비트 ÷ 8, KV = 2 × 층 × KV헤드 × 헤드차원 × 2바이트 × 토큰 수</small></div>
+    <p>80억 파라미터, 4비트, 층 32, KV 헤드 8, 헤드 차원 128, 문맥 8,192 토큰(가상 구성)이면 가중치 4.0GB, KV 약 1.07GB, 합계 약 5.07GB 입니다. 여유 1GB 를 더하면 6GB 급 그래픽카드에는 빠듯하고 8GB 에는 들어갑니다.</p>
+    <div class="tbl"><table>
+      <tr><th>메모리 구조</th><th>특징</th></tr>
+      <tr><td class="id">전용 GPU 메모리(VRAM)</td><td>대역폭이 높아 빠름. 용량이 작아 큰 모델은 못 올림</td></tr>
+      <tr><td class="id">일반 RAM(CPU)</td><td>용량은 크지만 대역폭이 낮아 느림</td></tr>
+      <tr><td class="id">통합 메모리(예: 애플 실리콘)</td><td>CPU 와 GPU 가 한 메모리를 공유해 큰 모델도 비교적 올리기 쉬움</td></tr>
+    </table></div>
+    <p>모델이 VRAM 에 다 안 들어가면 일부 층만 GPU 에 두고 나머지는 CPU 가 처리합니다. 느린 쪽이 전체 속도를 끌어내리므로 층 수를 하나씩 맞춰 보는 작업이 필요합니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">Ollama 와 llama.cpp 쓰는 법</div>
+    <div class="tbl"><table>
+      <tr><th>도구</th><th>주요 명령</th></tr>
+      <tr><td class="id">Ollama</td><td><code>ollama pull 모델</code> 내려받기, <code>ollama run 모델</code> 대화, <code>ollama list</code> 설치 목록, <code>ollama ps</code> 실행 중 모델</td></tr>
+      <tr><td class="id">llama.cpp</td><td><code>llama-cli -m 파일.gguf</code> 대화, <code>llama-server -m 파일.gguf</code> HTTP 서버</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>Ollama API</b> 서버는 기본으로 내 컴퓨터 안(127.0.0.1)의 11434 포트에서 듣습니다. <code>OLLAMA_HOST</code> 로 주소를 바꾸며, 바꾸면 외부에 노출될 수 있어 보안을 먼저 따집니다.</li>
+      <li><b>컨텍스트 길이</b> <code>num_ctx</code> 설정(Modelfile 의 PARAMETER 나 API options)으로 정하고, 길수록 KV 캐시 메모리가 늘어납니다. 기본값은 버전에 따라 달라졌습니다. 2026-12 공식 문서(docs.ollama.com 의 context length 항목)는 VRAM 24GiB 미만이면 4k, 24~48GiB 면 32k, 48GiB 이상이면 256k 라고 적고, 서버 전체 기본은 환경 변수 <code>OLLAMA_CONTEXT_LENGTH</code> 로 바꿉니다. 흔한 그래픽카드에서는 기본이 4k 라서 긴 문서나 에이전트 작업은 넘치는 부분이 잘려 나가 「모델이 지시를 잊는」 것처럼 보입니다. 길이를 직접 정하고 <code>ollama ps</code> 로 확인하세요.</li>
+      <li><b>llama.cpp 옵션</b> GPU 에 올릴 층 수는 <code>-ngl</code>, 컨텍스트는 <code>-c</code> 로 정합니다(버전 확인). 서버는 OpenAI 방식 API 를 제공합니다.</li>
+      <li><b>Modelfile</b> 기준 모델(FROM), 시스템 지시, 파라미터를 적어 나만의 설정 모델을 만드는 파일입니다.</li>
+    </ul>
+    <div class="trap"><b>자주 틀리는 함정</b>모델이 VRAM 에 「들어간다」와 「쓸 만하게 돈다」는 다릅니다. 가중치만 들어가고 KV 캐시 자리가 없으면 긴 문맥에서 멈추거나 일부가 CPU 로 넘어가 급격히 느려집니다. 또 Ollama 는 llama.cpp 를 바탕으로 출발했지만 2025년 5월(v0.7)부터 멀티모달 모델용 자체 엔진을 따로 두기 시작했습니다(Ollama 블로그). 그래서 모델에 따라 내부 엔진이 다를 수 있고, 같은 GGUF 라도 설정(컨텍스트, 오프로딩)에 따라 속도가 달라집니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>로컬 모델의 서버 포트를 외부로 열어 두면 인증 없이 누구나 모델을 쓸 수 있습니다. 로컬 실행은 데이터가 밖으로 나가지 않는다는 장점과 별개로 네트워크 노출 설정을 직접 책임져야 합니다. 또 Ollama 에는 2025년 9월부터 이름이 <code>-cloud</code> 로 끝나는 클라우드 모델이 있습니다. 명령은 같아도 계산은 ollama.com 서버에서 하므로 입력이 밖으로 나갑니다. 사내 자료를 다룰 때는 모델 이름을 확인하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>llama.cpp 의 등장</b>2023년 3월 Georgi Gerganov 가 공개한 llama.cpp 는 Meta 의 LLaMA 를 순수 C/C++ 로 구현해, 양자화한 가중치로 GPU 없이 노트북 CPU 에서 추론할 수 있게 했습니다. 이 프로젝트가 이후 GGUF 형식과 Ollama 같은 도구의 바탕이 되었습니다. 교훈: 모델 크기만큼이나 추론 소프트웨어와 양자화가 보급 속도를 좌우합니다.<small class="src">출처: ggml-org/llama.cpp 저장소 README 와 개발 이력(공개 자료)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">내 PC 에서 돌아갈지 계산하는 점검표 만들기</p>
+      <p class="pm">준비물: 파이썬 표준 라이브러리 · 약 10분. 값은 가상 구성입니다. 내 하드웨어 숫자로 바꿔 보세요.</p>
+      <ol class="steps">
+        <li>메모리와 속도 상한을 계산하는 함수를 만듭니다.
+<pre class="code"><code>def need_gb(params_b, bits, layers, kv_heads, hdim, ctx):
+    w = params_b * bits / 8
+    kv = 2 * layers * kv_heads * hdim * 2 * ctx / 1e9
+    return w, kv
+w, kv = need_gb(8, 4, 32, 8, 128, 8192)
+print(round(w, 2), round(kv, 2), round(w + kv, 2))
+for bw in (100, 900):
+    print(bw, round(bw / (w + kv), 1))</code></pre><span class="out">예상 결과: 4.0 1.07 5.07 그리고 100 19.7, 900 177.4 (토큰/초 상한)</span></li>
+        <li>VRAM 이 모자랄 때 GPU 에 올릴 수 있는 층 수를 구합니다(이어서 실행).
+<pre class="code"><code>def layers_on_gpu(w, n, vram, kv, over=1.0):
+    free = vram - kv - over
+    per = w / n
+    return max(0, min(n, int(free // per)))
+print(layers_on_gpu(w, 32, 4, kv))
+print(layers_on_gpu(w, 32, 8, kv))</code></pre><span class="out">예상 결과: 15 그리고 32</span></li>
+        <li>결과를 읽습니다. 4GB 카드에서는 32층 중 15층만 GPU 에 올라가고 나머지 17층은 CPU 가 맡습니다. 8GB 카드에서는 전부 올라갑니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> ctx 를 32768 로 바꾸면 KV 가 4배(약 4.29GB)가 되어 8GB 카드에서도 올릴 수 있는 층이 줄어듭니다.</p>
+      <p class="try"><b>바꿔 보기</b> bits 를 8 로 바꿔 가중치가 8GB 가 되면 같은 카드에서 몇 층이 올라가는지 보세요.</p>
+      <details><summary>결과 확인</summary><p>속도 상한 19.7 과 177.4 는 대역폭만 고려한 위쪽 한계이고 실제로는 더 낮습니다. 층 수 계산은 층마다 크기가 같다고 단순화한 값으로, 임베딩과 출력층은 따로 크기가 있어 오차가 생깁니다. 실제 오프로딩 층 수는 도구의 로그에 표시된 값을 확인하세요. (실행 확인)</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">모바일 실습 노트</div>
+    <div class="sim">
+      <p class="pt">Ollama 명령과 API 호출 읽기</p>
+      <p class="pm">모델 내려받기와 설치가 필요해 휴대폰에서 어렵습니다. PC 에서는 Ollama 를 설치한 뒤 터미널에서 실행합니다(모델 이름은 공식 라이브러리에서 확인).</p>
+
+      <p><b>예시 1. 모델 실행과 상태 확인</b></p>
+<pre class="code"><code>ollama pull 모델이름
+ollama run 모델이름 "한 문장으로 요약해 줘: ..."
+ollama ps</code></pre>
+      <ol class="walk">
+        <li><code>ollama pull</code> 모델 파일(보통 양자화된 GGUF)을 내려받습니다.</li>
+        <li><code>ollama run</code> 모델을 메모리에 올리고 질문에 답하게 합니다.</li>
+        <li><code>ollama ps</code> 지금 메모리에 올라온 모델과, 어느 장치(GPU 또는 CPU)에서 돌고 있는지 보여 줍니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 모델이 VRAM 에 일부만 올라가면 ps 의 처리 장치 열에는 어떻게 표시될까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">NAME      SIZE    PROCESSOR
+모델이름   6 GB   40%/60% CPU/GPU</pre></div><p>해설: 일부가 CPU 에 걸쳐 있다는 표시입니다. CPU 쪽 비중이 클수록 느려지므로 더 작은 양자화나 짧은 컨텍스트를 고려합니다. 열 이름과 형식은 버전에 따라 다를 수 있습니다.</p></details>
+
+      <p><b>예시 2. 로컬 API 호출</b></p>
+<pre class="code"><code>curl http://localhost:11434/api/chat -d '{
+  "model": "모델이름",
+  "messages": [{"role": "user", "content": "안녕"}],
+  "stream": false,
+  "options": {"num_ctx": 4096, "temperature": 0.2}
+}'</code></pre>
+      <ol class="walk">
+        <li><code>localhost:11434</code> 내 컴퓨터의 Ollama 서버 주소입니다. 외부에서는 보이지 않습니다.</li>
+        <li><code>"stream": false</code> 토큰을 조각으로 보내지 않고 완성된 답을 한 번에 받습니다.</li>
+        <li><code>options</code> 컨텍스트 길이와 temperature 같은 실행 설정입니다.</li>
+      </ol>
+      <p class="ask"><b>결과 예측</b> 응답에는 어떤 내용이 들어 있을까요? 인터넷이 끊겨도 동작할까요?</p>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">{"model": "모델이름",
+ "message": {"role": "assistant", "content": "안녕하세요..."},
+ "done": true, ...}</pre></div><p>해설: 답변은 message 안에 들어옵니다. 서버가 내 컴퓨터에서 돌고 모델 파일이 이미 내려받아져 있으면 인터넷 없이도 동작합니다. 필드 구성은 버전 확인.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>들어가나, 얼마나 빠르나</b> 먼저 메모리(가중치 + KV + 여유)에 들어가는지, 그다음 대역폭 ÷ 읽는 양으로 속도 상한을 봅니다.</p><p><b>cpp 는 엔진, ollama 는 포장</b> llama.cpp 가 계산을 하고 Ollama 는 내려받기와 서버를 포장한 도구입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 8</div>
+    <div class="mission">
+      <p class="mt">역할극: 노트북 구매 상담</p>
+      <p>친구가 「메모리 대역폭이 약 100GB/s 인 노트북에서 8B 4비트 모델(가중치 4GB, KV 1GB)을 쓰고 싶은데 초당 30토큰 나올까?」라고 묻습니다. 계산으로 답해 주세요.</p>
+      <details><summary>힌트 1</summary><p>토큰당 읽는 양은 가중치와 KV 의 합입니다.</p></details>
+      <details><summary>힌트 2</summary><p>속도 상한은 대역폭 ÷ 읽는 양입니다. 실제는 그보다 낮습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>읽는 양은 4 + 1 = 5GB, 상한은 100 ÷ 5 = 초당 20토큰입니다. 이것은 이론상 위쪽 한계이므로 30토큰은 불가능합니다. 실제로는 그보다 낮을 가능성이 높습니다. 30토큰을 원하면 대역폭을 키우거나(더 빠른 메모리, 전용 GPU), 모델이나 양자화를 줄여 읽는 양을 3GB 이하로 낮추는 방법이 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>Ollama 와 llama.cpp 의 관계로 알맞은 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>llama.cpp 는 추론 엔진이고 Ollama 는 그 위에서 내려받기와 API 서버를 쉽게 묶은 도구다</button>
+        <button class="opt" type="button" data-why="둘은 전혀 무관하지 않습니다. Ollama 는 llama.cpp 를 바탕으로 한 도구라서 GGUF 모델을 공통으로 다룹니다.">서로 완전히 별개의 기술이다</button>
+        <button class="opt" type="button" data-why="모델을 학습시키는 도구는 PyTorch 같은 프레임워크입니다. Ollama 와 llama.cpp 는 둘 다 이미 학습된 모델을 불러 추론하는 도구입니다.">Ollama 는 모델을 학습시키는 프레임워크이고 llama.cpp 는 그 학습 데이터를 만드는 도구다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 엔진과 포장의 관계로 기억하세요. 둘 다 같은 GGUF 모델을 로컬에서 돌립니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>토큰당 읽는 양이 4GB 이고 메모리 대역폭이 200GB/s 일 때 생성 속도의 이론 상한은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="0.02 는 4를 200으로 나눈 값으로 거꾸로 계산한 것입니다. 속도 상한은 대역폭을 읽는 양으로 나누어 구합니다.">초당 0.02토큰</button>
+        <button class="opt" type="button" data-why="800 은 200 과 4 를 곱한 값입니다. 곱이 아니라 나눗셈이며, 읽을 양이 클수록 속도는 낮아집니다.">초당 800토큰</button>
+        <button class="opt" type="button" data-ok>초당 50토큰</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 200 ÷ 4 = 50 입니다. 읽는 양이 반이 되면 상한은 두 배가 됩니다. 실제 속도는 이 값보다 낮습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>8GB VRAM 카드에서 5GB 가중치 모델을 문맥 32,768 토큰으로 돌렸더니 갑자기 느려졌습니다. 가장 가능성 높은 원인은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="양자화 파일은 가중치를 줄이는 것이지 속도를 갑자기 떨어뜨리지 않습니다. 문맥이 길어진 것이 원인으로 먼저 의심됩니다.">양자화가 너무 강해서</button>
+        <button class="opt" type="button" data-ok>긴 문맥의 KV 캐시가 VRAM 을 넘겨 일부가 CPU 로 넘어갔기 때문</button>
+        <button class="opt" type="button" data-why="모델이 작아졌다고 느려지지 않습니다. 문맥을 늘리면 KV 캐시가 커지는데 이것이 메모리에 영향을 줍니다.">토크나이저가 바뀌어서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 5GB + KV 4GB 이상이면 8GB 를 넘습니다. 가중치만 보지 말고 KV 캐시와 여유를 합쳐 계산하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>로컬 LLM 실행에 대한 설명으로 옳지 않은 것은? (AWS ML Engineer 유형)</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이 설명은 옳습니다. 일부 층만 GPU 에 올리고 나머지를 CPU 가 처리하는 오프로딩이 가능합니다.">VRAM 이 모자라면 일부 층을 CPU 로 오프로딩할 수 있다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. 컨텍스트가 길어질수록 KV 캐시 메모리가 늘어납니다.">컨텍스트를 늘리면 KV 캐시 메모리가 늘어난다</button>
+        <button class="opt" type="button" data-ok>로컬 실행은 설정과 무관하게 서버 포트가 자동으로 안전하게 보호된다</button>
+        <button class="opt" type="button" data-why="이 설명도 옳습니다. 생성 단계는 메모리 읽기가 병목이라 대역폭이 속도 상한을 크게 좌우합니다.">생성 속도는 메모리 대역폭의 영향을 크게 받는다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>포트를 외부로 열면 인증 없이 모델이 노출될 수 있어 직접 보호해야 합니다. 「자동으로 안전」이라는 단정 보기를 의심하세요.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">자격증 연결</div>
+    <div class="chips"><span class="chip">NVIDIA Gen AI</span><span class="chip">AWS ML Engineer</span><span class="chip">Google ML Engineer</span></div>
+    <p>온프레미스·엣지 배포 시 메모리와 지연 계산, 양자화 형식 선택, 데이터 보호 이유로 로컬 실행을 고르는 시나리오로 나옵니다.</p>
+  </div>
+
+  <div class="blk"><div class="lab">더 공부할 것</div>
+    <ul class="more">
+      <li><b>Modelfile 과 시스템 프롬프트</b> 나만의 설정 모델을 만드는 방법을 Ollama 문서에서 확인하세요.</li>
+      <li><b>OpenAI 호환 엔드포인트</b> 기존 클라이언트 코드를 로컬 서버로 돌리는 설정입니다.</li>
+      <li><b>Metal, CUDA, Vulkan</b> 장치마다 llama.cpp 가 쓰는 가속 백엔드가 다릅니다.</li>
+      <li><b>추측 디코딩(speculative decoding)</b> 작은 모델이 초안을 쓰고 큰 모델이 검증해 속도를 높이는 방법입니다(레슨 2 의 같은 항목).</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>한 사람이 쓰는 로컬 실행을 넘어, 여러 사용자의 요청을 한꺼번에 받으려면 서빙 엔진이 필요합니다. 다음 레슨은 vLLM 과 연속 배칭입니다. <a href="#l9">레슨 9</a></span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>

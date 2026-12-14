@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학습서 퀘스트 모드 목업</title>
+<meta name="claude:search" content="학습서에 넣을 퀘스트 모드 화면 시안입니다. 퀘스트 보드, 스테이지 지도, 레슨 미션 체크, 오답노트, 복습, 용어 카드, 보스전, 서재 화면을 휴대폰 크기 카드로 차례로 보여 줍니다. 게임처럼 단계를 깨며 공부하는 학습 앱 목업입니다.">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--ink:#152231;--muted:#566578;--line:#d6dee8;--accent:#a3361d;--accent-ink:#fff;--accent-soft:#fbe9e4;--amber:#9a5b00;--amber-soft:#fcefd7;--ok:#1b7443;--ok-soft:#e0f3e8;--bad:#a8271f;--bad-soft:#fbe4e1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151d;--surface:#17202b;--ink:#e4ebf3;--muted:#9aa9ba;--line:#2a3644;--accent:#f09a85;--accent-ink:#0b1420;--accent-soft:#3a221c;--amber:#f0b45a;--amber-soft:#33281a;--ok:#5fcf8f;--ok-soft:#173024;--bad:#f08a80;--bad-soft:#3a1d1b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:460px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 4px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px}
+.shot{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.cap{font-size:13px;color:var(--muted);margin:0 0 26px;padding:0 4px}
+.cap b{color:var(--ink)}
+.no{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{justify-content:space-between}
+.rank{font-weight:700;font-size:17px}
+.sub{font-size:12.5px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pill{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill.hot{background:var(--amber-soft);color:var(--amber);border-color:transparent;font-weight:700}
+.q{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.q .t{flex:1;min-width:0}
+.q .t b{display:block}
+.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:6px 12px;white-space:nowrap}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700}
+.map{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}
+.st{flex:0 0 54px;text-align:center;font-size:11px;color:var(--muted)}
+.st i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 3px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:700;font-size:15px;color:var(--muted)}
+.st.clr i{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.st.now i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 4px var(--accent-soft)}
+.st.boss i{border-style:dashed;border-radius:12px}
+.star{color:var(--amber);letter-spacing:1px}
+.star s{color:var(--line);text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+.chip.on{background:var(--ok-soft);color:var(--ok);border-color:transparent;font-weight:700}
+.chip.cur{border-color:var(--accent);color:var(--accent);font-weight:700}
+.opt{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:6px 0;font-size:14px}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt.good{background:var(--ok-soft);border-color:var(--ok)}
+.fb{font-size:13px;background:var(--amber-soft);color:var(--ink);border-radius:9px;padding:8px 10px;margin-top:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 -14px 10px;padding:0 10px;overflow-x:auto}
+.tab{font-size:13px;padding:8px 10px;color:var(--muted);white-space:nowrap}
+.tab.on{color:var(--accent);font-weight:700;border-bottom:2px solid var(--accent)}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px 14px;text-align:center;margin:8px 0}
+.card .blur{filter:blur(5px);user-select:none}
+.bk{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.bk .n{flex:1;min-width:0;font-weight:600}
+.mini{width:70px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--accent)}
+ul.pt{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>퀘스트 모드 목업</h1>
+<p class="lede">AI 학습서 22권, AI 활용 마스터, Splunk 에 같이 들어갈 화면입니다. 숫자는 예시입니다.</p>
+
+<span class="no">1 · 책 첫 화면: 퀘스트 보드</span>
+<div class="shot">
+  <div class="row sp"><span class="rank">탐험가 Lv.3</span><span class="pill hot">🔥 연속 4일</span></div>
+  <div class="bar"><i style="width:62%"></i></div>
+  <div class="row sp sub"><span>경험치 310 / 500</span><span class="star">★ 11 <s>/ 33</s></span></div>
+  <div class="q"><div class="t"><b>오늘 복습 2개</b><span class="sub">3일 전 임베딩, 7일 전 토큰화</span></div><button class="btn pri">시작</button></div>
+  <div class="q"><div class="t"><b>다음 스테이지 5</b><span class="sub">BERT·GPT와 사전학습 · 약 15분</span></div><button class="btn">이어 하기</button></div>
+  <div class="q"><div class="t"><b>오답 3개 다시 풀기</b><span class="sub">맞히면 오답노트에서 해결 처리</span></div><button class="btn">풀기</button></div>
+</div>
+<p class="cap"><b>열면 오늘 할 일 3가지가 먼저 보입니다.</b> 밀려도 벌점은 없습니다. 지금까지의 완료 기록은 그대로 이어집니다.</p>
+
+<span class="no">2 · 스테이지 지도</span>
+<div class="shot">
+  <div class="map">
+    <div class="st clr"><i>1</i><span class="star">★★★</span></div>
+    <div class="st clr"><i>2</i><span class="star">★★<s>★</s></span></div>
+    <div class="st clr"><i>3</i><span class="star">★★★</span></div>
+    <div class="st clr"><i>4</i><span class="star">★<s>★★</s></span></div>
+    <div class="st now"><i>5</i>지금</div>
+    <div class="st"><i>6</i></div>
+    <div class="st"><i>7</i></div>
+    <div class="st boss"><i>보스</i>모의 10문제</div>
+  </div>
+  <ul class="pt"><li>별 1: 끝까지 읽고 완료 표시</li><li>별 2: 퀴즈를 모두 맞힘</li><li>별 3: 실습과 미션까지 체크</li></ul>
+</div>
+<p class="cap"><b>레슨이 스테이지가 됩니다.</b> 별이 빈 곳을 누르면 그 레슨의 안 한 곳으로 바로 갑니다. 순서는 권장일 뿐 잠그지 않습니다.</p>
+
+<span class="no">3 · 레슨 안: 미션 체크</span>
+<div class="shot">
+  <div class="row sp"><b>스테이지 5 · BERT·GPT와 사전학습</b><span class="star">★<s>★★</s></span></div>
+  <div class="chips">
+    <span class="chip on">개념 ✓</span><span class="chip on">쉬운 예시 ✓</span><span class="chip on">역사 ✓</span><span class="chip cur">실습</span><span class="chip">미션</span><span class="chip">퀴즈 1/4</span>
+  </div>
+  <div class="row sp"><span class="sub">6칸 중 3칸 완료 · 남은 시간 약 9분</span><button class="btn pri">안 한 곳으로</button></div>
+</div>
+<p class="cap"><b>레슨 제목 아래에 체크 줄이 생깁니다.</b> 읽은 곳과 맞힌 퀴즈는 자동으로 체크됩니다. 실습과 미션은 끝에 있는 "했어요"를 누릅니다. 빠뜨린 칸이 한눈에 보입니다.</p>
+
+<span class="no">4 · 퀴즈: 틀리면 오답노트로</span>
+<div class="shot">
+  <b>Q2. 인과 마스크가 막는 것은?</b>
+  <div class="opt bad">① 앞 토큰을 보는 것</div>
+  <div class="opt">② 뒤 토큰을 보는 것</div>
+  <div class="opt">③ 같은 토큰을 보는 것</div>
+  <div class="fb"><b>자주 틀리는 이유</b> 앞은 봐도 됩니다. 아직 안 쓴 글자를 미리 보는 것을 막습니다. <span class="sub">오답노트에 담았습니다. 3일 뒤 다시 나옵니다.</span></div>
+  <div class="row sp" style="margin-top:8px"><span class="sub">한 번에 맞히면 경험치 +10, 다시 맞히면 +5</span></div>
+</div>
+<p class="cap"><b>틀린 문제는 자동으로 모입니다.</b> 틀린 날짜와 횟수가 남고, 다시 풀어 맞히면 "해결"로 바뀝니다.</p>
+
+<span class="no">5 · 퀘스트 메뉴 (화면 아래 버튼)</span>
+<div class="shot">
+  <div class="tabs"><span class="tab">오늘</span><span class="tab">오답노트 3</span><span class="tab on">용어 카드</span><span class="tab">보스전</span><span class="tab">기록</span></div>
+  <div class="card"><div class="sub">뜻을 보고 용어를 떠올려 보세요</div><p style="margin:8px 0">글자를 모델이 다루는 조각 번호로 바꾸는 일</p><b class="blur">토큰화 (tokenization)</b><div class="sub" style="margin-top:6px">누르면 보입니다</div></div>
+  <div class="row" style="justify-content:center"><button class="btn">몰라요</button><button class="btn">애매해요</button><button class="btn pri">알아요</button></div>
+</div>
+<p class="cap"><b>용어 카드</b>는 책 끝 용어집으로 자동으로 만듭니다. 몰라요는 곧 다시, 알아요는 1·3·7·14·30일 뒤에 나옵니다. <b>보스전</b>은 책 전체 퀴즈에서 10문제를 섞어 내고 8개 이상이면 책 클리어입니다. <b>기록</b>에는 정답률과 공부한 날 달력이 있습니다.</p>
+
+<span class="no">6 · 책 목록 화면 (AI 묶음 첫 화면)</span>
+<div class="shot">
+  <div class="row sp"><span class="rank">전체 진도 41%</span><span class="pill">★ 96 / 720</span></div>
+  <div class="q"><div class="t"><b>이어서 하기</b><span class="sub">LLM 생성형AI · 스테이지 5</span></div><button class="btn pri">가기</button></div>
+  <div class="bk"><span class="n">AI 수학</span><span class="mini"><i style="width:100%"></i></span><span class="pill">클리어</span></div>
+  <div class="bk"><span class="n">머신러닝</span><span class="mini"><i style="width:73%"></i></span><span class="pill">8/11</span></div>
+  <div class="bk"><span class="n">LLM 생성형AI</span><span class="mini"><i style="width:36%"></i></span><span class="pill">복습 2</span></div>
+  <div class="bk"><span class="n">에이전트 공학</span><span class="mini"><i style="width:0%"></i></span><span class="pill">새 책</span></div>
+</div>
+<p class="cap"><b>22권 전체가 한 판으로 보입니다.</b> 18장 로드맵 순서대로 다음에 할 책과 복습할 책을 알려 줍니다. 빠진 책이 없는지 여기서 확인합니다.</p>
+</div>
+</body>
+</html>
