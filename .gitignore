@@ -8,6 +8,8 @@
 !/ai-dlc/
 !/ai-native-kpi/
 !/index.html
+!/cuda/
+!/ghpages.py
 !/.nojekyll
 *.bak*
 __pycache__/

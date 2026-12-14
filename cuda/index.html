@@ -1,0 +1,1947 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CUDA 프로그래밍 완전 정복</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="GPU 스레드 수천 개에게 일을 나누는 법. 커널·블록·메모리·경쟁 상태·성능·디버깅을 실습과 함께 10레슨으로.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: 한 줄 읽기 컬럼(최대 720px) + 상단 고정 진도바 + 레슨 카드. 프로세스 ID는 모노 칩, 레벨은 사다리 색 */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152231; --muted:#566578; --line:#d6dee8;
+  --accent:#1c5aa0; --accent-ink:#ffffff; --accent-soft:#e2ecf8;
+  --amber:#9a5b00; --amber-soft:#fcefd7;
+  --ok:#1b7443; --ok-soft:#e0f3e8; --bad:#a8271f; --bad-soft:#fbe4e1;
+  --code:#ebf0f5;
+  --on-lv:#ffffff; --l1:#3d8b5a; --l2:#2f7f9e; --l3:#3c64b4; --l4:#6a4fb0; --l5:#a2447a; --l6:#b4502a;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151d; --surface:#17202b; --ink:#e4ebf3; --muted:#9aa9ba; --line:#2a3644;
+  --accent:#6aa5ec; --accent-ink:#0b1420; --accent-soft:#1c2c40;
+  --amber:#f0b45a; --amber-soft:#33281a;
+  --ok:#5fcf8f; --ok-soft:#173024; --bad:#f08a80; --bad-soft:#3a1d1b;
+  --code:#1f2a37;
+  --on-lv:#0f151d; --l1:#63c189; --l2:#5bb3d4; --l3:#7d9ef0; --l4:#a68cf0; --l5:#e07fb5; --l6:#ef8f63;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f151d; --surface:#17202b; --ink:#e4ebf3; --muted:#9aa9ba; --line:#2a3644;
+  --accent:#6aa5ec; --accent-ink:#0b1420; --accent-soft:#1c2c40;
+  --amber:#f0b45a; --amber-soft:#33281a;
+  --ok:#5fcf8f; --ok-soft:#173024; --bad:#f08a80; --bad-soft:#3a1d1b;
+  --code:#1f2a37;
+  --on-lv:#0f151d; --l1:#63c189; --l2:#5bb3d4; --l3:#7d9ef0; --l4:#a68cf0; --l5:#e07fb5; --l6:#ef8f63;
+  color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.72;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:var(--accent)}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+code{background:var(--code);padding:.08em .35em;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.top .name{font-weight:700;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.prog .bar{width:64px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn:focus-visible,.opt:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#toc{border-top:1px solid var(--line);max-height:70vh;overflow:auto}
+#toc ol{list-style:none;margin:0;padding:8px 0 14px}
+#toc li a{display:flex;gap:10px;align-items:baseline;padding:7px 0;text-decoration:none;color:var(--ink);font-size:15px}
+#toc li a .lvd{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--muted);min-width:24px}
+#toc li a.done::after{content:"완료";margin-left:auto;font-size:11px;color:var(--ok);font-weight:600}
+/* hero */
+.hero{padding-block:28px 8px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.2;margin:.3em 0 .4em;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(22px,5.4vw,27px);line-height:1.3;margin:.2em 0 .5em;text-wrap:balance}
+h3{font-size:18px;line-height:1.4;margin:1.6em 0 .5em;text-wrap:balance}
+h4{font-size:16px;margin:1.2em 0 .3em}
+p{margin:.6em 0}
+.lede{font-size:17px;color:var(--muted)}
+.how{display:grid;gap:8px;margin:18px 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.how b{color:var(--accent)}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:14px 0 4px}
+.ladder span{font-family:var(--f-mono);font-size:11px;font-weight:600;text-align:center;padding:6px 0;border-radius:6px;color:var(--on-lv)}
+.ladder-cap{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:11px;color:var(--muted);text-align:center}
+/* lesson */
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 18px;margin:22px 0;min-width:0}
+.lesson.is-done{border-color:var(--ok)}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.lv{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--on-lv);padding:3px 8px;border-radius:5px;letter-spacing:.03em}
+.lv1{background:var(--l1)}.lv2{background:var(--l2)}.lv3{background:var(--l3)}.lv4{background:var(--l4)}.lv5{background:var(--l5)}.lv6{background:var(--l6)}
+.lnum{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.blk{margin-top:18px}
+.blk>.lab{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+.why-box{background:var(--accent-soft);border-radius:10px;padding:12px 14px}
+.why-box p{margin:.2em 0}
+.analogy{border-left:3px solid var(--amber);padding:2px 0 2px 14px}
+.key{display:grid;gap:10px;padding:0;margin:0;list-style:none;counter-reset:k}
+.key li{background:var(--bg);border-radius:10px;padding:10px 12px 10px 42px;position:relative;counter-increment:k}
+.key li::before{content:counter(k);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--f-mono);font-size:12px;font-weight:600;display:grid;place-items:center}
+.term{font-weight:700}
+.gloss{color:var(--muted);font-size:.92em}
+ul.plain{padding-left:1.2em;margin:.5em 0}
+ul.plain li{margin:.25em 0}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.id,th.id{font-family:var(--f-mono);white-space:nowrap;font-size:13px;color:var(--accent);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-family:var(--f-mono);font-size:12.5px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.amb{background:var(--amber-soft);color:var(--amber)}
+.note{background:var(--amber-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.note b{color:var(--amber)}
+.proc{border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.proc summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:baseline;list-style:none}
+.proc summary::-webkit-details-marker{display:none}
+.proc summary .pid{font-family:var(--f-mono);font-weight:600;color:var(--accent);font-size:14px;min-width:52px}
+.proc summary .pn{font-weight:600;flex:1;min-width:0}
+.proc summary::after{content:"+";font-family:var(--f-mono);color:var(--muted)}
+.proc[open] summary::after{content:"−"}
+.proc .pbody{padding:0 14px 12px;border-top:1px solid var(--line);font-size:15px}
+.proc .pbody ol{padding-left:1.3em;margin:.4em 0}
+.proc .pbody ol li{margin:.2em 0}
+.bp{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+figure{margin:14px 0}
+figure .svgbox{overflow-x:auto;background:var(--bg);border-radius:10px;padding:8px}
+figure svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.vbox{fill:var(--surface);stroke:var(--accent);stroke-width:1.2}
+.vbox.r{stroke:var(--ok)}
+.vbox.top{stroke:var(--amber)}
+.vt{fill:var(--ink);font-family:var(--f-mono);font-size:10.5px;font-weight:600}
+.vs{fill:var(--muted);font-family:var(--f-body);font-size:8.5px}
+.vl{stroke:var(--muted);stroke-width:1;fill:none}
+.vd{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.vlab{fill:var(--muted);font-family:var(--f-body);font-size:9px}
+/* capability ladder */
+.cap{display:grid;gap:6px;margin:12px 0}
+.cap div{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;background:var(--bg);border-radius:8px;padding:8px 10px}
+.cap b{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.cap small{display:block;color:var(--muted);font-size:13px}
+.scale{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 4px;font-family:var(--f-mono);font-size:12px;font-weight:600}
+.scale span{display:grid;place-items:center;color:var(--ink)}
+.scale .n{flex:15;background:var(--bad-soft)}.scale .p{flex:35;background:var(--amber-soft)}.scale .l{flex:35;background:var(--accent-soft)}.scale .f{flex:15;background:var(--ok-soft)}
+.scale-ax{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+/* mission & quiz */
+.mission{border:1.5px dashed var(--amber);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.mission .mt{font-weight:700;color:var(--amber)}
+.mission details{border-top:1px solid var(--line);padding:6px 0}
+.mission summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+.mission details.ans summary{color:var(--ok)}
+.mission details p,.mission details ul{font-size:15px}
+.quiz{background:var(--bg);border-radius:12px;padding:12px 14px;margin:10px 0}
+.quiz .q{margin:0 0 8px;font-weight:600}
+.quiz .q small{font-family:var(--f-mono);font-weight:600;color:var(--muted);margin-right:6px}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;font-size:15px;text-align:left;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.5}
+.opt.picked.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.picked.badp{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin-top:8px;font-size:15px}
+.fb .verdict{font-weight:700;margin:0}
+.quiz.right .verdict{color:var(--ok)}.quiz.wrong .verdict{color:var(--bad)}
+.link{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.link b{color:var(--accent);white-space:nowrap}
+.done-btn{margin-top:18px;width:100%;padding:11px;font-weight:600;border-radius:10px}
+.done-btn[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.gl dt{font-weight:700;margin-top:10px}
+.gl dt .mono{color:var(--accent)}
+.gl dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
+.back{font-size:14px}
+/* 재미·암기·역사·실제 사례 블록 (SKILL.md 2-1) */
+.hook{font-size:17px;font-weight:600;border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:10px 0 4px}
+.memo{background:var(--ok-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.memo b{color:var(--ok)}
+.memo p{margin:.3em 0}
+ol.chain{list-style:none;padding:0;margin:8px 0 8px 6px;border-left:2px solid var(--line)}
+ol.chain li{position:relative;padding:0 0 12px 16px;font-size:15px}
+ol.chain li::before{content:"";position:absolute;left:-6px;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+ol.chain li b{display:block;font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+ol.chain li em{font-style:normal;color:var(--muted)}
+.case{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px}
+.case b{display:block}
+.case .src{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+/* 쉬운 예시·따라 하는 실습 (SKILL.md 2-1 의 5, 6) */
+.ex{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.ex b{color:var(--accent)}
+.ex p{margin:.3em 0}
+.practice{border:1px solid var(--accent);border-radius:12px;padding:12px 14px}
+.practice .pt{font-weight:700;margin:0 0 2px}
+.practice .pm{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.practice ol.steps{padding-left:1.25em;margin:6px 0}
+.practice ol.steps>li{margin:8px 0;font-size:15px}
+.practice .out{display:block;font-family:var(--f-mono);font-size:13px;color:var(--ok);margin-top:2px}
+.practice .try{background:var(--amber-soft);border-radius:8px;padding:8px 12px;font-size:15px;margin:8px 0}
+.practice .try b{color:var(--amber)}
+.practice pre.code{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;overflow-x:auto;font-family:var(--f-mono);font-size:13px;line-height:1.5;white-space:pre;word-break:normal}
+.practice pre.code code{background:none;padding:0;font-size:inherit}
+.practice details{margin-top:6px}
+.practice summary{cursor:pointer;font-weight:600;color:var(--accent)}
+:root{--accent:#2E7D32;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#9BD46A;}}
+:root[data-theme="dark"]{--accent:#9BD46A;}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;font-family:var(--f-mono);font-size:13px;line-height:1.5;white-space:pre;word-break:normal}
+pre.code code{background:none;padding:0;font-size:inherit}
+
+
+
+/* 이어 보기 바 · 기록 지우기 */
+.resume{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom,0px)}
+.resume .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-block:10px}
+.resume p{margin:0;flex:1 1 200px;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.resume small{color:var(--muted);font-size:12px}
+.resume b{font-size:14.5px;overflow-wrap:anywhere}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.rec-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--line);padding:12px 0 16px}
+.rec-tools p{margin:0;flex-basis:100%;font-size:13px;color:var(--muted)}
+.rec-msg{font-size:13px;color:var(--ok)}
+
+
+
+/* 목차: 읽음 토글 · 읽은 날짜 · 책갈피 */
+#toc .wrap{display:block}
+#toc li.tk-li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+#toc li.tk-li:last-child{border-bottom:0}
+#toc li.tk-li a{flex:1;min-width:0;flex-wrap:wrap;row-gap:0}
+#toc li a.done::after{content:none}
+#toc .rd,#toc .here{flex-basis:100%;padding-left:34px;font-size:12px;line-height:1.4}
+#toc .rd{color:var(--ok)}
+#toc .here{color:var(--accent);font-weight:600}
+#toc .tk{flex:none;font:inherit;font-size:12.5px;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
+#toc .tk[aria-pressed="true"]{border-color:var(--ok);color:var(--ok);background:var(--ok-soft,transparent);font-weight:600}
+#toc .tk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+/* 코드 블록은 어디에 있어도 가로 넘침 없이 안에서 스크롤 */
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;max-width:100%;overflow-x:auto;font-family:var(--f-mono);font-size:13px;line-height:1.5;white-space:pre;word-break:normal}
+pre.code code{background:none;padding:0;font-size:inherit}
+
+</style>
+</head>
+<body data-key="cuda-study-v1">
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="https://claude.ai/artifact/N81iUU2eDHXYX62C9gEHLZ" aria-label="아티팩트 서재">←</a>
+    <span class="name">CUDA 프로그래밍 완전 정복</span>
+    <span class="prog"><span class="bar"><i id="prog-bar"></i></span><span id="prog-n">0/10</span></span>
+    <button class="btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">목차</button>
+  </div>
+  <nav id="toc" hidden>
+    <div class="wrap">
+      <ol>
+        <li><a href="#l1"><span class="lvd">L1</span>GPU는 왜 빠를까</a></li>
+        <li><a href="#l2"><span class="lvd">L1</span>첫 커널: 한 번 부르면 여덟 번 실행</a></li>
+        <li><a href="#l3"><span class="lvd">L2</span>스레드 · 블록 · 그리드</a></li>
+        <li><a href="#l4"><span class="lvd">L2</span>메모리 옮기기: 계산보다 이사가 느리다</a></li>
+        <li><a href="#l5"><span class="lvd">L3</span>2차원으로: 그림을 다루는 커널</a></li>
+        <li><a href="#l6"><span class="lvd">L3</span>경쟁 상태: 100만이 47이 된 날</a></li>
+        <li><a href="#l7"><span class="lvd">L4</span>메모리 계층과 공유 메모리</a></li>
+        <li><a href="#l8"><span class="lvd">L4</span>성능 재기와 다듬기</a></li>
+        <li><a href="#l9"><span class="lvd">L5</span>조용히 틀리는 GPU: 디버깅</a></li>
+        <li><a href="#l10"><span class="lvd">L6</span>라이브러리와 생태계</a></li>
+        <li><a href="#glossary"><span class="lvd">+</span>용어집 · 한 장 요약</a></li>
+      </ol>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="eyebrow">GPU 병렬 프로그래밍 · 입문부터 전문가까지</div>
+  <h1>CUDA 프로그래밍 완전 정복</h1>
+  <p class="lede">CUDA는 NVIDIA 그래픽카드(GPU)에게 계산을 시키는 방법입니다. 스레드 수천 개에게 일을 나눠 주는 생각법부터, 메모리 · 경쟁 상태 · 성능 측정 · 디버깅까지 열 개 레슨으로 차근차근 올라갑니다.</p>
+  <div class="how">
+    <div><b>공부 방법</b> 레슨 하나 = 약 15분. 훅 → 왜 필요할까 → 비유 → 핵심 3가지 → 쉬운 예시 → 역사 → 실제 사례 → 실습 → 미션 → 퀴즈 순서입니다.</div>
+    <div><b>실습 환경</b> 구글 Colab(무료)에서 "런타임 → 런타임 유형 변경 → T4 GPU"를 고르면 됩니다. 실습은 파이썬 라이브러리 CuPy 안에 <b>진짜 CUDA C 커널</b>을 써 넣는 방식이라, 컴파일러 설치 없이 휴대폰 브라우저로도 따라 할 수 있습니다.</div>
+    <div><b>사실 표시</b> 실습 코드는 모두 정리자 PC(GeForce RTX 3050 6GB, CuPy 14.2, 2026-11-25)에서 실행해 확인했습니다. 시간 숫자는 그 PC의 측정값이라 기기마다 다릅니다. 꾸민 예는 "가상 예시", 확인하지 못한 것은 "확인 필요"로 적었습니다.</div>
+    <div><b>진도</b> 레슨 끝의 "완료 표시"를 누르면 이 기기 브라우저에 저장됩니다.</div>
+  </div>
+  <div class="ladder" aria-hidden="true"><span class="lv1">L1</span><span class="lv2">L2</span><span class="lv3">L3</span><span class="lv4">L4</span><span class="lv5">L5</span><span class="lv6">L6</span></div>
+  <div class="ladder-cap"><span>입문</span><span>기초</span><span>이해</span><span>실무</span><span>심화</span><span>전문가</span></div>
+</section>
+
+<!-- ============ L1 ============ -->
+<section class="lesson" id="l1">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
+  <h2>GPU는 왜 빠를까</h2>
+  <p class="hook">숫자 1,000개를 계산시켰더니 CPU가 GPU보다 5배 빨랐습니다. 1,000만 개로 늘렸더니 이번엔 GPU가 12배 빨랐습니다. 같은 기계, 같은 계산인데 왜 승자가 바뀔까요? (정리자 PC 측정)</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>사진, 영상, AI 학습은 "똑같은 단순 계산을 엄청나게 많이" 해야 합니다. CPU(중앙처리장치)는 똑똑하지만 일꾼(코어)이 몇 명에서 수십 명뿐입니다. 일꾼이 수천 명인 GPU(그래픽처리장치)에게 이런 일을 맡기면 훨씬 빨리 끝납니다. <b>CUDA</b>는 그 GPU에게 일을 시키는 방법입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>시험지 채점을 생각해 보세요. CPU는 <b>수학 박사 8명</b>입니다. 어려운 서술형도 척척 풀지만 사람이 적습니다. GPU는 <b>○×만 매길 줄 아는 학생 수천 명</b>입니다. 한 명 한 명은 단순하지만, ○× 시험지 1,000만 장이라면 학생 수천 명이 압도적으로 빠릅니다. 대신 학생들을 강당에 모으고 시험지를 나눠 주는 데 시간이 걸립니다. 시험지가 10장뿐이면 박사 혼자 하는 게 낫습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">병렬(parallel) 처리</span>는 일을 여러 조각으로 나눠 동시에 하는 것입니다. 조각끼리 서로 기다릴 필요가 없을수록 잘 됩니다.</li>
+      <li><span class="term">GPU</span>는 원래 화면의 점(픽셀) 수백만 개를 동시에 칠하려고 만든 칩입니다. 그래서 "단순한 계산을 아주 많이 동시에" 하는 데 맞춰져 있습니다.</li>
+      <li><span class="term">CUDA</span>는 NVIDIA가 만든 GPU 범용 계산 플랫폼입니다. C/C++ 문법에 몇 가지 키워드를 더한 언어 확장, 컴파일러(<code>nvcc</code>), 라이브러리, 도구를 묶어 부르는 이름입니다. NVIDIA GPU에서만 돌아갑니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: CPU와 GPU 비교</div>
+    <div class="tbl"><table>
+      <tr><th>구분</th><th>CPU</th><th>GPU</th></tr>
+      <tr><td class="id">일꾼</td><td>적고 똑똑함</td><td>많고 단순함</td></tr>
+      <tr><td class="id">잘하는 일</td><td>순서가 중요한 복잡한 일</td><td>같은 계산의 대량 반복</td></tr>
+      <tr><td class="id">메모리</td><td>컴퓨터 주 메모리(RAM)</td><td>그래픽카드 전용 메모리</td></tr>
+      <tr><td class="id">약점</td><td>동시에 많이 못 함</td><td>일 나눠 주는 준비 비용</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>GPU가 지는 경우</b>: 데이터가 작을 때, 앞 계산 결과가 있어야 다음 계산을 할 수 있을 때, 조건 분기가 복잡할 때입니다.</li>
+      <li><b>GPU가 이기는 경우</b>: 배열의 칸마다 같은 계산을 하는 일(행렬, 이미지, 신경망)입니다. 이런 문제를 <b>데이터 병렬</b> 문제라고 부릅니다.</li>
+      <li>CUDA라는 이름은 원래 Compute Unified Device Architecture의 줄임말이었습니다. 지금은 그냥 CUDA라고 씁니다.</li>
+    </ul>
+    <div class="note"><b>헷갈리기 쉬운 점</b> GPU가 CPU를 대신하는 것이 아닙니다. 프로그램은 여전히 CPU에서 시작하고, CPU가 "이 부분만 GPU가 해 줘"라고 맡깁니다. 둘은 팀입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 급식실에서 학생 600명에게 밥을 퍼 줍니다. 조리사 1명이 30초에 1명씩 주면 5시간이 걸립니다. 배식구 20개를 열면 15분이면 끝납니다.</p><p>그런데 학생이 3명뿐이라면? 배식구 20개를 여는 준비 시간이 더 깁니다. 훅에서 숫자 1,000개일 때 CPU가 이긴 이유가 이것입니다. <b>일이 충분히 많아야</b> 일꾼이 많은 쪽이 이깁니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1999 · GeForce 256</b>NVIDIA가 이 제품을 내놓으며 "GPU"라는 말을 널리 알렸습니다. <em>그런데</em> 할 수 있는 일은 그림 그리기뿐이었습니다.</li>
+      <li><b>2000년대 초 · GPGPU 연구</b>연구자들이 계산 문제를 "그림 그리기인 척" 꾸며 GPU에 시키기 시작했습니다. <em>그런데</em> 그래픽 전문 지식이 없으면 쓸 수 없었습니다.</li>
+      <li><b>2004 · Ian Buck, Brook</b>스탠퍼드의 Ian Buck 등이 GPU를 일반 계산용으로 쓰는 언어 Brook을 SIGGRAPH에서 발표했습니다. <em>그런데</em> 연구용이라 제품에 바로 쓰기 어려웠습니다.</li>
+      <li><b>2006.11 · GeForce 8800 GTX</b>범용 계산의 기반이 된 G80 칩이 게임용 카드로 나왔습니다. <em>그런데</em> 그 위에서 돌릴 공식 프로그래밍 도구가 필요했습니다.</li>
+      <li><b>2007.6 · CUDA 1.0</b>C 언어에 키워드 몇 개만 더하면 GPU 프로그램을 짤 수 있게 됐습니다. 다음 레슨에서 그 첫 프로그램을 직접 돌려 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>GPU 2장으로 5~6일, 딥러닝의 전환점</b>2012년 이미지 인식 대회에서 우승한 신경망 AlexNet은 GeForce GTX 580 3GB 두 장으로 학습했습니다. 논문은 학습에 5~6일이 걸렸다고 적었습니다. 이 결과 이후 딥러닝 연구가 GPU 중심으로 옮겨 갔습니다.<small class="src">출처: Krizhevsky, Sutskever, Hinton, "ImageNet Classification with Deep Convolutional Neural Networks", NIPS 2012</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">CPU와 GPU를 직접 겨뤄 보기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 10분</p>
+      <ol class="steps">
+        <li>Colab에서 새 노트를 열고 "런타임 → 런타임 유형 변경 → T4 GPU"를 고릅니다. 첫 셀에서 GPU와 CuPy를 확인합니다.<pre class="code"><code>!nvidia-smi
+import cupy as cp
+print(cp.__version__)</code></pre><span class="out">관찰할 점: GPU 이름과 메모리 크기가 표로 나오고, CuPy 버전이 출력됩니다. import가 실패하면 !pip install cupy-cuda12x 를 먼저 실행하세요 (Colab 기본 설치 여부는 확인 필요)</span></li>
+        <li>같은 계산을 NumPy(CPU)와 CuPy(GPU)로 하고 시간을 잽니다.<pre class="code"><code>import numpy as np, cupy as cp, time
+
+def compare(n):
+    a = np.random.rand(n).astype(np.float32)
+    t = time.perf_counter()
+    r = np.sqrt(a) * 2 + 1
+    cpu = time.perf_counter() - t
+
+    g = cp.asarray(a)                   # CPU 메모리 -&gt; GPU 메모리
+    cp.sqrt(g) * 2 + 1                  # 첫 실행은 준비 시간이 섞여서 한 번 버립니다
+    cp.cuda.Stream.null.synchronize()
+    t = time.perf_counter()
+    r2 = cp.sqrt(g) * 2 + 1
+    cp.cuda.Stream.null.synchronize()   # GPU가 끝날 때까지 기다림
+    gpu = time.perf_counter() - t
+    print(f"n={n:&gt;10,}  CPU {cpu*1000:8.3f} ms   GPU {gpu*1000:8.3f} ms")
+
+compare(1_000)
+compare(10_000_000)</code></pre><span class="out">정리자 PC 결과: n=1,000 은 CPU 0.055 ms / GPU 0.291 ms, n=10,000,000 은 CPU 21.838 ms / GPU 1.787 ms. 숫자는 기기마다 다릅니다</span></li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>compare(100_000)</code> 을 추가해 보세요. CPU와 GPU의 승패가 바뀌는 크기가 어디쯤인지 찾아봅시다.</p>
+      <details><summary>결과 확인</summary><p>작은 배열에서는 GPU에 일을 넘기는 준비 비용이 계산 시간보다 커서 CPU가 이깁니다. 배열이 커질수록 GPU가 앞섭니다. 승패가 바뀌는 지점은 기기와 계산 종류에 따라 다릅니다. 이 감각이 "언제 GPU를 쓸까"의 출발점입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>박사 8명, 학생 수천 명</b> CPU는 적고 똑똑한 일꾼, GPU는 많고 단순한 일꾼입니다.</p><p><b>일이 많아야 GPU</b> 시험지 10장은 박사가, 1,000만 장은 학생들이 빠릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 1</div>
+    <div class="mission">
+      <p class="mt">내기: 어느 쪽이 GPU에 맞을까</p>
+      <p>친구가 두 가지 일을 GPU로 빠르게 하고 싶어 합니다. (가) 사진 4,000만 픽셀을 각각 밝게 만들기. (나) 1번째 답으로 2번째를, 2번째 답으로 3번째를 구하는 식으로 100만 번 이어 계산하기. 어느 쪽에 걸겠습니까? 이유도 한 문장으로 적어 보세요.</p>
+      <details><summary>힌트 1</summary><p>학생 수천 명이 "서로 기다리지 않고" 동시에 할 수 있는 일은 어느 쪽인가요?</p></details>
+      <details><summary>힌트 2</summary><p>(나)는 앞 사람이 끝나야 다음 사람이 시작할 수 있습니다. 일꾼이 많아도 줄을 서야 합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(가)입니다. 픽셀마다 계산이 독립이라 수천 스레드가 동시에 할 수 있습니다. (나)는 앞 결과가 있어야 다음을 계산할 수 있어 동시에 나눌 수 없습니다. 이런 일은 CPU가 낫습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>GPU가 CPU보다 유리한 일은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="순서대로 이어지는 일은 동시에 나눌 수 없어 일꾼이 많아도 소용없습니다.">앞 결과가 필요한 계산을 차례로 잇기</button>
+        <button class="opt" type="button" data-ok>배열의 칸마다 같은 계산을 대량으로 하기</button>
+        <button class="opt" type="button" data-why="작은 일은 GPU에 넘기는 준비 비용이 더 큽니다.">숫자 10개 더하기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. ○× 시험지 1,000만 장을 학생 수천 명에게 나눠 주는 장면을 떠올리세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>CUDA에 대한 설명으로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>NVIDIA GPU에 범용 계산을 시키는 플랫폼이다</button>
+        <button class="opt" type="button" data-why="CUDA는 NVIDIA GPU 전용입니다. 여러 회사 GPU를 겨냥한 표준은 OpenCL, SYCL 등입니다.">모든 회사의 GPU에서 똑같이 돌아가는 표준이다</button>
+        <button class="opt" type="button" data-why="CPU를 대신하지 않습니다. CPU가 일부 계산을 GPU에 맡기는 구조입니다.">CPU 없이 GPU만으로 프로그램을 실행하는 운영체제다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. CUDA = 언어 확장 + 컴파일러 + 라이브러리 + 도구 묶음, 그리고 NVIDIA 전용입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실습에서 숫자 1,000개일 때 GPU가 더 느렸던 가장 큰 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="같은 GPU가 1,000만 개에서는 훨씬 빨랐습니다. 고장이 아닙니다.">GPU가 고장 나서</button>
+        <button class="opt" type="button" data-why="제곱근 계산은 GPU도 잘합니다.">GPU는 제곱근을 계산하지 못해서</button>
+        <button class="opt" type="button" data-ok>일을 넘기고 시작하는 고정 비용이 계산 시간보다 커서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 배식구 20개를 여는 준비 시간은 학생이 3명이든 600명이든 듭니다. 일이 작으면 준비 비용만 남습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>GPU가 언제 빠른지 알았습니다. 다음 레슨에서는 GPU 스레드에게 시킬 함수, 곧 "커널"을 처음으로 직접 써 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L2 ============ -->
+<section class="lesson" id="l2">
+  <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
+  <h2>첫 커널: 한 번 부르면 여덟 번 실행</h2>
+  <p class="hook">함수를 딱 한 번 불렀습니다. 반복문도 없습니다. 그런데 그 함수가 여덟 번 실행됐고, 여덟 번 모두 다른 답을 냈습니다. 어떻게 된 일일까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>보통 프로그램은 "이 일을 0번부터 7번까지 차례로 해라"라고 반복문을 씁니다. GPU에서는 생각을 뒤집습니다. <b>"너희 8명, 각자 자기 번호에 맞는 일을 해라"</b>라고 한 번만 말합니다. 이 생각법이 CUDA의 전부라고 해도 지나치지 않습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>운동장에 학생 8명이 번호표(0~7)를 달고 서 있습니다. 선생님이 확성기로 한 번 외칩니다. "자기 번호에 10을 곱해서 자기 칸에 적어라!" 8명이 동시에 움직이고, 칠판에는 0, 10, 20 … 70이 적힙니다. 선생님의 외침이 <b>커널</b>, 학생이 <b>스레드</b>, 번호표가 <b>threadIdx</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">호스트(host)와 디바이스(device)</span>. 호스트는 CPU와 그 메모리, 디바이스는 GPU와 그 메모리입니다. 프로그램은 호스트에서 시작해 디바이스에 일을 맡깁니다.</li>
+      <li><span class="term">커널(kernel)</span>은 GPU에서 실행되는 함수입니다. 앞에 <code>__global__</code> 을 붙이고, 반환형은 반드시 <code>void</code> 입니다. 결과는 돌려주는 대신 메모리에 적습니다.</li>
+      <li><span class="term">스레드(thread)</span>는 커널을 실행하는 일꾼 하나입니다. 모든 스레드가 <b>같은 코드</b>를 실행하되, <code>threadIdx</code> 로 자기 번호를 알아내 <b>다른 칸</b>을 맡습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 커널 한 줄씩 읽기</div>
+<pre class="code"><code>__global__ void hello(int* out) {
+    int i = threadIdx.x;   // 나는 몇 번인가
+    out[i] = i * 10;       // 내 칸에만 쓴다
+}</code></pre>
+    <ul class="plain">
+      <li><b>C++로 부를 때</b>: <code>hello&lt;&lt;&lt;1, 8&gt;&gt;&gt;(dev);</code> 꺾쇠 세 개 안의 숫자는 "블록 1개, 블록당 스레드 8개"입니다. 블록은 다음 레슨에서 배웁니다.</li>
+      <li><b>CuPy로 부를 때</b>: <code>hello((1,), (8,), (out,))</code> 같은 뜻입니다. 이 책의 실습은 이 방식을 씁니다.</li>
+      <li><b><code>extern "C"</code></b>: CuPy 실습 코드에만 붙습니다. CuPy가 함수 이름으로 커널을 찾을 수 있게 해 주는 표시입니다.</li>
+      <li><b>함수 종류 표시</b>: <code>__global__</code> 은 호스트가 부르는 커널, <code>__device__</code> 는 커널 안에서 부르는 GPU용 보조 함수, <code>__host__</code> 는 CPU용 함수입니다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>순서</th><th>CUDA 프로그램의 기본 흐름</th></tr>
+      <tr><td class="id">1</td><td>GPU 메모리를 빌린다</td></tr>
+      <tr><td class="id">2</td><td>입력 데이터를 GPU로 복사한다</td></tr>
+      <tr><td class="id">3</td><td>커널을 실행한다</td></tr>
+      <tr><td class="id">4</td><td>결과를 CPU로 복사해 온다</td></tr>
+      <tr><td class="id">5</td><td>GPU 메모리를 돌려준다</td></tr>
+    </table></div>
+    <div class="note"><b>헷갈리기 쉬운 점</b> 커널 안에서 <code>return 값;</code> 으로 결과를 돌려줄 수 없습니다. 스레드 8개가 동시에 값을 돌려주면 누구 것을 받을지 정할 수 없기 때문입니다. 그래서 각자 정해진 칸에 적습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 반복문 방식은 선생님 혼자 8개 칸을 돌며 적는 것입니다. <code>for i in 0..7: 칸[i] = i*10</code></p><p>커널 방식은 학생 8명에게 같은 쪽지를 나눠 주는 것입니다. 쪽지에는 "네 번호 × 10을 네 칸에"라고만 적혀 있습니다. 쪽지 내용이 곧 <b>반복문의 몸통</b>이고, 반복 변수 <code>i</code> 가 <b>스레드 번호</b>로 바뀐 것입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2007 · CUDA 1.0</b>2월 베타를 거쳐 6월에 1.0이 나왔습니다. C 문법에 <code>__global__</code> 같은 키워드만 더해 배우기 쉬웠습니다. <em>그런데</em> NVIDIA GPU에서만 돌았습니다.</li>
+      <li><b>2008.12 · OpenCL 1.0</b>Khronos 그룹이 여러 회사 칩에서 도는 표준을 냈습니다. <em>그런데</em> 범용성을 위해 준비 코드가 길어졌습니다.</li>
+      <li><b>2000년대 말 · PyCUDA</b>파이썬 안에 커널 코드를 문자열로 넣어 실행하는 방식이 나왔습니다. <em>그런데</em> 메모리 관리는 여전히 손이 많이 갔습니다.</li>
+      <li><b>2010년대 · CuPy</b>일본 Preferred Networks가 딥러닝 프레임워크 Chainer의 부품으로 만든 라이브러리입니다. NumPy처럼 쓰면서 필요할 때만 커널을 직접 넣을 수 있습니다. <em>그런데</em> 어느 방식이든 "스레드를 몇 명, 어떻게 묶어 부를지"는 직접 정해야 합니다. 다음 레슨의 주제입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>게임 카드로 나온 계산기</b>GeForce 8800 GTX는 2006년 11월 8일 599달러짜리 게임용 카드로 출시됐습니다. 이듬해 2월 CUDA SDK 베타가, 6월에 CUDA 1.0이 나오면서 같은 카드가 과학 계산에도 쓰이기 시작했습니다.<small class="src">출처: Jon Peddie Research, "8800 GTX laid AI computing foundation"</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">내 손으로 첫 커널 돌리기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 10분</p>
+      <ol class="steps">
+        <li>새 셀에 아래 코드를 넣고 실행합니다. 작은따옴표 세 개 사이가 진짜 CUDA C 코드입니다.<pre class="code"><code>import cupy as cp
+
+code = r'''
+extern "C" __global__ void hello(int* out) {
+    int i = threadIdx.x;      // 나는 몇 번 스레드인가
+    out[i] = i * 10;          // 내 칸에만 쓴다
+}
+'''
+hello = cp.RawKernel(code, "hello")
+out = cp.zeros(8, dtype=cp.int32)
+hello((1,), (8,), (out,))     # (블록 1개), (블록당 스레드 8개), (인자)
+print(out)</code></pre><span class="out">예상 결과: [ 0 10 20 30 40 50 60 70]</span></li>
+        <li>코드에 반복문이 하나도 없다는 것을 확인합니다. 그런데도 8개 칸이 모두 채워졌습니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>hello((1,), (8,), (out,))</code> 의 8을 4로 바꿔 실행해 보세요. 그다음 <code>i * 10</code> 을 <code>i * i</code> 로 바꿔 보세요.</p>
+      <details><summary>결과 확인</summary><p>스레드를 4명만 부르면 <code>[ 0 10 20 30  0  0  0  0]</code> 이 됩니다. 뒤 4칸은 아무도 맡지 않아 0으로 남습니다. <code>i * i</code> 로 바꾸고 8명을 부르면 <code>[ 0  1  4  9 16 25 36 49]</code> 입니다. 스레드 수가 곧 "몇 칸을 채우느냐"입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>호스트는 사장, 디바이스는 공장</b> 사장(CPU)이 주문하고 공장(GPU)이 찍어 냅니다.</p><p><b>커널 = 반복문의 몸통</b> for 문은 사라지고, 몸통만 남아 스레드 수만큼 동시에 실행됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 2</div>
+    <div class="mission">
+      <p class="mt">틀린 곳 찾기</p>
+      <p>아래 커널에는 규칙 위반이 두 군데 있습니다. 찾아서 고쳐 보세요.</p>
+<pre class="code"><code>int square(int* out) {
+    int i = threadIdx.x;
+    return i * i;
+}</code></pre>
+      <details><summary>힌트 1</summary><p>호스트가 부르는 커널에는 어떤 표시가 붙어야 했나요?</p></details>
+      <details><summary>힌트 2</summary><p>스레드 여러 개가 동시에 값을 "돌려주면" 누가 받나요? 결과는 어디에 두어야 하나요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>첫째, <code>__global__</code> 이 없습니다. 둘째, 커널은 <code>void</code> 여야 하고 <code>return</code> 으로 값을 돌려줄 수 없습니다. 고친 모습은 <code>__global__ void square(int* out) { int i = threadIdx.x; out[i] = i * i; }</code> 입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>CUDA에서 "디바이스"가 가리키는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>GPU와 GPU의 메모리</button>
+        <button class="opt" type="button" data-why="CPU와 주 메모리는 호스트입니다.">CPU와 주 메모리</button>
+        <button class="opt" type="button" data-why="키보드·마우스 같은 주변 장치를 뜻하지 않습니다.">키보드와 마우스</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 사장(호스트)이 주문하고 공장(디바이스)이 계산합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>커널이 결과를 <code>return</code> 하지 않고 메모리에 적는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="GPU도 정수를 다룹니다. 실습에서 int 배열을 썼습니다.">GPU는 정수를 다룰 수 없어서</button>
+        <button class="opt" type="button" data-why="속도 때문이 아니라 구조 때문입니다. 받을 사람이 하나인데 돌려주는 스레드가 여럿입니다.">return 이 메모리 쓰기보다 느려서</button>
+        <button class="opt" type="button" data-ok>수많은 스레드가 동시에 실행되어 반환값 하나로 받을 수 없어서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 학생 8명이 동시에 답을 외치면 못 알아듣습니다. 각자 자기 칸에 적게 합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실습에서 스레드를 8명이 아닌 4명만 불렀더니 뒤 4칸이 0이었습니다. 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="오류는 나지 않았습니다. 정상 실행입니다.">커널이 오류로 중단되어서</button>
+        <button class="opt" type="button" data-ok>4~7번 칸을 맡을 스레드가 만들어지지 않아서</button>
+        <button class="opt" type="button" data-why="스레드는 자기 번호의 칸만 씁니다. 다른 칸을 지우지 않습니다.">0~3번 스레드가 뒤 칸을 지워서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 번호표 4~7을 단 학생이 없으니 그 칸은 처음 값(0) 그대로입니다. 일의 양만큼 스레드를 불러야 합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>스레드 8명은 한 줄로 세우면 됩니다. 그런데 100만 명이라면? 다음 레슨에서는 스레드를 반(블록)으로 묶고 전교 번호를 계산하는 법을 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L3 ============ -->
+<section class="lesson" id="l3">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
+  <h2>스레드 · 블록 · 그리드</h2>
+  <p class="hook">할 일은 10개인데 스레드를 12명 불렀습니다. 남는 2명은 무엇을 해야 할까요? 답을 틀리면 프로그램이 남의 메모리를 망가뜨립니다.</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>스레드 한 묶음(블록)에는 최대 1,024명까지만 들어갑니다. 배열이 100만 칸이면 한 묶음으로는 모자랍니다. 그래서 스레드를 <b>블록</b>으로 묶고, 블록을 여러 개 모아 <b>그리드</b>를 만듭니다. 이때 각 스레드가 "전체에서 나는 몇 번째인가"를 계산할 줄 알아야 자기 칸을 찾습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>학교를 떠올리세요. <b>학교 전체가 그리드</b>, <b>반이 블록</b>, <b>학생이 스레드</b>입니다. 모든 반의 인원은 같습니다. 한 반이 4명이라면, 2반(0부터 세어 2번째 반)의 1번 학생의 전교 번호는 2 × 4 + 1 = 9번입니다. 학생은 "몇 반 몇 번"만 알고 있으므로, 전교 번호는 스스로 계산해야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">스레드 &lt; 블록 &lt; 그리드</span>. 커널을 부를 때 "블록 몇 개, 블록당 스레드 몇 명"을 정합니다. 총 스레드 수는 둘의 곱입니다.</li>
+      <li><span class="term">전역 번호 공식</span> <code>i = blockIdx.x * blockDim.x + threadIdx.x</code>. 반 번호 × 반 인원 + 내 번호입니다. CUDA 코드에서 가장 자주 보는 한 줄입니다.</li>
+      <li><span class="term">올림 나눗셈과 범위 검사</span>. 블록 수는 <code>(n + block - 1) / block</code> 으로 올림해서 구합니다. 그러면 스레드가 남을 수 있으므로 커널 안에 <code>if (i &lt; n)</code> 을 반드시 넣습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 크기 한도와 내장 변수</div>
+    <div class="tbl"><table>
+      <tr><th>내장 변수</th><th>뜻</th></tr>
+      <tr><td class="id">threadIdx</td><td>블록 안에서 내 번호</td></tr>
+      <tr><td class="id">blockIdx</td><td>그리드 안에서 내 블록 번호</td></tr>
+      <tr><td class="id">blockDim</td><td>블록 하나의 스레드 수</td></tr>
+      <tr><td class="id">gridDim</td><td>그리드의 블록 수</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>한도</th></tr>
+      <tr><td class="id">블록당 스레드</td><td>최대 1,024</td></tr>
+      <tr><td class="id">블록 크기</td><td>x·y 방향 1,024, z 방향 64</td></tr>
+      <tr><td class="id">워프(warp)</td><td>32 스레드 묶음</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>네 변수 모두 <code>.x</code>, <code>.y</code>, <code>.z</code> 세 방향이 있습니다. 1차원 배열에는 <code>.x</code> 만 씁니다. 2차원은 레슨 5에서 다룹니다.</li>
+      <li><b>왜 블록으로 나눌까</b>: GPU는 블록 단위로 일감을 계산 장치에 배정합니다. 또 같은 블록 안의 스레드끼리만 빠른 공유 메모리를 쓰고 서로 기다릴 수 있습니다(레슨 7).</li>
+      <li><b>워프</b>는 GPU가 실제로 한꺼번에 움직이는 32명 단위입니다. 그래서 블록 크기는 보통 32의 배수(128, 256 등)로 정합니다(레슨 8).</li>
+    </ul>
+    <div class="note"><b>헷갈리기 쉬운 점</b> <code>if (i &lt; n)</code> 을 빼면 남는 스레드가 배열 바깥 메모리에 씁니다. 오류 메시지 없이 다른 데이터가 망가질 수 있습니다. 범위 검사는 선택이 아니라 필수입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 학생 10명에게 사물함을 하나씩 배정합니다. 한 반은 4명입니다. 10 ÷ 4 = 2.5이므로 반은 3개가 필요합니다(올림). 그러면 자리는 12개가 생깁니다.</p><p>2반의 2번, 3번 자리는 전교 번호 10번, 11번입니다. 그런데 사물함은 0~9번까지뿐입니다. 이 두 자리는 "내 번호가 10 이상이면 아무것도 하지 않는다"는 규칙으로 쉬게 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2007 · 초기 CUDA GPU</b>블록 하나에 스레드 512명까지, 그리드는 한 방향에 블록 65,535개까지였습니다. <em>그런데</em> 데이터가 커지면서 이 한도가 좁아졌습니다.</li>
+      <li><b>2010 · Fermi 세대</b>블록당 스레드 한도가 1,024로 늘고 그리드를 3차원으로 쓸 수 있게 됐습니다. <em>그런데</em> 아주 큰 1차원 배열은 여전히 그리드 한도에 걸렸습니다.</li>
+      <li><b>2012 · Kepler 세대</b>그리드 x 방향 한도가 2,147,483,647개(2의 31제곱 − 1)로 커졌습니다. <em>그런데</em> 스레드를 아무리 많이 불러도, 데이터가 GPU에 없으면 일을 시작할 수 없습니다. 다음 레슨에서 데이터를 옮기는 법을 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>내 GPU에 직접 물어본 한도</b>정리자 PC의 GeForce RTX 3050(compute capability 8.6)에 CuPy로 물어본 결과입니다. 블록당 최대 스레드 1,024, 블록 크기 x 1,024 / z 64, 그리드 x 최대 2,147,483,647, 워프 크기 32. NVIDIA 문서의 표와 같은 값입니다.<small class="src">출처: NVIDIA CUDA Programming Guide, "Compute Capabilities" · 정리자 실행 결과(2026-11-25, cupy.cuda.Device(0).attributes)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">스레드에게 "너 몇 반 몇 번이니" 물어보기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 10분</p>
+      <ol class="steps">
+        <li>할 일 10개를 4명짜리 블록으로 나눕니다. 각 스레드가 자기 블록 번호, 블록 안 번호, 전역 번호를 적습니다.<pre class="code"><code>import cupy as cp, numpy as np
+
+code = r'''
+extern "C" __global__ void who(int* blk, int* thr, int* idx, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; n) {
+        blk[i] = blockIdx.x;
+        thr[i] = threadIdx.x;
+        idx[i] = i;
+    }
+}
+'''
+who = cp.RawKernel(code, "who")
+n, block = 10, 4
+grid = (n + block - 1) // block          # 올림 나눗셈
+blk = cp.full(n, -1, dtype=cp.int32)
+thr = cp.full(n, -1, dtype=cp.int32)
+idx = cp.full(n, -1, dtype=cp.int32)
+who((grid,), (block,), (blk, thr, idx, np.int32(n)))
+print("grid =", grid, " 만든 스레드 =", grid * block)
+print("block ", blk)
+print("thread", thr)
+print("index ", idx)</code></pre><span class="out">예상 결과: grid = 3  만든 스레드 = 12 / block  [0 0 0 0 1 1 1 1 2 2] / thread [0 1 2 3 0 1 2 3 0 1] / index  [0 1 2 3 4 5 6 7 8 9]</span></li>
+        <li>스레드는 12명인데 기록은 10개뿐입니다. 2반의 2번, 3번(전역 번호 10, 11)은 <code>if (i &lt; n)</code> 에 걸려 아무것도 하지 않았습니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>n, block = 10, 4</code> 를 <code>10, 3</code> 으로 바꿔 보세요. grid 와 block 줄이 어떻게 달라지는지 먼저 예상한 뒤 실행합니다.</p>
+      <details><summary>결과 확인</summary><p>block 을 3으로 하면 grid = 4, 만든 스레드 = 12 입니다. block 줄은 <code>[0 0 0 1 1 1 2 2 2 3]</code>, thread 줄은 <code>[0 1 2 0 1 2 0 1 2 0]</code> 입니다. 블록 크기를 바꿔도 전역 번호 공식 덕분에 index 줄은 0~9 그대로입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>반 번호 × 반 인원 + 내 번호</b> blockIdx × blockDim + threadIdx. 전교 번호를 구하는 공식입니다.</p><p><b>올려서 부르고, 넘으면 쉰다</b> 블록 수는 올림, 남는 스레드는 <code>if (i &lt; n)</code> 으로 쉬게 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 3</div>
+    <div class="mission">
+      <p class="mt">블록 수 계산하기</p>
+      <p>배열이 1,000칸이고 블록 크기를 256으로 정했습니다. (1) 블록은 몇 개 필요한가요? (2) 스레드는 모두 몇 명 만들어지나요? (3) 쉬는 스레드는 몇 명인가요?</p>
+      <details><summary>힌트 1</summary><p>올림 나눗셈 공식 (n + block − 1) ÷ block 에 숫자를 넣어 보세요. 나머지는 버립니다.</p></details>
+      <details><summary>힌트 2</summary><p>(1000 + 255) ÷ 256 = 1255 ÷ 256 = 4.9… 이므로 몫은 4입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 4개. (2) 4 × 256 = 1,024명. (3) 1,024 − 1,000 = 24명. 이 24명은 전역 번호가 1,000 이상이라 <code>if (i &lt; n)</code> 에서 걸러집니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>블록 크기가 256일 때, 3번 블록의 5번 스레드의 전역 번호는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="블록 번호와 스레드 번호를 그냥 더하면 다른 블록의 스레드와 번호가 겹칩니다.">8</button>
+        <button class="opt" type="button" data-why="곱하기만 하고 내 번호를 더하지 않았습니다.">768</button>
+        <button class="opt" type="button" data-ok>773</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 3 × 256 + 5 = 773. 반 번호 × 반 인원 + 내 번호입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>커널에 <code>if (i &lt; n)</code> 을 넣는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>올림으로 생긴 남는 스레드가 배열 밖에 쓰지 못하게 하려고</button>
+        <button class="opt" type="button" data-why="속도를 위한 것이 아닙니다. 없으면 결과가 틀리거나 메모리가 망가집니다.">커널을 더 빠르게 하려고</button>
+        <button class="opt" type="button" data-why="스레드 수는 커널을 부를 때 정합니다. if 문으로 늘어나지 않습니다.">스레드 수를 늘리려고</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 사물함은 10개인데 자리는 12개입니다. 남는 2명은 쉬어야 합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>배열이 5,000칸입니다. 스레드 5,000명을 블록 하나에 넣어 부르려 합니다. 어떻게 될까요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="블록 하나에는 최대 1,024명까지만 들어갑니다.">문제없이 실행된다</button>
+        <button class="opt" type="button" data-ok>블록당 한도 1,024를 넘으므로 여러 블록으로 나눠야 한다</button>
+        <button class="opt" type="button" data-why="한도는 워프 크기(32)가 아니라 블록당 1,024입니다. 32는 GPU가 한꺼번에 움직이는 단위입니다.">32명을 넘으면 안 되므로 블록 157개가 필요하다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 예를 들어 블록 크기 256이면 (5000 + 255) ÷ 256 = 20개 블록입니다. 그래서 블록과 그리드가 필요합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>스레드를 원하는 만큼 부를 수 있게 됐습니다. 그런데 스레드가 일할 데이터는 아직 CPU 쪽 메모리에 있습니다. 다음 레슨에서는 데이터를 GPU로 옮기는 일과 그 비용을 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L4 ============ -->
+<section class="lesson" id="l4">
+  <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
+  <h2>메모리 옮기기: 계산보다 이사가 느리다</h2>
+  <p class="hook">숫자 2,000만 개에 1을 더하는 데 GPU는 5.7밀리초를 썼습니다. 그런데 그 숫자들을 GPU로 보내고 다시 받아 오는 데 42밀리초가 걸렸습니다. 일보다 이사가 7배 오래 걸린 셈입니다. (정리자 PC 측정)</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>CPU와 GPU는 <b>서로 다른 메모리</b>를 씁니다. CPU 쪽 배열을 GPU 스레드는 볼 수 없습니다. 그래서 계산 전에 데이터를 GPU 메모리로 복사하고, 끝나면 결과를 다시 가져와야 합니다. 이 복사가 생각보다 비싸서, CUDA 프로그램의 성패는 "얼마나 덜 옮기느냐"에서 자주 갈립니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>본사(CPU)와 공장(GPU)이 다른 도시에 있습니다. 공장 기계는 아주 빠르지만 재료는 트럭으로 실어 보내야 합니다. 나사 하나 조일 때마다 트럭을 왕복시키면 기계가 아무리 빨라도 소용없습니다. <b>재료를 한 번에 보내고, 공장에서 할 수 있는 일을 다 한 뒤, 완성품만 한 번에 받아 오는 것</b>이 요령입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">호스트 메모리와 디바이스 메모리는 별개</span>입니다. GPU 메모리는 <code>cudaMalloc</code> 으로 빌리고 <code>cudaFree</code> 로 돌려줍니다.</li>
+      <li><span class="term">복사는 직접 시킨다</span>. C++에서는 <code>cudaMemcpy</code>, CuPy에서는 <code>cp.asarray</code>(올리기)와 <code>cp.asnumpy</code>(내리기)입니다.</li>
+      <li><span class="term">전송은 비싸다</span>. 한 번 올린 데이터는 GPU에 둔 채 여러 계산을 이어서 하고, 마지막 결과만 내려받습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: C++ 원래 모습</div>
+    <p>레슨 2의 다섯 단계 흐름을 C++로 쓰면 이렇습니다. CuPy가 뒤에서 대신 해 주던 일입니다.</p>
+<pre class="code"><code>#include &lt;cstdio&gt;
+#include &lt;cuda_runtime.h&gt;
+
+__global__ void hello(int* out) {
+    int i = threadIdx.x;
+    out[i] = i * 10;
+}
+
+int main() {
+    const int N = 8;
+    int host[N];
+    int* dev;
+    cudaMalloc((void**)&amp;dev, N * sizeof(int));   // 1. GPU 메모리 빌리기
+    hello&lt;&lt;&lt;1, N&gt;&gt;&gt;(dev);                         // 3. 커널 실행
+    cudaMemcpy(host, dev, N * sizeof(int),
+               cudaMemcpyDeviceToHost);           // 4. 결과 가져오기
+    cudaFree(dev);                                // 5. 돌려주기
+    for (int i = 0; i &lt; N; i++) printf("%d ", host[i]);
+    printf("\n");
+    return 0;
+}</code></pre>
+    <div class="note"><b>확인 범위</b> 위 C++ 코드는 정리자 PC에 <code>nvcc</code> 컴파일러가 없어 직접 컴파일하지 못했습니다. Colab에서 <code>%%writefile hello.cu</code> 로 저장한 뒤 <code>!nvcc hello.cu -o hello &amp;&amp; ./hello</code> 로 확인해 보세요. 이 예제는 입력 데이터가 없어 2단계(올리기)가 빠져 있습니다.</div>
+    <ul class="plain">
+      <li><b>통합 메모리(Unified Memory)</b>: <code>cudaMallocManaged</code> 로 빌리면 포인터 하나를 CPU와 GPU 양쪽에서 쓸 수 있고, 필요할 때 시스템이 알아서 옮겨 줍니다. 코드는 짧아지지만 이동 비용이 사라지는 것은 아닙니다.</li>
+      <li><b>고정 메모리(pinned memory)</b>: 운영체제가 다른 곳으로 치우지 못하게 고정한 호스트 메모리입니다. 전송이 빨라지지만 너무 많이 쓰면 시스템 전체 메모리가 부족해집니다.</li>
+      <li><b>메모리 부족</b>: GPU 메모리는 보통 주 메모리보다 작습니다. 넘치게 빌리면 out of memory 오류가 납니다.</li>
+    </ul>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 사진 1,000장에 필터 세 개(밝기, 대비, 흐림)를 차례로 적용합니다.</p><p>나쁜 방법: 사진을 올리고 → 밝기 → 내리고 → 다시 올리고 → 대비 → 내리고 → 다시 올리고 → 흐림 → 내립니다. 트럭이 여섯 번 다닙니다.</p><p>좋은 방법: 한 번 올리고 → 밝기 → 대비 → 흐림 → 한 번 내립니다. 트럭은 두 번이면 됩니다. 계산은 똑같은데 전체 시간은 크게 줄어듭니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>2007 · 수동 복사</b>초기 CUDA는 빌리기·복사·돌려주기를 모두 손으로 적어야 했습니다. <em>그런데</em> 실수하기 쉽고, GPU 메모리가 작아 큰 데이터가 들어가지 않았습니다.</li>
+      <li><b>2012 · AlexNet의 3GB</b>신경망이 GPU 한 장(3GB)에 다 들어가지 않아 두 장에 나눠 실었습니다. <em>그런데</em> 이런 분할을 사람이 직접 설계해야 했습니다.</li>
+      <li><b>2014 · CUDA 6, 통합 메모리</b><code>cudaMallocManaged</code> 가 도입되어 복사 코드를 쓰지 않아도 됐습니다. <em>그런데</em> 데이터가 언제 옮겨지는지 눈에 보이지 않아, 느려진 이유를 찾기 어려워졌습니다.</li>
+      <li><b>지금</b>편하게 시작하려면 통합 메모리, 속도를 끝까지 짜내려면 수동 복사를 고릅니다. 이제 데이터가 GPU에 올라갔으니, 다음 레슨에서는 1차원을 넘어 그림 같은 2차원 데이터를 다룹니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>NVIDIA가 직접 밝힌 통합 메모리의 한계</b>NVIDIA는 CUDA 6에서 통합 메모리를 소개하면서, 스트림과 <code>cudaMemcpyAsync</code> 로 잘 다듬은 프로그램이 통합 메모리만 쓴 프로그램보다 빠를 수 있다고 함께 적었습니다. 편리함과 최고 속도는 따로라는 뜻입니다.<small class="src">출처: NVIDIA Developer Blog, "Unified Memory in CUDA 6"</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">올리기 · 계산 · 내리기 시간을 따로 재기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 10분</p>
+      <ol class="steps">
+        <li>숫자 2,000만 개(약 76MiB)를 GPU로 올리고, 1을 더하고, 다시 내려받습니다. 세 구간의 시간을 따로 잽니다.<pre class="code"><code>import numpy as np, cupy as cp, time
+
+def sync(): cp.cuda.Stream.null.synchronize()
+
+n = 20_000_000
+a = np.ones(n, dtype=np.float32)
+cp.asarray(a[:10]) + 1; sync()           # 준비 운동
+
+t = time.perf_counter(); g = cp.asarray(a); sync()
+up = time.perf_counter() - t             # CPU -&gt; GPU
+t = time.perf_counter(); h = g + 1; sync()
+calc = time.perf_counter() - t           # GPU 안에서 계산
+t = time.perf_counter(); back = cp.asnumpy(h)
+down = time.perf_counter() - t           # GPU -&gt; CPU
+
+print(f"데이터 크기 {a.nbytes/2**20:.0f} MiB")
+print(f"올리기 {up*1000:7.2f} ms / 계산 {calc*1000:7.2f} ms / 내리기 {down*1000:7.2f} ms")
+print("결과 확인:", back[:3], back.sum())</code></pre><span class="out">정리자 PC 결과: 데이터 크기 76 MiB / 올리기 26.20 ms / 계산 5.68 ms / 내리기 16.23 ms / 결과 확인: [2. 2. 2.] 4e+07. 시간 숫자는 기기마다 다릅니다</span></li>
+        <li>세 숫자를 비교합니다. 어느 구간이 가장 긴가요?</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>h = g + 1</code> 을 <code>h = g + 1; h = h * 2; h = h - 3</code> 으로 바꿔 계산을 세 번 이어 보세요. 계산 시간과 전송 시간 중 무엇이 더 많이 늘어나는지 봅니다.</p>
+      <details><summary>결과 확인</summary><p>정리자 PC에서는 올리기와 내리기를 합친 시간(약 42ms)이 계산(약 6ms)의 7배쯤이었습니다. 계산을 세 번으로 늘려도 전송 시간은 그대로입니다. 그래서 "한 번 올리고 GPU에서 오래 일하기"가 이득입니다. 마지막 줄은 <code>[1. 1. 1.]</code> 로 바뀝니다((1 + 1) × 2 − 3 = 1).</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>이사는 한 번, 살림은 오래</b> 데이터는 한 번 올리고 GPU 안에서 최대한 많이 처리합니다.</p><p><b>빌렸으면 돌려준다</b> <code>cudaMalloc</code> 과 <code>cudaFree</code> 는 항상 짝입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 4</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 왜 GPU 버전이 더 느릴까</p>
+      <p>친구의 프로그램은 작은 배열 100칸짜리 계산을 10만 번 반복합니다. 매번 배열을 GPU로 올리고, 커널을 한 번 돌리고, 결과를 내려받습니다. GPU로 바꿨더니 오히려 느려졌다고 합니다. 범인은 무엇이고, 어떻게 고치면 좋을까요?</p>
+      <details><summary>힌트 1</summary><p>트럭이 몇 번 왕복하나요?</p></details>
+      <details><summary>힌트 2</summary><p>100칸짜리 계산은 GPU에게 큰 일인가요, 작은 일인가요? 레슨 1의 실습을 떠올려 보세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 20만 번의 전송(올리기 10만 + 내리기 10만)과 너무 작은 일감입니다. 고치는 방법은 두 가지입니다. 10만 개의 작은 배열을 하나의 큰 배열로 묶어 한 번에 올리고 한 번에 계산합니다. 묶을 수 없는 구조라면 이 일은 CPU에 두는 편이 낫습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>CPU 쪽 배열을 GPU 커널이 바로 읽을 수 없는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="자료형과는 관계없습니다. 메모리가 서로 다른 곳에 있기 때문입니다.">GPU는 실수(float)를 읽지 못해서</button>
+        <button class="opt" type="button" data-ok>호스트 메모리와 디바이스 메모리가 서로 별개라서</button>
+        <button class="opt" type="button" data-why="배열 크기와 관계없이 복사가 필요합니다.">배열이 너무 작아서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 본사와 공장은 다른 도시에 있습니다. 재료는 실어 보내야 합니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>통합 메모리(<code>cudaMallocManaged</code>)에 대한 설명으로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="이동은 여전히 일어납니다. 시스템이 대신 해 줄 뿐입니다.">데이터 이동 자체가 없어져 항상 가장 빠르다</button>
+        <button class="opt" type="button" data-why="CPU에서도 같은 포인터로 읽고 쓸 수 있는 것이 핵심입니다.">GPU에서만 쓸 수 있는 메모리다</button>
+        <button class="opt" type="button" data-ok>포인터 하나를 양쪽에서 쓰고, 이동은 시스템이 대신 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 코드는 편해지지만 이동 비용은 남습니다. NVIDIA도 다듬은 수동 복사가 더 빠를 수 있다고 밝혔습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>같은 데이터에 커널 다섯 개를 차례로 적용합니다. 가장 좋은 방법은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>한 번 올리고, 다섯 커널을 GPU에서 이어 실행하고, 한 번 내린다</button>
+        <button class="opt" type="button" data-why="전송이 열 번 일어납니다. 실습에서 본 것처럼 전송이 계산보다 느릴 수 있습니다.">커널마다 올리고 내리기를 반복한다</button>
+        <button class="opt" type="button" data-why="중간 결과를 CPU가 쓰지 않는다면 내려받을 이유가 없습니다.">중간 결과를 매번 CPU로 내려 확인한 뒤 다시 올린다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 이사는 한 번, 살림은 오래. 트럭 왕복을 줄이는 것이 첫 번째 최적화입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>데이터를 GPU에 올리는 법과 그 값을 알았습니다. 지금까지는 한 줄짜리 배열만 다뤘습니다. 다음 레슨에서는 가로·세로가 있는 그림을 스레드에게 나눠 줍니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L5 ============ -->
+<section class="lesson" id="l5">
+  <div class="lhead"><span class="lv lv3">L3 이해</span><span class="lnum">레슨 5 / 10</span></div>
+  <h2>2차원으로: 그림을 다루는 커널</h2>
+  <p class="hook">풀HD 화면 한 장은 1,920 × 1,080 = 2,073,600개의 점입니다. 점 하나에 스레드 하나를 붙이면 스레드 200만 명이 필요합니다. 이 많은 스레드는 자기가 맡은 점의 가로·세로 위치를 어떻게 알까요?</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>사진, 영상, 게임 화면, 신경망의 합성곱(convolution)은 모두 2차원 격자 위의 계산입니다. 1차원 번호 하나로도 할 수는 있지만, 가로 번호와 세로 번호를 따로 받으면 코드가 훨씬 읽기 쉽습니다. CUDA의 블록과 그리드가 x, y, z 세 방향을 갖는 이유입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>카드 섹션을 떠올리세요. 관중석의 모든 사람이 색 카드를 한 장씩 듭니다. 각자 "나는 몇 열 몇 번 좌석"인지만 알면 됩니다. 지휘자가 "자기 좌석 번호에 맞는 색을 들어라"라고 한 번 외치면 거대한 그림이 한꺼번에 완성됩니다. 좌석의 <b>열 번호가 y, 좌석 번호가 x</b>입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">2차원 좌표</span>. <code>x = blockIdx.x * blockDim.x + threadIdx.x</code>, <code>y</code> 도 같은 식에 <code>.y</code> 를 씁니다. 레슨 3의 공식을 방향마다 한 번씩 쓰는 것입니다.</li>
+      <li><span class="term">2차원을 1차원 주소로</span>. 메모리는 한 줄이므로 <code>y * w + x</code> 로 위치를 찾습니다(w는 가로 길이). 한 줄씩 차례로 이어 붙인 모양입니다.</li>
+      <li><span class="term">맵(map)과 스텐실(stencil)</span>. 맵은 각 칸이 자기 값만 보고 계산합니다(밝기 조절). 스텐실은 이웃 칸까지 보고 계산합니다(흐림, 윤곽선).</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 스텐실 커널의 세 가지 주의</div>
+    <div class="tbl"><table>
+      <tr><th>패턴</th><th>보는 범위</th><th>예</th></tr>
+      <tr><td class="id">맵</td><td>자기 칸 하나</td><td>밝기, 색 반전</td></tr>
+      <tr><td class="id">스텐실</td><td>자기 칸과 이웃</td><td>흐림, 윤곽선</td></tr>
+      <tr><td class="id">리덕션</td><td>전체를 하나로</td><td>합계, 최댓값</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>범위 검사는 두 방향 모두</b>: <code>if (x &gt;= w || y &gt;= h) return;</code> 가로와 세로 양쪽으로 남는 스레드가 생기기 때문입니다.</li>
+      <li><b>가장자리 처리</b>: 모서리 칸은 이웃이 그림 밖에 있습니다. 밖의 이웃은 건너뛰거나, 0으로 치거나, 가장자리 값을 되풀이해 씁니다. 정하지 않으면 배열 밖을 읽게 됩니다.</li>
+      <li><b>입력과 출력을 분리</b>: 읽는 배열에 바로 쓰면, 이웃 스레드가 "이미 바뀐 값"을 읽을 수 있습니다. 그래서 <code>src</code> 와 <code>dst</code> 를 따로 둡니다.</li>
+      <li><b>블록 모양</b>: 2차원에서는 (16, 16)처럼 정합니다. 16 × 16 = 256명으로 한도 1,024 안쪽입니다.</li>
+    </ul>
+    <div class="note"><b>헷갈리기 쉬운 점</b> 주소 공식은 <code>y * w + x</code> 입니다. <code>y * h + x</code> 나 <code>x * w + y</code> 로 쓰면 정사각형 그림에서는 우연히 맞아 보이다가 직사각형 그림에서 틀립니다. 시험은 꼭 가로와 세로가 다른 그림으로 하세요.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 가로 7칸, 세로 5칸짜리 까만 종이 한가운데에 밝기 9짜리 점을 하나 찍습니다. "자기와 이웃 8칸의 평균"으로 흐리게 만들면 어떻게 될까요?</p><p>점 주변 3 × 3 = 9칸은 저마다 이웃 9칸 안에 그 점을 하나 포함합니다. 그래서 9칸 모두 9 ÷ 9 = 1이 됩니다. 밝은 점 하나가 흐릿한 3 × 3 사각형으로 번집니다. 아래 실습에서 그대로 확인합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1999 · 고정 기능 GPU</b>화면의 점을 칠하는 방식이 칩에 정해져 있었습니다. <em>그런데</em> 개발자가 원하는 효과를 마음대로 넣을 수 없었습니다.</li>
+      <li><b>2001 · 프로그래머블 셰이더</b>점마다 실행되는 작은 프로그램을 개발자가 직접 쓸 수 있게 됐습니다. "칸마다 같은 프로그램"이라는 맵의 발상입니다. <em>그런데</em> 그래픽 전용이었습니다.</li>
+      <li><b>2007 · CUDA</b>같은 발상을 일반 계산에 쓸 수 있게 됐습니다. <em>그런데</em> 흐림이나 합성곱 같은 흔한 스텐실을 모두가 매번 직접 짰습니다.</li>
+      <li><b>2014 · cuDNN</b>NVIDIA가 신경망용 기본 연산(합성곱 등)을 잘 다듬은 라이브러리로 내놓았습니다. <em>그런데</em> 맵과 스텐실은 스레드마다 쓰는 칸이 달라 안전했지만, "모두의 값을 한 칸에 더하기"는 그렇지 않습니다. 다음 레슨에서 그 사고를 직접 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>cuDNN 공개와 "10배"의 조건</b>NVIDIA는 2014년 9월 신경망 기본 연산 라이브러리 cuDNN을 공개했습니다. NVIDIA는 Caffe로 ImageNet 기준 모델을 학습할 때 Tesla K40 GPU가 Intel IvyBridge CPU보다 10배 넘게 빨랐다고 밝혔습니다. 이 숫자는 NVIDIA가 자체 측정한 값이고, 비교 대상 CPU 코드의 조건에 따라 달라질 수 있습니다.<small class="src">출처: NVIDIA Developer Blog, "Accelerate Machine Learning with the cuDNN Deep Neural Network Library", 2014 · InfoQ, 2014년 9월 보도</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">밝은 점 하나를 흐리게 번지게 하기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 15분</p>
+      <ol class="steps">
+        <li>7 × 5 그림 가운데에 밝기 9인 점을 찍고, 이웃 평균으로 흐리게 만드는 스텐실 커널을 돌립니다.<pre class="code"><code>import cupy as cp, numpy as np
+
+code = r'''
+extern "C" __global__ void blur(const float* src, float* dst, int w, int h) {
+    int x = blockIdx.x * blockDim.x + threadIdx.x;   // 가로 좌표
+    int y = blockIdx.y * blockDim.y + threadIdx.y;   // 세로 좌표
+    if (x &gt;= w || y &gt;= h) return;                    // 그림 밖이면 퇴근
+    float sum = 0; int cnt = 0;
+    for (int dy = -1; dy &lt;= 1; dy++)
+        for (int dx = -1; dx &lt;= 1; dx++) {
+            int nx = x + dx, ny = y + dy;
+            if (nx &gt;= 0 &amp;&amp; nx &lt; w &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; h) {
+                sum += src[ny * w + nx];             // 2차원 -&gt; 1차원 주소
+                cnt++;
+            }
+        }
+    dst[y * w + x] = sum / cnt;
+}
+'''
+blur = cp.RawKernel(code, "blur")
+w, h = 7, 5
+img = cp.zeros((h, w), dtype=cp.float32)
+img[2, 3] = 9                                        # 가운데 밝은 점 하나
+out = cp.zeros_like(img)
+block = (16, 16)
+grid = ((w + 15) // 16, (h + 15) // 16)
+blur(grid, block, (img, out, np.int32(w), np.int32(h)))
+print(img.astype(cp.int32))
+print(out)</code></pre><span class="out">예상 결과: 첫 표는 가운데(2행 3열)만 9이고 나머지는 0. 둘째 표는 1~3행, 2~4열의 3 × 3 영역이 1. 이고 나머지는 0.</span></li>
+        <li>커널에서 좌표 두 줄, 범위 검사 한 줄, 주소 공식 <code>ny * w + nx</code> 를 찾아 표시해 봅니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>img[2, 3] = 9</code> 를 <code>img[0, 0] = 8</code> 로 바꿔 점을 왼쪽 위 모서리로 옮겨 보세요. 모서리에서는 평균을 내는 칸 수가 달라집니다.</p>
+      <details><summary>결과 확인</summary><p>모서리 (0,0) 칸은 그림 안의 이웃이 4칸뿐이라 8 ÷ 4 = 2가 됩니다. 그 옆 칸 (0,1)과 아래 칸 (1,0)은 이웃이 6칸이라 8 ÷ 6 ≈ 1.33, 대각선 칸 (1,1)은 9칸이라 8 ÷ 9 ≈ 0.89입니다. <code>cnt</code> 로 실제 이웃 수를 센 덕분에 가장자리에서도 평균이 올바릅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>줄 수 × 가로 + 칸 수</b> <code>y * w + x</code>. y줄을 건너뛰려면 한 줄의 길이(w)를 곱해야 합니다.</p><p><b>맵은 혼자, 스텐실은 이웃과</b> 자기 칸만 보면 맵, 이웃을 보면 스텐실입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 5</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 정사각형에서만 되는 커널</p>
+      <p>친구의 색 반전 커널은 100 × 100 그림에서는 잘 되는데, 200 × 100(가로 200, 세로 100) 그림에서는 결과가 엉망입니다. 아래 코드에서 범인을 찾아보세요.</p>
+<pre class="code"><code>int x = blockIdx.x * blockDim.x + threadIdx.x;
+int y = blockIdx.y * blockDim.y + threadIdx.y;
+if (x &gt;= w || y &gt;= h) return;
+dst[y * h + x] = 255 - src[y * h + x];</code></pre>
+      <details><summary>힌트 1</summary><p>정사각형일 때는 w와 h가 같습니다. 둘을 바꿔 써도 티가 나지 않습니다.</p></details>
+      <details><summary>힌트 2</summary><p>y줄을 건너뛰려면 한 줄에 몇 칸이 있는지를 곱해야 합니다. 한 줄의 칸 수는 w인가요, h인가요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 <code>y * h + x</code> 입니다. 한 줄의 길이는 가로 w이므로 <code>y * w + x</code> 여야 합니다. w = h 인 정사각형에서는 두 식이 같은 값이라 버그가 숨어 있었습니다. 시험 그림은 가로와 세로를 다르게 잡아야 이런 버그가 드러납니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>가로 10칸짜리 그림에서 (x=3, y=2) 칸의 1차원 주소는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="x와 y를 바꿔 계산했습니다. 3 × 10 + 2 = 32는 (x=2, y=3)의 주소입니다.">32</button>
+        <button class="opt" type="button" data-ok>23</button>
+        <button class="opt" type="button" data-why="그냥 더하면 서로 다른 칸이 같은 주소가 됩니다.">5</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 2 × 10 + 3 = 23. 두 줄(20칸)을 건너뛰고 세 칸 더 갑니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>흐림 커널에서 입력(<code>src</code>)과 출력(<code>dst</code>)을 따로 두는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="메모리는 오히려 더 씁니다. 정확성을 위한 선택입니다.">메모리를 아끼려고</button>
+        <button class="opt" type="button" data-why="자료형과는 관계없습니다.">입력과 출력의 자료형이 달라야 해서</button>
+        <button class="opt" type="button" data-ok>이웃 스레드가 이미 바뀐 값을 읽는 일을 막으려고</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 스레드들은 동시에 움직입니다. 읽는 곳과 쓰는 곳이 같으면 누가 먼저 썼느냐에 따라 결과가 달라집니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>1,000 × 600 그림을 (16, 16) 블록으로 처리합니다. 그리드 크기는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="내림하면 오른쪽 8칸 줄과 아래쪽 8칸 줄을 맡을 스레드가 없습니다.">(62, 37)</button>
+        <button class="opt" type="button" data-ok>(63, 38)</button>
+        <button class="opt" type="button" data-why="그리드는 블록의 개수입니다. 픽셀 수가 아닙니다.">(1000, 600)</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. (1000 + 15) ÷ 16 = 63, (600 + 15) ÷ 16 = 38. 방향마다 올림 나눗셈을 한 번씩 합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>지금까지는 스레드마다 쓰는 칸이 달라서 서로 부딪히지 않았습니다. 다음 레슨에서는 모든 스레드가 같은 칸 하나에 쓰려 할 때 벌어지는 사고를 봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L6 ============ -->
+<section class="lesson" id="l6">
+  <div class="lhead"><span class="lv lv3">L3 이해</span><span class="lnum">레슨 6 / 10</span></div>
+  <h2>경쟁 상태: 100만이 47이 된 날</h2>
+  <p class="hook">1을 100만 번 더했습니다. 답은 당연히 1,000,000이어야 합니다. 그런데 GPU는 47이라고 답했습니다. 다시 돌리니 44, 또 돌리니 47. 오류 메시지는 한 줄도 없었습니다. (정리자 PC 실행 결과)</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>지금까지의 커널은 스레드마다 <b>자기 칸</b>에만 썼습니다. 그런데 합계, 개수 세기, 최댓값 찾기처럼 <b>모두의 결과를 한 칸에 모으는</b> 일이 있습니다. 이때 스레드들이 같은 칸을 동시에 고치면 서로의 작업을 덮어씁니다. 이 문제를 <b>경쟁 상태(race condition)</b>라고 하며, 병렬 프로그래밍에서 가장 잡기 어려운 버그입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>교실 칠판에 "모금액: 0원"이라고 적혀 있습니다. 학생들이 각자 1원씩 넣고 숫자를 고칩니다. 철수와 영희가 <b>동시에</b> 칠판을 봅니다. 둘 다 "0원"을 봤습니다. 철수가 "1원"이라고 고쳐 쓰고, 영희도 자기가 본 0에 1을 더해 "1원"이라고 씁니다. 2원이 모였는데 칠판에는 1원입니다. 100만 명이 이러면 대부분의 덧셈이 사라집니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">경쟁 상태</span>는 여러 스레드가 같은 메모리를 동시에 읽고 쓸 때, 누가 먼저였느냐에 따라 결과가 달라지는 상황입니다.</li>
+      <li><span class="term"><code>sum += a</code> 는 한 동작이 아니다</span>. 실제로는 "읽기 → 더하기 → 쓰기" 세 단계입니다. 그 사이에 다른 스레드가 끼어들 수 있습니다.</li>
+      <li><span class="term">원자적(atomic) 연산</span>은 세 단계를 쪼갤 수 없는 한 덩어리로 실행합니다. CUDA에서는 <code>atomicAdd(주소, 값)</code> 처럼 씁니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 덧셈이 사라지는 순간</div>
+    <div class="tbl"><table>
+      <tr><th>시각</th><th>스레드 A</th><th>스레드 B</th><th>sum</th></tr>
+      <tr><td class="id">1</td><td>0을 읽음</td><td></td><td>0</td></tr>
+      <tr><td class="id">2</td><td></td><td>0을 읽음</td><td>0</td></tr>
+      <tr><td class="id">3</td><td>1을 씀</td><td></td><td>1</td></tr>
+      <tr><td class="id">4</td><td></td><td>1을 씀</td><td>1</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>원자 함수들</b>: <code>atomicAdd</code>, <code>atomicSub</code>, <code>atomicMin</code>, <code>atomicMax</code>, <code>atomicExch</code>(바꿔치기), <code>atomicCAS</code>(비교 후 바꾸기) 등이 있습니다.</li>
+      <li><b>원자 연산의 값</b>: 같은 칸에 쓰려는 스레드는 결국 줄을 서야 합니다. 정답은 나오지만, 모두가 한 칸에 몰리면 병렬의 이점이 줄어듭니다.</li>
+      <li><b>순서가 매번 다르다</b>: 누가 먼저 더할지는 실행마다 달라집니다. 정수 덧셈은 순서가 달라도 답이 같지만, 실수(float) 덧셈은 반올림 때문에 끝자리가 조금씩 달라질 수 있습니다.</li>
+      <li><b>더 좋은 길</b>: 한 칸에 몰리지 않게, 블록마다 따로 더한 뒤 그 결과를 합칩니다. 이것이 리덕션(reduction)이고 다음 레슨에서 직접 만듭니다.</li>
+    </ul>
+    <div class="note"><b>헷갈리기 쉬운 점</b> 경쟁 상태는 "가끔만" 틀릴 수도 있습니다. 작은 입력에서는 우연히 맞다가 큰 입력에서만 틀리기도 합니다. "한 번 돌려 봤더니 맞았다"는 증거가 되지 못합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 은행 계좌에 1,000원이 있습니다. 두 창구에서 동시에 500원씩 입금합니다. 두 창구 모두 잔액 1,000원을 조회하고, 각자 1,500원이라고 기록합니다. 1,000원을 넣었는데 잔액은 1,500원입니다.</p><p>해결책은 "한 창구가 조회부터 기록까지 끝낼 때까지 다른 창구는 그 계좌를 못 건드리게" 하는 것입니다. 이것이 원자적 연산입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1965 · Dijkstra, 세마포어</b>여러 작업이 같은 자원을 쓸 때 차례를 정하는 장치를 제안했습니다. <em>그런데</em> 수천 스레드가 차례를 기다리면 병렬의 뜻이 없어집니다.</li>
+      <li><b>2007 이후 · CUDA 원자 함수</b>GPU가 "읽고 더하고 쓰기"를 한 동작으로 처리해 주는 함수가 제공됐습니다. <em>그런데</em> 더하는 순서는 실행마다 달라, 실수 계산의 끝자리가 흔들렸습니다.</li>
+      <li><b>2010년대 후반 이후 · 딥러닝 재현성</b>같은 코드를 두 번 돌려도 결과가 조금 다른 문제가 연구자들을 괴롭혔습니다. 프레임워크들이 "결정적 모드"를 넣었습니다. <em>그런데</em> 결정적 방식은 더 느릴 수 있습니다.</li>
+      <li><b>남은 숙제</b>줄을 세우지 않고도 정확히 합치는 방법이 필요합니다. 다음 레슨의 공유 메모리와 리덕션이 그 답입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>PyTorch가 문서에 적어 둔 비결정성</b>PyTorch의 재현성 안내 문서는 일부 CUDA 연산이 실행마다 결과가 다를 수 있다고 밝히고, 이를 막는 <code>torch.use_deterministic_algorithms(True)</code> 를 제공합니다. 과거 판 문서는 <code>index_add_</code>, <code>scatter_add_</code>, <code>bincount</code> 등이 <code>atomicAdd</code> 를 써서 덧셈 순서가 비결정적이라고 설명했습니다. 문서는 결정적 연산이 더 느린 경우가 많다고도 적었습니다. 현재 판에서 연산별 상태는 확인 필요입니다.<small class="src">출처: PyTorch Documentation, "Reproducibility" (notes/randomness)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">덧셈이 사라지는 것을 내 눈으로 보기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 10분</p>
+      <ol class="steps">
+        <li>1이 100만 개 든 배열을 두 가지 커널로 더합니다. <code>bad</code> 는 그냥 더하고, <code>good</code> 은 <code>atomicAdd</code> 로 더합니다.<pre class="code"><code>import cupy as cp, numpy as np
+
+code = r'''
+extern "C" __global__ void bad(const int* a, int* sum, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; n) sum[0] += a[i];            // 읽고-더하고-쓰기를 동시에: 경쟁
+}
+extern "C" __global__ void good(const int* a, int* sum, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; n) atomicAdd(sum, a[i]);      // 한 번에 한 스레드만 더한다
+}
+'''
+mod = cp.RawModule(code=code)
+n = 1_000_000
+a = cp.ones(n, dtype=cp.int32)
+grid, block = ((n + 255) // 256,), (256,)
+for name in ["bad", "bad", "bad", "good"]:
+    s = cp.zeros(1, dtype=cp.int32)
+    mod.get_function(name)(grid, block, (a, s, np.int32(n)))
+    print(f"{name:4s} 합계 = {int(s[0]):&gt;9,}   (정답 {n:,})")</code></pre><span class="out">정리자 PC 결과: bad 합계 = 47 / bad 합계 = 44 / bad 합계 = 47 / good 합계 = 1,000,000. bad 의 숫자는 실행마다, 기기마다 다릅니다</span></li>
+        <li>같은 셀을 두세 번 더 실행합니다. <code>bad</code> 의 답이 바뀌는지, <code>good</code> 은 항상 같은지 봅니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>n = 1_000_000</code> 을 <code>n = 1</code> 로 바꿔 보세요. 그다음 <code>n = 300</code> 으로 바꿔 봅니다. <code>bad</code> 가 언제부터 틀리기 시작하나요?</p>
+      <details><summary>결과 확인</summary><p><code>n = 1</code> 이면 더하는 스레드가 하나뿐이라 <code>bad</code> 도 1로 맞습니다. 스레드가 늘어날수록 서로 덮어쓰는 일이 많아집니다. <code>n = 300</code> 의 결과는 기기와 실행마다 다를 수 있습니다. 중요한 점은 <b>작은 입력에서 맞았다고 큰 입력에서도 맞는다는 보장이 없다</b>는 것입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>읽고 · 더하고 · 쓰고, 그 틈이 사고</b> <code>+=</code> 는 세 동작입니다. 틈에 남이 끼어듭니다.</p><p><b>자기 칸은 안전, 같은 칸은 위험</b> 여러 스레드가 같은 주소에 쓰는 코드가 보이면 먼저 경쟁을 의심합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 6</div>
+    <div class="mission">
+      <p class="mt">역할극: 세 스레드의 시간표</p>
+      <p>칠판에 <code>sum = 5</code> 가 적혀 있습니다. 스레드 A, B, C가 각각 1을 더하려 합니다. 세 스레드가 <b>모두 읽기를 먼저 끝낸 뒤</b> 차례로 쓴다면 마지막 값은 얼마일까요? 또 운이 좋아 한 명씩 차례로 "읽기 → 쓰기"를 끝낸다면 얼마일까요?</p>
+      <details><summary>힌트 1</summary><p>세 스레드가 읽은 값은 각각 얼마인가요?</p></details>
+      <details><summary>힌트 2</summary><p>각자 "내가 읽은 값 + 1"을 씁니다. 마지막에 쓴 값이 남습니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>모두 먼저 읽으면 세 스레드 모두 5를 읽고 6을 씁니다. 마지막 값은 6입니다(덧셈 두 번이 사라짐). 한 명씩 차례로 하면 5 → 6 → 7 → 8로 8이 됩니다. 같은 코드가 타이밍에 따라 6도 7도 8도 낼 수 있다는 것이 경쟁 상태입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>경쟁 상태가 생기는 조건은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="읽기만 하면 값이 바뀌지 않아 안전합니다.">여러 스레드가 같은 칸을 읽기만 할 때</button>
+        <button class="opt" type="button" data-why="각자 다른 칸에 쓰면 부딪히지 않습니다. 지금까지의 커널이 이 경우였습니다.">스레드마다 서로 다른 칸에 쓸 때</button>
+        <button class="opt" type="button" data-ok>여러 스레드가 같은 칸을 동시에 읽고 쓸 때</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 같은 칸 + 동시에 + 쓰기. 이 세 가지가 모이면 의심하세요.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small><code>atomicAdd</code> 가 문제를 해결하는 방식은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>읽기·더하기·쓰기를 다른 스레드가 끼어들 수 없는 한 동작으로 만든다</button>
+        <button class="opt" type="button" data-why="스레드 수는 그대로입니다. 같은 칸에 대한 접근만 차례를 지키게 합니다.">스레드를 하나만 남기고 모두 멈춘다</button>
+        <button class="opt" type="button" data-why="자료형을 바꾸지 않습니다.">정수를 실수로 바꿔 계산한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 은행 창구가 조회부터 기록까지 끝낼 때까지 그 계좌를 잠그는 것과 같습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실수(float) 100만 개를 <code>atomicAdd</code> 로 더했더니 실행마다 끝자리가 조금씩 달랐습니다. 가장 알맞은 설명은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="atomicAdd 는 덧셈을 빠뜨리지 않습니다. 순서만 달라집니다.">atomicAdd 가 덧셈 일부를 빠뜨려서</button>
+        <button class="opt" type="button" data-ok>더하는 순서가 실행마다 달라 반올림 결과가 달라져서</button>
+        <button class="opt" type="button" data-why="같은 GPU에서도 생기는 현상입니다. 하드웨어 고장이 아닙니다.">GPU가 고장 나서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 실수 덧셈은 순서에 따라 반올림이 달라집니다. 딥러닝 재현성 문제의 뿌리 가운데 하나입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>원자 연산은 정답을 주지만 모두를 한 줄로 세웁니다. 다음 레슨에서는 블록 안 스레드끼리 작은 칠판(공유 메모리)을 나눠 쓰며 줄 서지 않고 합치는 법을 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L7 ============ -->
+<section class="lesson" id="l7">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
+  <h2>메모리 계층과 공유 메모리</h2>
+  <p class="hook">똑같은 숫자 약 1,678만 개를 똑같은 커널로 읽었습니다. 달라진 것은 읽는 <b>순서</b>뿐입니다. 그런데 한쪽은 1.4밀리초, 다른 쪽은 2.3밀리초가 걸렸습니다. 순서가 왜 시간을 바꿀까요? (정리자 PC 측정)</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>GPU 커널의 속도는 계산보다 <b>메모리를 어떻게 읽고 쓰느냐</b>에서 자주 결정됩니다. GPU에는 빠르기와 크기가 다른 메모리가 여러 층 있습니다. 어느 층을 언제 쓰는지 알면, 지난 레슨의 "줄 서서 더하기"를 "짝지어 더하기"로 바꿀 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>교실에서 모둠 활동을 합니다. 각자 <b>자기 공책</b>이 있습니다(아주 빠르지만 남은 못 봅니다). 모둠마다 <b>작은 화이트보드</b>가 하나 있습니다(모둠원끼리만 보고, 가깝고 빠르지만 좁습니다). 그리고 복도 끝에 <b>도서관</b>이 있습니다(누구나 쓰고 아주 넓지만 다녀오는 데 오래 걸립니다). 도서관에 갈 때는 한 명씩 따로 가는 것보다, 옆자리 친구들과 <b>나란히 꽂힌 책을 한꺼번에</b> 빌려 오는 편이 빠릅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">세 가지 메모리</span>. 스레드 전용 지역 변수(공책), 블록 안에서 나눠 쓰는 <b>공유 메모리</b>(화이트보드, <code>__shared__</code>), 모두가 쓰는 <b>전역 메모리</b>(도서관, <code>cudaMalloc</code> 으로 빌린 곳)입니다.</li>
+      <li><span class="term">묶음 접근(coalescing)</span>. 이웃한 스레드들이 이웃한 주소를 읽으면 GPU가 그 요청을 묶어 한 번에 처리합니다. 흩어진 주소를 읽으면 묶지 못해 느려집니다.</li>
+      <li><span class="term"><code>__syncthreads()</code></span>. 같은 블록의 모든 스레드가 이 줄에 도착할 때까지 기다리게 합니다. 화이트보드에 "모두 다 적었는지" 확인하고 다음 단계로 넘어가는 신호입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 짝지어 더하기(리덕션)</div>
+    <div class="tbl"><table>
+      <tr><th>메모리</th><th>누가 보나</th><th>특징</th></tr>
+      <tr><td class="id">지역 변수</td><td>스레드 혼자</td><td>가장 빠름</td></tr>
+      <tr><td class="id">공유 메모리</td><td>같은 블록</td><td>빠르고 작음</td></tr>
+      <tr><td class="id">전역 메모리</td><td>모든 스레드</td><td>크고 느림</td></tr>
+    </table></div>
+    <p>블록 안 256명이 숫자를 하나씩 들고 있습니다. 한 칸에 줄 서서 더하는 대신 이렇게 합니다.</p>
+    <div class="tbl"><table>
+      <tr><th>라운드</th><th>하는 일</th><th>남는 숫자</th></tr>
+      <tr><td class="id">1</td><td>앞 128명이 뒤 128명 것을 더함</td><td>128개</td></tr>
+      <tr><td class="id">2</td><td>앞 64명이 뒤 64명 것을 더함</td><td>64개</td></tr>
+      <tr><td class="id">…</td><td>절반씩 줄어듦</td><td>…</td></tr>
+      <tr><td class="id">8</td><td>0번이 1번 것을 더함</td><td>1개</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>왜 빠른가</b>: 라운드마다 여러 쌍이 동시에 더합니다. 서로 다른 칸에 쓰므로 경쟁이 없습니다. 256개를 8라운드(2를 8번 곱하면 256)에 끝냅니다.</li>
+      <li><b>왜 라운드마다 기다리나</b>: 다음 라운드는 앞 라운드의 결과를 읽습니다. 누군가 아직 쓰는 중에 읽으면 틀립니다. 그래서 라운드 끝마다 <code>__syncthreads()</code> 를 둡니다.</li>
+      <li><b>공유 메모리 크기</b>: 블록 하나가 정적으로 잡을 수 있는 크기는 48KB까지입니다. 더 최근 GPU는 따로 설정하면 더 크게 쓸 수 있습니다.</li>
+      <li><b>블록 사이는 못 본다</b>: 공유 메모리는 블록마다 따로입니다. 블록별 결과는 전역 메모리에 적고, 그것들을 다시 합칩니다.</li>
+    </ul>
+    <div class="note"><b>헷갈리기 쉬운 점</b> <code>__syncthreads()</code> 는 블록 안의 모든 스레드가 함께 도착해야 합니다. 일부 스레드만 들어가는 <code>if</code> 안에 넣으면 프로그램이 멈추거나 틀린 결과가 날 수 있습니다. 아래 실습 코드에서도 <code>if</code> 바깥에 두었습니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 반 학생 32명의 키 합계를 구합니다. 방법 1은 한 명씩 칠판 앞에 나와 합계를 고쳐 쓰는 것입니다. 31번 줄을 서야 합니다.</p><p>방법 2는 짝을 짓는 것입니다. 16쌍이 동시에 더해 16개가 되고, 다시 8쌍, 4쌍, 2쌍, 1쌍. 다섯 번 만에 끝납니다(2를 5번 곱하면 32). 사람이 많아질수록 차이는 더 벌어집니다. 1,024명이면 방법 1은 1,023번, 방법 2는 10번입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1965 · Wilkes, 캐시의 발상</b>느린 큰 메모리 앞에 빠른 작은 메모리를 두자는 생각이 논문으로 나왔습니다. <em>그런데</em> 캐시는 기계가 알아서 채우는 것이라 프로그래머가 직접 다룰 수 없었습니다.</li>
+      <li><b>2007 · CUDA 공유 메모리</b>프로그래머가 직접 읽고 쓰는 빠른 작은 메모리가 블록마다 주어졌습니다. <em>그런데</em> 크기가 작아 무엇을 올릴지 골라야 했습니다.</li>
+      <li><b>이후 GPU 세대</b>따로 설정하면 쓸 수 있는 공유 메모리 한도가 커졌습니다. <em>그런데</em> 메모리를 잘 쓴 코드가 정말 빨라졌는지는 재 봐야 압니다. 다음 레슨에서 제대로 재는 법을 배웁니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>48KB라는 숫자의 출처</b>NVIDIA 문서는 정적 공유 메모리 할당이 48KB로 제한되고, 그보다 큰 동적 할당은 명시적으로 설정해야 한다고 적습니다. 설정 시 한도는 GPU 세대마다 다릅니다(예: compute capability 10.0은 227KB, 12.0은 99KB). 정리자 PC의 RTX 3050도 기본 한도를 49,152바이트(= 48KB)로 보고했습니다.<small class="src">출처: NVIDIA CUDA Programming Guide "Compute Capabilities", NVIDIA 아키텍처별 Tuning Guide · 정리자 실행 결과(2026-11-25)</small></div>
+    <div class="case"><b>NVIDIA가 꼽는 우선순위 높은 최적화</b>NVIDIA의 CUDA C++ Best Practices Guide는 "전역 메모리 묶음 접근(Coalesced Access to Global Memory)"을 별도 절로 다루며 가능한 한 묶음 접근이 되게 하라고 권합니다.<small class="src">출처: NVIDIA CUDA C++ Best Practices Guide, "Coalesced Access to Global Memory"</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">화이트보드로 짝지어 더하기 + 읽는 순서 실험</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 15분</p>
+      <ol class="steps">
+        <li>앞부분은 블록마다 공유 메모리에서 짝지어 더하는 커널입니다. 뒷부분은 같은 데이터를 "차례대로"와 "흩어져서" 읽어 시간을 비교합니다.<pre class="code"><code>import cupy as cp, numpy as np, time
+
+code = r'''
+#define B 256
+extern "C" __global__ void block_sum(const int* a, int* out, int n) {
+    __shared__ int s[B];                       // 블록 안 256명이 같이 쓰는 칠판
+    int t = threadIdx.x;
+    int i = blockIdx.x * B + t;
+    s[t] = (i &lt; n) ? a[i] : 0;
+    __syncthreads();                           // 모두 다 쓸 때까지 기다림
+    for (int half = B / 2; half &gt; 0; half /= 2) {
+        if (t &lt; half) s[t] += s[t + half];     // 짝을 지어 더한다
+        __syncthreads();
+    }
+    if (t == 0) out[blockIdx.x] = s[0];        // 0번 스레드가 결과 제출
+}
+extern "C" __global__ void gather(const float* a, const int* idx, float* b, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; n) b[i] = a[idx[i]];               // idx 가 가리키는 칸을 읽어 온다
+}
+'''
+mod = cp.RawModule(code=code)
+
+n = 1000
+a = cp.arange(n, dtype=cp.int32)
+grid = (n + 255) // 256
+out = cp.zeros(grid, dtype=cp.int32)
+mod.get_function("block_sum")((grid,), (256,), (a, out, np.int32(n)))
+print("블록별 합:", out, " 전체:", int(out.sum()), " 정답:", n * (n - 1) // 2)
+
+n = 1 &lt;&lt; 24
+x = cp.arange(n, dtype=cp.float32); y = cp.zeros_like(x)
+order = {
+    "차례대로": np.arange(n, dtype=np.int32),                              # 0, 1, 2, 3 ...
+    "흩어져서": ((np.arange(n, dtype=np.int64) * 4097) % n).astype(np.int32),  # 0, 4097, 8194 ...
+}
+gather = mod.get_function("gather")
+g = ((n + 255) // 256,)
+for name, idx in order.items():
+    idx = cp.asarray(idx)
+    gather(g, (256,), (x, idx, y, np.int32(n))); cp.cuda.Stream.null.synchronize()
+    t = time.perf_counter()
+    for _ in range(10): gather(g, (256,), (x, idx, y, np.int32(n)))
+    cp.cuda.Stream.null.synchronize()
+    print(f"{name} 읽기 {(time.perf_counter() - t) / 10 * 1000:6.2f} ms")</code></pre><span class="out">정리자 PC 결과: 블록별 합: [ 32640  98176 163712 204972]  전체: 499500  정답: 499500 / 차례대로 읽기 1.41 ms / 흩어져서 읽기 2.30 ms. 시간 숫자는 기기마다 다릅니다</span></li>
+        <li>첫 줄에서 전체와 정답이 같은지 확인합니다. <code>atomicAdd</code> 를 쓰지 않았는데도 정확합니다.</li>
+        <li>둘째, 셋째 줄을 비교합니다. 두 경우 모두 커널과 데이터 양은 같고 <code>idx</code> 의 순서만 다릅니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 위쪽의 <code>n = 1000</code> 을 <code>n = 1024</code> 로 바꿔 보세요. 마지막 블록의 합과 전체 합이 어떻게 바뀔지 먼저 계산해 봅니다.</p>
+      <details><summary>결과 확인</summary><p><code>n = 1024</code> 이면 네 블록이 모두 256칸으로 꽉 찹니다. 결과는 <code>[ 32640  98176 163712 229248]</code>, 전체 523776 입니다. 1000일 때 마지막 블록은 232칸뿐이어서, 빈 24칸을 0으로 채워 더했습니다(<code>(i &lt; n) ? a[i] : 0</code>). 읽는 순서 실험에서 "흩어져서"가 느린 것은 이웃 스레드의 요청을 묶지 못하기 때문입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>공책 · 화이트보드 · 도서관</b> 지역 변수(혼자), 공유 메모리(모둠), 전역 메모리(모두). 가까울수록 빠르고 좁습니다.</p><p><b>나란히 앉았으면 나란히 읽어라</b> 이웃 스레드가 이웃 주소를 읽어야 묶음 접근이 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 7</div>
+    <div class="mission">
+      <p class="mt">라운드 수 계산하기</p>
+      <p>블록 크기를 1,024로 키웠습니다. (1) 짝지어 더하기는 몇 라운드에 끝나나요? (2) 한 줄로 서서 차례로 더하면 덧셈은 몇 번 차례를 기다려야 하나요? (3) 블록 안 정수(int, 4바이트) 1,024개를 공유 메모리에 올리면 몇 KB인가요? 한도 48KB 안에 들어가나요?</p>
+      <details><summary>힌트 1</summary><p>1,024를 계속 반으로 나눠 1이 될 때까지 몇 번 나누는지 세어 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>1,024 × 4바이트 = 4,096바이트입니다. 1KB는 1,024바이트입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 10라운드(1024 → 512 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1). (2) 1,023번. (3) 4,096바이트 = 4KB로 48KB 한도 안에 넉넉히 들어갑니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>공유 메모리(<code>__shared__</code>)를 함께 볼 수 있는 범위는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="모든 스레드가 보는 것은 전역 메모리입니다.">그리드의 모든 스레드</button>
+        <button class="opt" type="button" data-ok>같은 블록 안의 스레드</button>
+        <button class="opt" type="button" data-why="스레드 혼자 쓰는 것은 지역 변수입니다.">스레드 하나만</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 화이트보드는 모둠마다 하나입니다. 옆 모둠 것은 볼 수 없습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>짝지어 더하기에서 라운드마다 <code>__syncthreads()</code> 를 부르는 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="결과를 호스트로 보내는 일은 커널이 끝난 뒤 복사로 합니다.">결과를 CPU로 보내려고</button>
+        <button class="opt" type="button" data-why="공유 메모리는 커널이 끝나면 사라집니다. 지우는 함수가 아닙니다.">공유 메모리를 지우려고</button>
+        <button class="opt" type="button" data-ok>앞 라운드의 쓰기가 모두 끝난 뒤 다음 라운드가 읽게 하려고</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. "모두 다 적었니?"를 확인하고 넘어가는 신호입니다. 없으면 덜 적힌 값을 읽을 수 있습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실습에서 "흩어져서 읽기"가 더 느렸던 가장 알맞은 설명은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>이웃 스레드들이 멀리 떨어진 주소를 읽어 요청을 묶지 못해서</button>
+        <button class="opt" type="button" data-why="두 경우 모두 약 1,678만 개를 읽었습니다. 양은 같습니다.">읽은 데이터의 양이 더 많아서</button>
+        <button class="opt" type="button" data-why="두 경우 모두 같은 gather 커널을 썼습니다.">서로 다른 커널을 실행해서</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 나란히 꽂힌 책은 한 번에 빌리지만, 서가 곳곳에 흩어진 책은 여러 번 다녀와야 합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>메모리를 잘 쓰면 빨라진다는 것을 숫자로 봤습니다. 그런데 그 숫자를 잘못 재면 엉뚱한 결론이 납니다. 다음 레슨에서는 GPU 시간을 올바르게 재는 법과 다듬는 순서를 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L8 ============ -->
+<section class="lesson" id="l8">
+  <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
+  <h2>성능 재기와 다듬기</h2>
+  <p class="hook">같은 커널의 실행 시간을 두 번 쟀습니다. 한 번은 0.095밀리초, 한 번은 1.891밀리초가 나왔습니다. 20배 차이입니다. 커널은 한 글자도 바꾸지 않았습니다. 바꾼 것은 <b>재는 방법</b>뿐입니다. (정리자 PC 측정)</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>"GPU로 바꿨더니 100배 빨라졌다"는 말 가운데에는 잘못 잰 숫자가 섞여 있습니다. GPU는 일을 받자마자 "알겠다"만 하고 돌아옵니다. 실제 계산은 그 뒤에 이어집니다. 이것을 모르고 재면 <b>주문 접수 시간</b>을 <b>요리 시간</b>으로 착각합니다. 올바로 재야 어디를 고칠지 알 수 있습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>식당에서 주문하면 종업원이 "네!" 하고 바로 돌아섭니다. 0.1초 걸렸습니다. 그렇다고 요리가 0.1초 만에 된 것은 아닙니다. 요리 시간을 재려면 <b>음식이 나올 때까지 기다린 뒤</b> 시계를 멈춰야 합니다. CUDA에서 이 "기다리기"가 동기화(synchronize)입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">커널 실행은 비동기(asynchronous)</span>입니다. 호스트는 커널을 시작시키고 끝나기를 기다리지 않은 채 다음 줄로 넘어갑니다. 시간을 재려면 <code>cudaDeviceSynchronize()</code> 로 끝날 때까지 기다린 뒤 시계를 멈춥니다.</li>
+      <li><span class="term">워프(warp) = 32명 한 조</span>. GPU는 스레드를 32명씩 묶어 같은 명령을 함께 실행시킵니다. 블록 크기를 32의 배수로 잡고, 한 조 안에서 <code>if</code> 로 길이 갈리는 일을 줄입니다.</li>
+      <li><span class="term">재고, 가장 느린 곳부터</span>. 추측으로 고치지 않습니다. 전송·계산·메모리 접근 가운데 무엇이 느린지 잰 다음, 가장 큰 것부터 줄입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 블록 크기 실험과 암달의 법칙</div>
+    <p>같은 커널을 블록 크기만 바꿔 실행한 결과입니다(정리자 PC, 원소 약 1,678만 개).</p>
+    <div class="tbl"><table>
+      <tr><th>블록 크기</th><th>시간</th></tr>
+      <tr><td class="id">1</td><td>54.37 ms</td></tr>
+      <tr><td class="id">8</td><td>8.18 ms</td></tr>
+      <tr><td class="id">32</td><td>1.67 ms</td></tr>
+      <tr><td class="id">128</td><td>1.06 ms</td></tr>
+      <tr><td class="id">256</td><td>1.06 ms</td></tr>
+      <tr><td class="id">1024</td><td>1.52 ms</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>블록 크기 1이 느린 이유</b>: 32명이 탈 수 있는 조에 한 명만 태운 셈이라 자리가 낭비되고, 블록 1,678만 개를 배정하는 일도 커집니다.</li>
+      <li><b>가장 큰 값이 가장 빠르지는 않다</b>: 이 실험에서는 128과 256이 가장 빨랐고 1,024는 조금 느렸습니다. 최적값은 커널과 GPU마다 다르므로 재 봐야 합니다.</li>
+      <li><b>분기 발산(branch divergence)</b>: 한 조 안에서 일부는 <code>if</code>, 일부는 <code>else</code> 로 가면, GPU는 두 길을 차례로 실행하고 해당하지 않는 스레드는 그동안 쉽니다.</li>
+      <li><b>첫 실행은 버린다</b>: 처음 한 번은 컴파일과 초기화 시간이 섞입니다. 한 번 돌린 뒤(워밍업) 여러 번 재서 평균을 냅니다.</li>
+      <li><b>암달의 법칙(Amdahl's law)</b>: 프로그램의 일부만 빨라지면 전체 속도 향상에는 한계가 있습니다. 전체의 90%를 아무리 빠르게 해도, 남은 10% 때문에 전체는 10배를 넘지 못합니다(1 ÷ 0.1 = 10).</li>
+    </ul>
+    <div class="note"><b>헷갈리기 쉬운 점</b> 결과를 CPU로 내려받는 <code>cudaMemcpy</code> 나 <code>cp.asnumpy</code> 는 스스로 끝날 때까지 기다립니다. 그래서 "커널 직후 내려받기까지" 재면 시간이 맞게 나옵니다. 하지만 이때는 전송 시간도 함께 들어갑니다. 무엇을 재는지 분명히 해야 합니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 등교에 60분이 걸립니다. 그 가운데 버스 타는 시간이 50분, 걸어가는 시간이 10분입니다. 버스 대신 순간이동을 해서 50분을 0분으로 만들어도 등교는 10분이 걸립니다. 6배가 한계입니다.</p><p>더 빨라지려면 이제 걷는 10분을 줄여야 합니다. GPU로 계산을 빠르게 한 뒤에는 남아 있는 CPU 쪽 일과 데이터 전송이 새 병목이 됩니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1967 · Amdahl</b>병렬로 못 하는 부분이 전체 속도의 한계를 정한다고 지적했습니다. <em>그런데</em> 이 말대로라면 프로세서를 늘려 봐야 소용없어 보였습니다.</li>
+      <li><b>1988 · Gustafson</b>프로세서가 늘면 사람들은 문제 크기도 키운다는 점을 짚었습니다. 큰 문제일수록 병렬 부분의 비중이 커져 이득이 납니다. <em>그런데</em> 어디가 느린지 알려면 측정 도구가 있어야 합니다.</li>
+      <li><b>CUDA 프로파일러 nvprof</b>커널별 시간과 전송 시간을 보여 주는 도구가 오래 쓰였습니다. <em>그런데</em> 새 GPU의 세부 측정을 다 지원하지 못하게 됐습니다.</li>
+      <li><b>Nsight Compute · Nsight Systems</b>NVIDIA가 차세대 도구로 안내하는 프로파일러입니다. <em>그런데</em> 빠르게 만든 코드가 틀린 답을 낸다면 아무 소용이 없습니다. 다음 레슨은 틀린 곳을 찾는 법입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>nvprof에서 Nsight로</b>NVIDIA의 프로파일러 변경 이력은 Visual Profiler와 nvprof가 지원 중단 예정(deprecated)이며 앞으로의 CUDA 릴리스에서 제거될 것이라고 적고, 차세대 도구인 Nsight Compute와 Nsight Systems를 쓰라고 안내합니다. 오래된 강의 자료의 nvprof 명령은 새 환경에서 그대로 통하지 않을 수 있습니다.<small class="src">출처: NVIDIA Profiler User's Guide, Changelog (CUDA 12.8)</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">잘못 재기, 바르게 재기, 블록 크기 바꿔 재기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 15분</p>
+      <ol class="steps">
+        <li>아래 코드는 같은 커널을 두 방법으로 잰 뒤, 블록 크기를 1부터 1,024까지 바꿔 가며 잽니다.<pre class="code"><code>import cupy as cp, numpy as np, time
+
+code = r'''
+extern "C" __global__ void work(const float* a, float* b, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; n) {
+        float v = a[i];
+        for (int k = 0; k &lt; 200; k++) v = v * 1.0001f + 0.5f;
+        b[i] = v;
+    }
+}
+'''
+work = cp.RawKernel(code, "work")
+n = 1 &lt;&lt; 24
+a = cp.ones(n, dtype=cp.float32); b = cp.zeros_like(a)
+def run(block):
+    work(((n + block - 1) // block,), (block,), (a, b, np.int32(n)))
+def sync(): cp.cuda.Stream.null.synchronize()
+run(256); sync()
+
+t = time.perf_counter(); run(256)
+wrong = time.perf_counter() - t           # 기다리지 않고 잰 시간
+sync()
+t = time.perf_counter(); run(256); sync()
+right = time.perf_counter() - t           # 끝날 때까지 기다리고 잰 시간
+print(f"동기화 없이 {wrong*1000:7.3f} ms   동기화 후 {right*1000:7.3f} ms")
+
+for block in [1, 8, 32, 128, 256, 1024]:
+    run(block); sync()
+    t = time.perf_counter()
+    for _ in range(5): run(block)
+    sync()
+    print(f"block={block:5d}  {(time.perf_counter() - t) / 5 * 1000:8.2f} ms")</code></pre><span class="out">정리자 PC 결과: 동기화 없이 0.095 ms / 동기화 후 1.891 ms / block=1 54.37 ms / block=8 8.18 ms / block=32 1.67 ms / block=128 1.06 ms / block=256 1.06 ms / block=1024 1.52 ms. 숫자는 기기마다 다릅니다</span></li>
+        <li>첫 줄의 두 숫자를 비교합니다. "동기화 없이"는 주문 접수 시간일 뿐입니다.</li>
+        <li>블록 크기 표에서 가장 빠른 값을 찾습니다. 내 GPU에서도 128~256 근처인가요?</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 커널 안의 <code>k &lt; 200</code> 을 <code>k &lt; 2000</code> 으로 바꿔 일을 10배로 늘려 보세요. "동기화 없이"와 "동기화 후" 가운데 어느 쪽 숫자가 변할까요?</p>
+      <details><summary>결과 확인</summary><p>정리자 PC에서는 "동기화 없이"가 0.068ms로 거의 그대로였고, "동기화 후"는 10.668ms로 늘었습니다. 일을 아무리 늘려도 주문 접수 시간은 그대로라는 뜻입니다. 동기화 없이 잰 숫자로는 커널이 빨라졌는지 느려졌는지 알 수 없습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>음식 나온 뒤에 시계를 멈춰라</b> 동기화하고 나서 시간을 잽니다.</p><p><b>32명 한 조</b> 워프는 32. 블록 크기는 32의 배수로 잡고 재 보며 고릅니다.</p><p><b>버스 50분, 걷기 10분</b> 빠르게 한 부분 말고 남은 부분이 한계를 정합니다(암달).</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 8</div>
+    <div class="mission">
+      <p class="mt">내기: 최대 몇 배까지 빨라질까</p>
+      <p>프로그램 실행 시간이 100초입니다. 그 가운데 80초는 GPU로 옮길 수 있는 계산이고, 20초는 파일 읽기처럼 CPU에서만 되는 일입니다. 친구는 "GPU가 100배 빠르니까 전체도 100배 빨라져서 1초가 된다"고 합니다. 이 내기를 받겠습니까? 실제 한계는 몇 배일까요?</p>
+      <details><summary>힌트 1</summary><p>GPU 부분 80초가 0초가 됐다고 쳐 보세요. 전체는 몇 초인가요?</p></details>
+      <details><summary>힌트 2</summary><p>GPU 부분이 정말 100배 빨라지면 80초가 0.8초가 됩니다. 여기에 20초를 더하세요.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>내기를 받으세요. 20초는 줄지 않으므로 전체는 20초 밑으로 내려갈 수 없습니다. 한계는 100 ÷ 20 = 5배입니다. GPU 부분이 100배 빨라지면 0.8 + 20 = 20.8초로 약 4.8배입니다. 더 빨라지려면 이제 20초짜리 부분을 손봐야 합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>커널 실행 시간을 잴 때 동기화가 필요한 이유는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>커널 호출이 계산이 끝나기 전에 호스트로 돌아오기 때문에</button>
+        <button class="opt" type="button" data-why="동기화는 기다리는 것일 뿐 커널을 빠르게 하지 않습니다.">동기화하면 커널이 빨라지기 때문에</button>
+        <button class="opt" type="button" data-why="GPU에도 시간은 흐릅니다. 재는 시점이 문제입니다.">GPU에는 시계가 없기 때문에</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. "네!" 하는 순간이 아니라 음식이 나온 순간에 시계를 멈춥니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>블록 크기를 정할 때 가장 알맞은 태도는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="실험에서 1,024는 256보다 느렸습니다. 최대값이 최적은 아닙니다.">항상 최대인 1,024로 한다</button>
+        <button class="opt" type="button" data-why="실험에서 블록 크기 1은 256보다 50배쯤 느렸습니다.">블록을 많이 만들수록 좋으니 1로 한다</button>
+        <button class="opt" type="button" data-ok>32의 배수 몇 가지를 실제로 재 보고 고른다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 32명 한 조에 맞추되, 최적값은 커널과 GPU마다 달라 재 봐야 압니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>프로그램의 95%를 GPU로 옮길 수 있습니다. GPU 부분이 한없이 빨라진다면 전체 속도 향상의 한계는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="95는 병렬화 가능한 비율입니다. 한계는 남은 5%가 정합니다.">95배</button>
+        <button class="opt" type="button" data-ok>20배</button>
+        <button class="opt" type="button" data-why="남은 5%는 줄지 않으므로 한계가 있습니다.">한계가 없다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 1 ÷ 0.05 = 20배. 걷는 구간 5%가 전체의 한계를 정합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>빠르게 재고 다듬는 법을 배웠습니다. 그런데 GPU 프로그램은 틀려도 조용합니다. 다음 레슨에서는 소리 없이 틀리는 버그를 잡는 법을 배웁니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L9 ============ -->
+<section class="lesson" id="l9">
+  <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
+  <h2>조용히 틀리는 GPU: 디버깅</h2>
+  <p class="hook">1, 2, 3, 4를 두 배로 만드는 커널을 돌렸습니다. 답은 2, 4, 6, 8이어야 합니다. GPU가 내놓은 답은 0, 0, 0, 0이었습니다. 경고도, 오류도, 빨간 글씨도 없었습니다. (정리자 PC 실행 결과)</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>CPU 프로그램은 잘못된 메모리를 건드리면 대개 멈추면서 알려 줍니다. GPU 커널은 그렇지 않은 경우가 많습니다. 틀린 값을 조용히 적고 정상 종료합니다. 게다가 스레드 수천 개가 동시에 움직여 실행마다 결과가 달라지기도 합니다. 그래서 GPU에서는 <b>"돌아갔다"와 "맞았다"를 따로 확인</b>해야 합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>학생 1,000명이 동시에 시험지를 채점합니다. 한 명이 엉뚱한 답안지를 보고 채점해도 아무도 소리치지 않습니다. 결과표만 조용히 틀립니다. 이것을 잡는 방법은 하나입니다. <b>정답을 아는 작은 문제</b>를 먼저 풀려 보고, 선생님이 손으로 채점한 것과 맞춰 보는 것입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">조용한 실패</span>. 자료형이 안 맞거나 배열 밖에 써도 오류 없이 끝날 수 있습니다. 결과가 나왔다고 맞는 것이 아닙니다.</li>
+      <li><span class="term">정답 대조</span>. 같은 계산을 CPU로 느리지만 확실하게 한 결과와 비교합니다. 작은 입력, 가로·세로가 다른 입력, 블록 크기로 나누어떨어지지 않는 입력으로 시험합니다.</li>
+      <li><span class="term">오류 코드 확인</span>. C++에서 CUDA 함수는 <code>cudaError_t</code> 를 돌려줍니다. <code>cudaSuccess</code> 가 아니면 <code>cudaGetErrorString</code> 으로 이유를 읽습니다. 커널 안에서 생긴 오류는 나중 호출에서 뒤늦게 보고될 수 있습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 흔한 버그 다섯 가지와 도구</div>
+    <div class="tbl"><table>
+      <tr><th>버그</th><th>증상</th><th>배운 곳</th></tr>
+      <tr><td class="id">자료형 불일치</td><td>엉뚱한 숫자, 0</td><td>이번 레슨</td></tr>
+      <tr><td class="id">범위 검사 누락</td><td>남의 메모리 훼손</td><td>레슨 3</td></tr>
+      <tr><td class="id">주소 공식 실수</td><td>직사각형에서만 틀림</td><td>레슨 5</td></tr>
+      <tr><td class="id">경쟁 상태</td><td>실행마다 다른 답</td><td>레슨 6</td></tr>
+      <tr><td class="id">동기화 없는 측정</td><td>가짜로 빠른 시간</td><td>레슨 8</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>자료형 불일치가 조용한 이유</b>: 커널은 받은 주소의 바이트를 자기가 선언한 자료형으로 그대로 읽습니다. <code>float*</code> 로 선언했는데 64비트 정수 배열이 오면, 정수의 비트를 실수로 잘못 해석합니다.</li>
+      <li><b>정수 넘침</b>: <code>int</code> 는 약 21억까지입니다. 큰 배열에서 <code>i * 큰수</code> 같은 계산은 넘칠 수 있으니 <code>long long</code> 을 씁니다.</li>
+      <li><b>compute-sanitizer</b>: NVIDIA의 검사 도구입니다. 배열 밖 접근(memcheck), 경쟁(racecheck), 초기화 안 된 메모리(initcheck), 동기화 실수(synccheck)를 찾아 줍니다.</li>
+      <li><b>cuda-gdb</b>: 커널 안에 멈춤점을 걸고 스레드별 변수를 들여다보는 디버거입니다.</li>
+      <li><b>컴파일 오류 읽기</b>: 오류 메시지의 괄호 안 숫자가 줄 번호입니다. 실제 실수는 그 줄이나 바로 윗줄에 있는 경우가 많습니다.</li>
+    </ul>
+    <div class="note"><b>헷갈리기 쉬운 점</b> 디버깅할 때는 문제를 줄입니다. 원소 100만 개 대신 4개, 블록 256 대신 2로 줄여도 버그가 남아 있는지 봅니다. 손으로 계산할 수 있는 크기까지 줄이면 대부분 눈에 보입니다.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 영어 단어장을 건네받았는데 받는 사람은 프랑스어 단어장이라고 믿고 읽습니다. 글자는 똑같은 알파벳이라 읽는 데 막힘이 없습니다. 하지만 뜻은 엉망입니다.</p><p>자료형 불일치가 이렇습니다. 메모리에는 0과 1만 있고, "이것은 정수다, 실수다"라는 꼬리표는 붙어 있지 않습니다. 보내는 쪽과 받는 쪽이 같은 약속으로 읽어야만 뜻이 통합니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1947 · 하버드 Mark II의 나방</b>계전기에 낀 나방을 떼어 작업 일지에 붙인 기록이 남아 있습니다. 버그라는 말은 그 전부터 쓰였지만, 이 일지가 가장 유명한 일화가 됐습니다. <em>그런데</em> 그때의 버그는 다시 돌리면 똑같이 나타났습니다.</li>
+      <li><b>병렬 프로그램의 시대</b>실행마다 순서가 달라져 버그가 나타났다 사라졌다 합니다. 들여다보려 하면 사라지는 버그도 생겼습니다. <em>그런데</em> 사람의 눈으로 스레드 수천 개를 따라갈 수는 없습니다.</li>
+      <li><b>cuda-memcheck</b>GPU 메모리 접근 오류를 잡아 주는 도구가 CUDA에 들어왔습니다. <em>그런데</em> 새 기능을 담기에 구조가 낡았습니다.</li>
+      <li><b>compute-sanitizer</b>cuda-memcheck 를 대신하는 도구로 자리 잡았습니다. <em>그런데</em> 도구가 좋아져도, 흔한 계산을 매번 직접 짜면 버그를 만들 기회도 그만큼 늘어납니다. 다음 레슨에서는 이미 검증된 라이브러리를 쓰는 길을 봅니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>사라진 도구 cuda-memcheck</b>NVIDIA 문서에 따르면 cuda-memcheck 는 CUDA 11.6에서 지원 중단 예정(deprecated)이 됐고 CUDA 12.0부터 제거됐습니다. NVIDIA는 Compute Sanitizer를 그 후속 도구로 소개합니다. 오래된 책이나 강의의 <code>cuda-memcheck ./app</code> 명령은 새 환경에서 <code>compute-sanitizer ./app</code> 로 바꿔야 합니다.<small class="src">출처: NVIDIA CUDA-MEMCHECK 문서(11.6), NVIDIA Compute Sanitizer 문서 · NVIDIA Developer Blog "Debugging CUDA More Efficiently with NVIDIA Compute Sanitizer"</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">조용한 버그를 정답 대조로 잡기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 15분</p>
+      <ol class="steps">
+        <li>두 배로 만드는 커널에 자료형이 안 맞는 배열을 넣어 봅니다. 그다음 고치고, 마지막으로 일부러 문법 오류를 내 메시지를 읽습니다.<pre class="code"><code>import cupy as cp, numpy as np
+
+code = r'''
+extern "C" __global__ void twice(const float* a, float* b, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; n) b[i] = a[i] * 2;
+}
+'''
+twice = cp.RawKernel(code, "twice")
+n = 4
+answer = cp.asarray(np.arange(1, n + 1) * 2)  # CPU로 구한 정답
+
+a = cp.arange(1, n + 1)                       # 버그: 자료형을 안 정함
+b = cp.zeros(n, dtype=cp.float32)
+twice((1,), (n,), (a, b, np.int32(n)))
+print("a dtype =", a.dtype, " 결과:", b)
+print("정답과 같은가:", bool(cp.allclose(b, answer)))
+
+a = cp.arange(1, n + 1, dtype=cp.float32)     # 수정: 커널의 float* 와 맞춤
+twice((1,), (n,), (a, b, np.int32(n)))
+print("a dtype =", a.dtype, " 결과:", b)
+print("정답과 같은가:", bool(cp.allclose(b, answer)))
+
+broken = code.replace("b[i] = a[i] * 2;", "b[i] = a[i] * 2")   # 세미콜론 삭제
+try:
+    cp.RawKernel(broken, "twice").compile()
+except Exception as e:
+    print(type(e).__name__)
+    print([s for s in str(e).splitlines() if "error" in s][0][:110])</code></pre><span class="out">정리자 PC 결과: a dtype = int64  결과: [0. 0. 0. 0.] / 정답과 같은가: False / a dtype = float32  결과: [2. 4. 6. 8.] / 정답과 같은가: True / CompileException / …cu(5): error: expect… (환경에 따라 첫 결과가 0에 아주 가까운 다른 숫자로 보일 수 있습니다)</span></li>
+        <li>첫 실행은 오류 없이 끝났지만 "정답과 같은가: False"가 잡아냈습니다. 이 한 줄이 없었다면 틀린 줄 몰랐을 것입니다.</li>
+        <li>마지막 줄의 <code>(5)</code> 는 커널 코드의 5번째 줄이라는 뜻입니다. 세미콜론을 지운 곳이 4번째 줄 끝이니, 오류는 바로 다음 줄에서 발견된 것입니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> 버그 줄을 <code>a = cp.arange(1, n + 1, dtype=cp.float64)</code> 로 바꿔 보세요. 이번에는 0이 아닌 그럴듯한 숫자가 나옵니다.</p>
+      <details><summary>결과 확인</summary><p>정리자 PC에서는 <code>[0.   3.75 0.   4.  ]</code> 가 나왔습니다. 64비트 실수 1.0과 2.0의 비트를 32비트 실수 두 개씩으로 잘라 읽은 결과입니다. 0만 나올 때보다 더 위험합니다. 숫자가 그럴듯해 보여 틀린 줄 모르고 넘어가기 쉽기 때문입니다. 정답 대조는 이번에도 False 로 잡아냅니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>돌아갔다 ≠ 맞았다</b> GPU는 틀려도 조용합니다. CPU 정답과 맞춰 봅니다.</p><p><b>작게, 삐뚤게, 안 나눠떨어지게</b> 시험 입력은 작게(손 계산 가능), 가로·세로 다르게, 블록 크기로 안 나눠떨어지게 잡습니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 9</div>
+    <div class="mission">
+      <p class="mt">범인 찾기: 용의자 세 명</p>
+      <p>친구의 커널이 이런 증상을 보입니다. 원소 256개로 시험하면 항상 정답입니다. 원소 1,000개로 돌리면 결과 배열은 정답인데, 그 뒤에 있던 <b>다른 배열</b>의 앞부분 값이 가끔 바뀌어 있습니다. 블록 크기는 256입니다. 용의자는 셋입니다. (가) 자료형 불일치, (나) 범위 검사 누락, (다) 동기화 없는 시간 측정. 범인은 누구일까요?</p>
+      <details><summary>힌트 1</summary><p>1,000개를 256명씩 처리하면 스레드는 모두 몇 명 만들어지나요? 256개일 때는요?</p></details>
+      <details><summary>힌트 2</summary><p>256개일 때는 남는 스레드가 0명입니다. 1,000개일 때는 24명이 남습니다. 이 24명은 어디에 쓸까요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>범인은 (나) 범위 검사 누락입니다. 1,000개에는 블록 4개, 스레드 1,024명이 만들어집니다. <code>if (i &lt; n)</code> 이 없으면 남는 24명이 배열 끝 너머에 씁니다. 그 자리에 다른 배열이 있으면 그 값이 망가집니다. 256개에서는 남는 스레드가 없어 버그가 숨었습니다. (가)라면 256개에서도 틀렸을 것이고, (다)는 시간만 틀리게 할 뿐 값은 바꾸지 않습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>GPU 커널이 오류 없이 끝났습니다. 알 수 있는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="조용한 실패가 있습니다. 실습에서 오류 없이 [0, 0, 0, 0]이 나왔습니다.">결과가 정확하다</button>
+        <button class="opt" type="button" data-ok>실행이 끝났다는 것뿐이고, 결과가 맞는지는 따로 확인해야 한다</button>
+        <button class="opt" type="button" data-why="오류가 없다는 것과 속도는 관계가 없습니다.">커널이 최적 속도로 돌았다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. 돌아갔다와 맞았다는 다른 말입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>커널은 <code>float*</code> 로 선언했는데 64비트 정수 배열을 넘겼습니다. 어떻게 되나요?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="자동 변환은 일어나지 않습니다. 커널은 주소만 받습니다.">GPU가 알아서 정수를 실수로 바꿔 준다</button>
+        <button class="opt" type="button" data-why="실습에서는 오류 없이 끝났습니다.">반드시 오류 메시지가 나고 멈춘다</button>
+        <button class="opt" type="button" data-ok>정수의 비트를 실수로 잘못 해석해 엉뚱한 값이 나온다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 영어 단어장을 프랑스어인 줄 알고 읽는 것과 같습니다. 글자는 읽히지만 뜻이 틀립니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>2차원 흐림 커널을 시험하려 합니다. 버그를 가장 잘 드러낼 시험 입력은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="정사각형에서는 w와 h를 바꿔 쓴 버그가 숨고, 블록 크기의 배수라 남는 스레드도 없습니다.">256 × 256, 모든 칸이 같은 값</button>
+        <button class="opt" type="button" data-ok>7 × 5, 칸마다 다른 값, CPU로 계산한 정답과 비교</button>
+        <button class="opt" type="button" data-why="너무 커서 손으로 확인할 수 없고, 정답과 비교하지 않으면 틀려도 모릅니다.">8,000 × 8,000, 결과를 눈으로 훑어보기</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 작게, 삐뚤게, 안 나눠떨어지게. 그리고 정답과 대조합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>버그를 찾는 법을 배웠습니다. 가장 좋은 버그 예방은 남이 이미 검증한 코드를 쓰는 것입니다. 마지막 레슨에서는 CUDA 라이브러리와 생태계 전체를 둘러봅니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ L10 ============ -->
+<section class="lesson" id="l10">
+  <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
+  <h2>라이브러리와 생태계</h2>
+  <p class="hook">아홉 레슨 동안 배운 것을 모아 행렬 곱셈 커널을 직접 짰습니다. 5.42밀리초가 걸렸습니다. 같은 계산을 라이브러리 한 줄 <code>A @ B</code> 로 했더니 0.62밀리초였습니다. 직접 짠 쪽이 약 9배 느렸습니다. 그렇다면 왜 커널을 배웠을까요? (정리자 PC 측정)</p>
+
+  <div class="blk"><div class="lab">왜 필요할까?</div>
+    <div class="why-box"><p>행렬 곱셈, 정렬, 푸리에 변환, 신경망 연산처럼 자주 쓰는 계산은 NVIDIA와 여러 사람들이 오랫동안 다듬은 라이브러리가 이미 있습니다. 전문가의 첫 번째 능력은 커널을 잘 짜는 것이 아니라 <b>언제 짜지 않아도 되는지 아는 것</b>입니다. 그리고 라이브러리에 없는 계산을 만났을 때, 그때 커널을 꺼냅니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">비유</div>
+    <div class="analogy"><p>요리를 배웠다고 간장까지 직접 담그지는 않습니다. 간장, 된장, 고추장은 장인이 만든 것을 사서 씁니다. 대신 요리를 배운 사람은 <b>어떤 장을 언제 넣을지</b> 알고, 가게에 없는 소스가 필요할 때는 <b>직접 만들 수 있습니다</b>. CUDA 라이브러리가 장이고, 커널을 짜는 능력이 소스를 만드는 능력입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">핵심 개념 3가지</div>
+    <ol class="key">
+      <li><span class="term">라이브러리 먼저</span>. 흔한 계산은 cuBLAS(행렬), cuFFT(푸리에 변환), cuDNN(신경망), Thrust(정렬·합계 같은 병렬 알고리즘) 등을 먼저 찾아봅니다.</li>
+      <li><span class="term">층 구조</span>. 위에서부터 프레임워크(PyTorch 등) → 라이브러리(cuDNN, cuBLAS) → CUDA 커널 → 드라이버와 GPU입니다. 위층일수록 쉽고, 아래층일수록 자유롭습니다.</li>
+      <li><span class="term">커널을 직접 짜는 때</span>. 라이브러리에 없는 계산, 여러 단계를 하나로 합쳐 메모리 왕복을 줄일 때, 그리고 느린 이유를 이해해야 할 때입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">조금 더 깊이: 생태계 지도</div>
+    <div class="tbl"><table>
+      <tr><th>이름</th><th>하는 일</th></tr>
+      <tr><td class="id">cuBLAS</td><td>벡터·행렬 연산</td></tr>
+      <tr><td class="id">cuFFT</td><td>푸리에 변환</td></tr>
+      <tr><td class="id">cuSPARSE</td><td>희소 행렬</td></tr>
+      <tr><td class="id">cuRAND</td><td>난수 생성</td></tr>
+      <tr><td class="id">cuDNN</td><td>신경망 기본 연산</td></tr>
+      <tr><td class="id">Thrust</td><td>C++ 병렬 알고리즘</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>파이썬 도구</th><th>성격</th></tr>
+      <tr><td class="id">CuPy</td><td>NumPy처럼 쓰는 GPU 배열</td></tr>
+      <tr><td class="id">Numba</td><td>파이썬 함수를 커널로 컴파일</td></tr>
+      <tr><td class="id">PyTorch</td><td>딥러닝 프레임워크</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li><b>CUDA 밖의 길</b>: OpenCL과 SYCL은 여러 회사 칩을 겨냥한 표준입니다. AMD는 HIP, Apple은 Metal을 씁니다. 스레드·블록·메모리 이동·경쟁 상태 같은 생각법은 어디서나 통합니다.</li>
+      <li><b>버전 맞추기</b>: GPU 드라이버, CUDA Toolkit, 라이브러리(cuDNN 등), 프레임워크의 버전이 서로 맞아야 합니다. 설치가 안 될 때 가장 먼저 볼 곳입니다. 2026년 11월 기준 CUDA Toolkit은 13.x 계열이 나와 있습니다(정확한 최신 버전은 NVIDIA 다운로드 페이지에서 확인 필요).</li>
+      <li><b>compute capability</b>: GPU 세대별 기능 번호입니다. 이 번호에 따라 쓸 수 있는 기능과 한도가 달라집니다(정리자 PC의 RTX 3050은 8.6).</li>
+      <li><b>여러 GPU</b>: GPU가 여러 장이면 데이터를 나눠 장마다 맡깁니다. 이때는 GPU 사이의 데이터 이동이 새 병목이 됩니다.</li>
+    </ul>
+    <div class="note"><b>다음에 공부할 것</b> ① C++와 <code>nvcc</code> 로 같은 예제 다시 짜기 ② 스트림(stream)으로 전송과 계산 겹치기 ③ Nsight Compute로 커널 들여다보기 ④ 타일 방식 행렬 곱셈(공유 메모리 활용) ⑤ 관심 분야 라이브러리 하나 깊이 파기.</div>
+  </div>
+
+  <div class="blk"><div class="lab">쉬운 예시</div>
+    <div class="ex"><p><b>가상 예시</b> 사진 앱을 만듭니다. 기능이 셋 있습니다. (1) 사진 크기 줄이기, (2) 사진들을 밝기순으로 정렬하기, (3) 우리 앱만의 독특한 색 효과.</p><p>(1)과 (2)는 누구나 쓰는 계산이라 라이브러리에 있습니다. 그대로 씁니다. (3)은 세상에 하나뿐인 계산이라 라이브러리에 없습니다. 여기서 직접 커널을 짭니다. 시간과 노력을 (3)에 쏟는 것이 현명한 배분입니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
+    <ol class="chain">
+      <li><b>1979 · BLAS</b>행렬·벡터 기본 연산의 표준 이름과 규격이 정해졌습니다. 한 번 잘 만든 구현을 모두가 나눠 쓰게 됐습니다. <em>그런데</em> CPU용이었습니다.</li>
+      <li><b>2007 · CUDA와 함께 나온 라이브러리</b>행렬 연산과 푸리에 변환의 GPU 판이 CUDA 초기부터 제공됐습니다. <em>그런데</em> 딥러닝에 필요한 연산은 연구자들이 각자 짜야 했습니다.</li>
+      <li><b>2014 · cuDNN</b>신경망 기본 연산이 라이브러리가 됐습니다. <em>그런데</em> 여전히 C/C++로 엮어 써야 했습니다.</li>
+      <li><b>2010년대 중후반 · 딥러닝 프레임워크</b>파이썬 몇 줄로 GPU 학습을 하게 됐습니다. 지금 대부분의 사람은 CUDA 코드를 한 줄도 쓰지 않고 CUDA를 씁니다.</li>
+      <li><b>그리고 다시 처음으로</b>프레임워크가 느리거나 원하는 연산이 없을 때, 누군가는 아래층으로 내려가 커널을 짜야 합니다. 레슨 1의 "학생 수천 명에게 일을 나눠 주는 법"이 그때 필요한 생각입니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">실제 사례</div>
+    <div class="case"><b>GPU 18,688개로 세계 1위</b>미국 오크리지 국립연구소의 슈퍼컴퓨터 Titan은 2012년 11월 TOP500 목록에서 1위에 올랐습니다(Linpack 17.59 페타플롭스). 노드 18,688개에 각각 16코어 AMD Opteron 프로세서와 NVIDIA Tesla K20X GPU가 하나씩 들어갔습니다. 2013년 6월 목록에서 Tianhe-2에 1위를 내줬습니다.<small class="src">출처: TOP500.org, November 2012 목록 · Oak Ridge National Laboratory 보도자료, 2012-11-12</small></div>
+  </div>
+
+  <div class="blk"><div class="lab">따라 하는 실습</div>
+    <div class="practice">
+      <p class="pt">내 커널과 라이브러리 겨뤄 보기</p>
+      <p class="pm">준비물: 구글 Colab(T4 GPU) · 약 15분</p>
+      <ol class="steps">
+        <li>앞부분은 CuPy가 제공하는 쉬운 도구들입니다. 뒷부분은 직접 짠 행렬 곱셈 커널과 라이브러리(<code>A @ B</code>)를 비교합니다.<pre class="code"><code>import cupy as cp, numpy as np, time
+
+def sync(): cp.cuda.Stream.null.synchronize()
+
+sq_add = cp.ElementwiseKernel("float32 x, float32 y", "float32 z", "z = x * x + y", "sq_add")
+x = cp.arange(5, dtype=cp.float32); y = cp.ones(5, dtype=cp.float32)
+print("ElementwiseKernel:", sq_add(x, y))
+print("합계:", float(cp.sum(x)), " 정렬:", cp.sort(cp.asarray([3, 1, 2])))
+
+code = r'''
+extern "C" __global__ void matmul(const float* A, const float* B, float* C, int n) {
+    int col = blockIdx.x * blockDim.x + threadIdx.x;
+    int row = blockIdx.y * blockDim.y + threadIdx.y;
+    if (row &gt;= n || col &gt;= n) return;
+    float s = 0;
+    for (int k = 0; k &lt; n; k++) s += A[row * n + k] * B[k * n + col];
+    C[row * n + col] = s;
+}
+'''
+mine = cp.RawKernel(code, "matmul")
+n = 1024
+A = cp.asarray(np.random.rand(n, n).astype(np.float32))
+B = cp.asarray(np.random.rand(n, n).astype(np.float32))
+C = cp.zeros((n, n), dtype=cp.float32)
+g = ((n + 15) // 16, (n + 15) // 16)
+mine(g, (16, 16), (A, B, C, np.int32(n))); D = A @ B; sync()   # 준비 운동
+
+t = time.perf_counter()
+for _ in range(10): mine(g, (16, 16), (A, B, C, np.int32(n)))
+sync(); t1 = (time.perf_counter() - t) / 10
+t = time.perf_counter()
+for _ in range(10): D = A @ B
+sync(); t2 = (time.perf_counter() - t) / 10
+print(f"내 커널 {t1*1000:7.2f} ms   라이브러리(A @ B) {t2*1000:7.2f} ms")
+print("두 결과가 같은가:", bool(cp.allclose(C, D, rtol=1e-3)))</code></pre><span class="out">정리자 PC 결과: ElementwiseKernel: [ 1.  2.  5. 10. 17.] / 합계: 10.0  정렬: [1 2 3] / 내 커널 5.42 ms   라이브러리(A @ B) 0.62 ms / 두 결과가 같은가: True. 시간 숫자는 기기마다 다릅니다</span></li>
+        <li><code>ElementwiseKernel</code> 을 봅니다. 인덱스 계산도 범위 검사도 없이 "칸마다 할 일" 한 줄만 썼습니다. 맵 패턴은 이렇게 쉽게 쓸 수 있습니다.</li>
+        <li>마지막 두 줄을 봅니다. 결과는 같고, 시간은 라이브러리가 훨씬 짧습니다.</li>
+      </ol>
+      <p class="try"><b>바꿔 보기</b> <code>n = 1024</code> 를 <code>n = 256</code> 으로 줄여 보세요. 두 방법의 시간 차이가 어떻게 달라지나요?</p>
+      <details><summary>결과 확인</summary><p>정리자 PC에서 <code>n = 256</code> 일 때는 내 커널 0.10ms, 라이브러리 0.04ms였습니다. 여전히 라이브러리가 빠르지만 둘 다 아주 짧습니다. 문제가 작으면 무엇을 써도 큰 차이가 없고, 문제가 커질수록 잘 다듬은 라이브러리의 값어치가 드러납니다. 직접 짠 커널이 느린 까닭 가운데 하나는 레슨 7에서 본 메모리 접근입니다. <code>B[k * n + col]</code> 은 k가 바뀔 때마다 한 줄씩 건너뛰며 읽습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">외우는 법</div>
+    <div class="memo"><p><b>장은 사고, 소스는 만든다</b> 흔한 계산은 라이브러리, 세상에 없는 계산만 직접 커널로.</p><p><b>위는 쉽고 아래는 자유롭다</b> 프레임워크 → 라이브러리 → 커널 → GPU. 필요한 만큼만 내려갑니다.</p></div>
+  </div>
+
+  <div class="blk"><div class="lab">미션 10</div>
+    <div class="mission">
+      <p class="mt">졸업 과제: 설계 판단 세 가지</p>
+      <p>다음 세 상황에서 각각 "라이브러리를 쓴다 / 커널을 직접 짠다 / GPU를 쓰지 않는다" 가운데 하나를 고르고 이유를 한 문장씩 적어 보세요. (1) 4,096 × 4,096 행렬 두 개를 곱한다. (2) 숫자 50개의 평균을 구한다. (3) 사진의 각 픽셀에, 우리 연구실이 새로 만든 공식으로 이웃 5 × 5칸을 섞는 계산을 한다.</p>
+      <details><summary>힌트 1</summary><p>레슨 1의 "일이 많아야 GPU", 그리고 이번 레슨의 "장은 사고 소스는 만든다"를 떠올려 보세요.</p></details>
+      <details><summary>힌트 2</summary><p>(3)은 이웃을 보는 계산입니다. 레슨 5에서 이런 패턴을 무엇이라 불렀나요?</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) 라이브러리. 행렬 곱셈은 cuBLAS가 이미 잘 다듬어 놓았고, 실습에서 직접 짠 커널이 훨씬 느렸습니다. (2) GPU를 쓰지 않는다. 일이 너무 작아 넘기는 비용이 더 큽니다. (3) 커널을 직접 짠다. 새 공식은 라이브러리에 없고, 픽셀마다 독립인 스텐실 패턴이라 GPU에 잘 맞습니다. 짠 뒤에는 작은 직사각형 그림으로 CPU 정답과 대조합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="blk"><div class="lab">퀴즈</div>
+    <div class="quiz"><p class="q"><small>Q1 쉬움</small>행렬 곱셈 같은 선형대수 연산을 맡는 CUDA 라이브러리는?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="cuFFT는 푸리에 변환 라이브러리입니다.">cuFFT</button>
+        <button class="opt" type="button" data-why="cuRAND는 난수 생성 라이브러리입니다.">cuRAND</button>
+        <button class="opt" type="button" data-ok>cuBLAS</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>맞습니다. BLAS는 1979년부터 이어진 행렬·벡터 연산의 표준 이름이고, cuBLAS는 그 GPU 판입니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>PyTorch로 GPU 학습을 할 때 CUDA와의 관계로 맞는 것은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-ok>PyTorch가 아래층의 CUDA 라이브러리와 커널을 대신 불러 준다</button>
+        <button class="opt" type="button" data-why="NVIDIA GPU에서 PyTorch는 CUDA 위에서 돌아갑니다.">PyTorch는 CUDA와 관계없이 GPU를 직접 다룬다</button>
+        <button class="opt" type="button" data-why="사용자가 커널을 직접 쓰지 않아도 됩니다. 프레임워크가 대신 합니다.">사용자가 연산마다 커널을 직접 써 넣어야 한다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 프레임워크 → 라이브러리 → 커널 → GPU. 위층은 아래층을 감싸고 있습니다.</p></div>
+    </div>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>직접 짠 커널이 라이브러리보다 느렸습니다. 가장 알맞은 다음 행동은?</p>
+      <div class="opts">
+        <button class="opt" type="button" data-why="블록 크기 하나로 9배 차이를 뒤집기는 어렵습니다. 먼저 같은 일을 하는 라이브러리가 있는지 봅니다.">블록 크기를 1,024로 올리고 끝낸다</button>
+        <button class="opt" type="button" data-ok>라이브러리에 있는 계산이면 그것을 쓰고, 없으면 재서 병목을 찾는다</button>
+        <button class="opt" type="button" data-why="GPU가 느린 것이 아니라 내 커널이 덜 다듬어진 것입니다. 라이브러리는 같은 GPU에서 빨랐습니다.">GPU가 느리다고 결론짓고 CPU로 돌아간다</button>
+      </div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 장은 사고, 소스는 만듭니다. 만들어야 한다면 레슨 8처럼 재고, 레슨 7처럼 메모리부터 봅니다.</p></div>
+    </div>
+  </div>
+
+  <div class="blk"><div class="link"><b>연결 고리</b><span>열 레슨을 마쳤습니다. 스레드에게 일을 나누고(1~3), 데이터를 옮기고(4~5), 부딪히지 않게 하고(6~7), 재고 고치고(8~9), 필요한 만큼만 직접 짭니다(10). 아래 용어집에서 한 장으로 정리합니다.</span></div></div>
+  <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section class="lesson" id="glossary">
+  <div class="lhead"><span class="lv lv1">정리</span><span class="lnum">용어집 · 한 장 요약</span></div>
+  <h2>용어집 · 한 장 요약</h2>
+
+  <div class="blk"><div class="lab">한 장 요약</div>
+    <ol class="key">
+      <li><span class="term">생각법</span> 반복문의 몸통을 커널로 쓰고, 스레드 번호로 자기 칸을 찾게 합니다. <code>i = blockIdx.x * blockDim.x + threadIdx.x</code>, 그리고 <code>if (i &lt; n)</code>.</li>
+      <li><span class="term">메모리</span> 이사는 한 번, 살림은 오래. 이웃 스레드는 이웃 주소를 읽게 합니다. 같은 칸에 여럿이 쓰면 경쟁을 의심합니다.</li>
+      <li><span class="term">습관</span> 동기화하고 잽니다. CPU 정답과 맞춰 봅니다. 라이브러리부터 찾습니다.</li>
+    </ol>
+  </div>
+
+  <div class="blk"><div class="lab">자주 쓰는 한 줄</div>
+    <div class="tbl"><table>
+      <tr><th>하려는 일</th><th>코드</th></tr>
+      <tr><td class="id">전역 번호</td><td><code>blockIdx.x * blockDim.x + threadIdx.x</code></td></tr>
+      <tr><td class="id">블록 수(올림)</td><td><code>(n + block - 1) / block</code></td></tr>
+      <tr><td class="id">2차원 주소</td><td><code>y * w + x</code></td></tr>
+      <tr><td class="id">안전한 덧셈</td><td><code>atomicAdd(&amp;sum, v)</code></td></tr>
+      <tr><td class="id">블록 안 대기</td><td><code>__syncthreads()</code></td></tr>
+      <tr><td class="id">끝까지 대기</td><td><code>cudaDeviceSynchronize()</code></td></tr>
+    </table></div>
+  </div>
+
+  <dl class="gl">
+    <dt><span class="mono">CUDA</span></dt><dd>NVIDIA GPU에 범용 계산을 시키는 플랫폼. 언어 확장, 컴파일러, 라이브러리, 도구의 묶음</dd>
+    <dt>호스트 / 디바이스</dt><dd>CPU와 그 메모리 / GPU와 그 메모리</dd>
+    <dt>커널 <span class="mono">__global__</span></dt><dd>GPU에서 실행되는 함수. 반환형은 void</dd>
+    <dt>스레드 · 블록 · 그리드</dt><dd>일꾼 한 명 · 스레드 묶음(최대 1,024명) · 블록의 모음</dd>
+    <dt><span class="mono">threadIdx / blockIdx / blockDim / gridDim</span></dt><dd>블록 안 내 번호 / 내 블록 번호 / 블록의 스레드 수 / 그리드의 블록 수</dd>
+    <dt>워프(warp)</dt><dd>GPU가 함께 실행시키는 32 스레드 묶음</dd>
+    <dt><span class="mono">nvcc</span></dt><dd>CUDA C/C++ 컴파일러</dd>
+    <dt><span class="mono">cudaMalloc / cudaFree / cudaMemcpy</span></dt><dd>GPU 메모리 빌리기 / 돌려주기 / 호스트와 디바이스 사이 복사</dd>
+    <dt>통합 메모리 <span class="mono">cudaMallocManaged</span></dt><dd>CPU와 GPU가 같은 포인터로 쓰는 메모리. 이동은 시스템이 대신 함</dd>
+    <dt>고정 메모리(pinned)</dt><dd>운영체제가 옮기지 못하게 고정한 호스트 메모리. 전송이 빠름</dd>
+    <dt>맵 / 스텐실 / 리덕션</dt><dd>칸마다 따로 계산 / 이웃을 보고 계산 / 전체를 하나로 모으기</dd>
+    <dt>경쟁 상태</dt><dd>여러 스레드가 같은 메모리를 동시에 읽고 써서 결과가 타이밍에 따라 달라지는 상황</dd>
+    <dt>원자적 연산 <span class="mono">atomicAdd</span></dt><dd>읽기·계산·쓰기를 끼어들 수 없는 한 동작으로 실행</dd>
+    <dt>공유 메모리 <span class="mono">__shared__</span></dt><dd>같은 블록의 스레드가 함께 쓰는 빠르고 작은 메모리</dd>
+    <dt><span class="mono">__syncthreads()</span></dt><dd>같은 블록의 모든 스레드가 이 지점에 올 때까지 기다림</dd>
+    <dt>묶음 접근(coalescing)</dt><dd>이웃 스레드의 이웃 주소 접근을 GPU가 묶어 처리하는 것</dd>
+    <dt>비동기 실행 · 동기화</dt><dd>커널은 시작만 시키고 호스트로 돌아옴 · 끝날 때까지 기다리는 것</dd>
+    <dt>분기 발산</dt><dd>한 워프 안에서 스레드들이 if 의 다른 길로 갈려 차례로 실행되는 것</dd>
+    <dt>암달의 법칙</dt><dd>빨라지지 않는 부분이 전체 속도 향상의 한계를 정함</dd>
+    <dt><span class="mono">compute-sanitizer</span></dt><dd>배열 밖 접근·경쟁 등을 찾는 NVIDIA 검사 도구. cuda-memcheck 의 후속</dd>
+    <dt><span class="mono">Nsight Compute / Systems</span></dt><dd>NVIDIA의 프로파일러. nvprof 의 후속</dd>
+    <dt><span class="mono">cuBLAS / cuFFT / cuDNN / Thrust</span></dt><dd>행렬 / 푸리에 변환 / 신경망 / 병렬 알고리즘 라이브러리</dd>
+    <dt><span class="mono">CuPy</span></dt><dd>NumPy처럼 쓰는 파이썬 GPU 배열 라이브러리. RawKernel 로 CUDA C 커널을 직접 넣을 수 있음</dd>
+    <dt>compute capability</dt><dd>GPU 세대별 기능 번호. 쓸 수 있는 기능과 한도를 정함</dd>
+  </dl>
+  <button class="btn done-btn" type="button">용어집 확인 완료</button>
+</section>
+
+</main>
+<footer class="wrap">
+  <p>실습 코드는 GeForce RTX 3050 6GB · CuPy 14.2 · Python 3.14 환경에서 2026-11-25에 실행해 확인했습니다. 레슨 4의 C++ 코드만 컴파일러가 없어 실행하지 못했습니다. 시간 측정값은 기기마다 다릅니다. 버전·도구 이름은 바뀔 수 있으니 NVIDIA 공식 문서를 함께 확인하세요.</p>
+  <p>내 PC에서 실습하려면(NVIDIA GPU와 드라이버 필요): <code>pip install cupy-cuda12x nvidia-cuda-nvrtc-cu12 nvidia-cuda-runtime-cu12 nvidia-cublas-cu12</code></p>
+  <p><a href="https://claude.ai/artifact/N81iUU2eDHXYX62C9gEHLZ">아티팩트 서재</a></p>
+</footer>
+
+<script>
+(function(){
+  var KEY = document.body.getAttribute('data-key');
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } }
+  function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
+  var st = load();
+  var lessons = Array.prototype.slice.call(document.querySelectorAll('section.lesson'));
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(v){
+    if (typeof v !== 'number') return '날짜 기록 전';
+    var d = new Date(v), now = new Date();
+    return (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '.' : '') + (d.getMonth()+1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  /* 목차 줄마다 읽은 날짜 · 읽음 토글 · 책갈피 칸 */
+  lessons.forEach(function(l){
+    var a = document.querySelector('#toc a[href="#' + l.id + '"]'); if (!a) return;
+    var li = a.closest('li') || a.parentNode; li.classList.add('tk-li'); var lv = a.querySelector('.lvd'), ttl = a.textContent.replace(lv ? lv.textContent : '', '').trim();
+    var rd = document.createElement('small'); rd.className = 'rd'; rd.hidden = true; a.appendChild(rd);
+    var hr = document.createElement('small'); hr.className = 'here'; hr.hidden = true; hr.textContent = '책갈피 · 지난번 읽던 곳'; a.appendChild(hr);
+    var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'tk'; tb.setAttribute('data-tk', l.id); tb.setAttribute('data-t', ttl);
+    li.appendChild(tb);
+  });
+  function setDone(id, on){ if (on) st[id] = Date.now(); else delete st[id]; save(st); render(); }
+  function render(){
+    var n = 0;
+    lessons.forEach(function(l){
+      var v = st[l.id], d = !!v;
+      l.classList.toggle('is-done', d);
+      var b = l.querySelector('.done-btn');
+      if (b){ b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.textContent = d ? '완료함 · ' + fmt(v) + ' (다시 누르면 취소)' : (l.id === 'glossary' ? '용어집 확인 완료' : '이 레슨 완료 표시'); }
+      var a = document.querySelector('#toc a[href="#' + l.id + '"]');
+      if (a){
+        a.classList.toggle('done', d);
+        var rd = a.querySelector('.rd'); if (rd){ rd.hidden = !d; rd.textContent = d ? '읽음 · ' + fmt(v) : ''; }
+        var tb = a.parentNode.querySelector('.tk');
+        if (tb){ tb.setAttribute('aria-pressed', d ? 'true' : 'false'); tb.textContent = d ? '읽음 ✓' : '안 읽음';
+          tb.setAttribute('aria-label', (d ? '읽음 해제: ' : '읽음 표시: ') + tb.getAttribute('data-t')); }
+      }
+      if (d) n++;
+    });
+    document.getElementById('prog-n').textContent = n + '/' + lessons.length;
+    document.getElementById('prog-bar').style.width = (n / lessons.length * 100) + '%';
+    if (typeof markHere === 'function') markHere();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var b = t.closest('.done-btn');
+    if (b){ var id = b.closest('section.lesson').id; setDone(id, !st[id]); return; }
+    var tk = t.closest('#toc .tk');
+    if (tk){ var k = tk.getAttribute('data-tk'); setDone(k, !st[k]); return; }
+    var o = t.closest('.quiz .opt');
+    if (o){
+      var q = o.closest('.quiz');
+      Array.prototype.forEach.call(q.querySelectorAll('.opt'), function(x){ x.classList.remove('picked','good','badp'); });
+      var ok = o.hasAttribute('data-ok');
+      o.classList.add('picked', ok ? 'good' : 'badp');
+      q.classList.toggle('right', ok); q.classList.toggle('wrong', !ok);
+      var fb = q.querySelector('.fb'); fb.hidden = false;
+      fb.querySelector('.verdict').textContent = ok ? '정답입니다.' : '오답: ' + (o.getAttribute('data-why') || '다시 생각해 보세요.') + ' 다른 답을 골라 보세요.';
+      fb.querySelector('.why').hidden = !ok;
+      return;
+    }
+    var m = t.closest('#menu-btn');
+    if (m){ var nav = document.getElementById('toc'); nav.hidden = !nav.hidden; m.setAttribute('aria-expanded', nav.hidden ? 'false' : 'true'); return; }
+    if (t.closest('#toc a')){ document.getElementById('toc').hidden = true; document.getElementById('menu-btn').setAttribute('aria-expanded','false'); }
+  });
+
+  /* 읽던 위치 저장 · 이어 보기 · 기록 지우기 */
+  var PKEY = KEY + ':pos';
+  function loadPos(){ try { return JSON.parse(localStorage.getItem(PKEY) || 'null'); } catch(e){ return null; } }
+  function savePos(p){ try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch(e){} }
+  function delKey(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function headH(){ var h = document.querySelector('header.top'); return h ? h.offsetHeight : 0; }
+  function absTop(el){ return el.getBoundingClientRect().top + window.pageYOffset; }
+  function lessonName(l){ var h = l.querySelector('h2'); var n = l.querySelector('.lnum'); return (n ? n.textContent + ' · ' : '') + (h ? h.textContent : l.id); }
+  function currentPos(){
+    var y = window.pageYOffset + headH() + 8, cur = null;
+    lessons.forEach(function(l){ if (absTop(l) <= y) cur = l; });
+    if (!cur) return null;
+    return { id: cur.id, off: Math.max(0, Math.round(window.pageYOffset - absTop(cur))), t: Date.now() };
+  }
+  var armed = false, timer = null;
+  function markHere(){
+    var p = loadPos();
+    Array.prototype.forEach.call(document.querySelectorAll('#toc .here'), function(h){
+      var a = h.parentNode; h.hidden = !(p && a.getAttribute('href') === '#' + p.id);
+    });
+  }
+  function record(){ if (!armed) return; var p = currentPos(); if (p){ savePos(p); markHere(); } }
+  window.addEventListener('scroll', function(){
+    if (window.pageYOffset > 300) armed = true;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(record, 400);
+    if (bar && !bar.hidden && window.pageYOffset > 300){ var c = currentPos(); if (c && c.id === saved.id) bar.hidden = true; }
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') record(); });
+  window.addEventListener('pagehide', record);
+
+  function jump(p){
+    var l = document.getElementById(p.id); if (!l) return;
+    window.scrollTo(0, Math.max(0, absTop(l) + (p.off || 0)));
+  }
+  var bar = null, saved = loadPos();
+  if (saved && document.getElementById(saved.id) && !location.hash){
+    bar = document.createElement('div');
+    bar.className = 'resume'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '이어 보기');
+    var d = new Date(saved.t || Date.now());
+    bar.innerHTML = '<div class="wrap"><p><small>지난번 읽던 곳 · ' + (d.getMonth()+1) + '/' + d.getDate() + '</small><b></b></p>' +
+      '<button class="btn pri" type="button" data-act="go">이어 보기</button>' +
+      '<button class="btn" type="button" data-act="close">닫기</button></div>';
+    bar.querySelector('b').textContent = lessonName(document.getElementById(saved.id));
+    document.body.appendChild(bar);
+    bar.addEventListener('click', function(e){
+      var a = e.target.closest('[data-act]'); if (!a) return;
+      if (a.getAttribute('data-act') === 'go') jump(saved);
+      bar.hidden = true;
+    });
+  }
+
+  var tocWrap = document.querySelector('#toc .wrap') || document.getElementById('toc');
+  if (tocWrap){
+    var tools = document.createElement('div');
+    tools.className = 'rec-tools';
+    tools.innerHTML = '<p>목차 오른쪽 버튼으로 읽음 표시·해제. 기록은 이 기기 브라우저에만 저장됩니다.</p>' +
+      '<button class="btn pri" type="button" data-rec="next">안 읽은 레슨으로</button>' +
+      '<button class="btn" type="button" data-rec="pos">읽던 위치 지우기</button>' +
+      '<button class="btn danger" type="button" data-rec="all">진도·위치 모두 지우기</button>' +
+      '<span class="rec-msg" role="status"></span>';
+    tocWrap.appendChild(tools);
+    var msg = tools.querySelector('.rec-msg'), allBtn = tools.querySelector('[data-rec="all"]'), pending = false;
+    tools.addEventListener('click', function(e){
+      var b = e.target.closest('[data-rec]'); if (!b) return;
+      if (b.getAttribute('data-rec') === 'next'){
+        var nx = lessons.filter(function(l){ return !st[l.id]; })[0];
+        if (!nx){ msg.textContent = '모든 레슨을 읽었습니다.'; return; }
+        document.getElementById('toc').hidden = true; document.getElementById('menu-btn').setAttribute('aria-expanded','false');
+        window.scrollTo(0, Math.max(0, absTop(nx) - headH())); return;
+      }
+      if (b.getAttribute('data-rec') === 'pos'){
+        delKey(PKEY); armed = false; if (bar) bar.hidden = true; markHere();
+        msg.textContent = '읽던 위치를 지웠습니다.'; return;
+      }
+      if (!pending){ pending = true; allBtn.textContent = '한 번 더 누르면 모두 지웁니다'; msg.textContent = ''; return; }
+      pending = false; allBtn.textContent = '진도·위치 모두 지우기';
+      delKey(KEY); delKey(PKEY); st = {}; armed = false; if (bar) bar.hidden = true; render();
+      msg.textContent = '진도와 읽던 위치를 모두 지웠습니다.';
+    });
+    document.getElementById('menu-btn').addEventListener('click', function(){
+      pending = false; allBtn.textContent = '진도·위치 모두 지우기'; msg.textContent = '';
+    });
+  }
+  render();
+})();
+
+</script>
+</body>
+</html>
