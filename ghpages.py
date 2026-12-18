@@ -18,6 +18,7 @@ MAP = {
     "XWpk7K": "ai-dlc/ai-dlc.html",       # AI-DLC 완전 정복
     "KniG9s": "ai-native-kpi/trace-kpi.html",  # AI-Native 추적성과 KPI
     "N2Rims": "cuda/index.html",          # CUDA 프로그래밍 완전 정복
+    "G8umow": "invest/index.html",        # 주식·부동산 스터디
     "N81iUU": "index.html",               # 아티팩트 서재 → 사이트 첫 화면
 }
 LINK = re.compile(r'https://claude\.ai/artifact/([A-Za-z0-9]+)(/[A-Za-z0-9_./-]+\.html)?(#[^"\'\s<>]*)?')
