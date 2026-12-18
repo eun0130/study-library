@@ -9,6 +9,8 @@
 !/ai-native-kpi/
 !/index.html
 !/cuda/
+!/invest/
+/invest/_*
 !/ghpages.py
 !/.nojekyll
 *.bak*
