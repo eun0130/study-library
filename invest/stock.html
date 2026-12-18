@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Notes</title>
+<meta name="findkit-title" content="주식 완전 정복">
 <meta name="claude:search" content="주식 완전 정복. 붕어빵 가게 지분부터 재무제표, PER, DCF 적정 주가, 해외주식, 행동재무, 퀀트, 파생까지 12레슨. 모바일 학습서입니다. 레슨을 읽고 퀴즈·미션을 풀며 퀘스트 보드, 복습, 진도 저장으로 공부합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="개인 학습 노트">
@@ -2122,7 +2123,8 @@ print("미래를 엿본 규칙: %.1f" % fake)</pre>
 
   var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
   var KEY = 'findkit:' + location.pathname;
-  var FKEY = 'findkit-fav:' + location.pathname + '|' + (document.title || '');
+  var FT = document.querySelector('meta[name="findkit-title"]');
+  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
 
   /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
   function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
