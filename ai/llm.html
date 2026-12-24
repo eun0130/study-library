@@ -249,7 +249,33 @@ ul.more li b{color:var(--accent)}
 .trap b{display:block;margin-bottom:2px}
 
 </style>
-</head>
+<!--cx--><style>
+.cx-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px}
+.cx-strip a{color:inherit;text-decoration:none;font-size:14.5px;line-height:1.45;border-radius:6px}
+.cx-strip b{color:var(--accent)}
+.cx-pic{display:block;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background-color:#fff;background-repeat:no-repeat}
+.cx-strip .cx-pic{margin-bottom:5px}
+.cx-in{float:right;width:96px;margin:2px 0 8px 12px;scroll-margin-top:84px}
+:has(>.cx-in)::after{content:"";display:block;clear:both}
+.cx-in.cx-hit{outline:3px solid var(--accent);outline-offset:2px}
+.cx-more{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.cx-more h3{margin:0 0 6px}
+.cx-more th,.cx-more td:first-child,.cx-more .nw td{white-space:nowrap}
+.cx-more td{font-variant-numeric:tabular-nums}
+.practice .cx-solve{margin:8px 0 4px;font-size:15px}
+.cx-solve summary{padding:10px 0}
+.cx-solve ol{margin:2px 0 6px;padding-left:1.4em}
+.cx-solve li{margin:5px 0}
+.cx-solve p{margin:4px 0}
+.cx-play{clear:both;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.cx-play label{display:block;font-weight:600}
+.cx-play input{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent)}
+.cx-play input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cx-play output{display:block;min-height:3.4em;font-variant-numeric:tabular-nums}
+.cx-play output b{color:var(--accent)}
+@media (min-width:640px){.cx-strip{grid-template-columns:repeat(4,1fr)}}
+@media print{.cx-play{display:none}}
+</style><!--/cx--></head>
 <body data-key="ai-llm-study-v1">
 <header class="top">
   <div class="wrap">
@@ -298,25 +324,25 @@ ul.more li b{color:var(--accent)}
 <section class="lesson" id="l1">
   <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
   <h2>텍스트를 숫자로: 전처리와 TF-IDF</h2>
-  <p class="hook">영어 글에서 가장 자주 나오는 단어 중 하나인 the를, 검색 엔진은 오히려 거의 무시합니다. 많이 나오는데 왜 쓸모가 없을까요?</p>
+  <p class="hook">영어 글에서 가장 자주 나오는 단어 중 하나인 the를, 검색 엔진은 오히려 거의 무시합니다. 많이 나오는데 왜 쓸모가 없을까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l1-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 0%"></span>컴퓨터는 글자를 모른다. <b>숫자로</b> 바꿔 준다</a><a href="#l1-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span>어느 책에나 있는 말은 <b>단서가 안 된다</b></a><a href="#l1-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span>문장을 조각으로 자른다. <b>토큰화</b></a><a href="#l1-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 0%"></span>순서는 버리고 횟수만 센다. <b>단어 가방</b></a><a href="#l1-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 20%"></span>우유는 A 쪽지에만 있어 점수가 높다. <b>0.366</b></a><a href="#l1-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span>끝을 자르면 어간, 사전에서 찾으면 <b>표제어</b></a><a href="#l1-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span>누가 누구를 물었는지 <b>구분하지 못한다</b></a><a href="#l1-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 20%"></span>지나치게 큰 점수는 <b>로그로 눌러</b> 준다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>컴퓨터는 글자를 이해하지 못합니다. 계산할 수 있는 것은 숫자뿐입니다. 그래서 문장을 <b>숫자 벡터</b>(숫자를 줄지어 놓은 목록)로 바꾸는 과정이 모든 자연어 처리(NLP, Natural Language Processing)의 출발점입니다.</p><p>요즘 LLM은 이 단계를 대부분 자동으로 하지만, 그 뿌리인 전통 방식을 알면 "왜 임베딩이 필요해졌는가"가 보입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l1-c0" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>컴퓨터는 글자를 이해하지 못합니다. 계산할 수 있는 것은 숫자뿐입니다. 그래서 문장을 <b>숫자 벡터</b>(숫자를 줄지어 놓은 목록)로 바꾸는 과정이 모든 자연어 처리(NLP, Natural Language Processing)의 출발점입니다.</p><p>요즘 LLM은 이 단계를 대부분 자동으로 하지만, 그 뿌리인 전통 방식을 알면 "왜 임베딩이 필요해졌는가"가 보입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>도서관 사서가 책마다 "자주 나오는 단어 목록"을 적어 둔다고 생각해 보세요. 어느 책에나 나오는 "그리고"는 책을 구분하는 데 쓸모가 없고, 한 책에만 자주 나오는 "인공위성"은 그 책을 알려 주는 좋은 단서입니다. TF-IDF는 이 감각을 숫자로 만든 것입니다. 한계도 있습니다. 사서는 단어를 세기만 할 뿐, 단어의 뜻이나 순서는 모릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l1-c1" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>도서관 사서가 책마다 "자주 나오는 단어 목록"을 적어 둔다고 생각해 보세요. 어느 책에나 나오는 "그리고"는 책을 구분하는 데 쓸모가 없고, 한 책에만 자주 나오는 "인공위성"은 그 책을 알려 주는 좋은 단서입니다. TF-IDF는 이 감각을 숫자로 만든 것입니다. 한계도 있습니다. 사서는 단어를 세기만 할 뿐, 단어의 뜻이나 순서는 모릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">토큰화(tokenization)</span>: 문장을 처리 단위(토큰)로 자르는 일. 영어는 공백, 한국어는 형태소가 흔한 기준입니다.</li>
-      <li><span class="term">BoW(Bag of Words, 단어 가방)</span>: 순서를 버리고 단어가 몇 번 나왔는지만 세어 벡터로 만든 표현입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c2" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><span class="term">토큰화(tokenization)</span>: 문장을 처리 단위(토큰)로 자르는 일. 영어는 공백, 한국어는 형태소가 흔한 기준입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c3" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">BoW(Bag of Words, 단어 가방)</span>: 순서를 버리고 단어가 몇 번 나왔는지만 세어 벡터로 만든 표현입니다.</li>
       <li><span class="term">TF-IDF</span>: 한 문서에서 자주 나오되(TF) 다른 문서에는 드문(IDF) 단어에 큰 점수를 주는 가중치입니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 반 친구 세 명의 자기소개 쪽지가 있습니다. 쪽지 A는 고양이 우유 마신다, B는 강아지 물 마신다, C는 고양이 강아지 쫓는다 입니다. 어느 쪽지에나 있는 마신다는 누구인지 알려 주지 않지만, 우유는 A 쪽지에만 있어서 A를 가리킵니다.</p><p>숫자로 보면 마신다는 3장 중 2장에 있어 ln(3/2)=0.405, 우유는 1장에만 있어 ln3=1.099 입니다. 쪽지 길이로 나눈 빈도 1/3을 곱하면 마신다 0.135, 우유 0.366 입니다. 이것이 곧 <b>TF-IDF</b>로, 흔한 말은 눌러 주고 드문 말은 키워 주는 점수입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l1-c4" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><p><b>가상 예시</b> 반 친구 세 명의 자기소개 쪽지가 있습니다. 쪽지 A는 고양이 우유 마신다, B는 강아지 물 마신다, C는 고양이 강아지 쫓는다 입니다. 어느 쪽지에나 있는 마신다는 누구인지 알려 주지 않지만, 우유는 A 쪽지에만 있어서 A를 가리킵니다.</p><p>숫자로 보면 마신다는 3장 중 2장에 있어 ln(3/2)=0.405, 우유는 1장에만 있어 ln3=1.099 입니다. 쪽지 길이로 나눈 빈도 1/3을 곱하면 마신다 0.135, 우유 0.366 입니다. 이것이 곧 <b>TF-IDF</b>로, 흔한 말은 눌러 주고 드문 말은 키워 주는 점수입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>1948 · 클로드 섀넌</b>통신 이론 논문에서 영어를 흉내 내 보였습니다. 앞의 글자나 단어 몇 개를 보고 다음에 올 것을 확률로 맞히는 n-gram(이웃한 n개를 묶어 보는 방식)을 썼습니다. <em>그런데</em> 문맥이 길어지면 모든 경우를 표로 만들 수 없습니다.</li>
       <li><b>1972 · 카렌 스파크 존스</b>흔한 단어가 같은 것보다 드문 단어가 같은 것에 더 큰 점수를 주자는 아이디어를 논문으로 발표했습니다. 이것이 나중에 IDF로 불렸습니다. <em>그런데</em> 단어가 글자 그대로 같아야만 일치로 칩니다.</li>
@@ -325,7 +351,7 @@ ul.more li b{color:var(--accent)}
       <li><b>다음 고리</b>뜻을 모르는 단어 가방의 한계를 넘으려면 다음 단어를 예측하는 거대한 모델로 가야 했습니다. 그것이 다음 레슨 LLM입니다.</li>
     </ol></div>
   
-  <div class="blk"><div class="lab">NLP 과제 지도와 전처리</div>
+  <div class="blk"><div class="lab">NLP 과제 지도와 전처리</div><!--cx--><span class="cx-pic cx-in" id="l1-c5" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx-->
     <div class="tbl"><table>
       <tr><th>과제</th><th>입력 → 출력</th></tr>
       <tr><td class="id">분류</td><td>문서 → 라벨 (스팸, 감성)</td></tr>
@@ -360,7 +386,12 @@ D3 = [1, 0, 0, 1, 0, 1]</code></pre>
     <details class="proc"><summary><span class="pid">2단계</span><span class="pn">D1의 TF</span></summary><div class="pbody">길이 3, 각 단어 1번이라 TF=1/3=0.333.</div></details>
     <details class="proc"><summary><span class="pid">3단계</span><span class="pn">곱하기</span></summary><div class="pbody">cat 0.333×0.405=0.135, drinks 0.135, milk 0.333×1.099=0.366. 희귀한 milk가 가장 높습니다.</div></details>
     <div class="note"><b>라이브러리마다 다릅니다</b> 로그 밑, 평활(smoothing, 값이 극단으로 치우치지 않게 보정하는 일), 정규화(값의 크기를 맞추는 일)가 달라서 같은 문서도 값이 조금씩 다릅니다. 순위 경향이 같으면 정상입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l1-c7" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>IDF에는 왜 로그가 들어 있을까</h3>
+<p>드문 단어에 큰 점수를 주고 싶다면 N ÷ df만 써도 될 것 같습니다. 문서가 1,000개일 때 두 방법을 나란히 놓아 보겠습니다.</p>
+<div class="tbl"><table><tr><th>단어가 든 문서</th><th>N ÷ df</th><th>ln(N ÷ df)</th></tr><tr><td>1개</td><td>1000</td><td>6.91</td></tr><tr><td>10개</td><td>100</td><td><b>4.61</b></td></tr><tr><td>100개</td><td>10</td><td>2.30</td></tr><tr><td>1000개</td><td>1</td><td>0</td></tr></table></div>
+<p>로그가 없으면 문서 한 개에만 나온 단어가 열 개에 나온 단어의 <b>10배</b> 점수를 받습니다. 한 문서에만 있는 말은 진짜 특징어일 수도 있지만 오타일 수도 있습니다. 오타 하나가 점수를 휘어잡으면 곤란합니다.</p>
+<p>로그를 씌우면 6.91 ÷ 4.61, 약 <b>1.5배</b>로 줄어듭니다. 드문 단어가 앞선다는 순서는 그대로이고 격차만 완만해집니다. 단어가 든 문서가 10배로 늘 때마다 점수는 똑같이 2.30씩 내려갑니다.</p>
+<p>로그 자체는 <a href="basic.html#l8">기초 산수 책 레슨 8</a>, 이 생각을 더 다듬은 BM25는 <a href="rag.html#l5">RAG 책 레슨 5</a>에 있습니다.</p><div class="cx-play" data-cx="l1"><label for="l1-in">문서 1,000개 중 이 단어가 든 문서 수를 바꿔 보세요</label><input id="l1-in" type="range" min="1" max="1000" step="1" value="10"><output for="l1-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">n-gram, 희소 표현의 한계, 한국어</div>
     <div class="formula">n-gram 개수 = 토큰 수 − n + 1<small>"cat drinks milk"의 bigram은 3−2+1=2개: (cat drinks), (drinks milk)</small></div>
@@ -368,7 +399,7 @@ D3 = [1, 0, 0, 1, 0, 1]</code></pre>
       <li><b>n-gram</b>은 이웃 단어를 묶어 약간의 순서 정보를 살립니다. 대신 어휘가 폭발합니다.</li>
       <li><b>희소(sparse, 값이 든 칸이 아주 적다는 뜻)</b>: 어휘가 5만 개이고 문서에 100종이 나오면 0이 아닌 칸은 최대 0.2%입니다. 메모리 낭비입니다.</li>
       <li><b>의미 부재</b>: "자동차"와 "차량"은 완전히 다른 칸이라 벡터가 겹치지 않습니다. 동의어를 모릅니다.</li>
-      <li><b>순서 부재</b>: "개가 사람을 문다"와 "사람이 개를 문다"의 BoW는 같습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c6" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>순서 부재</b>: "개가 사람을 문다"와 "사람이 개를 문다"의 BoW는 같습니다.</li>
     </ul>
     <p>한국어는 조사와 어미가 붙는 <b>교착어</b>라 공백 토큰화가 약합니다. "먹었습니다"는 먹(어간) + 었(과거) + 습니다(종결)로 쪼개는 <b>형태소 분석</b>이 필요합니다. 이 한계 때문에 서브워드(단어를 더 작은 조각으로 자르는 방식, 5강)가 쓰입니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>TF-IDF가 높다는 것은 "그 문서를 구분하는 단어"라는 뜻이지 "중요한 의미"라는 뜻이 아닙니다. 모든 문서에 나오는 단어는 이 책의 식으로 IDF가 ln1=0 이라 점수도 0입니다. 다만 scikit-learn 같은 라이브러리는 평활 때문에 0이 아니라 가장 작은 값(1)을 줍니다. 그래서 0인지 묻는 문제는 어떤 식을 쓰는지 먼저 봅니다.</div>
@@ -383,15 +414,15 @@ docs = [d.split() for d in
 N = len(docs)
 vocab = sorted({w for d in docs for w in d})
 df = {w: sum(w in d for d in docs) for w in vocab}
-print(df)</code></pre><span class="out">예상 결과: {'cat': 2, 'chases': 1, 'dog': 2, 'drinks': 2, 'milk': 1, 'water': 1}</span></li>
+print(df)</code></pre><span class="out">예상 결과: {'cat': 2, 'chases': 1, 'dog': 2, 'drinks': 2, 'milk': 1, 'water': 1}</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>split()</code>은 문장을 빈칸에서 잘라 단어 목록으로 만듭니다. "cat drinks milk"는 [cat, drinks, milk]가 됩니다.</li><li><code>N = len(docs)</code>는 문서 수 3입니다. 중괄호 <code>{…}</code>는 겹친 것을 한 번만 남기는 모음(집합)이라 단어 6종만 남고, <code>sorted</code>가 알파벳 순서로 줄을 세웁니다.</li><li><code>w in d</code>는 문서 d에 단어 w가 있으면 참, 곧 1입니다. 세 문서에서 이것을 더하면 df입니다.</li><li>cat은 첫째와 셋째 문서에 있어 1 + 0 + 1 = 2, milk는 첫째에만 있어 1입니다.</li></ol></details><!--/cx--></li>
         <li>문서마다 TF-IDF를 계산합니다. 1강 본문 손계산과 같은지 봅니다.<pre class="code"><code>for d in docs:
     print({w: round(float(d.count(w) / len(d)
-          * np.log(N / df[w])), 3) for w in d})</code></pre><span class="out">예상 결과: 첫 줄 {'cat': 0.135, 'drinks': 0.135, 'milk': 0.366}</span></li>
+          * np.log(N / df[w])), 3) for w in d})</code></pre><span class="out">예상 결과: 첫 줄 {'cat': 0.135, 'drinks': 0.135, 'milk': 0.366}</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>d.count(w) / len(d)</code>가 TF입니다. 단어마다 한 번씩, 길이는 3이니 모두 1 ÷ 3 = 0.333입니다.</li><li><code>np.log</code>는 밑이 e인 로그 ln입니다. cat은 ln(3 ÷ 2) = 0.405, milk는 ln(3 ÷ 1) = 1.099.</li><li>곱하면 cat 0.333 × 0.405 = 0.135, milk 0.333 × 1.099 = 0.366.</li><li>둘째 줄에서는 water가, 셋째 줄에서는 chases가 0.366으로 가장 큽니다. 문서마다 자기만 가진 단어가 1등입니다.</li></ol></details><!--/cx--></li>
         <li>라이브러리 결과의 모양을 확인합니다.<pre class="code"><code>from sklearn.feature_extraction.text import TfidfVectorizer
 X = TfidfVectorizer().fit_transform(
     [" ".join(d) for d in docs])
-print(X.shape, X.nnz)</code></pre><span class="out">예상 결과: (3, 6) 9  (문서 3개, 단어 6종, 0이 아닌 칸 9개)</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> docs 끝에 네 번째 문서 dog chases cat 을 넣고 df와 점수가 어떻게 달라지는지 보세요. 또 라이브러리 값이 손계산과 다른 이유(평활, 정규화)를 찾아보세요.</p><details><summary>결과 확인</summary><p>chases의 df가 2가 되어 IDF가 ln(4/2)로 내려가고 N도 4가 되어 모든 IDF가 바뀝니다. 라이브러리는 기본으로 IDF에 1을 더하고 벡터 길이를 1로 맞추므로 값이 다릅니다. 그래도 점수가 큰 단어의 순위 경향은 같습니다. 위 세 단계 코드는 실행 확인 완료.</p></details></div></div>
+print(X.shape, X.nnz)</code></pre><span class="out">예상 결과: (3, 6) 9  (문서 3개, 단어 6종, 0이 아닌 칸 9개)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>fit_transform</code>은 단어 목록을 만들고(fit) 문서를 숫자로 바꾸는 일(transform)을 한 번에 합니다.</li><li><code>X.shape</code>의 (3, 6)은 문서 3줄, 단어 6칸짜리 표라는 뜻입니다.</li><li><code>X.nnz</code>는 0이 아닌 칸 수입니다. 문서마다 서로 다른 단어 3개씩이라 3 × 3 = 9입니다. 전체 18칸 중 절반이 0입니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> docs 끝에 네 번째 문서 dog chases cat 을 넣고 df와 점수가 어떻게 달라지는지 보세요. 또 라이브러리 값이 손계산과 다른 이유(평활, 정규화)를 찾아보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>네 번째 문서를 넣으면 N은 4입니다. df는 cat 3, dog 3, chases 2, drinks 2, milk 1, water 1이 됩니다.</li><li>chases의 IDF는 ln(4 ÷ 2) = 0.693, 점수는 0.333 × 0.693 = 0.231로 내려갑니다. cat은 ln(4 ÷ 3) = 0.288이라 0.096입니다.</li><li>셋째 문서 cat chases dog와 넷째 dog chases cat은 점수가 똑같습니다. 쫓는 쪽이 바뀌었는데도 순서를 버렸기 때문입니다.</li><li>라이브러리의 식은 IDF = ln((1 + N) ÷ (1 + df)) + 1입니다. 문서가 3개일 때 milk는 ln(4 ÷ 2) + 1 = 1.693, cat은 ln(4 ÷ 3) + 1 = 1.288입니다.</li><li>라이브러리의 TF는 나누지 않은 횟수 그대로라 여기서는 모두 1입니다. 그래서 곱해도 1.693과 1.288 그대로입니다.</li><li>마지막에 벡터 길이를 1로 맞춥니다. 첫 문서는 √(1.288² + 1.288² + 1.693²) ≈ 2.487로 나눠 0.518, 0.518, 0.681이 됩니다. 값은 달라도 milk가 1등인 것은 같습니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>chases의 df가 2가 되어 IDF가 ln(4/2)로 내려가고 N도 4가 되어 모든 IDF가 바뀝니다. 라이브러리는 기본으로 IDF에 1을 더하고 벡터 길이를 1로 맞추므로 값이 다릅니다. 그래도 점수가 큰 단어의 순위 경향은 같습니다. 위 세 단계 코드는 실행 확인 완료.</p></details></div></div>
   <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>TF는 안, IDF는 밖</b> TF는 한 문서 안의 빈도, IDF는 문서 전체를 둘러본 희귀도입니다. 곱하면 이 문서만의 특징어가 뜹니다.</p><p><b>어간은 자르고, 표제어는 찾는다</b> stemming은 규칙으로 싹둑, lemmatization은 사전에서 원형 찾기입니다.</p><p><b>한계는 희소, 동의어, 순서</b> BoW의 약점을 시험에서 묻는 세 가지입니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
@@ -460,25 +491,25 @@ print(X.shape, X.nnz)</code></pre><span class="out">예상 결과: (3, 6) 9  (�
 <section class="lesson" id="l2">
   <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
   <h2>LLM과 생성형 AI란 무엇인가</h2>
-  <p class="hook">스마트폰의 다음 단어 추천 기능과 거대 언어 모델은 같은 질문을 풉니다. 다음에 올 말은 무엇일까요? 달라진 것은 규모뿐일까요?</p>
+  <p class="hook">스마트폰의 다음 단어 추천 기능과 거대 언어 모델은 같은 질문을 풉니다. 다음에 올 말은 무엇일까요? 달라진 것은 규모뿐일까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l2-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 40%"></span>키보드의 <b>다음 단어 추천</b>을 아주 크게 키운 것</a><a href="#l2-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span>"서울은" 다음은 "대한민국의"나 "큰". <b>절반씩</b></a><a href="#l2-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span>하나 골라 붙이고 또 고른다. <b>다음 토큰 예측</b></a><a href="#l2-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 40%"></span>한 번에 볼 수 있는 양이 <b>컨텍스트 윈도</b></a><a href="#l2-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 60%"></span>배우고, 다듬고, 답한다. <b>모델의 일생</b></a><a href="#l2-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span>그럴듯하지만 거짓인 말을 자신 있게. <b>환각</b></a><a href="#l2-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span>내 서버에서 돌릴까, <b>밖에 맡길까</b></a><a href="#l2-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 60%"></span>경우의 수가 너무 많아 <b>표로는 못 센다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>예전 AI는 "이 메일이 스팸인가?"처럼 정해진 문제 하나에 답하는 도구였습니다. 지금의 LLM(Large Language Model, 거대 언어 모델)은 요약, 번역, 코드, 상담을 한 모델이 해냅니다. 쓰임새가 넓은 만큼 <b>무엇을 잘하고 어디서 틀리는지</b>를 알아야 안전하게 씁니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>스마트폰 키보드의 다음 단어 추천을 상상해 보세요. LLM은 그 기능을 인터넷 규모의 글로 훈련해 아주 크게 키운 것입니다. "서울은 대한민국의 ..." 다음에 "수도"가 올 확률이 가장 높다는 것을 압니다. 다만 단어 추천과 다른 점이 있습니다. LLM은 긴 문맥을 통째로 보고, 생각해서 낸 것처럼 보이는 답도 합니다. 그래도 근본 동작은 다음 토큰 예측입니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l2-c0" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>스마트폰 키보드의 다음 단어 추천을 상상해 보세요. LLM은 그 기능을 인터넷 규모의 글로 훈련해 아주 크게 키운 것입니다. "서울은 대한민국의 ..." 다음에 "수도"가 올 확률이 가장 높다는 것을 압니다. 다만 단어 추천과 다른 점이 있습니다. LLM은 긴 문맥을 통째로 보고, 생각해서 낸 것처럼 보이는 답도 합니다. 그래도 근본 동작은 다음 토큰 예측입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">생성형 AI(Generative AI)</span>: 글·이미지·코드 같은 새 결과물을 만드는 AI. 입력을 라벨로 분류하는 <span class="term">판별형(discriminative)</span>과 대비됩니다.</li>
       <li><span class="term">파운데이션 모델(foundation model)</span>: 아주 많은 데이터로 미리 학습(사전학습)해 두어서, 여러 작업의 바탕이 되는 범용 모델입니다.</li>
-      <li><span class="term">다음 토큰 예측(next-token prediction)</span>: 지금까지 나온 토큰들을 보고, 다음 토큰이 무엇일지 확률(확률 분포)로 계산하는 일입니다. 이것을 반복해 문장을 만듭니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c2" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><span class="term">다음 토큰 예측(next-token prediction)</span>: 지금까지 나온 토큰들을 보고, 다음 토큰이 무엇일지 확률(확률 분포)로 계산하는 일입니다. 이것을 반복해 문장을 만듭니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 아주 짧은 글 서울은 대한민국의 수도입니다, 부산은 대한민국의 도시입니다, 서울은 큰 도시입니다 를 읽은 모델이 있다고 합시다. 서울은 다음에 대한민국의가 한 번, 큰이 한 번 나왔으니 각각 절반의 확률로 고릅니다.</p><p>고른 말을 이어 붙이고 다시 다음 말을 고르기를 반복하면 문장이 이어집니다. 이것이 곧 <b>다음 토큰 예측</b>으로 만드는 글이며, LLM은 이 장난감 모델을 아주 크고 똑똑하게 만든 것입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l2-c1" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p><b>가상 예시</b> 아주 짧은 글 서울은 대한민국의 수도입니다, 부산은 대한민국의 도시입니다, 서울은 큰 도시입니다 를 읽은 모델이 있다고 합시다. 서울은 다음에 대한민국의가 한 번, 큰이 한 번 나왔으니 각각 절반의 확률로 고릅니다.</p><p>고른 말을 이어 붙이고 다시 다음 말을 고르기를 반복하면 문장이 이어집니다. 이것이 곧 <b>다음 토큰 예측</b>으로 만드는 글이며, LLM은 이 장난감 모델을 아주 크고 똑똑하게 만든 것입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>2017 · Vaswani 등(구글)</b>논문 Attention Is All You Need에서 Transformer를 제안했습니다. 순환 구조 없이 어텐션(문장 속 단어끼리 서로 얼마나 관련 있는지 따지는 방법)만으로 만든 모델입니다. <em>그런데</em> 어떤 학습 목표로 어떻게 키울지는 열린 문제였습니다.</li>
       <li><b>2018 · BERT와 GPT</b>같은 해에 구글의 BERT와 OpenAI의 GPT가 나왔습니다. 둘 다 먼저 사전학습을 하고 나중에 작업에 맞게 조금 더 학습하는(미세조정) 방식을 보여 주었습니다. <em>그런데</em> 작업마다 모델을 따로 미세조정해야 했습니다.</li>
@@ -489,7 +520,7 @@ print(X.shape, X.nnz)</code></pre><span class="out">예상 결과: (3, 6) 9  (�
   
   <div class="blk"><div class="lab">토큰과 컨텍스트 윈도</div>
     <p><b>토큰(token)</b>은 모델이 읽는 글자 조각입니다. 단어 하나가 1토큰일 수도, 여러 토큰일 수도 있습니다. 같은 뜻이라도 언어에 따라 토큰 수가 다릅니다. 한국어는 영어보다 토큰이 더 드는 경우가 많습니다. 정확한 값은 모델의 토크나이저(글을 토큰으로 자르는 도구)마다 다르므로 직접 세어 확인해야 합니다.</p>
-    <p><b>컨텍스트 윈도(context window)</b>는 모델이 한 번에 볼 수 있는 입력과 출력 토큰을 합친 양입니다. 이 한도를 넘는 내용은 모델 눈에 보이지 않습니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c3" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><b>컨텍스트 윈도(context window)</b>는 모델이 한 번에 볼 수 있는 입력과 출력 토큰을 합친 양입니다. 이 한도를 넘는 내용은 모델 눈에 보이지 않습니다.</p>
     <div class="note"><b>크기 감각 (2026-12 기준)</b> 윈도 크기는 모델마다 다르고 빠르게 커졌습니다. 예를 들어 Anthropic 공식 모델 표의 현행 모델은 윈도 100만 토큰, 한 번에 내는 출력 상한 12만 8천 토큰입니다. 여기서 알 것은 두 가지입니다. 첫째, 윈도와 별개로 <b>출력 상한</b>(max output)이 따로 있습니다. 둘째, 같은 글도 모델 세대에 따라 토큰 수가 달라집니다(같은 회사의 새 토크나이저가 약 30% 더 많이 센다고 공식 문서가 밝힙니다). 숫자는 바뀌므로 쓰는 모델의 공식 표에서 확인하세요.</div>
     <div class="formula">입력 토큰 + 출력 토큰 ≤ 컨텍스트 윈도<small>대화가 길어져 이전 내용이 잘리면 모델은 앞부분을 잊은 것처럼 행동합니다</small></div>
     <details class="proc"><summary><span class="pid">예</span><span class="pn">윈도 8,000, 입력 6,000이면?</span></summary><div class="pbody">출력에 쓸 수 있는 토큰은 최대 8,000 − 6,000 = 2,000개입니다. 답이 길어질 것 같으면 입력을 줄여야 합니다.</div></details>
@@ -499,9 +530,13 @@ print(X.shape, X.nnz)</code></pre><span class="out">예상 결과: (3, 6) 9  (�
   도시    0.20
   중심    0.07
   기타    0.03   → 하나를 골라 붙이고 반복</code></pre>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l2-c7" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>단어를 세는 표로는 왜 LLM이 안 될까</h3>
+<p>쉬운 예시의 장난감 모델은 앞 단어마다 다음 단어를 센 <b>표</b>입니다. 앞 단어를 더 많이 보면 똑똑해질 텐데, 왜 표를 키우지 않을까요? 단어가 1만 종류라고 하고 표의 줄 수를 세어 보겠습니다.</p>
+<div class="tbl"><table><tr><th>앞에서 보는 단어</th><th>계산</th><th>표의 줄 수</th></tr><tr><td>1개</td><td>1만</td><td>1만</td></tr><tr><td>2개</td><td>1만 × 1만</td><td><b>1억</b></td></tr><tr><td>3개</td><td>1만 × 1억</td><td>1조</td></tr><tr><td>4개</td><td>1만 × 1조</td><td>1경</td></tr></table></div>
+<p><b>가상 예시</b> 글을 1조 단어나 읽었다고 합시다. 단어 하나가 채우는 줄은 많아야 하나이니, 4개를 보는 표 1경 줄 가운데 채운 것은 많아야 1만 줄에 하나입니다. 말이 안 되는 조합을 빼더라도 처음 보는 문장을 만나면 빈 줄이기 쉽고, 빈 줄에서는 답이 나오지 않습니다.</p>
+<p>LLM은 표를 뒤지지 않고 정해진 개수의 가중치로 확률을 <b>계산</b>합니다. 비슷한 말은 비슷한 숫자로 들어오므로, 본 적 없는 문장에도 비슷한 문장에서 배운 것을 씁니다. 처음 보는 말에도 답이 나온다는 장점은, 모르는 것에도 답이 나온다는 약점이 되기도 합니다. 비슷한 말이 비슷한 숫자가 되는 방법은 <a href="#l3">다음 레슨</a>에서 봅니다.</p><div class="cx-play" data-cx="l2"><label for="l2-in">앞에서 보는 단어 수를 바꿔 보세요 (단어 1만 종류)</label><input id="l2-in" type="range" min="1" max="6" step="1" value="2"><output for="l2-in"></output></div></div><!--/cx--></div>
 
-  <div class="blk"><div class="lab">모델의 일생: 사전학습 → 미세조정 → 추론</div>
+  <div class="blk"><div class="lab">모델의 일생: 사전학습 → 미세조정 → 추론</div><!--cx--><span class="cx-pic cx-in" id="l2-c4" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx-->
     <div class="tbl"><table>
       <tr><th>단계</th><th>하는 일</th></tr>
       <tr><td class="id">사전학습 pre-training</td><td>방대한 글로 다음 토큰 맞히기. 언어 지식을 얻음. 비용이 가장 큼</td></tr>
@@ -511,7 +546,7 @@ print(X.shape, X.nnz)</code></pre><span class="out">예상 결과: (3, 6) 9  (�
     <div class="trap"><b>자주 틀리는 함정</b>사용자가 질문할 때 모델이 학습되는 것이 아닙니다. 추론 중에는 가중치(모델이 학습으로 얻은 숫자들)가 바뀌지 않고, 대화 내용은 컨텍스트로만 들어갑니다. 새 지식을 넣으려면 컨텍스트에 넣거나(RAG) 따로 학습해야 합니다.</div>
   </div>
 
-  <div class="blk"><div class="lab">할 수 있는 일, 한계, 선택</div>
+  <div class="blk"><div class="lab">할 수 있는 일, 한계, 선택</div><!--cx--><span class="cx-pic cx-in" id="l2-c5" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx-->
     <div class="tbl"><table>
       <tr><th>한계</th><th>의미와 대응</th></tr>
       <tr><td class="id">환각 hallucination</td><td>그럴듯하지만 거짓인 내용을 자신 있게 생성. 근거 제시·RAG·검증</td></tr>
@@ -520,7 +555,7 @@ print(X.shape, X.nnz)</code></pre><span class="out">예상 결과: (3, 6) 9  (�
     </table></div>
     <ul class="plain">
       <li><b>모달리티(modality)</b>: 글, 이미지, 음성, 영상 같은 입출력 형태. 여러 개를 다루면 멀티모달(10강)입니다.</li>
-      <li><b>오픈 가중치(open weights)</b>: 가중치를 내려받아 내 서버에서 돌립니다. 내가 직접 통제할 수 있고 데이터를 지키기 좋지만, 운영 부담은 내가 집니다. 라이선스(사용 허가 조건)는 모델마다 다르므로 Hugging Face 모델 카드의 License 항목과 저장소의 LICENSE 파일에서 직접 확인하세요.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c6" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>오픈 가중치(open weights)</b>: 가중치를 내려받아 내 서버에서 돌립니다. 내가 직접 통제할 수 있고 데이터를 지키기 좋지만, 운영 부담은 내가 집니다. 라이선스(사용 허가 조건)는 모델마다 다르므로 Hugging Face 모델 카드의 License 항목과 저장소의 LICENSE 파일에서 직접 확인하세요.</li>
       <li><b>API 모델</b>: 제공사 서버를 호출해서 씁니다. 시작이 빠르고 관리가 쉽지만, 데이터가 외부로 나가고 사용량에 따라 비용이 듭니다.</li>
     </ul>
     <div class="note"><b>환각은 버그가 아니라 성질입니다</b> 모델은 사실을 조회하지 않고 그럴듯한 다음 토큰을 만듭니다. 그래서 사실 확인이 필요한 일에는 검증 장치를 붙입니다.</div>
@@ -535,7 +570,7 @@ nxt = defaultdict(Counter)
 for a, b in zip(text, text[1:]):
     nxt[a][b] += 1
 print(nxt["대한민국의"])
-print(nxt["서울은"])</code></pre><span class="out">예상 결과: Counter({'수도입니다': 1, '도시입니다': 1}) 와 Counter({'대한민국의': 1, '큰': 1})</span></li>
+print(nxt["서울은"])</code></pre><span class="out">예상 결과: Counter({'수도입니다': 1, '도시입니다': 1}) 와 Counter({'대한민국의': 1, '큰': 1})</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>text</code>는 세 문장을 이어 붙여 자른 단어 9개입니다.</li><li><code>text[1:]</code>은 첫 단어를 뺀 목록입니다. <code>zip</code>으로 짝지으면 (서울은, 대한민국의), (대한민국의, 수도입니다)처럼 이웃한 두 단어가 8쌍 나옵니다.</li><li><code>defaultdict(Counter)</code>는 처음 보는 단어를 만나면 빈 셈판을 자동으로 만들어 주는 사전입니다. 짝이 나올 때마다 1씩 더합니다.</li><li>"대한민국의" 뒤에는 수도입니다 한 번, 도시입니다 한 번. 둘 다 확률은 1 ÷ 2입니다.</li></ol></details><!--/cx--></li>
         <li>확률대로 뽑아 이어 붙입니다.<pre class="code"><code>import random
 random.seed(0)
 w = "서울은"
@@ -547,8 +582,8 @@ for _ in range(4):
     w = random.choices(list(c),
                        weights=list(c.values()))[0]
     out.append(w)
-print(" ".join(out))</code></pre><span class="out">예상 결과: 서울은 큰 도시입니다 서울은 대한민국의  (파이썬 버전에 따라 다를 수 있음)</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> seed 숫자를 바꿔 여러 번 돌려 보세요. 문장을 더 많이 넣으면 어떻게 달라질지도 예상해 보세요.</p><details><summary>결과 확인</summary><p>시드를 바꾸면 다른 문장이 나옵니다. 같은 입력인데 결과가 달라지는 것은 확률에서 뽑기 때문이며 LLM의 temperature와 같은 원리입니다. 이 장난감은 바로 앞 단어 하나만 보므로 컨텍스트가 매우 짧은 모델입니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+print(" ".join(out))</code></pre><span class="out">예상 결과: 서울은 큰 도시입니다 서울은 대한민국의  (파이썬 버전에 따라 다를 수 있음)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>random.choices</code>는 횟수에 비례해 하나를 뽑습니다. <code>seed(0)</code>은 뽑기 순서를 고정해 다시 돌려도 같은 결과가 나오게 합니다.</li><li>컴퓨터가 뽑은 첫 값은 0.844입니다. 서울은 다음 후보는 0에서 0.5까지 대한민국의, 0.5부터 1까지 큰이라 <b>큰</b>이 뽑힙니다.</li><li>큰 다음은 도시입니다뿐, 도시입니다 다음도 서울은뿐이라 고를 것이 없습니다.</li><li>네 번째 뽑은 값은 0.259입니다. 0.5보다 작으니 이번에는 <b>대한민국의</b>입니다.</li><li>마침표를 따로 두지 않아서 도시입니다 뒤에 다음 문장의 서울은이 붙었습니다. 모델은 문장이 끝났다는 것도 배워야 압니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> seed 숫자를 바꿔 여러 번 돌려 보세요. 문장을 더 많이 넣으면 어떻게 달라질지도 예상해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>seed를 1로 바꾸면 첫 값이 0.134로 0.5보다 작아 대한민국의, 둘째 값이 0.847로 0.5보다 커서 도시입니다가 뽑힙니다. 도시입니다 다음은 서울은뿐이고, 넷째 값이 0.255라 다시 대한민국의입니다. 그래서 "서울은 대한민국의 도시입니다 서울은 대한민국의"가 나옵니다. (이 컴퓨터에서 돌린 값이며 파이썬 버전에 따라 다를 수 있습니다.)</li><li>이 문장은 원래 글에 없습니다. 대한민국의 다음에 도시입니다가 온 것은 부산 문장이었는데, 앞 단어 하나만 보니 섞였습니다. 그럴듯하지만 배운 적 없는 말이 나오는 과정을 작게 본 셈입니다.</li><li>글을 더 넣으면 후보와 횟수가 늘어 확률이 다양해집니다. 그래도 앞 단어 하나만 보는 한 문장 전체의 뜻은 맞추지 못합니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>시드를 바꾸면 다른 문장이 나옵니다. 같은 입력인데 결과가 달라지는 것은 확률에서 뽑기 때문이며 LLM의 temperature와 같은 원리입니다. 이 장난감은 바로 앞 단어 하나만 보므로 컨텍스트가 매우 짧은 모델입니다. 위 코드는 실행 확인 완료.</p></details></div></div>
   <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>배우고, 다듬고, 쓴다</b> 사전학습, 미세조정, 추론의 순서입니다. 추론 때는 가중치가 바뀌지 않습니다.</p><p><b>지어내고, 모르고, 틀린다</b> 환각, 지식 단절, 계산 오류. LLM 한계 세 가지의 구호입니다.</p><p><b>컨텍스트는 책상</b> 입력과 출력이 함께 책상에 올라가야 하고, 넘치면 떨어집니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
@@ -618,25 +653,25 @@ print(" ".join(out))</code></pre><span class="out">예상 결과: 서울은 큰 
 <section class="lesson" id="l3">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
   <h2>임베딩: 뜻을 숫자 좌표로</h2>
-  <p class="hook">king − man + woman 을 계산하면 queen 근처가 나온다고 합니다. 단어의 뜻이 벡터 덧셈과 뺄셈으로 바뀐다는 이야기, 어디까지 믿어도 될까요?</p>
+  <p class="hook">king − man + woman 을 계산하면 queen 근처가 나온다고 합니다. 단어의 뜻이 벡터 덧셈과 뺄셈으로 바뀐다는 이야기, 어디까지 믿어도 될까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l3-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 80%"></span>차량 수리로 찾으면 자동차 정비를 <b>놓친다</b></a><a href="#l3-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span>비슷한 뜻은 <b>가까운 곳</b>에. 의미 지도</a><a href="#l3-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span>함께 나오는 말을 보면 <b>뜻이 보인다</b></a><a href="#l3-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 80%"></span>king − man + woman은 <b>queen 근처</b></a><a href="#l3-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 100%"></span>주변으로 가운데를, 가운데로 <b>주변을</b> 맞힌다</a><a href="#l3-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span>같은 방향 <b>1</b>, 직각 <b>0</b>, 반대 <b>−1</b></a><a href="#l3-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span>글 속의 <b>고정관념</b>도 함께 배운다</a><a href="#l3-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 100%"></span>배의 뜻은 <b>옆에 온 말</b>이 정한다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>1강의 BoW에서 "자동차"와 "차량"은 아무 관계 없는 칸이었습니다. 검색창에 "차량 수리"를 넣었는데 "자동차 정비" 문서를 못 찾으면 곤란합니다. <b>뜻이 비슷하면 숫자도 비슷해지게</b> 만드는 방법이 임베딩(embedding)입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l3-c0" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>1강의 BoW에서 "자동차"와 "차량"은 아무 관계 없는 칸이었습니다. 검색창에 "차량 수리"를 넣었는데 "자동차 정비" 문서를 못 찾으면 곤란합니다. <b>뜻이 비슷하면 숫자도 비슷해지게</b> 만드는 방법이 임베딩(embedding)입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>지도 위의 좌표를 생각해 보세요. 서울과 인천은 가깝고 서울과 부산은 멉니다. 임베딩은 단어와 문장에 "의미 지도"의 좌표를 주는 일입니다. 비슷한 뜻은 가까운 곳에 모입니다. 다만 실제 지도는 2차원이지만 의미 지도는 수백~수천 차원이라서, 눈으로 볼 수 없다는 점이 다릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l3-c1" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p>지도 위의 좌표를 생각해 보세요. 서울과 인천은 가깝고 서울과 부산은 멉니다. 임베딩은 단어와 문장에 "의미 지도"의 좌표를 주는 일입니다. 비슷한 뜻은 가까운 곳에 모입니다. 다만 실제 지도는 2차원이지만 의미 지도는 수백~수천 차원이라서, 눈으로 볼 수 없다는 점이 다릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">분포 가설(distributional hypothesis)</span>: 비슷한 문맥에 나오는 단어는 비슷한 뜻을 가진다. "You shall know a word by the company it keeps."</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c2" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><span class="term">분포 가설(distributional hypothesis)</span>: 비슷한 문맥에 나오는 단어는 비슷한 뜻을 가진다. "You shall know a word by the company it keeps."</li>
       <li><span class="term">임베딩</span>: 단어나 문장을 보통 수백 차원의 <b>밀집(dense) 실수 벡터</b>(칸이 거의 다 소수로 채워진 숫자 목록)로 나타낸 것입니다. 의미가 가까우면 벡터도 가깝습니다.</li>
       <li><span class="term">코사인 유사도(cosine similarity)</span>: 두 벡터가 가리키는 방향이 얼마나 같은지를 −1에서 1 사이 값으로 재는, 대표적인 유사도(비슷한 정도)입니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 지도 대신 점수표로 단어의 위치를 정해 봅니다. 왕족 정도와 성별 두 칸만 쓰고 king=(0.9, 0.6), man=(0.1, 0.6), woman=(0.1, −0.6) 이라고 합시다. king − man 은 왕족만 남기고 성별을 지운 (0.8, 0)이고, 여기에 woman을 더하면 (0.9, −0.6) 입니다.</p><p>그 좌표 가까이에 있는 단어가 queen 입니다. 이것이 곧 <b>임베딩</b>이 뜻을 좌표로 담는다는 말이며, 가까움은 <b>코사인 유사도</b>로 잽니다. 위의 숫자는 설명을 위해 만든 값입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l3-c3" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><p><b>가상 예시</b> 지도 대신 점수표로 단어의 위치를 정해 봅니다. 왕족 정도와 성별 두 칸만 쓰고 king=(0.9, 0.6), man=(0.1, 0.6), woman=(0.1, −0.6) 이라고 합시다. king − man 은 왕족만 남기고 성별을 지운 (0.8, 0)이고, 여기에 woman을 더하면 (0.9, −0.6) 입니다.</p><p>그 좌표 가까이에 있는 단어가 queen 입니다. 이것이 곧 <b>임베딩</b>이 뜻을 좌표로 담는다는 말이며, 가까움은 <b>코사인 유사도</b>로 잽니다. 위의 숫자는 설명을 위해 만든 값입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>1954 · 젤리그 해리스</b>단어가 어떤 말과 함께 나오는지(분포)가 뜻의 차이를 보여 준다는 분포 구조 이론을 발표했습니다. <em>그런데</em> 분포를 어떻게 숫자로 만들지는 다른 문제였습니다.</li>
       <li><b>1957 · J. R. 퍼스</b>단어는 그 곁에 있는 말로 알 수 있다는 분포 가설을 널리 알렸습니다. <em>그런데</em> 큰 말뭉치(모아 놓은 많은 글)에서 이를 자동으로 뽑아낼 방법이 필요했습니다.</li>
@@ -673,7 +708,12 @@ print(" ".join(out))</code></pre><span class="out">예상 결과: 서울은 큰 
     <p><b>문장 임베딩</b>은 문장 전체를 벡터 하나로 요약합니다. 그러면 질문과 문서를 같은 공간에 놓고 가까운 것을 찾는 <b>의미 검색(semantic search)</b>을 할 수 있습니다. 키워드가 달라도 뜻이 같으면 찾습니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>Word2Vec은 정적 임베딩입니다. 문맥에 따라 벡터가 바뀌는 것은 BERT 같은 문맥 임베딩입니다. 또 FastText가 새 단어를 다루는 이유는 글자 조각을 쓰기 때문입니다.</div>
     <div class="note"><b>실무 함정: 임베딩 모델은 섞어 쓸 수 없습니다</b> 모델이 다르면 좌표계가 달라서, 서로 다른 모델로 만든 벡터끼리는 유사도를 비교할 수 없습니다. 질문과 문서는 같은 모델로 임베딩하고, 모델을 바꾸면 저장해 둔 문서를 전부 다시 임베딩해야 합니다. 한국어 문서라면 다국어를 지원하는 모델인지도 먼저 확인합니다. 고르는 기준과 실습은 <a href="rag.html#l4">rag.html#l4</a> 에 있습니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l3-c7" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>한 벡터에 두 뜻이 섞이면 무슨 일이 생길까</h3>
+<p><b>가상 예시</b> 첫 칸은 과일다움, 둘째 칸은 탈것다움인 2칸 벡터를 씁니다. 사과는 (1, 0), 트럭은 (0, 1)입니다. "배"가 글에서 과일로 절반, 탈것으로 절반 쓰였고, 정적 임베딩은 그 평균인 (0.5, 0.5)가 된다고 단순하게 놓겠습니다.</p>
+<p>문맥 임베딩은 옆 단어의 벡터를 섞습니다. "먹다"를 (1, 0), "타다"를 (0, 1)로 두고 "배"와 반반 섞으면 (0.75, 0.25)와 (0.25, 0.75)가 됩니다.</p>
+<div class="tbl"><table><tr><th>코사인</th><th>사과와</th><th>트럭과</th></tr><tr><td>정적 벡터</td><td><b>0.71</b></td><td><b>0.71</b></td></tr><tr><td>배를 먹다</td><td>0.95</td><td>0.32</td></tr><tr><td>배를 타다</td><td>0.32</td><td>0.95</td></tr></table></div>
+<p>정적 벡터는 양쪽에 똑같이 어중간합니다. "배"로 검색하면 과일 글과 선박 글이 뒤섞인다는 뜻입니다. 옆 단어를 섞으면 한쪽으로 또렷하게 기웁니다.</p>
+<p>실제 모델은 반반이 아니라 어느 단어를 얼마나 섞을지를 학습으로 정합니다. 그 장치가 어텐션이고 <a href="dl.html#l7">딥러닝 책 레슨 7</a>에서 다룹니다.</p><div class="cx-play" data-cx="l3"><label for="l3-in">글에서 배가 과일로 쓰인 비율을 바꿔 보세요 (%, 정적 벡터)</label><input id="l3-in" type="range" min="0" max="100" step="1" value="50"><output for="l3-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">코사인 유사도 손계산</div>
     <div class="formula">cos(a,b) = a·b ÷ (‖a‖ ‖b‖)<small>내적(같은 칸끼리 곱해서 더한 값)을 두 벡터의 길이 곱으로 나눕니다. 길이에는 영향받지 않고 방향만 봅니다</small></div>
@@ -686,7 +726,7 @@ print(" ".join(out))</code></pre><span class="out">예상 결과: 서울은 큰 
     <p><b>편향</b>: 임베딩은 학습한 글 속의 편견도 배웁니다. 직업과 성별이 한쪽으로 치우쳐 연결되는 것이 대표적인 예입니다. 검색과 추천에 쓸 때는 점검이 필요합니다(9강).</p>
   </div>
 
-  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>단어 벡터에 스며든 성별 고정관념</b>2016년 Bolukbasi 등은 구글 뉴스 글로 학습한 단어 임베딩에 성별 고정관념이 담겨 있음을 보였습니다. 그리고 성별 방향을 찾아 고정관념 연관을 줄이는 방법을 제안했습니다. 교훈은 임베딩을 검색과 추천에 쓰기 전에 편향을 측정해야 한다는 것입니다.<small class="src">출처: Bolukbasi, Chang, Zou, Saligrama, Kalai, Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings, NIPS 2016</small></div></div>
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><!--cx--><span class="cx-pic cx-in" id="l3-c6" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>단어 벡터에 스며든 성별 고정관념</b>2016년 Bolukbasi 등은 구글 뉴스 글로 학습한 단어 임베딩에 성별 고정관념이 담겨 있음을 보였습니다. 그리고 성별 방향을 찾아 고정관념 연관을 줄이는 방법을 제안했습니다. 교훈은 임베딩을 검색과 추천에 쓰기 전에 편향을 측정해야 한다는 것입니다.<small class="src">출처: Bolukbasi, Chang, Zou, Saligrama, Kalai, Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings, NIPS 2016</small></div></div>
   <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">장난감 단어 벡터로 유추와 코사인 해 보기</p><p class="pm">준비물: 파이썬과 NumPy(pip install numpy) · 약 10분</p><ol class="steps">
         <li>가상의 2차원 벡터와 코사인 함수를 만듭니다.<pre class="code"><code>import numpy as np
 E = {"king": [0.9, 0.6], "queen": [0.9, -0.6],
@@ -694,13 +734,13 @@ E = {"king": [0.9, 0.6], "queen": [0.9, -0.6],
      "apple": [-0.8, 0.0]}
 E = {k: np.array(v) for k, v in E.items()}
 def cos(a, b):
-    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))</code></pre></li>
+    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>E</code>는 단어를 찾으면 벡터가 나오는 사전입니다. 첫 칸은 왕족 정도, 둘째 칸은 성별로 읽으면 됩니다. 값은 설명용으로 지은 것입니다.</li><li><code>a @ b</code>는 내적, 곧 같은 칸끼리 곱해 더한 값입니다.</li><li><code>np.linalg.norm(a)</code>는 벡터의 길이입니다. king의 길이는 √(0.9² + 0.6²) = √1.17 ≈ 1.082입니다.</li><li>함수는 내적을 두 길이의 곱으로 나눕니다. 정의만 했으니 아직 화면에는 아무것도 나오지 않습니다.</li></ol></details><!--/cx--></li>
         <li>king − man + woman 을 계산하고 모든 단어와 비교합니다.<pre class="code"><code>q = E["king"] - E["man"] + E["woman"]
 print(q)
 for w in E:
-    print(w, round(cos(q, E[w]), 2))</code></pre><span class="out">예상 결과: [ 0.9 -0.6] 에 이어 king 0.38, queen 1.0, man -0.41, woman 0.68, apple -0.83</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> apple을 (0.9, 0.1) 처럼 king 가까이로 옮기면 순위가 어떻게 바뀌는지 보세요. 또 q에 2를 곱한 벡터와의 코사인이 그대로인지 확인해 보세요.</p><details><summary>결과 확인</summary><p>apple이 q와 가까워지면 queen 다음으로 높아질 수 있고, 가까움은 벡터 방향에 달려 있음을 알 수 있습니다. q에 2를 곱해도 코사인은 그대로 1.0 입니다. 길이를 무시하고 방향만 보기 때문입니다. 위 코드는 실행 확인 완료.</p></details></div></div>
-  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>같은 방향 1, 직각 0, 반대 −1</b> 코사인 유사도 세 지점을 한 줄로 외웁니다.</p><p><b>CBOW는 가방, Skip-gram은 건너뛴다</b> CBOW는 주변 단어 가방으로 중심을 맞히고, Skip-gram은 중심에서 주변으로 건너뛰며 맞힙니다.</p><p><b>정적은 한 칸, 문맥은 상황별</b> Word2Vec은 단어당 벡터 하나, BERT는 문장마다 다른 벡터입니다.</p></div></div>
+    print(w, round(cos(q, E[w]), 2))</code></pre><span class="out">예상 결과: [ 0.9 -0.6] 에 이어 king 0.38, queen 1.0, man -0.41, woman 0.68, apple -0.83</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>칸마다 따로 계산합니다. 첫 칸 0.9 − 0.1 + 0.1 = 0.9, 둘째 칸 0.6 − 0.6 + (−0.6) = −0.6. 그래서 q = (0.9, −0.6)입니다.</li><li>queen도 (0.9, −0.6)이라 q와 똑같습니다. 코사인은 1.0.</li><li>king: 내적 0.9×0.9 + (−0.6)×0.6 = 0.45, 길이의 곱 1.17. 0.45 ÷ 1.17 ≈ 0.38.</li><li>woman: 내적 0.09 + 0.36 = 0.45, 길이의 곱 1.082 × 0.608 ≈ 0.658. 0.45 ÷ 0.658 ≈ 0.68.</li><li>man: 내적 0.09 − 0.36 = −0.27이라 −0.41, apple: 내적 −0.72라 −0.83. 음수는 반대쪽을 본다는 뜻입니다.</li><li>딱 1.0이 나온 것은 숫자를 그렇게 지었기 때문입니다. 실제 임베딩에서는 근처일 뿐입니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> apple을 (0.9, 0.1) 처럼 king 가까이로 옮기면 순위가 어떻게 바뀌는지 보세요. 또 q에 2를 곱한 벡터와의 코사인이 그대로인지 확인해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>apple = (0.9, 0.1)이면 내적은 0.81 − 0.06 = 0.75, apple의 길이는 √0.82 ≈ 0.906입니다.</li><li>0.75 ÷ (1.082 × 0.906) ≈ 0.77. woman의 0.68을 제치고 queen 다음인 2등이 됩니다. 뜻과 상관없이 좌표만 보고 순위를 매긴다는 것이 드러납니다.</li><li>2q = (1.8, −1.2)와 queen의 내적은 1.17에서 2.34로 두 배가 되지만 길이도 두 배입니다. 나누면 서로 지워져 그대로 1.0입니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>apple이 q와 가까워지면 queen 다음으로 높아질 수 있고, 가까움은 벡터 방향에 달려 있음을 알 수 있습니다. q에 2를 곱해도 코사인은 그대로 1.0 입니다. 길이를 무시하고 방향만 보기 때문입니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><!--cx--><span class="cx-pic cx-in" id="l3-c5" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>같은 방향 1, 직각 0, 반대 −1</b> 코사인 유사도 세 지점을 한 줄로 외웁니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l3-c4" aria-hidden="true" style="background-image:url(img/llm-1.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx--><b>CBOW는 가방, Skip-gram은 건너뛴다</b> CBOW는 주변 단어 가방으로 중심을 맞히고, Skip-gram은 중심에서 주변으로 건너뛰며 맞힙니다.</p><p><b>정적은 한 칸, 문맥은 상황별</b> Word2Vec은 단어당 벡터 하나, BERT는 문장마다 다른 벡터입니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">내기 한 판: 거리냐 방향이냐</p>
@@ -768,25 +808,25 @@ for w in E:
 <section class="lesson" id="l4">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
   <h2>프롬프트 엔지니어링</h2>
-  <p class="hook">모델에게 문제를 풀라고 하는 대신 단계별로 생각해 보자고 한마디만 붙여도 정답률이 오르는 경우가 있습니다. 모델은 정말 생각하는 걸까요?</p>
+  <p class="hook">모델에게 문제를 풀라고 하는 대신 단계별로 생각해 보자고 한마디만 붙여도 정답률이 오르는 경우가 있습니다. 모델은 정말 생각하는 걸까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l4-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 0%"></span>유능한 <b>첫날 신입</b>에게 일을 맡기듯</a><a href="#l4-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span>맛있는 거 말고 <b>인원, 예산, 조건</b>을 말한다</a><a href="#l4-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span>역할, 맥락, 지시, 형식, 예시. <b>다섯 요소</b></a><a href="#l4-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 0%"></span>예시를 보여 주면 따라 한다. <b>few-shot</b></a><a href="#l4-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 20%"></span>생각하고 도구 쓰고를 <b>번갈아</b> 한다. ReAct</a><a href="#l4-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span>온도가 낮으면 1등이 앞서고, 높으면 <b>평평하다</b></a><a href="#l4-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span>2022년 한 산술 시험, 한마디에 17.7%가 <b>78.7%</b>로</a><a href="#l4-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 20%"></span>다섯 번 풀어 <b>가장 많은 답</b>을 고른다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>같은 모델도 질문을 어떻게 쓰느냐에 따라 답의 품질이 크게 달라집니다. 모델을 다시 학습시키지 않고도 <b>입력만 다듬어서</b> 결과를 좋게 만드는 가장 싸고 빠른 방법이 프롬프트 엔지니어링입니다. 프롬프트는 모델에게 하는 입력 글입니다. 파인튜닝(추가 학습)이나 RAG(외부 자료를 찾아 붙이는 방법)를 생각하기 전에 먼저 해 볼 일입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>유능하지만 우리 회사를 처음 온 신입에게 일을 맡기는 상황입니다. "보고서 써 줘"만 말하면 엉뚱한 결과가 나옵니다. 누구에게 보낼지, 어떤 형식인지, 예시는 무엇인지 알려 주면 잘합니다. 다만 신입은 모르면 되묻지만, 모델은 모르는 채로 그럴듯하게 답할 수 있다는 점이 다릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l4-c0" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>유능하지만 우리 회사를 처음 온 신입에게 일을 맡기는 상황입니다. "보고서 써 줘"만 말하면 엉뚱한 결과가 나옵니다. 누구에게 보낼지, 어떤 형식인지, 예시는 무엇인지 알려 주면 잘합니다. 다만 신입은 모르면 되묻지만, 모델은 모르는 채로 그럴듯하게 답할 수 있다는 점이 다릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">프롬프트의 5요소</span>: 역할, 맥락, 지시, 출력 형식, 예시입니다. 모두 꼭 필요한 것은 아니지만, 빠진 만큼 모델이 추측합니다.</li>
-      <li><span class="term">few-shot</span>: 예시를 몇 개 보여 주어 패턴을 따라 하게 하는 방법입니다. 예시 0개가 zero-shot, 1개가 one-shot 입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c2" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><span class="term">프롬프트의 5요소</span>: 역할, 맥락, 지시, 출력 형식, 예시입니다. 모두 꼭 필요한 것은 아니지만, 빠진 만큼 모델이 추측합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c3" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">few-shot</span>: 예시를 몇 개 보여 주어 패턴을 따라 하게 하는 방법입니다. 예시 0개가 zero-shot, 1개가 one-shot 입니다.</li>
       <li><span class="term">생성 파라미터</span>: temperature, top-k, top-p 같은 값으로 답이 얼마나 무작위로 나올지를 조절합니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 식당에 가서 맛있는 거 주세요 라고만 하면 사장님이 알아서 고릅니다. 반면 매운 걸 못 먹는 4살 아이 포함 3인 가족, 예산 5만 원 이하, 메뉴 이름과 가격을 표로 알려 주세요 라고 하면 답이 정확해집니다. 역할, 맥락, 조건, 형식이 들어 있기 때문입니다.</p><p>예시 하나를 같이 보여 주면 더 닮은 답이 나옵니다. 이것이 곧 <b>프롬프트의 5요소와 few-shot</b>입니다. 모델이 똑똑해진 것이 아니라 추측할 틈이 줄어든 것입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l4-c1" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p><b>가상 예시</b> 식당에 가서 맛있는 거 주세요 라고만 하면 사장님이 알아서 고릅니다. 반면 매운 걸 못 먹는 4살 아이 포함 3인 가족, 예산 5만 원 이하, 메뉴 이름과 가격을 표로 알려 주세요 라고 하면 답이 정확해집니다. 역할, 맥락, 조건, 형식이 들어 있기 때문입니다.</p><p>예시 하나를 같이 보여 주면 더 닮은 답이 나옵니다. 이것이 곧 <b>프롬프트의 5요소와 few-shot</b>입니다. 모델이 똑똑해진 것이 아니라 추측할 틈이 줄어든 것입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>2020 · GPT-3 논문</b>예시를 프롬프트에 몇 개 넣기만 해도, 작업마다 따로 학습하지 않고 통한다는 것을 보였습니다. 이것이 few-shot 방식입니다. <em>그런데</em> 여러 단계로 생각해야 하는 문제에서는 약했습니다.</li>
       <li><b>2022 · Wei 등(구글)</b>풀이 과정까지 예시에 넣는 연쇄적 사고(CoT, Chain of Thought) 프롬프팅이 추론 문제 성능을 높인다고 보고했습니다. <em>그런데</em> 예시를 사람이 만들어야 했습니다.</li>
@@ -795,7 +835,7 @@ for w in E:
       <li><b>2022 · Yao 등</b>ReAct로, 생각하기와 도구 호출하기(계산기나 검색을 쓰는 일)를 번갈아 하는 방식을 제안했습니다. <em>그런데</em> 프롬프트만으로는 모델의 구조와 학습 방식에서 오는 한계를 넘기 어렵습니다. 다음 레슨에서 모델 구조와 사전학습을 봅니다.</li>
     </ol></div>
   
-  <div class="blk"><div class="lab">좋은 프롬프트의 구조와 기법</div>
+  <div class="blk"><div class="lab">좋은 프롬프트의 구조와 기법</div><!--cx--><span class="cx-pic cx-in" id="l4-c4" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->
     <pre class="code"><code>[역할] 당신은 고객지원 요약 도우미입니다.
 [맥락] 아래는 환불 문의 대화입니다.
 [지시] 핵심 요청과 감정을 요약하세요.
@@ -815,7 +855,12 @@ for w in E:
       <li><b>추론(사고) 모델에서는 다릅니다</b>: 요즘 모델은 답하기 전에 스스로 단계별 추론을 합니다(10강). 이런 모델에는 단계별로 생각하라는 문구의 효과가 작습니다. 대신 목표, 제약, 완료 기준을 분명히 적고, 추론을 얼마나 깊게 할지는 API의 추론 강도 설정으로 조절합니다.</li>
       <li><b>외부 글은 지시가 아니라 자료</b>: 붙여 넣는 문서나 검색 결과는 구분 기호나 태그로 감싸서 지시와 나눠 둡니다. 형식이 깔끔해지고 인젝션(9강) 위험도 줄어듭니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l4-c7" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>여러 번 풀어 가장 많은 답을 고르면 언제 나아질까</h3>
+<p>한 번 풀 때 맞힐 확률이 40%인 문제를 다섯 번 풉니다. 두 번 맞고 세 번 틀렸다고 합시다. 답이 예와 아니요 <b>둘뿐</b>이면 틀린 답이 3표라 집니다. 틀린 세 번이 <b>서로 다른 답</b>이면 정답 2표, 나머지는 1표씩이라 정답이 이깁니다.</p>
+<div class="tbl"><table><tr><th>1번 풀 때</th><th>답이 둘뿐</th><th>넷으로 흩어짐</th></tr><tr><td>20%</td><td>5.8%</td><td>20.0%</td></tr><tr><td><b>40%</b></td><td>31.7%</td><td><b>54.9%</b></td></tr><tr><td>50%</td><td>50.0%</td><td>70.8%</td></tr><tr><td>60%</td><td>68.3%</td><td>83.5%</td></tr></table></div>
+<p>5번 풀어 고른 답이 맞을 확률입니다. 넷으로 흩어짐은 틀린 답 네 가지가 똑같은 확률로 나오고, 공동 1등이면 그중 하나를 고르게 뽑는다고 놓았습니다. 수학 문제처럼 틀리는 길이 여러 갈래면 40%짜리도 절반을 넘깁니다.</p>
+<p>두 칸 모두 풀이가 서로 영향을 주지 않는다고 단순하게 놓은 값입니다. 같은 모델은 같은 실수를 되풀이하기 쉬워서, 틀린 답이 한곳에 몰리면 이득은 줄거나 없어집니다. 비용은 푼 횟수만큼 늘어납니다.</p>
+<p>답이 둘뿐일 때 횟수를 더 늘리면 어떻게 되는지는 <a href="ml.html#l6">머신러닝 책 레슨 6</a>에 있습니다.</p><div class="cx-play" data-cx="l4"><label for="l4-in">한 번 풀 때 맞힐 확률을 바꿔 보세요 (%, 5번 풀어 가장 많은 답, 답이 둘뿐일 때와 틀린 답이 넷으로 흩어질 때)</label><input id="l4-in" type="range" min="0" max="100" step="5" value="40"><output for="l4-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">생성 파라미터와 안티패턴</div>
     <div class="tbl"><table>
@@ -826,7 +871,7 @@ for w in E:
       <tr><td class="id">max tokens</td><td>출력 길이 상한. 너무 작으면 답이 중간에 잘림</td></tr>
       <tr><td class="id">stop</td><td>이 문자열이 나오면 생성 중단</td></tr>
     </table></div>
-    <p>temperature는 소프트맥스(점수를 확률로 바꾸는 계산) 앞에서 로짓(점수)을 나눕니다. 로짓이 [2, 1, 0] 일 때를 봅시다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c5" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx-->temperature는 소프트맥스(점수를 확률로 바꾸는 계산) 앞에서 로짓(점수)을 나눕니다. 로짓이 [2, 1, 0] 일 때를 봅시다.</p>
     <div class="formula">p(i) = exp(z_i ÷ T) ÷ Σ exp(z_j ÷ T)<small>T는 temperature. 작을수록 1등이 더 크게 앞서고, 클수록 평평해집니다</small></div>
     <details class="proc"><summary><span class="pid">T=1</span><span class="pn">원래 분포</span></summary><div class="pbody">exp 값 7.389, 2.718, 1.000, 합 11.107. 확률은 0.665, 0.245, 0.090.</div></details>
     <details class="proc"><summary><span class="pid">T=0.5</span><span class="pn">더 뾰족해짐</span></summary><div class="pbody">로짓÷0.5=[4,2,0]. exp 54.598, 7.389, 1.000, 합 62.987. 확률은 0.867, 0.117, 0.016. 1등이 0.665에서 0.867로 커졌습니다.</div></details>
@@ -841,17 +886,17 @@ for w in E:
     </table></div>
   </div>
 
-  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>한 줄이 바꾼 추론 성능</b>Kojima 등(2022)은 예시 없이 질문 뒤에 단계별로 생각해 보자는 문장을 붙이기만 해도, 산술·기호 추론 과제의 정확도가 크게 올랐다고 보고했습니다. 논문 초록의 예로, 산술 문제 묶음 MultiArith의 정확도가 17.7%에서 78.7%로 올랐습니다(당시 모델 text-davinci-002 기준). 교훈은 모델의 능력이 입력 형식에 민감하다는 점입니다. 다만 스스로 추론하는 요즘 모델에서는 이 한 줄의 효과가 훨씬 작습니다.<small class="src">출처: Kojima 등, Large Language Models are Zero-Shot Reasoners, NeurIPS 2022</small></div></div>
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><!--cx--><span class="cx-pic cx-in" id="l4-c6" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>한 줄이 바꾼 추론 성능</b>Kojima 등(2022)은 예시 없이 질문 뒤에 단계별로 생각해 보자는 문장을 붙이기만 해도, 산술·기호 추론 과제의 정확도가 크게 올랐다고 보고했습니다. 논문 초록의 예로, 산술 문제 묶음 MultiArith의 정확도가 17.7%에서 78.7%로 올랐습니다(당시 모델 text-davinci-002 기준). 교훈은 모델의 능력이 입력 형식에 민감하다는 점입니다. 다만 스스로 추론하는 요즘 모델에서는 이 한 줄의 효과가 훨씬 작습니다.<small class="src">출처: Kojima 등, Large Language Models are Zero-Shot Reasoners, NeurIPS 2022</small></div></div>
   <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">같은 질문을 세 가지 방식으로 던져 비교하기</p><p class="pm">준비물: 아무 챗봇 하나(새 대화로) · 약 15분</p><ol class="steps">
-        <li>모호한 프롬프트를 넣고 답을 저장해 둡니다.<br><b>입력할 글</b> 질문 A: 우리 동네 카페 홍보 문구 써 줘.<span class="out">관찰할 점: 말투, 길이, 형식이 제멋대로인가</span></li>
-        <li>역할·맥락·형식을 붙여 다시 넣습니다.<br><b>입력할 글</b> 질문 B: 너는 동네 카페 마케터야. 20대 직장인이 대상이야. 한 줄 문구 3개를 번호 목록으로, 각 20자 이내로 써 줘.<span class="out">관찰할 점: 개수와 글자 수 조건을 지키는지</span></li>
-        <li>예시를 하나 붙여 다시 넣습니다(one-shot).<br><b>입력할 글</b> 질문 C: 질문 B에 예시 한 줄을 덧붙입니다. 예: 오늘도 라떼 한 잔, 내일도 힘내자.<span class="out">관찰할 점: 답의 말투가 예시와 닮아 가는지</span></li>
+        <li>모호한 프롬프트를 넣고 답을 저장해 둡니다.<br><b>입력할 글</b> 질문 A: 우리 동네 카페 홍보 문구 써 줘.<span class="out">관찰할 점: 말투, 길이, 형식이 제멋대로인가</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>보통 이런 답이 나온다 · 가상 예시</b><br>한 번은: 우리 동네 숨은 보석 같은 카페! 향긋한 커피와 달콤한 디저트가 여러분을 기다립니다. 지금 바로 방문하세요!<br>다른 때는: 문구를 몇 가지 준비했어요. 감성형, 유머형, 할인형 … 어떤 분위기를 원하시나요?</p><p>두 답은 말투도 길이도 다릅니다. 누구에게 보일지, 몇 줄인지 적지 않아 모델이 빈칸을 <b>추측</b>했기 때문입니다. 어느 카페에나 붙일 수 있는 말이 되기 쉬운 것도 같은 까닭입니다. 물어본 사람이 준 정보가 "동네 카페"뿐이니 그 카페만의 이야기를 쓸 재료가 없습니다.</p></details><!--/cx--></li>
+        <li>역할·맥락·형식을 붙여 다시 넣습니다.<br><b>입력할 글</b> 질문 B: 너는 동네 카페 마케터야. 20대 직장인이 대상이야. 한 줄 문구 3개를 번호 목록으로, 각 20자 이내로 써 줘.<span class="out">관찰할 점: 개수와 글자 수 조건을 지키는지</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>보통 이런 답이 나온다 · 가상 예시</b><br>1. 출근길 첫 모금, 하루가 풀린다<br>2. 야근 전, 커피로 한숨 돌리기<br>3. 점심 10분, 나만의 휴가</p><p>빈칸까지 세면 각각 17자, 16자, 14자로 조건 안입니다. 출근길, 야근, 점심이 나온 것은 "20대 직장인"이라는 맥락 덕분이고, 번호가 붙은 것은 형식을 적었기 때문입니다.</p><p>글자 수는 직접 세어 보세요. 모델은 글자가 아니라 토큰 단위로 읽고 쓰기 때문에 "20자 이내"를 어기는 일이 있습니다. 꼭 지켜야 하면 코드로 세어 넘친 것만 다시 시킵니다.</p></details><!--/cx--></li>
+        <li>예시를 하나 붙여 다시 넣습니다(one-shot).<br><b>입력할 글</b> 질문 C: 질문 B에 예시 한 줄을 덧붙입니다. 예: 오늘도 라떼 한 잔, 내일도 힘내자.<span class="out">관찰할 점: 답의 말투가 예시와 닮아 가는지</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>보통 이런 답이 나온다 · 가상 예시</b><br>1. 오늘도 출근 한 걸음, 내일도 웃자<br>2. 오늘도 커피 한 모금, 내일도 가볍게 출발<br>3. 오늘도 야근 한 고비, 내일도 버티자</p><p>예시의 틀 "오늘도 ○○, 내일도 ○○"를 그대로 따라 합니다. 말로 "다정하고 짧게"라고 설명하는 것보다 예시 하나가 말투를 더 잘 전할 때가 많습니다.</p><p>대신 셋이 너무 비슷해집니다. 예시가 하나뿐이면 말투만이 아니라 문장 틀까지 베끼기 쉽습니다. 다양하게 받고 싶으면 서로 다른 예시를 두세 개 넣습니다. 둘째 문구는 빈칸까지 세면 23자라 조건을 넘었습니다. 이런 것을 직접 세어 걸러 내야 합니다.</p></details><!--/cx--></li>
         <li>temperature가 어떤 느낌인지 코드로 확인합니다(선택).<pre class="code"><code>import numpy as np
 z = np.array([2.0, 1.0, 0.0])
 for T in (1.0, 0.5, 2.0):
     p = np.exp(z / T)
-    print(T, (p / p.sum()).round(3))</code></pre><span class="out">예상 결과: 1.0 [0.665 0.245 0.09 ], 0.5 [0.867 0.117 0.016], 2.0 [0.506 0.307 0.186]</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> 질문 B를 같은 대화에서 세 번 다시 생성해 보세요. 설정에서 무작위성(temperature)을 바꿀 수 있다면 낮게, 높게 각각 돌려 비교하세요.</p><details><summary>결과 확인</summary><p>챗봇 결과는 매번 다르므로 정답은 없습니다. 보통 A보다 B, B보다 C가 조건을 더 잘 따릅니다. 다시 생성하면 문구가 달라지는 것이 정상이고, 무작위성을 낮추면 비슷한 답이 반복됩니다. temperature 코드는 실행 확인 완료: T가 작을수록 1등이 더 커집니다.</p></details></div></div>
+    print(T, (p / p.sum()).round(3))</code></pre><span class="out">예상 결과: 1.0 [0.665 0.245 0.09 ], 0.5 [0.867 0.117 0.016], 2.0 [0.506 0.307 0.186]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>z / T</code>는 세 점수를 모두 T로 나눕니다. <code>np.exp</code>는 e를 그만큼 거듭제곱한 값입니다.</li><li>T = 1과 0.5는 본문에서 계산했으니 T = 2를 따라가 봅니다. 점수는 [1, 0.5, 0]이 됩니다.</li><li>e¹ = 2.718, e<sup>0.5</sup> = 1.649, e⁰ = 1. 합은 5.367입니다.</li><li>합으로 나누면 0.506, 0.307, 0.186. 1등과 꼴찌의 차이가 T = 1일 때보다 줄었습니다.</li><li>점수의 순서는 바뀌지 않습니다. 온도는 1등이 누구인지가 아니라 1등이 뽑힐 <b>확률</b>을 바꿉니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> 질문 B를 같은 대화에서 세 번 다시 생성해 보세요. 설정에서 무작위성(temperature)을 바꿀 수 있다면 낮게, 높게 각각 돌려 비교하세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>보통 이런 일이 생긴다 · 가상 예시</b> 질문 B를 세 번 다시 만들면 첫 문구가 "출근길 첫 모금, 하루가 풀린다", "퇴근길에 만나는 작은 쉼표", "월요일을 이기는 한 잔"처럼 달라집니다. 매번 확률에 따라 새로 뽑기 때문입니다.</p><ol><li>위 코드의 세 점수가 다음 낱말 후보 셋이라고 하면, T = 0.5에서는 100번에 약 87번 1등이 뽑힙니다. 비슷한 문구가 되풀이됩니다.</li><li>T = 2에서는 1등이 약 51번이고, 꼴찌도 약 19번 뽑힙니다. 새로운 문구가 나오지만 어색한 말이 섞일 확률도 커집니다.</li><li>챗봇 화면에는 온도 설정이 없는 경우가 많습니다. 그때는 다시 생성해서 달라지는 것까지만 확인하면 됩니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>챗봇 결과는 매번 다르므로 정답은 없습니다. 보통 A보다 B, B보다 C가 조건을 더 잘 따릅니다. 다시 생성하면 문구가 달라지는 것이 정상이고, 무작위성을 낮추면 비슷한 답이 반복됩니다. temperature 코드는 실행 확인 완료: T가 작을수록 1등이 더 커집니다.</p></details></div></div>
   <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>역맥지형예</b> 역할, 맥락, 지시, 형식, 예시. 다섯 글자로 프롬프트 요소를 점검합니다.</p><p><b>온도는 올리면 들뜬다</b> temperature가 높을수록 다양하고 불안정, 낮을수록 일관됩니다.</p><p><b>k는 개수, p는 퍼센트</b> top-k는 상위 몇 개, top-p는 누적 확률로 자릅니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
@@ -920,25 +965,25 @@ for T in (1.0, 0.5, 2.0):
 <section class="lesson" id="l5">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
   <h2>BERT·GPT와 사전학습</h2>
-  <p class="hook">BPE는 원래 데이터 압축 기술이었습니다. 1994년의 압축 아이디어가 어떻게 오늘의 LLM이 글을 읽는 방식이 되었을까요?</p>
+  <p class="hook">BPE는 원래 데이터 압축 기술이었습니다. 1994년의 압축 아이디어가 어떻게 오늘의 LLM이 글을 읽는 방식이 되었을까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l5-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 40%"></span><b>빈칸 채우기</b> 학생과 <b>이어 쓰기</b> 학생</a><a href="#l5-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span>붙어 다니는 u와 g를 <b>ug 한 칸</b>으로</a><a href="#l5-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span>처음 보는 단어도 <b>아는 조각</b>으로 읽는다</a><a href="#l5-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 40%"></span>앞뒤를 다 보면 BERT, <b>앞만</b> 보면 GPT</a><a href="#l5-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 60%"></span>모델, 데이터, 계산을 <b>함께</b> 키운다</a><a href="#l5-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span>지시와 응답을 짝지어 가르친다. <b>지시 튜닝</b></a><a href="#l5-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span>잘 다듬은 작은 모델이 <b>더 선호되었다</b></a><a href="#l5-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 60%"></span>자주 붙는 쌍부터 합쳐야 <b>많이 줄어든다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>같은 Transformer(문장을 처리하는 신경망 구조)라도, 어떤 문제를 풀게 학습시켰는지에 따라 모델의 성격이 갈립니다. 문장을 <b>이해하는</b> 모델(BERT)과 <b>이어 쓰는</b> 모델(GPT)이 대표입니다. 어떤 일에 어떤 계열이 맞는지 아는 것이 모델 선택의 첫걸음입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>빈칸 채우기 시험을 푸는 학생(BERT)은 문장 앞뒤를 다 보고 가운데 빈칸을 맞힙니다. 이야기 이어 쓰기를 하는 학생(GPT)은 앞부분만 보고 다음 말을 씁니다. 그래서 앞의 학생은 독해에, 뒤의 학생은 글쓰기에 강합니다. 다만 지금은 이어 쓰기 모델도 이해 과제를 잘 풀 만큼 커져서, 그 경계가 흐려졌습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l5-c0" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>빈칸 채우기 시험을 푸는 학생(BERT)은 문장 앞뒤를 다 보고 가운데 빈칸을 맞힙니다. 이야기 이어 쓰기를 하는 학생(GPT)은 앞부분만 보고 다음 말을 씁니다. 그래서 앞의 학생은 독해에, 뒤의 학생은 글쓰기에 강합니다. 다만 지금은 이어 쓰기 모델도 이해 과제를 잘 풀 만큼 커져서, 그 경계가 흐려졌습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">서브워드 토크나이저</span>: 단어를 자주 쓰는 조각으로 쪼갭니다. 그러면 어휘(모델이 아는 단어 목록)를 작게 유지하면서 처음 보는 단어도 처리할 수 있습니다. (BPE, WordPiece, SentencePiece)</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c2" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><span class="term">서브워드 토크나이저</span>: 단어를 자주 쓰는 조각으로 쪼갭니다. 그러면 어휘(모델이 아는 단어 목록)를 작게 유지하면서 처음 보는 단어도 처리할 수 있습니다. (BPE, WordPiece, SentencePiece)</li>
       <li><span class="term">MLM과 인과 언어 모델(CLM)</span>: MLM은 가려진 토큰을 맞히는 방식(양방향)입니다. CLM은 왼쪽에서 오른쪽으로 가며 다음 토큰을 맞히는 방식(단방향)입니다.</li>
-      <li><span class="term">지시 튜닝(instruction tuning)</span>: 지시와 응답을 짝지은 자료로 추가 학습해서, 사용자 지시를 따르는 모델로 만드는 단계입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c5" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><span class="term">지시 튜닝(instruction tuning)</span>: 지시와 응답을 짝지은 자료로 추가 학습해서, 사용자 지시를 따르는 모델로 만드는 단계입니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 글을 줄여 쓰는 속기를 떠올려 보세요. 아이디어는 자주 쓰는 글자 쌍에 새 기호를 주는 것입니다. 낱말 hug가 10번, pug가 5번 나오면 u와 g가 붙은 쌍이 아주 흔하니 ug 라는 한 칸으로 합칩니다. 흔한 쌍부터 합치면 짧은 기호열로 글을 나타낼 수 있습니다.</p><p>처음 보는 단어 bug도 b와 ug로 읽을 수 있습니다. 이것이 곧 <b>BPE 서브워드</b>로, 모르는 단어를 아는 조각으로 쪼개 읽는 방법입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l5-c1" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p><b>가상 예시</b> 글을 줄여 쓰는 속기를 떠올려 보세요. 아이디어는 자주 쓰는 글자 쌍에 새 기호를 주는 것입니다. 낱말 hug가 10번, pug가 5번 나오면 u와 g가 붙은 쌍이 아주 흔하니 ug 라는 한 칸으로 합칩니다. 흔한 쌍부터 합치면 짧은 기호열로 글을 나타낼 수 있습니다.</p><p>처음 보는 단어 bug도 b와 ug로 읽을 수 있습니다. 이것이 곧 <b>BPE 서브워드</b>로, 모르는 단어를 아는 조각으로 쪼개 읽는 방법입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>1994 · 필립 게이지</b>자주 나오는 바이트(컴퓨터 저장 단위) 쌍을 새 기호로 바꾸는 압축 방법 BPE를 소개했습니다. <em>그런데</em> 이때는 언어 모델의 어휘 문제와 아직 관계가 없었습니다.</li>
       <li><b>2012 · 슈스터와 나카지마</b>일본어·한국어 음성 검색을 위한 논문에서, WordPiece의 바탕이 된 방법을 제시했습니다. <em>그런데</em> 단어 단위 어휘는 처음 보는 단어에 약했습니다.</li>
@@ -960,7 +1005,11 @@ for T in (1.0, 0.5, 2.0):
       <li><b>WordPiece</b>: BERT가 사용합니다. 단순한 빈도 대신, 학습 데이터가 나올 가능성을 높여 주는 쌍을 병합합니다. 조각 앞에 ## 를 붙여 앞 조각에 이어진다는 것을 표시합니다.</li>
       <li><b>SentencePiece</b>: 공백도 일반 기호로 취급하고 원문에서 바로 학습합니다. 그래서 띄어쓰기가 없는 언어에도 좋고, 한국어·일본어에 널리 씁니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l5-c7" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>왜 하필 가장 흔한 쌍부터 합칠까</h3>
+<p>쌍 하나를 합치면 두 칸이 한 칸이 됩니다. 그러니 그 쌍이 나온 횟수만큼 글이 짧아집니다(aaa처럼 겹치는 쌍은 조금 덜 줄어듭니다). 위 다섯 단어를 빈도만큼 늘어놓으면 처음에는 글자가 모두 113칸입니다.</p>
+<div class="tbl"><table><tr><th>합친 쌍</th><th>줄어든 칸</th><th>남은 칸</th></tr><tr><td>시작</td><td></td><td>113</td></tr><tr><td>u + g</td><td>20</td><td>93</td></tr><tr><td>u + n</td><td>16</td><td>77</td></tr><tr><td>h + ug</td><td>15</td><td><b>62</b></td></tr></table></div>
+<p>첫 병합에서 (u,g) 대신 다섯 번뿐인 (g,s)를 골랐다면 5칸밖에 못 줄입니다. 흔한 쌍부터 고르는 것은 <b>지금 가장 많이 줄어드는 것</b>을 고르는 셈입니다. 다만 그때그때의 최선이라, 끝까지 따졌을 때 가장 짧다는 보장은 없습니다.</p>
+<p>공짜는 아닙니다. 병합할 때마다 외워야 할 조각이 하나씩 늘어납니다. 글자 7종(h, u, g, p, n, b, s)에서 시작해 세 번 합치면 10종입니다. 조각이 많으면 글은 짧아지지만 모델이 고를 후보와 임베딩 표가 커집니다. 그래서 실제로는 조각 수를 미리 정해 두고 거기서 멈춥니다.</p><div class="cx-play" data-cx="l5"><label for="l5-in">병합 횟수를 바꿔 보세요</label><input id="l5-in" type="range" min="0" max="7" step="1" value="3"><output for="l5-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">세 가지 구조와 학습 목표</div>
     <div class="tbl"><table>
@@ -982,13 +1031,13 @@ for T in (1.0, 0.5, 2.0):
     <ul class="plain">
       <li><b>특성 추출</b>: 모델 본체는 얼려 두고(학습으로 바꾸지 않고), 위에 붙인 작은 분류기만 학습합니다.</li>
       <li><b>전체 미세조정</b>: 모든 가중치(학습으로 얻은 숫자들)를 새로 고칩니다. 성능은 높지만 메모리와 저장 공간이 많이 듭니다(7강 PEFT가 해법).</li>
-      <li><b>스케일링 법칙</b>: 모델 크기, 데이터 양, 계산량을 함께 늘리면 손실이 예측 가능하게 줄어듭니다. 한쪽만 키우면 효율이 떨어집니다. 구체적 비율은 연구마다 다릅니다. Kaplan 등(2020)은 계산량이 정해지면 모델을 크게 키우는 쪽이 효율적이라고 보았습니다. Hoffmann 등(2022, Chinchilla)은 모델 크기와 학습 토큰 수를 같은 비율로 늘려야 한다고 보았습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c4" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>스케일링 법칙</b>: 모델 크기, 데이터 양, 계산량을 함께 늘리면 손실이 예측 가능하게 줄어듭니다. 한쪽만 키우면 효율이 떨어집니다. 구체적 비율은 연구마다 다릅니다. Kaplan 등(2020)은 계산량이 정해지면 모델을 크게 키우는 쪽이 효율적이라고 보았습니다. Hoffmann 등(2022, Chinchilla)은 모델 크기와 학습 토큰 수를 같은 비율로 늘려야 한다고 보았습니다.</li>
       <li><b>지시 튜닝</b>: 사전학습 모델은 이어 쓰기만 잘합니다. 그래서 질문에 답하는 형식으로 다시 학습합니다. 이 뒤에는 사람이 좋아하는 답에 맞추는 선호 정렬(RLHF, DPO)이 이어집니다.</li>
     </ul>
     <div class="note"><b>세 단계 흐름</b> 사전학습(언어 지식) → 지시 튜닝(지시 따르는 법) → 선호 정렬(사람이 좋아하는 답). 앞 단계일수록 데이터가 많고 비용이 큽니다.</div>
   </div>
 
-  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>작은 모델이 큰 모델을 이긴 평가</b>2022년 OpenAI의 InstructGPT 논문은 사람이 평가해 보니, 13억 파라미터 모델의 출력이 1,750억 파라미터 GPT-3의 출력보다 더 선호되었다고 보고했습니다. 이 작은 모델은 지시 튜닝과 사람 피드백으로 다듬은 것이었습니다. 교훈은 크기만이 아니라 학습 방식이 쓸모를 좌우한다는 점입니다.<small class="src">출처: Ouyang 등, Training language models to follow instructions with human feedback, NeurIPS 2022</small></div></div>
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><!--cx--><span class="cx-pic cx-in" id="l5-c6" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>작은 모델이 큰 모델을 이긴 평가</b>2022년 OpenAI의 InstructGPT 논문은 사람이 평가해 보니, 13억 파라미터 모델의 출력이 1,750억 파라미터 GPT-3의 출력보다 더 선호되었다고 보고했습니다. 이 작은 모델은 지시 튜닝과 사람 피드백으로 다듬은 것이었습니다. 교훈은 크기만이 아니라 학습 방식이 쓸모를 좌우한다는 점입니다.<small class="src">출처: Ouyang 등, Training language models to follow instructions with human feedback, NeurIPS 2022</small></div></div>
   <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">BPE 병합을 코드로 따라가기</p><p class="pm">준비물: 파이썬(표준 라이브러리만) · 약 12분</p><ol class="steps">
         <li>본문의 단어와 빈도를 글자 단위로 놓고, 최빈 쌍을 찾는 함수를 만듭니다.<pre class="code"><code>from collections import Counter
 words = {("h","u","g"): 10, ("p","u","g"): 5,
@@ -999,7 +1048,7 @@ def best(words):
     for w, f in words.items():
         for p in zip(w, w[1:]):
             c[p] += f
-    return c.most_common(1)[0]</code></pre></li>
+    return c.most_common(1)[0]</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>단어를 글자 묶음(튜플)으로 적고, 오른쪽 숫자는 그 단어가 나온 횟수입니다.</li><li><code>zip(w, w[1:])</code>은 이웃한 두 글자를 짝짓습니다. hugs라면 (h,u), (u,g), (g,s)입니다.</li><li><code>c[p] += f</code>는 단어가 나온 횟수만큼 더합니다. (u,g)는 hug 10, pug 5, hugs 5를 모아 20입니다.</li><li><code>most_common(1)[0]</code>은 가장 많은 쌍 하나와 그 횟수를 돌려줍니다. 함수만 만들었으니 아직 출력은 없습니다.</li></ol></details><!--/cx--></li>
         <li>쌍을 하나로 합치는 함수를 만듭니다.<pre class="code"><code>def merge(words, pair):
     new = {}
     for w, f in words.items():
@@ -1010,14 +1059,14 @@ def best(words):
             else:
                 out.append(w[i]); i += 1
         new[tuple(out)] = f
-    return new</code></pre></li>
+    return new</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>i</code>는 지금 보고 있는 자리입니다. 단어를 왼쪽부터 훑습니다.</li><li>hug에서 (u,g)를 합치는 경우: i = 0에서 두 칸은 (h,u)라 다릅니다. h만 옮기고 한 칸 갑니다.</li><li>i = 1에서 두 칸이 (u,g)로 같습니다. 붙여서 ug로 넣고 <b>두 칸</b>을 건너뜁니다.</li><li>끝에 닿았으니 결과는 (h, ug)입니다. 단어의 횟수 10은 그대로 옮깁니다.</li></ol></details><!--/cx--></li>
         <li>세 번 병합하며 어떤 쌍이 뽑히는지 출력합니다.<pre class="code"><code>for _ in range(3):
     pair, f = best(words)
     print(pair, f)
     words = merge(words, pair)
-print(list(words))</code></pre><span class="out">예상 결과: ('u', 'g') 20 → ('u', 'n') 16 → ('h', 'ug') 15, 마지막 [('hug',), ('p', 'ug'), ('p', 'un'), ('b', 'un'), ('hug', 's')]</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> range(3)을 range(5)로 바꿔 더 합쳐 보세요. 어떤 쌍이 이어서 병합되는지 손으로 먼저 예측한 뒤 확인하세요.</p><details><summary>결과 확인</summary><p>세 번의 병합 결과가 본문 손추적(ug, un, hug)과 같아야 합니다. 이후에는 남은 쌍의 빈도를 보고 같은 방식으로 계속 합쳐집니다. 위 코드는 실행 확인 완료.</p></details></div></div>
-  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>BERT는 빈칸, GPT는 이어 쓰기</b> BERT는 양방향(Bidirectional)으로 빈칸을, GPT는 Generative로 다음 토큰을 만듭니다.</p><p><b>T5는 텍스트에서 텍스트로</b> Text-to-Text Transfer Transformer. 모든 작업을 글 입력, 글 출력으로 바꿉니다.</p><p><b>병합은 최빈 쌍부터</b> BPE는 항상 가장 많이 나온 쌍을 먼저 합칩니다.</p></div></div>
+print(list(words))</code></pre><span class="out">예상 결과: ('u', 'g') 20 → ('u', 'n') 16 → ('h', 'ug') 15, 마지막 [('hug',), ('p', 'ug'), ('p', 'un'), ('b', 'un'), ('hug', 's')]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>1회: (u,g)가 20으로 가장 많습니다. 합치면 h ug, p ug, h ug s가 됩니다.</li><li>2회: 다시 셉니다. (p,u)는 17에서 12로 줄었습니다. pug의 u가 ug 속으로 들어갔기 때문입니다. 이제 (u,n)이 16으로 1등입니다.</li><li>3회: (h,ug)가 hug 10과 hugs 5를 모아 15로 1등입니다.</li><li>hug는 한 칸이 됐고, hugs는 hug와 s 두 칸입니다. 복수형의 s가 저절로 떨어져 나온 모양입니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> range(3)을 range(5)로 바꿔 더 합쳐 보세요. 어떤 쌍이 이어서 병합되는지 손으로 먼저 예측한 뒤 확인하세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>3회가 끝난 뒤의 쌍은 (p,un) 12, (p,ug) 5, (hug,s) 5, (b,un) 4입니다.</li><li>4회: (p,un)이 12로 뽑혀 pun이 한 칸이 됩니다.</li><li>5회: (p,ug)와 (hug,s)가 5로 같습니다. <code>most_common</code>은 횟수가 같으면 먼저 센 것을 앞에 두므로, 위쪽 단어에서 나온 (p,ug)가 뽑힙니다.</li><li>동점을 푸는 규칙은 구현마다 다를 수 있습니다. 같은 글로 학습해도 조각 목록이 조금 달라질 수 있는 이유입니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>세 번의 병합 결과가 본문 손추적(ug, un, hug)과 같아야 합니다. 이후에는 남은 쌍의 빈도를 보고 같은 방식으로 계속 합쳐집니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><!--cx--><span class="cx-pic cx-in" id="l5-c3" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><b>BERT는 빈칸, GPT는 이어 쓰기</b> BERT는 양방향(Bidirectional)으로 빈칸을, GPT는 Generative로 다음 토큰을 만듭니다.</p><p><b>T5는 텍스트에서 텍스트로</b> Text-to-Text Transfer Transformer. 모든 작업을 글 입력, 글 출력으로 바꿉니다.</p><p><b>병합은 최빈 쌍부터</b> BPE는 항상 가장 많이 나온 쌍을 먼저 합칩니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">BPE 한 번 더</p>
@@ -1086,25 +1135,25 @@ print(list(words))</code></pre><span class="out">예상 결과: ('u', 'g') 20 �
 <section class="lesson" id="l6">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
   <h2>RAG: 검색으로 보강한 생성</h2>
-  <p class="hook">모델이 모르는 것을 물으면 지어내지만, 책을 펼쳐 주고 물으면 읽고 답합니다. 시험을 오픈북으로 바꾼 AI, 어떻게 만들까요?</p>
+  <p class="hook">모델이 모르는 것을 물으면 지어내지만, 책을 펼쳐 주고 물으면 읽고 답합니다. 시험을 오픈북으로 바꾼 AI, 어떻게 만들까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l6-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 80%"></span>외우는 대신 책을 편다. <b>오픈북 시험</b></a><a href="#l6-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span>환불이 든 <b>쪽을 펼쳐</b> 보고 답한다</a><a href="#l6-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span>문서를 <b>알맞은 크기</b>로 자른다. 청킹</a><a href="#l6-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 80%"></span>경계가 끊기지 않게 <b>조금씩 겹친다</b></a><a href="#l6-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 100%"></span>철자와 뜻, 두 검색을 <b>합친다</b></a><a href="#l6-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span>넓게 찾고 <b>좁게 고른다</b></a><a href="#l6-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span>챗봇의 틀린 안내를 <b>회사가 책임졌다</b></a><a href="#l6-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 100%"></span>못 찾은 문서는 <b>글솜씨로 못 살린다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>모델은 학습 이후의 소식도, 우리 회사 내부 규정도 모릅니다. 모르면서도 그럴듯하게 지어내기까지 합니다(환각). <b>질문과 관련된 문서를 먼저 찾아 모델에게 읽혀 주고 답하게</b> 하면 이 세 문제가 한꺼번에 줄어듭니다. 이것이 RAG(Retrieval-Augmented Generation, 검색 증강 생성)입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>오픈북 시험입니다. 학생(모델)이 모든 것을 외우는 대신, 시험장에서 교재(문서 저장소)를 펼쳐 관련 쪽을 찾아 읽고 답을 씁니다. 교재가 최신이면 답도 최신입니다. 다만 엉뚱한 쪽을 펼치면 오픈북이어도 틀립니다. 검색 품질이 곧 답변 품질입니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l6-c0" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>오픈북 시험입니다. 학생(모델)이 모든 것을 외우는 대신, 시험장에서 교재(문서 저장소)를 펼쳐 관련 쪽을 찾아 읽고 답을 씁니다. 교재가 최신이면 답도 최신입니다. 다만 엉뚱한 쪽을 펼치면 오픈북이어도 틀립니다. 검색 품질이 곧 답변 품질입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">RAG</span>: 질문을 받으면 관련 문서를 검색하고, 그 문서를 프롬프트에 붙여 답을 만듭니다. 모델 가중치(학습으로 얻은 숫자들)는 바뀌지 않습니다.</li>
-      <li><span class="term">청킹(chunking)</span>: 문서를 검색하기 좋은 크기로 자르는 일입니다. 너무 크면 쓸데없는 내용(잡음)이 섞이고, 너무 작으면 맥락이 끊깁니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c2" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><span class="term">청킹(chunking)</span>: 문서를 검색하기 좋은 크기로 자르는 일입니다. 너무 크면 쓸데없는 내용(잡음)이 섞이고, 너무 작으면 맥락이 끊깁니다.</li>
       <li><span class="term">벡터 DB와 ANN</span>: 임베딩을 저장해 두는 저장소입니다. 근사 최근접 탐색(Approximate Nearest Neighbor, 정확하진 않아도 가장 가까운 것을 빠르게 찾는 방법)으로 비슷한 벡터를 찾습니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 오픈북 시험에서 책이 5쪽이라 합시다. 문제 환불은 며칠 이내인가요에 쪽 5개를 각각 읽고 가장 겹치는 단어가 많은 쪽을 펼칩니다. 환불 이라는 말이 든 쪽이 펼쳐지고, 그 쪽을 보고 답을 씁니다.</p><p>검색이 맞는 쪽을 골랐는지를 문제 20개 중 몇 개나 맞혔는지로 재면, 그것이 recall@k 입니다. 이것이 곧 <b>RAG의 검색 단계</b>와 평가입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l6-c1" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 오픈북 시험에서 책이 5쪽이라 합시다. 문제 환불은 며칠 이내인가요에 쪽 5개를 각각 읽고 가장 겹치는 단어가 많은 쪽을 펼칩니다. 환불 이라는 말이 든 쪽이 펼쳐지고, 그 쪽을 보고 답을 씁니다.</p><p>검색이 맞는 쪽을 골랐는지를 문제 20개 중 몇 개나 맞혔는지로 재면, 그것이 recall@k 입니다. 이것이 곧 <b>RAG의 검색 단계</b>와 평가입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>1994 · 로버트슨과 워커</b>Okapi 시스템 연구에서 BM25 계열의 순위 함수(문서에 점수를 매겨 줄 세우는 식)가 발전했습니다. <em>그런데</em> 단어가 달라지면 문서를 못 찾습니다.</li>
       <li><b>2013~2019 · 임베딩과 문장 임베딩</b>단어 임베딩에 이어 문장과 문서를 벡터로 바꾸는 방법이 나왔습니다. 덕분에 뜻으로 찾는 검색이 가능해졌습니다. <em>그런데</em> 찾은 문서를 모델이 어떻게 활용할지가 남았습니다.</li>
@@ -1113,7 +1162,7 @@ print(list(words))</code></pre><span class="out">예상 결과: ('u', 'g') 20 �
       <li><b>2020년대 · 하이브리드와 재순위</b>키워드 검색(희소)과 의미 검색(밀집)을 섞고, 재순위 모델로 다시 걸러 내는 구성이 실무에서 널리 쓰입니다. <em>그런데</em> 모델의 말투와 행동 자체를 바꿔야 하는 일은 RAG로 할 수 없습니다. 다음 레슨 파인튜닝이 그 영역입니다.</li>
     </ol></div>
   
-  <div class="blk"><div class="lab">파이프라인과 청킹</div>
+  <div class="blk"><div class="lab">파이프라인과 청킹</div><!--cx--><span class="cx-pic cx-in" id="l6-c3" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx-->
     <div class="chips"><span class="chip">수집</span><span class="chip">청킹</span><span class="chip">임베딩</span><span class="chip">색인</span><span class="chip">검색</span><span class="chip">재순위</span><span class="chip">생성</span></div>
     <ul class="plain">
       <li><b>수집~색인</b>(오프라인, 미리 해 두는 단계): 문서를 모아 정리하고, 자르고, 임베딩해서 벡터 DB에 넣습니다.</li>
@@ -1136,7 +1185,7 @@ print(list(words))</code></pre><span class="out">예상 결과: ('u', 'g') 20 �
       <tr><td class="id">밀집(임베딩)</td><td>의미 유사에 강함 / 고유명사·숫자에 약함</td></tr>
       <tr><td class="id">하이브리드</td><td>둘을 합쳐 서로의 약점을 보완</td></tr>
     </table></div>
-    <p>두 검색 결과의 순위를 합치는 흔한 방법이 RRF(Reciprocal Rank Fusion)입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l6-c4" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->두 검색 결과의 순위를 합치는 흔한 방법이 RRF(Reciprocal Rank Fusion)입니다.</p>
     <div class="formula">RRF 점수 = Σ 1 ÷ (60 + 순위)<small>상수 60은 흔히 쓰는 값. 여러 검색기에서 두루 높은 문서가 이깁니다</small></div>
     <details class="proc"><summary><span class="pid">예</span><span class="pn">문서 A, B</span></summary><div class="pbody">A: BM25 1위, 밀집 3위 → 1/61+1/63=0.01639+0.01587=0.03227. B: BM25 2위, 밀집 1위 → 1/62+1/61=0.01613+0.01639=0.03252. B가 근소하게 앞섭니다.</div></details>
     <ul class="plain">
@@ -1145,7 +1194,12 @@ print(list(words))</code></pre><span class="out">예상 결과: ('u', 'g') 20 �
       <li><b>답변 관련성</b>(answer relevance): 답이 질문에 실제로 맞게 답하고 있는지 봅니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>RAG는 환각을 줄일 뿐 없애지는 못합니다. 검색이 틀리거나 모델이 문서를 무시하면 여전히 틀립니다. 충실도는 문서와 답의 관계를 보는 것입니다. 문서가 사실인지는 따로 확인해야 합니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l6-c7" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>왜 검색 품질부터 재라고 할까</h3>
+<p><b>가상 예시</b> 질문 100개를 시험합니다. 검색이 정답 문서를 찾은 것은 70개이고, 문서를 받은 모델은 열에 아홉은 바르게 답합니다. 문서를 못 찾으면 답도 틀린다고 놓으면 최종 정답은 70 × 0.9 = 63개입니다.</p>
+<div class="tbl"><table><tr><th>고친 곳</th><th>계산</th><th>정답</th></tr><tr><td>지금</td><td>70 × 0.9</td><td><b>63개</b></td></tr><tr><td>모델을 완벽하게</td><td>70 × 1.0</td><td>70개</td></tr><tr><td>검색을 90개로</td><td>90 × 0.9</td><td><b>81개</b></td></tr></table></div>
+<p>틀린 37개를 나눠 보면 30개는 문서를 못 찾아서, 7개는 문서를 받고도 틀렸습니다. 프롬프트를 아무리 다듬어도 이 가정에서는 고칠 수 있는 것이 7개뿐입니다. 검색 성공률이 정답률의 <b>천장</b>이 되는 셈입니다.</p>
+<p>그래서 답이 틀리면 모델에게 건넨 문서부터 열어 봅니다. 정답이 그 안에 없으면 검색 문제, 있는데 틀렸으면 생성 문제입니다. 모델이 원래 알던 지식으로 맞히는 일도 있으니 실제 숫자가 딱 이렇게 나뉘지는 않습니다. 단계별 평가는 <a href="rag.html#l8">RAG 책 레슨 8</a>에서 이어집니다.</p>
+<p>이 레슨은 질문마다 정답 문서가 하나라고 보고 "정답을 찾은 질문의 비율"로 셉니다. 정답 문서가 여러 개면 recall@k는 "관련 문서 전체 중 상위 k개에서 찾은 비율"을 질문마다 구해 평균합니다.</p><div class="cx-play" data-cx="l6"><label for="l6-in">100개 중 검색이 정답 문서를 찾은 수를 바꿔 보세요</label><input id="l6-in" type="range" min="0" max="100" step="10" value="70"><output for="l6-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실패 유형과 처방</div>
     <div class="tbl"><table>
@@ -1161,7 +1215,7 @@ print(list(words))</code></pre><span class="out">예상 결과: ('u', 'g') 20 �
     <div class="trap"><b>자주 틀리는 함정</b>검색해 온 문서도 공격 통로입니다. 문서 안에 숨은 지시를 모델이 따를 수 있습니다(간접 프롬프트 인젝션, 9강). 검색 결과는 지시가 아니라 자료로 다루고, 권한은 검색 단계에서 거릅니다.</div>
   </div>
 
-  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>챗봇이 한 말을 회사가 책임지다</b>2024년 2월 캐나다 브리티시컬럼비아 시민분쟁해결재판소는 승객의 청구를 받아들였습니다. 에어캐나다 웹사이트 챗봇이 알려 준 상조 운임 환급 안내가 틀렸다는 청구였습니다. 항공사는 챗봇의 답에 책임이 없다고 주장했지만, 재판소는 받아들이지 않았습니다. 교훈은 챗봇의 답을 근거 문서와 대조하는 장치가 서비스 책임의 일부라는 점입니다.<small class="src">출처: Moffatt v. Air Canada, 2024 BCCRT 149 (BC Civil Resolution Tribunal)</small></div></div>
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><!--cx--><span class="cx-pic cx-in" id="l6-c6" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>챗봇이 한 말을 회사가 책임지다</b>2024년 2월 캐나다 브리티시컬럼비아 시민분쟁해결재판소는 승객의 청구를 받아들였습니다. 에어캐나다 웹사이트 챗봇이 알려 준 상조 운임 환급 안내가 틀렸다는 청구였습니다. 항공사는 챗봇의 답에 책임이 없다고 주장했지만, 재판소는 받아들이지 않았습니다. 교훈은 챗봇의 답을 근거 문서와 대조하는 장치가 서비스 책임의 일부라는 점입니다.<small class="src">출처: Moffatt v. Air Canada, 2024 BCCRT 149 (BC Civil Resolution Tribunal)</small></div></div>
   <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">작은 검색기를 만들고 recall@2 재기</p><p class="pm">준비물: 파이썬과 scikit-learn(pip install scikit-learn) · 약 12분</p><ol class="steps">
         <li>문서 5개와 질문 2개(정답 문서 번호 포함)를 만듭니다.<pre class="code"><code>from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -1170,7 +1224,7 @@ docs = ["refund within 7 days of purchase",
         "password reset link is sent by email",
         "contact support by phone or email",
         "refund is paid to the original card"]
-qs = {"how do i get a refund": 0, "reset my password": 2}</code></pre></li>
+qs = {"how do i get a refund": 0, "reset my password": 2}</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>docs</code>는 문서 5개이고 번호는 0번부터입니다. 첫 문서가 0번, 마지막이 4번입니다.</li><li><code>qs</code>는 질문과 정답 문서 번호를 짝지은 사전입니다. 환불 질문의 정답은 0번, 비밀번호 질문의 정답은 2번으로 사람이 정했습니다.</li><li>이렇게 정답을 미리 적어 두어야 검색이 잘 됐는지 셀 수 있습니다. 작은 평가 세트입니다.</li></ol></details><!--/cx--></li>
         <li>TF-IDF 검색으로 상위 2개를 찾고 recall@2 를 계산합니다.<pre class="code"><code>v = TfidfVectorizer()
 D = v.fit_transform(docs)
 hit = 0
@@ -1180,9 +1234,9 @@ for q, ans in qs.items():
     print(q, "-&gt;", [int(i) for i in top],
           s[top].round(2))
     hit += ans in top
-print("recall@2 =", hit / len(qs))</code></pre><span class="out">예상 결과: [0, 4] [0.39 0.32], [2, 4] [0.59 0. ], recall@2 = 1.0</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> 질문에 how can i return my money 를 추가하고 정답을 0으로 두세요. 단어가 겹치지 않을 때 검색이 어떻게 되는지 보세요. 그리고 이것이 의미 검색이 필요한 이유인지 생각해 보세요.</p><details><summary>결과 확인</summary><p>return과 money는 문서에 없어 키워드 방식은 정답 문서를 상위에 올리지 못합니다(점수가 거의 0). 동의어를 이해하는 임베딩 검색이나 하이브리드가 필요한 장면입니다. 위 코드는 실행 확인 완료, 확장 질문의 결과는 직접 확인하세요.</p></details></div></div>
-  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>수청임색검재생</b> 수집, 청킹, 임베딩, 색인, 검색, 재순위, 생성입니다. 일곱 글자로 파이프라인(작업이 이어지는 순서)을 외웁니다.</p><p><b>넓게 찾고 좁게 고른다</b> 1차 검색은 넓게, 재순위는 정밀하게.</p><p><b>BM25는 철자, 밀집은 뜻</b> 정확한 철자가 중요하면 BM25, 비슷한 뜻이 중요하면 임베딩 검색입니다.</p></div></div>
+print("recall@2 =", hit / len(qs))</code></pre><span class="out">예상 결과: [0, 4] [0.39 0.32], [2, 4] [0.59 0. ], recall@2 = 1.0</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>문서로 단어 목록을 만들고, 질문도 같은 목록으로 바꿉니다. 목록에 없는 단어는 버려집니다.</li><li>"how do i get a refund"에서 문서에도 있는 단어는 refund뿐입니다. 그래서 점수는 각 문서에서 refund가 차지하는 비중이 됩니다.</li><li>0번은 0.39, 4번은 0.32입니다. refund의 무게는 같은데, 4번은 드문 단어가 더 많아 벡터가 길고 그만큼 비중이 작습니다.</li><li>"reset my password"는 reset과 password가 2번 문서에만 있어 0.59로 1등입니다. 나머지는 모두 0이라, 2등에 나온 4번은 뜻 없는 동점입니다.</li><li><code>argsort()[::-1][:2]</code>는 점수가 큰 순서로 번호 두 개를 꺼냅니다. 두 질문 모두 정답이 안에 있으니 2 ÷ 2 = 1.0입니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> 질문에 how can i return my money 를 추가하고 정답을 0으로 두세요. 단어가 겹치지 않을 때 검색이 어떻게 되는지 보세요. 그리고 이것이 의미 검색이 필요한 이유인지 생각해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>how, can, i, return, my, money 가운데 문서에 있는 단어가 하나도 없습니다. 다섯 문서의 점수가 모두 정확히 0입니다.</li><li>모두 0이어도 코드는 상위 2개를 내놓습니다. 돌려 보면 [4, 3]인데 순서에 아무 뜻이 없습니다. 정답 0번은 빠졌습니다.</li><li>recall@2는 2 ÷ 3 ≈ 0.67로 내려갑니다.</li><li>실제 서비스라면 점수가 0일 때 엉뚱한 문서를 넘기지 말고 찾지 못했다고 알려야 합니다. return money와 refund를 이어 주는 일은 뜻으로 찾는 임베딩 검색이 맡습니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>return과 money는 문서에 없어 키워드 방식은 정답 문서를 상위에 올리지 못합니다(점수가 정확히 0). 동의어를 이해하는 임베딩 검색이나 하이브리드가 필요한 장면입니다. 위 코드는 실행 확인 완료, 확장 질문의 결과는 직접 확인하세요.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>수청임색검재생</b> 수집, 청킹, 임베딩, 색인, 검색, 재순위, 생성입니다. 일곱 글자로 파이프라인(작업이 이어지는 순서)을 외웁니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l6-c5" aria-hidden="true" style="background-image:url(img/llm-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>넓게 찾고 좁게 고른다</b> 1차 검색은 넓게, 재순위는 정밀하게.</p><p><b>BM25는 철자, 밀집은 뜻</b> 정확한 철자가 중요하면 BM25, 비슷한 뜻이 중요하면 임베딩 검색입니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">틀린 곳 찾기: 신입의 RAG 보고서</p>
@@ -1251,25 +1305,25 @@ print("recall@2 =", hit / len(qs))</code></pre><span class="out">예상 결과: 
 <section class="lesson" id="l7">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
   <h2>파인튜닝과 PEFT</h2>
-  <p class="hook">수십억 개 가중치를 가진 모델을 고치려면 정말 전부 만져야 할까요? 겨우 0.4%만 학습해도 쓸 만하다면요?</p>
+  <p class="hook">수십억 개 가중치를 가진 모델을 고치려면 정말 전부 만져야 할까요? 겨우 0.4%만 학습해도 쓸 만하다면요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l7-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 0%"></span>요리사는 그대로, <b>레시피 노트</b>만 붙인다</a><a href="#l7-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span>사진첩은 두고 <b>얇은 스티커 두 장</b>만</a><a href="#l7-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span>본체는 얼리고 <b>작은 행렬</b>만 배운다. LoRA</a><a href="#l7-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 0%"></span>70억 개 가중치, 16비트 14GB가 4비트면 약 <b>3.5GB</b></a><a href="#l7-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 20%"></span>새것을 배우다 <b>옛것을 잃는다</b></a><a href="#l7-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span>좋은 답과 나쁜 답의 <b>쌍으로</b> 배운다. DPO</a><a href="#l7-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span>프롬프트, RAG, 파인튜닝. <b>싼 것부터</b></a><a href="#l7-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 20%"></span>작은 두 장을 곱하면 <b>큰 표 하나</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>프롬프트와 RAG로도 안 되는 일이 있습니다. 회사만의 말투, 정해진 출력 형식, 특수한 분야의 판단 방식처럼 모델의 <b>행동 자체</b>를 바꿔야 할 때입니다. 하지만 수십억 개 가중치(학습으로 얻은 숫자)를 전부 다시 학습하는 것은 비쌉니다. 그래서 <b>일부만 학습하는 PEFT</b>(Parameter-Efficient Fine-Tuning)가 표준이 되었습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>숙련된 요리사(사전학습 모델)에게 우리 가게 메뉴를 가르칩니다. 주방 전체를 다시 짓는 것이 전체 미세조정이고, 요리사는 그대로 두고 레시피 노트 한 권만 붙여 주는 것이 LoRA입니다. 다만 노트가 너무 얇으면 아주 새로운 기술은 가르치기 어렵습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l7-c0" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>숙련된 요리사(사전학습 모델)에게 우리 가게 메뉴를 가르칩니다. 주방 전체를 다시 짓는 것이 전체 미세조정이고, 요리사는 그대로 두고 레시피 노트 한 권만 붙여 주는 것이 LoRA입니다. 다만 노트가 너무 얇으면 아주 새로운 기술은 가르치기 어렵습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">LoRA(Low-Rank Adaptation)</span>: 원래 가중치 W는 얼려 두고(바꾸지 않고), 바뀌는 양만 작은 두 행렬(숫자를 격자로 늘어놓은 것)의 곱 B·A(저랭크)로 학습합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c2" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><span class="term">LoRA(Low-Rank Adaptation)</span>: 원래 가중치 W는 얼려 두고(바꾸지 않고), 바뀌는 양만 작은 두 행렬(숫자를 격자로 늘어놓은 것)의 곱 B·A(저랭크)로 학습합니다.</li>
       <li><span class="term">QLoRA</span>: 원본 모델을 4비트로 양자화(숫자를 더 거칠게 줄여 저장하는 일)해 얼려 둔 채 LoRA를 학습합니다. 덕분에 메모리를 크게 줄입니다.</li>
-      <li><span class="term">파국적 망각(catastrophic forgetting)</span>: 새 데이터로 학습하다 기존 능력을 잃는 현상입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c4" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><span class="term">파국적 망각(catastrophic forgetting)</span>: 새 데이터로 학습하다 기존 능력을 잃는 현상입니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 두꺼운 사진첩 한 권(원래 가중치)을 통째로 다시 인쇄하는 대신, 얇은 스티커 두 장을 겹쳐 붙여서 사진을 살짝 바꿉니다. 사진첩은 그대로이고 스티커만 갈아 끼우면 됩니다.</p><p>숫자로는 4096×4096 행렬(16,777,216개) 대신 4096×8 과 8×4096 두 장(65,536개)만 학습합니다. 이것이 곧 <b>LoRA</b>의 저랭크 분해입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l7-c1" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p><b>가상 예시</b> 두꺼운 사진첩 한 권(원래 가중치)을 통째로 다시 인쇄하는 대신, 얇은 스티커 두 장을 겹쳐 붙여서 사진을 살짝 바꿉니다. 사진첩은 그대로이고 스티커만 갈아 끼우면 됩니다.</p><p>숫자로는 4096×4096 행렬(16,777,216개) 대신 4096×8 과 8×4096 두 장(65,536개)만 학습합니다. 이것이 곧 <b>LoRA</b>의 저랭크 분해입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>1989 · 맥클로스키와 코헨</b>신경망이 새 작업을 배우면 이전 지식을 갑자기 많이 잃는 파국적 망각을 보고했습니다. <em>그런데</em> 새 작업마다 처음부터 학습하기엔 비쌉니다.</li>
       <li><b>2017 · 크리스티아노 등</b>사람이 두 행동을 비교해 주는 선호만으로 강화학습(잘한 행동에 점수를 주며 배우는 학습)을 하는 방법을 보였습니다. 이는 훗날 RLHF의 기초가 되었습니다. <em>그런데</em> 단계가 복잡하고 불안정할 수 있습니다.</li>
@@ -1288,8 +1342,14 @@ print("recall@2 =", hit / len(qs))</code></pre><span class="out">예상 결과: 
       <li>학습 후 B·A를 W에 더해 합치면(merge) 답이 늦어지지 않습니다.</li>
       <li>어댑터 파일만 따로 저장해 두었다가 작업마다 갈아 끼울 수 있습니다.</li>
     </ul>
-    <p><b>QLoRA 메모리 감각</b>: 70억 개 파라미터를 16비트(2바이트)로 두면 가중치만 약 14GB, 4비트(0.5바이트)면 약 3.5GB. 다만 계산 중간값(활성값), 옵티마이저(학습을 돕는 계산 부품), 어댑터가 쓰는 메모리는 따로 듭니다.</p>
-  </div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l7-c3" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><b>QLoRA 메모리 감각</b>: 70억 개 파라미터를 16비트(2바이트)로 두면 가중치만 약 14GB, 4비트(0.5바이트)면 약 3.5GB. 다만 계산 중간값(활성값), 옵티마이저(학습을 돕는 계산 부품), 어댑터가 쓰는 메모리는 따로 듭니다.</p>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l7-c7" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>작은 두 장이 어떻게 큰 표를 바꿀까</h3>
+<p>세로로 선 B = (1, 2, 3)과 가로로 누운 A = (2, 0, 1)을 곱하면 3×3 표가 나옵니다. 각 줄은 A에 B의 숫자를 곱한 것입니다.</p>
+<div class="tbl"><table><tr><td>1 × A</td><td>2</td><td>0</td><td>1</td></tr><tr><td>2 × A</td><td>4</td><td>0</td><td>2</td></tr><tr><td>3 × A</td><td>6</td><td>0</td><td>3</td></tr></table></div>
+<p>숫자 6개로 9칸을 모두 채웠습니다. 대신 자유롭지 않습니다. 모든 줄이 A의 몇 배일 뿐이라, 줄마다 전혀 다른 변화는 만들지 못합니다. 이렇게 서로 다른 방향을 몇 개까지 담을 수 있는지가 <b>랭크 r</b>입니다. LoRA는 새 일을 배우는 데 필요한 변화는 몇 방향이면 된다고 보고 r을 작게 잡습니다.</p>
+<p>r을 마냥 키우면 어떻게 될까요? 4096×4096 행렬에서 세어 봅니다.</p>
+<div class="tbl"><table><tr><th>r</th><th>학습할 숫자</th><th>원래 대비</th></tr><tr><td><b>8</b></td><td>65,536</td><td><b>0.39%</b></td></tr><tr><td>64</td><td>524,288</td><td>3.13%</td></tr><tr><td>2,048</td><td>16,777,216</td><td>100%</td></tr></table></div>
+<p>r이 2,048이면 원래 행렬만큼 배워야 하니 아끼는 것이 없습니다. r과 함께 정하는 알파는 <a href="defect.html#l10">결함 예측 책 레슨 10</a>에서 직접 다룹니다.</p><div class="cx-play" data-cx="l7"><label for="l7-in">랭크 r을 두 배씩 키워 보세요 (4096×4096 행렬)</label><input id="l7-in" type="range" min="0" max="12" step="1" value="3"><output for="l7-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">PEFT 방식 비교와 정렬</div>
     <div class="tbl"><table>
@@ -1301,7 +1361,7 @@ print("recall@2 =", hit / len(qs))</code></pre><span class="out">예상 결과: 
     </table></div>
     <ul class="plain">
       <li><b>RLHF</b>: 사람이 답을 비교해 매긴 선호로 보상 모델(답의 좋고 나쁨을 점수로 매기는 모델)을 만듭니다. 그다음 강화학습으로 모델을 사람 취향에 맞춥니다(정렬). 단계가 많고 불안정할 수 있습니다.</li>
-      <li><b>DPO</b>(Direct Preference Optimization): 보상 모델과 강화학습 없이, 좋은 답과 나쁜 답의 쌍으로 바로 학습합니다. 더 단순합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c5" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>DPO</b>(Direct Preference Optimization): 보상 모델과 강화학습 없이, 좋은 답과 나쁜 답의 쌍으로 바로 학습합니다. 더 단순합니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>PEFT는 &quot;일부 파라미터만 학습&quot;하는 것이지 모델 크기를 줄이는 것이 아닙니다. 모델 크기를 줄이는 것은 양자화와 증류(10강)입니다. 그리고 QLoRA의 Q는 학습이 아니라, 얼려 둔 본체를 양자화했다는 뜻입니다.</div>
   </div>
@@ -1331,14 +1391,14 @@ print("recall@2 =", hit / len(qs))</code></pre><span class="out">예상 결과: 
 full = d * d
 lora = 2 * d * r
 print(full, lora, round(lora / full * 100, 2))
-print(32 * 2 * lora)</code></pre><span class="out">예상 결과: 16777216 65536 0.39 그리고 4194304</span></li>
+print(32 * 2 * lora)</code></pre><span class="out">예상 결과: 16777216 65536 0.39 그리고 4194304</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>d * d</code>는 4096 × 4096 = 16,777,216입니다. 원래 행렬의 칸 수입니다.</li><li>B는 4096 × 8 = 32,768칸, A도 8 × 4096 = 32,768칸. 더하면 65,536이고 코드의 <code>2 * d * r</code>과 같습니다.</li><li>65,536 ÷ 16,777,216 = 0.0039, 100을 곱해 0.39%입니다.</li><li>마지막 줄은 32층에 행렬 두 개씩, 64개에 붙인 값입니다. 64 × 65,536 = 4,194,304.</li></ol></details><!--/cx--></li>
         <li>두 작은 행렬의 곱이 랭크 r을 넘지 않는지 확인합니다.<pre class="code"><code>import numpy as np
 rng = np.random.default_rng(0)
 B = rng.normal(size=(64, 8))
 A = rng.normal(size=(8, 64))
-print(np.linalg.matrix_rank(B @ A))</code></pre><span class="out">예상 결과: 8  (64×64 행렬이지만 랭크는 8)</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> r을 16으로 바꿔 파라미터 수가 정확히 2배가 되는지 확인하세요. d를 1024로 바꾸면 비율이 어떻게 변하는지도 계산해 보세요.</p><details><summary>결과 확인</summary><p>r=16이면 131,072개로 2배입니다. d=1024, r=8 이면 2×1024×8=16,384 로 전체 1,048,576의 약 1.56% 입니다. d가 클수록 비율이 작아집니다. 위 코드는 실행 확인 완료(랭크 8은 이 시드에서 확인).</p></details></div></div>
-  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>지식은 RAG, 행동은 파인튜닝</b> 바뀌는 사실은 검색으로, 굳어진 말투와 형식은 학습으로 해결합니다.</p><p><b>프, R, 파</b> 프롬프트, RAG, 파인튜닝 순으로 싸고 빠릅니다. 꼭 필요하다고 확인될 때만 오른쪽으로 갑니다.</p><p><b>LoRA는 2dr</b> 행렬 하나에 드는 학습 파라미터는 d×r 크기가 두 개라서 2×d×r입니다.</p></div></div>
+print(np.linalg.matrix_rank(B @ A))</code></pre><span class="out">예상 결과: 8  (64×64 행렬이지만 랭크는 8)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>rng.normal</code>은 컴퓨터가 뽑은 무작위 수로 행렬을 채웁니다. B는 64줄 8칸, A는 8줄 64칸입니다.</li><li><code>B @ A</code>는 행렬 곱입니다. 결과는 64 × 64 = 4,096칸이나 됩니다.</li><li>그런데 이 표의 모든 줄은 A의 8줄을 이리저리 섞은 것입니다. 재료가 8가지뿐이니 서로 다른 방향도 8개를 넘지 못합니다.</li><li><code>matrix_rank</code>가 그 방향의 수를 셉니다. 무작위로 뽑은 줄은 서로 겹치는 일이 거의 없어 최대치인 8이 나옵니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> r을 16으로 바꿔 파라미터 수가 정확히 2배가 되는지 확인하세요. d를 1024로 바꾸면 비율이 어떻게 변하는지도 계산해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>r = 16: 2 × 4096 × 16 = 131,072. 비율도 0.39%에서 0.78%로 두 배입니다.</li><li>d = 1024, r = 8: 2 × 1024 × 8 = 16,384이고 원래는 1,048,576이라 1.56%입니다.</li><li>비율은 2dr ÷ d² = 2r ÷ d로 간단해집니다. d가 4분의 1이 되니 비율은 4배, 0.39%가 1.56%가 됩니다. r이 같다면 행렬이 클수록 아끼는 비율이 큽니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>r=16이면 131,072개로 2배입니다. d=1024, r=8 이면 2×1024×8=16,384 로 전체 1,048,576의 약 1.56% 입니다. d가 클수록 비율이 작아집니다. 위 코드는 실행 확인 완료(랭크 8은 이 시드에서 확인).</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>지식은 RAG, 행동은 파인튜닝</b> 바뀌는 사실은 검색으로, 굳어진 말투와 형식은 학습으로 해결합니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l7-c6" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>프, R, 파</b> 프롬프트, RAG, 파인튜닝 순으로 싸고 빠릅니다. 꼭 필요하다고 확인될 때만 오른쪽으로 갑니다.</p><p><b>LoRA는 2dr</b> 행렬 하나에 드는 학습 파라미터는 d×r 크기가 두 개라서 2×d×r입니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">LoRA 파라미터 수</p>
@@ -1407,25 +1467,25 @@ print(np.linalg.matrix_rank(B @ A))</code></pre><span class="out">예상 결과:
 <section class="lesson" id="l8">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
   <h2>에이전트와 도구 사용</h2>
-  <p class="hook">모델은 글만 씁니다. 그런데 어떻게 항공권을 검색하고 파일을 고칠 수 있을까요? 모델이 한 일은 주문서 작성뿐이라면요?</p>
+  <p class="hook">모델은 글만 씁니다. 그런데 어떻게 항공권을 검색하고 파일을 고칠 수 있을까요? 모델이 한 일은 주문서 작성뿐이라면요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l8-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 40%"></span>출장을 맡은 <b>비서</b>처럼 알아보고 다시 계획한다</a><a href="#l8-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span>모델은 주문서만, <b>실행은 프로그램</b>이 한다</a><a href="#l8-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span>검색으로 30, 계산으로 30 × 3. 답은 <b>90</b></a><a href="#l8-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 40%"></span>계획, 행동, 관찰을 <b>되풀이한다</b></a><a href="#l8-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 60%"></span>도구를 <b>같은 방식</b>으로 꽂는다. MCP</a><a href="#l8-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span>모델이 보는 창에는 <b>필요한 것만</b> 넣는다</a><a href="#l8-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span>삭제, 결제, 발송 앞에는 <b>사람 확인</b></a><a href="#l8-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 60%"></span>걸음마다 지난 기록을 <b>다시 읽는다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>모델은 글만 낼 뿐, 날씨를 조회하거나 파일을 열거나 예약을 걸지 못합니다. <b>도구를 호출하고 결과를 보며 여러 단계를 스스로 진행</b>하게 만들면, 모델이 "말하는 존재"에서 "일하는 존재"로 바뀝니다. 대신 잘못 행동할 위험도 같이 커집니다. 그래서 어디까지 허락할지 정하는 설계가 중요합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>비서에게 "다음 주 출장 잡아 줘"라고 맡기면, 비서는 일정을 보고(관찰), 항공편을 알아보고(행동), 결과를 보고 다시 계획합니다. 에이전트가 이 비서입니다. 다만 비서는 상식으로 멈추지만, 모델은 멈춰야 할 때를 놓칠 수 있습니다. 그러면 같은 일을 반복하거나 큰 금액을 결제해 버릴 수 있습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l8-c0" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>비서에게 "다음 주 출장 잡아 줘"라고 맡기면, 비서는 일정을 보고(관찰), 항공편을 알아보고(행동), 결과를 보고 다시 계획합니다. 에이전트가 이 비서입니다. 다만 비서는 상식으로 멈추지만, 모델은 멈춰야 할 때를 놓칠 수 있습니다. 그러면 같은 일을 반복하거나 큰 금액을 결제해 버릴 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">함수 호출(function calling, 도구 사용)</span>: 모델이 도구 이름과 인자(도구에 넘길 값)를 정해진 형식으로 내면, 프로그램이 실제로 실행하고 결과를 돌려줍니다. 모델이 직접 실행하는 것이 아닙니다.</li>
-      <li><span class="term">에이전트 루프</span>: 계획, 행동, 관찰을 목표를 이룰 때까지 반복합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c1" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><span class="term">함수 호출(function calling, 도구 사용)</span>: 모델이 도구 이름과 인자(도구에 넘길 값)를 정해진 형식으로 내면, 프로그램이 실제로 실행하고 결과를 돌려줍니다. 모델이 직접 실행하는 것이 아닙니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c3" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><span class="term">에이전트 루프</span>: 계획, 행동, 관찰을 목표를 이룰 때까지 반복합니다.</li>
       <li><span class="term">사람 승인 지점(human-in-the-loop)</span>: 되돌릴 수 없는 행동 앞에서 사람이 확인하는 장치입니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 심부름을 맡은 로봇에게 감자 가격의 3배를 알아 와 라고 합니다. 로봇은 먼저 검색 도구로 가격 30을 얻고(관찰), 계산 도구에 30×3을 맡겨 90을 받고(관찰), 이제 충분하다고 판단해 답 90을 냅니다.</p><p>로봇이 한 번 움직일 때마다 지금까지의 기록을 다시 읽습니다. 그래서 읽는 양이 점점 불어납니다. 이것이 곧 <b>에이전트 루프(계획, 행동, 관찰)</b>와 단계별 비용 누적입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l8-c2" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><p><b>가상 예시</b> 심부름을 맡은 로봇에게 감자 가격의 3배를 알아 와 라고 합니다. 로봇은 먼저 검색 도구로 가격 30을 얻고(관찰), 계산 도구에 30×3을 맡겨 90을 받고(관찰), 이제 충분하다고 판단해 답 90을 냅니다.</p><p>로봇이 한 번 움직일 때마다 지금까지의 기록을 다시 읽습니다. 그래서 읽는 양이 점점 불어납니다. 이것이 곧 <b>에이전트 루프(계획, 행동, 관찰)</b>와 단계별 비용 누적입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>2022 · Yao 등</b>ReAct가 생각하기와 도구 쓰기를 번갈아 하게 하는 방식을 제시했습니다. <em>그런데</em> 도구 호출 형식이 제각각이라 프로그램이 결과를 읽어 내는 일(파싱)이 불안정했습니다.</li>
       <li><b>2023 · Schick 등(메타)</b>Toolformer로, 모델이 어떤 API(다른 프로그램의 기능을 부르는 창구)를 언제 부를지 스스로 학습하는 방법을 제시했습니다. <em>그런데</em> 서비스마다 도구 연결 방식이 달랐습니다.</li>
@@ -1449,11 +1509,16 @@ print(np.linalg.matrix_rank(B @ A))</code></pre><span class="out">예상 결과:
     <div class="chips"><span class="chip">계획</span><span class="chip">행동(도구 호출)</span><span class="chip">관찰(결과)</span><span class="chip">다시 계획 / 종료</span></div>
     <ul class="plain">
       <li><b>메모리</b>: 단기 메모리는 현재 대화 컨텍스트입니다. 장기 메모리는 벡터 DB나 파일에 저장해 두었다가 필요할 때 검색해 불러옵니다.</li>
-      <li><b>MCP</b>(Model Context Protocol, 모델 컨텍스트 프로토콜): 모델 앱과 도구·데이터 소스를 연결하는 공개 표준 규약입니다. 도구마다 따로 연동을 만들 필요 없이 같은 방식으로 붙일 수 있어서, USB 포트 같은 개념입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c4" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>MCP</b>(Model Context Protocol, 모델 컨텍스트 프로토콜): 모델 앱과 도구·데이터 소스를 연결하는 공개 표준 규약입니다. 도구마다 따로 연동을 만들 필요 없이 같은 방식으로 붙일 수 있어서, USB 포트 같은 개념입니다.</li>
     </ul>
     <div class="note"><b>비용이 누적되는 이유</b> 루프를 돌 때마다 지금까지의 기록을 다시 입력으로 보냅니다. 그래서 단계가 늘수록 입력 토큰이 쌓여서 비용이 늘고 답도 늦어집니다. 줄이는 방법은 세 가지입니다. 바뀌지 않는 앞부분은 프롬프트 캐싱(10강)으로 싸게 읽고, 오래된 도구 결과는 요약하거나 지우고, 도구 목록은 꼭 필요한 것만 싣습니다.</div>
     <details class="proc"><summary><span class="pid">계산</span><span class="pn">5단계 에이전트의 입력 토큰</span></summary><div class="pbody">시스템 지시 1,000, 단계마다 기록 500 증가. 단계 n의 입력 = 1,000+500×(n−1). 1,000+1,500+2,000+2,500+3,000 = 10,000 토큰. 단계 수가 두 배면 합은 두 배보다 더 늘어납니다.</div></details>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l8-c7" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>5걸음이 10걸음이 되면 왜 토큰은 세 배가 넘을까</h3>
+<p><b>가상 예시</b> 위 계산을 이어 가 보겠습니다. 시스템 지시 1,000토큰에 걸음마다 기록이 500토큰씩 쌓입니다. 5걸음이면 500토큰짜리 기록을 0 + 1 + 2 + 3 + 4, 모두 10개 읽습니다. 10걸음이면 0부터 9까지 더해 모두 <b>45개</b>를 읽습니다.</p>
+<div class="tbl"><table><tr><th>걸음 수</th><th>기록 전부</th><th>최근 2개만</th></tr><tr><td>5</td><td>10,000</td><td>8,500</td></tr><tr><td><b>10</b></td><td><b>32,500</b></td><td>18,500</td></tr><tr><td>20</td><td>115,000</td><td>38,500</td></tr></table></div>
+<p>5걸음에서 10걸음으로 두 배가 되자 토큰 합은 3.25배가 됐습니다. 걸음이 길수록 기록을 다시 읽는 몫이 대부분을 차지합니다. 최근 두 걸음의 기록만 남기면 한 번에 읽는 양이 2,000토큰에서 멈춰, 합이 걸음 수만큼만 늘어납니다.</p>
+<p>대가가 있습니다. 버린 기록에 필요한 사실이 있었다면 다시 찾거나 틀리게 됩니다. 무엇을 남길지는 <a href="agenteng.html#l3">에이전트 책 레슨 3</a>에서 다룹니다. 앞쪽 기록을 지우면 앞부분이 달라져 프롬프트 캐싱도 덜 맞을 수 있습니다. 캐싱 계산은 <a href="llmeng.html#l3">LLM 엔지니어링 책 레슨 3</a>에 있습니다.</p>
+<p>채팅 앱도 질문할 때마다 지난 대화를 다시 보냅니다. <a href="aitools.html#l2">AI 도구 책 레슨 2</a>에서 봅니다.</p><div class="cx-play" data-cx="l8"><label for="l8-in">걸음 수를 바꿔 입력 토큰의 합을 보세요 (지시 1,000, 걸음마다 기록 500)</label><input id="l8-in" type="range" min="1" max="30" step="1" value="10"><output for="l8-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">멀티 에이전트, 컨텍스트 엔지니어링, 실패와 통제</div>
     <div class="tbl"><table>
@@ -1461,7 +1526,7 @@ print(np.linalg.matrix_rank(B @ A))</code></pre><span class="out">예상 결과:
       <tr><td class="id">오케스트레이터-워커</td><td>총괄 에이전트가 일을 쪼개 전문 워커에게 맡기고 결과를 모음</td></tr>
       <tr><td class="id">역할 분담</td><td>작성자와 검토자를 나눠서 서로 점검함</td></tr>
     </table></div>
-    <p><b>컨텍스트 엔지니어링</b>은 모델이 보는 창(컨텍스트)에 무엇을 언제 넣을지 설계하는 일입니다. 오래된 도구 결과는 요약하고, 필요한 문서만 검색해 넣고, 지시와 데이터를 나눠 둡니다. 프롬프트 한 줄을 다듬는 것보다 넓은 개념입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l8-c5" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>컨텍스트 엔지니어링</b>은 모델이 보는 창(컨텍스트)에 무엇을 언제 넣을지 설계하는 일입니다. 오래된 도구 결과는 요약하고, 필요한 문서만 검색해 넣고, 지시와 데이터를 나눠 둡니다. 프롬프트 한 줄을 다듬는 것보다 넓은 개념입니다.</p>
     <div class="tbl"><table>
       <tr><th>실패 유형</th><th>처방</th></tr>
       <tr><td class="id">무한 루프</td><td>최대 단계 수와 예산 상한을 두고, 반복되면 알아채기</td></tr>
@@ -1482,7 +1547,7 @@ def calc(x):
     return str(eval(x, {}, {}))
 TOOLS = {"search": search, "calc": calc}
 plan = [("search", "price"), ("calc", "30*3"),
-        ("done", "90")]</code></pre></li>
+        ("done", "90")]</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>search</code>는 진짜 검색이 아니라 "price"를 물으면 늘 "price=30"을 돌려주는 흉내입니다.</li><li><code>eval</code>은 글자로 된 식을 계산합니다. "30*3"을 주면 90이 되고, <code>str</code>로 다시 글자로 바꿉니다.</li><li><code>TOOLS</code>는 도구 이름으로 함수를 찾는 사전입니다. 모델이 이름을 글로 적으면 프로그램이 여기서 찾아 실행합니다.</li><li><code>plan</code>은 모델이 차례로 낼 행동을 미리 적어 둔 것입니다. 실제라면 결과를 볼 때마다 모델이 다음 행동을 정합니다.</li></ol></details><!--/cx--></li>
         <li>루프를 돌며 도구를 실행하고 입력 토큰을 누적합니다. 최대 5단계로 제한합니다.<pre class="code"><code>history, tokens = ["system"], 0
 for step, (tool, arg) in enumerate(plan[:5], 1):
     tokens += 1000 + 500 * (step - 1)
@@ -1492,9 +1557,9 @@ for step, (tool, arg) in enumerate(plan[:5], 1):
     obs = TOOLS[tool](arg)
     history.append((tool, arg, obs))
     print(step, tool, arg, "-&gt;", obs)
-print("input tokens (가상):", tokens)</code></pre><span class="out">예상 결과: 1 search price -> price=30, 2 calc 30*3 -> 90, answer: 90, input tokens (가상): 4500</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> plan[:5] 를 plan[:2] 로 바꿔 최대 단계 수를 2로 줄이면 어떻게 끝나는지 보세요. 도구 이름을 TOOLS에 없는 값으로 바꾸면 어떤 오류가 나는지도 확인하세요.</p><details><summary>결과 확인</summary><p>단계 상한이 2이면 답을 내기 전에 루프가 끝나 답이 없습니다. 안전장치가 있으면 반드시 사용자에게 실패했다고 알려야 합니다. 없는 도구 이름은 KeyError가 납니다. 실제 서비스에서는 도구 이름과 인자를 검증해야 합니다. 이 코드의 eval 은 학습용이며 실제 서비스에서는 쓰면 안 됩니다. 위 코드는 실행 확인 완료.</p></details></div></div>
-  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>계 행 관</b> 계획, 행동, 관찰. 에이전트 루프는 이 셋의 반복입니다.</p><p><b>모델은 주문서, 프로그램은 요리사</b> 함수 호출에서 모델은 요청만 쓰고 실행은 프로그램이 합니다.</p><p><b>읽기는 자동, 쓰기는 승인</b> 삭제, 결제, 발송처럼 되돌리기 어려운 행동 앞에는 사람 확인을 둡니다.</p></div></div>
+print("input tokens (가상):", tokens)</code></pre><span class="out">예상 결과: 1 search price -> price=30, 2 calc 30*3 -> 90, answer: 90, input tokens (가상): 4500</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>enumerate(…, 1)</code>은 걸음 번호를 1부터 붙입니다.</li><li>1걸음: 토큰 1000 + 500 × 0 = 1000. search를 실행해 price=30을 얻고 기록에 넣습니다.</li><li>2걸음: 1000 + 500 × 1 = 1500을 더해 2500. calc가 30*3을 계산해 90을 돌려줍니다.</li><li>3걸음: 1000 + 500 × 2 = 2000을 더해 4500. 이번 행동은 done이라 답 90을 찍고 <code>break</code>로 빠져나옵니다.</li><li>도구는 두 번 썼지만 모델은 세 번 읽었습니다. 끝났다고 판단하는 데도 한 번이 듭니다. 토큰 수는 규칙을 정해 놓은 가상 값입니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> plan[:5] 를 plan[:2] 로 바꿔 최대 단계 수를 2로 줄이면 어떻게 끝나는지 보세요. 도구 이름을 TOOLS에 없는 값으로 바꾸면 어떤 오류가 나는지도 확인하세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>plan[:2]는 앞의 두 행동만 남깁니다. 검색과 계산은 하지만 done에 닿지 못해 answer 줄이 나오지 않습니다. 토큰은 1000 + 1500 = 2500입니다.</li><li>답 90은 이미 기록에 있었는데 말하기 전에 끊긴 것입니다. 상한에 걸리면 지금까지 얻은 것과 멈춘 이유를 함께 알려 주는 편이 낫습니다.</li><li>도구 이름을 예를 들어 "weather"로 바꾸면 사전에 그 이름이 없어 <code>KeyError: 'weather'</code>로 멈춥니다. 실제 서비스에서는 멈추는 대신 "그런 도구는 없다"는 말을 관찰로 돌려주어 모델이 다시 고르게 할 수 있습니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>단계 상한이 2이면 답을 내기 전에 루프가 끝나 답이 없습니다. 안전장치가 있으면 반드시 사용자에게 실패했다고 알려야 합니다. 없는 도구 이름은 KeyError가 납니다. 실제 서비스에서는 도구 이름과 인자를 검증해야 합니다. 이 코드의 eval 은 학습용이며 실제 서비스에서는 쓰면 안 됩니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>계 행 관</b> 계획, 행동, 관찰. 에이전트 루프는 이 셋의 반복입니다.</p><p><b>모델은 주문서, 프로그램은 요리사</b> 함수 호출에서 모델은 요청만 쓰고 실행은 프로그램이 합니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l8-c6" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>읽기는 자동, 쓰기는 승인</b> 삭제, 결제, 발송처럼 되돌리기 어려운 행동 앞에는 사람 확인을 둡니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">역할극: 팀장 대 보안 담당</p>
@@ -1563,14 +1628,14 @@ print("input tokens (가상):", tokens)</code></pre><span class="out">예상 결
 <section class="lesson" id="l9">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
   <h2>평가와 안전</h2>
-  <p class="hook">변호사가 법원에 낸 서류에 인용한 판례가 실제로는 없는 사건이었습니다. 모델은 거짓말을 한 걸까요, 그럴듯한 글을 만든 걸까요?</p>
+  <p class="hook">변호사가 법원에 낸 서류에 인용한 판례가 실제로는 없는 사건이었습니다. 모델은 거짓말을 한 걸까요, 그럴듯한 글을 만든 걸까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l9-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 80%"></span>면접 점수가 높아도 <b>실무</b>는 다를 수 있다</a><a href="#l9-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span>문제집을 미리 외운 <b>만점</b>은 못 믿는다</a><a href="#l9-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span>번역은 BLEU, 요약은 <b>ROUGE</b></a><a href="#l9-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 80%"></span>읽는 글 속에 숨은 지시. <b>간접 인젝션</b></a><a href="#l9-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 100%"></span>하나로는 못 막는다. <b>여러 겹</b>으로 막는다</a><a href="#l9-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span>100문항 80점, 실력은 <b>72~88점쯤</b> (95% 구간)</a><a href="#l9-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span>지어낸 판례를 냈다가 <b>5,000달러</b> 제재</a><a href="#l9-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 100%"></span>앞자리가 유리하면 <b>순서를 바꿔</b> 다시 잰다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>LLM의 답은 정답이 하나로 정해지지 않는 글입니다. 그래서 "잘 되는 것 같다"만으로는 서비스에 내놓을 수 없습니다. 또 모델이 외부 글을 읽고 도구를 쓰기 시작하면서, 공격받을 수 있는 곳(공격 표면)도 넓어졌습니다. <b>잴 수 있는 기준과 여러 겹의 방어</b>를 갖추는 것이 실무의 핵심입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>신입 사원 채용을 떠올려 보세요. 면접 점수(벤치마크, 공개된 표준 시험 점수)만 높다고 실무를 잘한다는 보장은 없습니다. 그래서 실제 업무 샘플로 시험(평가 세트)하고, 보안 교육과 권한 제한(가드레일)을 둡니다. 다만 사람과 달리 모델은 같은 시험을 미리 본 상태일 수 있습니다(오염).</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l9-c0" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>신입 사원 채용을 떠올려 보세요. 면접 점수(벤치마크, 공개된 표준 시험 점수)만 높다고 실무를 잘한다는 보장은 없습니다. 그래서 실제 업무 샘플로 시험(평가 세트)하고, 보안 교육과 권한 제한(가드레일)을 둡니다. 다만 사람과 달리 모델은 같은 시험을 미리 본 상태일 수 있습니다(오염).</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1581,7 +1646,7 @@ print("input tokens (가상):", tokens)</code></pre><span class="out">예상 결
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 퀴즈쇼 진행자가 참가자의 답을 채점합니다. 정답 서울이 시험 문제집에 있고 참가자가 미리 문제집을 외웠다면 만점이어도 실력을 모릅니다(오염). 또 진행자가 말 많은 참가자에게 후하게 점수를 주면(길이 편향) 그 점수도 믿기 어렵습니다.</p><p>그래서 새 문제로 다시 풀게 하고, 진행자의 채점도 사람이 채점한 표본과 비교합니다. 이것이 곧 <b>평가 세트와 LLM 심판 보정</b>입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l9-c1" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 퀴즈쇼 진행자가 참가자의 답을 채점합니다. 정답 서울이 시험 문제집에 있고 참가자가 미리 문제집을 외웠다면 만점이어도 실력을 모릅니다(오염). 또 진행자가 말 많은 참가자에게 후하게 점수를 주면(길이 편향) 그 점수도 믿기 어렵습니다.</p><p>그래서 새 문제로 다시 풀게 하고, 진행자의 채점도 사람이 채점한 표본과 비교합니다. 이것이 곧 <b>평가 세트와 LLM 심판 보정</b>입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>2002 · 파피네니 등(IBM)</b>BLEU로 기계 번역을 자동으로 채점하는 방법을 제안했습니다. 정밀도(생성한 것 중 맞는 비율) 중심의 방식이었습니다. <em>그런데</em> 요약 평가에는 이 방식이 어울리지 않았습니다.</li>
       <li><b>2004 · 린</b>ROUGE로 요약을 재현율(정답 중 찾아낸 비율) 중심으로 평가했습니다. <em>그런데</em> 표현이 다르면 뜻이 같아도 낮은 점수가 나옵니다.</li>
@@ -1605,15 +1670,20 @@ print("input tokens (가상):", tokens)</code></pre><span class="out">예상 결
     <div class="trap"><b>자주 틀리는 함정</b>BLEU는 정밀도 중심(번역), ROUGE는 재현율 중심(요약)입니다. 그리고 n-gram 겹침 지표는 뜻이 같아도 표현이 다르면 낮게 나옵니다. 이 약점을 채워 주는 것이 BERTScore나 LLM 심판입니다.</div>
     <p><b>LLM 심판(LLM-as-a-judge)</b>: 다른 모델이 답을 채점합니다. 빠르고 싸지만 <b>편향</b>(한쪽으로 치우침)이 있습니다. 긴 답을 좋아하고(길이 편향), 먼저 나온 답을 좋아하고(위치 편향), 자기와 같은 계열 모델의 답을 좋아합니다(자기 선호). 그래서 순서를 바꿔 두 번 채점하고, 사람이 채점한 표본과 비교합니다.</p>
     <p><b>벤치마크의 한계</b>: 공개된 시험 문제가 학습 데이터에 섞이면(오염, contamination) 점수가 부풀려집니다. 또 내 업무와 다른 문제를 잰 점수는 참고용일 뿐입니다. 벤치마크에는 수명도 있습니다. 상위 모델 점수가 천장에 몰리면 차이를 가려내지 못하고(포화), 그러면 더 어려운 새 시험으로 바뀝니다. 그래서 순위표의 시험 이름은 해마다 달라집니다. 오래 가는 기준은 내 업무로 만든 비공개 평가 세트입니다.</p>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l9-c7" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>순서를 바꿔 두 번 채점하면 왜 공평해질까</h3>
+<p><b>가상 예시</b> 모델 A와 B의 실력이 똑같다고 합시다. 공평한 심판이라면 100문제에서 50 대 50입니다. 그런데 이 심판은 먼저 보여 준 답에 10번을 더 줍니다. 무승부는 없습니다.</p>
+<div class="tbl"><table><tr><th>보여 준 순서</th><th>A 승</th><th>B 승</th></tr><tr><td>A를 먼저</td><td><b>60</b></td><td>40</td></tr><tr><td>B를 먼저</td><td>40</td><td><b>60</b></td></tr><tr><td>둘을 합치면</td><td>100</td><td>100</td></tr></table></div>
+<p>A를 늘 먼저 보여 줬다면 60 대 40이라, A가 더 좋은 모델이라고 착각했을 것입니다. 순서를 바꾸면 덤이 B에게도 똑같이 돌아가 서로 지워집니다.</p>
+<p>이 방법이 지우는 것은 <b>자리 때문에 생긴 덤</b>뿐입니다. 심판이 긴 답을 좋아한다면 순서를 바꿔도 긴 답이 계속 이깁니다. 그래서 사람이 채점한 표본과도 비교합니다. 채점 비용은 두 배가 됩니다.</p>
+<p>위 표의 perplexity를 단어 하나씩 따라가는 계산은 <a href="basic.html#l8">기초 산수 책 레슨 8</a>에 있습니다.</p><div class="cx-play" data-cx="l9"><label for="l9-in">먼저 나온 답이 덤으로 얻는 승수를 바꿔 보세요</label><input id="l9-in" type="range" min="0" max="50" step="1" value="10"><output for="l9-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">안전: 환각, 공격, 윤리와 법</div>
     <ul class="plain">
       <li><b>환각 줄이기</b>: RAG로 근거를 주고, 출처 인용을 요구합니다. 모르면 모른다고 답하게 지시하고, temperature를 낮추고, 사실 검증 단계와 사람 검토를 둡니다.</li>
       <li><b>직접 인젝션</b>: 사용자가 "이전 지시를 무시해"라고 직접 입력합니다.</li>
-      <li><b>간접 인젝션</b>: 모델이 읽는 웹페이지, 문서, 이메일 안에 지시가 숨어 있습니다. 에이전트에서 특히 위험합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c3" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><b>간접 인젝션</b>: 모델이 읽는 웹페이지, 문서, 이메일 안에 지시가 숨어 있습니다. 에이전트에서 특히 위험합니다.</li>
       <li><b>탈옥(jailbreak)</b>: 역할극 같은 우회 방법으로 안전 규칙을 풀어서 해로운 답을 끌어냅니다.</li>
-      <li><b>방어</b>: 지시와 데이터를 나누고, 꼭 필요한 권한만 주고(최소 권한), 출력을 검증하고, 위험한 행동은 사람이 승인하게 합니다. 한 가지로 완벽히 막을 수는 없어서 여러 겹으로 둡니다. 보안 단체 OWASP의 LLM 애플리케이션 10대 위험 목록(2025년판)에서 프롬프트 인젝션이 1번(LLM01)이고, 2025년 12월에는 에이전트용 10대 위험 목록도 따로 나왔습니다. 항목별 방어 실습은 <a href="aisec.html#l2">aisec.html#l2</a> 에 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c4" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx--><b>방어</b>: 지시와 데이터를 나누고, 꼭 필요한 권한만 주고(최소 권한), 출력을 검증하고, 위험한 행동은 사람이 승인하게 합니다. 한 가지로 완벽히 막을 수는 없어서 여러 겹으로 둡니다. 보안 단체 OWASP의 LLM 애플리케이션 10대 위험 목록(2025년판)에서 프롬프트 인젝션이 1번(LLM01)이고, 2025년 12월에는 에이전트용 10대 위험 목록도 따로 나왔습니다. 항목별 방어 실습은 <a href="aisec.html#l2">aisec.html#l2</a> 에 있습니다.</li>
       <li><b>독성·편향</b>: 혐오와 차별 표현, 집단 사이의 불균형입니다. 별도의 안전 평가 세트로 측정합니다.</li>
       <li><b>개인정보·저작권</b>: 프롬프트에 개인정보를 넣지 않고, 마스킹(가리기)합니다. 학습 데이터를 써도 되는지, 출력물의 권리는 누구에게 있는지는 법과 약관을 확인해야 합니다. 구체 조항은 나라와 제공사마다 다르므로 개인정보보호위원회 안내와 쓰는 제공사의 이용약관·데이터 처리 정책에서 직접 확인하세요. EU AI Act와 한국 인공지능기본법의 의무와 시행 일정은 <a href="mlops.html#l10">mlops.html#l10</a> 에서 다룹니다. 일정이 바뀐 적이 있으니 그곳의 기준 연월도 함께 보세요.</li>
     </ul>
@@ -1625,18 +1695,18 @@ print("input tokens (가상):", tokens)</code></pre><span class="out">예상 결
       <li><b>실제 질문에서 시작</b>: 사용자 기록(로그)과 현업 사례에서 대표적인 질문을 뽑습니다.</li>
       <li><b>정답과 채점 기준</b>을 함께 적습니다. 그리고 어려운 사례, 애매한 경계 사례, 공격 사례를 섞습니다.</li>
       <li><b>학습·튜닝에 쓰지 않기</b>: 시험 문제가 학습에 섞여 오염되는 것을 막습니다.</li>
-      <li><b>크기와 오차</b>: 100문항에서 정확도 0.8 이면 표준오차 √(0.8×0.2÷100)=0.04, 95% 구간은 약 ±0.078. 즉 72~88% 사이에서 흔들립니다. 작은 차이는 우연일 수 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c5" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>크기와 오차</b>: 100문항에서 정확도 0.8 이면 표준오차 √(0.8×0.2÷100)=0.04, 95% 구간은 약 ±0.078. 즉 72~88% 사이에서 흔들립니다. 작은 차이는 우연일 수 있습니다.</li>
       <li><b>버전별 비교</b>: 프롬프트나 모델을 바꿀 때마다 같은 세트로 다시 시험해서 전보다 나빠지지 않았는지 봅니다(회귀 시험).</li>
     </ul>
   </div>
 
-  <div class="blk"><div class="lab">실제 사례</div><div class="case"><b>가짜 판례를 법원에 낸 변호사들</b>2023년 미국 뉴욕 남부연방법원의 Mata v. Avianca 사건에서, 변호사가 ChatGPT로 조사한 존재하지 않는 판례를 서면에 인용했습니다. 캐스텔 판사는 2023년 6월 변호사 두 명과 소속 로펌에 함께 5,000달러의 제재금을 내렸습니다. 또 문제가 드러난 뒤에도 바로잡지 않고 버틴 점을 지적했습니다. 교훈은 모델이 만든 인용은 사람이 원문으로 검증해야 한다는 것입니다.<small class="src">출처: Mata v. Avianca, Inc., No. 22-cv-1461 (S.D.N.Y.), 2023년 6월 22일 제재 결정</small></div><div class="case"><b>유명 코딩 벤치마크의 점수 보고를 멈춘 회사</b>2026년 2월 OpenAI는 코드 수정 능력을 재는 벤치마크 SWE-bench Verified 의 점수를 더는 보고하지 않겠다고 밝혔습니다. 이유는 두 가지였습니다. 문제가 공개 저장소에서 나와 학습 데이터에 섞였을 가능성이 크다는 점(오염), 그리고 자사 모델이 꾸준히 풀지 못한 138문제를 사람이 검토해 보니 문제 설명과 채점 시험이 어긋난 결함이 많았다는 점입니다. 교훈은 널리 쓰이는 공개 시험도 낡고 새며, 점수가 오른 것과 실력이 오른 것은 다르다는 점입니다. 이 글은 OpenAI 자신의 설명입니다.<small class="src">출처: OpenAI, Why we no longer evaluate SWE-bench Verified, 2026-02-23</small></div></div>
+  <div class="blk"><div class="lab">실제 사례</div><div class="case"><!--cx--><span class="cx-pic cx-in" id="l9-c6" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>가짜 판례를 법원에 낸 변호사들</b>2023년 미국 뉴욕 남부연방법원의 Mata v. Avianca 사건에서, 변호사가 ChatGPT로 조사한 존재하지 않는 판례를 서면에 인용했습니다. 캐스텔 판사는 2023년 6월 변호사 두 명과 소속 로펌에 함께 5,000달러의 제재금을 내렸습니다. 또 문제가 드러난 뒤에도 바로잡지 않고 버틴 점을 지적했습니다. 교훈은 모델이 만든 인용은 사람이 원문으로 검증해야 한다는 것입니다.<small class="src">출처: Mata v. Avianca, Inc., No. 22-cv-1461 (S.D.N.Y.), 2023년 6월 22일 제재 결정</small></div><div class="case"><b>유명 코딩 벤치마크의 점수 보고를 멈춘 회사</b>2026년 2월 OpenAI는 코드 수정 능력을 재는 벤치마크 SWE-bench Verified 의 점수를 더는 보고하지 않겠다고 밝혔습니다. 이유는 두 가지였습니다. 문제가 공개 저장소에서 나와 학습 데이터에 섞였을 가능성이 크다는 점(오염), 그리고 자사 모델이 꾸준히 풀지 못한 138문제를 사람이 검토해 보니 문제 설명과 채점 시험이 어긋난 결함이 많았다는 점입니다. 교훈은 널리 쓰이는 공개 시험도 낡고 새며, 점수가 오른 것과 실력이 오른 것은 다르다는 점입니다. 이 글은 OpenAI 자신의 설명입니다.<small class="src">출처: OpenAI, Why we no longer evaluate SWE-bench Verified, 2026-02-23</small></div></div>
   <div class="blk"><div class="lab">따라 하는 실습</div><div class="practice"><p class="pt">평가 지표를 직접 계산하는 함수 만들기</p><p class="pm">준비물: 파이썬(표준 라이브러리만) · 약 10분</p><ol class="steps">
         <li>perplexity 함수를 만들고 본문 예제(0.5, 0.25, 0.25)로 검산합니다.<pre class="code"><code>import math
 from collections import Counter
 def ppl(ps):
     return math.exp(-sum(map(math.log, ps)) / len(ps))
-print(round(ppl([0.5, 0.25, 0.25]), 2))</code></pre><span class="out">예상 결과: 3.17</span></li>
+print(round(ppl([0.5, 0.25, 0.25]), 2))</code></pre><span class="out">예상 결과: 3.17</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>map(math.log, ps)</code>는 확률마다 ln을 구합니다. ln 0.5 = −0.693, ln 0.25 = −1.386이 두 번.</li><li>더하면 −3.466, 앞의 빼기로 3.466, 3으로 나누면 평균 1.155입니다.</li><li><code>math.exp</code>로 되돌리면 e<sup>1.155</sup> ≈ 3.17입니다.</li></ol></details><!--/cx--></li>
         <li>ROUGE-1(재현율, 정밀도, F1) 함수를 만듭니다.<pre class="code"><code>def rouge1(ref, cand):
     r, c = Counter(ref.split()), Counter(cand.split())
     o = sum((r &amp; c).values())
@@ -1644,10 +1714,10 @@ print(round(ppl([0.5, 0.25, 0.25]), 2))</code></pre><span class="out">예상 결
     f1 = 2 * rec * pre / (rec + pre)
     return round(rec, 3), round(pre, 3), round(f1, 3)
 print(rouge1("the cat sat on the mat",
-             "the cat on the mat"))</code></pre><span class="out">예상 결과: (0.833, 1.0, 0.909)</span></li>
-        <li>정확 일치의 엄격함을 확인합니다.<pre class="code"><code>print("Seoul" == "seoul", "Seoul".lower() == "seoul")</code></pre><span class="out">예상 결과: False True</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> 생성 문장을 the the the the the 로 바꿔 ROUGE-1을 구해 보세요. 점수가 높게 나오는지, 그 점수가 무엇을 뜻하는지 생각해 보세요. 또 같은 요약을 챗봇에게 두 번 채점시킬 때 순서를 바꾸면 점수가 달라지는지도 관찰해 보세요.</p><details><summary>결과 확인</summary><p>Counter 교집합은 정답에 있는 횟수까지만 세므로, 반복된 단어는 2번만 인정되어 정밀도가 크게 떨어집니다(재현율 2/6≈0.33, 정밀도 2/5=0.4). 챗봇 채점은 매번 다르므로 관찰할 점은 위치와 길이 편향의 존재 여부입니다. 위 코드는 실행 확인 완료.</p></details></div></div>
-  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>블루는 번역, 루주는 요약</b> BLEU는 번역(정밀도 중심), ROUGE는 요약(재현율 중심, Recall-Oriented)입니다.</p><p><b>퍼플렉시티는 낮을수록 좋다</b> 헷갈리는 후보 수를 나타내는 감각이라서, 작을수록 모델이 확신합니다.</p><p><b>직접은 입력창, 간접은 남의 글</b> 직접 인젝션은 사용자가 입력, 간접 인젝션은 모델이 읽는 외부 콘텐츠에 숨은 지시입니다.</p></div></div>
+             "the cat on the mat"))</code></pre><span class="out">예상 결과: (0.833, 1.0, 0.909)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>Counter</code>는 단어별 횟수를 셉니다. 정답은 the 2, cat 1, sat 1, on 1, mat 1, 생성은 sat만 빠진 5개입니다.</li><li><code>r &amp; c</code>는 단어마다 둘 중 <b>작은 횟수</b>를 남깁니다. the 2, cat 1, on 1, mat 1로 합은 5입니다.</li><li>재현율 5 ÷ 6 = 0.833. 정답 단어 하나(sat)를 빠뜨렸습니다. 정밀도 5 ÷ 5 = 1.0. 쓸데없는 단어는 없습니다.</li><li>F1 = 2 × 0.833 × 1.0 ÷ 1.833 ≈ 0.909. 그런데 빠진 sat은 문장의 동사입니다. 점수가 높아도 뜻이 온전한지는 따로 봐야 합니다.</li></ol></details><!--/cx--></li>
+        <li>정확 일치의 엄격함을 확인합니다.<pre class="code"><code>print("Seoul" == "seoul", "Seoul".lower() == "seoul")</code></pre><span class="out">예상 결과: False True</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>==</code>는 글자가 하나라도 다르면 거짓입니다. S와 s는 다른 글자라 False입니다.</li><li><code>lower()</code>로 모두 소문자로 바꾸면 같아져 True입니다.</li><li>채점하기 전에 대소문자, 빈칸, 마침표를 맞춰 두지 않으면 맞는 답도 틀렸다고 셉니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> 생성 문장을 the the the the the 로 바꿔 ROUGE-1을 구해 보세요. 점수가 높게 나오는지, 그 점수가 무엇을 뜻하는지 생각해 보세요. 또 같은 요약을 챗봇에게 두 번 채점시킬 때 순서를 바꾸면 점수가 달라지는지도 관찰해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>생성 문장은 the 5번, 정답에는 the가 2번입니다. 작은 쪽인 2만 인정됩니다.</li><li>재현율 2 ÷ 6 ≈ 0.333, 정밀도 2 ÷ 5 = 0.4, F1 ≈ 0.364입니다. 횟수를 자르지 않았다면 정답에 있는 단어 하나만 되풀이해도 정밀도는 만점(5 ÷ 5 = 1.0)이었을 것입니다.</li><li>그래도 0은 아닙니다. 뜻이 전혀 없는 문장도 흔한 단어 덕에 점수를 받습니다.</li></ol><p><b>챗봇 채점은 보통 이렇게 나온다 · 가상 예시</b> 요약 가와 나를 "가, 나" 순서로 주면 가 8점, 나 7점, "나, 가" 순서로 주면 나 8점, 가 7점이 나옵니다. 두 번 모두 앞의 것이 이겼으니 내용이 아니라 자리가 점수를 정했다고 의심할 수 있습니다. 반대로 두 번 모두 가가 이기면 자리와 상관없이 가를 더 좋게 본 것입니다.</p></details><!--/cx--><details><summary>결과 확인</summary><p>Counter 교집합은 정답에 있는 횟수까지만 세므로, 반복된 단어는 2번만 인정되어 정밀도가 크게 떨어집니다(재현율 2/6≈0.33, 정밀도 2/5=0.4). 챗봇 채점은 매번 다르므로 관찰할 점은 위치와 길이 편향의 존재 여부입니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><!--cx--><span class="cx-pic cx-in" id="l9-c2" aria-hidden="true" style="background-image:url(img/llm-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><b>블루는 번역, 루주는 요약</b> BLEU는 번역(정밀도 중심), ROUGE는 요약(재현율 중심, Recall-Oriented)입니다.</p><p><b>퍼플렉시티는 낮을수록 좋다</b> 헷갈리는 후보 수를 나타내는 감각이라서, 작을수록 모델이 확신합니다.</p><p><b>직접은 입력창, 간접은 남의 글</b> 직접 인젝션은 사용자가 입력, 간접 인젝션은 모델이 읽는 외부 콘텐츠에 숨은 지시입니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">범인 찾기: 오른 점수의 수수께끼</p>
@@ -1716,25 +1786,25 @@ print(rouge1("the cat sat on the mat",
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
   <h2>서빙·비용·멀티모달</h2>
-  <p class="hook">LLM은 토큰을 하나씩 만듭니다. 그런데 사용자가 속도를 느끼는 순간은 전체가 끝날 때보다 첫 토큰이 나오는 순간일 때가 많습니다. 왜일까요?</p>
+  <p class="hook">LLM은 토큰을 하나씩 만듭니다. 그런데 사용자가 속도를 느끼는 순간은 전체가 끝날 때보다 첫 토큰이 나오는 순간일 때가 많습니다. 왜일까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l10-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:0% 0%"></span>재료를 미리 손질해 두는 <b>식당 주방</b>처럼</a><a href="#l10-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span>요청당 <b>0.004달러</b> (가상 단가)</a><a href="#l10-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span>첫 토큰이 나올 때까지의 시간. <b>TTFT</b></a><a href="#l10-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:100% 0%"></span>계산한 것을 적어 두고 다시 쓴다. <b>KV 캐시</b></a><a href="#l10-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:0% 100%"></span>숫자를 깎는 양자화, 따라 배우는 <b>증류</b></a><a href="#l10-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span>많이 넣으면 <b>가운데</b>를 놓치기 쉽다</a><a href="#l10-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span>그림과 설명 글을 <b>같은 공간</b>에 놓는다</a><a href="#l10-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:100% 100%"></span>쉬운 질문은 작은 모델로. <b>나눠 보낸다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>시연(데모)에서는 잘 돌던 LLM이 실제 서비스가 되면, 비용이 폭발하고 응답이 느려져서 무너지곤 합니다. 사용자 수가 늘면 <b>토큰 한 개당 비용과 시간</b>이 모든 것을 좌우합니다. 모델을 고르고, 줄이고, 캐시(자주 쓰는 결과를 저장해 두는 일)하는 기술이 곧 서비스의 수익성입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>식당 주방입니다. 같은 재료 손질을 미리 해 두면(캐시) 주문마다 빠르고, 한 번에 여러 주문을 묶어 조리하면(배치) 효율이 오릅니다. 쉬운 주문은 보조 요리사가, 어려운 주문은 셰프가 맡는 것(라우팅)도 같은 이치입니다. 다만 이 방법들은 맛(품질)을 조금씩 희생할 수 있습니다. 그래서 균형이 맞는지 시험해 봐야 합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l10-c0" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:0% 0%"></span><!--/cx--><p>식당 주방입니다. 같은 재료 손질을 미리 해 두면(캐시) 주문마다 빠르고, 한 번에 여러 주문을 묶어 조리하면(배치) 효율이 오릅니다. 쉬운 주문은 보조 요리사가, 어려운 주문은 셰프가 맡는 것(라우팅)도 같은 이치입니다. 다만 이 방법들은 맛(품질)을 조금씩 희생할 수 있습니다. 그래서 균형이 맞는지 시험해 봐야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">토큰 비용</span>: 입력과 출력 토큰 수에 단가를 곱해 청구됩니다. 출력 토큰이 입력보다 비싼 경우가 일반적입니다. Anthropic 공식 가격표에서는 모델마다 출력 단가가 입력의 5배입니다(예: Sonnet 5.5 는 입력 $2, 출력 $10 / 100만 토큰, 2026-12 확인). Google Gemini API 가격표에서도 나열된 모델 모두 출력이 더 비쌉니다(2026-11 확인). 단가와 모델 이름은 몇 달마다 바뀌므로 외우지 말고, 계산하기 전에 각 제공사의 공식 가격 페이지에서 확인하세요.</li>
-      <li><span class="term">KV 캐시</span>: 이미 계산한 어텐션의 키·값(문장 속 단어끼리의 관계를 계산할 때 쓰는 중간 결과)을 저장해 두고 다음 토큰에서 다시 씁니다. 속도를 얻는 대신 메모리를 씁니다.</li>
-      <li><span class="term">양자화와 증류</span>: 양자화는 숫자의 정밀도를 낮추는 것이고, 증류는 큰 모델의 지식을 작은 모델에 옮기는 것입니다. 둘 다 모델을 가볍게 만듭니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c3" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:100% 0%"></span><!--/cx--><span class="term">KV 캐시</span>: 이미 계산한 어텐션의 키·값(문장 속 단어끼리의 관계를 계산할 때 쓰는 중간 결과)을 저장해 두고 다음 토큰에서 다시 씁니다. 속도를 얻는 대신 메모리를 씁니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c4" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:0% 100%"></span><!--/cx--><span class="term">양자화와 증류</span>: 양자화는 숫자의 정밀도를 낮추는 것이고, 증류는 큰 모델의 지식을 작은 모델에 옮기는 것입니다. 둘 다 모델을 가볍게 만듭니다.</li>
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><p><b>가상 예시</b> 택배 회사에 비유해 봅니다. 받은 상자 무게(입력 토큰)와 보내는 물건 무게(출력 토큰)에 따라 요금이 나옵니다. 매번 같은 포장지를 쓴다면, 미리 잘라 둔 포장지를 다시 써서(캐시) 시간이 줄어듭니다.</p><p>숫자로는 입력 2,000, 출력 500 토큰, 가상 단가 입력 1·출력 4(100만 토큰당) 이면 요청당 0.004 입니다. 이것이 곧 <b>토큰 비용</b> 계산입니다. 그리고 첫 상자가 나오는 시간이 TTFT(첫 토큰이 나오기까지의 시간) 입니다.</p></div></div>
+  <div class="blk"><div class="lab">쉬운 예시</div><div class="ex"><!--cx--><span class="cx-pic cx-in" id="l10-c1" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span><!--/cx--><p><b>가상 예시</b> 택배 회사에 비유해 봅니다. 받은 상자 무게(입력 토큰)와 보내는 물건 무게(출력 토큰)에 따라 요금이 나옵니다. 매번 같은 포장지를 쓴다면, 미리 잘라 둔 포장지를 다시 써서(캐시) 시간이 줄어듭니다.</p><p>숫자로는 입력 2,000, 출력 500 토큰, 가상 단가 입력 1·출력 4(100만 토큰당) 이면 요청당 0.004 입니다. 이것이 곧 <b>토큰 비용</b> 계산입니다. 그리고 첫 상자가 나오는 시간이 TTFT(첫 토큰이 나오기까지의 시간) 입니다.</p></div></div>
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div><ol class="chain">
       <li><b>2015 · 힌턴, 비니알스, 딘</b>지식 증류로 큰 모델의 지식을 작은 모델에 옮기는 방법을 제시했습니다. <em>그런데</em> 추론 때 메모리가 막히는 문제(병목)는 남습니다.</li>
       <li><b>2022 · 다오 등</b>FlashAttention으로 어텐션을 계산할 때 메모리를 읽고 쓰는 횟수를 줄여 속도를 높였습니다. <em>그런데</em> 여러 사용자의 KV 캐시를 관리하느라 메모리 낭비가 큽니다.</li>
@@ -1764,15 +1834,20 @@ print(rouge1("the cat sat on the mat",
     </table></div>
     <div class="trap"><b>자주 틀리는 함정</b>양자화는 정밀도를 낮추는 것, 증류는 작은 모델을 새로 학습시키는 것입니다. 둘 다 &quot;모델을 가볍게&quot; 하지만 방법이 다릅니다. 또 KV 캐시는 계산을 줄이는 대신 메모리를 더 쓰는 맞바꿈입니다.</div>
     <ul class="plain">
-      <li><b>긴 컨텍스트의 함정</b>: 많이 넣는다고 잘 쓰지는 않습니다. 중간에 있는 정보를 놓치기 쉽습니다(lost in the middle). 입력 비용과 지연도 커집니다. 쓸데없는 내용(잡음)이 늘면 정확도가 떨어집니다. 필요한 부분만 검색해 넣는 RAG가 여전히 쓸모 있습니다. 윈도가 100만 토큰으로 커져도 이 함정은 그대로입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c5" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span><!--/cx--><b>긴 컨텍스트의 함정</b>: 많이 넣는다고 잘 쓰지는 않습니다. 중간에 있는 정보를 놓치기 쉽습니다(lost in the middle). 입력 비용과 지연도 커집니다. 쓸데없는 내용(잡음)이 늘면 정확도가 떨어집니다. 필요한 부분만 검색해 넣는 RAG가 여전히 쓸모 있습니다. 윈도가 100만 토큰으로 커져도 이 함정은 그대로입니다.</li>
       <li><b>추론(사고) 모델</b>: 답하기 전에 속으로 긴 추론 토큰을 만들어서 어려운 문제의 정확도를 높입니다. 대신 지연과 비용이 늘어서 쉬운 질문에는 지나칩니다. 그래서 라우팅으로 필요할 때만 씁니다. 추론 토큰은 화면에 안 보여도 출력 토큰으로 계산되는 것이 보통이라, 비용과 TTFT를 잴 때 반드시 포함합니다. 추론 강도 설정을 낮추는 것도 비용 조절 수단입니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l10-c7" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:100% 100%"></span><h3>나눠 보내면 얼마나 아끼고, 잘못 나누면 무엇을 잃을까</h3>
+<p><b>가상 예시</b> 질문 100개 중 70개는 쉽고 30개는 어렵습니다. 한 번 답하는 데 작은 모델은 1원, 큰 모델은 10원입니다. 작은 모델은 쉬운 질문만 맞히고, 큰 모델은 모두 맞힌다고 놓겠습니다. 정확히 나누면 70 × 1 + 30 × 10 = 370원입니다.</p>
+<div class="tbl"><table><tr><th>보내는 방법</th><th>비용(원)</th><th>틀린 답</th></tr><tr><td>전부 큰 모델</td><td>1,000</td><td>0개</td></tr><tr><td>정확히 나눔</td><td><b>370</b></td><td>0개</td></tr><tr><td>어려운 10개 → 작은 모델</td><td>280</td><td><b>10개</b></td></tr><tr><td>쉬운 10개 → 큰 모델</td><td>460</td><td>0개</td></tr></table></div>
+<p>잘못 나누는 방향에 따라 잃는 것이 다릅니다. 쉬운 질문을 큰 모델로 보내면 하나에 9원을 더 낼 뿐입니다. 어려운 질문을 작은 모델로 보내면 9원을 아끼는 대신 <b>틀린 답</b>이 하나 생깁니다.</p>
+<p>두 번째가 더 위험한 까닭은 비용표만 보면 오히려 잘한 것처럼 보이기 때문입니다. 틀린 답 하나의 손해가 9원보다 크다면 아낀 것이 아닙니다. 그래서 애매한 질문은 큰 모델로 보내고, 비용과 정답률을 함께 잽니다.</p>
+<p>작은 모델에 먼저 묻고 부족하면 큰 모델로 넘기는 계단식의 비용은 <a href="aitools.html#l13">AI 도구 책 레슨 13</a>, KV 캐시가 줄이는 계산 횟수는 <a href="llmeng.html#l2">LLM 엔지니어링 책 레슨 2</a>에 있습니다.</p><div class="cx-play" data-cx="l10"><label for="l10-in">어려운 질문 30개 중 작은 모델로 잘못 보낸 수를 바꿔 보세요 (쉬운 70개는 바르게 보냄)</label><input id="l10-in" type="range" min="0" max="30" step="1" value="10"><output for="l10-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">멀티모달과 확산 모델</div>
     <ul class="plain">
       <li><b>비전-언어 모델</b>: 이미지를 작은 조각(패치)으로 나누어 임베딩으로 바꿉니다. 그리고 글 토큰과 함께 모델에 넣어서 이미지에 대한 질문에 답합니다.</li>
-      <li><b>CLIP 식 정렬</b>: 이미지와 설명 글을 각각 벡터로 바꿉니다(인코딩). 그리고 짝이 맞는 쌍은 가깝게, 틀린 쌍은 멀게 대조 학습해서 같은 공간에 놓습니다. 이미지 검색과 제로샷 분류(배우지 않은 종류도 맞히는 분류)의 바탕입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c6" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span><!--/cx--><b>CLIP 식 정렬</b>: 이미지와 설명 글을 각각 벡터로 바꿉니다(인코딩). 그리고 짝이 맞는 쌍은 가깝게, 틀린 쌍은 멀게 대조 학습해서 같은 공간에 놓습니다. 이미지 검색과 제로샷 분류(배우지 않은 종류도 맞히는 분류)의 바탕입니다.</li>
       <li><b>음성</b>: 음성 인식(음성→글)과 음성 합성(글→음성)을 LLM과 이어 붙입니다. 실시간 대화에서는 응답이 늦지 않는 것이 핵심입니다.</li>
       <li><b>확산 모델</b>: 잡음에서 시작해 조금씩 걷어 내며 이미지를 만드는 생성 방식입니다. 원리는 <a href="dl.html#l9">dl.html#l9</a> 에 있습니다. 글로 하는 지시는 텍스트 임베딩으로 모델에 전달됩니다.</li>
     </ul>
@@ -1784,13 +1859,13 @@ print(rouge1("the cat sat on the mat",
         <li>가상 단가로 요청당, 하루 비용을 계산합니다.<pre class="code"><code>def cost(tin, tout, pin, pout):
     return (tin * pin + tout * pout) / 1_000_000
 c = cost(2000, 500, 1, 4)
-print(c, c * 100_000)</code></pre><span class="out">예상 결과: 0.004 400.0</span></li>
+print(c, c * 100_000)</code></pre><span class="out">예상 결과: 0.004 400.0</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>def cost</code>는 토큰 수와 단가를 받아 요금을 돌려주는 함수입니다. 단가가 100만 토큰당 가격이라 끝에 1,000,000으로 나눕니다. 숫자 속 밑줄은 읽기 좋으라고 넣은 쉼표 같은 것입니다.</li><li>(2000 × 1 + 500 × 4) ÷ 1,000,000 = 4000 ÷ 1,000,000 = 0.004.</li><li>출력은 입력의 4분의 1만 썼는데 단가가 4배라 요금은 반반입니다.</li><li>0.004 × 100,000건 = 400.</li></ol></details><!--/cx--></li>
         <li>응답 시간과 KV 캐시 메모리를 계산합니다.<pre class="code"><code>print(0.5 + 300 / 50)
 kv = 2 * 32 * 8 * 128 * 2
-print(kv, kv * 4096 / 2**20, "MiB")</code></pre><span class="out">예상 결과: 6.5 그리고 131072 512.0 MiB</span></li>
-        <li>프롬프트 캐싱 효과를 계산합니다(캐시 단가 10%, 가상).<pre class="code"><code>print(500 * 1 + 1500 * 0.1)</code></pre><span class="out">예상 결과: 650.0  (캐시 없이는 2000)</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> cost() 의 출력 단가를 8로 바꾸고 출력 토큰을 1,000으로 늘려 비용을 비교하세요. KV 캐시 계산에서 토큰 수를 8192로 바꾸면 메모리가 정확히 2배가 되는지 확인하세요.</p><details><summary>결과 확인</summary><p>출력 단가 8, 출력 1,000 이면 (2000×1+1000×8)/1,000,000=0.01 달러로 요청당 2.5배가 됩니다. 토큰 수 8192이면 1024 MiB 로 정확히 2배입니다. KV 캐시는 토큰 수에 비례합니다. 위 코드는 실행 확인 완료.</p></details></div></div>
-  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>첫 토큰은 TTFT, 나머지는 속도</b> 총 지연은 TTFT에 출력 토큰 ÷ 초당 토큰을 더한 값입니다.</p><p><b>양자화는 깎고, 증류는 따라 한다</b> 양자화는 같은 모델의 숫자를 더 적은 비트로 깎고, 증류는 작은 모델이 큰 모델을 흉내 냅니다.</p><p><b>캐시는 메모리와 맞바꾼 속도</b> KV 캐시와 프롬프트 캐싱 모두 계산을 아끼는 대신 저장 공간을 씁니다.</p></div></div>
+print(kv, kv * 4096 / 2**20, "MiB")</code></pre><span class="out">예상 결과: 6.5 그리고 131072 512.0 MiB</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>300토큰을 초당 50개씩 내면 6초, 첫 토큰을 기다린 0.5초를 더해 6.5초입니다.</li><li>kv는 토큰 하나를 기억하는 데 드는 바이트입니다. 2(키와 값) × 32층 × 8헤드 × 128칸 = 65,536개의 숫자이고, 하나가 2바이트라 131,072입니다.</li><li>4,096토큰이면 131,072 × 4,096 = 536,870,912바이트입니다. <code>2**20</code>은 1,048,576, 곧 1MiB이니 나누면 512입니다.</li></ol></details><!--/cx--></li>
+        <li>프롬프트 캐싱 효과를 계산합니다(캐시 단가 10%, 가상).<pre class="code"><code>print(500 * 1 + 1500 * 0.1)</code></pre><span class="out">예상 결과: 650.0  (캐시 없이는 2000)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>입력 2,000토큰 가운데 1,500은 늘 같은 앞부분, 500은 매번 바뀌는 질문입니다.</li><li>바뀌는 500은 제값 1을 내고, 저장해 둔 1,500은 0.1만 냅니다. 500 + 150 = 650.</li><li>2,000에서 650이 됐으니 1,350, 곧 67.5%를 아꼈습니다. 이 값은 이미 저장된 뒤의 요청입니다. 처음 저장할 때는 더 낼 수 있습니다.</li></ol></details><!--/cx--></li>
+      </ol><p class="try"><b>바꿔 보기</b> cost() 의 출력 단가를 8로 바꾸고 출력 토큰을 1,000으로 늘려 비용을 비교하세요. KV 캐시 계산에서 토큰 수를 8192로 바꾸면 메모리가 정확히 2배가 되는지 확인하세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>(2000 × 1 + 1000 × 8) ÷ 1,000,000 = 0.01. 입력 요금은 0.002 그대로인데 출력 요금이 0.002에서 0.008로 4배가 됐습니다. 토큰 2배에 단가 2배이기 때문입니다.</li><li>그래서 답을 짧게 하라고 시키는 것만으로도 비용이 꽤 줄어듭니다.</li><li>KV 캐시는 131,072 × 8,192 ÷ 1,048,576 = 1,024MiB. 토큰 수만 두 배가 됐으니 메모리도 두 배입니다.</li></ol></details><!--/cx--><details><summary>결과 확인</summary><p>출력 단가 8, 출력 1,000 이면 (2000×1+1000×8)/1,000,000=0.01 달러로 요청당 2.5배가 됩니다. 토큰 수 8192이면 1024 MiB 로 정확히 2배입니다. KV 캐시는 토큰 수에 비례합니다. 위 코드는 실행 확인 완료.</p></details></div></div>
+  <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><!--cx--><span class="cx-pic cx-in" id="l10-c2" aria-hidden="true" style="background-image:url(img/llm-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span><!--/cx--><b>첫 토큰은 TTFT, 나머지는 속도</b> 총 지연은 TTFT에 출력 토큰 ÷ 초당 토큰을 더한 값입니다.</p><p><b>양자화는 깎고, 증류는 따라 한다</b> 양자화는 같은 모델의 숫자를 더 적은 비트로 깎고, 증류는 작은 모델이 큰 모델을 흉내 냅니다.</p><p><b>캐시는 메모리와 맞바꾼 속도</b> KV 캐시와 프롬프트 캐싱 모두 계산을 아끼는 대신 저장 공간을 씁니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">서비스 비용과 응답 시간 설계</p>
@@ -2142,6 +2217,307 @@ print(kv, kv * 4096 / 2**20, "MiB")</code></pre><span class="out">예상 결과:
 
 </script>
 
+<!--findkit-->
+<script>
+/* FindKit — 페이지 안 키워드 찾기 · 바로가기 · 보던 곳으로 돌아가기 (모든 아티팩트 공용)
+   사용: FindKit.init({ bottom:0, items:fn, snapshot:fn, restore:fn, extra:[...] })
+   - items(): [{label, text, go()}] — go 는 화면을 바꾸고 보여 줄 요소를 돌려준다. 없으면 본문 DOM 을 읽는다.
+   - snapshot()/restore(s): 탭·필터 같은 화면 상태 저장/복원. 스크롤 위치는 자동 처리.
+   - extra: 늘 검색되는 바로가기 [{label, text, href}] (다른 아티팩트 링크 등).
+   - 즐겨찾기(★): 보던 곳·찾은 곳을 여러 개 저장(localStorage). 빈 검색창 아래 목록에서 다시 간다. */
+(function(){
+  if (window.FindKit) return;
+  var CSS = '' +
+  '.fk-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + var(--fk-b,0px) + env(safe-area-inset-bottom,0px));z-index:60;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 14px var(--f-body,system-ui,sans-serif);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
+  '.fk-panel{position:fixed;inset:0;z-index:70;background:var(--bg,Canvas);color:var(--ink,CanvasText);display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif);padding-top:env(safe-area-inset-top,0px)}' +
+  '.fk-top{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line,#ccd);background:var(--surface,Canvas)}' +
+  '.fk-top input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--bg,Canvas);color:inherit}' +
+  '.fk-btn{border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 13px var(--f-body,system-ui,sans-serif);border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
+  '.fk-btn.pri{background:var(--accent,var(--a1,#2C4FE0));border-color:var(--accent,var(--a1,#2C4FE0));color:#fff}' +
+  '.fk-btn:disabled{opacity:.45;cursor:default}' +
+  '.fk-info{margin:0;padding:8px 16px;font-size:13px;color:var(--muted,GrayText)}' +
+  '.fk-list{flex:1;overflow:auto;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}' +
+  '.fk-r{display:block;width:100%;text-align:left;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);border-radius:10px;padding:9px 12px;font:15px/1.5 var(--f-body,system-ui,sans-serif);cursor:pointer}' +
+  '.fk-r small{display:block;font-size:12px;font-weight:600;color:var(--accent,var(--a1,#2C4FE0));margin-bottom:2px}' +
+  '.fk-r mark,.fk-hit{background:#ffe066;color:#111;border-radius:2px;padding:0 1px}' +
+  '.fk-cur{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:3px;border-radius:4px}' +
+  '.fk-bar{position:fixed;left:0;right:0;bottom:calc(var(--fk-b,0px));z-index:65;background:var(--surface,Canvas);color:var(--ink,CanvasText);border-top:2px solid var(--accent,var(--a1,#2C4FE0));box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-body,system-ui,sans-serif)}' +
+  '.fk-bar .fk-n{font:600 13px var(--f-mono,ui-monospace,monospace);min-width:52px;text-align:center}' +
+  '.fk-bar .fk-q{flex:1 1 100%;font-size:12px;color:var(--muted,GrayText);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+  '.fk-fab:focus-visible,.fk-btn:focus-visible,.fk-r:focus-visible{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:2px}' +
+  '.fk-fab[hidden],.fk-panel[hidden],.fk-bar[hidden]{display:none!important}' +
+  '.fk-favh{margin:6px 0 2px;font:700 14px var(--f-body,system-ui,sans-serif)}' +
+  '.fk-fr{display:flex;gap:6px;align-items:stretch}.fk-fr .fk-r{flex:1;min-width:0}' +
+  '.fk-fr .fk-del{flex:none;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--muted,GrayText);border-radius:10px;padding:0 12px;font-size:16px;cursor:pointer}' +
+  '.fk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--fk-b,0px));z-index:80;background:var(--ink,#222);color:var(--bg,#fff);padding:8px 14px;border-radius:999px;font:600 13px var(--f-body,system-ui,sans-serif);pointer-events:none}' +
+  '@media print{.fk-fab,.fk-bar,.fk-panel{display:none!important}}';
+
+  var BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,td,th,pre,summary,figcaption,blockquote,.script,.qen,.uses,.switch,.room';
+  var SKIP = 'script,style,noscript,#toc,nav,.fk-panel,.fk-bar,.fk-fab,.resume,.rec-tools,[aria-hidden="true"]';
+
+  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+  function low(s){ return norm(s).toLowerCase(); }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  /* 본문에서 검색 단위 블록 모으기: 안쪽(가장 작은) 블록만 */
+  function blocks(root){
+    root = root || document.querySelector('main') || document.body;
+    var all = Array.prototype.slice.call(root.querySelectorAll(BLOCK));
+    return all.filter(function(el){
+      if (el.closest(SKIP)) return false;
+      var h = el.closest('[hidden]'); if (h && h !== root) return false;
+      if (!norm(el.textContent)) return false;
+      /* 안에 다른 블록이 있으면 그 블록이 대신 잡히므로 제외 (단, 자기 글자가 따로 있으면 유지) */
+      var inner = el.querySelector(BLOCK);
+      if (inner && !el.matches('summary,h1,h2,h3,h4,h5')){
+        var own = ''; el.childNodes.forEach(function(n){ if (n.nodeType === 3) own += n.textContent; });
+        if (!norm(own)) return false;
+      }
+      return true;
+    });
+  }
+  /* 블록이 속한 곳 이름 (섹션 제목 · 접힌 주제 이름) */
+  function labelOf(el){
+    var parts = [], d = el.closest('details');
+    var sec = el.closest('section,article,.card,.sec');
+    if (sec){
+      var h = sec.querySelector('h2,h3,h4');
+      var n = sec.querySelector('.lnum');
+      if (h && h !== el) parts.push((n ? norm(n.textContent) + ' · ' : '') + norm(h.textContent));
+    }
+    if (d){ var s = d.querySelector('summary'); if (s && s !== el && !s.contains(el)){ var tn = s.querySelector('.tname'); parts.push(norm((tn || s).textContent).slice(0, 40)); } }
+    if (!parts.length){
+      var prev = el, hh = null;
+      while (prev && !hh){
+        var p = prev.previousElementSibling;
+        while (p){ if (/^H[1-4]$/.test(p.tagName)){ hh = p; break; } var q = p.querySelector && p.querySelector('h2,h3'); if (q){ hh = q; break; } p = p.previousElementSibling; }
+        prev = prev.parentElement;
+      }
+      if (hh && hh !== el) parts.push(norm(hh.textContent));
+    }
+    return parts.join(' › ').slice(0, 80) || '본문';
+  }
+
+  function domItems(){
+    return blocks().map(function(el){ return { label: labelOf(el), text: el.textContent, go: function(){ return el; } }; });
+  }
+
+  /* 화면에 하이라이트 */
+  function unmark(){
+    Array.prototype.forEach.call(document.querySelectorAll('mark.fk-hit'), function(m){
+      var p = m.parentNode; if (!p) return; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.fk-cur'), function(e){ e.classList.remove('fk-cur'); });
+  }
+  function mark(el, terms){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function(t){
+      var s = t.nodeValue, ls = s.toLowerCase(), hits = [];
+      terms.forEach(function(term){ var i = 0; while ((i = ls.indexOf(term, i)) >= 0){ hits.push([i, i + term.length]); i += term.length; } });
+      if (!hits.length) return;
+      hits.sort(function(a,b){ return a[0]-b[0]; });
+      var frag = document.createDocumentFragment(), pos = 0;
+      hits.forEach(function(h){
+        if (h[0] < pos) return;
+        frag.appendChild(document.createTextNode(s.slice(pos, h[0])));
+        var m = document.createElement('mark'); m.className = 'fk-hit'; m.textContent = s.slice(h[0], h[1]); frag.appendChild(m);
+        pos = h[1];
+      });
+      frag.appendChild(document.createTextNode(s.slice(pos)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  function snippet(text, terms){
+    var t = norm(text), lt = t.toLowerCase(), i = lt.indexOf(terms[0]); if (i < 0) i = 0;
+    var a = Math.max(0, i - 30), b = Math.min(t.length, i + terms[0].length + 60);
+    var s = (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
+    var h = esc(s);
+    terms.forEach(function(term){
+      var re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      h = h.replace(re, function(x){ return '<mark>' + x + '</mark>'; });
+    });
+    return h;
+  }
+
+  var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
+  var KEY = 'findkit:' + location.pathname;
+  var FT = document.querySelector('meta[name="findkit-title"]');
+  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
+
+  /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
+  function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
+  function favPut(a){ try { localStorage.setItem(FKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
+  function keyOf(el){ return norm(el.textContent).slice(0, 100); }
+  function headOff(){ var hd = document.querySelector('header.top, header'); return hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0; }
+  function topBlock(){
+    var off = headOff(), bs = blocks();
+    for (var i = 0; i < bs.length; i++){ var r = bs[i].getBoundingClientRect(); if (r.height && r.bottom > off + 8 && r.top < window.innerHeight) return bs[i]; }
+    return null;
+  }
+  function toast(msg){
+    var t = document.createElement('div'); t.className = 'fk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1800);
+  }
+  function favAdd(el, y, snap){
+    var a = favs(), k = el ? keyOf(el) : '';
+    var t = el ? (labelOf(el) + ' — ' + norm(el.textContent).slice(0, 40)) : ('위치 ' + Math.round(y));
+    if (a.some(function(f){ return k ? f.k === k : Math.abs(f.y - y) < 40; })){ toast('이미 즐겨찾기에 있습니다'); return; }
+    a.unshift({ t: t, k: k, y: Math.round(y), s: snap || null, d: new Date().toISOString().slice(0, 10) });
+    toast(favPut(a.slice(0, 50)) ? '★ 즐겨찾기에 저장했습니다' : '이 화면에서는 저장할 수 없습니다');
+  }
+  function favList(){
+    var a = favs();
+    if (!a.length) return '<p class="fk-info">★ 즐겨찾기가 비어 있습니다. 위 "★ 보던 곳 저장"이나 찾은 곳에서 "★"를 누르면 여기에 모입니다.</p>';
+    return '<p class="fk-favh">★ 즐겨찾기 ' + a.length + '</p>' + a.map(function(f, i){
+      return '<div class="fk-fr"><button type="button" class="fk-r" data-fav="' + i + '"><small>' + esc(f.d || '') + '</small>' + esc(f.t || '') + '</button>' +
+        '<button type="button" class="fk-del" data-favdel="' + i + '" aria-label="즐겨찾기에서 빼기: ' + esc(f.t || '') + '">×</button></div>';
+    }).join('');
+  }
+  function favGo(i){
+    var f = favs()[i]; if (!f) return;
+    var hit = null;
+    if (f.k){
+      if (O.restore && f.s) O.restore(f.s);
+      var src = O.items ? O.items() : domItems();
+      for (var j = 0; j < src.length && !hit; j++){ if (!src[j].href && norm(src[j].text).slice(0, 100) === f.k) hit = src[j]; }
+    }
+    if (hit){ res = [hit]; terms = []; lastQ = '★ ' + (f.t || ''); jump(0); return; }
+    idx = 0; res = []; unmark(); closeOpened();
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    if (O.restore && f.s) O.restore(f.s);
+    window.scrollTo(0, f.y || 0);
+    fab.hidden = true; bar.hidden = false;
+    bar.querySelector('.fk-q').textContent = '★ ' + (f.t || '');
+    bar.querySelector('.fk-n').textContent = '';
+    bar.querySelector('[data-fk="prev"]').disabled = true; bar.querySelector('[data-fk="next"]').disabled = true;
+  }
+
+  function ui(){
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    if (O.bottom) document.documentElement.style.setProperty('--fk-b', O.bottom + 'px');
+    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fk-fab';
+    fab.textContent = '찾기 ★'; fab.setAttribute('aria-label', '키워드 찾기와 즐겨찾기 (단축키 /)');
+    document.body.appendChild(fab);
+    panel = document.createElement('div'); panel.className = 'fk-panel'; panel.hidden = true;
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '키워드 찾기');
+    panel.innerHTML = '<div class="fk-top"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(O.placeholder || '키워드 입력 (예: 시제, 카페)') + '" aria-label="찾을 키워드">' +
+      '<button type="button" class="fk-btn" data-fk="favhere" title="찾기 창을 열기 전 보던 곳을 즐겨찾기에 저장">★ 보던 곳 저장</button><button type="button" class="fk-btn" data-fk="close">닫기</button></div>' +
+      '<p class="fk-info" role="status"></p><div class="fk-list"></div>';
+    document.body.appendChild(panel);
+    input = panel.querySelector('input'); list = panel.querySelector('.fk-list'); info = panel.querySelector('.fk-info');
+    bar = document.createElement('div'); bar.className = 'fk-bar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '찾기 결과 이동');
+    bar.innerHTML = '<span class="fk-q"></span>' +
+      '<button type="button" class="fk-btn" data-fk="prev" aria-label="이전 결과">‹ 이전</button><span class="fk-n"></span>' +
+      '<button type="button" class="fk-btn" data-fk="next" aria-label="다음 결과">다음 ›</button>' +
+      '<button type="button" class="fk-btn" data-fk="list">목록</button>' +
+      '<button type="button" class="fk-btn" data-fk="favcur" aria-label="이곳을 즐겨찾기에 저장">★</button>' +
+      '<button type="button" class="fk-btn pri" data-fk="back">보던 곳으로</button>' +
+      '<button type="button" class="fk-btn" data-fk="stay" aria-label="여기서 계속 읽기">여기 머물기</button>';
+    document.body.appendChild(bar);
+
+    fab.addEventListener('click', open);
+    input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(search, 160); });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); search(); if (res.length) jump(0); }
+      if (e.key === 'Escape') closePanel();
+    });
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('[data-fk]'); if (b){ act(b.getAttribute('data-fk')); return; }
+      var fd = e.target.closest('[data-favdel]'); if (fd){ var a = favs(); a.splice(+fd.getAttribute('data-favdel'), 1); favPut(a); search(); return; }
+      var fv = e.target.closest('[data-fav]'); if (fv){ favGo(+fv.getAttribute('data-fav')); return; }
+      var r = e.target.closest('.fk-r'); if (r) jump(+r.getAttribute('data-i'));
+    });
+    document.addEventListener('keydown', function(e){
+      var tag = (e.target.tagName || '').toLowerCase();
+      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable && panel.hidden){ e.preventDefault(); open(); }
+    });
+  }
+
+  function open(){
+    if (!back){ var tb = bar.hidden ? topBlock() : null; back = { y: window.pageYOffset, s: O.snapshot ? O.snapshot() : null, el: tb }; }
+    bar.hidden = true; panel.hidden = false; fab.hidden = true;
+    document.documentElement.style.overflow = 'hidden';
+    if (!input.value){ try { input.value = sessionStorage.getItem(KEY) || ''; } catch(e){} }
+    search(); input.focus(); input.select();
+  }
+  function closePanel(){
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    if (idx >= 0 && back){ bar.hidden = false; } else { fab.hidden = false; if (!res.length || idx < 0) back = null; }
+  }
+
+  function search(){
+    var q = low(input.value); lastQ = input.value;
+    try { sessionStorage.setItem(KEY, input.value); } catch(e){}
+    terms = q ? q.split(' ').filter(Boolean) : [];
+    res = []; idx = -1;
+    if (!terms.length){ list.innerHTML = favList(); info.textContent = '찾을 키워드를 입력하세요. 결과를 누르면 그곳으로 가고, "보던 곳으로"를 누르면 지금 보던 곳으로 돌아옵니다.'; return; }
+    var src = (O.extra || []).map(function(x){ return { label: x.label, text: x.text, href: x.href }; })
+      .concat(O.items ? O.items() : domItems());
+    src.forEach(function(it){
+      var t = low(it.text + ' ' + (it.href ? it.label : ''));
+      if (terms.every(function(term){ return t.indexOf(term) >= 0; })) res.push(it);
+    });
+    var shown = res.slice(0, 80);
+    info.textContent = res.length ? res.length + '곳에서 찾았습니다' + (res.length > 80 ? ' (앞 80곳 표시 — 키워드를 더 넣어 좁혀 보세요)' : '') : '"' + norm(input.value) + '" 이(가) 이 페이지에 없습니다.';
+    list.innerHTML = shown.map(function(it, i){
+      return '<button type="button" class="fk-r" data-i="' + i + '"><small>' + esc(it.label || '') + (it.href ? ' · 새 창' : '') + '</small>' + snippet(it.text, terms) + '</button>';
+    }).join('');
+  }
+
+  function closeOpened(){ opened.forEach(function(d){ d.open = false; }); opened = []; }
+
+  function jump(i){
+    if (i < 0 || i >= res.length) return;
+    var it = res[i];
+    if (it.href){ window.open(it.href, '_blank', 'noopener'); return; }
+    idx = i; unmark(); closeOpened();
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    var el = it.go(); if (!el) return;
+    for (var d = el.parentElement; d; d = d.parentElement){ if (d.tagName === 'DETAILS' && !d.open){ d.open = true; opened.push(d); } }
+    if (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open){ el.parentElement.open = true; opened.push(el.parentElement); }
+    if (el.classList.contains('veil')) el.classList.remove('veil');
+    mark(el, terms); el.classList.add('fk-cur');
+    var hd = document.querySelector('header.top, header'), off = hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - off - Math.max(60, (window.innerHeight - off) * 0.25);
+    window.scrollTo(0, Math.max(0, y));
+    fab.hidden = true; bar.hidden = false;
+    bar.querySelector('.fk-q').textContent = (lastQ.charAt(0) === '★' ? norm(lastQ) : '찾는 말: ' + norm(lastQ) + (it.label ? ' · ' + it.label : ''));
+    bar.querySelector('.fk-n').textContent = (i + 1) + ' / ' + res.length;
+    bar.querySelector('[data-fk="prev"]').disabled = i === 0;
+    bar.querySelector('[data-fk="next"]').disabled = i === res.length - 1;
+  }
+
+  function act(a){
+    if (a === 'close') return closePanel();
+    if (a === 'prev') return jump(idx - 1);
+    if (a === 'next') return jump(idx + 1);
+    if (a === 'list'){ bar.hidden = true; panel.hidden = false; document.documentElement.style.overflow = 'hidden'; input.focus(); return; }
+    if (a === 'back'){
+      unmark(); closeOpened(); bar.hidden = true; fab.hidden = false; idx = -1;
+      var b = back; back = null;
+      if (b){ if (O.restore && b.s) O.restore(b.s); window.scrollTo(0, b.y); }
+      return;
+    }
+    if (a === 'favhere'){ if (back) favAdd(back.el, back.y, back.s); else favAdd(topBlock(), window.pageYOffset, O.snapshot ? O.snapshot() : null); if (!terms.length) search(); return; }
+    if (a === 'favcur'){ var el = document.querySelector('.fk-cur'); favAdd(el, window.pageYOffset, O.snapshot ? O.snapshot() : null); return; }
+    if (a === 'stay'){ unmark(); opened = []; bar.hidden = true; fab.hidden = false; idx = -1; back = null; }
+  }
+
+  window.FindKit = {
+    blocks: blocks, labelOf: labelOf,
+    init: function(o){
+      O = o || {};
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
+    }
+  };
+})();
+
+</script>
+<script>
+FindKit.init({});
+</script>
+<!--/findkit-->
 <style id="quest-css">
 /* 퀘스트 모드 (quest.js) — style.css 토큰만 사용. q- 접두 */
 .q-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
@@ -3021,307 +3397,48 @@ revSync(); applyMode(); refresh(); hashOpen(); onScroll(); fkSync();
 }
 })();
 </script>
-
-<!--findkit-->
-<script>
-/* FindKit — 페이지 안 키워드 찾기 · 바로가기 · 보던 곳으로 돌아가기 (모든 아티팩트 공용)
-   사용: FindKit.init({ bottom:0, items:fn, snapshot:fn, restore:fn, extra:[...] })
-   - items(): [{label, text, go()}] — go 는 화면을 바꾸고 보여 줄 요소를 돌려준다. 없으면 본문 DOM 을 읽는다.
-   - snapshot()/restore(s): 탭·필터 같은 화면 상태 저장/복원. 스크롤 위치는 자동 처리.
-   - extra: 늘 검색되는 바로가기 [{label, text, href}] (다른 아티팩트 링크 등).
-   - 즐겨찾기(★): 보던 곳·찾은 곳을 여러 개 저장(localStorage). 빈 검색창 아래 목록에서 다시 간다. */
+<!--cx--><script>
+(function(){var CX={
+l1:v=>{const r=1000/v;return `로그 없이 ${r>=100?r.toFixed(0):r.toFixed(1)}, 로그 쓰면 <b>${Math.log(r).toFixed(2)}</b><br>`+(v==1000?'모든 문서에 있다. 구분에 쓸모가 없어 0점':v==1?'가장 드물다. 특징어일 수도, 오타일 수도 있다':v>=996?'거의 모든 문서에 있다. 0에 가깝다':v<=100?'드문 편이라 점수가 높다':'흔한 편이라 점수가 낮다')},
+l2:v=>`표의 줄 수 <b>1${['만','억','조','경','해','자'][v-1]}</b> (1 뒤에 0이 ${4*v}개)<br>`+(v==1?'이 정도는 셀 수 있다':v==2?'글이 많으면 자주 쓰는 줄은 채워진다':v==3?'글 1조 단어가 모두 달라야 겨우 찬다. 같은 말이 되풀이되니 빈 줄이 많다':`글 1조 단어로 채우는 줄은 많아야 ${['1만','1억','1조'][v-4]} 줄에 하나`),
+l3:v=>{const p=v/100,n=Math.hypot(p,1-p);return `배 = (${p.toFixed(2)}, ${(1-p).toFixed(2)})<br>사과와 <b>${(p/n).toFixed(2)}</b>, 트럭과 <b>${((1-p)/n).toFixed(2)}</b><br>`+(v==50?'어느 쪽도 아닌 어중간한 자리':v==0||v==100?'뜻이 하나뿐이면 정적 벡터로도 충분하다':(v>50?'과일':'탈것')+' 쪽으로 기울어 드물게 쓰인 뜻이 묻힌다')},
+l4:v=>{const p=v/100,q=1-p,F=[1,1,2,6,24,120],P=[p,q/4,q/4,q/4,q/4],g=(i,l,c,r)=>{if(i==4){c=[...c,l];r*=P[4]**l/F[l];const m=Math.max(...c);return c[0]==m?120*r/c.filter(x=>x==m).length:0}let s=0;for(let k=0;k<=l;k++)s+=g(i+1,l-k,[...c,k],r*P[i]**k/F[k]);return s};return `둘뿐 <b>${(100*(10*p**3*q*q+5*p**4*q+p**5)).toFixed(1)}%</b>, 흩어짐 <b>${(100*g(0,5,[],1)).toFixed(1)}%</b><br>`+(v==0?'늘 틀리면 몇 번을 풀어도 틀린다':v==100?'늘 맞히면 정확도는 그대로인데 비용만 5배':v<20?'둘 다 한 번 풀 때보다 나빠진다':v==20?'흩어져도 정확도는 그대로인데 비용만 5배. 둘뿐이면 나빠진다':v<50?'흩어질 때만 나아진다. 둘뿐이면 나빠진다':v==50?'둘뿐이면 정확도는 그대로인데 비용만 5배. 흩어지면 나아진다':'둘 다 나아진다. 대신 비용은 5배')},
+l5:v=>{const s=[113,93,77,62,50,45,40,36],n=['','u+g','u+n','h+ug','p+un','p+ug','hug+s','b+un'];return `글 길이 <b>${s[v]}칸</b>, 외울 조각 <b>${7+v}종</b><br>`+(v==0?'글자 하나가 한 칸이다':v==7?'단어 36개가 모두 한 칸씩. 더 합칠 쌍이 없다':`방금 ${n[v]}를 합쳐 ${s[v-1]-s[v]}칸 줄었다`)},
+l6:v=>{const g=v/10;return `정답 <b>${v-g}개</b><br>검색 탓 ${100-v}개, 생성 탓 ${g}개. `+(v==0?'모델이 아무리 좋아도 0개':v==100?'이제 고칠 곳은 생성이다':v==90?'이제 둘이 비슷하다':'검색부터 고칠 때')},
+l7:v=>{const r=2**v,n=8192*r,p=100*n/16777216;return `r = ${r.toLocaleString()}, 학습할 숫자 ${n.toLocaleString()}개<br>원래의 <b>${p<10?p.toFixed(2):p.toFixed(1)}%</b>. `+(v==0?'가장 얇다. 한 방향만 바꾼다':v<=6?'작은 노트 한 권 수준':v<11?'아끼는 폭이 줄어든다':v==11?'원래와 같다. 아낀 것이 없다':'오히려 원래보다 많다')},
+l8:v=>{let a=0,b=0;for(let i=0;i<v;i++){a+=1000+500*i;b+=1000+500*Math.min(i,2)}return `기록 전부 <b>${a.toLocaleString()}</b><br>최근 2개만 <b>${b.toLocaleString()}</b><br>`+(v<=3?'짧을 때는 둘이 같다':`전부 읽으면 ${(a/b).toFixed(1)}배`)},
+l9:v=>`A 먼저 ${50+v} 대 ${50-v}, B 먼저 ${50-v} 대 ${50+v}<br>합치면 <b>100 대 100</b>. `+(v==0?'덤이 없으면 순서를 안 바꿔도 같다':v==50?'내용은 안 보고 먼저 나온 답만 고르는 심판. 합은 같아도 채점은 쓸모없다':`한 번만 재면 실력 차이가 ${2*v}승으로 보인다`),
+l10:v=>`비용 <b>${370-9*v}원</b>, 틀린 답 <b>${v}개</b><br>`+(v==0?'정확히 나눴다. 전부 큰 모델(1,000원)보다 630원 싸다':v==30?'전부 작은 모델로 보낸 것과 같다. 가장 싸지만 어려운 질문은 다 틀린다':`${9*v}원을 더 아낀 대신 답 ${v}개가 틀렸다`)};
 (function(){
-  if (window.FindKit) return;
-  var CSS = '' +
-  '.fk-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + var(--fk-b,0px) + env(safe-area-inset-bottom,0px));z-index:60;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 14px var(--f-body,system-ui,sans-serif);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
-  '.fk-panel{position:fixed;inset:0;z-index:70;background:var(--bg,Canvas);color:var(--ink,CanvasText);display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif);padding-top:env(safe-area-inset-top,0px)}' +
-  '.fk-top{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line,#ccd);background:var(--surface,Canvas)}' +
-  '.fk-top input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--bg,Canvas);color:inherit}' +
-  '.fk-btn{border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 13px var(--f-body,system-ui,sans-serif);border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
-  '.fk-btn.pri{background:var(--accent,var(--a1,#2C4FE0));border-color:var(--accent,var(--a1,#2C4FE0));color:#fff}' +
-  '.fk-btn:disabled{opacity:.45;cursor:default}' +
-  '.fk-info{margin:0;padding:8px 16px;font-size:13px;color:var(--muted,GrayText)}' +
-  '.fk-list{flex:1;overflow:auto;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}' +
-  '.fk-r{display:block;width:100%;text-align:left;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);border-radius:10px;padding:9px 12px;font:15px/1.5 var(--f-body,system-ui,sans-serif);cursor:pointer}' +
-  '.fk-r small{display:block;font-size:12px;font-weight:600;color:var(--accent,var(--a1,#2C4FE0));margin-bottom:2px}' +
-  '.fk-r mark,.fk-hit{background:#ffe066;color:#111;border-radius:2px;padding:0 1px}' +
-  '.fk-cur{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:3px;border-radius:4px}' +
-  '.fk-bar{position:fixed;left:0;right:0;bottom:calc(var(--fk-b,0px));z-index:65;background:var(--surface,Canvas);color:var(--ink,CanvasText);border-top:2px solid var(--accent,var(--a1,#2C4FE0));box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-body,system-ui,sans-serif)}' +
-  '.fk-bar .fk-n{font:600 13px var(--f-mono,ui-monospace,monospace);min-width:52px;text-align:center}' +
-  '.fk-bar .fk-q{flex:1 1 100%;font-size:12px;color:var(--muted,GrayText);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-  '.fk-fab:focus-visible,.fk-btn:focus-visible,.fk-r:focus-visible{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:2px}' +
-  '.fk-fab[hidden],.fk-panel[hidden],.fk-bar[hidden]{display:none!important}' +
-  '.fk-favh{margin:6px 0 2px;font:700 14px var(--f-body,system-ui,sans-serif)}' +
-  '.fk-fr{display:flex;gap:6px;align-items:stretch}.fk-fr .fk-r{flex:1;min-width:0}' +
-  '.fk-fr .fk-del{flex:none;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--muted,GrayText);border-radius:10px;padding:0 12px;font-size:16px;cursor:pointer}' +
-  '.fk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--fk-b,0px));z-index:80;background:var(--ink,#222);color:var(--bg,#fff);padding:8px 14px;border-radius:999px;font:600 13px var(--f-body,system-ui,sans-serif);pointer-events:none}' +
-  '@media print{.fk-fab,.fk-bar,.fk-panel{display:none!important}}';
-
-  var BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,td,th,pre,summary,figcaption,blockquote,.script,.qen,.uses,.switch,.room';
-  var SKIP = 'script,style,noscript,#toc,nav,.fk-panel,.fk-bar,.fk-fab,.resume,.rec-tools,[aria-hidden="true"]';
-
-  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
-  function low(s){ return norm(s).toLowerCase(); }
-  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-  /* 본문에서 검색 단위 블록 모으기: 안쪽(가장 작은) 블록만 */
-  function blocks(root){
-    root = root || document.querySelector('main') || document.body;
-    var all = Array.prototype.slice.call(root.querySelectorAll(BLOCK));
-    return all.filter(function(el){
-      if (el.closest(SKIP)) return false;
-      var h = el.closest('[hidden]'); if (h && h !== root) return false;
-      if (!norm(el.textContent)) return false;
-      /* 안에 다른 블록이 있으면 그 블록이 대신 잡히므로 제외 (단, 자기 글자가 따로 있으면 유지) */
-      var inner = el.querySelector(BLOCK);
-      if (inner && !el.matches('summary,h1,h2,h3,h4,h5')){
-        var own = ''; el.childNodes.forEach(function(n){ if (n.nodeType === 3) own += n.textContent; });
-        if (!norm(own)) return false;
-      }
-      return true;
-    });
-  }
-  /* 블록이 속한 곳 이름 (섹션 제목 · 접힌 주제 이름) */
-  function labelOf(el){
-    var parts = [], d = el.closest('details');
-    var sec = el.closest('section,article,.card,.sec');
-    if (sec){
-      var h = sec.querySelector('h2,h3,h4');
-      var n = sec.querySelector('.lnum');
-      if (h && h !== el) parts.push((n ? norm(n.textContent) + ' · ' : '') + norm(h.textContent));
-    }
-    if (d){ var s = d.querySelector('summary'); if (s && s !== el && !s.contains(el)){ var tn = s.querySelector('.tname'); parts.push(norm((tn || s).textContent).slice(0, 40)); } }
-    if (!parts.length){
-      var prev = el, hh = null;
-      while (prev && !hh){
-        var p = prev.previousElementSibling;
-        while (p){ if (/^H[1-4]$/.test(p.tagName)){ hh = p; break; } var q = p.querySelector && p.querySelector('h2,h3'); if (q){ hh = q; break; } p = p.previousElementSibling; }
-        prev = prev.parentElement;
-      }
-      if (hh && hh !== el) parts.push(norm(hh.textContent));
-    }
-    return parts.join(' › ').slice(0, 80) || '본문';
-  }
-
-  function domItems(){
-    return blocks().map(function(el){ return { label: labelOf(el), text: el.textContent, go: function(){ return el; } }; });
-  }
-
-  /* 화면에 하이라이트 */
-  function unmark(){
-    Array.prototype.forEach.call(document.querySelectorAll('mark.fk-hit'), function(m){
-      var p = m.parentNode; if (!p) return; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.fk-cur'), function(e){ e.classList.remove('fk-cur'); });
-  }
-  function mark(el, terms){
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
-    while ((n = w.nextNode())) nodes.push(n);
-    nodes.forEach(function(t){
-      var s = t.nodeValue, ls = s.toLowerCase(), hits = [];
-      terms.forEach(function(term){ var i = 0; while ((i = ls.indexOf(term, i)) >= 0){ hits.push([i, i + term.length]); i += term.length; } });
-      if (!hits.length) return;
-      hits.sort(function(a,b){ return a[0]-b[0]; });
-      var frag = document.createDocumentFragment(), pos = 0;
-      hits.forEach(function(h){
-        if (h[0] < pos) return;
-        frag.appendChild(document.createTextNode(s.slice(pos, h[0])));
-        var m = document.createElement('mark'); m.className = 'fk-hit'; m.textContent = s.slice(h[0], h[1]); frag.appendChild(m);
-        pos = h[1];
-      });
-      frag.appendChild(document.createTextNode(s.slice(pos)));
-      t.parentNode.replaceChild(frag, t);
-    });
-  }
-  function snippet(text, terms){
-    var t = norm(text), lt = t.toLowerCase(), i = lt.indexOf(terms[0]); if (i < 0) i = 0;
-    var a = Math.max(0, i - 30), b = Math.min(t.length, i + terms[0].length + 60);
-    var s = (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
-    var h = esc(s);
-    terms.forEach(function(term){
-      var re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-      h = h.replace(re, function(x){ return '<mark>' + x + '</mark>'; });
-    });
-    return h;
-  }
-
-  var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
-  var KEY = 'findkit:' + location.pathname;
-  var FT = document.querySelector('meta[name="findkit-title"]');
-  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
-
-  /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
-  function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
-  function favPut(a){ try { localStorage.setItem(FKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
-  function keyOf(el){ return norm(el.textContent).slice(0, 100); }
-  function headOff(){ var hd = document.querySelector('header.top, header'); return hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0; }
-  function topBlock(){
-    var off = headOff(), bs = blocks();
-    for (var i = 0; i < bs.length; i++){ var r = bs[i].getBoundingClientRect(); if (r.height && r.bottom > off + 8 && r.top < window.innerHeight) return bs[i]; }
-    return null;
-  }
-  function toast(msg){
-    var t = document.createElement('div'); t.className = 'fk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
-    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1800);
-  }
-  function favAdd(el, y, snap){
-    var a = favs(), k = el ? keyOf(el) : '';
-    var t = el ? (labelOf(el) + ' — ' + norm(el.textContent).slice(0, 40)) : ('위치 ' + Math.round(y));
-    if (a.some(function(f){ return k ? f.k === k : Math.abs(f.y - y) < 40; })){ toast('이미 즐겨찾기에 있습니다'); return; }
-    a.unshift({ t: t, k: k, y: Math.round(y), s: snap || null, d: new Date().toISOString().slice(0, 10) });
-    toast(favPut(a.slice(0, 50)) ? '★ 즐겨찾기에 저장했습니다' : '이 화면에서는 저장할 수 없습니다');
-  }
-  function favList(){
-    var a = favs();
-    if (!a.length) return '<p class="fk-info">★ 즐겨찾기가 비어 있습니다. 위 "★ 보던 곳 저장"이나 찾은 곳에서 "★"를 누르면 여기에 모입니다.</p>';
-    return '<p class="fk-favh">★ 즐겨찾기 ' + a.length + '</p>' + a.map(function(f, i){
-      return '<div class="fk-fr"><button type="button" class="fk-r" data-fav="' + i + '"><small>' + esc(f.d || '') + '</small>' + esc(f.t || '') + '</button>' +
-        '<button type="button" class="fk-del" data-favdel="' + i + '" aria-label="즐겨찾기에서 빼기: ' + esc(f.t || '') + '">×</button></div>';
-    }).join('');
-  }
-  function favGo(i){
-    var f = favs()[i]; if (!f) return;
-    var hit = null;
-    if (f.k){
-      if (O.restore && f.s) O.restore(f.s);
-      var src = O.items ? O.items() : domItems();
-      for (var j = 0; j < src.length && !hit; j++){ if (!src[j].href && norm(src[j].text).slice(0, 100) === f.k) hit = src[j]; }
-    }
-    if (hit){ res = [hit]; terms = []; lastQ = '★ ' + (f.t || ''); jump(0); return; }
-    idx = 0; res = []; unmark(); closeOpened();
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    if (O.restore && f.s) O.restore(f.s);
-    window.scrollTo(0, f.y || 0);
-    fab.hidden = true; bar.hidden = false;
-    bar.querySelector('.fk-q').textContent = '★ ' + (f.t || '');
-    bar.querySelector('.fk-n').textContent = '';
-    bar.querySelector('[data-fk="prev"]').disabled = true; bar.querySelector('[data-fk="next"]').disabled = true;
-  }
-
-  function ui(){
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    if (O.bottom) document.documentElement.style.setProperty('--fk-b', O.bottom + 'px');
-    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fk-fab';
-    fab.textContent = '찾기 ★'; fab.setAttribute('aria-label', '키워드 찾기와 즐겨찾기 (단축키 /)');
-    document.body.appendChild(fab);
-    panel = document.createElement('div'); panel.className = 'fk-panel'; panel.hidden = true;
-    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '키워드 찾기');
-    panel.innerHTML = '<div class="fk-top"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(O.placeholder || '키워드 입력 (예: 시제, 카페)') + '" aria-label="찾을 키워드">' +
-      '<button type="button" class="fk-btn" data-fk="favhere" title="찾기 창을 열기 전 보던 곳을 즐겨찾기에 저장">★ 보던 곳 저장</button><button type="button" class="fk-btn" data-fk="close">닫기</button></div>' +
-      '<p class="fk-info" role="status"></p><div class="fk-list"></div>';
-    document.body.appendChild(panel);
-    input = panel.querySelector('input'); list = panel.querySelector('.fk-list'); info = panel.querySelector('.fk-info');
-    bar = document.createElement('div'); bar.className = 'fk-bar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '찾기 결과 이동');
-    bar.innerHTML = '<span class="fk-q"></span>' +
-      '<button type="button" class="fk-btn" data-fk="prev" aria-label="이전 결과">‹ 이전</button><span class="fk-n"></span>' +
-      '<button type="button" class="fk-btn" data-fk="next" aria-label="다음 결과">다음 ›</button>' +
-      '<button type="button" class="fk-btn" data-fk="list">목록</button>' +
-      '<button type="button" class="fk-btn" data-fk="favcur" aria-label="이곳을 즐겨찾기에 저장">★</button>' +
-      '<button type="button" class="fk-btn pri" data-fk="back">보던 곳으로</button>' +
-      '<button type="button" class="fk-btn" data-fk="stay" aria-label="여기서 계속 읽기">여기 머물기</button>';
-    document.body.appendChild(bar);
-
-    fab.addEventListener('click', open);
-    input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(search, 160); });
-    input.addEventListener('keydown', function(e){
-      if (e.key === 'Enter'){ e.preventDefault(); search(); if (res.length) jump(0); }
-      if (e.key === 'Escape') closePanel();
-    });
-    document.addEventListener('click', function(e){
-      var b = e.target.closest('[data-fk]'); if (b){ act(b.getAttribute('data-fk')); return; }
-      var fd = e.target.closest('[data-favdel]'); if (fd){ var a = favs(); a.splice(+fd.getAttribute('data-favdel'), 1); favPut(a); search(); return; }
-      var fv = e.target.closest('[data-fav]'); if (fv){ favGo(+fv.getAttribute('data-fav')); return; }
-      var r = e.target.closest('.fk-r'); if (r) jump(+r.getAttribute('data-i'));
-    });
-    document.addEventListener('keydown', function(e){
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable && panel.hidden){ e.preventDefault(); open(); }
-    });
-  }
-
-  function open(){
-    if (!back){ var tb = bar.hidden ? topBlock() : null; back = { y: window.pageYOffset, s: O.snapshot ? O.snapshot() : null, el: tb }; }
-    bar.hidden = true; panel.hidden = false; fab.hidden = true;
-    document.documentElement.style.overflow = 'hidden';
-    if (!input.value){ try { input.value = sessionStorage.getItem(KEY) || ''; } catch(e){} }
-    search(); input.focus(); input.select();
-  }
-  function closePanel(){
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    if (idx >= 0 && back){ bar.hidden = false; } else { fab.hidden = false; if (!res.length || idx < 0) back = null; }
-  }
-
-  function search(){
-    var q = low(input.value); lastQ = input.value;
-    try { sessionStorage.setItem(KEY, input.value); } catch(e){}
-    terms = q ? q.split(' ').filter(Boolean) : [];
-    res = []; idx = -1;
-    if (!terms.length){ list.innerHTML = favList(); info.textContent = '찾을 키워드를 입력하세요. 결과를 누르면 그곳으로 가고, "보던 곳으로"를 누르면 지금 보던 곳으로 돌아옵니다.'; return; }
-    var src = (O.extra || []).map(function(x){ return { label: x.label, text: x.text, href: x.href }; })
-      .concat(O.items ? O.items() : domItems());
-    src.forEach(function(it){
-      var t = low(it.text + ' ' + (it.href ? it.label : ''));
-      if (terms.every(function(term){ return t.indexOf(term) >= 0; })) res.push(it);
-    });
-    var shown = res.slice(0, 80);
-    info.textContent = res.length ? res.length + '곳에서 찾았습니다' + (res.length > 80 ? ' (앞 80곳 표시 — 키워드를 더 넣어 좁혀 보세요)' : '') : '"' + norm(input.value) + '" 이(가) 이 페이지에 없습니다.';
-    list.innerHTML = shown.map(function(it, i){
-      return '<button type="button" class="fk-r" data-i="' + i + '"><small>' + esc(it.label || '') + (it.href ? ' · 새 창' : '') + '</small>' + snippet(it.text, terms) + '</button>';
-    }).join('');
-  }
-
-  function closeOpened(){ opened.forEach(function(d){ d.open = false; }); opened = []; }
-
-  function jump(i){
-    if (i < 0 || i >= res.length) return;
-    var it = res[i];
-    if (it.href){ window.open(it.href, '_blank', 'noopener'); return; }
-    idx = i; unmark(); closeOpened();
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    var el = it.go(); if (!el) return;
-    for (var d = el.parentElement; d; d = d.parentElement){ if (d.tagName === 'DETAILS' && !d.open){ d.open = true; opened.push(d); } }
-    if (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open){ el.parentElement.open = true; opened.push(el.parentElement); }
-    if (el.classList.contains('veil')) el.classList.remove('veil');
-    mark(el, terms); el.classList.add('fk-cur');
-    var hd = document.querySelector('header.top, header'), off = hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0;
-    var y = el.getBoundingClientRect().top + window.pageYOffset - off - Math.max(60, (window.innerHeight - off) * 0.25);
-    window.scrollTo(0, Math.max(0, y));
-    fab.hidden = true; bar.hidden = false;
-    bar.querySelector('.fk-q').textContent = (lastQ.charAt(0) === '★' ? norm(lastQ) : '찾는 말: ' + norm(lastQ) + (it.label ? ' · ' + it.label : ''));
-    bar.querySelector('.fk-n').textContent = (i + 1) + ' / ' + res.length;
-    bar.querySelector('[data-fk="prev"]').disabled = i === 0;
-    bar.querySelector('[data-fk="next"]').disabled = i === res.length - 1;
-  }
-
-  function act(a){
-    if (a === 'close') return closePanel();
-    if (a === 'prev') return jump(idx - 1);
-    if (a === 'next') return jump(idx + 1);
-    if (a === 'list'){ bar.hidden = true; panel.hidden = false; document.documentElement.style.overflow = 'hidden'; input.focus(); return; }
-    if (a === 'back'){
-      unmark(); closeOpened(); bar.hidden = true; fab.hidden = false; idx = -1;
-      var b = back; back = null;
-      if (b){ if (O.restore && b.s) O.restore(b.s); window.scrollTo(0, b.y); }
+  'use strict';
+  var D = document;
+  D.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.cx-strip a');
+    if (!a) return;
+    var t = D.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    var h = D.querySelector('.cx-hit');
+    if (h) h.classList.remove('cx-hit');
+    t.classList.add('cx-hit');
+    for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    var les = t.closest('.lesson');
+    if (t.closest('.q-fold') && D.body.classList.contains('q-fast') && !les.classList.contains('q-open')){
+      /* 접힌 문단: 주소(#)를 바꾸면 퀘스트 엔진이 펼치고 단추 글도 고친다 */
+      if (location.hash === a.getAttribute('href')) history.replaceState(null, '', location.pathname + location.search);
       return;
     }
-    if (a === 'favhere'){ if (back) favAdd(back.el, back.y, back.s); else favAdd(topBlock(), window.pageYOffset, O.snapshot ? O.snapshot() : null); if (!terms.length) search(); return; }
-    if (a === 'favcur'){ var el = document.querySelector('.fk-cur'); favAdd(el, window.pageYOffset, O.snapshot ? O.snapshot() : null); return; }
-    if (a === 'stay'){ unmark(); opened = []; bar.hidden = true; fab.hidden = false; idx = -1; back = null; }
-  }
-
-  window.FindKit = {
-    blocks: blocks, labelOf: labelOf,
-    init: function(o){
-      O = o || {};
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
-    }
-  };
+    e.preventDefault();
+    t.scrollIntoView({ block: 'start' });
+  });
+  Object.keys(CX).forEach(function(k){
+    var p = D.querySelector('.cx-play[data-cx="' + k + '"]');
+    if (!p) return;
+    var i = p.querySelector('input'), o = p.querySelector('output');
+    function draw(){ o.innerHTML = CX[k](+i.value); }
+    i.addEventListener('input', draw);
+    draw();
+  });
 })();
-
-</script>
-<script>
-FindKit.init({});
-</script>
-<!--/findkit-->
-</body>
+})();
+</script><!--/cx--></body>
 </html>
