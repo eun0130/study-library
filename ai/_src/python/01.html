@@ -78,7 +78,7 @@ print(f"{0.256:.1%}")
     <div class="practice"><p class="pt">카페 거스름돈 계산기</p><p class="pm">준비물: 파이썬(Colab 또는 내 PC) · 약 10분</p><ol class="steps"><li>커피값과 낸 돈으로 거스름돈을 구합니다.<pre class="code"><code>price = 3700
 paid = 5000
 change = paid - price
-print(change)</code></pre><span class="out">예상 결과: 1300</span></li><li>거스름돈을 1000원, 500원, 100원 동전으로 나눕니다. <code>divmod(a, b)</code> 는 몫과 나머지를 한 번에 돌려줍니다.<pre class="code"><code>left = change
+print(change)</code></pre><span class="out">예상 결과: 1300</span></li><li>거스름돈을 1000원 지폐와 500원, 100원 동전으로 나눕니다. <code>divmod(a, b)</code> 는 몫과 나머지를 한 번에 돌려줍니다.<pre class="code"><code>left = change
 for coin in (1000, 500, 100):
     n, left = divmod(left, coin)
     print(f"{coin}원 {n}개")

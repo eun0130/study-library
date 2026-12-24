@@ -111,7 +111,7 @@
       <li><b>증강(augmentation)</b>: 학습 이미지를 뒤집기·자르기·밝기·색 변화·회전으로 늘립니다. 처음 보는 사진에도 잘 맞히게 돕습니다(일반화). 데이터가 적을 때 학습 데이터만 외우는 과적합을 줄입니다.</li>
       <li><b>고전 기법</b>: 에지 검출(Sobel, Canny), 블러(가우시안 필터), 허프 변환 등 사람이 설계한 필터입니다. CNN 은 이런 필터를 데이터에서 스스로 배운다고 보면 됩니다.</li>
     </ul>
-    <div class="trap"><b>자주 틀리는 함정</b> 증강은 라벨의 뜻을 바꾸지 않는 변환만 씁니다. 좌우 반전은 차선 분류에는 위험할 수 있고(왼쪽 차선이 오른쪽이 됨), 숫자 6 과 9 를 구분하는 문제에서는 상하 반전이 라벨을 깨뜨립니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b> 증강은 라벨의 뜻을 바꾸지 않는 변환만 씁니다. 좌우 반전은 차선 분류에는 위험할 수 있고(왼쪽 차선이 오른쪽이 됨), 숫자 6과 9를 구분하는 문제에서는 180도 회전이 라벨을 깨뜨립니다.</div>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
@@ -270,7 +270,7 @@ print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40
   </div>
 
   <div class="blk"><div class="lab">NMS 절차 손추적</div>
-    <p>같은 보행자에 대한 상자 4개: A(0.9), B(0.8), C(0.7), D(0.6). IoU 는 A-B 0.7, A-C 0.1, A-D 0.05, C-D 0.6 이라 하고 임계값은 0.5 입니다.</p>
+    <p>보행자 두 명에 그려진 상자 4개: A(0.9)·B(0.8)는 한 사람, C(0.7)·D(0.6)는 다른 사람. IoU 는 A-B 0.7, A-C 0.1, A-D 0.05, C-D 0.6 이라 하고 임계값은 0.5 입니다.</p>
     <details class="proc"><summary><span class="pid">1</span><span class="pn">점수 내림차순 정렬하고 최고점 선택</span></summary><div class="pbody"><p>A 를 결과에 넣고 목록에서 뺍니다.</p></div></details>
     <details class="proc"><summary><span class="pid">2</span><span class="pn">A 와 IoU 가 임계값 이상이면 제거</span></summary><div class="pbody"><p>B(0.7)는 제거, C(0.1)와 D(0.05)는 남습니다.</p></div></details>
     <details class="proc"><summary><span class="pid">3</span><span class="pn">남은 것 중 최고점을 선택하고 반복</span></summary><div class="pbody"><p>C 를 결과에 넣고 D 와 비교합니다. IoU 0.6 이상이므로 D 제거. 최종 결과는 A, C 입니다.</p></div></details>
@@ -337,7 +337,7 @@ for r, p in zip(rec, env):
     prev = r
 print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: [1.   0.5  0.67 0.5  0.6 ] 0.756</span></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> NMS 임계값을 0.5 에서 0.1 로 낮추고, 두 번째 쌍의 상자 위치를 서로 더 겹치게 바꿔 보세요. 남는 상자 수가 어떻게 바뀔까요?</p>
+      <p class="try"><b>바꿔 보기</b> 마지막 상자를 (35, 30, 45, 40)으로 옮겨 덜 겹치게 한 뒤 임계값 0.5와 0.1을 비교해 보세요.</p>
       <details><summary>결과 확인</summary><p>두 쌍의 IoU 는 약 0.82 라서 임계값 0.5 에서는 쌍마다 하나만 남고, 0.9 에서는 4개 모두 남습니다. AP 는 레슨 손계산 0.756 과 같습니다.</p></details>
     </div>
   </div>
@@ -478,7 +478,7 @@ print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: 
     <details class="proc"><summary><span class="pid">4</span><span class="pn">Transformer 인코더 통과</span></summary><div class="pbody"><p>셀프 어텐션(자기 자신 안에서 서로 보는 어텐션)이 모든 패치 쌍을 봅니다. 196개 패치끼리의 쌍은 196² = 38,416 개입니다. 해상도를 높이면 쌍의 수가 제곱으로 늘어납니다.</p></div></details>
     <div class="tbl"><table>
       <tr><th>구분</th><th>CNN</th><th>ViT</th></tr>
-      <tr><td class="id">귀납 편향</td><td>지역성·평행이동 불변이 구조에 내장</td><td>거의 없음, 데이터로 배움</td></tr>
+      <tr><td class="id">귀납 편향</td><td>지역성·평행이동 등변(물체가 옮겨 가면 특징도 따라 옮겨 감)이 구조에 내장</td><td>거의 없음, 데이터로 배움</td></tr>
       <tr><td class="id">작은 데이터</td><td>유리</td><td>불리, 대규모 사전학습 필요</td></tr>
       <tr><td class="id">시야</td><td>층을 쌓아야 넓어짐</td><td>첫 층부터 전역</td></tr>
     </table></div>
@@ -1286,7 +1286,7 @@ for t in range(1000):
 print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: [54, 32, 914] [0.22, 0.44, 0.7]</span></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> ε 를 0 으로 바꾸고 시드(난수의 시작 값)를 몇 개 바꿔 돌려 보세요. 가장 좋은 팔(0.7)을 못 찾는 경우가 생기나요?</p>
-      <details><summary>결과 확인</summary><p>NDCG 는 0.985 와 0.679, AP 는 0.833 입니다. 밴딧 출력은 [54, 32, 914] 와 [0.22, 0.44, 0.7] 로, 마지막 팔을 가장 많이 당기고 값이 0.7 근처로 모입니다. ε = 0 이면 처음에 운 좋게 보상을 준 팔에 계속 매달릴 수 있습니다.</p></details>
+      <details><summary>결과 확인</summary><p>NDCG 는 0.985 와 0.679, AP 는 0.833 입니다. 밴딧 출력은 [54, 32, 914] 와 [0.22, 0.44, 0.7] 로, 마지막 팔을 가장 많이 당기고 값이 0.7 근처로 모입니다. ε = 0이면 처음에 평균이 모두 0이라 맨 앞의 팔만 계속 당깁니다. 더 좋은 팔이 있어도 찾지 못합니다.</p></details>
     </div>
   </div>
 
@@ -1820,7 +1820,7 @@ print(round(float(p), 3), grad.round(3))</code></pre><span class="out">예상 �
     print(eps, xa.round(2), round(float(sig(w @ xa)), 3))</code></pre><span class="out">예상 결과: 0.0 [0.5 0.2 0.4] 0.731<br>0.3 [0.2 0.5 0.1] 0.488<br>1.0 [-0.5  1.2 -0.6] 0.076</span></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> y 를 0 으로 바꾸면 기울기 부호와 결과 확률이 어떻게 달라질까요?</p>
-      <details><summary>결과 확인</summary><p>처음 확률 0.731 이 eps 0.3 에서 0.488 로 내려가, 0.5 를 기준으로 예측이 뒤집힙니다. eps 1.0 에서는 0.076 이 됩니다. 입력을 조금만 바꿔도 확신이 크게 흔들립니다.</p></details>
+      <details><summary>결과 확인</summary><p>처음 확률 0.731 이 eps 0.3 에서 0.488 로 내려가, 0.5 를 기준으로 예측이 뒤집힙니다. eps 1.0 에서는 0.076 이 됩니다. 정해진 방향으로 바꾸면 확신이 크게 흔들립니다. 여기서는 원리가 보이도록 변화를 크게 잡았습니다.</p></details>
     </div>
   </div>
 

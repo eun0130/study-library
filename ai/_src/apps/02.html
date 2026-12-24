@@ -61,7 +61,7 @@
   </div>
 
   <div class="blk"><div class="lab">NMS 절차 손추적</div>
-    <p>같은 보행자에 대한 상자 4개: A(0.9), B(0.8), C(0.7), D(0.6). IoU 는 A-B 0.7, A-C 0.1, A-D 0.05, C-D 0.6 이라 하고 임계값은 0.5 입니다.</p>
+    <p>보행자 두 명에 그려진 상자 4개: A(0.9)·B(0.8)는 한 사람, C(0.7)·D(0.6)는 다른 사람. IoU 는 A-B 0.7, A-C 0.1, A-D 0.05, C-D 0.6 이라 하고 임계값은 0.5 입니다.</p>
     <details class="proc"><summary><span class="pid">1</span><span class="pn">점수 내림차순 정렬하고 최고점 선택</span></summary><div class="pbody"><p>A 를 결과에 넣고 목록에서 뺍니다.</p></div></details>
     <details class="proc"><summary><span class="pid">2</span><span class="pn">A 와 IoU 가 임계값 이상이면 제거</span></summary><div class="pbody"><p>B(0.7)는 제거, C(0.1)와 D(0.05)는 남습니다.</p></div></details>
     <details class="proc"><summary><span class="pid">3</span><span class="pn">남은 것 중 최고점을 선택하고 반복</span></summary><div class="pbody"><p>C 를 결과에 넣고 D 와 비교합니다. IoU 0.6 이상이므로 D 제거. 최종 결과는 A, C 입니다.</p></div></details>
@@ -128,7 +128,7 @@ for r, p in zip(rec, env):
     prev = r
 print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: [1.   0.5  0.67 0.5  0.6 ] 0.756</span></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> NMS 임계값을 0.5 에서 0.1 로 낮추고, 두 번째 쌍의 상자 위치를 서로 더 겹치게 바꿔 보세요. 남는 상자 수가 어떻게 바뀔까요?</p>
+      <p class="try"><b>바꿔 보기</b> 마지막 상자를 (35, 30, 45, 40)으로 옮겨 덜 겹치게 한 뒤 임계값 0.5와 0.1을 비교해 보세요.</p>
       <details><summary>결과 확인</summary><p>두 쌍의 IoU 는 약 0.82 라서 임계값 0.5 에서는 쌍마다 하나만 남고, 0.9 에서는 4개 모두 남습니다. AP 는 레슨 손계산 0.756 과 같습니다.</p></details>
     </div>
   </div>

@@ -41,4 +41,6 @@
 11. 따라 하는 실습은 실제로 못 하는 환경일 수 있다. 단계마다 접힌 "풀이 과정"(코드가 하는 일 + 손 계산)을 넣고 `바꿔 보기`도 풀어 준다. 모든 AI 책에 적용.
 - 처리: basic 실습 48단계 + 바꿔 보기 10개 완료.
 - 처리 (2026-12-24): math, ml, dl, llm 40레슨 완료. 책마다 다른 에이전트 적대적 리뷰 지적 반영(math 24, dl 12, llm 23, ml 25건), 본문의 부정확한 곳도 수정(math 2, dl 3, llm 1, ml 3곳). 미확인: torch 실습(math l10 일부, dl l5~l10)은 PC에 torch가 없어 실행 못 함.
-- 다음: python, algo, apps, mlops, robot, ontology, rag, cert, 나머지.
+- 처리 (2026-12-24): python, algo, apps, mlops 40레슨 완료. 다른 에이전트 적대적 리뷰 지적 반영, 본문 오류도 수정(python 4, algo 5, apps 6, mlops 3곳과 그에 딸린 문장). 미확인: python l9 torch, l6 그래프 그리기는 PC에 패키지가 없어 실행 못 함.
+- 검사 도구: check.py 화면 찍기를 종류별 한 장으로 바꿈(PC가 바쁠 때 멈추던 문제).
+- 다음: robot, ontology, rag, cert, 나머지.

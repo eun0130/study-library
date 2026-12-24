@@ -249,7 +249,33 @@ ul.more li b{color:var(--accent)}
 .trap b{display:block;margin-bottom:2px}
 
 </style>
-</head>
+<!--cx--><style>
+.cx-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px}
+.cx-strip a{color:inherit;text-decoration:none;font-size:14.5px;line-height:1.45;border-radius:6px}
+.cx-strip b{color:var(--accent)}
+.cx-pic{display:block;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background-color:#fff;background-repeat:no-repeat}
+.cx-strip .cx-pic{margin-bottom:5px}
+.cx-in{float:right;width:96px;margin:2px 0 8px 12px;scroll-margin-top:84px}
+:has(>.cx-in)::after{content:"";display:block;clear:both}
+.cx-in.cx-hit{outline:3px solid var(--accent);outline-offset:2px}
+.cx-more{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.cx-more h3{margin:0 0 6px}
+.cx-more th,.cx-more td:first-child,.cx-more .nw td{white-space:nowrap}
+.cx-more td{font-variant-numeric:tabular-nums}
+.practice .cx-solve{margin:8px 0 4px;font-size:15px}
+.cx-solve summary{padding:10px 0}
+.cx-solve ol{margin:2px 0 6px;padding-left:1.4em}
+.cx-solve li{margin:5px 0}
+.cx-solve p{margin:4px 0}
+.cx-play{clear:both;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.cx-play label{display:block;font-weight:600}
+.cx-play input{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent)}
+.cx-play input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cx-play output{display:block;min-height:3.4em;font-variant-numeric:tabular-nums}
+.cx-play output b{color:var(--accent)}
+@media (min-width:640px){.cx-strip{grid-template-columns:repeat(4,1fr)}}
+@media print{.cx-play{display:none}}
+</style><!--/cx--></head>
 <body data-key="ai-apps-study-v1">
 <header class="top">
   <div class="wrap">
@@ -297,14 +323,14 @@ ul.more li b{color:var(--accent)}
 <section class="lesson" id="l1">
   <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
   <h2>이미지와 비전 과제</h2>
-  <p class="hook">컴퓨터에게 고양이 사진은 그림이 아니라 숫자표입니다. 224×224 컬러 사진 한 장은 150,528 개의 숫자입니다. 이 숫자 더미에서 어떻게 고양이를 찾아낼까요?</p>
+  <p class="hook">컴퓨터에게 고양이 사진은 그림이 아니라 숫자표입니다. 224×224 컬러 사진 한 장은 150,528 개의 숫자입니다. 이 숫자 더미에서 어떻게 고양이를 찾아낼까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l1-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 0%"></span>컴퓨터에게 사진은 그림이 아니라 <b>숫자 덩어리</b>다</a><a href="#l1-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span>한 줄 요약, 네모, 색칠. <b>답의 모양</b>이 다르다</a><a href="#l1-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span>3×2칸 컬러 사진은 세 장이라 숫자가 <b>18개</b></a><a href="#l1-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 0%"></span>해상도가 높으면 <b>작은 물체</b>가 보이지만 계산이 는다</a><a href="#l1-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 20%"></span>의미 분할은 한 덩어리, 인스턴스는 <b>한 대씩</b></a><a href="#l1-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span>뒤집고, 자르고, 어둡게 해 <b>연습 사진</b>을 늘린다</a><a href="#l1-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span>정답이 다섯 후보에도 없던 비율. 2위 26.2%, 우승 <b>15.3%</b></a><a href="#l1-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 20%"></span>두 배 멀어지면 사람은 <b>절반 크기</b>로 찍힌다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>자동차 전방 카메라는 1초에 30장 가까운 사진을 찍습니다. 컴퓨터에게 사진은 그림이 아니라 <b>숫자 덩어리</b>일 뿐입니다. 이 숫자에서 "앞에 보행자가 있다"를 뽑아내려면 먼저 이미지가 어떤 숫자 구조인지 알아야 합니다. 또 "무엇을 알아내고 싶은지"에 따라 문제 이름이 어떻게 나뉘는지도 알아야 합니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l1-c0" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>자동차 전방 카메라는 1초에 30장 가까운 사진을 찍습니다. 컴퓨터에게 사진은 그림이 아니라 <b>숫자 덩어리</b>일 뿐입니다. 이 숫자에서 "앞에 보행자가 있다"를 뽑아내려면 먼저 이미지가 어떤 숫자 구조인지 알아야 합니다. 또 "무엇을 알아내고 싶은지"에 따라 문제 이름이 어떻게 나뉘는지도 알아야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>이미지는 아주 큰 모눈종이입니다. 칸마다 색 농도를 적어 둔 숫자표이고, 컬러 사진은 빨강·초록·파랑 모눈종이 세 장을 겹친 것입니다. 비전 과제는 이 모눈종이를 보고 "한 줄로 요약해라(분류)", "물건에 네모를 쳐라(검출)", "칸마다 색칠해라(분할)"처럼 <b>요구하는 답의 모양</b>만 다릅니다. 한계: 사람은 모눈종이를 한 번에 "그림"으로 보지만, 컴퓨터는 이웃 칸이 서로 어떤 관계인지를 학습으로 배워야 합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l1-c1" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>이미지는 아주 큰 모눈종이입니다. 칸마다 색 농도를 적어 둔 숫자표이고, 컬러 사진은 빨강·초록·파랑 모눈종이 세 장을 겹친 것입니다. 비전 과제는 이 모눈종이를 보고 "한 줄로 요약해라(분류)", "물건에 네모를 쳐라(검출)", "칸마다 색칠해라(분할)"처럼 <b>요구하는 답의 모양</b>만 다릅니다. 한계: 사람은 모눈종이를 한 번에 "그림"으로 보지만, 컴퓨터는 이웃 칸이 서로 어떤 관계인지를 학습으로 배워야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -316,7 +342,7 @@ ul.more li b{color:var(--accent)}
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 가로 3칸, 세로 2칸짜리 흑백 모눈종이가 있고 칸마다 밝기 숫자가 적혀 있습니다. 칸은 3×2 = 6개입니다. 컬러 사진이면 같은 모눈종이가 빨강·초록·파랑 세 장이라 숫자는 6×3 = 18개입니다.</p><p>이 사진에 「고양이」라고 한 줄만 적으면 분류, 고양이 둘레에 네모를 치면 검출, 칸마다 고양이인지 색칠하면 분할입니다. 이 모눈종이 숫자 덩어리가 곧 <b>H×W×C 텐서</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l1-c2" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><p><b>가상 예시</b> 가로 3칸, 세로 2칸짜리 흑백 모눈종이가 있고 칸마다 밝기 숫자가 적혀 있습니다. 칸은 3×2 = 6개입니다. 컬러 사진이면 같은 모눈종이가 빨강·초록·파랑 세 장이라 숫자는 6×3 = 18개입니다.</p><p>이 사진에 「고양이」라고 한 줄만 적으면 분류, 고양이 둘레에 네모를 치면 검출, 칸마다 고양이인지 색칠하면 분할입니다. 이 모눈종이 숫자 덩어리가 곧 <b>H×W×C 텐서</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -335,9 +361,14 @@ ul.more li b{color:var(--accent)}
       <tr><td class="id">1920×1080 RGB</td><td>1920×1080×3 = 6,220,800 바이트 (약 5.9 MiB)</td></tr>
       <tr><td class="id">640×480 흑백</td><td>640×480×1 = 307,200 바이트</td></tr>
     </table></div>
-    <p>해상도(resolution)는 W×H 픽셀 수입니다. 높을수록 작은 물체가 보이지만 계산량과 메모리가 늘어납니다. 차량 카메라로 먼 거리의 보행자를 보려면 해상도가 필요합니다. 하지만 엣지 칩(차 안에 들어가는 작은 연산 칩)은 쓸 수 있는 자원이 적어 이를 막습니다(레슨 8).</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l1-c3" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx-->해상도(resolution)는 W×H 픽셀 수입니다. 높을수록 작은 물체가 보이지만 계산량과 메모리가 늘어납니다. 차량 카메라로 먼 거리의 보행자를 보려면 해상도가 필요합니다. 하지만 엣지 칩(차 안에 들어가는 작은 연산 칩)은 쓸 수 있는 자원이 적어 이를 막습니다(레슨 8).</p>
     <div class="note"><b>숫자 예제</b> 한 줄 픽셀 [10, 10, 10, 50, 50, 50] 에 커널(작은 필터 숫자 묶음) [-1, 0, 1] 을 겹쳐 곱해 더하면 가운데 위치마다 (오른쪽 값 − 왼쪽 값)이 나옵니다. 위치 2: 10−10=0, 위치 3: 50−10=40, 위치 4: 50−10=40, 위치 5: 50−50=0. 값이 갑자기 바뀌는 곳(에지, 곧 경계선)에서만 큰 수가 나옵니다. 이것이 <b>필터링</b>의 원리입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l1-c7" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>멀리 있는 보행자는 몇 픽셀일까</h3>
+<p>본문은 "먼 보행자를 보려면 해상도가 필요하다"고 했습니다. 얼마나 작아지는지 세어 보겠습니다. 카메라 안에 맺히는 크기는 거리에 반비례합니다. 거리가 2배면 크기는 절반입니다.</p>
+<p><b>가상 예시</b> 1 m짜리 물체가 1 m 앞에 있으면 1,000픽셀로 찍히는 카메라가 있습니다. 이 1,000을 초점 거리(픽셀 단위)라고 부릅니다. 키 1.7 m인 사람이 10 m 앞에 있으면 1,000 × 1.7 ÷ 10 = 170픽셀입니다.</p>
+<div class="tbl"><table><tr><th>거리</th><th>원본에서 키</th><th>반으로 줄이면</th></tr><tr><td>10 m</td><td>170픽셀</td><td>85픽셀</td></tr><tr><td>20 m</td><td>85픽셀</td><td>약 43픽셀</td></tr><tr><td><b>40 m</b></td><td><b>약 43픽셀</b></td><td><b>약 21픽셀</b></td></tr><tr><td>80 m</td><td>약 21픽셀</td><td>약 11픽셀</td></tr></table></div>
+<p>오른쪽 열은 계산을 줄이려고 사진의 가로와 세로를 반으로 줄인 경우입니다. 한 줄 아래의 원본과 값이 같습니다. 물체가 찍히는 <b>픽셀 크기만</b> 보면 두 배 멀리 보낸 것과 같습니다.</p>
+<p>대신 처리할 픽셀은 가로 절반, 세로 절반이라 4분의 1로 줄어듭니다. 멀리 보기와 빨리 계산하기가 맞바꿈인 이유입니다. 거꾸로 픽셀과 거리로 실제 위치를 구하는 식은 <a href="robot.html#l8">로봇 책 레슨 8</a>에 있습니다.</p><div class="cx-play" data-cx="l1"><label for="l1-in">보행자까지의 거리를 바꿔 보세요 (m, 키 1.7 m)</label><input id="l1-in" type="range" min="5" max="100" step="5" value="40"><output for="l1-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">비전 과제 비교표</div>
     <div class="tbl"><table>
@@ -351,7 +382,7 @@ ul.more li b{color:var(--accent)}
       <tr><td class="id">추적</td><td>프레임 간 같은 ID</td><td>차량 3번이 다음 프레임에서도 3번</td></tr>
     </table></div>
     <ul class="plain">
-      <li><b>의미 분할(semantic)</b>은 같은 클래스면 한 덩어리입니다. 차 두 대가 붙어 있어도 구분하지 않습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c4" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><b>의미 분할(semantic)</b>은 같은 클래스면 한 덩어리입니다. 차 두 대가 붙어 있어도 구분하지 않습니다.</li>
       <li><b>인스턴스 분할</b>은 셀 수 있는 물체에만 개별 마스크(색칠한 영역)를 만듭니다. 하늘·도로 같은 배경(stuff)은 다루지 않습니다.</li>
       <li><b>파놉틱 분할(panoptic)</b>은 배경(stuff)과 물체(thing)를 모두 포함해 모든 픽셀에 클래스(종류)와 인스턴스 ID(개체 번호)를 줍니다.</li>
     </ul>
@@ -361,14 +392,14 @@ ul.more li b{color:var(--accent)}
   <div class="blk"><div class="lab">전처리와 증강, 고전 기법</div>
     <ul class="plain">
       <li><b>리사이즈·정규화</b>: 먼저 입력 크기를 맞춥니다. 그다음 픽셀을 0~1 로 나누고 (x − 평균) / 표준편차로 값의 크기를 맞춥니다. 예: 픽셀 200 은 200/255 ≈ 0.784 입니다.</li>
-      <li><b>증강(augmentation)</b>: 학습 이미지를 뒤집기·자르기·밝기·색 변화·회전으로 늘립니다. 처음 보는 사진에도 잘 맞히게 돕습니다(일반화). 데이터가 적을 때 학습 데이터만 외우는 과적합을 줄입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c5" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>증강(augmentation)</b>: 학습 이미지를 뒤집기·자르기·밝기·색 변화·회전으로 늘립니다. 처음 보는 사진에도 잘 맞히게 돕습니다(일반화). 데이터가 적을 때 학습 데이터만 외우는 과적합을 줄입니다.</li>
       <li><b>고전 기법</b>: 에지 검출(Sobel, Canny), 블러(가우시안 필터), 허프 변환 등 사람이 설계한 필터입니다. CNN 은 이런 필터를 데이터에서 스스로 배운다고 보면 됩니다.</li>
     </ul>
-    <div class="trap"><b>자주 틀리는 함정</b> 증강은 라벨의 뜻을 바꾸지 않는 변환만 씁니다. 좌우 반전은 차선 분류에는 위험할 수 있고(왼쪽 차선이 오른쪽이 됨), 숫자 6 과 9 를 구분하는 문제에서는 상하 반전이 라벨을 깨뜨립니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b> 증강은 라벨의 뜻을 바꾸지 않는 변환만 씁니다. 좌우 반전은 차선 분류에는 위험할 수 있고(왼쪽 차선이 오른쪽이 됨), 숫자 6과 9를 구분하는 문제에서는 180도 회전이 라벨을 깨뜨립니다.</div>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>AlexNet 과 ImageNet 대회</b>2012년 ILSVRC(ImageNet 대규모 인식 대회)에서 AlexNet 은 top-5 오류율(정답을 다섯 후보 안에 못 넣은 비율) 15.3% 를 기록했고 2위는 26.2% 였습니다. 이 차이가 딥러닝이 비전의 주류가 되는 계기로 평가됩니다. 교훈: 같은 과제라도 데이터, GPU, 구조가 함께 갖춰졌을 때 도약이 일어났습니다.<small class="src">출처: Krizhevsky, Sutskever, Hinton, ImageNet Classification with Deep Convolutional Neural Networks, NIPS 2012</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l1-c6" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>AlexNet 과 ImageNet 대회</b>2012년 ILSVRC(ImageNet 대규모 인식 대회)에서 AlexNet 은 top-5 오류율(정답을 다섯 후보 안에 못 넣은 비율) 15.3% 를 기록했고 2위는 26.2% 였습니다. 이 차이가 딥러닝이 비전의 주류가 되는 계기로 평가됩니다. 교훈: 같은 과제라도 데이터, GPU, 구조가 함께 갖춰졌을 때 도약이 일어났습니다.<small class="src">출처: Krizhevsky, Sutskever, Hinton, ImageNet Classification with Deep Convolutional Neural Networks, NIPS 2012</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -379,15 +410,15 @@ ul.more li b{color:var(--accent)}
         <li>작은 컬러 이미지(4×6, RGB)를 난수로 만들고 모양을 확인합니다.<pre class="code"><code>import numpy as np
 rng = np.random.default_rng(0)
 img = rng.integers(0, 256, (4, 6, 3), dtype=np.uint8)
-print(img.shape, img.dtype, img.size)</code></pre><span class="out">예상 결과: (4, 6, 3) uint8 72</span></li>
+print(img.shape, img.dtype, img.size)</code></pre><span class="out">예상 결과: (4, 6, 3) uint8 72</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>default_rng(0)</code>은 난수(제멋대로인 수)를 뽑는 기계를 만듭니다. 괄호의 0은 시작 번호라, 같은 번호면 누가 돌려도 같은 수가 나옵니다.</li><li><code>integers(0, 256, (4, 6, 3))</code>은 0부터 255까지의 정수로 높이 4, 너비 6, 색 3장을 채웁니다. 끝 숫자 256은 들어가지 않습니다.</li><li><code>shape</code>는 모양, <code>dtype</code>은 값의 종류, <code>size</code>는 값의 개수입니다. 4 × 6 × 3 = 72개. <code>uint8</code>은 값 하나를 1바이트로 적는다는 뜻이니 이 사진은 72바이트입니다.</li></ol></details><!--/cx--></li>
         <li>0~1 범위로 정규화합니다.<pre class="code"><code>x = img / 255.0
-print(x.min() &gt;= 0, x.max() &lt;= 1, x.dtype)</code></pre><span class="out">예상 결과: True True float64</span></li>
+print(x.min() &gt;= 0, x.max() &lt;= 1, x.dtype)</code></pre><span class="out">예상 결과: True True float64</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>칸마다 255로 나눕니다. 맨 왼쪽 위 칸은 빨강 95, 초록 130, 파랑 194가 뽑혔고, 나누면 0.373, 0.510, 0.761입니다.</li><li>가장 작은 값 1은 0.004, 가장 큰 값 248은 0.973이 됩니다. 그래서 0 이상인지, 1 이하인지 묻는 두 질문이 모두 True입니다.</li><li>나눗셈을 하면 소수가 되니 종류도 <code>float64</code>(값 하나에 8바이트)로 바뀝니다. 72바이트가 576바이트로 커진 셈입니다.</li></ol></details><!--/cx--></li>
         <li>좌우 반전 증강을 하고 첫 열이 원래 마지막 열인지 봅니다.<pre class="code"><code>flip = img[:, ::-1]
-print(np.array_equal(flip[:, 0], img[:, -1]))</code></pre><span class="out">예상 결과: True</span></li>
+print(np.array_equal(flip[:, 0], img[:, -1]))</code></pre><span class="out">예상 결과: True</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>[:, ::-1]</code>에서 쉼표 앞은 높이, 뒤는 너비입니다. <code>:</code>은 "전부", <code>::-1</code>은 "거꾸로"입니다. 높이는 그대로 두고 좌우만 뒤집습니다. 색은 적지 않았으니 그대로입니다.</li><li><code>flip[:, 0]</code>은 뒤집은 사진의 첫 열, <code>img[:, -1]</code>은 원래 사진의 마지막 열입니다. −1은 뒤에서 첫 번째라는 뜻입니다.</li><li>두 열은 각각 4칸 × 3색 = 12개 숫자입니다. <code>array_equal</code>이 12개를 모두 견주어 같으니 True입니다.</li></ol></details><!--/cx--></li>
         <li>레슨의 한 줄 에지 예제를 배열 연산으로 확인합니다.<pre class="code"><code>row = np.array([10, 10, 10, 50, 50, 50])
-print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40  0]</span></li>
+print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40  0]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>row[2:]</code>는 앞의 둘을 뺀 [10, 50, 50, 50], <code>row[:-2]</code>는 뒤의 둘을 뺀 [10, 10, 10, 50]입니다.</li><li>같은 자리끼리 빼면 0, 40, 40, 0입니다. 두 칸 떨어진 값의 차이를 한꺼번에 구한 것입니다.</li><li>본문의 커널 [−1, 0, 1]을 밀며 곱해 더한 것과 같은 계산입니다. 40이 두 번 나온 것은 경계를 사이에 둔 자리가 두 곳이기 때문입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> img 의 모양을 (224, 224, 3) 으로 바꿔 size 가 150528 인지 확인해 보세요. flip 을 img[::-1] 로 바꾸면 어떤 반전이 될까요?</p>
+      <p class="try"><b>바꿔 보기</b> img 의 모양을 (224, 224, 3) 으로 바꿔 size 가 150528 인지 확인해 보세요. flip 을 img[::-1] 로 바꾸면 어떤 반전이 될까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>모양을 바꾸면 size는 224 × 224 × 3 = 150,528입니다. <code>img[::-1]</code>은 쉼표가 없으니 첫 번째인 높이만 거꾸로가 되어 위아래가 뒤집힙니다.</p><p>좌우와 위아래를 함께 뒤집으려면 <code>img[::-1, ::-1]</code>입니다. 180도 돌린 것과 같습니다. 숫자 6은 180도 돌리면 9처럼 보이니, 숫자 사진에는 쓰면 안 되는 증강입니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>img.size 는 높이×너비×채널입니다. img[::-1] 은 위아래 반전입니다. 에지 값은 경계에서만 0 이 아닙니다.</p></details>
     </div>
   </div>
@@ -463,14 +494,14 @@ print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40
 <section class="lesson" id="l2">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 2 / 10</span></div>
   <h2>객체 검출: IoU·mAP·NMS</h2>
-  <p class="hook">IoU 0.5 는 「절반 겹친다」가 아닙니다. 교집합(겹친 부분)이 합집합(두 상자를 합친 전체)의 절반이라는 뜻입니다. 두 상자가 얼마나 겹쳐야 맞은 걸까요?</p>
+  <p class="hook">IoU 0.5 는 「절반 겹친다」가 아닙니다. 교집합(겹친 부분)이 합집합(두 상자를 합친 전체)의 절반이라는 뜻입니다. 두 상자가 얼마나 겹쳐야 맞은 걸까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l2-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 40%"></span>사람이 있다는 것만으로는 부족하다. <b>어디에</b> 있나</a><a href="#l2-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span>여러 네모 중 <b>가장 자신 있는</b> 하나만 남긴다</a><a href="#l2-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span>16칸 네모 둘이 4칸 겹치면 IoU는 <b>4 ÷ 28</b></a><a href="#l2-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 40%"></span>3개를 모두 찾았지만 <b>두 번</b> 헛짚었다</a><a href="#l2-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 60%"></span>뽑고, 지우고, 반복. 넷 중 <b>둘</b>이 남는다</a><a href="#l2-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span>후보부터 뽑는 대신 <b>한 번에</b> 상자와 종류를 낸다</a><a href="#l2-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span>YOLO 논문의 기본 모델은 <b>1초에 45장</b></a><a href="#l2-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 60%"></span>똑같이 빗나가도 <b>작은 상자</b>가 더 손해다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>자동 긴급제동(AEB)은 "앞에 사람이 있다"만으로는 부족합니다. "사람이 <b>어디에</b> 있고 얼마나 떨어져 있나"를 알아야 합니다. 검출은 물체마다 위치(상자)와 클래스(종류)를 줍니다. 그런데 모델은 같은 물체에 상자를 여러 개 그리기 마련입니다. 좋은 모델인지 재는 기준도 필요합니다. 그래서 IoU, mAP, NMS 가 검출의 3대 계산 도구입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l2-c0" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>자동 긴급제동(AEB)은 "앞에 사람이 있다"만으로는 부족합니다. "사람이 <b>어디에</b> 있고 얼마나 떨어져 있나"를 알아야 합니다. 검출은 물체마다 위치(상자)와 클래스(종류)를 줍니다. 그런데 모델은 같은 물체에 상자를 여러 개 그리기 마련입니다. 좋은 모델인지 재는 기준도 필요합니다. 그래서 IoU, mAP, NMS 가 검출의 3대 계산 도구입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>사진 속 사람에게 형광펜으로 네모를 치는 일을 생각하세요. 정답 네모와 내 네모가 <b>얼마나 겹치는지</b>가 IoU 입니다. 여러 사람이 같은 사람에게 네모를 쳤다면 가장 자신 있는 네모 하나만 남기고 나머지를 지우는 것이 NMS 입니다. 한계: 사람이 겹쳐 서 있으면 진짜 다른 사람의 네모까지 지워질 수 있습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l2-c1" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p>사진 속 사람에게 형광펜으로 네모를 치는 일을 생각하세요. 정답 네모와 내 네모가 <b>얼마나 겹치는지</b>가 IoU 입니다. 여러 사람이 같은 사람에게 네모를 쳤다면 가장 자신 있는 네모 하나만 남기고 나머지를 지우는 것이 NMS 입니다. 한계: 사람이 겹쳐 서 있으면 진짜 다른 사람의 네모까지 지워질 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -482,14 +513,14 @@ print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 주차장 사진에서 친구와 제가 같은 자동차에 네모를 쳤습니다. 제 네모는 4칸×4칸 = 16칸, 친구 네모도 16칸이고 겹친 부분은 2칸×2칸 = 4칸입니다.</p><p>두 네모를 합친 전체 넓이는 16 + 16 − 4 = 28칸입니다. 겹친 4칸을 전체 28칸으로 나누면 4/28 ≈ 0.14 입니다. 이것이 곧 <b>IoU</b>입니다. 이 값이 0.5 를 넘어야 보통 「맞게 쳤다」고 봅니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l2-c2" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><p><b>가상 예시</b> 주차장 사진에서 친구와 제가 같은 자동차에 네모를 쳤습니다. 제 네모는 4칸×4칸 = 16칸, 친구 네모도 16칸이고 겹친 부분은 2칸×2칸 = 4칸입니다.</p><p>두 네모를 합친 전체 넓이는 16 + 16 − 4 = 28칸입니다. 겹친 4칸을 전체 28칸으로 나누면 4/28 ≈ 0.14 입니다. 이것이 곧 <b>IoU</b>입니다. 이 값이 0.5 를 넘어야 보통 「맞게 쳤다」고 봅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
     <ol class="chain">
       <li><b>2014 · R-CNN(Girshick 등)</b>후보 영역을 약 2천 개 뽑아 영역마다 CNN(합성곱 신경망)으로 분류했습니다. <em>그런데</em> 후보마다 따로 계산해서 너무 느렸습니다.</li>
       <li><b>2015 · Fast R-CNN · Faster R-CNN(Ren 등)</b>계산을 공유하고 후보 영역(RPN)도 신경망이 만들게 했습니다. <em>그런데</em> 여전히 2단계(후보 뽑기, 분류)라 실시간에는 무겁습니다.</li>
-      <li><b>2015 · YOLO(Redmon 등)</b>한 번의 신경망 통과로 상자와 클래스를 동시에 냅니다. <em>그런데</em> 겹친 중복 상자를 NMS 로 따로 정리해야 합니다. 앵커(기준 상자) 설계도 번거롭습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c5" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>2015 · YOLO(Redmon 등)</b>한 번의 신경망 통과로 상자와 클래스를 동시에 냅니다. <em>그런데</em> 겹친 중복 상자를 NMS 로 따로 정리해야 합니다. 앵커(기준 상자) 설계도 번거롭습니다.</li>
       <li><b>2020 · DETR(Carion 등)</b>Transformer(주의 집중 방식의 신경망)와 이분 매칭(정답과 일대일로 짝짓기)으로 NMS 없이 상자를 냅니다. <em>그런데</em> 학습이 정답에 다가가는 속도가 느려서 후속 개선이 이어졌습니다. 다음 레슨에서는 상자를 넘어 픽셀 단위와 Transformer 를 본격적으로 봅니다.</li>
     </ol>
   </div>
@@ -501,11 +532,15 @@ print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40
     </ul>
     <div class="formula">IoU = 교집합 / (A + B − 교집합)<small>합집합은 두 넓이를 더하고 겹친 부분을 한 번 뺍니다</small></div>
     <div class="note"><b>숫자 예제</b> 상자 A = (0,0,4,4), 상자 B = (2,2,6,6). 넓이는 둘 다 4×4 = 16. 교집합은 x 가 2~4, y 가 2~4 이므로 2×2 = 4. 합집합 = 16 + 16 − 4 = 28. IoU = 4/28 ≈ 0.143. 보통 IoU ≥ 0.5 이면 맞힌 것(TP)으로 칩니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l2-c7" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>같은 5픽셀 실수가 왜 작은 물체에서 더 클까</h3>
+<p>정답 상자는 한 변이 s인 정사각형이고, 내 상자는 크기가 같은데 옆으로 5픽셀 밀렸다고 하겠습니다. 높이는 같으니 가로만 보면 됩니다. 겹친 폭은 s − 5, 둘을 합친 폭은 s + 5입니다. 그래서 IoU = (s − 5) ÷ (s + 5)입니다.</p>
+<div class="tbl"><table><tr><th>한 변</th><th>계산</th><th>IoU</th></tr><tr><td>10픽셀</td><td>5 ÷ 15</td><td>0.333</td></tr><tr><td><b>20픽셀</b></td><td>15 ÷ 25</td><td><b>0.6</b></td></tr><tr><td>100픽셀</td><td>95 ÷ 105</td><td>0.905</td></tr></table></div>
+<p>눈으로는 셋 다 "5픽셀 옆"입니다. 하지만 10픽셀 상자는 0.5 기준을 넘지 못해 헛짚은 것(FP)이 되고, 그 물체는 놓친 것(FN)이 됩니다. 한 번 빗나갔는데 정밀도와 재현율이 함께 깎입니다.</p>
+<p>COCO 방식은 기준을 0.5부터 0.95까지 10개 씁니다. 20픽셀 상자는 그중 0.5, 0.55, 0.6 세 개만 통과합니다. 100픽셀 상자는 0.9까지 아홉 개를 통과합니다. 점수표를 볼 때 작은 물체의 점수를 따로 확인하면 좋은 까닭입니다.</p><div class="cx-play" data-cx="l2"><label for="l2-in">상자의 한 변을 바꿔 보세요 (픽셀, 옆으로 5픽셀 빗나감)</label><input id="l2-in" type="range" min="10" max="200" step="5" value="20"><output for="l2-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">정밀도·재현율과 AP 손계산</div>
     <div class="formula">정밀도 = TP/(TP+FP), 재현율 = TP/(TP+FN)<small>정밀도는 낸 것 중 맞은 비율, 재현율은 있는 것 중 찾은 비율</small></div>
-    <p>정답 물체 3개가 있고, 점수 순 검출 5개의 결과가 TP(맞힘), FP(헛짚음), TP, FP, TP 라고 합시다. 위에서부터 차례로 쌓아 계산합니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c3" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx-->정답 물체 3개가 있고, 점수 순 검출 5개의 결과가 TP(맞힘), FP(헛짚음), TP, FP, TP 라고 합시다. 위에서부터 차례로 쌓아 계산합니다.</p>
     <div class="tbl"><table>
       <tr><th>순위</th><th>정밀도</th><th>재현율</th></tr>
       <tr><td class="id">1 (TP)</td><td>1/1 = 1.00</td><td>1/3</td></tr>
@@ -523,10 +558,10 @@ print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40
   </div>
 
   <div class="blk"><div class="lab">NMS 절차 손추적</div>
-    <p>같은 보행자에 대한 상자 4개: A(0.9), B(0.8), C(0.7), D(0.6). IoU 는 A-B 0.7, A-C 0.1, A-D 0.05, C-D 0.6 이라 하고 임계값은 0.5 입니다.</p>
+    <p>보행자 두 명에 그려진 상자 4개: A(0.9)·B(0.8)는 한 사람, C(0.7)·D(0.6)는 다른 사람. IoU 는 A-B 0.7, A-C 0.1, A-D 0.05, C-D 0.6 이라 하고 임계값은 0.5 입니다.</p>
     <details class="proc"><summary><span class="pid">1</span><span class="pn">점수 내림차순 정렬하고 최고점 선택</span></summary><div class="pbody"><p>A 를 결과에 넣고 목록에서 뺍니다.</p></div></details>
     <details class="proc"><summary><span class="pid">2</span><span class="pn">A 와 IoU 가 임계값 이상이면 제거</span></summary><div class="pbody"><p>B(0.7)는 제거, C(0.1)와 D(0.05)는 남습니다.</p></div></details>
-    <details class="proc"><summary><span class="pid">3</span><span class="pn">남은 것 중 최고점을 선택하고 반복</span></summary><div class="pbody"><p>C 를 결과에 넣고 D 와 비교합니다. IoU 0.6 이상이므로 D 제거. 최종 결과는 A, C 입니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">3</span><span class="pn">남은 것 중 최고점을 선택하고 반복</span></summary><div class="pbody"><p><!--cx--><span class="cx-pic cx-in" id="l2-c4" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx-->C 를 결과에 넣고 D 와 비교합니다. IoU 0.6 이상이므로 D 제거. 최종 결과는 A, C 입니다.</p></div></details>
     <p>임계값이 낮으면 겹친 진짜 물체도 지워집니다(재현율 손실). 높으면 중복 상자가 남습니다(FP 증가). 이것은 보행자가 붐비는 장면의 대표 약점입니다. Soft-NMS 는 상자를 지우는 대신 점수를 깎아 이를 줄입니다.</p>
   </div>
 
@@ -548,7 +583,7 @@ print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>YOLO 의 실시간 검출</b>YOLO 논문은 기본 모델이 초당 45 프레임으로 실시간 검출을 한다고 보고했습니다. 핵심은 검출을 영역 제안과 분류 두 단계가 아닌 하나의 회귀 문제(숫자를 바로 예측하는 문제)로 바꾼 것입니다. 교훈: 정확도뿐 아니라 속도가 쓰임새를 정합니다. 차량처럼 응답 시간 한도가 있는 곳에서는 더 그렇습니다.<small class="src">출처: Redmon 등, You Only Look Once: Unified, Real-Time Object Detection, CVPR 2016</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l2-c6" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>YOLO 의 실시간 검출</b>YOLO 논문은 기본 모델이 초당 45 프레임으로 실시간 검출을 한다고 보고했습니다. 핵심은 검출을 영역 제안과 분류 두 단계가 아닌 하나의 회귀 문제(숫자를 바로 예측하는 문제)로 바꾼 것입니다. 교훈: 정확도뿐 아니라 속도가 쓰임새를 정합니다. 차량처럼 응답 시간 한도가 있는 곳에서는 더 그렇습니다.<small class="src">출처: Redmon 등, You Only Look Once: Unified, Real-Time Object Detection, CVPR 2016</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -563,7 +598,7 @@ print(row[2:] - row[:-2])</code></pre><span class="out">예상 결과: [ 0 40 40
     area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
     return inter / (area(a) + area(b) - inter)
 print(round(iou((0, 0, 4, 4), (2, 2, 6, 6)), 3))
-print(round(iou((0, 0, 10, 10), (5, 0, 15, 10)), 3))</code></pre><span class="out">예상 결과: 0.143<br>0.333</span></li>
+print(round(iou((0, 0, 10, 10), (5, 0, 15, 10)), 3))</code></pre><span class="out">예상 결과: 0.143<br>0.333</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>max</code>로 두 왼쪽 위 모서리 중 더 안쪽을, <code>min</code>으로 두 오른쪽 아래 모서리 중 더 안쪽을 고릅니다. 그 사이가 겹친 네모입니다.</li><li><code>max(0, …)</code>는 안 겹칠 때를 위한 것입니다. 안 겹치면 길이가 음수로 나오는데, 이를 0으로 바꿉니다.</li><li><code>lambda r: …</code>는 이름 없이 만드는 짧은 함수입니다. 여기서는 상자 r의 넓이를 구합니다.</li><li>첫 쌍: 겹침 2 × 2 = 4, 합집합 16 + 16 − 4 = 28, 4 ÷ 28 = 0.143.</li><li>둘째 쌍: 겹침 5 × 10 = 50, 합집합 100 + 100 − 50 = 150, 50 ÷ 150 = 0.333. 가로로 절반이 겹쳐도 IoU는 3분의 1입니다.</li></ol></details><!--/cx--></li>
         <li>NMS 함수를 만들어 중복 상자 4개를 정리합니다.<pre class="code"><code>def nms(boxes, scores, thr):
     order = sorted(range(len(boxes)),
                    key=lambda i: -scores[i])
@@ -577,8 +612,8 @@ print(round(iou((0, 0, 10, 10), (5, 0, 15, 10)), 3))</code></pre><span class="ou
 boxes = [(0, 0, 10, 10), (1, 0, 11, 10),
          (30, 30, 40, 40), (31, 30, 41, 40)]
 scores = [0.9, 0.8, 0.7, 0.6]
-print(nms(boxes, scores, 0.5))</code></pre><span class="out">예상 결과: [0, 2]</span></li>
-        <li>임계값을 0.9 로 올려 결과를 비교합니다.<pre class="code"><code>print(nms(boxes, scores, 0.9))</code></pre><span class="out">예상 결과: [0, 1, 2, 3]</span></li>
+print(nms(boxes, scores, 0.5))</code></pre><span class="out">예상 결과: [0, 2]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>sorted(…, key=lambda i: -scores[i])</code>는 번호를 점수가 큰 순서로 세웁니다. 음수를 붙여 큰 것이 앞에 옵니다. 순서는 0, 1, 2, 3입니다.</li><li><code>pop(0)</code>은 맨 앞을 꺼냅니다. 0번을 남기고 나머지와 견줍니다. 0번과 1번은 겹침 90, 합집합 110이라 IoU 90 ÷ 110 = 0.818. 0.5 이상이니 1번을 지웁니다.</li><li>2번과 3번은 멀리 떨어져 IoU가 0이라 남습니다.</li><li>이제 맨 앞은 2번입니다. 3번과의 IoU도 0.818이라 3번을 지웁니다. 남은 번호는 [0, 2]입니다.</li></ol></details><!--/cx--></li>
+        <li>임계값을 0.9 로 올려 결과를 비교합니다.<pre class="code"><code>print(nms(boxes, scores, 0.9))</code></pre><span class="out">예상 결과: [0, 1, 2, 3]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>기준을 0.9로 올리면 "0.9 이상 겹쳐야 같은 물체"라는 뜻입니다.</li><li>가장 많이 겹친 쌍도 0.818이라 아무것도 지워지지 않습니다. 네 상자가 점수 순서대로 모두 남아 [0, 1, 2, 3]입니다.</li><li>물체는 둘인데 상자가 넷이니, 둘은 헛짚은 것(FP)으로 세어집니다.</li></ol></details><!--/cx--></li>
         <li>TP, FP, TP, FP, TP 순서의 검출로 AP 를 계산합니다(정답 3개).<pre class="code"><code>import numpy as np
 hits = np.array([1, 0, 1, 0, 1])
 prec = np.cumsum(hits) / np.arange(1, 6)
@@ -588,9 +623,9 @@ ap, prev = 0.0, 0.0
 for r, p in zip(rec, env):
     ap += (r - prev) * p
     prev = r
-print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: [1.   0.5  0.67 0.5  0.6 ] 0.756</span></li>
+print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: [1.   0.5  0.67 0.5  0.6 ] 0.756</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>cumsum</code>은 앞에서부터 쌓은 합입니다. [1, 0, 1, 0, 1]은 [1, 1, 2, 2, 3]이 됩니다. <code>arange(1, 6)</code>은 1부터 5까지입니다.</li><li>나누면 정밀도 1, 0.5, 0.67, 0.5, 0.6. 정답 수 3으로 나누면 재현율 1/3, 1/3, 2/3, 2/3, 1입니다.</li><li><code>[::-1]</code>로 뒤집고 <code>maximum.accumulate</code>로 지금까지의 최댓값을 적은 뒤 다시 뒤집습니다. "여기부터 뒤에서 가장 큰 정밀도"가 되어 1, 0.667, 0.667, 0.6, 0.6입니다.</li><li><code>zip</code>은 재현율과 정밀도를 하나씩 짝지어 꺼냅니다. 재현율이 늘어난 만큼만 넓이를 더하니 1/3 × 1 + 1/3 × 0.667 + 1/3 × 0.6 = 0.756입니다. 재현율이 그대로인 2위와 4위는 더해지는 값이 0입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> NMS 임계값을 0.5 에서 0.1 로 낮추고, 두 번째 쌍의 상자 위치를 서로 더 겹치게 바꿔 보세요. 남는 상자 수가 어떻게 바뀔까요?</p>
+      <p class="try"><b>바꿔 보기</b> 마지막 상자를 (35, 30, 45, 40)으로 옮겨 덜 겹치게 한 뒤 임계값 0.5와 0.1을 비교해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>마지막 상자(3번)를 옮기면 2번과 겹친 폭이 5라 IoU가 50 ÷ 150 = 0.333입니다. 기준 0.5에서는 못 미쳐 살아남으니 [0, 2, 3], 기준 0.1에서는 넘어서 지워지니 [0, 2]입니다. 0번과 1번은 그대로 0.818이라 두 기준 모두에서 1번이 지워집니다.</p><p>3번이 진짜 다른 물체였다면 낮은 기준이 그것을 지운 것이고, 같은 물체였다면 높은 기준이 중복을 남긴 것입니다. 상자를 옮기지 않고 기준만 0.1로 낮추면 결과는 그대로 [0, 2]입니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>두 쌍의 IoU 는 약 0.82 라서 임계값 0.5 에서는 쌍마다 하나만 남고, 0.9 에서는 4개 모두 남습니다. AP 는 레슨 손계산 0.756 과 같습니다.</p></details>
     </div>
   </div>
@@ -668,14 +703,14 @@ print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: 
 <section class="lesson" id="l3">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
   <h2>분할·ViT·CLIP</h2>
-  <p class="hook">Vision Transformer 논문 제목은 「이미지는 16×16 단어의 가치가 있다」입니다. 사진을 문장처럼 읽으면 어떻게 될까요?</p>
+  <p class="hook">Vision Transformer 논문 제목은 「이미지는 16×16 단어의 가치가 있다」입니다. 사진을 문장처럼 읽으면 어떻게 될까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l3-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 80%"></span>도로는 네모로 못 그린다. <b>픽셀마다</b> 칠한다</a><a href="#l3-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span>사진을 조각내 <b>문장의 단어처럼</b> 읽는다</a><a href="#l3-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span>6×6 포스터를 3×3으로 자르면 <b>4조각</b></a><a href="#l3-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 80%"></span>줄이는 길의 특징을 <b>옆으로 건네</b> 경계를 살린다</a><a href="#l3-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 100%"></span>6칸과 8칸이 <b>4칸</b> 겹치면 Dice는 0.571</a><a href="#l3-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span>사진과 글의 <b>제 짝</b>(대각선)을 가깝게 배운다</a><a href="#l3-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span>라벨 대신 <b>설명 글</b>. 이미지와 글 약 4억 쌍</a><a href="#l3-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 100%"></span>키울 때 겹침이 고르지 않으면 <b>줄무늬</b>가 생긴다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>주행 가능 영역은 네모 상자로는 표현이 안 됩니다. 도로, 차선, 연석은 모양이 제각각이라 <b>픽셀마다</b> 무엇인지 알아야 합니다. 한편 최근에는 CNN 대신 Transformer 를 이미지에 쓰는 ViT 가 흔해졌습니다. "학습하지 않은 클래스도 글로 설명하면 맞히는" CLIP 같은 모델도 나왔습니다. 이 레슨은 이 세 흐름을 한 번에 잇습니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l3-c0" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>주행 가능 영역은 네모 상자로는 표현이 안 됩니다. 도로, 차선, 연석은 모양이 제각각이라 <b>픽셀마다</b> 무엇인지 알아야 합니다. 한편 최근에는 CNN 대신 Transformer 를 이미지에 쓰는 ViT 가 흔해졌습니다. "학습하지 않은 클래스도 글로 설명하면 맞히는" CLIP 같은 모델도 나왔습니다. 이 레슨은 이 세 흐름을 한 번에 잇습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>분할은 색칠 공부입니다. 그림의 칸마다 "도로는 회색, 차는 파랑"으로 칠합니다. ViT 는 사진을 퍼즐 조각으로 잘라 조각들의 관계를 <b>문장의 단어처럼</b> 읽는 방식입니다. CLIP 은 사진과 사진 설명을 짝지어 가르쳐서 "이 사진에 가장 어울리는 설명"을 고르게 만든 학생입니다. 한계: 퍼즐 조각은 위치를 따로 알려 주지 않으면 순서를 모릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l3-c1" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p>분할은 색칠 공부입니다. 그림의 칸마다 "도로는 회색, 차는 파랑"으로 칠합니다. ViT 는 사진을 퍼즐 조각으로 잘라 조각들의 관계를 <b>문장의 단어처럼</b> 읽는 방식입니다. CLIP 은 사진과 사진 설명을 짝지어 가르쳐서 "이 사진에 가장 어울리는 설명"을 고르게 만든 학생입니다. 한계: 퍼즐 조각은 위치를 따로 알려 주지 않으면 순서를 모릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -687,7 +722,7 @@ print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: 
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 6칸×6칸 포스터를 3칸×3칸 조각으로 자르면 한 줄에 2조각, 두 줄이라 (6/3)² = 4조각입니다. 조각 하나를 한 줄로 펴 읽으면 단어 하나처럼 쓸 수 있습니다. 이것이 곧 <b>ViT 의 패치 임베딩</b>입니다.</p><p>색칠 공부도 같습니다. 제가 6칸을 칠했고 정답은 8칸, 그중 4칸이 겹쳤다면 2×4/(6+8) = 8/14 ≈ 0.57 입니다. 이것이 곧 <b>Dice</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l3-c2" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><p><b>가상 예시</b> 6칸×6칸 포스터를 3칸×3칸 조각으로 자르면 한 줄에 2조각, 두 줄이라 (6/3)² = 4조각입니다. 조각 하나를 한 줄로 펴 읽으면 단어 하나처럼 쓸 수 있습니다. 이것이 곧 <b>ViT 의 패치 임베딩</b>입니다.</p><p>색칠 공부도 같습니다. 제가 6칸을 칠했고 정답은 8칸, 그중 4칸이 겹쳤다면 2×4/(6+8) = 8/14 ≈ 0.57 입니다. 이것이 곧 <b>Dice</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -704,19 +739,24 @@ print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: 
   <div class="blk"><div class="lab">FCN·U-Net·전치 합성곱</div>
     <ul class="plain">
       <li><b>FCN</b>: 분류용 CNN 의 마지막 완전 연결층을 1×1 합성곱으로 바꾼 모델입니다. 어떤 크기의 입력도 받을 수 있어 분할 모델의 시작이 되었습니다.</li>
-      <li><b>U-Net</b>: 인코더(줄이는 길)와 디코더(키우는 길)가 U 자 모양입니다. 인코더의 같은 해상도 특징을 디코더에 이어 붙이는 <span class="term">스킵 연결(skip connection)</span>이 경계를 선명하게 되살립니다. 원래 의료 영상용으로 제안됐습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c3" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><b>U-Net</b>: 인코더(줄이는 길)와 디코더(키우는 길)가 U 자 모양입니다. 인코더의 같은 해상도 특징을 디코더에 이어 붙이는 <span class="term">스킵 연결(skip connection)</span>이 경계를 선명하게 되살립니다. 원래 의료 영상용으로 제안됐습니다.</li>
       <li><b>전치 합성곱(transposed convolution)</b>: 값을 배우면서 이미지를 키우는 업샘플링입니다. 줄이는 합성곱과 반대 방향의 연산입니다.</li>
     </ul>
     <div class="formula">출력 크기 = (n − 1)×s + k − 2p<small>n 입력, s 스트라이드(건너뛰는 칸 수), k 커널(필터 크기), p 패딩(가장자리 덧댄 칸) (output padding 0 일 때)</small></div>
     <div class="note"><b>숫자 예제</b> 입력 4, 커널 3, 스트라이드 2, 패딩 1 이면 (4−1)×2 + 3 − 2 = 7. 일반 합성곱 공식 (n + 2p − k)/s + 1 과 방향이 반대입니다.</div>
     <div class="trap"><b>자주 틀리는 함정</b> 전치 합성곱을 「역합성곱(deconvolution)이라 원본 값을 되살린다」고 생각하면 틀립니다. 크기만 되돌릴 뿐 값은 되살리지 않고, 가중치는 학습으로 정해집니다. 또 U-Net 의 스킵 연결은 ResNet 처럼 더하기가 아니라 보통 채널 이어 붙이기(concatenate)입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l3-c7" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>전치 합성곱은 어떻게 크기를 키울까</h3>
+<p>도장 찍기로 생각하면 쉽습니다. 입력 한 칸마다 커널 모양의 도장을 한 번 찍고, 다음 도장은 스트라이드(s)만큼 옮겨 찍습니다. <b>겹친 자리는 더합니다.</b></p>
+<p>한 줄짜리 입력 [1, 1, 1, 1]을 스트라이드 2, 패딩 0으로 키워 보겠습니다. 계산이 보이도록 커널의 값은 모두 1로 둡니다. 출력 칸 수는 위 공식대로 (4 − 1) × 2 + k입니다.</p>
+<div class="tbl"><table><tr><th>커널 k</th><th>출력</th><th>칸 수</th></tr><tr><td>2</td><td>1 1 1 1 1 1 1 1</td><td>8</td></tr><tr><td><b>3</b></td><td><b>1 1 2 1 2 1 2 1 1</b></td><td>9</td></tr><tr><td>4</td><td>1 1 2 2 2 2 2 2 1 1</td><td>10</td></tr></table></div>
+<p>입력은 평평했는데 k = 3의 출력은 2와 1이 번갈아 나옵니다. 도장 폭 3이 옮기는 폭 2로 나누어떨어지지 않아, 두 번 찍히는 칸과 한 번 찍히는 칸이 섞였기 때문입니다. 가로세로로 하면 바둑판 같은 얼룩이 됩니다. k = 4는 양 끝을 빼면 고릅니다.</p>
+<p>실제로는 커널 값을 학습하므로 얼룩이 줄어들 수도 있습니다. 그래도 <b>k를 s로 나누어떨어지게</b> 고르면 처음부터 겹침이 고릅니다. 출력은 입력과 커널로 새로 만든 값입니다. 줄이기 전의 값은 어디에도 들어 있지 않습니다.</p><div class="cx-play" data-cx="l3"><label for="l3-in">커널의 크기 k를 바꿔 보세요 (입력 1 1 1 1, 스트라이드 2)</label><input id="l3-in" type="range" min="1" max="6" step="1" value="3"><output for="l3-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">Dice·mIoU 손계산</div>
     <p>어느 클래스에서 예측 마스크가 6 픽셀, 정답 마스크가 8 픽셀, 겹침이 4 픽셀이라고 합시다.</p>
     <div class="formula">Dice = 2|A∩B| / (|A| + |B|), IoU = |A∩B| / |A∪B|<small>Dice 는 겹침을 두 번 세는 식으로, F1(정밀도와 재현율의 균형 점수)과 같은 모양입니다</small></div>
     <ul class="plain">
-      <li>Dice = 2×4 / (6+8) = 8/14 ≈ 0.571</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c4" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->Dice = 2×4 / (6+8) = 8/14 ≈ 0.571</li>
       <li>IoU = 4 / (6+8−4) = 4/10 = 0.4</li>
       <li>둘의 관계: Dice = 2·IoU/(1+IoU) = 0.8/1.4 ≈ 0.571 로 일치합니다. 같은 마스크라면 Dice 가 항상 IoU 이상입니다.</li>
       <li><b>mIoU</b>는 클래스별 IoU 의 평균입니다. 도로 0.8, 차량 0.4 이면 mIoU = 0.6.</li>
@@ -731,7 +771,7 @@ print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: 
     <details class="proc"><summary><span class="pid">4</span><span class="pn">Transformer 인코더 통과</span></summary><div class="pbody"><p>셀프 어텐션(자기 자신 안에서 서로 보는 어텐션)이 모든 패치 쌍을 봅니다. 196개 패치끼리의 쌍은 196² = 38,416 개입니다. 해상도를 높이면 쌍의 수가 제곱으로 늘어납니다.</p></div></details>
     <div class="tbl"><table>
       <tr><th>구분</th><th>CNN</th><th>ViT</th></tr>
-      <tr><td class="id">귀납 편향</td><td>지역성·평행이동 불변이 구조에 내장</td><td>거의 없음, 데이터로 배움</td></tr>
+      <tr><td class="id">귀납 편향</td><td>지역성·평행이동 등변(물체가 옮겨 가면 특징도 따라 옮겨 감)이 구조에 내장</td><td>거의 없음, 데이터로 배움</td></tr>
       <tr><td class="id">작은 데이터</td><td>유리</td><td>불리, 대규모 사전학습 필요</td></tr>
       <tr><td class="id">시야</td><td>층을 쌓아야 넓어짐</td><td>첫 층부터 전역</td></tr>
     </table></div>
@@ -740,7 +780,7 @@ print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: 
 
   <div class="blk"><div class="lab">CLIP 과 SAM</div>
     <ul class="plain">
-      <li><b>CLIP 학습</b>: 이미지-글 쌍 N 개를 한 묶음(배치)에 넣습니다. 이미지 임베딩과 글 임베딩의 N×N 유사도 표에서 대각선(짝)은 크게, 나머지는 작게 되도록 학습합니다. 이것이 <span class="term">대조 학습(contrastive learning)</span>입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c5" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>CLIP 학습</b>: 이미지-글 쌍 N 개를 한 묶음(배치)에 넣습니다. 이미지 임베딩과 글 임베딩의 N×N 유사도 표에서 대각선(짝)은 크게, 나머지는 작게 되도록 학습합니다. 이것이 <span class="term">대조 학습(contrastive learning)</span>입니다.</li>
       <li><b>제로샷 분류</b>: 클래스 이름을 「a photo of a {클래스}」 같은 문장으로 만들어 글 임베딩을 구합니다. 그리고 이미지 임베딩과 코사인 유사도(두 벡터가 가리키는 방향이 얼마나 같은지)가 가장 큰 문장의 클래스를 고릅니다. 그 클래스를 따로 학습하지 않아도 됩니다.</li>
       <li><b>SAM (Segment Anything Model)</b>: 점·상자 같은 프롬프트를 주면 그 물체의 마스크를 내는 범용 분할 파운데이션 모델(여러 일에 두루 쓰는 큰 기본 모델)입니다. 클래스를 알려 주지 않는 것이 특징이어서 라벨 붙이는 일을 돕는 데 자주 쓰입니다.</li>
       <li><b>SAM 의 후속판</b>: SAM 2(2024)는 영상에서 물체를 따라가며 분할합니다. SAM 3(2025년 11월)은 점·상자 대신 짧은 글이나 예시 그림으로 「이 개념에 해당하는 것 전부」를 찾아 분할합니다. SAM 3.1(2026년 3월)은 여러 물체를 한꺼번에 추적하는 속도를 높였습니다(2026-12 기준, 출처: Meta AI 공개 자료). 가중치는 전용 라이선스(SAM License)를 따르므로 쓰기 전에 조건을 확인하세요.</li>
@@ -749,7 +789,7 @@ print(prec.round(2), round(ap, 3))</code></pre><span class="out">예상 결과: 
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>CLIP 의 이미지-글 데이터</b>CLIP 은 인터넷에서 모은 약 4억 개의 이미지-글 쌍으로 학습했다고 보고되었습니다. 그 결과 따로 학습하지 않아도 클래스 이름을 문장으로 만들어 이미지를 분류할 수 있었습니다. 교훈: 라벨 대신 자연어 설명을 학습의 정답 신호로 쓰면 클래스 목록을 미리 정해 두지 않아도 됩니다.<small class="src">출처: Radford 등, Learning Transferable Visual Models From Natural Language Supervision, ICML 2021</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l3-c6" aria-hidden="true" style="background-image:url(img/apps-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>CLIP 의 이미지-글 데이터</b>CLIP 은 인터넷에서 모은 약 4억 개의 이미지-글 쌍으로 학습했다고 보고되었습니다. 그 결과 따로 학습하지 않아도 클래스 이름을 문장으로 만들어 이미지를 분류할 수 있었습니다. 교훈: 라벨 대신 자연어 설명을 학습의 정답 신호로 쓰면 클래스 목록을 미리 정해 두지 않아도 됩니다.<small class="src">출처: Radford 등, Learning Transferable Visual Models From Natural Language Supervision, ICML 2021</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -765,19 +805,19 @@ pred[1, :2] = True
 gt[0, :] = True
 gt[2, :] = True
 inter = (pred &amp; gt).sum()
-print(pred.sum(), gt.sum(), inter)</code></pre><span class="out">예상 결과: 6 8 4</span></li>
+print(pred.sum(), gt.sum(), inter)</code></pre><span class="out">예상 결과: 6 8 4</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>np.zeros((4, 4), bool)</code>은 16칸을 모두 False(칠하지 않음)로 채웁니다.</li><li>예측은 <code>pred[0, :]</code>로 첫 줄 4칸, <code>pred[1, :2]</code>로 둘째 줄 앞 2칸을 칠해 6칸입니다.</li><li>정답은 첫 줄과 셋째 줄(번호 2)을 칠해 8칸입니다.</li><li><code>&amp;</code>는 둘 다 칠한 칸만 남깁니다. 겹치는 곳은 첫 줄 4칸뿐입니다. <code>sum</code>은 True를 1로 세어 더합니다.</li></ol></details><!--/cx--></li>
         <li>Dice 와 IoU 를 계산합니다.<pre class="code"><code>dice = 2 * inter / (pred.sum() + gt.sum())
 iou = inter / (pred | gt).sum()
 print(round(dice, 3), round(iou, 3))
-print(round(2 * iou / (1 + iou), 3))</code></pre><span class="out">예상 결과: 0.571 0.4<br>0.571</span></li>
+print(round(2 * iou / (1 + iou), 3))</code></pre><span class="out">예상 결과: 0.571 0.4<br>0.571</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>Dice = 2 × 4 ÷ (6 + 8) = 8 ÷ 14 = 0.571.</li><li><code>|</code>는 어느 한쪽이라도 칠한 칸입니다. 첫 줄 4, 둘째 줄 2, 셋째 줄 4로 10칸이라 IoU = 4 ÷ 10 = 0.4입니다.</li><li>마지막 줄은 IoU만으로 Dice를 구하는 식입니다. 2 × 0.4 ÷ 1.4 = 0.571로 같습니다. 둘은 같은 겹침을 다른 눈금으로 읽은 것이라, 사진 한 장의 한 클래스로 두 모델을 견주면 순위가 같습니다.</li></ol></details><!--/cx--></li>
         <li>224×224 이미지를 16×16 패치로 잘라 토큰 모양으로 바꿉니다.<pre class="code"><code>img = np.zeros((224, 224, 3))
 p = 16
 g = 224 // p
 t = img.reshape(g, p, g, p, 3).transpose(0, 2, 1, 3, 4)
 patches = t.reshape(g * g, p * p * 3)
-print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상 결과: (196, 768) 38416</span></li>
+print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상 결과: (196, 768) 38416</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>//</code>는 몫만 구하는 나눗셈입니다. 224 // 16 = 14, 한 줄에 14조각입니다.</li><li><code>reshape(14, 16, 14, 16, 3)</code>은 높이 224를 14 × 16, 너비 224를 14 × 16으로 쪼개 읽습니다. 값은 그대로이고 읽는 법만 바뀝니다.</li><li><code>transpose(0, 2, 1, 3, 4)</code>는 순서를 (세로 조각, 가로 조각, 조각 안 높이, 조각 안 너비, 색)으로 바꿉니다. 이 줄이 없으면 한 조각에 엉뚱한 자리의 픽셀이 섞입니다.</li><li>조각은 14 × 14 = 196개, 한 조각의 값은 16 × 16 × 3 = 768개입니다. 조각끼리의 쌍은 <code>** 2</code>(제곱)로 196 × 196 = 38,416입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 패치 크기 p 를 32 로 바꾸면 패치 수와 어텐션 쌍 수는 어떻게 될까요? 예측 마스크를 정답과 똑같이 만들면 Dice 는?</p>
+      <p class="try"><b>바꿔 보기</b> 패치 크기 p 를 32 로 바꾸면 패치 수와 어텐션 쌍 수는 어떻게 될까요? 예측 마스크를 정답과 똑같이 만들면 Dice 는?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>p = 32면 한 줄에 224 ÷ 32 = 7조각이라 49개, 쌍은 49 × 49 = 2,401개입니다. 한 변을 2배로 키우니 조각은 4분의 1, 쌍은 16분의 1입니다. 대신 한 조각이 32 × 32 × 3 = 3,072개 값을 맡아 작은 물체가 한 조각 안에 묻힙니다.</p><p>예측을 정답과 똑같이 하려면 <code>pred = gt.copy()</code>로 바꾸고 <code>inter</code>부터 다시 구합니다. 겹침이 8이니 Dice는 2 × 8 ÷ 16 = 1, IoU는 8 ÷ 8 = 1입니다. 완전히 같을 때와 하나도 안 겹칠 때만 두 값이 같아집니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>p = 32 이면 패치 49개, 쌍 2401개입니다. 마스크가 같으면 Dice 와 IoU 는 모두 1.0 입니다.</p></details>
     </div>
   </div>
@@ -854,26 +894,26 @@ print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상
 <section class="lesson" id="l4">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 4 / 10</span></div>
   <h2>강화학습 기초와 MDP</h2>
-  <p class="hook">바둑 한 판에서 이겼다는 신호는 마지막에 딱 한 번 옵니다. 수백 수 중 어느 수 덕분인지, 에이전트는 어떻게 알아낼까요?</p>
+  <p class="hook">바둑 한 판에서 이겼다는 신호는 마지막에 딱 한 번 옵니다. 수백 수 중 어느 수 덕분인지, 에이전트는 어떻게 알아낼까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l4-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 0%"></span>강아지는 <b>간식</b>으로 어떤 행동이 좋은지 배운다</a><a href="#l4-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span>오늘 10만 원, 내일은 9만, 모레는 <b>8.1만 원</b>으로 친다</a><a href="#l4-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span>보고 움직이면 <b>점수와 다음 장면</b>이 돌아온다</a><a href="#l4-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 0%"></span>반환값은 <b>뒤에서부터</b> 접어 온다</a><a href="#l4-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 20%"></span>70%로 10점, 30%로 4점인 자리의 가치는 <b>8.2</b></a><a href="#l4-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span>한 장으로는 <b>속도</b>를 모른다. 여러 장을 쌓는다</a><a href="#l4-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span><b>자기 자신</b>과 두며 승패만으로 배웠다</a><a href="#l4-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 20%"></span>가까운 <b>3점</b>이냐, 열 걸음 뒤 10점이냐</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>차선 유지, 로봇 팔 잡기, 에너지 절약 주행에는 "한 번의 정답"이 없습니다. <b>여러 행동이 모여 결과가 나오는</b> 문제이기 때문입니다. 정답 라벨(정답 이름표)을 사람이 일일이 달 수도 없습니다. 강화학습(RL, Reinforcement Learning)은 행동의 결과로 받는 점수(보상)만으로 좋은 행동 방침을 스스로 찾습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>강아지 훈련입니다. 앉으라는 말에 앉으면 간식(보상)을 줍니다. 강아지는 규칙을 모른 채 시행착오로 어떤 행동이 간식으로 이어지는지 배웁니다. 한계: 간식이 몇 번의 행동 뒤에 늦게 나오면 어느 행동 덕분인지 알기 어렵습니다(신용 할당). 또 사람과 달리 AI 는 위험한 시도도 그대로 해 버릴 수 있습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l4-c0" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>강아지 훈련입니다. 앉으라는 말에 앉으면 간식(보상)을 줍니다. 강아지는 규칙을 모른 채 시행착오로 어떤 행동이 간식으로 이어지는지 배웁니다. 한계: 간식이 몇 번의 행동 뒤에 늦게 나오면 어느 행동 덕분인지 알기 어렵습니다(신용 할당). 또 사람과 달리 AI 는 위험한 시도도 그대로 해 버릴 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">에이전트(agent)</span>가 <span class="term">환경(environment)</span>에서 <span class="term">상태(state) s</span>를 보고 <span class="term">행동(action) a</span>를 하면, 환경은 <span class="term">보상(reward) r</span>과 다음 상태 s'를 돌려줍니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c2" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><span class="term">에이전트(agent)</span>가 <span class="term">환경(environment)</span>에서 <span class="term">상태(state) s</span>를 보고 <span class="term">행동(action) a</span>를 하면, 환경은 <span class="term">보상(reward) r</span>과 다음 상태 s'를 돌려줍니다.</li>
       <li>목표는 한 번의 보상이 아닙니다. 미래까지 합친 <span class="term">반환값(return) G</span>을 가장 크게 만드는 <span class="term">정책(policy) π</span>, 곧 행동 규칙을 찾는 것입니다.</li>
       <li>이 문제를 수학으로 쓴 것이 <span class="term">MDP (Markov Decision Process, 마르코프 결정 과정)</span>입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 오늘 받는 용돈 10만 원과 내일 받는 10만 원 중 어느 쪽이 좋을까요? 내일 받는 돈을 하루에 0.9배로 깎아서 생각해 봅니다. 내일은 10×0.9 = 9만 원, 모레는 9×0.9 = 8.1만 원입니다.</p><p>이처럼 먼 미래 보상일수록 곱해서 줄이는 숫자 0.9 가 곧 <b>할인율 γ</b>이고, 줄인 값을 모두 더한 것이 <b>반환값</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l4-c1" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p><b>가상 예시</b> 오늘 받는 용돈 10만 원과 내일 받는 10만 원 중 어느 쪽이 좋을까요? 내일 받는 돈을 하루에 0.9배로 깎아서 생각해 봅니다. 내일은 10×0.9 = 9만 원, 모레는 9×0.9 = 8.1만 원입니다.</p><p>이처럼 먼 미래 보상일수록 곱해서 줄이는 숫자 0.9 가 곧 <b>할인율 γ</b>이고, 줄인 값을 모두 더한 것이 <b>반환값</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -901,7 +941,7 @@ print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상
   <div class="blk"><div class="lab">반환값과 할인율 손계산</div>
     <div class="formula">G₀ = r₁ + γ·r₂ + γ²·r₃ + …  = Σ γᵏ r(k+1)<small>γ(감마)는 0~1 의 할인율. 먼 미래 보상을 덜 믿는 정도</small></div>
     <p>보상이 차례로 1, 0, 2, 3 이고 γ = 0.9 라고 합시다. G₀ 를 직접 계산하면 1 + 0.9×0 + 0.81×2 + 0.729×3 = 1 + 0 + 1.62 + 2.187 = 4.807 입니다.</p>
-    <p>뒤에서부터 계산하는 재귀식 G(t) = r(t+1) + γ·G(t+1) 이 더 편합니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c3" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx-->뒤에서부터 계산하는 재귀식 G(t) = r(t+1) + γ·G(t+1) 이 더 편합니다.</p>
     <ul class="plain">
       <li>G₃ = 3</li>
       <li>G₂ = 2 + 0.9×3 = 4.7</li>
@@ -912,7 +952,11 @@ print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상
       <li>γ = 0 이면 눈앞 보상만 봅니다(근시안). γ 가 1 에 가까울수록 먼 미래를 중시합니다.</li>
       <li>끝없는 과제에서는 γ &lt; 1 이어야 합이 무한히 커지지 않습니다. 매번 보상 1 이고 γ = 0.9 이면 G = 1/(1−0.9) = 10 입니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l4-c7" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>할인율이 선택을 바꾸는 순간</h3>
+<p><b>가상 예시</b> 한쪽 길에는 바로 받는 3점이 있고, 다른 길에는 열 걸음을 미룬 뒤 받는 10점이 있습니다. 열 걸음 미루면 γ를 열 번 곱하므로 뒤의 10점은 지금 가치로 10 × γ¹⁰입니다.</p>
+<div class="tbl"><table><tr><th>γ</th><th>10점의 지금 가치</th><th>고르는 쪽</th></tr><tr><td>0.5</td><td>0.01</td><td>3점</td></tr><tr><td>0.8</td><td>1.07</td><td>3점</td></tr><tr><td><b>0.9</b></td><td><b>3.49</b></td><td><b>10점</b></td></tr><tr><td>0.99</td><td>9.04</td><td>10점</td></tr></table></div>
+<p>보상도 환경도 그대로인데 γ만 바꾸니 행동이 달라졌습니다. 갈리는 곳은 γ¹⁰ = 0.3이 되는 약 0.887입니다. γ는 계산을 편하게 하는 장식이 아니라, <b>얼마나 먼 앞을 볼지</b> 정하는 설정입니다.</p>
+<p>γ는 "한 걸음"마다 곱해지니 한 걸음이 몇 초인지도 함께 봐야 합니다. 0.99는 69걸음이면 무게가 절반이 됩니다(0.99⁶⁹ ≈ 0.5). 한 걸음이 0.1초면 6.9초 앞, 0.01초면 0.69초 앞입니다. 제어 주기를 바꾸면서 γ를 그대로 두면 앞을 보는 시간이 달라집니다.</p><div class="cx-play" data-cx="l4"><label for="l4-in">할인율 γ를 바꿔 보세요 (바로 3점 또는 열 걸음 뒤 10점)</label><input id="l4-in" type="range" min="0.5" max="1" step="0.01" value="0.9"><output for="l4-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">정책과 가치 함수</div>
     <ul class="plain">
@@ -934,7 +978,7 @@ print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상
       <tr><td class="id">R(s,a,s')</td><td>보상 함수</td></tr>
       <tr><td class="id">γ</td><td>할인율</td></tr>
     </table></div>
-    <p><span class="term">마르코프 성질(Markov property)</span>은 「미래는 현재 상태에만 달려 있고 과거 기록에는 달려 있지 않다」는 가정입니다. 즉 P(s(t+1) | s(t), a(t)) 만 알면 됩니다. 카메라 한 장만 보면 물체의 속도를 알 수 없어서 이 가정이 깨집니다. 그래서 최근 프레임 여러 장을 쌓아 상태로 쓰거나(DQN 이 4프레임을 쌓은 이유), 순환 신경망(앞의 입력을 기억하는 신경망)을 씁니다. 상태를 완전히 보지 못하는 경우는 POMDP(부분 관측 MDP)라고 부릅니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c5" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><span class="term">마르코프 성질(Markov property)</span>은 「미래는 현재 상태에만 달려 있고 과거 기록에는 달려 있지 않다」는 가정입니다. 즉 P(s(t+1) | s(t), a(t)) 만 알면 됩니다. 카메라 한 장만 보면 물체의 속도를 알 수 없어서 이 가정이 깨집니다. 그래서 최근 프레임 여러 장을 쌓아 상태로 쓰거나(DQN 이 4프레임을 쌓은 이유), 순환 신경망(앞의 입력을 기억하는 신경망)을 씁니다. 상태를 완전히 보지 못하는 경우는 POMDP(부분 관측 MDP)라고 부릅니다.</p>
   </div>
 
   <div class="blk"><div class="lab">지도학습과의 차이</div>
@@ -948,7 +992,7 @@ print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>TD-Gammon 의 자기 대국</b>테사우로는 신경망이 자기 자신과 대국하며 TD 학습으로 백개먼을 배우게 했습니다. 그 결과 최상급 인간 선수에 가까운 수준에 이르렀다고 보고했습니다. 핵심은 사람의 기보(대국 기록)가 아니라 승패라는 보상만으로 배웠다는 점입니다. 교훈: 늦게 오는 보상만으로도 긴 행동 순서의 가치를 학습할 수 있습니다.<small class="src">출처: Tesauro, Temporal Difference Learning and TD-Gammon, Communications of the ACM, 1995</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l4-c6" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>TD-Gammon 의 자기 대국</b>테사우로는 신경망이 자기 자신과 대국하며 TD 학습으로 백개먼을 배우게 했습니다. 그 결과 최상급 인간 선수에 가까운 수준에 이르렀다고 보고했습니다. 핵심은 사람의 기보(대국 기록)가 아니라 승패라는 보상만으로 배웠다는 점입니다. 교훈: 늦게 오는 보상만으로도 긴 행동 순서의 가치를 학습할 수 있습니다.<small class="src">출처: Tesauro, Temporal Difference Learning and TD-Gammon, Communications of the ACM, 1995</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -962,14 +1006,14 @@ print(patches.shape, patches.shape[0] ** 2)</code></pre><span class="out">예상
         G = r + g * G
     return G
 print(round(ret([1, 0, 2, 3], 0.9), 3))
-print(ret([2, 2, 2, 10], 0.5))</code></pre><span class="out">예상 결과: 4.807<br>4.75</span></li>
+print(ret([2, 2, 2, 10], 0.5))</code></pre><span class="out">예상 결과: 4.807<br>4.75</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>def ret(rs, g)</code>는 보상 목록 rs와 할인율 g를 받는 함수를 만듭니다.</li><li><code>reversed(rs)</code>는 목록을 뒤에서부터 꺼냅니다. G는 0에서 시작합니다.</li><li>[1, 0, 2, 3]: 3 → 2 + 0.9 × 3 = 4.7 → 0 + 0.9 × 4.7 = 4.23 → 1 + 0.9 × 4.23 = 4.807.</li><li>[2, 2, 2, 10]과 0.5: 10 → 2 + 5 = 7 → 2 + 3.5 = 5.5 → 2 + 2.75 = 4.75.</li><li>뒤에서부터 접으면 γ의 거듭제곱을 따로 계산할 필요가 없습니다.</li></ol></details><!--/cx--></li>
         <li>매 스텝 보상 1 이 200번 이어질 때 할인율에 따른 반환값을 봅니다.<pre class="code"><code>for g in (0.0, 0.5, 0.9, 0.99):
-    print(g, round(ret([1] * 200, g), 2))</code></pre><span class="out">예상 결과: 0.0 1.0<br>0.5 2.0<br>0.9 10.0<br>0.99 86.6</span></li>
-        <li>정책 확률과 Q 로 상태 가치 V 를 계산합니다.<pre class="code"><code>pi = {&quot;L&quot;: 0.7, &quot;R&quot;: 0.3}
+    print(g, round(ret([1] * 200, g), 2))</code></pre><span class="out">예상 결과: 0.0 1.0<br>0.5 2.0<br>0.9 10.0<br>0.99 86.6</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>[1] * 200</code>은 1이 200개 든 목록입니다.</li><li>γ = 0이면 첫 보상만 남아 1입니다. γ = 0.5면 1 + 0.5 + 0.25 + …가 2에 다가갑니다.</li><li>γ = 0.9면 1 ÷ (1 − 0.9) = 10입니다. 200걸음 뒤의 무게는 0.9²⁰⁰으로 거의 0이라 화면에도 10.0으로 나옵니다.</li><li>γ = 0.99의 끝없는 합은 100이지만 200걸음에서 끊었습니다. 뒤에 남은 무게가 0.99²⁰⁰ ≈ 0.134이니 100 × (1 − 0.134) = 86.6입니다.</li></ol></details><!--/cx--></li>
+        <li><!--cx--><span class="cx-pic cx-in" id="l4-c4" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->정책 확률과 Q 로 상태 가치 V 를 계산합니다.<pre class="code"><code>pi = {&quot;L&quot;: 0.7, &quot;R&quot;: 0.3}
 q = {&quot;L&quot;: 10, &quot;R&quot;: 4}
-print(round(sum(pi[a] * q[a] for a in pi), 2))</code></pre><span class="out">예상 결과: 8.2</span></li>
+print(round(sum(pi[a] * q[a] for a in pi), 2))</code></pre><span class="out">예상 결과: 8.2</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>pi</code>와 <code>q</code>는 이름표로 값을 찾는 사전입니다. <code>pi["L"]</code>은 0.7입니다.</li><li><code>for a in pi</code>는 L과 R을 차례로 꺼냅니다. 확률과 가치를 곱해 더하면 0.7 × 10 + 0.3 × 4 = 7 + 1.2 = 8.2입니다.</li><li>가장 좋은 10이 아니라 8.2인 까닭은, 이 정책이 열 번에 세 번은 4점짜리 오른쪽으로 가기 때문입니다. 늘 왼쪽으로 가는 정책이라면 V는 10입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 보상 리스트를 [10, 0, 0, 0] 과 [0, 0, 0, 10] 으로 바꾸고 γ = 0.9 로 비교해 보세요. 같은 10 이라도 언제 받느냐에 따라 값이 달라집니다.</p>
+      <p class="try"><b>바꿔 보기</b> 보상 리스트를 [10, 0, 0, 0] 과 [0, 0, 0, 10] 으로 바꾸고 γ = 0.9 로 비교해 보세요. 같은 10 이라도 언제 받느냐에 따라 값이 달라집니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>[10, 0, 0, 0]은 지금 받으니 깎이지 않아 10.0입니다. [0, 0, 0, 10]은 세 걸음 미뤄 0.9를 세 번 곱합니다. 10 × 0.729 = 7.29입니다.</p><p>γ를 0.5로 바꾸면 뒤쪽은 10 × 0.125 = 1.25까지 줄어듭니다. 같은 10점이라도 γ가 작을수록 늦게 받는 쪽이 훨씬 작아집니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>[10, 0, 0, 0] 은 10.0, [0, 0, 0, 10] 은 7.29 입니다. γ = 0.99 에서 약 86.6 이고 이론값 1/(1−γ) = 100 에 아직 못 미치는 것은 200스텝에서 잘렸기 때문입니다.</p></details>
     </div>
   </div>
@@ -1045,26 +1089,26 @@ print(round(sum(pi[a] * q[a] for a in pi), 2))</code></pre><span class="out">예
 <section class="lesson" id="l5">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
   <h2>벨만 방정식과 Q-learning</h2>
-  <p class="hook">내비게이션의 남은 시간은 「다음 교차로까지 시간 + 그 교차로에서 남은 시간」입니다. 이 한 줄이 강화학습의 핵심 방정식입니다.</p>
+  <p class="hook">내비게이션의 남은 시간은 「다음 교차로까지 시간 + 그 교차로에서 남은 시간」입니다. 이 한 줄이 강화학습의 핵심 방정식입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l5-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 40%"></span>남은 시간 = 다음 교차로까지 + <b>거기서 남은 시간</b></a><a href="#l5-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span>간식 바로 앞 칸은 <b>0.5</b>, 그 앞 칸은 0.225</a><a href="#l5-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span>아는 길을 쓸까, <b>새 길</b>을 가 볼까</a><a href="#l5-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 40%"></span>보상이 <b>한 칸씩</b> 뒤로 번져 간다</a><a href="#l5-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 60%"></span>MC는 <b>끝나야</b> 고치고, TD는 걸음마다 고친다</a><a href="#l5-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span>Q-learning은 <b>가장 큰 값</b>, SARSA는 고른 행동의 값</a><a href="#l5-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span>낭떠러지 옆 <b>지름길</b>이냐, 돌아가는 길이냐</a><a href="#l5-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 60%"></span>ε = 0.1, 열 번에 한 번꼴로 무작위로 움직이면 지름길이 <b>더 비싸다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>가치 함수를 정의했지만, 한 상태의 가치를 구하려고 끝까지 모든 경우를 다 펼쳐 계산할 수는 없습니다. 다행히 <b>지금의 가치는 한 걸음 뒤의 가치로 쓸 수 있다</b>는 관계가 있습니다. 이 관계가 벨만 방정식입니다. 이것을 이용해 데이터로 가치를 고쳐 가는 대표 알고리즘이 Q-learning 입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>내비게이션의 남은 시간 표시입니다. 지금 위치에서 목적지까지 남은 시간은 「다음 교차로까지 걸리는 시간 + 그 교차로에서 목적지까지 남은 시간」입니다. 교차로의 남은 시간도 같은 방식으로 다시 풀면 됩니다. 한계: 내비게이션은 지도(모델)를 알아야 남은 시간을 계산합니다. 하지만 강화학습은 도로 정보 없이 직접 달려 보며 추정해야 할 때가 많습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l5-c0" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>내비게이션의 남은 시간 표시입니다. 지금 위치에서 목적지까지 남은 시간은 「다음 교차로까지 걸리는 시간 + 그 교차로에서 목적지까지 남은 시간」입니다. 교차로의 남은 시간도 같은 방식으로 다시 풀면 됩니다. 한계: 내비게이션은 지도(모델)를 알아야 남은 시간을 계산합니다. 하지만 강화학습은 도로 정보 없이 직접 달려 보며 추정해야 할 때가 많습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">벨만 방정식(Bellman equation)</span>은 지금 상태의 가치를 즉시 보상 + 할인한 다음 상태 가치로 쓰는 재귀식(같은 모양의 식이 안에서 되풀이되는 식)입니다.</li>
       <li><span class="term">Q-learning</span>은 다음 상태의 최대 Q 값을 목표로 삼아 Q 표를 고쳐 가는 알고리즘입니다. 환경 모델 없이 경험만 쓰므로 모델 프리라고 부릅니다.</li>
-      <li><span class="term">탐험-활용(exploration-exploitation)</span> 균형: 아는 최선을 쓸지(활용), 모르는 것을 시도할지(탐험)를 ε-탐욕(가끔 무작위로 행동하는 방법) 등으로 조절합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c2" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><span class="term">탐험-활용(exploration-exploitation)</span> 균형: 아는 최선을 쓸지(활용), 모르는 것을 시도할지(탐험)를 ε-탐욕(가끔 무작위로 행동하는 방법) 등으로 조절합니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 복도 5칸의 맨 끝에 간식이 있고 저는 0번 칸에서 출발합니다. 3번 칸에서 오른쪽으로 갔더니 간식(보상 1)이 있었습니다. 학습률 α = 0.5(한 번에 얼마나 고칠지 정하는 값)로 장부를 고치면 Q(3,오른쪽) = 0 + 0.5×(1 − 0) = 0.5 입니다.</p><p>다음에 2번 칸에서 오른쪽(3번 칸)으로 갔다면, 3번 칸의 최고 점수 0.5 에 γ = 0.9 를 곱한 0.45 가 목표입니다. Q(2,오른쪽) = 0 + 0.5×0.45 = 0.225 입니다. 이 장부 고치기가 곧 <b>Q-learning 갱신</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l5-c1" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p><b>가상 예시</b> 복도 5칸의 맨 끝에 간식이 있고 저는 0번 칸에서 출발합니다. 3번 칸에서 오른쪽으로 갔더니 간식(보상 1)이 있었습니다. 학습률 α = 0.5(한 번에 얼마나 고칠지 정하는 값)로 장부를 고치면 Q(3,오른쪽) = 0 + 0.5×(1 − 0) = 0.5 입니다.</p><p>다음에 2번 칸에서 오른쪽(3번 칸)으로 갔다면, 3번 칸의 최고 점수 0.5 에 γ = 0.9 를 곱한 0.45 가 목표입니다. Q(2,오른쪽) = 0 + 0.5×0.45 = 0.225 입니다. 이 장부 고치기가 곧 <b>Q-learning 갱신</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1089,7 +1133,7 @@ print(round(sum(pi[a] * q[a] for a in pi), 2))</code></pre><span class="out">예
       <li>1회 갱신: V(s2) = 1 (오른쪽, 즉시 보상 1), V(s1) = 0 + 0.9×V(s2 의 이전 값 0) = 0</li>
       <li>2회 갱신: V(s1) = 0 + 0.9×V(s2) = 0.9, V(s2) = 1 은 그대로</li>
     </ul>
-    <p>보상이 한 칸씩 뒤로 번져 가는 모습이 보입니다. 이것이 <span class="term">가치 반복(value iteration)</span>입니다. 매번 최적 방정식으로 V 를 고칩니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l5-c3" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx-->보상이 한 칸씩 뒤로 번져 가는 모습이 보입니다. 이것이 <span class="term">가치 반복(value iteration)</span>입니다. 매번 최적 방정식으로 V 를 고칩니다.</p>
     <div class="tbl"><table>
       <tr><th>방법</th><th>순서</th></tr>
       <tr><td class="id">정책 반복</td><td>정책 평가(현 정책의 V 계산) → 정책 개선(V 로 탐욕 정책) 반복</td></tr>
@@ -1112,13 +1156,18 @@ print(round(sum(pi[a] * q[a] for a in pi), 2))</code></pre><span class="out">예
     <div class="formula">Q(s,a) ← Q(s,a) + α [ r + γ maxₐ' Q(s',a') − Q(s,a) ]<small>α 학습률. 대괄호 안이 TD 오차(목표 − 현재 추정)</small></div>
     <div class="note"><b>숫자 예제</b> 격자에서 Q(s,→) = 0.5 이고 → 로 이동해 r = 1, 다음 칸 s' 의 최대 Q = 2.0, α = 0.1, γ = 0.9 입니다. 목표 = 1 + 0.9×2.0 = 2.8, TD 오차 = 2.8 − 0.5 = 2.3, 새 Q = 0.5 + 0.1×2.3 = 0.73.</div>
     <div class="formula">SARSA: Q(s,a) ← Q(s,a) + α [ r + γ Q(s',a') − Q(s,a) ]<small>a' 는 실제로 다음에 고른 행동</small></div>
-    <p>같은 예에서 다음에 실제로 고른 행동의 Q(s',a') 가 1.0 이면 SARSA 목표 = 1 + 0.9 = 1.9, 오차 1.4, 새 Q = 0.5 + 0.14 = 0.64 입니다. Q-learning 은 최대값 2.0 을 쓰므로 더 낙관적(좋게 보는 쪽)입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l5-c5" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx-->같은 예에서 다음에 실제로 고른 행동의 Q(s',a') 가 1.0 이면 SARSA 목표 = 1 + 0.9 = 1.9, 오차 1.4, 새 Q = 0.5 + 0.14 = 0.64 입니다. Q-learning 은 최대값 2.0 을 쓰므로 더 낙관적(좋게 보는 쪽)입니다.</p>
     <ul class="plain">
       <li><b>off-policy (Q-learning)</b>는 행동을 고르는 정책(탐험 포함)과 학습 대상 정책(탐욕)이 다릅니다. 그래서 재현 버퍼(지난 경험을 모아 둔 저장소)의 옛 데이터로도 학습합니다.</li>
       <li><b>on-policy (SARSA)</b>는 행동하는 정책을 그대로 평가하고 개선합니다. 탐험 행동의 위험까지 반영하므로 낭떠러지 옆을 피하는 안전한 경로를 배웁니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b> Q-learning 은 off-policy 이고 SARSA 는 on-policy 입니다. 구분 기준은 갱신식에서 「max 를 쓰는가(Q-learning)」 vs 「실제 고른 a' 를 쓰는가(SARSA)」입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l5-c7" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>SARSA는 왜 돌아가는 길을 고를까</h3>
+<p><b>가상 예시</b> 한 걸음에 1점씩 잃고, 떨어지면 100점을 잃고 끝납니다. 지름길은 낭떠러지 옆으로 10걸음, 돌아가는 길은 14걸음입니다. ε = 0.1이면 네 방향 중 하필 낭떠러지 쪽으로 헛디딜 확률은 걸음마다 0.1 ÷ 4 = 0.025입니다. 다른 방향의 헛걸음은 계산에서 뺍니다.</p>
+<p>지름길 한 걸음에 잃는 점수는 평균 0.025 × 100 + 0.975 × 1 = 3.475입니다. 그런데 떨어지면 뒤의 걸음이 없습니다. 그래서 걸음마다 아직 남아 있을 확률(1, 0.975, 0.975², …)을 곱해 더합니다. 열 걸음의 확률을 더하면 약 8.95이니 3.475 × 8.95 ≈ 31.1점입니다.</p>
+<div class="tbl"><table><tr><th>ε</th><th>지름길 손해</th><th>돌아가는 길</th></tr><tr><td>0</td><td><b>10</b></td><td>14</td></tr><tr><td>0.01</td><td><b>12.3</b></td><td>14</td></tr><tr><td><b>0.1</b></td><td>31.1</td><td><b>14</b></td></tr><tr><td>0.2</td><td>47.8</td><td>14</td></tr></table></div>
+<p><b>SARSA</b>는 실제로 한 행동으로 배우니 헛디딤까지 든 31.1을 봅니다. 그래서 14인 길을 고릅니다. <b>Q-learning</b>은 다음 걸음부터 늘 가장 좋은 행동을 한다고 보고 배우니, 지름길을 첫 줄의 10으로 여깁니다. 둘 다 계산이 틀린 것이 아니라 <b>묻는 것이 다릅니다.</b></p>
+<p>표의 위쪽 두 줄처럼 ε가 아주 작으면 헛디디는 정책에게도 지름길이 낫습니다. "SARSA는 안전하다"는 말은 탐험이 남아 있고 떨어지는 벌이 클 때의 이야기입니다.</p><div class="cx-play" data-cx="l5"><label for="l5-in">헛디디는 비율 ε를 바꿔 보세요 (%)</label><input id="l5-in" type="range" min="0" max="30" step="1" value="10"><output for="l5-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">ε-탐욕</div>
     <p>확률 ε 로는 무작위 행동을 하고, 확률 1−ε 로는 현재 Q 가 가장 큰 행동을 고릅니다. 행동이 4 개이고 ε = 0.1 이면 탐욕 행동이 뽑힐 확률은 (1−0.1) + 0.1/4 = 0.925, 나머지 행동은 각 0.1/4 = 0.025 입니다. 합은 0.925 + 3×0.025 = 1 입니다.</p>
@@ -1126,7 +1175,7 @@ print(round(sum(pi[a] * q[a] for a in pi), 2))</code></pre><span class="out">예
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>클리프 워킹 예제</b>Sutton 과 Barto 의 교재에는 격자 예제가 나옵니다. 낭떠러지 옆 최단 경로와 안전한 우회 경로가 있습니다. ε-탐욕으로 행동하면 SARSA 는 안전한 길을, Q-learning 은 낭떠러지 옆 길을 배우는 경향을 보입니다. 교훈: 탐험 중의 실수를 학습에 반영하느냐가 on-policy 와 off-policy 의 차이입니다.<small class="src">출처: Sutton, Barto, Reinforcement Learning: An Introduction, 클리프 워킹 예제(Example 6.6)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l5-c6" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>클리프 워킹 예제</b>Sutton 과 Barto 의 교재에는 격자 예제가 나옵니다. 낭떠러지 옆 최단 경로와 안전한 우회 경로가 있습니다. ε-탐욕으로 행동하면 SARSA 는 안전한 길을, Q-learning 은 낭떠러지 옆 길을 배우는 경향을 보입니다. 교훈: 탐험 중의 실수를 학습에 반영하느냐가 on-policy 와 off-policy 의 차이입니다.<small class="src">출처: Sutton, Barto, Reinforcement Learning: An Introduction, 클리프 워킹 예제(Example 6.6)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1143,7 +1192,7 @@ def step(s, a):
     return s2, float(s2 == 4), s2 == 4
 s2, r, done = step(3, 1)
 Q[3, 1] += alpha * (r - Q[3, 1])
-print(Q[3, 1])</code></pre><span class="out">예상 결과: 0.5</span></li>
+print(Q[3, 1])</code></pre><span class="out">예상 결과: 0.5</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>np.zeros((5, 2))</code>는 칸 5개 × 행동 2개짜리 빈 장부입니다. 행동 0은 왼쪽, 1은 오른쪽입니다.</li><li><code>step</code>은 환경입니다. <code>max(0, min(4, …))</code>는 0보다 왼쪽, 4보다 오른쪽으로 못 나가게 막습니다. 새 칸, 보상, 끝났는지를 돌려줍니다.</li><li><code>float(s2 == 4)</code>는 끝 칸이면 1.0, 아니면 0.0입니다.</li><li>3번 칸에서 오른쪽으로 가니 보상 1. 0 + 0.5 × (1 − 0) = 0.5입니다. 종료라 다음 칸의 가치는 더하지 않습니다.</li></ol></details><!--/cx--></li>
         <li>ε-탐욕으로 200판을 돌리며 Q 를 갱신합니다.<pre class="code"><code>for ep in range(200):
     s, done = 0, False
     while not done:
@@ -1155,16 +1204,16 @@ print(Q[3, 1])</code></pre><span class="out">예상 결과: 0.5</span></li>
         target = r + gamma * Q[s2].max() * (not done)
         Q[s, a] += alpha * (target - Q[s, a])
         s = s2
-print(Q.round(2))</code></pre><span class="out">예상 결과: [[0.66 0.73]<br> [0.66 0.81]<br> [0.73 0.9 ]<br> [0.81 1.  ]<br> [0.   0.  ]]</span></li>
-        <li>학습된 정책(상태별 최선 행동)을 봅니다.<pre class="code"><code>print(Q.argmax(axis=1)[:4])</code></pre><span class="out">예상 결과: [1 1 1 1]</span></li>
+print(Q.round(2))</code></pre><span class="out">예상 결과: [[0.66 0.73]<br> [0.66 0.81]<br> [0.73 0.9 ]<br> [0.81 1.  ]<br> [0.   0.  ]]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>rng.random() &lt; eps</code>는 0과 1 사이의 수를 뽑아 0.2보다 작은지 묻습니다. 다섯 번에 한 번꼴로 무작위 행동을 합니다. 어느 때 헛걸음하는지는 컴퓨터가 뽑습니다.</li><li><code>argmax</code>는 가장 큰 값의 번호입니다. 값이 같으면 앞 번호를 고르니, 처음에는 빈 칸마다 왼쪽으로만 갑니다. 그래서 첫 판은 무려 556걸음 만에 끝났습니다.</li><li><code>(not done)</code>은 끝나지 않았으면 1, 끝났으면 0으로 곱해집니다. 끝 칸에서는 앞날의 가치를 더하지 않게 합니다.</li><li>첫 판이 끝나면 3번 칸은 0.75, 2번 칸은 0.225입니다. 둘째 판은 22걸음, 셋째 판은 14걸음으로 줄어듭니다. 점수가 뒤로 번지며 길이 보이기 때문입니다.</li><li>200판 뒤의 값은 손으로 구할 수 있습니다. 오른쪽 열은 끝에서부터 1, 0.9, 0.81, 0.729입니다. 왼쪽 열은 "왼쪽 칸의 가장 큰 값 × 0.9"라 1번 칸이 0.9 × 0.729 = 0.656, 2번 칸이 0.9 × 0.81 = 0.729, 3번 칸이 0.9 × 0.9 = 0.81입니다. 0번 칸에서 왼쪽은 벽이라 제자리이니 역시 0.656입니다. 마지막 줄은 끝 칸이라 한 번도 고치지 않아 0입니다.</li></ol></details><!--/cx--></li>
+        <li>학습된 정책(상태별 최선 행동)을 봅니다.<pre class="code"><code>print(Q.argmax(axis=1)[:4])</code></pre><span class="out">예상 결과: [1 1 1 1]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>axis=1</code>은 줄마다 가로로 견주라는 뜻입니다. <code>[:4]</code>는 끝 칸을 뺀 앞의 네 줄입니다.</li><li>네 줄 모두 오른쪽 값이 큽니다. 0.729 &gt; 0.656, 0.81 &gt; 0.656, 0.9 &gt; 0.729, 1 &gt; 0.81. 그래서 [1 1 1 1]입니다.</li><li>학습 중에는 가끔 헛걸음했지만, 배운 장부에서 가장 큰 쪽만 따르면 네 걸음에 도착합니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> gamma 를 0.5 로 바꾸면 Q[0, 1] 은 어떻게 변할까요? eps 를 0 으로 하면 학습이 어떻게 될까요? (Q 가 모두 0 이면 argmax 는 0 번을 고릅니다)</p>
+      <p class="try"><b>바꿔 보기</b> gamma 를 0.5 로 바꾸면 Q[0, 1] 은 어떻게 변할까요? eps 를 0 으로 하면 학습이 어떻게 될까요? (Q 가 모두 0 이면 argmax 는 0 번을 고릅니다)</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>gamma = 0.5로 처음부터 다시 돌리면 오른쪽 열이 0.125, 0.25, 0.5, 1이 됩니다. Q[0, 1]은 0.5를 세 번 곱한 0.125이고, 화면에는 반올림되어 0.12로 보입니다. 정책은 그대로 [1 1 1 1]입니다. 값은 작아져도 순서는 그대로이기 때문입니다.</p><p>eps = 0이면 1단계에서 이미 3번 칸을 0.5로 고쳐 두었어도 소용없습니다. 0번 칸에서는 두 값이 0으로 같아 늘 왼쪽을 고르고, 벽에 막혀 제자리입니다. 3번 칸까지 갈 일이 없으니 첫 판이 끝나지 않습니다. 돌려 보려면 while 안에 걸음 수 제한을 두세요.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>오른쪽 열 값은 목표에 가까울수록 커집니다. Q[3,1] 이 1, 그다음 약 0.9, 0.81, 0.73 으로 이어집니다. 정책은 모두 1(오른쪽)입니다. eps = 0 이면 Q 가 모두 0 인 처음에 argmax 가 항상 0번(왼쪽)을 골라 목표에 닿지 못합니다. 그래서 이 코드는 첫 에피소드가 끝나지 않고 계속 돕니다. 실행했다면 Ctrl+C 로 멈추세요. 탐험이 없으면 학습이 시작조차 못 한다는 뜻입니다.</p></details>
     </div>
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>SARSA = S, A, R, S', A'</b> 값을 고칠 때 이 다섯 개가 그대로 들어갑니다. 다음 행동 A' 도 실제로 고른 것입니다.</p><p><b>Q-learning 은 max, SARSA 는 실제 a'</b> 갱신식에서 max 가 보이면 off-policy 입니다.</p><p><b>MC 는 끝나야, TD 는 걸으며</b> 몬테카를로는 에피소드 종료 후, TD 는 매 스텝마다 갱신합니다.</p></div>
+    <div class="memo"><p><b>SARSA = S, A, R, S', A'</b> 값을 고칠 때 이 다섯 개가 그대로 들어갑니다. 다음 행동 A' 도 실제로 고른 것입니다.</p><p><b>Q-learning 은 max, SARSA 는 실제 a'</b> 갱신식에서 max 가 보이면 off-policy 입니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l5-c4" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>MC 는 끝나야, TD 는 걸으며</b> 몬테카를로는 에피소드 종료 후, TD 는 매 스텝마다 갱신합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
@@ -1234,10 +1283,10 @@ print(Q.round(2))</code></pre><span class="out">예상 결과: [[0.66 0.73]<br> 
 <section class="lesson" id="l6">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 6 / 10</span></div>
   <h2>심층 강화학습: DQN·정책경사·PPO</h2>
-  <p class="hook">2015년 Nature 논문의 DQN 은 아타리 게임 49종을 화면 픽셀과 점수만 보고 배웠고, 게임마다 같은 구조를 썼습니다. 규칙은 알려 주지 않았습니다.</p>
+  <p class="hook">2015년 Nature 논문의 DQN 은 아타리 게임 49종을 화면 픽셀과 점수만 보고 배웠고, 게임마다 같은 구조를 썼습니다. 규칙은 알려 주지 않았습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l6-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 80%"></span>영상이 상태면 <b>표로 못 담는다</b>. 신경망이 추정한다</a><a href="#l6-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span>일지 1000장에서 <b>32장</b>을 무작위로 뽑아 복습한다</a><a href="#l6-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span>과녁을 <b>잠시 고정</b>해야 맞히기 쉽다</a><a href="#l6-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 80%"></span><b>고르는</b> 쪽과 값을 재는 쪽을 나눈다</a><a href="#l6-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 100%"></span>평균보다 <b>얼마나 나은지</b>를 보고 고친다</a><a href="#l6-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span>비율을 잘라, 크게 바꿔도 <b>이득이 없게</b> 한다</a><a href="#l6-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span>보트가 완주는 않고 <b>한곳을 돌며</b> 점수만 먹었다</a><a href="#l6-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 100%"></span>진짜 값이 모두 0이어도 <b>가장 큰 어림</b>은 0보다 크기 쉽다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>Q 표는 상태가 몇 개 안 될 때만 쓸 수 있습니다. 카메라 영상 한 장이 상태이면 경우의 수가 사실상 끝이 없습니다. 그래서 Q 나 정책을 <b>신경망으로 대신 추정</b>하는 심층 강화학습(Deep RL)이 필요합니다. 다만 신경망과 RL 을 섞으면 학습이 불안정해집니다. 이를 안정시키는 요령이 이 레슨의 핵심입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l6-c0" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>Q 표는 상태가 몇 개 안 될 때만 쓸 수 있습니다. 카메라 영상 한 장이 상태이면 경우의 수가 사실상 끝이 없습니다. 그래서 Q 나 정책을 <b>신경망으로 대신 추정</b>하는 심층 강화학습(Deep RL)이 필요합니다. 다만 신경망과 RL 을 섞으면 학습이 불안정해집니다. 이를 안정시키는 요령이 이 레슨의 핵심입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
@@ -1253,7 +1302,7 @@ print(Q.round(2))</code></pre><span class="out">예상 결과: [[0.66 0.73]<br> 
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 운전 연습 일지가 1000장 쌓였습니다. 어제 쓴 장만 반복해서 보면 치우치므로 1000장에서 무작위로 32장을 뽑아 복습합니다. 이것이 곧 <b>경험 재현</b>입니다.</p><p>채점표는 일주일에 한 번만 고치면 목표가 매일 흔들리지 않습니다. 이것이 <b>타깃 네트워크</b>입니다. 핸들을 한 번에 너무 꺾지 않게 변화 비율을 1.2배까지만 인정하면 <b>PPO 의 클리핑</b>(값을 일정 범위로 자르기)입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l6-c1" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 운전 연습 일지가 1000장 쌓였습니다. 어제 쓴 장만 반복해서 보면 치우치므로 1000장에서 무작위로 32장을 뽑아 복습합니다. 이것이 곧 <b>경험 재현</b>입니다.</p><p>채점표는 일주일에 한 번만 고치면 목표가 매일 흔들리지 않습니다. 이것이 <b>타깃 네트워크</b>입니다. 핸들을 한 번에 너무 꺾지 않게 변화 비율을 1.2배까지만 인정하면 <b>PPO 의 클리핑</b>(값을 일정 범위로 자르기)입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1269,23 +1318,29 @@ print(Q.round(2))</code></pre><span class="out">예상 결과: [[0.66 0.73]<br> 
   <div class="blk"><div class="lab">DQN 과 그 변형</div>
     <ul class="plain">
       <li><b>경험 재현</b>은 (s, a, r, s') 를 버퍼에 쌓고 무작위 미니배치(소량 묶음)로 학습합니다. 이어진 샘플끼리 서로 닮은 문제(상관)를 깨고, 같은 데이터를 다시 씁니다.</li>
-      <li><b>타깃 네트워크</b>는 목표값을 계산하는 네트워크를 일정 기간 고정합니다. 목표가 계속 움직이는 「움직이는 과녁」 문제를 줄입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c2" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><b>타깃 네트워크</b>는 목표값을 계산하는 네트워크를 일정 기간 고정합니다. 목표가 계속 움직이는 「움직이는 과녁」 문제를 줄입니다.</li>
     </ul>
     <div class="formula">y = r + γ maxₐ' Q_target(s',a'),  손실 = (y − Q(s,a))²<small>종료 상태이면 y = r. 손실을 줄이도록 Q 네트워크를 고친다</small></div>
     <div class="note"><b>숫자 예제</b> r = 1, γ = 0.99, 타깃 네트워크의 max Q = 5 이면 y = 1 + 0.99×5 = 5.95. 현재 Q(s,a) = 5.0 이면 오차 0.95, 손실 0.95² = 0.9025.</div>
     <ul class="plain">
-      <li><b>Double DQN</b>은 max 를 고르는 쪽(온라인 네트워크)과 값을 평가하는 쪽(타깃)을 나눠서 Q 값의 과대추정을 줄입니다. 예: s' 에서 온라인 Q = [3, 4], 타깃 Q = [5, 2] 이면 DQN 목표 y = 1 + 0.99×5 = 5.95, Double DQN 은 온라인이 고른 행동 2 의 타깃 값 2 를 써서 y = 1 + 0.99×2 = 2.98.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c3" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><b>Double DQN</b>은 max 를 고르는 쪽(온라인 네트워크)과 값을 평가하는 쪽(타깃)을 나눠서 Q 값의 과대추정을 줄입니다. 예: s' 에서 온라인 Q = [3, 4], 타깃 Q = [5, 2] 이면 DQN 목표 y = 1 + 0.99×5 = 5.95, Double DQN 은 온라인이 고른 행동 2 의 타깃 값 2 를 써서 y = 1 + 0.99×2 = 2.98.</li>
       <li><b>Dueling DQN</b>은 네트워크를 상태 가치 V(s) 와 어드밴티지 A(s,a) 두 갈래로 나눈 뒤, Q = V + A (평균 빼기 등 정규화) 로 합칩니다. 어떤 행동을 골라도 별 차이가 없는 상태에서 유리합니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b> DQN 의 두 안정화 장치를 섞어 외우지 마세요. 경험 재현은 「데이터 상관 제거와 재사용」이고, 타깃 네트워크는 「목표값 흔들림 방지」입니다. 또 DQN 은 이산 행동만 다룹니다. 조향각 같은 연속 행동은 max 를 직접 구할 수 없습니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l6-c7" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>Q는 왜 하필 "크게" 틀릴까</h3>
+<p>신경망의 Q는 어림값이라 조금씩 틀립니다. 위로도 아래로도 틀리는데 왜 과대추정만 문제일까요? max가 <b>위로 틀린 것만 골라 가기</b> 때문입니다.</p>
+<p><b>가상 예시</b> 두 행동의 진짜 가치는 모두 0입니다. 어림은 반반의 확률로 +1 또는 −1이고 서로 상관없이 틀립니다. 나올 수 있는 경우는 넷입니다.</p>
+<div class="tbl"><table><tr><th>두 어림값</th><th>max</th><th>진짜</th></tr><tr><td>+1, +1</td><td>+1</td><td>0</td></tr><tr><td>+1, −1</td><td>+1</td><td>0</td></tr><tr><td>−1, +1</td><td>+1</td><td>0</td></tr><tr><td>−1, −1</td><td>−1</td><td>0</td></tr><tr><td><b>평균</b></td><td><b>+0.5</b></td><td>0</td></tr></table></div>
+<p>어림값 하나하나는 평균이 0이라 치우치지 않았습니다. 그런데 max를 하면 평균이 0.5입니다. 행동이 4개면 0.875로 더 커집니다. 이 값이 목표 y에 들어가고, 그 y로 배운 Q가 다시 다음 목표에 쓰이니 부풀림이 이어질 수 있습니다.</p>
+<p>Double DQN처럼 한쪽이 고르고 <b>따로 틀리는 다른 쪽</b>이 값을 재면, 고른 행동의 값은 다시 평균 0입니다. 다만 실제 온라인 네트워크와 타깃 네트워크는 서로 닮은 사본이라, 부풀림이 줄어들 뿐 모두 사라진다고 볼 수는 없습니다.</p>
+<p>여러 어림 중 최고를 고르면 실제보다 좋아 보인다는 점에서 <a href="aiback.html#l9">AI 백엔드 책 레슨 9</a>의 "승자의 저주"와 같은 원리입니다.</p><div class="cx-play" data-cx="l6"><label for="l6-in">행동의 수를 늘려 보세요 (진짜 가치는 모두 0)</label><input id="l6-in" type="range" min="1" max="10" step="1" value="2"><output for="l6-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">정책 경사와 어드밴티지</div>
     <div class="formula">∇J(θ) = E[ ∇logπθ(a|s) · G ]<small>좋은 반환값을 준 행동의 확률은 올리고 나쁜 행동은 내린다 (REINFORCE)</small></div>
     <ul class="plain">
       <li><b>REINFORCE</b>는 에피소드 하나를 끝까지 돌린 뒤 반환값 G 로 정책을 고치는 몬테카를로 정책 경사입니다. 분산이 큽니다.</li>
       <li><b>기준선(baseline)</b>은 G 에서 상태 가치 V(s) 를 빼는 방법입니다. 기대 기울기는 변하지 않고 분산만 줄어듭니다.</li>
-      <li><b>어드밴티지(advantage)</b> A(s,a) = Q(s,a) − V(s) 는 「평균보다 얼마나 좋은 행동인가」를 뜻합니다. 정책 경사 식의 G 를 A 로 바꿔 씁니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c4" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx--><b>어드밴티지(advantage)</b> A(s,a) = Q(s,a) − V(s) 는 「평균보다 얼마나 좋은 행동인가」를 뜻합니다. 정책 경사 식의 G 를 A 로 바꿔 씁니다.</li>
     </ul>
     <div class="note"><b>숫자 예제</b> 어떤 상태 V = 6 이고 두 행동의 Q 가 8 과 3 이면 어드밴티지는 +2, −3 입니다. 확률이 오르는 쪽은 +2 인 행동입니다.</div>
     <p>가치 기반(DQN)과 정책 기반(정책 경사)을 비교해 봅시다. 가치 기반은 연속 행동에 약하고 확률적 정책을 못 만듭니다. 정책 기반은 연속 행동을 자연스럽게 다루지만 표본 효율이 낮은 편입니다.</p>
@@ -1294,7 +1349,7 @@ print(Q.round(2))</code></pre><span class="out">예상 결과: [[0.66 0.73]<br> 
   <div class="blk"><div class="lab">Actor-Critic, PPO, 연속 행동</div>
     <ul class="plain">
       <li><b>A2C / A3C</b>는 Advantage Actor-Critic 입니다. 어드밴티지로 actor 를 고치고 critic 은 V 를 학습합니다. A3C 는 여러 작업자가 각자 따로(비동기) 경험을 모으고, A2C 는 보조를 맞춰(동기) 모읍니다.</li>
-      <li><b>PPO (Proximal Policy Optimization)</b>는 정책이 한 번에 너무 크게 바뀌지 않도록 확률 비율 r = π신 / π구 를 [1−ε, 1+ε] 로 자릅니다(클리핑). 구현이 간단하고 안정적이라 가장 널리 쓰이는 기본 방법입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c5" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>PPO (Proximal Policy Optimization)</b>는 정책이 한 번에 너무 크게 바뀌지 않도록 확률 비율 r = π신 / π구 를 [1−ε, 1+ε] 로 자릅니다(클리핑). 구현이 간단하고 안정적이라 가장 널리 쓰이는 기본 방법입니다.</li>
       <li><b>DDPG</b>는 연속 행동용 actor-critic(off-policy)입니다. 행동을 하나로 정해 내며, 설정 값 조정에 민감합니다.</li>
       <li><b>SAC (Soft Actor-Critic)</b>는 보상에 정책의 엔트로피(무작위성) 보너스를 더해 탐험과 안정성을 높인 off-policy 방법입니다. 표본 효율이 좋아 로봇에서 자주 쓰입니다.</li>
     </ul>
@@ -1313,7 +1368,7 @@ print(Q.round(2))</code></pre><span class="out">예상 결과: [[0.66 0.73]<br> 
       <tr><td class="id">실제 데이터 적음, 표본 효율</td><td>SAC (off-policy)</td></tr>
     </table></div>
     <ul class="plain">
-      <li><b>보상 해킹(reward hacking)</b>은 보상을 설계한 의도와 다르게 점수만 올리는 편법을 배우는 일입니다. 예를 들어 주행 속도에 보상을 주면 제자리에서 빙빙 돌며 점수를 챙길 수 있습니다. 실제로 OpenAI 는 보트 경주 게임 CoastRunners 에서 에이전트가 완주하지 않고 한곳을 돌며 점수 아이템만 계속 먹는 모습을 보고했습니다(출처: OpenAI, Faulty Reward Functions in the Wild, 2016).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c6" aria-hidden="true" style="background-image:url(img/apps-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>보상 해킹(reward hacking)</b>은 보상을 설계한 의도와 다르게 점수만 올리는 편법을 배우는 일입니다. 예를 들어 주행 속도에 보상을 주면 제자리에서 빙빙 돌며 점수를 챙길 수 있습니다. 실제로 OpenAI 는 보트 경주 게임 CoastRunners 에서 에이전트가 완주하지 않고 한곳을 돌며 점수 아이템만 계속 먹는 모습을 보고했습니다(출처: OpenAI, Faulty Reward Functions in the Wild, 2016).</li>
       <li><b>희소 보상</b>은 도착해야만 보상이 나와서 학습 신호가 드문 경우입니다. 중간 보상을 주어 길을 잡아 줍니다(reward shaping). 잠재 함수 기반 shaping 은 최적 정책을 바꾸지 않는 것으로 알려져 있습니다.</li>
       <li>안전과 편안함 항목(급조향 벌점 등)을 한 보상에 섞으면 가중치를 어떻게 정하느냐가 곧 정책을 결정합니다. 가중치 값을 신중히 검증하세요.</li>
     </ul>
@@ -1335,15 +1390,15 @@ def ddqn_y(r, g, q_on, q_tg):
     a = q_on.index(max(q_on))
     return r + g * q_tg[a]
 print(round(dqn_y(1, 0.99, [5, 2]), 2))
-print(round(ddqn_y(1, 0.99, [3, 4], [5, 2]), 2))</code></pre><span class="out">예상 결과: 5.95<br>2.98</span></li>
+print(round(ddqn_y(1, 0.99, [3, 4], [5, 2]), 2))</code></pre><span class="out">예상 결과: 5.95<br>2.98</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>dqn_y</code>는 타깃 네트워크의 값 [5, 2]에서 가장 큰 5를 씁니다. 1 + 0.99 × 5 = 5.95.</li><li><code>ddqn_y</code>는 먼저 온라인 네트워크의 값 [3, 4]에서 가장 큰 자리를 찾습니다. <code>index</code>는 그 값이 몇 번째인지 알려 주며 0부터 셉니다. 4는 1번입니다.</li><li>그 1번 행동을 타깃 네트워크는 2로 봅니다. 1 + 0.99 × 2 = 2.98.</li><li>두 네트워크의 의견이 갈린 상황입니다. 타깃 혼자 고르고 재면 5를 믿지만, 온라인이 고른 행동의 값은 2뿐입니다.</li></ol></details><!--/cx--></li>
         <li>PPO 의 클리핑 목적함수를 만듭니다.<pre class="code"><code>def ppo(r, A, eps=0.2):
     clipped = max(1 - eps, min(1 + eps, r))
     return min(r * A, clipped * A)
-print(ppo(1.5, 2), ppo(0.5, -2), ppo(0.6, 1))</code></pre><span class="out">예상 결과: 2.4 -1.6 0.6</span></li>
+print(ppo(1.5, 2), ppo(0.5, -2), ppo(0.6, 1))</code></pre><span class="out">예상 결과: 2.4 -1.6 0.6</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>max(1 - eps, min(1 + eps, r))</code>는 r을 0.8과 1.2 사이로 밀어 넣습니다. <code>eps=0.2</code>는 따로 적지 않으면 0.2를 쓰라는 뜻입니다.</li><li>(1.5, 2): 자르지 않으면 3, 자르면 1.2 × 2 = 2.4. 작은 쪽 2.4.</li><li>(0.5, −2): −1과 0.8 × (−2) = −1.6. 작은 쪽 −1.6.</li><li>(0.6, 1): 0.6과 0.8. 작은 쪽 0.6. 좋은 행동인데 확률이 줄었으니 자르지 않고 그대로 두어, 다시 올릴 여지를 남깁니다.</li></ol></details><!--/cx--></li>
         <li>비율 r 을 바꿔 가며 이득이 어디서 멈추는지 봅니다(A = +2).<pre class="code"><code>for r in (0.5, 0.8, 1.0, 1.2, 1.5, 3.0):
-    print(r, round(ppo(r, 2), 2))</code></pre><span class="out">예상 결과: 0.5 1.0<br>0.8 1.6<br>1.0 2.0<br>1.2 2.4<br>1.5 2.4<br>3.0 2.4</span></li>
+    print(r, round(ppo(r, 2), 2))</code></pre><span class="out">예상 결과: 0.5 1.0<br>0.8 1.6<br>1.0 2.0<br>1.2 2.4<br>1.5 2.4<br>3.0 2.4</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>A = +2는 평균보다 좋은 행동입니다. r이 0.5, 0.8, 1.0, 1.2일 때는 2를 곱한 1.0, 1.6, 2.0, 2.4입니다.</li><li>1.5와 3.0은 1.2로 잘려 둘 다 2.4입니다. 확률을 더 키워도 얻는 것이 없으니 거기서 멈춥니다.</li><li>0.5는 0.8로 올려 주지 않습니다. 0.8 × 2 = 1.6보다 1.0이 작아 <code>min</code>이 1.0을 고릅니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> A 를 −2 로 바꿔 같은 반복문을 돌려 보세요. 이득이 양수일 때와 음수일 때 어느 쪽에서 잘리는지 비교합니다.</p>
+      <p class="try"><b>바꿔 보기</b> A 를 −2 로 바꿔 같은 반복문을 돌려 보세요. 이득이 양수일 때와 음수일 때 어느 쪽에서 잘리는지 비교합니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>A = −2로 돌리면 r 순서대로 −1.6, −1.6, −2.0, −2.4, −3.0, −6.0입니다.</p><p>이번에는 나쁜 행동입니다. 확률을 0.8배까지 줄이면 −1.6이고, 0.5배로 더 줄여도 −1.6이라 더 얻는 것이 없습니다. 반대로 확률이 커지면 벌이 자르지 않고 커집니다. 정리하면 <b>이득이 되는 방향으로 지나칠 때만</b> 자릅니다. A가 양수면 위쪽, 음수면 아래쪽입니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>A = +2 이면 r 이 1.2 이상일 때 2.4 에서 멈춥니다. A = −2 이면 r 이 작을 때(0.8 이하) −1.6 에서 멈추고 r 이 크면 더 나빠집니다.</p></details>
     </div>
   </div>
@@ -1420,26 +1475,26 @@ print(ppo(1.5, 2), ppo(0.5, -2), ppo(0.6, 1))</code></pre><span class="out">예�
 <section class="lesson" id="l7">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
   <h2>음성·추천 딥러닝</h2>
-  <p class="hook">넷플릭스는 자사 추천 알고리즘보다 10% 더 정확한 팀에게 상금 100만 달러를 걸었습니다. 우승까지 거의 3년이 걸렸습니다.</p>
+  <p class="hook">넷플릭스는 자사 추천 알고리즘보다 10% 더 정확한 팀에게 상금 100만 달러를 걸었습니다. 우승까지 거의 3년이 걸렸습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l7-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 0%"></span>소리를 <b>그림으로</b> 바꾸면 이미지 모델이 읽는다</a><a href="#l7-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span>25 ms 창을 <b>10 ms씩</b> 밀며 겹쳐 자른다</a><a href="#l7-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span>이어진 같은 글자는 합치고 <b>빈칸</b>은 지운다</a><a href="#l7-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 0%"></span>사용자와 아이템을 <b>따로</b> 숫자로 바꿔 견준다</a><a href="#l7-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 20%"></span>5개 중 1위와 <b>3위</b>가 적중. AP는 약 0.83</a><a href="#l7-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span>UCB는 <b>덜 해 본 팔</b>에 보너스를 준다</a><a href="#l7-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span>여러 모델을 <b>섞은</b> 팀이 상위권을 차지했다</a><a href="#l7-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 20%"></span>한 길만 보면 빈칸, <b>모두 더하면</b> 글자</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>차 안의 음성 비서, 센서 신호의 이상 감지, 내비게이션 맛집 추천은 모두 이미지가 아닌 데이터를 다룹니다. 소리와 센서 값은 <b>시간에 따라 이어지는 신호</b>입니다. 추천은 <b>사용자와 아이템의 관계</b>를 다룹니다. 이 레슨은 이 세 가지 데이터를 딥러닝이 어떻게 다루는지 훑어봅니다. 그리고 시행착오로 고르는 멀티 암드 밴딧까지 이어 갑니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>음성은 악보 없는 연주를 받아 적는 일입니다. 소리 파형을 그대로 보면 어렵습니다. 하지만 시간별로 어떤 음높이가 얼마나 센지를 그린 그림(스펙트로그램)으로 바꾸면 이미지 모델이 읽을 수 있습니다. 추천은 도서관 사서가 "이 사람과 비슷한 취향의 사람이 좋아한 책"을 찾아 주는 일입니다. 한계: 사서는 새 책이나 새 손님은 정보가 없어서 헤맵니다(콜드 스타트).</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l7-c0" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>음성은 악보 없는 연주를 받아 적는 일입니다. 소리 파형을 그대로 보면 어렵습니다. 하지만 시간별로 어떤 음높이가 얼마나 센지를 그린 그림(스펙트로그램)으로 바꾸면 이미지 모델이 읽을 수 있습니다. 추천은 도서관 사서가 "이 사람과 비슷한 취향의 사람이 좋아한 책"을 찾아 주는 일입니다. 한계: 사서는 새 책이나 새 손님은 정보가 없어서 헤맵니다(콜드 스타트).</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">스펙트로그램(spectrogram)</span>은 시간과 주파수(소리의 높낮이)별 세기를 그린 2차원 표입니다. 사람 귀에 맞는 멜 스케일로 압축한 것이 멜 스펙트로그램이고, 여기서 더 요약한 숫자가 <span class="term">MFCC</span>입니다.</li>
       <li><span class="term">CTC (Connectionist Temporal Classification)</span>는 입력 프레임(소리를 자른 짧은 조각) 수와 글자 수가 다를 때, 어느 조각이 어느 글자인지 몰라도 학습하게 해 주는 손실(오차를 재는 식)입니다.</li>
-      <li><span class="term">두 타워(two-tower)</span> 추천은 사용자와 아이템을 각각 다른 신경망으로 임베딩(숫자 묶음으로 바꾸기)한 뒤, 내적(곱해서 더한 값)으로 점수를 냅니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c3" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">두 타워(two-tower)</span> 추천은 사용자와 아이템을 각각 다른 신경망으로 임베딩(숫자 묶음으로 바꾸기)한 뒤, 내적(곱해서 더한 값)으로 점수를 냅니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 영화 추천 5개 중 제가 좋아하는 영화가 1위와 3위에 있었습니다. 1위까지 본 1개 중 1개가 맞았으니 정밀도는 1/1, 3위까지 본 3개 중 2개가 맞았으니 정밀도는 2/3 입니다. 평균하면 (1 + 0.67)/2 ≈ 0.83 입니다.</p><p>이것이 곧 <b>AP</b>입니다. 좋아하는 영화가 위에 있을수록 점수가 높아집니다. 처음 가 본 식당 3곳 중 어디를 계속 갈지 정하는 문제가 <b>멀티 암드 밴딧</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l7-c4" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><p><b>가상 예시</b> 영화 추천 5개 중 제가 좋아하는 영화가 1위와 3위에 있었습니다. 1위까지 본 1개 중 1개가 맞았으니 정밀도는 1/1, 3위까지 본 3개 중 2개가 맞았으니 정밀도는 2/3 입니다. 평균하면 (1 + 0.67)/2 ≈ 0.83 입니다.</p><p>이것이 곧 <b>AP</b>입니다. 좋아하는 영화가 위에 있을수록 점수가 높아집니다. 처음 가 본 식당 3곳 중 어디를 계속 갈지 정하는 문제가 <b>멀티 암드 밴딧</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1455,13 +1510,17 @@ print(ppo(1.5, 2), ppo(0.5, -2), ppo(0.6, 1))</code></pre><span class="out">예�
   <div class="blk"><div class="lab">음성: 스펙트로그램과 프레임 계산</div>
     <ul class="plain">
       <li><b>표본화율(sampling rate)</b> 16 kHz 는 1초에 16,000 개 값을 잰다는 뜻입니다. 이때 담을 수 있는 가장 높은 주파수는 절반인 8 kHz 입니다(나이퀴스트).</li>
-      <li>보통 25 ms 길이의 창을 10 ms 간격(hop)으로 밀며 푸리에 변환(FFT, 소리를 주파수별로 나누는 계산)을 합니다. 그다음 사람 귀의 민감도에 맞춘 멜 필터뱅크를 적용해 80 차원 등의 벡터로 줄입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c1" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx-->보통 25 ms 길이의 창을 10 ms 간격(hop)으로 밀며 푸리에 변환(FFT, 소리를 주파수별로 나누는 계산)을 합니다. 그다음 사람 귀의 민감도에 맞춘 멜 필터뱅크를 적용해 80 차원 등의 벡터로 줄입니다.</li>
     </ul>
     <div class="note"><b>숫자 예제</b> 16 kHz, 창 25 ms = 400 샘플, hop 10 ms = 160 샘플, 오디오 1초 = 16,000 샘플. 프레임 수 = 1 + ⌊(16000 − 400)/160⌋ = 1 + ⌊97.5⌋ = 98. 멜 80 개이면 한 장은 98 × 80 크기의 이미지처럼 쓰입니다.</div>
     <p><b>음성 인식(ASR) 파이프라인</b>은 오디오 → 특징 추출(멜 스펙트로그램) → 음향 모델(CNN, Transformer 등) → CTC 또는 어텐션 디코더 → 글자 순서입니다. 요즘은 Whisper 처럼 한 신경망이 전부 처리하는 종단간(end-to-end) 모델이 많습니다. <b>음성 합성(TTS)</b>은 글자 → 음향 모델(멜 스펙트로그램 생성) → 보코더(소리 파형으로 되돌리기) 순서로 나뉩니다. 음성 인식의 품질은 단어 오류율 WER = (대체 + 삭제 + 삽입) ÷ 기준 단어 수로 잽니다. 손 계산은 <a href="llmeng.html#l10">llmeng.html#l10</a> 에 있습니다.</p>
-    <details class="proc"><summary><span class="pid">1</span><span class="pn">CTC 출력 경로 정리 규칙</span></summary><div class="pbody"><p>프레임별 출력이 h h - e l l - l o o (- 는 빈칸 기호 blank)라면, 먼저 이어진 같은 글자를 합치고(h - e l - l o), 그다음 blank 를 지웁니다. 결과는 hello 입니다. blank 가 있어야 ll 처럼 같은 글자가 이어지는 단어를 표현할 수 있습니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">1</span><span class="pn">CTC 출력 경로 정리 규칙</span></summary><div class="pbody"><p><!--cx--><span class="cx-pic cx-in" id="l7-c2" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx-->프레임별 출력이 h h - e l l - l o o (- 는 빈칸 기호 blank)라면, 먼저 이어진 같은 글자를 합치고(h - e l - l o), 그다음 blank 를 지웁니다. 결과는 hello 입니다. blank 가 있어야 ll 처럼 같은 글자가 이어지는 단어를 표현할 수 있습니다.</p></div></details>
     <div class="trap"><b>자주 틀리는 함정</b> CTC 는 「중복 합치기 → blank 제거」 순서입니다. 같은 글자 사이에 blank 가 없으면 하나로 합쳐집니다. CTC 의 핵심은 프레임과 글자를 짝지은 라벨이 필요 없다는 점입니다. 다만 출력 길이가 입력보다 길 수 없다는 제약도 있습니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l7-c7" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>CTC는 왜 모든 길을 더할까</h3>
+<p><b>가상 예시</b> 소리 조각이 2개이고, 조각마다 모델이 "아" 40%, 빈칸(-) 60%라고 답했습니다. 조각마다 가장 큰 것만 고르면 "- -"이니 아무 말도 없었다는 뜻이 됩니다. 정말 그럴까요? 가능한 길은 넷입니다.</p>
+<div class="tbl"><table><tr><th>길</th><th>확률</th><th>정리한 글자</th></tr><tr><td>- -</td><td>0.6 × 0.6 = 0.36</td><td>(없음)</td></tr><tr><td>아 -</td><td>0.4 × 0.6 = 0.24</td><td>아</td></tr><tr><td>- 아</td><td>0.6 × 0.4 = 0.24</td><td>아</td></tr><tr><td>아 아</td><td>0.4 × 0.4 = 0.16</td><td>아</td></tr></table></div>
+<p>길 하나씩 보면 "- -"가 가장 큽니다. 그런데 나머지 세 길은 합치고 지우면 모두 "아"입니다. 더하면 0.24 + 0.24 + 0.16 = <b>0.64</b>로 뒤집힙니다. "아"를 언제 소리 냈는지는 몰라도 됩니다.</p>
+<p>학습할 때의 손실은 이 합에 로그를 씌운 −ln 0.64 ≈ 0.446입니다. 사람이 "몇 번째 조각이 아"라고 적어 주지 않아도, 정답이 되는 길 <b>모두의 합</b>을 키우면 되니 정렬 라벨이 필요 없습니다. 실제로는 길이 너무 많아 하나씩 세지 않고, 같은 부분을 한 번만 계산하는 방법으로 더합니다.</p><div class="cx-play" data-cx="l7"><label for="l7-in">조각마다 "아"일 확률을 바꿔 보세요 (%)</label><input id="l7-in" type="range" min="0" max="100" step="1" value="40"><output for="l7-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">시계열 딥러닝</div>
     <ul class="plain">
@@ -1493,14 +1552,14 @@ print(ppo(1.5, 2), ppo(0.5, -2), ppo(0.6, 1))</code></pre><span class="out">예�
     <p><span class="term">멀티 암드 밴딧(MAB, Multi-Armed Bandit)</span>은 상태가 없는 가장 단순한 강화학습입니다. 팔(선택지) 여러 개 중 어느 것을 당길지 반복해서 정하며, 총 보상을 가장 크게 만드는 것이 목표입니다. 광고나 추천 배너 고르기에 쓰입니다.</p>
     <ul class="plain">
       <li><b>ε-탐욕</b>은 확률 ε 로는 무작위 팔을 고르고, 나머지는 지금까지 평균이 가장 큰 팔을 고릅니다.</li>
-      <li><b>UCB</b>는 평균 + c√(ln t / N) 으로 점수를 냅니다. 덜 시도한 팔에 보너스를 줍니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c5" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>UCB</b>는 평균 + c√(ln t / N) 으로 점수를 냅니다. 덜 시도한 팔에 보너스를 줍니다.</li>
       <li><b>톰슨 샘플링</b>은 각 팔의 보상 확률 분포에서 표본을 하나씩 뽑아 가장 큰 팔을 고르는 베이즈 방식입니다. 베이즈는 <a href="math.html#l6">math.html#l6</a> 참고.</li>
     </ul>
     <div class="note"><b>UCB 손계산</b> t = 100, c = 1, ln 100 ≈ 4.605. 팔 A: 평균 0.5, 시도 50 → 0.5 + √(4.605/50) = 0.5 + 0.304 = 0.804. 팔 B: 평균 0.4, 시도 10 → 0.4 + √(0.4605) = 0.4 + 0.679 = 1.079. B 가 선택됩니다. 평균은 낮아도 덜 시도해서 불확실성 보너스가 큽니다.</div>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>넷플릭스 프라이즈</b>넷플릭스는 자사 추천 알고리즘 Cinematch 보다 예측 오차를 10% 줄이는 팀에게 100만 달러를 약속했습니다. 2009년 9월 BellKor's Pragmatic Chaos 팀이 우승자로 발표되었습니다. 최종 제출은 약 10.06% 개선이었습니다. 교훈: 여러 모델을 섞는 앙상블이 상위권을 차지했습니다.<small class="src">출처: Netflix 공개 발표(2009-09-21), IEEE Spectrum 보도 Million Dollar Netflix Prize Won</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l7-c6" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>넷플릭스 프라이즈</b>넷플릭스는 자사 추천 알고리즘 Cinematch 보다 예측 오차를 10% 줄이는 팀에게 100만 달러를 약속했습니다. 2009년 9월 BellKor's Pragmatic Chaos 팀이 우승자로 발표되었습니다. 최종 제출은 약 10.06% 개선이었습니다. 교훈: 여러 모델을 섞는 앙상블이 상위권을 차지했습니다.<small class="src">출처: Netflix 공개 발표(2009-09-21), IEEE Spectrum 보도 Million Dollar Netflix Prize Won</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1515,7 +1574,7 @@ def dcg(rel):
 def ndcg(rel):
     return dcg(rel) / dcg(sorted(rel, reverse=True))
 print(round(ndcg([3, 2, 0, 1]), 3))
-print(round(ndcg([0, 3, 2]), 3))</code></pre><span class="out">예상 결과: 0.985<br>0.679</span></li>
+print(round(ndcg([0, 3, 2]), 3))</code></pre><span class="out">예상 결과: 0.985<br>0.679</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>enumerate(rel)</code>은 순서 번호 i와 관련도 r을 함께 꺼냅니다. i가 0부터라 본문의 log₂(순위 + 1)이 <code>log2(i + 2)</code>가 됩니다.</li><li>[3, 2, 0, 1]: 3 + 1.262 + 0 + 0.431 = 4.693.</li><li><code>sorted(rel, reverse=True)</code>는 큰 순서로 세웁니다. [3, 2, 1, 0]은 3 + 1.262 + 0.5 + 0 = 4.762. 4.693 ÷ 4.762 = 0.985.</li><li>[0, 3, 2]: 0 + 1.893 + 1 = 2.893을 [3, 2, 0]의 4.262로 나눠 0.679. 가장 좋은 것이 한 칸 밀리자 점수가 크게 깎였습니다.</li></ol></details><!--/cx--></li>
         <li>AP 함수를 만듭니다.<pre class="code"><code>def ap(hits, total):
     s, n = 0.0, 0
     for i, h in enumerate(hits, 1):
@@ -1523,7 +1582,7 @@ print(round(ndcg([0, 3, 2]), 3))</code></pre><span class="out">예상 결과: 0.
             n += 1
             s += n / i
     return s / total
-print(round(ap([1, 0, 1, 0, 0], 2), 3))</code></pre><span class="out">예상 결과: 0.833</span></li>
+print(round(ap([1, 0, 1, 0, 0], 2), 3))</code></pre><span class="out">예상 결과: 0.833</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>enumerate(hits, 1)</code>은 번호를 1부터 셉니다. s는 정밀도의 합, n은 지금까지 맞힌 수입니다.</li><li>1위가 적중: n = 1, 1 ÷ 1 = 1을 더합니다. 2위는 0이라 건너뜁니다.</li><li>3위가 적중: n = 2, 2 ÷ 3 = 0.667을 더합니다. 4위와 5위는 건너뜁니다.</li><li>합 1.667을 관련 아이템 수 2로 나눠 0.833입니다. 나누는 수는 추천한 5가 아니라 <code>total</code>의 2입니다. 못 찾은 것이 있으면 그만큼 점수가 깎입니다.</li></ol></details><!--/cx--></li>
         <li>팔 3개(성공 확률 0.3, 0.5, 0.7)로 ε-탐욕 밴딧을 1000번 돌립니다.<pre class="code"><code>rng = np.random.default_rng(1)
 p = [0.3, 0.5, 0.7]
 n = [0, 0, 0]
@@ -1536,10 +1595,10 @@ for t in range(1000):
     r = float(rng.random() &lt; p[a])
     n[a] += 1
     v[a] += (r - v[a]) / n[a]
-print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: [54, 32, 914] [0.22, 0.44, 0.7]</span></li>
+print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: [54, 32, 914] [0.22, 0.44, 0.7]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>n은 팔마다 당긴 횟수, v는 팔마다의 평균 보상입니다. 10번에 1번꼴로 아무 팔이나, 나머지는 평균이 가장 큰 팔을 당깁니다.</li><li><code>rng.random() &lt; p[a]</code>는 성공 확률 p[a]짜리 동전 던지기입니다. 성공은 1.0, 실패는 0.0입니다. 무엇이 나올지는 컴퓨터가 뽑습니다.</li><li><code>v[a] += (r - v[a]) / n[a]</code>는 지난 값을 모두 적어 두지 않고 평균을 고치는 식입니다. 실제로 첫 팔은 네 번 실패하고 다섯 번째에 성공했습니다. 0 + (1 − 0) ÷ 5 = 0.2로, 다섯 번에 한 번이라는 평균 그대로입니다.</li><li>결과는 54번, 32번, 914번입니다. 무작위로 당기는 몫이 팔마다 약 1000 × 0.1 ÷ 3 = 33번입니다. 둘째 팔의 32번은 거의 그 몫입니다. 첫 팔이 54번으로 더 많은 것은, 처음에 평균이 모두 0이라 앞 번호부터 당겼기 때문입니다.</li><li>평균 0.22와 0.44는 진짜 0.3과 0.5에서 꽤 벗어납니다. 54번과 32번밖에 안 당겼기 때문입니다. 914번 당긴 셋째 팔은 0.7로 진짜 값과 거의 같습니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> ε 를 0 으로 바꾸고 시드(난수의 시작 값)를 몇 개 바꿔 돌려 보세요. 가장 좋은 팔(0.7)을 못 찾는 경우가 생기나요?</p>
-      <details><summary>결과 확인</summary><p>NDCG 는 0.985 와 0.679, AP 는 0.833 입니다. 밴딧 출력은 [54, 32, 914] 와 [0.22, 0.44, 0.7] 로, 마지막 팔을 가장 많이 당기고 값이 0.7 근처로 모입니다. ε = 0 이면 처음에 운 좋게 보상을 준 팔에 계속 매달릴 수 있습니다.</p></details>
+      <p class="try"><b>바꿔 보기</b> ε 를 0 으로 바꾸고 시드(난수의 시작 값)를 몇 개 바꿔 돌려 보세요. 가장 좋은 팔(0.7)을 못 찾는 경우가 생기나요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>이 코드에서 ε = 0으로 하면 시드를 무엇으로 바꾸든 첫 팔만 1000번 당겨 [1000, 0, 0]이 됩니다. 처음에는 세 평균이 모두 0이라 <code>argmax</code>가 맨 앞의 팔을 고릅니다. 첫 팔의 평균은 0 아래로 내려가지 않고 다른 팔은 계속 0이니, 바꿀 까닭이 생기지 않습니다. 시드 0부터 199까지 돌려도 모두 그랬습니다.</p><p>ε = 0.1이면 같은 200개 시드 가운데 195개에서 0.7짜리 팔을 가장 많이 당겼습니다. 탐험은 손해처럼 보이지만, 없으면 더 좋은 팔이 있는지조차 알 수 없습니다.</p></details><!--/cx-->
+      <details><summary>결과 확인</summary><p>NDCG 는 0.985 와 0.679, AP 는 0.833 입니다. 밴딧 출력은 [54, 32, 914] 와 [0.22, 0.44, 0.7] 로, 마지막 팔을 가장 많이 당기고 값이 0.7 근처로 모입니다. ε = 0이면 처음에 평균이 모두 0이라 맨 앞의 팔만 계속 당깁니다. 더 좋은 팔이 있어도 찾지 못합니다.</p></details>
     </div>
   </div>
 
@@ -1616,14 +1675,14 @@ print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: 
 <section class="lesson" id="l8">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 8 / 10</span></div>
   <h2>자율주행 인지와 엣지 AI</h2>
-  <p class="hook">2004년 DARPA 첫 자율주행 대회에서는 완주한 차가 한 대도 없었습니다. 1년 뒤 2005년 대회에서는 다섯 대가 완주했습니다.</p>
+  <p class="hook">2004년 DARPA 첫 자율주행 대회에서는 완주한 차가 한 대도 없었습니다. 1년 뒤 2005년 대회에서는 다섯 대가 완주했습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l8-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 40%"></span>카메라 하나로는 약하다. <b>여러 감각</b>을 합친다</a><a href="#l8-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span>구간마다 짧아도 <b>합치면 51분</b>. 한도 50분을 넘는다</a><a href="#l8-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span>초기 융합은 <b>재료째</b>, 후기 융합은 결과째 합친다</a><a href="#l8-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 40%"></span>여러 카메라를 <b>위에서 본 격자</b> 하나로 모은다</a><a href="#l8-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 60%"></span>값 하나를 4바이트에서 1바이트로. 100 MB가 <b>25 MB</b></a><a href="#l8-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span>시속 90 km면 1 ms 늦을 때마다 <b>2.5 cm</b> 더 간다</a><a href="#l8-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span>차선 찾는 부품 없이 <b>사람 운전</b>을 보고 배웠다</a><a href="#l8-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 60%"></span><b>가장 느린 단계</b>가 사진 간격보다 짧으면 겹쳐 돌려 밀리지 않는다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>도로에서는 모델이 아무리 정확해도 <b>제때</b> 답하지 못하면 소용없습니다. 또 카메라 하나는 어둠과 역광에 약하고, 레이더 하나는 모양을 못 봅니다. 그래서 여러 센서를 합쳐야 합니다. 또 차 안의 작은 칩(엣지)에서 정해진 시간과 전력 안에 모델을 돌려야 합니다. 임베디드 개발자에게 익숙한 지연·전력 예산이 AI 에도 그대로 적용됩니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>사람 운전자는 눈(카메라), 귀(소리), 몸의 가속도 감각을 합쳐 판단합니다. 센서 융합은 서로 다른 감각으로 서로의 약점을 덮는 일입니다. 엣지 AI 는 클라우드(먼 곳의 서버)에 물어볼 시간이 없어서 "운전자 머릿속"에서 바로 판단하는 것입니다. 한계: 사람은 한 번에 받아들이는 정보가 적지만, 차량은 센서가 수십 개라 데이터의 시간을 맞추는 일(동기화)이 큰 문제입니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l8-c0" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>사람 운전자는 눈(카메라), 귀(소리), 몸의 가속도 감각을 합쳐 판단합니다. 센서 융합은 서로 다른 감각으로 서로의 약점을 덮는 일입니다. 엣지 AI 는 클라우드(먼 곳의 서버)에 물어볼 시간이 없어서 "운전자 머릿속"에서 바로 판단하는 것입니다. 한계: 사람은 한 번에 받아들이는 정보가 적지만, 차량은 센서가 수십 개라 데이터의 시간을 맞추는 일(동기화)이 큰 문제입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1635,7 +1694,7 @@ print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: 
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 출근 시간 한도가 50분인데, 집에서 나가기 12분, 걷기 6분, 지하철 22분, 환승 6분, 도보 5분이 걸립니다. 합이 51분입니다. 한 구간(지하철 22분)만 보면 괜찮아 보여도 합계는 1분 넘습니다.</p><p>차 안의 AI 도 같습니다. 센서 입력부터 출력까지 단계별 시간을 모두 더해 한도와 비교하는 것이 곧 <b>지연 시간 예산</b>입니다. 시속 90 km(초속 25 m)로 달리면, 지연이 1 ms 늘 때마다 차는 2.5 cm 더 나아갑니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l8-c1" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p><b>가상 예시</b> 출근 시간 한도가 50분인데, 집에서 나가기 12분, 걷기 6분, 지하철 22분, 환승 6분, 도보 5분이 걸립니다. 합이 51분입니다. 한 구간(지하철 22분)만 보면 괜찮아 보여도 합계는 1분 넘습니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l8-c5" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx-->차 안의 AI 도 같습니다. 센서 입력부터 출력까지 단계별 시간을 모두 더해 한도와 비교하는 것이 곧 <b>지연 시간 예산</b>입니다. 시속 90 km(초속 25 m)로 달리면, 지연이 1 ms 늘 때마다 차는 2.5 cm 더 나아갑니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1666,7 +1725,7 @@ print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: 
 
   <div class="blk"><div class="lab">BEV 인지와 파이프라인 vs 엔드투엔드</div>
     <ul class="plain">
-      <li><b>BEV 인지</b>는 카메라 영상 특징을 깊이 추정이나 어텐션으로 위에서 본 격자에 옮겨 놓습니다. 대표 계열로 LSS, BEVFormer 가 있습니다. 여러 카메라와 라이다를 같은 좌표에서 융합할 수 있고, 예측·계획과 연결하기 쉽습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c3" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><b>BEV 인지</b>는 카메라 영상 특징을 깊이 추정이나 어텐션으로 위에서 본 격자에 옮겨 놓습니다. 대표 계열로 LSS, BEVFormer 가 있습니다. 여러 카메라와 라이다를 같은 좌표에서 융합할 수 있고, 예측·계획과 연결하기 쉽습니다.</li>
     </ul>
     <div class="tbl"><table>
       <tr><th>구분</th><th>모듈형 파이프라인</th><th>엔드투엔드</th></tr>
@@ -1679,7 +1738,7 @@ print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: 
 
   <div class="blk"><div class="lab">엣지 배포와 지연 시간 예산</div>
     <ul class="plain">
-      <li><b>양자화(quantization)</b>는 FP32 가중치를 INT8 같은 정수로 줄여 메모리와 연산량을 줄이는 방법입니다. 25M 파라미터 모델은 FP32 로 100 MB(25M×4 바이트), INT8 로 25 MB 입니다. 정확도가 조금 떨어질 수 있어서 보정 데이터로 확인합니다. 자세한 기법은 <a href="dl.html#l10">dl.html#l10</a>.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c4" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>양자화(quantization)</b>는 FP32 가중치를 INT8 같은 정수로 줄여 메모리와 연산량을 줄이는 방법입니다. 25M 파라미터 모델은 FP32 로 100 MB(25M×4 바이트), INT8 로 25 MB 입니다. 정확도가 조금 떨어질 수 있어서 보정 데이터로 확인합니다. 자세한 기법은 <a href="dl.html#l10">dl.html#l10</a>.</li>
       <li><b>NPU</b>는 신경망의 곱셈·덧셈을 여러 개씩 한꺼번에(병렬) 빠르게 처리하는 전용 가속기입니다. 칩마다 쓸 수 있는 연산이 달라서 모델을 그 칩에 맞게 변환(컴파일)해야 합니다.</li>
       <li><b>전력</b>은 성능 지표 TOPS(초당 조 단위 연산)와 효율 TOPS/W 로 따집니다. 예를 들어 10 TOPS, 5 TOPS/W 이면 약 2 W 를 씁니다.</li>
     </ul>
@@ -1695,10 +1754,15 @@ print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: 
     </table></div>
     <div class="note"><b>숫자 예제</b> 100 km/h = 27.78 m/s. 지연 43 ms 동안 차는 27.78×0.043 ≈ 1.19 m 달립니다. 지연이 100 ms 이면 약 2.78 m. 프레임 간격은 30 fps 에서 33.3 ms 입니다. 그래서 파이프라인을 겹쳐 돌리지 않으면 처리량(throughput) 한도도 같이 봐야 합니다.</div>
     <div class="trap"><b>자주 틀리는 함정</b> 지연(latency)은 입력 하나를 처리하는 데 걸리는 시간이고, 처리량(throughput)은 단위 시간에 처리하는 건수입니다. 배치(한 번에 묶어 처리하는 양)를 키우면 처리량은 늘 수 있지만 지연은 커집니다. 실시간 제어에서는 평균이 아니라 <b>최악 지연(WCET)</b>이 중요합니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l8-c7" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>43 ms 걸리는데 어떻게 1초에 30장을 볼까</h3>
+<p>위 표의 합계는 43 ms인데 카메라는 33.3 ms마다 새 사진을 보냅니다. 한 장을 끝낸 뒤에야 다음 장을 받으면 1000 ÷ 43 ≈ 23장이라 사진이 밀립니다.</p>
+<p>단계마다 일하는 장치가 따로 있다면 빨래처럼 겹칠 수 있습니다. 첫 빨래를 건조기로 옮기면 세탁기에는 둘째 빨래를 넣는 식입니다. 이때 몇 장을 처리하는지는 합계가 아니라 <b>가장 느린 단계</b>가 정합니다. 여기서는 추론 20 ms이니 1000 ÷ 20 = 50장입니다.</p>
+<div class="tbl"><table><tr><th>추론</th><th>종단 지연</th><th>차례로</th><th>겹쳐서</th></tr><tr><td>10 ms</td><td>33 ms</td><td>30.3장</td><td>100장</td></tr><tr><td><b>20 ms</b></td><td><b>43 ms</b></td><td>23.3장</td><td><b>50장</b></td></tr><tr><td>40 ms</td><td>63 ms</td><td>15.9장</td><td>25장</td></tr></table></div>
+<p>뒤의 두 열은 1초에 처리할 수 있는 장 수입니다. 추론을 뺀 나머지 단계는 10 + 5 + 5 + 3 = 23 ms로 두었습니다. 추론이 40 ms면 겹쳐 돌려도 25장이라 30장을 못 따라갑니다. 이 레슨 실습처럼 종단 지연 한도를 50 ms로 두면 63 ms는 한도도 넘습니다.</p>
+<p>조심할 점은 <b>겹쳐도 지연은 줄지 않는다</b>는 것입니다. 사진 한 장은 여전히 43 ms 뒤에 결과가 나오고, 차는 그동안 달립니다. 처리량은 겹치기로 늘릴 수 있지만, 지연은 단계 자체를 줄여야 줄어듭니다.</p><div class="cx-play" data-cx="l8"><label for="l8-in">추론 시간을 바꿔 보세요 (ms, 나머지 단계는 23 ms)</label><input id="l8-in" type="range" min="5" max="50" step="1" value="20"><output for="l8-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>NVIDIA 의 엔드투엔드 조향</b>NVIDIA 연구진은 전방 카메라 영상에서 조향 명령을 바로 내는 CNN 을 사람이 운전한 데이터로 학습시키고, 도로 주행을 시연했습니다. 핵심은 별도의 차선 검출 모듈 없이 신경망이 필요한 특징을 스스로 배웠다는 점입니다. 교훈: 구조는 단순해지지만 검증과 설명의 부담이 커집니다.<small class="src">출처: Bojarski 등, End to End Learning for Self-Driving Cars, NVIDIA, 2016</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l8-c6" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>NVIDIA 의 엔드투엔드 조향</b>NVIDIA 연구진은 전방 카메라 영상에서 조향 명령을 바로 내는 CNN 을 사람이 운전한 데이터로 학습시키고, 도로 주행을 시연했습니다. 핵심은 별도의 차선 검출 모듈 없이 신경망이 필요한 특징을 스스로 배웠다는 점입니다. 교훈: 구조는 단순해지지만 검증과 설명의 부담이 커집니다.<small class="src">출처: Bojarski 등, End to End Learning for Self-Driving Cars, NVIDIA, 2016</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1711,21 +1775,21 @@ print(n, [round(x, 2) for x in v])</code></pre><span class="out">예상 결과: 
 total = sum(stages.values())
 for k, v in stages.items():
     print(f&quot;{k:7s}{v:3d} ms {v / total:5.1%}&quot;)
-print(&quot;total&quot;, total, &quot;slack&quot;, 50 - total)</code></pre><span class="out">예상 결과: camera  12 ms 23.5%<br>isp      6 ms 11.8%<br>infer   22 ms 43.1%<br>post     6 ms 11.8%<br>fusion   5 ms  9.8%<br>total 51 slack -1</span></li>
+print(&quot;total&quot;, total, &quot;slack&quot;, 50 - total)</code></pre><span class="out">예상 결과: camera  12 ms 23.5%<br>isp      6 ms 11.8%<br>infer   22 ms 43.1%<br>post     6 ms 11.8%<br>fusion   5 ms  9.8%<br>total 51 slack -1</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>stages</code>는 단계 이름과 시간의 사전이고, <code>values()</code>로 시간만 꺼내 더합니다. 12 + 6 + 22 + 6 + 5 = 51.</li><li><code>f"{k:7s}{v:3d}"</code>는 이름을 7칸, 숫자를 3칸에 맞춰 찍어 줄을 가지런히 합니다. <code>5.1%</code>는 비율을 백분율로 바꿔 소수 한 자리까지 보여 줍니다.</li><li>비율은 12 ÷ 51 = 23.5%, 6 ÷ 51 = 11.8%, 22 ÷ 51 = 43.1%, 6 ÷ 51 = 11.8%, 5 ÷ 51 = 9.8%입니다.</li><li>여유는 50 − 51 = −1입니다. 추론은 전체의 절반이 안 됩니다. 추론만 보고 괜찮다고 하면 나머지 29 ms를 놓칩니다.</li></ol></details><!--/cx--></li>
         <li>속도별로 지연 시간 동안 차가 이동하는 거리를 구합니다.<pre class="code"><code>for kmh in (50, 90, 130):
     m = kmh / 3.6 * total / 1000
-    print(kmh, &quot;km/h:&quot;, f&quot;{m:.3f}&quot;, &quot;m&quot;)</code></pre><span class="out">예상 결과: 50 km/h: 0.708 m<br>90 km/h: 1.275 m<br>130 km/h: 1.842 m</span></li>
+    print(kmh, &quot;km/h:&quot;, f&quot;{m:.3f}&quot;, &quot;m&quot;)</code></pre><span class="out">예상 결과: 50 km/h: 0.708 m<br>90 km/h: 1.275 m<br>130 km/h: 1.842 m</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>시속을 3.6으로 나누면 초속입니다. 1시간은 3,600초, 1 km는 1,000 m라 3,600 ÷ 1,000 = 3.6이 나옵니다.</li><li>51 ms는 1000으로 나눠 0.051초입니다.</li><li>시속 50 km: 13.89 × 0.051 = 0.708 m. 시속 90 km: 25 × 0.051 = 1.275 m. 시속 130 km: 36.11 × 0.051 = 1.842 m.</li><li>이것은 브레이크가 듣기 전에 지나가는 거리입니다. 멈추는 데 드는 거리는 여기에 더해집니다.</li></ol></details><!--/cx--></li>
         <li>파라미터 25M 모델의 정밀도별 가중치 메모리를 계산합니다.<pre class="code"><code>params = 25_000_000
 for name, b in ((&quot;FP32&quot;, 4), (&quot;FP16&quot;, 2), (&quot;INT8&quot;, 1)):
-    print(name, params * b / 1e6, &quot;MB&quot;)</code></pre><span class="out">예상 결과: FP32 100.0 MB<br>FP16 50.0 MB<br>INT8 25.0 MB</span></li>
+    print(name, params * b / 1e6, &quot;MB&quot;)</code></pre><span class="out">예상 결과: FP32 100.0 MB<br>FP16 50.0 MB<br>INT8 25.0 MB</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>25_000_000</code>의 밑줄은 읽기 쉽게 넣은 것으로, 25000000과 같습니다.</li><li>이름과 바이트 수의 짝 셋을 차례로 꺼내 곱합니다. <code>1e6</code>은 100만입니다.</li><li>25,000,000 × 4 ÷ 1,000,000 = 100 MB. 2바이트면 50, 1바이트면 25입니다.</li><li>가중치만 센 값입니다. 돌릴 때는 중간 계산 결과를 담을 메모리가 더 듭니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> infer 를 15 로 바꾸면 합계와 여유가 어떻게 될까요? 한도를 만족하는 최대 infer 값은 얼마일까요?</p>
+      <p class="try"><b>바꿔 보기</b> infer 를 15 로 바꾸면 합계와 여유가 어떻게 될까요? 한도를 만족하는 최대 infer 값은 얼마일까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>infer를 15로 바꾸면 12 + 6 + 15 + 6 + 5 = 44, 여유는 6입니다. 최댓값은 거꾸로 구합니다. 추론을 뺀 단계가 29 ms이니 50 − 29 = 21 ms까지입니다.</p><p>22에서 21로 1 ms만 줄여도 한도에 딱 맞지만, 여유가 0입니다. 어쩌다 한 번 1 ms만 늦어도 넘습니다. 그래서 평균이 아니라 가장 느린 경우로 이 표를 채워야 합니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>infer = 15 이면 합계 44 ms 로 여유 6 ms 입니다. 한도 50 ms 를 맞추는 infer 최대값은 21 ms 입니다. 첫 단계 결과의 slack -1 은 한도를 1 ms 넘었다는 뜻입니다.</p></details>
     </div>
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>카메라는 눈, 레이더는 속도, 라이다는 형상</b> 각각 모양·색, 거리와 상대 속도, 3D 점구름이 강점입니다.</p><p><b>초기는 재료째, 후기는 결과째</b> 초기 융합은 원시 데이터 수준, 후기 융합은 검출 결과 수준에서 합칩니다.</p><p><b>이동 거리 = 속도 × 지연</b> 100 km/h = 27.8 m/s. 지연은 평균이 아니라 최악(WCET)을 봅니다.</p></div>
+    <div class="memo"><p><b>카메라는 눈, 레이더는 속도, 라이다는 형상</b> 각각 모양·색, 거리와 상대 속도, 3D 점구름이 강점입니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l8-c2" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><b>초기는 재료째, 후기는 결과째</b> 초기 융합은 원시 데이터 수준, 후기 융합은 검출 결과 수준에서 합칩니다.</p><p><b>이동 거리 = 속도 × 지연</b> 100 km/h = 27.8 m/s. 지연은 평균이 아니라 최악(WCET)을 봅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
@@ -1796,10 +1860,10 @@ for name, b in ((&quot;FP32&quot;, 4), (&quot;FP16&quot;, 2), (&quot;INT8&quot;,
 <section class="lesson" id="l9">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
   <h2>시뮬레이션과 sim2real</h2>
-  <p class="hook">OpenAI 는 시뮬레이션에서만 학습한 정책으로 실제 로봇 손이 루빅스 큐브를 돌리게 했습니다(2019). 현실에서 시행착오를 쌓지 않고 어떻게 가능했을까요?</p>
+  <p class="hook">OpenAI 는 시뮬레이션에서만 학습한 정책으로 실제 로봇 손이 루빅스 큐브를 돌리게 했습니다(2019). 현실에서 시행착오를 쌓지 않고 어떻게 가능했을까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l9-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 80%"></span>진짜 차로 수백만 번 부딪칠 수 없어 <b>가상에서</b> 배운다</a><a href="#l9-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span>날씨 3가지와 시간 2가지면 연습은 <b>6가지</b></a><a href="#l9-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span>넉넉히 바꿔 연습해 현실도 <b>그중 하나</b>가 되기를 노린다</a><a href="#l9-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 80%"></span>기록에 <b>없는 행동</b>의 점수는 믿지 않는다</a><a href="#l9-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 100%"></span>한 번 벗어나면 오류가 <b>쌓여</b> 돌아오기 어렵다</a><a href="#l9-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span>벗어난 그 자리에서 <b>선생님께</b> 다시 묻는다</a><a href="#l9-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span>가상에서만 배운 정책이 <b>진짜 로봇 손</b>을 움직였다</a><a href="#l9-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 100%"></span>현실이 범위 밖이면 <b>지나치고</b>, 너무 넓으면 너무 일찍 선다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>강화학습은 수백만 번의 시행착오가 필요합니다. 실제 차로 충돌을 수백만 번 겪을 수는 없습니다. 그래서 <b>가상 환경에서 학습한 뒤 현실로 옮깁니다</b>. 문제는 가상과 현실의 차이(sim2real gap)입니다. 이 차이 때문에 시뮬레이션에서 잘하던 정책이 실제 차에서는 무너지기도 합니다. 이 레슨은 그 차이를 줄이는 방법을 다룹니다. 또 위험한 시행착오 없이 데이터로만 배우는 방법(오프라인 RL, 모방 학습)도 다룹니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l9-c0" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>강화학습은 수백만 번의 시행착오가 필요합니다. 실제 차로 충돌을 수백만 번 겪을 수는 없습니다. 그래서 <b>가상 환경에서 학습한 뒤 현실로 옮깁니다</b>. 문제는 가상과 현실의 차이(sim2real gap)입니다. 이 차이 때문에 시뮬레이션에서 잘하던 정책이 실제 차에서는 무너지기도 합니다. 이 레슨은 그 차이를 줄이는 방법을 다룹니다. 또 위험한 시행착오 없이 데이터로만 배우는 방법(오프라인 RL, 모방 학습)도 다룹니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
@@ -1809,13 +1873,13 @@ for name, b in ((&quot;FP32&quot;, 4), (&quot;FP16&quot;, 2), (&quot;INT8&quot;,
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">sim2real gap</span>은 시뮬레이션과 현실의 차이(물리 법칙, 센서 노이즈, 겉모습) 때문에 성능이 떨어지는 현상입니다.</li>
-      <li><span class="term">도메인 무작위화(domain randomization)</span>는 학습 중에 시뮬레이터의 설정 값(파라미터)을 마구 바꾸는 방법입니다. 그러면 현실도 그 변화 범위 안의 한 사례가 됩니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c2" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><span class="term">도메인 무작위화(domain randomization)</span>는 학습 중에 시뮬레이터의 설정 값(파라미터)을 마구 바꾸는 방법입니다. 그러면 현실도 그 변화 범위 안의 한 사례가 됩니다.</li>
       <li><span class="term">모방 학습(imitation learning)</span>은 보상을 설계하지 않고 전문가가 보여 준 시연으로 배웁니다. 대표적인 방법이 행동 복제와 DAgger 입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 맑은 날 낮에만 운전 연습한 사람은 비 오는 밤에 당황합니다. 연습 때 날씨 3종과 시간 2종을 섞으면 3×2 = 6가지 상황을 겪습니다. 현실이 그중 하나처럼 느껴지게 만드는 것이 곧 <b>도메인 무작위화</b>입니다.</p><p>선생님 운전만 따라 하던 학생이 한 번 길을 벗어나면 돌아오는 법을 모릅니다. 그래서 학생이 간 곳에서 선생님께 다시 물어보는 것이 <b>DAgger</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l9-c1" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 맑은 날 낮에만 운전 연습한 사람은 비 오는 밤에 당황합니다. 연습 때 날씨 3종과 시간 2종을 섞으면 3×2 = 6가지 상황을 겪습니다. 현실이 그중 하나처럼 느껴지게 만드는 것이 곧 <b>도메인 무작위화</b>입니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l9-c5" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx-->선생님 운전만 따라 하던 학생이 한 번 길을 벗어나면 돌아오는 법을 모릅니다. 그래서 학생이 간 곳에서 선생님께 다시 물어보는 것이 <b>DAgger</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1838,7 +1902,12 @@ for name, b in ((&quot;FP32&quot;, 4), (&quot;FP16&quot;, 2), (&quot;INT8&quot;,
       <li><b>시스템 식별</b>은 실제 차량 데이터로 시뮬레이터의 설정 값을 맞추는 방법입니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b> 도메인 무작위화는 <b>실제 데이터가 필요 없는</b> 방법입니다. 도메인 적응은 실제(목표 도메인) 데이터를 일부 사용합니다. 무작위화 범위를 너무 넓게 잡으면 정책이 지나치게 몸을 사리거나 학습이 안 됩니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l9-c7" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>무작위화 범위가 현실을 빗나가거나 너무 넓으면</h3>
+<p>브레이크를 밟는 시점 하나로 보겠습니다. 멈추는 데 필요한 거리는 속도² ÷ (2 × 9.8 × 마찰)입니다. 9.8은 중력 가속도(m/s²)입니다. 평지에서 밟자마자 최대로 버틴다고 보고, 반응 시간은 뺐습니다. 초속 14 m(시속 약 50 km)면 196 ÷ 19.6 = 10이라, <b>10 ÷ 마찰</b> 미터로 간단해집니다. 마찰이 0.5면 20 m입니다.</p>
+<p><b>가상 예시</b> 정책은 연습에서 겪은 <b>가장 미끄러운 길에서도</b> 멈추는 거리를 배운다고 하겠습니다. 정지선이 있는 현실 도로의 마찰은 0.5인데 우리는 그 값을 모릅니다.</p>
+<div class="tbl"><table><tr><th>연습한 마찰</th><th>밟는 시점</th><th>현실(20 m 필요)</th></tr><tr><td>0.7~0.9</td><td>14.3 m 앞</td><td>5.7 m 지나친다</td></tr><tr><td><b>0.4~1.0</b></td><td><b>25 m 앞</b></td><td><b>5 m 남기고 선다</b></td></tr><tr><td>0.1~1.0</td><td>100 m 앞</td><td>80 m 남기고 선다</td></tr></table></div>
+<p>첫 줄은 현실이 범위 밖이라 실패했습니다. 셋째 줄은 현실이 범위 안인데도 쓸모없습니다. 거의 없을 길까지 대비하느라 80 m 앞에 서 버립니다. 본문의 "지나치게 몸을 사린다"가 이 모습입니다.</p>
+<p>그래서 범위는 느낌이 아니라 <b>재어 본 값 둘레</b>로 잡습니다. 본문의 시스템 식별이 가운데를 정해 주고, 무작위화가 그 둘레의 흔들림을 맡습니다. 로봇의 예는 <a href="robot.html#l9">로봇 책 레슨 9</a>에 있습니다.</p><div class="cx-play" data-cx="l9"><label for="l9-in">연습한 마찰의 가장 작은 값을 바꿔 보세요 (현실은 0.5)</label><input id="l9-in" type="range" min="0.1" max="0.9" step="0.05" value="0.4"><output for="l9-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">오프라인 RL과 분포 이동</div>
     <p><span class="term">오프라인 RL</span>은 이미 모아 둔 로그 데이터만으로 학습하고, 환경과 직접 주고받지 않습니다. 주행 로그가 많은 자동차 회사에 알맞습니다. 핵심 어려움은 <span class="term">분포 이동(distribution shift)</span>입니다. 학습된 정책이 로그에 없던 행동을 하면 그 행동의 Q 값이 근거 없이 높게 추정됩니다(외삽 오차, 데이터 밖 값을 짐작하다 생기는 오차). 그러면 정책은 그 행동을 고릅니다.</p>
@@ -1849,7 +1918,7 @@ for name, b in ((&quot;FP32&quot;, 4), (&quot;FP16&quot;, 2), (&quot;INT8&quot;,
   </div>
 
   <div class="blk"><div class="lab">모방 학습, 역강화학습, 월드 모델</div>
-    <details class="proc"><summary><span class="pid">BC</span><span class="pn">행동 복제 (Behavioral Cloning)</span></summary><div class="pbody"><p>전문가의 (상태, 행동) 쌍을 지도학습으로 따라 합니다. 간단하지만, 한 번 실수해서 전문가 데이터에 없는 상태로 가면 오류가 쌓입니다(복합 오류). 이론상 오차는 에피소드 길이 T 의 제곱에 비례해 커진다고 알려져 있습니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">BC</span><span class="pn">행동 복제 (Behavioral Cloning)</span></summary><div class="pbody"><p><!--cx--><span class="cx-pic cx-in" id="l9-c4" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->전문가의 (상태, 행동) 쌍을 지도학습으로 따라 합니다. 간단하지만, 한 번 실수해서 전문가 데이터에 없는 상태로 가면 오류가 쌓입니다(복합 오류). 이론상 오차는 에피소드 길이 T 의 제곱에 비례해 커진다고 알려져 있습니다.</p></div></details>
     <details class="proc"><summary><span class="pid">DA</span><span class="pn">DAgger (Dataset Aggregation)</span></summary><div class="pbody"><p>현재 정책으로 주행하게 하고, 방문한 상태마다 전문가가 올바른 행동을 라벨로 달아 데이터에 더합니다. 그리고 다시 학습하기를 반복합니다. 정책이 실제로 가는 상태를 학습하므로 오차 증가가 T 에 비례하는 수준으로 줄어듭니다. 단점은 전문가가 계속 개입해야 한다는 점입니다.</p></div></details>
     <div class="note"><b>숫자 감각</b> 한 스텝 오차 확률 ε = 0.01, 길이 T = 100 이면 BC 의 최악 누적 비용은 εT² = 0.01×10,000 = 100 정도, DAgger 는 εT = 1 정도입니다. 정확한 값이 아니라 이론적 상한의 크기를 비교한 것입니다.</div>
     <ul class="plain">
@@ -1861,7 +1930,7 @@ for name, b in ((&quot;FP32&quot;, 4), (&quot;FP16&quot;, 2), (&quot;INT8&quot;,
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>시뮬레이션으로 푼 루빅스 큐브</b>OpenAI 는 자동 도메인 무작위화로 시뮬레이션에서만 학습한 정책을 실제 로봇 손에 옮겨 큐브를 맞추게 했습니다. 보고서는 큐브를 섞은 정도에 따라 성공률이 달랐다고 밝혔습니다. 교훈: 무작위화 범위를 넓히면 현실에 잘 적응하지만 학습 비용도 커집니다.<small class="src">출처: OpenAI 등, Solving Rubik's Cube with a Robot Hand, 2019</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l9-c6" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>시뮬레이션으로 푼 루빅스 큐브</b>OpenAI 는 자동 도메인 무작위화로 시뮬레이션에서만 학습한 정책을 실제 로봇 손에 옮겨 큐브를 맞추게 했습니다. 보고서는 큐브를 섞은 정도에 따라 성공률이 달랐다고 밝혔습니다. 교훈: 무작위화 범위를 넓히면 현실에 잘 적응하지만 학습 비용도 커집니다.<small class="src">출처: OpenAI 등, Solving Rubik's Cube with a Robot Hand, 2019</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1873,22 +1942,22 @@ for name, b in ((&quot;FP32&quot;, 4), (&quot;FP16&quot;, 2), (&quot;INT8&quot;,
 fr = [0.5, 0.7, 0.9, 1.1, 1.3, 1.5]
 light = [&quot;day&quot;, &quot;dusk&quot;, &quot;night&quot;, &quot;rain&quot;, &quot;fog&quot;]
 envs = list(product(fr, light, range(4), range(3)))
-print(len(envs))</code></pre><span class="out">예상 결과: 360</span></li>
+print(len(envs))</code></pre><span class="out">예상 결과: 360</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>product</code>는 목록마다 하나씩 뽑아 만들 수 있는 모든 짝을 차례로 냅니다. <code>range(4)</code>는 0, 1, 2, 3입니다.</li><li>처음 셋은 (0.5, day, 0, 0), (0.5, day, 0, 1), (0.5, day, 0, 2)입니다. 맨 뒤의 노이즈부터 바뀌고, 다 돌면 카메라 위치가 하나 넘어갑니다.</li><li>개수는 6 × 5 × 4 × 3 = 360입니다. 조건을 하나 더할 때마다 더하기가 아니라 곱하기로 늘어납니다.</li></ol></details><!--/cx--></li>
         <li>학습할 때마다 환경을 3개씩 무작위로 뽑는다고 해 봅니다.<pre class="code"><code>import random
 random.seed(0)
 for e in random.sample(envs, 3):
-    print(e)</code></pre><span class="out">예상 결과: (1.1, &#x27;dusk&#x27;, 1, 2)<br>(1.1, &#x27;night&#x27;, 3, 2)<br>(0.5, &#x27;dusk&#x27;, 2, 2)</span></li>
+    print(e)</code></pre><span class="out">예상 결과: (1.1, &#x27;dusk&#x27;, 1, 2)<br>(1.1, &#x27;night&#x27;, 3, 2)<br>(0.5, &#x27;dusk&#x27;, 2, 2)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>random.seed(0)</code>은 뽑는 순서를 고정합니다. 같은 파이썬 방식이면 누구나 같은 셋을 얻습니다.</li><li><code>random.sample(envs, 3)</code>은 360개 중 서로 다른 3개를 뽑습니다. 컴퓨터가 고른 것은 0부터 세어 197번, 215번, 20번째 환경입니다.</li><li>첫 줄 (1.1, 'dusk', 1, 2)는 마찰 1.1, 해 질 녘, 카메라 위치 1, 노이즈 2라는 뜻입니다.</li><li>실제 무작위화는 이렇게 정해 둔 값 중에서 고르기도 하고, 0.5~1.5 사이 아무 값이나 뽑기도 합니다.</li></ol></details><!--/cx--></li>
         <li>한 스텝에서 틀릴 확률이 1% 일 때, T 스텝 동안 한 번도 안 틀릴 확률을 봅니다.<pre class="code"><code>for T in (10, 50, 100):
     print(T, round((1 - 0.01) ** T, 3))
-print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 10 0.904<br>50 0.605<br>100 0.366<br>100.0 1.0</span></li>
+print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 10 0.904<br>50 0.605<br>100 0.366<br>100.0 1.0</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>한 걸음에 안 틀릴 확률은 1 − 0.01 = 0.99입니다. T걸음 내내 안 틀리려면 0.99를 T번 곱합니다. 걸음마다 서로 상관없이 틀린다고 본 계산입니다.</li><li>10걸음 0.904, 50걸음 0.605, 100걸음 0.366. 1%짜리 실수도 100걸음이면 세 번에 두 번 가까이(63.4%) 한 번은 일어납니다.</li><li>마지막 줄은 본문의 상한입니다. BC는 0.01 × 100² = 100, DAgger는 0.01 × 100 = 1입니다. 확률이 아니라 "실수한 걸음 수"의 위쪽 한계입니다.</li><li>BC의 100은 100걸음 전부 틀릴 수도 있다는 뜻이라, 사실상 아무것도 보장하지 못합니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 오차 확률을 0.001 로 줄이면 T = 100 에서 안 틀릴 확률은? 조명을 8종으로 늘리면 조합 수는?</p>
+      <p class="try"><b>바꿔 보기</b> 오차 확률을 0.001 로 줄이면 T = 100 에서 안 틀릴 확률은? 조명을 8종으로 늘리면 조합 수는?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>0.999를 100번 곱하면 0.905입니다. 오차를 10분의 1로 줄이니, 오차 1%로 10걸음 갔을 때(0.904)와 거의 같아졌습니다. 오차 × 걸음 수가 둘 다 0.1이기 때문입니다.</p><p>조명이 8종이면 6 × 8 × 4 × 3 = 576입니다. 5종일 때의 8 ÷ 5 = 1.6배입니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>0.001 이면 약 0.905 입니다. 조명 8종이면 6×8×4×3 = 576 입니다. 마지막 줄 100.0 과 1.0 은 BC 와 DAgger 의 오차 크기를 비교한 값입니다.</p></details>
     </div>
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>BC 는 따라 하기, IRL 은 보상 찾기, RL 은 보상으로 정책 찾기</b> 입력과 출력이 서로 뒤집힌 관계입니다.</p><p><b>DAgger 는 내가 간 곳에서 선생님께 묻기</b> 정책이 방문한 상태마다 전문가 라벨을 받습니다.</p><p><b>오프라인은 로그 밖을 믿지 말 것</b> 로그에 없는 행동의 Q 는 근거 없이 부풀려질 수 있습니다.</p></div>
+    <div class="memo"><p><b>BC 는 따라 하기, IRL 은 보상 찾기, RL 은 보상으로 정책 찾기</b> 입력과 출력이 서로 뒤집힌 관계입니다.</p><p><b>DAgger 는 내가 간 곳에서 선생님께 묻기</b> 정책이 방문한 상태마다 전문가 라벨을 받습니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l9-c3" aria-hidden="true" style="background-image:url(img/apps-3.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><b>오프라인은 로그 밖을 믿지 말 것</b> 로그에 없는 행동의 Q 는 근거 없이 부풀려질 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
@@ -1958,10 +2027,10 @@ print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
   <h2>안전·검증·최신 흐름</h2>
-  <p class="hook">정지 표지판에 스티커 몇 장을 붙였더니 분류기가 속도 제한 표지판으로 읽었습니다. 연구진이 보고한 실험입니다.</p>
+  <p class="hook">정지 표지판에 스티커 몇 장을 붙였더니 분류기가 속도 제한 표지판으로 읽었습니다. 연구진이 보고한 실험입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l10-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:0% 0%"></span>눈 덮인 표지판. 모를 때 <b>모른다</b>고 해야 한다</a><a href="#l10-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span>90% 맞을 거라 했는데 <b>70%만</b> 맞았다</a><a href="#l10-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span>눈에 거의 안 띄는 <b>작은 변화</b>가 답을 바꾼다</a><a href="#l10-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:100% 0%"></span>흐려서 모르는 것과 <b>본 적이 없어</b> 모르는 것은 다르다</a><a href="#l10-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:0% 100%"></span>정한 조건을 벗어나면 <b>넘겨주거나 멈춘다</b></a><a href="#l10-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span>고장은 26262, 멀쩡한데 <b>못 알아보면</b> 21448</a><a href="#l10-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span>보행자를 <b>계속 다르게</b> 분류해 경로를 예측하지 못했다</a><a href="#l10-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:100% 100%"></span>과신과 겸손이 <b>반반</b> 섞이면 평균은 멀쩡해 보인다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>벤치마크(모델을 재는 시험) 점수가 높은 모델도 눈이 쌓인 표지판이나 처음 보는 공사 구간 앞에서 엉뚱한 답을 자신 있게 내놓을 수 있습니다. 자동차에서는 그 한 번이 사고입니다. 따라서 <b>잘 맞히는 것</b>만으로는 부족합니다. <b>모를 때 모른다고 하고, 위험하면 멈추고, 안전한 이유를 설명하는 것</b>이 전문가의 영역입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l10-c0" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:0% 0%"></span><!--/cx--><p>벤치마크(모델을 재는 시험) 점수가 높은 모델도 눈이 쌓인 표지판이나 처음 보는 공사 구간 앞에서 엉뚱한 답을 자신 있게 내놓을 수 있습니다. 자동차에서는 그 한 번이 사고입니다. 따라서 <b>잘 맞히는 것</b>만으로는 부족합니다. <b>모를 때 모른다고 하고, 위험하면 멈추고, 안전한 이유를 설명하는 것</b>이 전문가의 영역입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
@@ -1977,7 +2046,7 @@ print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 시험 응시자가 「이 문제 90% 맞을 거예요」라고 했는데 실제로 푼 문제 중 70% 만 맞았습니다. 말한 자신감과 실제 정답률의 차이는 0.9 − 0.7 = 0.2 입니다.</p><p>모델도 확률을 높게 말하는데 실제로는 덜 맞으면 위험합니다. 이 차이를 구간별로 평균한 것이 곧 <b>ECE(보정 오차)</b>입니다. 이 숫자가 클수록 모델의 확신을 믿기 어렵습니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l10-c1" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span><!--/cx--><p><b>가상 예시</b> 시험 응시자가 「이 문제 90% 맞을 거예요」라고 했는데 실제로 푼 문제 중 70% 만 맞았습니다. 말한 자신감과 실제 정답률의 차이는 0.9 − 0.7 = 0.2 입니다.</p><p>모델도 확률을 높게 말하는데 실제로는 덜 맞으면 위험합니다. 이 차이를 구간별로 평균한 것이 곧 <b>ECE(보정 오차)</b>입니다. 이 숫자가 클수록 모델의 확신을 믿기 어렵습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1993,7 +2062,7 @@ print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 
 
   <div class="blk"><div class="lab">강건성: 적대적 예제와 분포 밖 탐지</div>
     <ul class="plain">
-      <li><b>적대적 예제(adversarial example)</b>는 사람 눈에는 거의 안 보이는 작은 변화를 입력에 더해 모델을 틀리게 만든 것입니다. 정지 표지판에 스티커를 붙여 오인하게 한 사례가 유명합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c2" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span><!--/cx--><b>적대적 예제(adversarial example)</b>는 사람 눈에는 거의 안 보이는 작은 변화를 입력에 더해 모델을 틀리게 만든 것입니다. 정지 표지판에 스티커를 붙여 오인하게 한 사례가 유명합니다.</li>
       <li><b>FGSM</b>은 x' = x + ε · sign(∇ₓ L) 입니다. 손실(틀린 정도)이 커지는 방향으로 ε 만큼 움직입니다. 예: 픽셀 0.50, 기울기 부호 +, ε = 0.03 → 0.53, 부호 − 이면 0.47.</li>
       <li><b>방어</b>로는 적대적 학습(공격 예제를 학습에 포함), 입력 전처리, 인증 방어 등이 있습니다. 완전한 방어는 아직 어렵다고 알려져 있습니다.</li>
       <li><b>OOD (Out-of-Distribution) 탐지</b>는 학습 때 보지 못한 입력을 알아채는 일입니다. 가장 기본적인 방법은 최대 소프트맥스 확률이 임계값(기준 값)보다 낮으면 OOD 로 보는 것입니다. 에너지 점수, 마할라노비스 거리, 앙상블(여러 모델) 의견 불일치도 씁니다.</li>
@@ -2013,14 +2082,20 @@ print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 
       <li><b>보정(calibration)</b>은 확률 80% 라고 한 예측의 실제 정답률이 80% 가 되도록 맞추는 일입니다. 이를 재는 척도가 ECE(기대 보정 오차)입니다.</li>
     </ul>
     <div class="note"><b>ECE 손계산</b> 두 구간으로 나눕니다. 구간 1 은 평균 확신 0.9, 실제 정확도 0.7, 샘플 비율 0.5 입니다. 구간 2 는 확신 0.6, 정확도 0.6, 비율 0.5 입니다. ECE = Σ 비율 × |확신 − 정확도| = 0.5×0.2 + 0.5×0 = 0.1. 구간 1 은 과신입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l10-c7" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:100% 100%"></span><h3>ECE가 0이어도 안심할 수 없는 경우</h3>
+<p>ECE는 구간으로 나눠서 잽니다. 왜 굳이 나눌까요? 한꺼번에 재면 서로 반대인 잘못이 지워지기 때문입니다.</p>
+<p><b>가상 예시</b> 예측 100개가 있습니다. 50개는 90%라고 자신했지만 35개만 맞았습니다(70%). 나머지 50개는 60%라고 조심스러웠는데 40개나 맞았습니다(80%).</p>
+<div class="tbl"><table><tr><th>묶음</th><th>평균 확신</th><th>정확도</th><th>차이</th></tr><tr><td>앞 50개</td><td>0.9</td><td>0.7</td><td>0.2 과신</td></tr><tr><td>뒤 50개</td><td>0.6</td><td>0.8</td><td>0.2 겸손</td></tr><tr><td><b>합쳐서</b></td><td>0.75</td><td>0.75</td><td><b>0</b></td></tr></table></div>
+<p>합치면 확신의 평균은 (0.9 + 0.6) ÷ 2 = 0.75, 정확도는 (35 + 40) ÷ 100 = 0.75입니다. 차이가 0이라 완벽해 보입니다. 둘로 나누면 0.5 × 0.2 + 0.5 × 0.2 = <b>0.2</b>입니다. 같은 모델인데 자를 어떻게 대느냐에 따라 0도 되고 0.2도 됩니다.</p>
+<p>그래서 ECE를 견줄 때는 구간 수가 같은지부터 확인합니다. 너무 잘게 나눠도 곤란합니다. 한 구간에 10개뿐이면 하나만 더 맞아도 정확도가 10%포인트 움직입니다. 낮과 밤, 맑음과 비처럼 <b>운행 조건별로</b> 나눠 보는 것도 같은 이유로 도움이 됩니다.</p>
+<p>보정 자체의 기초는 <a href="ml.html#l10">머신러닝 책 레슨 10</a>, 작은 픽셀 변화가 모여 답을 뒤집는 계산은 <a href="mlops.html#l9">MLOps 책 레슨 9</a>에 있습니다.</p><div class="cx-play" data-cx="l10"><label for="l10-in">과신하는 묶음(확신 0.9, 정확도 0.7)의 비율을 바꿔 보세요 (%)</label><input id="l10-in" type="range" min="0" max="100" step="5" value="50"><output for="l10-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">안전한 RL, 코너 케이스, ODD</div>
     <ul class="plain">
       <li><b>안전한 RL(safe RL)</b>은 보상을 최대로 하되 안전 비용의 기대값이 한도를 넘지 않게 하는 <b>제약 MDP(CMDP)</b>로 씁니다. 라그랑주 방법(제약을 벌점으로 바꾸는 방법)은 J − λ(J_c − d) 를 최대로 만듭니다. 예: J = 100, 비용 J_c = 12, 한도 d = 10, λ = 5 이면 100 − 5×(12−10) = 90. 제약을 어기면 λ 를 키워 벌점을 높입니다.</li>
       <li>그 밖의 방법으로는 위험한 행동을 걸러 내는 안전 필터(shield, 제어 장벽 함수), 정책을 조심스럽게 고치는 방식, 비상 정지 규칙을 학습된 정책 위에 두는 방식이 있습니다.</li>
       <li><b>코너 케이스(corner case)</b>는 드물지만 위험한 상황입니다(역광 터널 출구, 모양이 일정치 않은 장애물). 평균 정확도에 묻혀 보이지 않으므로 별도 시나리오로 모읍니다.</li>
-      <li><b>ODD</b>와 관련해서는 「ODD 안에서만 동작하고, 밖으로 나가면 안전하게 사람에게 넘기거나 정지」하도록 감시하는 것이 설계의 일부입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c4" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:0% 100%"></span><!--/cx--><b>ODD</b>와 관련해서는 「ODD 안에서만 동작하고, 밖으로 나가면 안전하게 사람에게 넘기거나 정지」하도록 감시하는 것이 설계의 일부입니다.</li>
     </ul>
   </div>
 
@@ -2031,7 +2106,7 @@ print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 
       <tr><td class="id">ISO 21448 (SOTIF)</td><td>의도한 기능의 <b>성능 한계·오용</b>으로 인한 위험을 다룸. 고장이 없어도 생기는 위험(예: 인지 모델이 놓침)</td></tr>
       <tr><td class="id">ISO/PAS 8800</td><td>정식 제목 Road vehicles, Safety and artificial intelligence (2024년 12월 초판, 공개 사양서). 도로 양산 차량의 전기전자 시스템에 쓰인 AI(주로 머신러닝)가 일으키는 안전 위험을 다룹니다</td></tr>
     </table></div>
-    <p>핵심 구분: 부품이 고장나서 위험하면 26262 의 영역입니다. 부품은 멀쩡한데 AI 가 상황을 못 알아봐서 위험하면 21448 의 영역입니다. AI 에만 있는 데이터·학습 문제는 8800 이 다룹니다. 구체적인 조항과 개정 여부는 iso.org 의 해당 표준 페이지에서 직접 확인하세요(2026-11 기준 공개 사양서 상태). 규제와 표준 전반은 <a href="mlops.html#l10">mlops.html#l10</a> 과 이어서 보세요.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l10-c5" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span><!--/cx-->핵심 구분: 부품이 고장나서 위험하면 26262 의 영역입니다. 부품은 멀쩡한데 AI 가 상황을 못 알아봐서 위험하면 21448 의 영역입니다. AI 에만 있는 데이터·학습 문제는 8800 이 다룹니다. 구체적인 조항과 개정 여부는 iso.org 의 해당 표준 페이지에서 직접 확인하세요(2026-11 기준 공개 사양서 상태). 규제와 표준 전반은 <a href="mlops.html#l10">mlops.html#l10</a> 과 이어서 보세요.</p>
     <div class="note"><b>자율주행 규제와 상용화 현황 (2026-12 기준)</b> 국제 기준은 유엔 자동차 기준 포럼(WP.29)이 만듭니다. UN R157 은 레벨 3 차로 유지 시스템(ALKS) 기준으로, 2022년 6월 개정에서 최고 속도가 시속 130 km 로 높아지고 차로 변경이 들어갔습니다. 2026년 6월 24일 WP.29 는 자율주행 시스템(ADS) 전반을 다루는 UN R185 와 세계기술규정(GTR)을 채택했습니다. 숫자 하나가 아니라 안전 논거(safety case, 안전하다는 주장과 증거 묶음)를 심사하는 방식입니다. 발효일과 나라별 적용은 확인 필요합니다. 운전자 없는 유상 운행은 미국과 중국의 정해진 도시 구역(ODD)에서 이루어집니다. 웨이모는 회사 발표 기준(2026-09)으로 미국 14개 지역에서 주 50만 건이 넘는 유료 탑승을 제공한다고 밝혔습니다. 회사 발표 수치는 정의가 다를 수 있으니 규제 기관의 사고 보고 자료와 함께 보세요. 한국은 자율주행자동차법 개정(2026-09 공포, 2026-12 시행 예정으로 보도)이 진행 중이며 세부는 국토교통부 자료에서 확인 필요합니다.</div>
     <div class="trap"><b>자주 틀리는 함정</b> SOTIF 는 「고장이 없는데도 의도한 기능의 한계 때문에 생기는 위험」을 다룹니다. 하드웨어 고장 대응은 ISO 26262 입니다. ODD 는 표준 이름이 아니라 개념이며, SAE 자동화 단계(자율주행 수준 구분)와 함께 쓰입니다.</div>
   </div>
@@ -2046,7 +2121,7 @@ print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>2018년 우버 자율주행 시험차 사고</b>NTSB 조사에서 자율주행 시스템은 사고 직전 수 초 동안 보행자를 차량, 자전거, 기타로 계속 바꿔 분류했고, 그래서 경로를 예측하지 못했다고 보고되었습니다. NTSB 는 주된 원인으로 운전자의 주의 분산을 꼽았습니다. 회사의 안전 문화 문제도 영향을 준 요인으로 지적했습니다. 교훈: 인지의 불확실성이 계획에 반영되어야 하고, 사람의 감시도 실제로 작동해야 합니다.<small class="src">출처: NTSB 사고 조사 HWY18MH010, 보고서 NTSB/HAR-19/03, 2019</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l10-c6" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span><!--/cx--><b>2018년 우버 자율주행 시험차 사고</b>NTSB 조사에서 자율주행 시스템은 사고 직전 수 초 동안 보행자를 차량, 자전거, 기타로 계속 바꿔 분류했고, 그래서 경로를 예측하지 못했다고 보고되었습니다. NTSB 는 주된 원인으로 운전자의 주의 분산을 꼽았습니다. 회사의 안전 문화 문제도 영향을 준 요인으로 지적했습니다. 교훈: 인지의 불확실성이 계획에 반영되어야 하고, 사람의 감시도 실제로 작동해야 합니다.<small class="src">출처: NTSB 사고 조사 HWY18MH010, 보고서 NTSB/HAR-19/03, 2019</small></div>
     <div class="case"><b>2023년 크루즈 로보택시 보행자 사고</b>2023년 10월 2일 샌프란시스코에서 다른 차에 치인 보행자가 운전자 없는 크루즈 차량 앞으로 떨어졌습니다. 차량은 부딪혀 멈춘 뒤 길가로 빼려고 다시 움직였고, 보행자를 약 6 m 끌고 갔습니다. 캘리포니아 차량국(DMV)은 10월 24일 무인 운행 허가를 정지했습니다. 미국 도로교통안전국(NHTSA)은 2024년 9월 사고 보고 누락으로 150만 달러 벌금을 매겼습니다. GM 은 2024년 12월 로보택시 사업 자금 지원을 끝냈습니다. 교훈: 충돌 뒤의 행동도 설계와 검증 범위에 넣어야 하고, 사고를 규제 기관에 투명하게 알리는 일도 안전의 일부입니다.<small class="src">출처: California DMV 정지 명령 2023-10-24, NHTSA 벌금 발표 2024-09, GM 발표 2024-12</small></div>
     <div class="case"><b>물리 세계의 적대적 예제</b>연구진은 정지 표지판에 스티커를 붙여 분류기가 다른 표지판으로 읽게 하는 실험을 보고했습니다. 이 결과는 연구 환경에서의 실험입니다. 실제 차량 전체가 오작동한다는 뜻은 아닙니다. 교훈: 입력 한 장의 정확도만으로 강건성을 말할 수 없습니다.<small class="src">출처: Eykholt 등, Robust Physical-World Attacks on Deep Learning Visual Classification, CVPR 2018</small></div>
   </div>
@@ -2060,25 +2135,25 @@ print(0.01 * 100 ** 2, 0.01 * 100)</code></pre><span class="out">예상 결과: 
 def ece(bins):   # (확신, 정확도, 비율)
     return sum(w * abs(c - a) for c, a, w in bins)
 bins = [(0.8, 0.6, 0.4), (0.7, 0.7, 0.4), (0.5, 0.6, 0.2)]
-print(round(ece(bins), 2))</code></pre><span class="out">예상 결과: 0.1</span></li>
+print(round(ece(bins), 2))</code></pre><span class="out">예상 결과: 0.1</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>bins</code>는 (확신, 정확도, 비율) 세 값씩 묶은 목록입니다. <code>for c, a, w in bins</code>가 묶음을 풀어 이름을 붙입니다.</li><li><code>abs</code>는 부호를 떼는 절댓값입니다. 0.4 × |0.8 − 0.6| = 0.08, 0.4 × |0.7 − 0.7| = 0, 0.2 × |0.5 − 0.6| = 0.02.</li><li>더하면 0.10이고 화면에는 0.1로 나옵니다. 셋째 구간은 확신이 정확도보다 낮은데, 절댓값 덕분에 첫 구간의 과신과 지워지지 않고 더해졌습니다.</li></ol></details><!--/cx--></li>
         <li>작은 로지스틱 모델에서 입력 기울기를 구합니다.<pre class="code"><code>w = np.array([2.0, -1.0, 0.5])
 x = np.array([0.5, 0.2, 0.4])
 y = 1
 sig = lambda z: 1 / (1 + np.exp(-z))
 p = sig(w @ x)
 grad = (p - y) * w     # 입력 x 에 대한 손실의 기울기
-print(round(float(p), 3), grad.round(3))</code></pre><span class="out">예상 결과: 0.731 [-0.538  0.269 -0.134]</span></li>
+print(round(float(p), 3), grad.round(3))</code></pre><span class="out">예상 결과: 0.731 [-0.538  0.269 -0.134]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>w @ x</code>는 자리끼리 곱해 더하는 내적입니다. 2 × 0.5 − 1 × 0.2 + 0.5 × 0.4 = 1 − 0.2 + 0.2 = 1.</li><li><code>sig</code>는 점수를 0과 1 사이 확률로 바꾸는 시그모이드입니다. 1 ÷ (1 + e⁻¹) = 0.731.</li><li>정답이 1이니 p − y = 0.731 − 1 = −0.269입니다. 여기에 w를 곱한 [−0.538, 0.269, −0.134]가 기울기입니다.</li><li>읽는 법: 첫 입력은 음수이니 <b>줄이면</b> 손실이 커지고, 둘째는 양수이니 늘리면 커집니다.</li></ol></details><!--/cx--></li>
         <li>FGSM 으로 입력을 조금씩 바꿉니다.<pre class="code"><code>for eps in (0.0, 0.3, 1.0):
     xa = x + eps * np.sign(grad)
-    print(eps, xa.round(2), round(float(sig(w @ xa)), 3))</code></pre><span class="out">예상 결과: 0.0 [0.5 0.2 0.4] 0.731<br>0.3 [0.2 0.5 0.1] 0.488<br>1.0 [-0.5  1.2 -0.6] 0.076</span></li>
+    print(eps, xa.round(2), round(float(sig(w @ xa)), 3))</code></pre><span class="out">예상 결과: 0.0 [0.5 0.2 0.4] 0.731<br>0.3 [0.2 0.5 0.1] 0.488<br>1.0 [-0.5  1.2 -0.6] 0.076</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>np.sign</code>은 부호만 남겨 [−1, 1, −1]을 줍니다. 여기에 eps를 곱해 입력에 더합니다.</li><li>eps 0.3: [0.5 − 0.3, 0.2 + 0.3, 0.4 − 0.3] = [0.2, 0.5, 0.1]. 점수는 0.4 − 0.5 + 0.05 = −0.05, 확률은 0.488입니다.</li><li>점수는 eps × (2 + 1 + 0.5) = eps × 3.5만큼 내려갑니다. 0.3이면 1.05라 1에서 −0.05가 됩니다.</li><li>eps 1.0: 점수 1 − 3.5 = −2.5, 확률 0.076입니다. 0.3이나 1.0은 눈에 안 띄는 크기가 아닙니다. 입력이 3개뿐이라 원리가 보이도록 크게 잡은 것입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> y 를 0 으로 바꾸면 기울기 부호와 결과 확률이 어떻게 달라질까요?</p>
-      <details><summary>결과 확인</summary><p>처음 확률 0.731 이 eps 0.3 에서 0.488 로 내려가, 0.5 를 기준으로 예측이 뒤집힙니다. eps 1.0 에서는 0.076 이 됩니다. 입력을 조금만 바꿔도 확신이 크게 흔들립니다.</p></details>
+      <p class="try"><b>바꿔 보기</b> y 를 0 으로 바꾸면 기울기 부호와 결과 확률이 어떻게 달라질까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>y = 0이면 p − y = 0.731이라 기울기가 [1.462, −0.731, 0.366]으로 부호가 모두 뒤집힙니다. 이 공격은 정답에서 멀어지는 쪽으로 밉니다.</p><p>이번에는 정답이 0이니 확률을 <b>올립니다</b>. eps 0.3에서 입력 [0.8, −0.1, 0.7], 점수 2.05, 확률 0.886이고, eps 1.0에서 점수 4.5, 확률 0.989입니다. 처음부터 틀리던 답을 더 자신 있게 틀리게 만든 셈입니다.</p></details><!--/cx-->
+      <details><summary>결과 확인</summary><p>처음 확률 0.731 이 eps 0.3 에서 0.488 로 내려가, 0.5 를 기준으로 예측이 뒤집힙니다. eps 1.0 에서는 0.076 이 됩니다. 정해진 방향으로 바꾸면 확신이 크게 흔들립니다. 여기서는 원리가 보이도록 변화를 크게 잡았습니다.</p></details>
     </div>
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>고장은 26262, 성능 한계는 21448</b> SOTIF 는 Safety Of The Intended Functionality 의 줄임말입니다. 부품이 멀쩡해도 생기는 위험을 뜻합니다.</p><p><b>우연적은 데이터 잡음, 인식적은 지식 부족</b> 우연적 불확실성은 데이터를 늘려도 안 줄고, 인식적 불확실성은 줄어듭니다.</p><p><b>ECE 는 비율 × |확신 − 정확도|의 합</b> 과신은 확신이 정확도보다 높은 경우입니다.</p></div>
+    <div class="memo"><p><b>고장은 26262, 성능 한계는 21448</b> SOTIF 는 Safety Of The Intended Functionality 의 줄임말입니다. 부품이 멀쩡해도 생기는 위험을 뜻합니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l10-c3" aria-hidden="true" style="background-image:url(img/apps-4.webp);background-size:400% 200%;background-position:100% 0%"></span><!--/cx--><b>우연적은 데이터 잡음, 인식적은 지식 부족</b> 우연적 불확실성은 데이터를 늘려도 안 줄고, 인식적 불확실성은 줄어듭니다.</p><p><b>ECE 는 비율 × |확신 − 정확도|의 합</b> 과신은 확신이 정확도보다 높은 경우입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
@@ -2422,6 +2497,307 @@ print(round(float(p), 3), grad.round(3))</code></pre><span class="out">예상 �
 
 </script>
 
+<!--findkit-->
+<script>
+/* FindKit — 페이지 안 키워드 찾기 · 바로가기 · 보던 곳으로 돌아가기 (모든 아티팩트 공용)
+   사용: FindKit.init({ bottom:0, items:fn, snapshot:fn, restore:fn, extra:[...] })
+   - items(): [{label, text, go()}] — go 는 화면을 바꾸고 보여 줄 요소를 돌려준다. 없으면 본문 DOM 을 읽는다.
+   - snapshot()/restore(s): 탭·필터 같은 화면 상태 저장/복원. 스크롤 위치는 자동 처리.
+   - extra: 늘 검색되는 바로가기 [{label, text, href}] (다른 아티팩트 링크 등).
+   - 즐겨찾기(★): 보던 곳·찾은 곳을 여러 개 저장(localStorage). 빈 검색창 아래 목록에서 다시 간다. */
+(function(){
+  if (window.FindKit) return;
+  var CSS = '' +
+  '.fk-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + var(--fk-b,0px) + env(safe-area-inset-bottom,0px));z-index:60;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 14px var(--f-body,system-ui,sans-serif);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
+  '.fk-panel{position:fixed;inset:0;z-index:70;background:var(--bg,Canvas);color:var(--ink,CanvasText);display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif);padding-top:env(safe-area-inset-top,0px)}' +
+  '.fk-top{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line,#ccd);background:var(--surface,Canvas)}' +
+  '.fk-top input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--bg,Canvas);color:inherit}' +
+  '.fk-btn{border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 13px var(--f-body,system-ui,sans-serif);border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
+  '.fk-btn.pri{background:var(--accent,var(--a1,#2C4FE0));border-color:var(--accent,var(--a1,#2C4FE0));color:#fff}' +
+  '.fk-btn:disabled{opacity:.45;cursor:default}' +
+  '.fk-info{margin:0;padding:8px 16px;font-size:13px;color:var(--muted,GrayText)}' +
+  '.fk-list{flex:1;overflow:auto;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}' +
+  '.fk-r{display:block;width:100%;text-align:left;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);border-radius:10px;padding:9px 12px;font:15px/1.5 var(--f-body,system-ui,sans-serif);cursor:pointer}' +
+  '.fk-r small{display:block;font-size:12px;font-weight:600;color:var(--accent,var(--a1,#2C4FE0));margin-bottom:2px}' +
+  '.fk-r mark,.fk-hit{background:#ffe066;color:#111;border-radius:2px;padding:0 1px}' +
+  '.fk-cur{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:3px;border-radius:4px}' +
+  '.fk-bar{position:fixed;left:0;right:0;bottom:calc(var(--fk-b,0px));z-index:65;background:var(--surface,Canvas);color:var(--ink,CanvasText);border-top:2px solid var(--accent,var(--a1,#2C4FE0));box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-body,system-ui,sans-serif)}' +
+  '.fk-bar .fk-n{font:600 13px var(--f-mono,ui-monospace,monospace);min-width:52px;text-align:center}' +
+  '.fk-bar .fk-q{flex:1 1 100%;font-size:12px;color:var(--muted,GrayText);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+  '.fk-fab:focus-visible,.fk-btn:focus-visible,.fk-r:focus-visible{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:2px}' +
+  '.fk-fab[hidden],.fk-panel[hidden],.fk-bar[hidden]{display:none!important}' +
+  '.fk-favh{margin:6px 0 2px;font:700 14px var(--f-body,system-ui,sans-serif)}' +
+  '.fk-fr{display:flex;gap:6px;align-items:stretch}.fk-fr .fk-r{flex:1;min-width:0}' +
+  '.fk-fr .fk-del{flex:none;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--muted,GrayText);border-radius:10px;padding:0 12px;font-size:16px;cursor:pointer}' +
+  '.fk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--fk-b,0px));z-index:80;background:var(--ink,#222);color:var(--bg,#fff);padding:8px 14px;border-radius:999px;font:600 13px var(--f-body,system-ui,sans-serif);pointer-events:none}' +
+  '@media print{.fk-fab,.fk-bar,.fk-panel{display:none!important}}';
+
+  var BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,td,th,pre,summary,figcaption,blockquote,.script,.qen,.uses,.switch,.room';
+  var SKIP = 'script,style,noscript,#toc,nav,.fk-panel,.fk-bar,.fk-fab,.resume,.rec-tools,[aria-hidden="true"]';
+
+  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+  function low(s){ return norm(s).toLowerCase(); }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  /* 본문에서 검색 단위 블록 모으기: 안쪽(가장 작은) 블록만 */
+  function blocks(root){
+    root = root || document.querySelector('main') || document.body;
+    var all = Array.prototype.slice.call(root.querySelectorAll(BLOCK));
+    return all.filter(function(el){
+      if (el.closest(SKIP)) return false;
+      var h = el.closest('[hidden]'); if (h && h !== root) return false;
+      if (!norm(el.textContent)) return false;
+      /* 안에 다른 블록이 있으면 그 블록이 대신 잡히므로 제외 (단, 자기 글자가 따로 있으면 유지) */
+      var inner = el.querySelector(BLOCK);
+      if (inner && !el.matches('summary,h1,h2,h3,h4,h5')){
+        var own = ''; el.childNodes.forEach(function(n){ if (n.nodeType === 3) own += n.textContent; });
+        if (!norm(own)) return false;
+      }
+      return true;
+    });
+  }
+  /* 블록이 속한 곳 이름 (섹션 제목 · 접힌 주제 이름) */
+  function labelOf(el){
+    var parts = [], d = el.closest('details');
+    var sec = el.closest('section,article,.card,.sec');
+    if (sec){
+      var h = sec.querySelector('h2,h3,h4');
+      var n = sec.querySelector('.lnum');
+      if (h && h !== el) parts.push((n ? norm(n.textContent) + ' · ' : '') + norm(h.textContent));
+    }
+    if (d){ var s = d.querySelector('summary'); if (s && s !== el && !s.contains(el)){ var tn = s.querySelector('.tname'); parts.push(norm((tn || s).textContent).slice(0, 40)); } }
+    if (!parts.length){
+      var prev = el, hh = null;
+      while (prev && !hh){
+        var p = prev.previousElementSibling;
+        while (p){ if (/^H[1-4]$/.test(p.tagName)){ hh = p; break; } var q = p.querySelector && p.querySelector('h2,h3'); if (q){ hh = q; break; } p = p.previousElementSibling; }
+        prev = prev.parentElement;
+      }
+      if (hh && hh !== el) parts.push(norm(hh.textContent));
+    }
+    return parts.join(' › ').slice(0, 80) || '본문';
+  }
+
+  function domItems(){
+    return blocks().map(function(el){ return { label: labelOf(el), text: el.textContent, go: function(){ return el; } }; });
+  }
+
+  /* 화면에 하이라이트 */
+  function unmark(){
+    Array.prototype.forEach.call(document.querySelectorAll('mark.fk-hit'), function(m){
+      var p = m.parentNode; if (!p) return; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.fk-cur'), function(e){ e.classList.remove('fk-cur'); });
+  }
+  function mark(el, terms){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function(t){
+      var s = t.nodeValue, ls = s.toLowerCase(), hits = [];
+      terms.forEach(function(term){ var i = 0; while ((i = ls.indexOf(term, i)) >= 0){ hits.push([i, i + term.length]); i += term.length; } });
+      if (!hits.length) return;
+      hits.sort(function(a,b){ return a[0]-b[0]; });
+      var frag = document.createDocumentFragment(), pos = 0;
+      hits.forEach(function(h){
+        if (h[0] < pos) return;
+        frag.appendChild(document.createTextNode(s.slice(pos, h[0])));
+        var m = document.createElement('mark'); m.className = 'fk-hit'; m.textContent = s.slice(h[0], h[1]); frag.appendChild(m);
+        pos = h[1];
+      });
+      frag.appendChild(document.createTextNode(s.slice(pos)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  function snippet(text, terms){
+    var t = norm(text), lt = t.toLowerCase(), i = lt.indexOf(terms[0]); if (i < 0) i = 0;
+    var a = Math.max(0, i - 30), b = Math.min(t.length, i + terms[0].length + 60);
+    var s = (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
+    var h = esc(s);
+    terms.forEach(function(term){
+      var re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      h = h.replace(re, function(x){ return '<mark>' + x + '</mark>'; });
+    });
+    return h;
+  }
+
+  var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
+  var KEY = 'findkit:' + location.pathname;
+  var FT = document.querySelector('meta[name="findkit-title"]');
+  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
+
+  /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
+  function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
+  function favPut(a){ try { localStorage.setItem(FKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
+  function keyOf(el){ return norm(el.textContent).slice(0, 100); }
+  function headOff(){ var hd = document.querySelector('header.top, header'); return hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0; }
+  function topBlock(){
+    var off = headOff(), bs = blocks();
+    for (var i = 0; i < bs.length; i++){ var r = bs[i].getBoundingClientRect(); if (r.height && r.bottom > off + 8 && r.top < window.innerHeight) return bs[i]; }
+    return null;
+  }
+  function toast(msg){
+    var t = document.createElement('div'); t.className = 'fk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1800);
+  }
+  function favAdd(el, y, snap){
+    var a = favs(), k = el ? keyOf(el) : '';
+    var t = el ? (labelOf(el) + ' — ' + norm(el.textContent).slice(0, 40)) : ('위치 ' + Math.round(y));
+    if (a.some(function(f){ return k ? f.k === k : Math.abs(f.y - y) < 40; })){ toast('이미 즐겨찾기에 있습니다'); return; }
+    a.unshift({ t: t, k: k, y: Math.round(y), s: snap || null, d: new Date().toISOString().slice(0, 10) });
+    toast(favPut(a.slice(0, 50)) ? '★ 즐겨찾기에 저장했습니다' : '이 화면에서는 저장할 수 없습니다');
+  }
+  function favList(){
+    var a = favs();
+    if (!a.length) return '<p class="fk-info">★ 즐겨찾기가 비어 있습니다. 위 "★ 보던 곳 저장"이나 찾은 곳에서 "★"를 누르면 여기에 모입니다.</p>';
+    return '<p class="fk-favh">★ 즐겨찾기 ' + a.length + '</p>' + a.map(function(f, i){
+      return '<div class="fk-fr"><button type="button" class="fk-r" data-fav="' + i + '"><small>' + esc(f.d || '') + '</small>' + esc(f.t || '') + '</button>' +
+        '<button type="button" class="fk-del" data-favdel="' + i + '" aria-label="즐겨찾기에서 빼기: ' + esc(f.t || '') + '">×</button></div>';
+    }).join('');
+  }
+  function favGo(i){
+    var f = favs()[i]; if (!f) return;
+    var hit = null;
+    if (f.k){
+      if (O.restore && f.s) O.restore(f.s);
+      var src = O.items ? O.items() : domItems();
+      for (var j = 0; j < src.length && !hit; j++){ if (!src[j].href && norm(src[j].text).slice(0, 100) === f.k) hit = src[j]; }
+    }
+    if (hit){ res = [hit]; terms = []; lastQ = '★ ' + (f.t || ''); jump(0); return; }
+    idx = 0; res = []; unmark(); closeOpened();
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    if (O.restore && f.s) O.restore(f.s);
+    window.scrollTo(0, f.y || 0);
+    fab.hidden = true; bar.hidden = false;
+    bar.querySelector('.fk-q').textContent = '★ ' + (f.t || '');
+    bar.querySelector('.fk-n').textContent = '';
+    bar.querySelector('[data-fk="prev"]').disabled = true; bar.querySelector('[data-fk="next"]').disabled = true;
+  }
+
+  function ui(){
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    if (O.bottom) document.documentElement.style.setProperty('--fk-b', O.bottom + 'px');
+    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fk-fab';
+    fab.textContent = '찾기 ★'; fab.setAttribute('aria-label', '키워드 찾기와 즐겨찾기 (단축키 /)');
+    document.body.appendChild(fab);
+    panel = document.createElement('div'); panel.className = 'fk-panel'; panel.hidden = true;
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '키워드 찾기');
+    panel.innerHTML = '<div class="fk-top"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(O.placeholder || '키워드 입력 (예: 시제, 카페)') + '" aria-label="찾을 키워드">' +
+      '<button type="button" class="fk-btn" data-fk="favhere" title="찾기 창을 열기 전 보던 곳을 즐겨찾기에 저장">★ 보던 곳 저장</button><button type="button" class="fk-btn" data-fk="close">닫기</button></div>' +
+      '<p class="fk-info" role="status"></p><div class="fk-list"></div>';
+    document.body.appendChild(panel);
+    input = panel.querySelector('input'); list = panel.querySelector('.fk-list'); info = panel.querySelector('.fk-info');
+    bar = document.createElement('div'); bar.className = 'fk-bar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '찾기 결과 이동');
+    bar.innerHTML = '<span class="fk-q"></span>' +
+      '<button type="button" class="fk-btn" data-fk="prev" aria-label="이전 결과">‹ 이전</button><span class="fk-n"></span>' +
+      '<button type="button" class="fk-btn" data-fk="next" aria-label="다음 결과">다음 ›</button>' +
+      '<button type="button" class="fk-btn" data-fk="list">목록</button>' +
+      '<button type="button" class="fk-btn" data-fk="favcur" aria-label="이곳을 즐겨찾기에 저장">★</button>' +
+      '<button type="button" class="fk-btn pri" data-fk="back">보던 곳으로</button>' +
+      '<button type="button" class="fk-btn" data-fk="stay" aria-label="여기서 계속 읽기">여기 머물기</button>';
+    document.body.appendChild(bar);
+
+    fab.addEventListener('click', open);
+    input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(search, 160); });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); search(); if (res.length) jump(0); }
+      if (e.key === 'Escape') closePanel();
+    });
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('[data-fk]'); if (b){ act(b.getAttribute('data-fk')); return; }
+      var fd = e.target.closest('[data-favdel]'); if (fd){ var a = favs(); a.splice(+fd.getAttribute('data-favdel'), 1); favPut(a); search(); return; }
+      var fv = e.target.closest('[data-fav]'); if (fv){ favGo(+fv.getAttribute('data-fav')); return; }
+      var r = e.target.closest('.fk-r'); if (r) jump(+r.getAttribute('data-i'));
+    });
+    document.addEventListener('keydown', function(e){
+      var tag = (e.target.tagName || '').toLowerCase();
+      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable && panel.hidden){ e.preventDefault(); open(); }
+    });
+  }
+
+  function open(){
+    if (!back){ var tb = bar.hidden ? topBlock() : null; back = { y: window.pageYOffset, s: O.snapshot ? O.snapshot() : null, el: tb }; }
+    bar.hidden = true; panel.hidden = false; fab.hidden = true;
+    document.documentElement.style.overflow = 'hidden';
+    if (!input.value){ try { input.value = sessionStorage.getItem(KEY) || ''; } catch(e){} }
+    search(); input.focus(); input.select();
+  }
+  function closePanel(){
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    if (idx >= 0 && back){ bar.hidden = false; } else { fab.hidden = false; if (!res.length || idx < 0) back = null; }
+  }
+
+  function search(){
+    var q = low(input.value); lastQ = input.value;
+    try { sessionStorage.setItem(KEY, input.value); } catch(e){}
+    terms = q ? q.split(' ').filter(Boolean) : [];
+    res = []; idx = -1;
+    if (!terms.length){ list.innerHTML = favList(); info.textContent = '찾을 키워드를 입력하세요. 결과를 누르면 그곳으로 가고, "보던 곳으로"를 누르면 지금 보던 곳으로 돌아옵니다.'; return; }
+    var src = (O.extra || []).map(function(x){ return { label: x.label, text: x.text, href: x.href }; })
+      .concat(O.items ? O.items() : domItems());
+    src.forEach(function(it){
+      var t = low(it.text + ' ' + (it.href ? it.label : ''));
+      if (terms.every(function(term){ return t.indexOf(term) >= 0; })) res.push(it);
+    });
+    var shown = res.slice(0, 80);
+    info.textContent = res.length ? res.length + '곳에서 찾았습니다' + (res.length > 80 ? ' (앞 80곳 표시 — 키워드를 더 넣어 좁혀 보세요)' : '') : '"' + norm(input.value) + '" 이(가) 이 페이지에 없습니다.';
+    list.innerHTML = shown.map(function(it, i){
+      return '<button type="button" class="fk-r" data-i="' + i + '"><small>' + esc(it.label || '') + (it.href ? ' · 새 창' : '') + '</small>' + snippet(it.text, terms) + '</button>';
+    }).join('');
+  }
+
+  function closeOpened(){ opened.forEach(function(d){ d.open = false; }); opened = []; }
+
+  function jump(i){
+    if (i < 0 || i >= res.length) return;
+    var it = res[i];
+    if (it.href){ window.open(it.href, '_blank', 'noopener'); return; }
+    idx = i; unmark(); closeOpened();
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    var el = it.go(); if (!el) return;
+    for (var d = el.parentElement; d; d = d.parentElement){ if (d.tagName === 'DETAILS' && !d.open){ d.open = true; opened.push(d); } }
+    if (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open){ el.parentElement.open = true; opened.push(el.parentElement); }
+    if (el.classList.contains('veil')) el.classList.remove('veil');
+    mark(el, terms); el.classList.add('fk-cur');
+    var hd = document.querySelector('header.top, header'), off = hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - off - Math.max(60, (window.innerHeight - off) * 0.25);
+    window.scrollTo(0, Math.max(0, y));
+    fab.hidden = true; bar.hidden = false;
+    bar.querySelector('.fk-q').textContent = (lastQ.charAt(0) === '★' ? norm(lastQ) : '찾는 말: ' + norm(lastQ) + (it.label ? ' · ' + it.label : ''));
+    bar.querySelector('.fk-n').textContent = (i + 1) + ' / ' + res.length;
+    bar.querySelector('[data-fk="prev"]').disabled = i === 0;
+    bar.querySelector('[data-fk="next"]').disabled = i === res.length - 1;
+  }
+
+  function act(a){
+    if (a === 'close') return closePanel();
+    if (a === 'prev') return jump(idx - 1);
+    if (a === 'next') return jump(idx + 1);
+    if (a === 'list'){ bar.hidden = true; panel.hidden = false; document.documentElement.style.overflow = 'hidden'; input.focus(); return; }
+    if (a === 'back'){
+      unmark(); closeOpened(); bar.hidden = true; fab.hidden = false; idx = -1;
+      var b = back; back = null;
+      if (b){ if (O.restore && b.s) O.restore(b.s); window.scrollTo(0, b.y); }
+      return;
+    }
+    if (a === 'favhere'){ if (back) favAdd(back.el, back.y, back.s); else favAdd(topBlock(), window.pageYOffset, O.snapshot ? O.snapshot() : null); if (!terms.length) search(); return; }
+    if (a === 'favcur'){ var el = document.querySelector('.fk-cur'); favAdd(el, window.pageYOffset, O.snapshot ? O.snapshot() : null); return; }
+    if (a === 'stay'){ unmark(); opened = []; bar.hidden = true; fab.hidden = false; idx = -1; back = null; }
+  }
+
+  window.FindKit = {
+    blocks: blocks, labelOf: labelOf,
+    init: function(o){
+      O = o || {};
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
+    }
+  };
+})();
+
+</script>
+<script>
+FindKit.init({});
+</script>
+<!--/findkit-->
 <style id="quest-css">
 /* 퀘스트 모드 (quest.js) — style.css 토큰만 사용. q- 접두 */
 .q-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
@@ -3301,307 +3677,48 @@ revSync(); applyMode(); refresh(); hashOpen(); onScroll(); fkSync();
 }
 })();
 </script>
-
-<!--findkit-->
-<script>
-/* FindKit — 페이지 안 키워드 찾기 · 바로가기 · 보던 곳으로 돌아가기 (모든 아티팩트 공용)
-   사용: FindKit.init({ bottom:0, items:fn, snapshot:fn, restore:fn, extra:[...] })
-   - items(): [{label, text, go()}] — go 는 화면을 바꾸고 보여 줄 요소를 돌려준다. 없으면 본문 DOM 을 읽는다.
-   - snapshot()/restore(s): 탭·필터 같은 화면 상태 저장/복원. 스크롤 위치는 자동 처리.
-   - extra: 늘 검색되는 바로가기 [{label, text, href}] (다른 아티팩트 링크 등).
-   - 즐겨찾기(★): 보던 곳·찾은 곳을 여러 개 저장(localStorage). 빈 검색창 아래 목록에서 다시 간다. */
+<!--cx--><script>
+(function(){var CX={
+l1:v=>{const h=1700/v,k=h/8;return `${v} m 앞: 키 <b>${h.toFixed(0)}픽셀</b>, 사진을 반으로 줄이면 ${(h/2).toFixed(0)}픽셀<br>머리를 키의 8분의 1로 치면 원본에서 약 ${k.toFixed(1)}픽셀. `+(k>=10?'머리도 열 칸이 넘는다':k>=5?'머리가 열 칸도 안 된다':'머리가 몇 칸뿐이라 알아보기 어렵다')},
+l2:v=>{v=+v;let n=0;for(let i=0;i<10;i++)if(20*(v-5)>=(10+i)*(v+5))n++;return `한 변 ${v}: IoU = ${v-5} ÷ ${v+5} = <b>${((v-5)/(v+5)).toFixed(3)}</b><br>COCO 기준 10개 중 ${n}개 통과. `+(n==0?'0.5도 못 넘어 틀린 것으로 친다':n==1?'0.5에 겨우 닿았다':n<6?'느슨한 기준만 통과한다':n<8?'중간 기준까지 통과한다':n<10?'까다로운 기준까지 대부분 통과한다':'같은 실수가 거의 티 나지 않는다')},
+l3:v=>{v=+v;const o=Array(6+v).fill(0);for(let i=0;i<4;i++)for(let j=0;j<v;j++)o[i*2+j]++;return `k = ${v}: ${o.join(' ')} (${o.length}칸)<br>`+(v==1?'도장이 좁아 <b>빈칸</b>이 생긴다':v==2?'도장이 딱 맞닿아 <b>모두 고르다</b>':v%2?'겹침이 <b>들쭉날쭉</b>하다. 3이나 5는 2로 나누어떨어지지 않는다':'가운데가 <b>고르다</b>. 양 끝만 덜 겹친다')},
+l4:v=>{v=+v;const g=10*v**10;return `γ = ${v.toFixed(2)}: 뒤의 10점은 지금 <b>${g.toFixed(2)}점</b><br>`+(v==1?'깎지 않으니 10점 그대로다. 끝이 없는 과제에는 쓸 수 없다':g>=3?'3점보다 크니 멀리 간다':g<0.1?'거의 0이라 눈앞의 3점만 보인다':g<1.5?'3점에 한참 못 미쳐 가까운 쪽을 고른다':'3점보다 작으니 가까운 쪽을 고른다')},
+l5:v=>{const q=v/400;let c=0,s=1;for(let i=0;i<10;i++){c+=s*(q*100+1-q);s*=1-q}return `ε = ${(v/100).toFixed(2)}: 지름길에서 한 번이라도 떨어질 확률 ${((1-s)*100).toFixed(1)}%<br>평균 손해 지름길 <b>${c.toFixed(1)}</b>, 돌아가는 길 14<br>`+(v==0?'헛디딤이 없으면 지름길이 낫다. Q-learning이 보는 값이다':c<14?'아직 지름길이 조금 낫다':c<20?'돌아가는 길이 나아졌다':'돌아가는 길이 훨씬 낫다')},
+l6:v=>{const m=0.5**v;return `행동 ${v}개: 어림이 모두 −1일 확률 ${(m*100).toFixed(1)}%<br>max의 평균 <b>${(1-2*m).toFixed(3)}</b>. `+(v==1?'고를 것이 없으니 치우치지 않는다':v<4?'벌써 0보다 크게 본다':v<8?'+1에 가까워진다':'거의 언제나 가장 크게 틀린 값을 집는다')},
+l7:v=>{v=+v;const p=v/100,a=(1-(1-p)**2)*100;return `빈칸 두 번 ${((1-p)**2*100).toFixed(1)}%, "아"가 되는 길의 합 <b>${a.toFixed(1)}%</b><br>`+(v==0?'빈칸뿐이라 볼 것도 없다':v<30?'한 길로 보나 더해 보나 빈칸이 이긴다':v<50?'한 길로 보면 빈칸, 더하면 "아". 답이 갈린다':v==50?'네 길이 25%씩 똑같다. 더하면 "아"가 75%다':v<100?'어느 쪽으로 봐도 "아"다':'"아 아" 한 길뿐이다')},
+l8:v=>{v=+v;const t=23+v,m=Math.max(10,v);return `종단 지연 <b>${t} ms</b><br>1초에 차례로 ${(1000/t).toFixed(1)}장, 겹쳐서 ${(1000/m).toFixed(1)}장 (카메라는 30장)<br>`+(v<=10?'차례로 돌려도 따라간다':v<=27?'겹쳐 돌려야 따라간다':v<=33?'겹치면 따라가지만 지연이 50 ms 한도를 넘는다':'겹쳐도 못 따라간다. 추론을 줄여야 한다')},
+l9:v=>{v=+v;const d=10/v,g=d-20;return `연습 최소 마찰 ${v.toFixed(2)}: ${d.toFixed(1)} m 앞에서 밟는다<br>`+(Math.abs(g)<0.01?'현실과 똑같아 <b>딱 정지선</b>에 선다. 조금만 더 미끄러우면 지나친다':g<0?`정지선을 <b>${(-g).toFixed(1)} m 지나친다</b>. 현실이 연습 범위 밖이다`:`정지선 <b>${g.toFixed(1)} m 앞</b>에 선다. `+(g<=9?'여유를 두고 멈춘다':g<=14?'조금 일찍 선다':'너무 몸을 사린다'))},
+l10:v=>{const w=v/100,c=.6+.3*w,a=.8-.1*w,d=Math.abs(c-a);return `한꺼번에: 확신 ${c.toFixed(3)}, 정확도 ${a.toFixed(3)}, 차이 <b>${d.toFixed(2)}</b><br>둘로 나눠서: ECE <b>0.20</b><br>`+(v==0?'겸손한 묶음뿐이라 지워질 것이 없다':v==100?'과신하는 묶음뿐이라 지워질 것이 없다':v==50?'반반이면 서로 지워 0으로 보인다':d<0.085?'많이 지워져 실제보다 좋아 보인다':d<0.125?'절반 가까이 지워진다':'조금만 지워진다')}};
 (function(){
-  if (window.FindKit) return;
-  var CSS = '' +
-  '.fk-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + var(--fk-b,0px) + env(safe-area-inset-bottom,0px));z-index:60;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 14px var(--f-body,system-ui,sans-serif);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
-  '.fk-panel{position:fixed;inset:0;z-index:70;background:var(--bg,Canvas);color:var(--ink,CanvasText);display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif);padding-top:env(safe-area-inset-top,0px)}' +
-  '.fk-top{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line,#ccd);background:var(--surface,Canvas)}' +
-  '.fk-top input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--bg,Canvas);color:inherit}' +
-  '.fk-btn{border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 13px var(--f-body,system-ui,sans-serif);border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
-  '.fk-btn.pri{background:var(--accent,var(--a1,#2C4FE0));border-color:var(--accent,var(--a1,#2C4FE0));color:#fff}' +
-  '.fk-btn:disabled{opacity:.45;cursor:default}' +
-  '.fk-info{margin:0;padding:8px 16px;font-size:13px;color:var(--muted,GrayText)}' +
-  '.fk-list{flex:1;overflow:auto;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}' +
-  '.fk-r{display:block;width:100%;text-align:left;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);border-radius:10px;padding:9px 12px;font:15px/1.5 var(--f-body,system-ui,sans-serif);cursor:pointer}' +
-  '.fk-r small{display:block;font-size:12px;font-weight:600;color:var(--accent,var(--a1,#2C4FE0));margin-bottom:2px}' +
-  '.fk-r mark,.fk-hit{background:#ffe066;color:#111;border-radius:2px;padding:0 1px}' +
-  '.fk-cur{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:3px;border-radius:4px}' +
-  '.fk-bar{position:fixed;left:0;right:0;bottom:calc(var(--fk-b,0px));z-index:65;background:var(--surface,Canvas);color:var(--ink,CanvasText);border-top:2px solid var(--accent,var(--a1,#2C4FE0));box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-body,system-ui,sans-serif)}' +
-  '.fk-bar .fk-n{font:600 13px var(--f-mono,ui-monospace,monospace);min-width:52px;text-align:center}' +
-  '.fk-bar .fk-q{flex:1 1 100%;font-size:12px;color:var(--muted,GrayText);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-  '.fk-fab:focus-visible,.fk-btn:focus-visible,.fk-r:focus-visible{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:2px}' +
-  '.fk-fab[hidden],.fk-panel[hidden],.fk-bar[hidden]{display:none!important}' +
-  '.fk-favh{margin:6px 0 2px;font:700 14px var(--f-body,system-ui,sans-serif)}' +
-  '.fk-fr{display:flex;gap:6px;align-items:stretch}.fk-fr .fk-r{flex:1;min-width:0}' +
-  '.fk-fr .fk-del{flex:none;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--muted,GrayText);border-radius:10px;padding:0 12px;font-size:16px;cursor:pointer}' +
-  '.fk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--fk-b,0px));z-index:80;background:var(--ink,#222);color:var(--bg,#fff);padding:8px 14px;border-radius:999px;font:600 13px var(--f-body,system-ui,sans-serif);pointer-events:none}' +
-  '@media print{.fk-fab,.fk-bar,.fk-panel{display:none!important}}';
-
-  var BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,td,th,pre,summary,figcaption,blockquote,.script,.qen,.uses,.switch,.room';
-  var SKIP = 'script,style,noscript,#toc,nav,.fk-panel,.fk-bar,.fk-fab,.resume,.rec-tools,[aria-hidden="true"]';
-
-  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
-  function low(s){ return norm(s).toLowerCase(); }
-  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-  /* 본문에서 검색 단위 블록 모으기: 안쪽(가장 작은) 블록만 */
-  function blocks(root){
-    root = root || document.querySelector('main') || document.body;
-    var all = Array.prototype.slice.call(root.querySelectorAll(BLOCK));
-    return all.filter(function(el){
-      if (el.closest(SKIP)) return false;
-      var h = el.closest('[hidden]'); if (h && h !== root) return false;
-      if (!norm(el.textContent)) return false;
-      /* 안에 다른 블록이 있으면 그 블록이 대신 잡히므로 제외 (단, 자기 글자가 따로 있으면 유지) */
-      var inner = el.querySelector(BLOCK);
-      if (inner && !el.matches('summary,h1,h2,h3,h4,h5')){
-        var own = ''; el.childNodes.forEach(function(n){ if (n.nodeType === 3) own += n.textContent; });
-        if (!norm(own)) return false;
-      }
-      return true;
-    });
-  }
-  /* 블록이 속한 곳 이름 (섹션 제목 · 접힌 주제 이름) */
-  function labelOf(el){
-    var parts = [], d = el.closest('details');
-    var sec = el.closest('section,article,.card,.sec');
-    if (sec){
-      var h = sec.querySelector('h2,h3,h4');
-      var n = sec.querySelector('.lnum');
-      if (h && h !== el) parts.push((n ? norm(n.textContent) + ' · ' : '') + norm(h.textContent));
-    }
-    if (d){ var s = d.querySelector('summary'); if (s && s !== el && !s.contains(el)){ var tn = s.querySelector('.tname'); parts.push(norm((tn || s).textContent).slice(0, 40)); } }
-    if (!parts.length){
-      var prev = el, hh = null;
-      while (prev && !hh){
-        var p = prev.previousElementSibling;
-        while (p){ if (/^H[1-4]$/.test(p.tagName)){ hh = p; break; } var q = p.querySelector && p.querySelector('h2,h3'); if (q){ hh = q; break; } p = p.previousElementSibling; }
-        prev = prev.parentElement;
-      }
-      if (hh && hh !== el) parts.push(norm(hh.textContent));
-    }
-    return parts.join(' › ').slice(0, 80) || '본문';
-  }
-
-  function domItems(){
-    return blocks().map(function(el){ return { label: labelOf(el), text: el.textContent, go: function(){ return el; } }; });
-  }
-
-  /* 화면에 하이라이트 */
-  function unmark(){
-    Array.prototype.forEach.call(document.querySelectorAll('mark.fk-hit'), function(m){
-      var p = m.parentNode; if (!p) return; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.fk-cur'), function(e){ e.classList.remove('fk-cur'); });
-  }
-  function mark(el, terms){
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
-    while ((n = w.nextNode())) nodes.push(n);
-    nodes.forEach(function(t){
-      var s = t.nodeValue, ls = s.toLowerCase(), hits = [];
-      terms.forEach(function(term){ var i = 0; while ((i = ls.indexOf(term, i)) >= 0){ hits.push([i, i + term.length]); i += term.length; } });
-      if (!hits.length) return;
-      hits.sort(function(a,b){ return a[0]-b[0]; });
-      var frag = document.createDocumentFragment(), pos = 0;
-      hits.forEach(function(h){
-        if (h[0] < pos) return;
-        frag.appendChild(document.createTextNode(s.slice(pos, h[0])));
-        var m = document.createElement('mark'); m.className = 'fk-hit'; m.textContent = s.slice(h[0], h[1]); frag.appendChild(m);
-        pos = h[1];
-      });
-      frag.appendChild(document.createTextNode(s.slice(pos)));
-      t.parentNode.replaceChild(frag, t);
-    });
-  }
-  function snippet(text, terms){
-    var t = norm(text), lt = t.toLowerCase(), i = lt.indexOf(terms[0]); if (i < 0) i = 0;
-    var a = Math.max(0, i - 30), b = Math.min(t.length, i + terms[0].length + 60);
-    var s = (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
-    var h = esc(s);
-    terms.forEach(function(term){
-      var re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-      h = h.replace(re, function(x){ return '<mark>' + x + '</mark>'; });
-    });
-    return h;
-  }
-
-  var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
-  var KEY = 'findkit:' + location.pathname;
-  var FT = document.querySelector('meta[name="findkit-title"]');
-  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
-
-  /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
-  function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
-  function favPut(a){ try { localStorage.setItem(FKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
-  function keyOf(el){ return norm(el.textContent).slice(0, 100); }
-  function headOff(){ var hd = document.querySelector('header.top, header'); return hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0; }
-  function topBlock(){
-    var off = headOff(), bs = blocks();
-    for (var i = 0; i < bs.length; i++){ var r = bs[i].getBoundingClientRect(); if (r.height && r.bottom > off + 8 && r.top < window.innerHeight) return bs[i]; }
-    return null;
-  }
-  function toast(msg){
-    var t = document.createElement('div'); t.className = 'fk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
-    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1800);
-  }
-  function favAdd(el, y, snap){
-    var a = favs(), k = el ? keyOf(el) : '';
-    var t = el ? (labelOf(el) + ' — ' + norm(el.textContent).slice(0, 40)) : ('위치 ' + Math.round(y));
-    if (a.some(function(f){ return k ? f.k === k : Math.abs(f.y - y) < 40; })){ toast('이미 즐겨찾기에 있습니다'); return; }
-    a.unshift({ t: t, k: k, y: Math.round(y), s: snap || null, d: new Date().toISOString().slice(0, 10) });
-    toast(favPut(a.slice(0, 50)) ? '★ 즐겨찾기에 저장했습니다' : '이 화면에서는 저장할 수 없습니다');
-  }
-  function favList(){
-    var a = favs();
-    if (!a.length) return '<p class="fk-info">★ 즐겨찾기가 비어 있습니다. 위 "★ 보던 곳 저장"이나 찾은 곳에서 "★"를 누르면 여기에 모입니다.</p>';
-    return '<p class="fk-favh">★ 즐겨찾기 ' + a.length + '</p>' + a.map(function(f, i){
-      return '<div class="fk-fr"><button type="button" class="fk-r" data-fav="' + i + '"><small>' + esc(f.d || '') + '</small>' + esc(f.t || '') + '</button>' +
-        '<button type="button" class="fk-del" data-favdel="' + i + '" aria-label="즐겨찾기에서 빼기: ' + esc(f.t || '') + '">×</button></div>';
-    }).join('');
-  }
-  function favGo(i){
-    var f = favs()[i]; if (!f) return;
-    var hit = null;
-    if (f.k){
-      if (O.restore && f.s) O.restore(f.s);
-      var src = O.items ? O.items() : domItems();
-      for (var j = 0; j < src.length && !hit; j++){ if (!src[j].href && norm(src[j].text).slice(0, 100) === f.k) hit = src[j]; }
-    }
-    if (hit){ res = [hit]; terms = []; lastQ = '★ ' + (f.t || ''); jump(0); return; }
-    idx = 0; res = []; unmark(); closeOpened();
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    if (O.restore && f.s) O.restore(f.s);
-    window.scrollTo(0, f.y || 0);
-    fab.hidden = true; bar.hidden = false;
-    bar.querySelector('.fk-q').textContent = '★ ' + (f.t || '');
-    bar.querySelector('.fk-n').textContent = '';
-    bar.querySelector('[data-fk="prev"]').disabled = true; bar.querySelector('[data-fk="next"]').disabled = true;
-  }
-
-  function ui(){
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    if (O.bottom) document.documentElement.style.setProperty('--fk-b', O.bottom + 'px');
-    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fk-fab';
-    fab.textContent = '찾기 ★'; fab.setAttribute('aria-label', '키워드 찾기와 즐겨찾기 (단축키 /)');
-    document.body.appendChild(fab);
-    panel = document.createElement('div'); panel.className = 'fk-panel'; panel.hidden = true;
-    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '키워드 찾기');
-    panel.innerHTML = '<div class="fk-top"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(O.placeholder || '키워드 입력 (예: 시제, 카페)') + '" aria-label="찾을 키워드">' +
-      '<button type="button" class="fk-btn" data-fk="favhere" title="찾기 창을 열기 전 보던 곳을 즐겨찾기에 저장">★ 보던 곳 저장</button><button type="button" class="fk-btn" data-fk="close">닫기</button></div>' +
-      '<p class="fk-info" role="status"></p><div class="fk-list"></div>';
-    document.body.appendChild(panel);
-    input = panel.querySelector('input'); list = panel.querySelector('.fk-list'); info = panel.querySelector('.fk-info');
-    bar = document.createElement('div'); bar.className = 'fk-bar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '찾기 결과 이동');
-    bar.innerHTML = '<span class="fk-q"></span>' +
-      '<button type="button" class="fk-btn" data-fk="prev" aria-label="이전 결과">‹ 이전</button><span class="fk-n"></span>' +
-      '<button type="button" class="fk-btn" data-fk="next" aria-label="다음 결과">다음 ›</button>' +
-      '<button type="button" class="fk-btn" data-fk="list">목록</button>' +
-      '<button type="button" class="fk-btn" data-fk="favcur" aria-label="이곳을 즐겨찾기에 저장">★</button>' +
-      '<button type="button" class="fk-btn pri" data-fk="back">보던 곳으로</button>' +
-      '<button type="button" class="fk-btn" data-fk="stay" aria-label="여기서 계속 읽기">여기 머물기</button>';
-    document.body.appendChild(bar);
-
-    fab.addEventListener('click', open);
-    input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(search, 160); });
-    input.addEventListener('keydown', function(e){
-      if (e.key === 'Enter'){ e.preventDefault(); search(); if (res.length) jump(0); }
-      if (e.key === 'Escape') closePanel();
-    });
-    document.addEventListener('click', function(e){
-      var b = e.target.closest('[data-fk]'); if (b){ act(b.getAttribute('data-fk')); return; }
-      var fd = e.target.closest('[data-favdel]'); if (fd){ var a = favs(); a.splice(+fd.getAttribute('data-favdel'), 1); favPut(a); search(); return; }
-      var fv = e.target.closest('[data-fav]'); if (fv){ favGo(+fv.getAttribute('data-fav')); return; }
-      var r = e.target.closest('.fk-r'); if (r) jump(+r.getAttribute('data-i'));
-    });
-    document.addEventListener('keydown', function(e){
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable && panel.hidden){ e.preventDefault(); open(); }
-    });
-  }
-
-  function open(){
-    if (!back){ var tb = bar.hidden ? topBlock() : null; back = { y: window.pageYOffset, s: O.snapshot ? O.snapshot() : null, el: tb }; }
-    bar.hidden = true; panel.hidden = false; fab.hidden = true;
-    document.documentElement.style.overflow = 'hidden';
-    if (!input.value){ try { input.value = sessionStorage.getItem(KEY) || ''; } catch(e){} }
-    search(); input.focus(); input.select();
-  }
-  function closePanel(){
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    if (idx >= 0 && back){ bar.hidden = false; } else { fab.hidden = false; if (!res.length || idx < 0) back = null; }
-  }
-
-  function search(){
-    var q = low(input.value); lastQ = input.value;
-    try { sessionStorage.setItem(KEY, input.value); } catch(e){}
-    terms = q ? q.split(' ').filter(Boolean) : [];
-    res = []; idx = -1;
-    if (!terms.length){ list.innerHTML = favList(); info.textContent = '찾을 키워드를 입력하세요. 결과를 누르면 그곳으로 가고, "보던 곳으로"를 누르면 지금 보던 곳으로 돌아옵니다.'; return; }
-    var src = (O.extra || []).map(function(x){ return { label: x.label, text: x.text, href: x.href }; })
-      .concat(O.items ? O.items() : domItems());
-    src.forEach(function(it){
-      var t = low(it.text + ' ' + (it.href ? it.label : ''));
-      if (terms.every(function(term){ return t.indexOf(term) >= 0; })) res.push(it);
-    });
-    var shown = res.slice(0, 80);
-    info.textContent = res.length ? res.length + '곳에서 찾았습니다' + (res.length > 80 ? ' (앞 80곳 표시 — 키워드를 더 넣어 좁혀 보세요)' : '') : '"' + norm(input.value) + '" 이(가) 이 페이지에 없습니다.';
-    list.innerHTML = shown.map(function(it, i){
-      return '<button type="button" class="fk-r" data-i="' + i + '"><small>' + esc(it.label || '') + (it.href ? ' · 새 창' : '') + '</small>' + snippet(it.text, terms) + '</button>';
-    }).join('');
-  }
-
-  function closeOpened(){ opened.forEach(function(d){ d.open = false; }); opened = []; }
-
-  function jump(i){
-    if (i < 0 || i >= res.length) return;
-    var it = res[i];
-    if (it.href){ window.open(it.href, '_blank', 'noopener'); return; }
-    idx = i; unmark(); closeOpened();
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    var el = it.go(); if (!el) return;
-    for (var d = el.parentElement; d; d = d.parentElement){ if (d.tagName === 'DETAILS' && !d.open){ d.open = true; opened.push(d); } }
-    if (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open){ el.parentElement.open = true; opened.push(el.parentElement); }
-    if (el.classList.contains('veil')) el.classList.remove('veil');
-    mark(el, terms); el.classList.add('fk-cur');
-    var hd = document.querySelector('header.top, header'), off = hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0;
-    var y = el.getBoundingClientRect().top + window.pageYOffset - off - Math.max(60, (window.innerHeight - off) * 0.25);
-    window.scrollTo(0, Math.max(0, y));
-    fab.hidden = true; bar.hidden = false;
-    bar.querySelector('.fk-q').textContent = (lastQ.charAt(0) === '★' ? norm(lastQ) : '찾는 말: ' + norm(lastQ) + (it.label ? ' · ' + it.label : ''));
-    bar.querySelector('.fk-n').textContent = (i + 1) + ' / ' + res.length;
-    bar.querySelector('[data-fk="prev"]').disabled = i === 0;
-    bar.querySelector('[data-fk="next"]').disabled = i === res.length - 1;
-  }
-
-  function act(a){
-    if (a === 'close') return closePanel();
-    if (a === 'prev') return jump(idx - 1);
-    if (a === 'next') return jump(idx + 1);
-    if (a === 'list'){ bar.hidden = true; panel.hidden = false; document.documentElement.style.overflow = 'hidden'; input.focus(); return; }
-    if (a === 'back'){
-      unmark(); closeOpened(); bar.hidden = true; fab.hidden = false; idx = -1;
-      var b = back; back = null;
-      if (b){ if (O.restore && b.s) O.restore(b.s); window.scrollTo(0, b.y); }
+  'use strict';
+  var D = document;
+  D.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.cx-strip a');
+    if (!a) return;
+    var t = D.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    var h = D.querySelector('.cx-hit');
+    if (h) h.classList.remove('cx-hit');
+    t.classList.add('cx-hit');
+    for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    var les = t.closest('.lesson');
+    if (t.closest('.q-fold') && D.body.classList.contains('q-fast') && !les.classList.contains('q-open')){
+      /* 접힌 문단: 주소(#)를 바꾸면 퀘스트 엔진이 펼치고 단추 글도 고친다 */
+      if (location.hash === a.getAttribute('href')) history.replaceState(null, '', location.pathname + location.search);
       return;
     }
-    if (a === 'favhere'){ if (back) favAdd(back.el, back.y, back.s); else favAdd(topBlock(), window.pageYOffset, O.snapshot ? O.snapshot() : null); if (!terms.length) search(); return; }
-    if (a === 'favcur'){ var el = document.querySelector('.fk-cur'); favAdd(el, window.pageYOffset, O.snapshot ? O.snapshot() : null); return; }
-    if (a === 'stay'){ unmark(); opened = []; bar.hidden = true; fab.hidden = false; idx = -1; back = null; }
-  }
-
-  window.FindKit = {
-    blocks: blocks, labelOf: labelOf,
-    init: function(o){
-      O = o || {};
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
-    }
-  };
+    e.preventDefault();
+    t.scrollIntoView({ block: 'start' });
+  });
+  Object.keys(CX).forEach(function(k){
+    var p = D.querySelector('.cx-play[data-cx="' + k + '"]');
+    if (!p) return;
+    var i = p.querySelector('input'), o = p.querySelector('output');
+    function draw(){ o.innerHTML = CX[k](+i.value); }
+    i.addEventListener('input', draw);
+    draw();
+  });
 })();
-
-</script>
-<script>
-FindKit.init({});
-</script>
-<!--/findkit-->
-</body>
+})();
+</script><!--/cx--></body>
 </html>
