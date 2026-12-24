@@ -249,7 +249,33 @@ ul.more li b{color:var(--accent)}
 .trap b{display:block;margin-bottom:2px}
 
 </style>
-</head>
+<!--cx--><style>
+.cx-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px}
+.cx-strip a{color:inherit;text-decoration:none;font-size:14.5px;line-height:1.45;border-radius:6px}
+.cx-strip b{color:var(--accent)}
+.cx-pic{display:block;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background-color:#fff;background-repeat:no-repeat}
+.cx-strip .cx-pic{margin-bottom:5px}
+.cx-in{float:right;width:96px;margin:2px 0 8px 12px;scroll-margin-top:84px}
+:has(>.cx-in)::after{content:"";display:block;clear:both}
+.cx-in.cx-hit{outline:3px solid var(--accent);outline-offset:2px}
+.cx-more{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.cx-more h3{margin:0 0 6px}
+.cx-more th,.cx-more td:first-child,.cx-more .nw td{white-space:nowrap}
+.cx-more td{font-variant-numeric:tabular-nums}
+.practice .cx-solve{margin:8px 0 4px;font-size:15px}
+.cx-solve summary{padding:10px 0}
+.cx-solve ol{margin:2px 0 6px;padding-left:1.4em}
+.cx-solve li{margin:5px 0}
+.cx-solve p{margin:4px 0}
+.cx-play{clear:both;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.cx-play label{display:block;font-weight:600}
+.cx-play input{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent)}
+.cx-play input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cx-play output{display:block;min-height:3.4em;font-variant-numeric:tabular-nums}
+.cx-play output b{color:var(--accent)}
+@media (min-width:640px){.cx-strip{grid-template-columns:repeat(4,1fr)}}
+@media print{.cx-play{display:none}}
+</style><!--/cx--></head>
 <body data-key="ai-mlops-study-v1">
 <header class="top">
   <div class="wrap">
@@ -297,14 +323,14 @@ ul.more li b{color:var(--accent)}
 <section class="lesson" id="l1">
   <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
   <h2>AI 프로젝트 생애주기</h2>
-  <p class="hook">시연에서는 훌륭했던 AI가 현장에서는 쓰이지 못하고 사라지는 일이 흔합니다. 모델 말고 무엇이 빠졌을까요?</p>
+  <p class="hook">시연에서는 훌륭했던 AI가 현장에서는 쓰이지 못하고 사라지는 일이 흔합니다. 모델 말고 무엇이 빠졌을까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l1-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 0%"></span>시연은 훌륭했는데 <b>현장에서</b> 멈추는 일이 많다</a><a href="#l1-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span>요리 실력만으로 가게가 <b>살아남지는</b> 않는다</a><a href="#l1-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span>100명 중 5명이 떠난다. "전부 온다"고만 해도 정확도 <b>95%</b></a><a href="#l1-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 0%"></span>업무 이해부터 배포까지 여섯 단계가 <b>돈다</b></a><a href="#l1-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 20%"></span>100장 중 이탈자 40명, 붙잡은 손님 20명. <b>+100만원</b></a><a href="#l1-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span>데이터를 모으고, 모델을 만들고, <b>서비스로</b> 내보낸다</a><a href="#l1-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span>세 회사가 시작한 표준. 출발점은 <b>업무</b>다</a><a href="#l1-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 20%"></span>맞혀도 쿠폰을 <b>안 열어 보면</b> 붙잡지 못한다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>AI 프로젝트의 상당수는 시연(PoC, 작게 먼저 해 보는 시험)에서는 잘 되다가 실제 업무에 들어가지 못하고 멈춥니다. 모델 정확도가 낮아서가 아닙니다. 문제 정의가 흐리거나, 데이터를 계속 공급할 길이 없거나, 운영 담당이 없어서인 경우가 많습니다.</p><p>그래서 모델 만들기 앞뒤의 전체 흐름(생애주기)을 먼저 그려 두는 것이 이 책의 출발점입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l1-c0" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>AI 프로젝트의 상당수는 시연(PoC, 작게 먼저 해 보는 시험)에서는 잘 되다가 실제 업무에 들어가지 못하고 멈춥니다. 모델 정확도가 낮아서가 아닙니다. 문제 정의가 흐리거나, 데이터를 계속 공급할 길이 없거나, 운영 담당이 없어서인 경우가 많습니다.</p><p>그래서 모델 만들기 앞뒤의 전체 흐름(생애주기)을 먼저 그려 두는 것이 이 책의 출발점입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>식당 창업과 같습니다. 어떤 손님에게 무엇을 팔지 정하고(문제 정의), 재료를 구하고(데이터), 레시피를 개발하고(모델링), 시식으로 확인하고(평가), 가게를 열고(배포), 열고 나서도 맛과 위생을 계속 점검합니다(운영). 요리 실력만 좋아도 가게가 망할 수 있습니다. 다만 식당은 메뉴를 바꾸면 끝이지만, AI는 손님 취향(데이터)이 바뀌면 같은 레시피가 저절로 나빠진다는 점이 다릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l1-c1" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>식당 창업과 같습니다. 어떤 손님에게 무엇을 팔지 정하고(문제 정의), 재료를 구하고(데이터), 레시피를 개발하고(모델링), 시식으로 확인하고(평가), 가게를 열고(배포), 열고 나서도 맛과 위생을 계속 점검합니다(운영). 요리 실력만 좋아도 가게가 망할 수 있습니다. 다만 식당은 메뉴를 바꾸면 끝이지만, AI는 손님 취향(데이터)이 바뀌면 같은 레시피가 저절로 나빠진다는 점이 다릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -316,7 +342,7 @@ ul.more li b{color:var(--accent)}
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 카페 사장님이 &quot;다음 달에 발길을 끊을 손님을 AI가 맞혀 줬으면&quot; 합니다. 손님 100명 중 실제로 끊을 사람은 5명입니다. 그런데 AI가 &quot;전부 계속 온다&quot;고만 답해도 95명을 맞혀 정확도는 95%입니다.</p><p>점수는 높은데 사장님이 얻은 것은 0입니다. 끊을 5명을 한 명도 찾지 못했기 때문입니다. 이것이 곧 <b>모델 지표(정확도)와 사업 지표(붙잡은 손님 수)가 다르다</b>는 뜻입니다. 그래서 문제 정의 단계에서 둘을 함께 적습니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l1-c2" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><p><b>가상 예시</b> 카페 사장님이 &quot;다음 달에 발길을 끊을 손님을 AI가 맞혀 줬으면&quot; 합니다. 손님 100명 중 실제로 끊을 사람은 5명입니다. 그런데 AI가 &quot;전부 계속 온다&quot;고만 답해도 95명을 맞혀 정확도는 95%입니다.</p><p>점수는 높은데 사장님이 얻은 것은 0입니다. 끊을 5명을 한 명도 찾지 못했기 때문입니다. 이것이 곧 <b>모델 지표(정확도)와 사업 지표(붙잡은 손님 수)가 다르다</b>는 뜻입니다. 그래서 문제 정의 단계에서 둘을 함께 적습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -337,7 +363,7 @@ ul.more li b{color:var(--accent)}
       <tr><td class="id">5 평가</td><td>모델이 업무 목표에 맞는지 확인</td></tr>
       <tr><td class="id">6 배포</td><td>운영 적용, 모니터링, 보고</td></tr>
     </table></div>
-    <p>피처(모델에 넣는 입력 값)를 만드는 일도 3단계에 들어갑니다. 6단계는 한 방향 직선이 아니라 <b>순환</b>입니다. 평가에서 업무 이해로, 모델링에서 데이터 준비로 되돌아가는 일이 정상입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l1-c3" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx-->피처(모델에 넣는 입력 값)를 만드는 일도 3단계에 들어갑니다. 6단계는 한 방향 직선이 아니라 <b>순환</b>입니다. 평가에서 업무 이해로, 모델링에서 데이터 준비로 되돌아가는 일이 정상입니다.</p>
     <div class="tbl"><table>
       <tr><th>방법론</th><th>단계</th></tr>
       <tr><td class="id">KDD</td><td>선택 → 전처리 → 변환 → 데이터 마이닝 → 해석/평가</td></tr>
@@ -352,11 +378,15 @@ ul.more li b{color:var(--accent)}
     <p>이탈 예측 예: 고객 1,000명 중 실제 이탈자 100명(10%). 쿠폰 1장 비용 1만원, 쿠폰을 받은 이탈 예정자의 절반이 남고, 남은 고객의 가치는 10만원이라고 가정합니다. 모델이 상위 100명에게 쿠폰을 보냅니다.</p>
     <div class="formula">순이익 = (이탈 방지 인원 × 10만) − (발송 인원 × 1만)<small>사업 지표인 순이익은 모델 지표인 정밀도(발송 대상 중 실제 이탈자 비율)에 달려 있습니다.</small></div>
     <ul class="plain">
-      <li>모델 정밀도 40%: 실제 이탈자 40명, 방지 20명. 20×10만 − 100×1만 = 200만 − 100만 = <b>+100만원</b></li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c4" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->모델 정밀도 40%: 실제 이탈자 40명, 방지 20명. 20×10만 − 100×1만 = 200만 − 100만 = <b>+100만원</b></li>
       <li>무작위 발송(정밀도 10%): 이탈자 10명, 방지 5명. 5×10만 − 100만 = <b>−50만원</b></li>
     </ul>
     <p>같은 정밀도 숫자라도 비용 구조(쿠폰 값, 고객 가치)에 따라 이익이 날지 손해일지 갈립니다. 그래서 모델 지표의 목표치는 사업 지표에서 역산해야 합니다.</p>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l1-c7" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>모델을 고칠까, 모델 다음을 고칠까</h3>
+<p>예측이 맞았다고 손님이 바로 남지는 않습니다. 쿠폰이 도착하고, 손님이 열어 보고, 마음을 돌려야 합니다. <b>가상 예시</b>로 이탈할 손님 100명을 따라가 보겠습니다. 모델이 60%를 찾고, 그중 80%에게 쿠폰이 도착하고, 그중 50%가 열어 보고, 연 사람의 50%가 남습니다. 도착한 사람의 25%(50% × 50%)만 남는 셈이라, 본문의 "절반"과는 다른 가정입니다.</p>
+<div class="tbl"><table><tr><th>남은 사람</th><th>지금</th><th>모델 개선</th><th>전달 개선</th></tr><tr><td>찾음</td><td>60</td><td><b>90</b></td><td>60</td></tr><tr><td>도착</td><td>48</td><td>72</td><td>48</td></tr><tr><td>열어 봄</td><td>24</td><td>36</td><td><b>36</b></td></tr><tr><td>남음</td><td><b>12</b></td><td><b>18</b></td><td><b>18</b></td></tr></table></div>
+<p>"모델 개선"은 찾는 비율을 60%에서 90%로, "전달 개선"은 열어 보는 비율을 50%에서 75%로 올린 것입니다. 둘 다 1.5배라 결과가 18명으로 같습니다. 단계가 <b>곱하기</b>로 이어져 있어서, 어느 단계든 1.5배가 되면 끝도 1.5배가 됩니다.</p>
+<p>그러니 가장 낮거나 가장 고치기 쉬운 단계부터 봅니다. 모델이 이탈자를 100% 찾아도 나머지가 그대로면 20명에서 멈춥니다. 단, 이 계산은 한 단계를 고쳐도 다른 단계의 비율은 그대로라고 본 것입니다. 쿠폰을 누구에게 보낼지 고르는 계산은 <a href="forecast.html#l5">업무 예측 책 레슨 5</a>에 있습니다.</p><div class="cx-play" data-cx="l1"><label for="l1-in">쿠폰을 열어 보는 비율을 바꿔 보세요 (%)</label><input id="l1-in" type="range" min="0" max="100" step="5" value="50"><output for="l1-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">분석 과제 발굴, 성숙도, 역할</div>
     <div class="tbl"><table>
@@ -366,7 +396,7 @@ ul.more li b{color:var(--accent)}
     </table></div>
     <ul class="plain">
       <li><b>분석 성숙도</b>: 도입, 활용, 확산, 최적화의 4단계 모형이 널리 쓰입니다. 단계 이름은 교재마다 조금 다릅니다. ADsP 시험은 한국데이터산업진흥원 「데이터 분석 전문가 가이드」의 표기(도입, 활용, 확산, 최적화)를 씁니다.</li>
-      <li><b>데이터 엔지니어</b>: 데이터를 모아 쌓는 길(파이프라인)과 저장소를 만듭니다</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c5" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>데이터 엔지니어</b>: 데이터를 모아 쌓는 길(파이프라인)과 저장소를 만듭니다</li>
       <li><b>데이터 과학자</b>: 분석하고, 실험하고, 모델을 만듭니다</li>
       <li><b>ML 엔지니어</b>: 모델을 서비스로 만들어 배포하고, 점검을 자동화합니다</li>
     </ul>
@@ -374,7 +404,7 @@ ul.more li b{color:var(--accent)}
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>자동차 회사가 만든 데이터 분석 표준</b>CRISP-DM은 1996년 말 다임러벤츠를 포함한 3개 회사가 만들기 시작했습니다. 특정 도구가 아니라 어떤 업종, 어떤 도구에서도 쓸 수 있는 절차를 목표로 했습니다. 그 결과가 업무 이해에서 시작해 배포로 끝나는 순환 구조입니다. 교훈은 분석의 출발점이 알고리즘이 아니라 업무라는 점입니다.<small class="src">출처: CRISP-DM 1.0 Step-by-step data mining guide 및 SPSS CRISP-DM 백서(2000)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l1-c6" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>자동차 회사가 만든 데이터 분석 표준</b>CRISP-DM은 1996년 말 다임러벤츠를 포함한 3개 회사가 만들기 시작했습니다. 특정 도구가 아니라 어떤 업종, 어떤 도구에서도 쓸 수 있는 절차를 목표로 했습니다. 그 결과가 업무 이해에서 시작해 배포로 끝나는 순환 구조입니다. 교훈은 분석의 출발점이 알고리즘이 아니라 업무라는 점입니다.<small class="src">출처: CRISP-DM 1.0 Step-by-step data mining guide 및 SPSS CRISP-DM 백서(2000)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -389,12 +419,12 @@ ul.more li b{color:var(--accent)}
 데이터: (어디서, 몇 건, 정답은 누가?)
 운영: (누가 얼마나 자주 점검하나?)
 중단 기준: (언제 쓰지 않기로 하나?)
-</code></pre></li>
-        <li>내가 일하거나 공부하는 곳의 업무 하나를 골라 &quot;문제&quot;와 &quot;사업 지표&quot;부터 채웁니다.</li>
-        <li>레슨 1의 이탈 예측 계산처럼 사업 지표가 0이 되는 모델 지표를 역산해 &quot;역산&quot; 칸에 적습니다.</li>
-        <li>&quot;중단 기준&quot;을 반드시 채웁니다. 모델이 나빠졌을 때 누가 끌 수 있는지가 운영의 출발입니다.</li>
+</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>일곱 줄의 순서에는 이유가 있습니다. 앞의 네 줄은 <b>왜, 얼마나 잘해야 하나</b>를 정하고, 뒤의 세 줄은 <b>무엇으로, 누가 계속 돌보나</b>를 정합니다. 이 레슨의 첫머리에서 프로젝트가 멈추는 까닭으로 든 세 가지(흐린 문제 정의, 끊긴 데이터, 없는 담당자)가 각각 한 줄씩 들어 있습니다.</p><p>지금 떠오르는 업무가 없어도 괜찮습니다. 아래에서 작은 쇼핑몰의 "문의 메일 나누기"로 한 장을 끝까지 채워 보겠습니다.</p></details><!--/cx--></li>
+        <li>내가 일하거나 공부하는 곳의 업무 하나를 골라 &quot;문제&quot;와 &quot;사업 지표&quot;부터 채웁니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>이렇게 채운다 · 가상 예시</b><br>문제: 고객 문의 메일 하루 200통을 직원이 읽고 배송, 환불, 상품 담당에게 나눠 준다. 한 통에 30초가 걸린다.<br>사업 지표: 직원이 메일을 나누는 데 쓰는 시간(분/일)</p><ol><li>"AI로 메일을 분류하고 싶다"는 문제가 아니라 방법입니다. <b>누가 무엇 때문에 힘든가</b>로 적어야, 나중에 AI가 아닌 더 쉬운 방법(예: 문의 양식에 종류 고르기)과도 견줄 수 있습니다.</li><li>사업 지표는 지금 값을 함께 적습니다. 200통 × 30초 = 6,000초, 하루 100분입니다. 지금 값이 없으면 나중에 좋아졌는지 말할 수 없습니다.</li></ol></details><!--/cx--></li>
+        <li>레슨 1의 이탈 예측 계산처럼 사업 지표가 0이 되는 모델 지표를 역산해 &quot;역산&quot; 칸에 적습니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>이렇게 채운다 · 가상 예시</b><br>모델 지표: 정확도(맞는 담당에게 간 메일의 비율)<br>역산: 80%가 본전<br>데이터: 지난 석 달의 메일과 실제로 처리한 담당 기록</p><ol><li>모델이 맞히면 30초를 아낍니다. 틀리면 엉뚱한 담당이 읽고 돌려보내느라 120초를 손해 본다고 하겠습니다.</li><li>정확도를 p라 하면 메일 한 통의 득실은 30 × p − 120 × (1 − p)초입니다.</li><li>이것이 0이 되는 곳을 찾습니다. 30p − 120 + 120p = 0이니 150p = 120, <b>p = 0.8</b>입니다.</li><li>검산: 100통이면 80 × 30 = 2,400초를 아끼고 20 × 120 = 2,400초를 잃어 0입니다.</li><li>정확도 90%라면 한 통에 27 − 12 = 15초, 하루 200통이면 3,000초(50분)를 아낍니다.</li></ol></details><!--/cx--></li>
+        <li>&quot;중단 기준&quot;을 반드시 채웁니다. 모델이 나빠졌을 때 누가 끌 수 있는지가 운영의 출발입니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>이렇게 채운다 · 가상 예시</b><br>운영: 고객지원팀 담당자가 매주 월요일에 50통을 뽑아 맞았는지 센다<br>중단 기준: 정확도가 2주 연속 80% 아래면 자동 나누기를 끄고 직원이 나눈다. 끄는 사람은 고객지원팀장</p><ol><li>기준 숫자 80%는 감이 아니라 앞 칸의 역산에서 그대로 옵니다. 본전 아래면 쓸수록 손해이기 때문입니다.</li><li>"2주 연속"을 붙인 것은 50통만 세면 우연히 낮게 나오는 주가 있어서입니다.</li><li>사람 이름이나 직책을 꼭 적습니다. "상황을 봐서 끈다"고 쓰면 아무도 끄지 않습니다. 끈 다음에 일을 어떻게 이어 갈지도 한 줄 필요합니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 모델 지표를 정밀도에서 재현율로 바꾸면 역산 식이 어떻게 달라질지 생각해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> 모델 지표를 정밀도에서 재현율로 바꾸면 역산 식이 어떻게 달라질지 생각해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>본문의 이탈 예측으로 풀어 봅니다. 재현율은 전체 이탈자 100명 가운데 쿠폰이 닿은 비율입니다.</li><li>재현율을 r이라 하면 닿은 이탈자는 100r명, 그 절반이 남으니 이익은 50r × 10만원입니다. 비용은 발송 수 × 1만원입니다.</li><li>본전은 500r만원 = 발송 수 × 1만원, 곧 <b>r = 발송 수 ÷ 500</b>입니다.</li><li>100장을 보내면 20%, 200장을 보내면 40%가 본전입니다. 검산: 200장으로 40명에게 닿으면 20명이 남아 200만원, 비용도 200만원입니다.</li><li>정밀도의 본전은 몇 장을 보내든 20%였는데, 재현율의 본전은 발송 수에 따라 달라집니다. 모두에게 보내면 재현율은 100%가 되니, 재현율을 목표로 삼을 때는 <b>몇 명에게 보낼지</b>도 함께 적어야 합니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>채운 예(가상): 문제 = 카페 앱 단골 이탈 / 사업 지표 = 쿠폰 비용을 뺀 순이익 0원 이상 / 모델 지표 = 정밀도 / 역산 = 이탈자의 절반이 방지되고 가치 10만원, 쿠폰 1만원이면 정밀도 20%가 본전 / 데이터 = 앱 결제 기록 1,000건, 이탈 여부는 다음 달 방문 기록으로 자동 판정 / 운영 = 매주 월요일 담당자가 정밀도 확인 / 중단 기준 = 정밀도가 2주 연속 20% 미만이면 발송 중지.</p></details>
     </div>
   </div>
@@ -409,7 +439,7 @@ ul.more li b{color:var(--accent)}
       <p>위 이탈 예측 예에서 100명에게 쿠폰을 보낼 때, 순이익이 0원이 되는 정밀도(발송 대상 중 실제 이탈자 비율)는 몇 %입니까? (이탈자의 절반이 방지되고 가치 10만원, 쿠폰 1만원)</p>
       <details><summary>힌트 1</summary><p>정밀도를 p라 하면 이탈자는 100p명, 방지 인원은 그 절반입니다.</p></details>
       <details><summary>힌트 2</summary><p>(100p/2)×10만 = 100×1만 을 풀어 보세요.</p></details>
-      <details class="ans"><summary>모범 답안</summary><p>50p × 10만 = 100만 → 50p = 10 → p = 0.2. 즉 <b>20%</b>입니다. 검산: 20명 이탈자 → 10명 방지 → 100만원 − 100만원 = 0. 무작위 정밀도 10%보다 두 배 높아야 본전이라는 뜻이고, 이것이 모델 지표 목표를 사업 지표에서 역산하는 방법입니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>50p × 10만 = 100만 → 50p = 10 → p = 0.2. 즉 <b>20%</b>입니다. 검산: 20명 이탈자 → 10명 방지 → 100만원 − 100만원 = 0. 무작위 정밀도 10%의 두 배는 되어야 본전이라는 뜻이고, 이것이 모델 지표 목표를 사업 지표에서 역산하는 방법입니다.</p></details>
     </div>
   </div>
 
@@ -470,14 +500,14 @@ ul.more li b{color:var(--accent)}
 <section class="lesson" id="l2">
   <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
   <h2>데이터 품질과 거버넌스</h2>
-  <p class="hook">이름과 주민번호를 지운 의료 기록이었는데, 한 주지사의 기록이 찾아졌습니다. 남아 있던 것은 우편번호, 생년월일, 성별뿐이었습니다.</p>
+  <p class="hook">이름과 주민번호를 지운 의료 기록이었는데, 한 주지사의 기록이 찾아졌습니다. 남아 있던 것은 우편번호, 생년월일, 성별뿐이었습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l2-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 40%"></span>재료처럼 신선도와 <b>출처 라벨</b>을 챙긴다</a><a href="#l2-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span>이름을 지워도 조건 몇 개면 <b>한 명</b>만 남는다</a><a href="#l2-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span>50칸에 하나꼴로 비면 완전성 <b>98%</b></a><a href="#l2-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 40%"></span>두 사람이 <b>같은 라벨</b>을 붙이는지 견준다</a><a href="#l2-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 60%"></span>어디서 와서 어떻게 바뀌었나. <b>계보</b>를 거슬러 간다</a><a href="#l2-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span>세 명짜리와 한 명짜리 그룹. k는 작은 쪽인 <b>1</b></a><a href="#l2-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span>공개 명부와 맞춰 보니 <b>주지사</b>의 기록이 나왔다</a><a href="#l2-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 60%"></span>90%가 일치해도 <b>우연</b>을 빼면 다를 수 있다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>모델은 받은 데이터만큼만 똑똑합니다. 쓰레기가 들어가면 쓰레기가 나옵니다(Garbage In, Garbage Out). 게다가 개인정보가 섞인 데이터를 아무나 쓰게 두면 법적 문제로 이어집니다.</p><p>그래서 데이터의 품질을 재고, 누가 어떻게 쓰는지 규칙을 세우는 거버넌스(데이터 관리 체계)가 필요합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>식재료 창고와 같습니다. 재료가 신선한지(품질), 어디서 왔는지 라벨이 붙었는지(메타데이터와 계보), 누가 꺼내 쓸 수 있는지(접근 통제)를 관리해야 좋은 요리가 나옵니다. 다만 재료는 쓰면 줄지만 데이터는 복사되어 퍼집니다. 그래서 유출을 막기가 훨씬 어렵습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l2-c0" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>식재료 창고와 같습니다. 재료가 신선한지(품질), 어디서 왔는지 라벨이 붙었는지(메타데이터와 계보), 누가 꺼내 쓸 수 있는지(접근 통제)를 관리해야 좋은 요리가 나옵니다. 다만 재료는 쓰면 줄지만 데이터는 복사되어 퍼집니다. 그래서 유출을 막기가 훨씬 어렵습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -489,7 +519,7 @@ ul.more li b{color:var(--accent)}
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 동아리 명단 엑셀에 같은 학생이 두 줄 있고(유일성 문제), 전화번호 칸이 비어 있고(완전성 문제), 학년이 3학년, 3, 삼으로 섞여 있습니다(일관성 문제). 이 명단으로 단체 문자를 보내면 중복 발송과 누락이 생깁니다.</p><p>이름 칸을 지워 공개하면 안전할까요? 학년, 반, 안경 여부만 남겨도 &quot;3학년 5반에 안경 쓴 여학생은 한 명&quot;이면 누구인지 압니다. 이렇게 여러 개를 합치면 사람을 알아낼 수 있는 값이 <b>준식별자</b>입니다. 같은 조합의 사람이 최소 k명이 되게 만드는 것이 <b>k-익명성</b>입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 동아리 명단 엑셀에 같은 학생이 두 줄 있고(유일성 문제), 전화번호 칸이 비어 있고(완전성 문제), 학년이 3학년, 3, 삼으로 섞여 있습니다(일관성 문제). 이 명단으로 단체 문자를 보내면 중복 발송과 누락이 생깁니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l2-c1" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx-->이름 칸을 지워 공개하면 안전할까요? 학년, 반, 안경 여부만 남겨도 &quot;3학년 5반에 안경 쓴 여학생은 한 명&quot;이면 누구인지 압니다. 이렇게 여러 개를 합치면 사람을 알아낼 수 있는 값이 <b>준식별자</b>입니다. 같은 조합의 사람이 최소 k명이 되게 만드는 것이 <b>k-익명성</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -521,7 +551,7 @@ ul.more li b{color:var(--accent)}
       <tr><td class="id">적시성</td><td>필요한 때 최신인가. 어제 데이터로 실시간 추천</td></tr>
       <tr><td class="id">유일성</td><td>중복이 없는가. 같은 고객 두 줄</td></tr>
     </table></div>
-    <p>고객 1,000건 중 필수 칸이 빈 것이 20건, 중복이 30건이라면 다음과 같습니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c2" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx-->고객 1,000건 중 필수 칸이 빈 것이 20건, 중복이 30건이라면 다음과 같습니다.</p>
     <div class="formula">완전성 = (1000 − 20) ÷ 1000 = 98%　유일성 = (1000 − 30) ÷ 1000 = 97%<small>품질은 그 차원에서 문제 없는 비율로 잽니다. 목표 기준(예: 99%)과 비교해 합격인지 정합니다.</small></div>
     <div class="trap"><b>자주 틀리는 함정</b>완전성(빈칸이 없음)과 정확성(값이 맞음)은 다릅니다. 칸이 채워져 있어도 틀린 값이면 완전하지만 부정확합니다.</div>
   </div>
@@ -529,17 +559,22 @@ ul.more li b{color:var(--accent)}
   <div class="blk"><div class="lab">라벨링과 라벨 품질</div>
     <ul class="plain">
       <li>지도학습(정답을 보며 배우는 학습)의 정답(라벨)은 사람이 붙이는 경우가 많습니다. 사람마다 기준이 달라 노이즈(잘못 섞인 값)가 생깁니다.</li>
-      <li><b>평가자 간 일치도</b>: 두 사람이 같은 라벨을 붙인 비율을 봅니다. 우연히 맞은 것을 빼고 계산하는 코헨의 카파(Cohen's kappa) 등을 씁니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c3" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><b>평가자 간 일치도</b>: 두 사람이 같은 라벨을 붙인 비율을 봅니다. 우연히 맞은 것을 빼고 계산하는 코헨의 카파(Cohen's kappa) 등을 씁니다.</li>
       <li>라벨 가이드라인을 문서로 적어 둡니다. 애매한 사례는 합의로 정리하고, 일부는 두 사람이 따로 라벨을 붙여 품질을 점검합니다.</li>
       <li>라벨 오류가 많으면 모델이 낼 수 있는 성능의 한계가 낮아집니다. 모델보다 라벨을 고치는 편이 이득인 경우가 많습니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l2-c7" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>90% 일치했는데 왜 믿을 수 없을까</h3>
+<p><b>가상 예시</b> 두 사람이 제품 사진 100장에 불량과 정상 라벨을 붙였고 90장이 같았습니다. 그런데 정상이 아주 많은 일에서는 대충 "정상"이라고만 해도 자주 겹칩니다. 그래서 <b>우연히 겹칠 몫</b>을 빼고 봅니다.</p>
+<p>두 사람이 각각 10장씩을 불량이라고 했다면, 제멋대로 골라도 둘 다 불량일 몫은 0.1 × 0.1 = 1%, 둘 다 정상일 몫은 0.9 × 0.9 = 81%. 합치면 82%입니다. 우연을 넘어설 수 있는 몫은 100 − 82 = 18인데 실제로 넘은 것은 90 − 82 = 8입니다. 카파 = 8 ÷ 18 ≈ <b>0.44</b>입니다.</p>
+<div class="tbl"><table><tr><th>각자 불량</th><th>둘 다 불량</th><th>우연 일치</th><th>카파</th></tr><tr><td>50장</td><td>45장</td><td>50%</td><td>0.80</td></tr><tr><td>20장</td><td>15장</td><td>68%</td><td>0.69</td></tr><tr><td><b>10장</b></td><td><b>5장</b></td><td>82%</td><td><b>0.44</b></td></tr><tr><td>5장</td><td>0장</td><td>90.5%</td><td>−0.05</td></tr></table></div>
+<p>네 줄 모두 일치율은 90%입니다. 마지막 줄에서는 두 사람이 고른 불량이 한 장도 겹치지 않았는데도 그렇습니다. 카파는 1이면 완전 일치, 0이면 우연과 같은 정도, 음수면 우연보다도 못하다는 뜻입니다.</p>
+<p>일치가 낮으면 사람을 탓하기 전에 기준 문서를 봅니다. 엇갈린 사진을 함께 보며 어디까지가 불량인지 한 줄을 더 적는 것이 먼저입니다.</p><div class="cx-play" data-cx="l2"><label for="l2-in">각자 불량이라고 한 장수를 바꿔 보세요 (100장, 일치율은 늘 90%)</label><input id="l2-in" type="range" min="5" max="50" step="1" value="10"><output for="l2-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">메타데이터, 계보, 거버넌스 구성 요소</div>
     <ul class="plain">
       <li><b>메타데이터</b>: 비즈니스(의미, 담당자), 기술(스키마, 형식), 운영(갱신 주기, 접근 기록) 세 종류가 있습니다.</li>
       <li><b>데이터 카탈로그</b>: 메타데이터를 검색할 수 있게 모은 목록입니다.</li>
-      <li><b>데이터 계보</b>: 원천 → 변환 → 결과로 이어지는 흐름입니다. 오류의 원인을 찾고 규제에 대응할 때 꼭 필요합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c4" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>데이터 계보</b>: 원천 → 변환 → 결과로 이어지는 흐름입니다. 오류의 원인을 찾고 규제에 대응할 때 꼭 필요합니다.</li>
       <li><b>거버넌스 구성</b>: 원칙(정책), 조직(데이터 책임자, 스튜어드, 곧 데이터를 맡아 돌보는 사람), 프로세스(품질, 접근, 수명주기 관리)입니다. 세 축이 함께 있어야 작동합니다.</li>
     </ul>
   </div>
@@ -557,13 +592,13 @@ ul.more li b{color:var(--accent)}
 20대   서울   감기
 30대   부산   당뇨   ← 이 조합은 1명
 </code></pre>
-    <p>(20대, 서울) 그룹은 3명, (30대, 부산)은 1명이므로 이 표의 k는 가장 작은 그룹 크기인 <b>1</b>입니다. 30대를 &quot;30~40대&quot;처럼 넓은 범위로 바꿔(일반화) 같은 그룹을 늘려야 k가 올라갑니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c5" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx-->(20대, 서울) 그룹은 3명, (30대, 부산)은 1명이므로 이 표의 k는 가장 작은 그룹 크기인 <b>1</b>입니다. 30대를 &quot;30~40대&quot;처럼 넓은 범위로 바꿔(일반화) 같은 그룹을 늘려야 k가 올라갑니다.</p>
     <div class="note"><b>한계</b> 한 그룹의 질병이 모두 같으면 k가 커도 질병이 드러납니다(동질성 공격). 이 약점을 채우는 개념이 l-다양성과 t-근접성입니다.</div>
     <div class="trap"><b>자주 틀리는 함정</b>가명처리한 데이터는 익명이 아닙니다. 식별자를 해시(원래 값을 알아볼 수 없는 문자열)로 바꿔도 대응 정보가 남아 있으면 가명입니다. 대응표가 없어도 전화번호나 생년월일처럼 경우의 수가 적은 값은 가능한 값을 전부 해시해 맞춰 보면 되찾을 수 있습니다. 그래서 비밀 키(솔트)를 섞어 해시하고 그 키를 따로 보관합니다.</div>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>이름 없는 데이터가 다시 이름을 찾은 사례</b>Sweeney는 이름을 뺀 주 공무원 건강 데이터에 있던 우편번호, 생년월일, 성별을 공개 투표자 명부와 맞춰 보고 당시 주지사의 기록을 찾아냈습니다. 그녀의 1990년 센서스 분석은 이 세 값으로 인구의 87%가 한 사람씩 가려질 수 있다고 보고했습니다. 2006년 Golle은 2000년 센서스로 63%라고 다시 계산했습니다. 교훈은 이름 같은 직접 식별자를 지운다고 익명이 되지 않는다는 점입니다.<small class="src">출처: L. Sweeney, Simple Demographics Often Identify People Uniquely (CMU, 2000); P. Golle, Revisiting the Uniqueness of Simple Demographics in the US Population (2006)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l2-c6" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>이름 없는 데이터가 다시 이름을 찾은 사례</b>Sweeney는 이름을 뺀 주 공무원 건강 데이터에 있던 우편번호, 생년월일, 성별을 공개 투표자 명부와 맞춰 보고 당시 주지사의 기록을 찾아냈습니다. 그녀의 1990년 센서스 분석은 이 세 값으로 인구의 87%가 한 사람씩 가려질 수 있다고 보고했습니다. 2006년 Golle은 2000년 센서스로 63%라고 다시 계산했습니다. 교훈은 이름 같은 직접 식별자를 지운다고 익명이 되지 않는다는 점입니다.<small class="src">출처: L. Sweeney, Simple Demographics Often Identify People Uniquely (CMU, 2000); P. Golle, Revisiting the Uniqueness of Simple Demographics in the US Population (2006)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -579,17 +614,17 @@ df = pd.DataFrame({
              "Seoul", None, "Busan"],
 })
 n = len(df)
-</code></pre></li>
+</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>import pandas as pd</code>는 표를 다루는 도구를 pd라는 짧은 이름으로 불러옵니다.</li><li><code>DataFrame</code>은 표입니다. 왼쪽 글자가 칸 이름, 대괄호 안이 위에서 아래로 여섯 줄의 값입니다.</li><li><code>None</code>은 빈칸입니다. 나이 둘째 줄과 도시 다섯째 줄이 비어 있습니다.</li><li><code>len(df)</code>는 줄 수라 n은 6입니다. 앞으로 모든 비율의 분모가 됩니다.</li></ol></details><!--/cx--></li>
         <li>완전성과 유일성을 계산합니다. <pre class="code"><code>print("완전성(age):",
       round(df["age"].notna().sum() / n, 2))
 print("유일성(id):",
       round(df["id"].nunique() / n, 2))
-</code></pre><span class="out">예상 결과: 완전성(age): 0.83 / 유일성(id): 0.83</span></li>
+</code></pre><span class="out">예상 결과: 완전성(age): 0.83 / 유일성(id): 0.83</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>notna()</code>는 칸마다 "비어 있지 않은가"를 참·거짓으로 답합니다. 나이는 참, 거짓, 참, 참, 참, 참입니다.</li><li><code>sum()</code>은 참을 1로 세어 5. 5 ÷ 6 = 0.8333이고 <code>round(…, 2)</code>가 0.83으로 줄입니다. −3도 채워진 칸이라 여기서는 문제없다고 셉니다.</li><li><code>nunique()</code>는 서로 다른 값의 수입니다. id는 1, 2, 4, 5, 6으로 다섯 가지라 역시 5 ÷ 6 = 0.83입니다.</li><li>두 숫자가 같은 것은 우연입니다. 하나는 빈칸 때문이고 하나는 중복 때문입니다.</li></ol></details><!--/cx--></li>
         <li>정확성(나이는 0~120)과 표기 일관성을 봅니다. <pre class="code"><code>print("정확성:", df["age"].between(0, 120).sum(), "/", n)
 print(df["city"].value_counts(dropna=False))
-</code></pre><span class="out">예상 결과: 정확성: 4 / 6. 도시는 Seoul 2, Busan 2, 서울 1, 빈 값 1 (표시 순서는 다를 수 있음)</span></li>
+</code></pre><span class="out">예상 결과: 정확성: 4 / 6. 도시는 Seoul 2, Busan 2, 서울 1, 빈 값 1 (표시 순서는 다를 수 있음)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>between(0, 120)</code>은 0 이상 120 이하인지 묻습니다. 25, 31, 40, 29는 참입니다.</li><li>−3은 거짓이고, 빈칸도 비교할 수 없어 거짓입니다. 그래서 4 / 6입니다.</li><li>빈칸은 이미 완전성에서 한 번 셌습니다. 겹쳐 세기 싫으면 채워진 5칸만 분모로 삼아 4 ÷ 5 = 0.8로 잽니다. 어느 쪽이든 분모를 함께 적으면 됩니다.</li><li><code>value_counts</code>는 값마다 몇 번 나왔는지 셉니다. <code>dropna=False</code>는 빈칸도 빼지 말고 세라는 뜻입니다.</li><li>Seoul 2와 서울 1이 따로 나왔습니다. 컴퓨터에게는 다른 글자일 뿐이라, 이대로 도시별 고객을 세면 서울이 둘로 갈라집니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> id 2번이 두 줄인 이유를 살피려면 <code>df[df.duplicated(&quot;id&quot;, keep=False)]</code> 를 실행해 보세요. 서울과 Seoul을 하나로 통일하는 코드를 직접 짜 봐도 좋습니다.</p>
+      <p class="try"><b>바꿔 보기</b> id 2번이 두 줄인 이유를 살피려면 <code>df[df.duplicated(&quot;id&quot;, keep=False)]</code> 를 실행해 보세요. 서울과 Seoul을 하나로 통일하는 코드를 직접 짜 봐도 좋습니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>duplicated("id", keep=False)</code>는 같은 id가 둘 이상인 줄을 <b>모두</b> 참으로 표시합니다. 나오는 것은 id 2인 두 줄입니다.</li><li>한 줄은 나이가 비고 도시가 서울, 다른 줄은 나이 31에 도시가 Busan입니다. 똑같은 줄이 두 번 들어간 것이 아닙니다. 이사한 한 사람일 수도, 번호를 잘못 받은 두 사람일 수도 있어 함부로 하나를 지우면 안 됩니다.</li><li>도시는 <code>df["city"] = df["city"].replace("서울", "Seoul")</code>로 통일합니다. <code>replace</code>는 앞의 값을 뒤의 값으로 바꿉니다.</li><li>다시 세면 Seoul 3, Busan 2, 빈 값 1입니다. 합이 6이니 빠뜨린 줄이 없습니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>나이 칸에서 결측 1건(완전성 5/6), 음수 나이 -3(정확성 위반), 도시 표기 서울과 Seoul 혼재(일관성), id 2 중복(유일성)이 한 번에 드러납니다. 품질은 느낌이 아니라 숫자로 재야 기준과 비교할 수 있습니다.</p></details>
     </div>
   </div>
@@ -665,14 +700,14 @@ print(df["city"].value_counts(dropna=False))
 <section class="lesson" id="l3">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
   <h2>빅데이터 처리와 저장</h2>
-  <p class="hook">단어 1억 개를 세는 일을 컴퓨터 한 대가 아니라 천 대가 나눠서 한다면 무엇이 필요할까요? 나누기, 모으기, 그리고 고장 대비입니다.</p>
+  <p class="hook">단어 1억 개를 세는 일을 컴퓨터 한 대가 아니라 천 대가 나눠서 한다면 무엇이 필요할까요? 나누기, 모으기, 그리고 고장 대비입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l3-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 80%"></span>혼자 세면 몇 년, <b>100명</b>이 나눠 세면 빠르다</a><a href="#l3-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span>시험지 900장을 셋이 <b>300장씩</b> 채점한다</a><a href="#l3-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span>같은 것끼리 모아 센다. <b>a는 3, b는 2</b></a><a href="#l3-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 80%"></span>변환은 계획만. <b>행동</b>을 불러야 계산한다</a><a href="#l3-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 100%"></span>상자째 쌓으면 레이크, <b>칸칸이</b> 정리하면 웨어하우스</a><a href="#l3-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span>Parquet는 필요한 열만. 이상적으로 <b>1/10</b>만 읽는다</a><a href="#l3-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span>서버가 많으면 <b>고장은 일상</b>이라고 보고 짓는다</a><a href="#l3-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 100%"></span>한 명에게 <b>몰리면</b> 나머지는 기다린다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>학습 데이터가 노트북 메모리에 들어가지 않거나 초당 수만 건의 이벤트가 들어오면, 컴퓨터 한 대로는 처리할 수 없습니다. 여러 대에 나눠 저장하고 계산하는 구조가 필요합니다. 또 어디에 어떤 형태로 저장하느냐에 따라 이후 분석 비용과 속도가 달라집니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>대형 도서관의 책 분류와 같습니다. 책 1,000만 권을 한 사람이 세면 몇 년이 걸리지만 100명이 구역을 나눠 세고 합계를 내면 빠릅니다(분산 처리). 책을 서가에 정리해 두는 방식(DW, 데이터 웨어하우스)과 일단 상자째 쌓아 두는 방식(데이터 레이크)의 차이도 있습니다. 다만 사람과 달리 컴퓨터는 중간에 고장 나므로 같은 책을 여러 서가에 복사해 둬야 합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l3-c0" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>대형 도서관의 책 분류와 같습니다. 책 1,000만 권을 한 사람이 세면 몇 년이 걸리지만 100명이 구역을 나눠 세고 합계를 내면 빠릅니다(분산 처리). 책을 서가에 정리해 두는 방식(DW, 데이터 웨어하우스)과 일단 상자째 쌓아 두는 방식(데이터 레이크)의 차이도 있습니다. 다만 사람과 달리 컴퓨터는 중간에 고장 나므로 같은 책을 여러 서가에 복사해 둬야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -684,7 +719,7 @@ print(df["city"].value_counts(dropna=False))
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 시험지 900장을 선생님 한 명이 채점하면 오래 걸립니다. 세 명이 300장씩 나눠 채점하고(Map), 각자 점수표를 한 곳에 모아 합칩니다(Reduce). 한 명이 아프면 같은 시험지를 복사해 둔 다른 선생님이 대신합니다.</p><p>나누고, 모으고, 복사본으로 대비하는 이 흐름이 곧 <b>MapReduce와 분산 파일 시스템의 복제</b>입니다. 시험지를 상자째 보관하다가 필요할 때 분류하면 <b>데이터 레이크</b>, 칸이 나뉜 서류함에 정리해 두면 <b>데이터 웨어하우스</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l3-c1" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 시험지 900장을 선생님 한 명이 채점하면 오래 걸립니다. 세 명이 300장씩 나눠 채점하고(Map), 각자 점수표를 한 곳에 모아 합칩니다(Reduce). 한 명이 아프면 같은 시험지를 복사해 둔 다른 선생님이 대신합니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l3-c4" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->나누고, 모으고, 복사본으로 대비하는 이 흐름이 곧 <b>MapReduce와 분산 파일 시스템의 복제</b>입니다. 시험지를 상자째 보관하다가 필요할 때 분류하면 <b>데이터 레이크</b>, 칸이 나뉜 서류함에 정리해 두면 <b>데이터 웨어하우스</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -701,10 +736,10 @@ print(df["city"].value_counts(dropna=False))
     <p>단어 세기를 손으로 따라가 봅니다. 입력은 두 조각, 「a b a」와 「b a」입니다.</p>
     <ul class="plain">
       <li>Map: 조각1 → (a,1)(b,1)(a,1) / 조각2 → (b,1)(a,1)</li>
-      <li>Shuffle: a → [1,1,1], b → [1,1]</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c2" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx-->Shuffle: a → [1,1,1], b → [1,1]</li>
       <li>Reduce: a = 3, b = 2</li>
     </ul>
-    <p><b>Spark</b>는 중간 결과를 디스크 대신 메모리에 두어 반복 계산(ML)이 MapReduce보다 빠릅니다. 핵심은 <b>지연 평가(lazy evaluation)</b>입니다. 변환(transformation, 예 filter, map)은 계획만 세웁니다. 행동(action, 예 count, collect)이 호출될 때 비로소 실제로 실행합니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l3-c3" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><b>Spark</b>는 중간 결과를 디스크 대신 메모리에 두어 반복 계산(ML)이 MapReduce보다 빠릅니다. 핵심은 <b>지연 평가(lazy evaluation)</b>입니다. 변환(transformation, 예 filter, map)은 계획만 세웁니다. 행동(action, 예 count, collect)이 호출될 때 비로소 실제로 실행합니다.</p>
     <pre class="code"><code>df = spark.read.parquet("sales/")
 big = df.filter(df.amount &gt; 100)   # 변환: 아직 실행 안 함
 big = big.groupBy("shop").count()   # 변환
@@ -717,7 +752,12 @@ big.show()                          # 행동: 이때 실행
     </table></div>
     <div class="trap"><b>자주 틀리는 함정</b>Spark의 변환은 즉시 실행되지 않습니다. 오류도 행동 시점에야 나타납니다. 또 MapReduce는 단계마다 디스크에 쓰고 Spark는 메모리를 활용한다는 점이 속도 차이의 핵심입니다. 이름이 같은 count도 둘로 갈립니다. <code>df.count()</code>(전체 행 수)는 행동이고, 위 코드의 <code>groupBy(...).count()</code>(그룹별 개수 표 만들기)는 변환입니다.</div>
     <div class="note"><b>요즘 구성</b> 클라우드에서는 HDFS 대신 객체 저장소(Amazon S3, Google Cloud Storage, Azure Data Lake Storage)에 Parquet 파일을 두고 Spark 같은 엔진이 읽는 구성이 일반적입니다. 나눠 저장하고 복제한다는 원리는 같고, 국내 시험은 여전히 HDFS 용어로 묻습니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l3-c7" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>컴퓨터를 늘려도 안 빨라질 때: 쏠림</h3>
+<p>Shuffle은 같은 키를 <b>한 서버</b>에 모읍니다. 그래야 합계가 맞습니다. 그런데 한 키가 유난히 많으면 그 서버만 바빠집니다. 이것을 쏠림(스큐)이라고 합니다.</p>
+<p><b>가상 예시</b> 셀 쪽지가 100만 장이고 서버 한 대가 1초에 1만 장을 셉니다. 고르게 나뉘면 4대가 25만 장씩, 25초면 끝납니다. 그런데 40만 장이 모두 "a"라면 a를 맡은 서버는 40초가 걸립니다. 나머지 60만 장은 세 대가 20만 장씩 20초에 끝내고 기다립니다. 전체는 <b>가장 늦은 서버</b>가 끝나야 끝납니다.</p>
+<div class="tbl"><table><tr><th>서버</th><th>고르면</th><th>40%가 한 키</th></tr><tr><td>1대</td><td>100초</td><td>100초</td></tr><tr><td>2대</td><td>50초</td><td>50초</td></tr><tr><td><b>4대</b></td><td>25초</td><td><b>40초</b></td></tr><tr><td>10대</td><td>10초</td><td>40초</td></tr><tr><td>50대</td><td>2초</td><td>40초</td></tr></table></div>
+<p>3대부터는 아무리 늘려도 40초입니다. (나머지 키는 고르게 나뉘고, 옮기는 시간은 뺀 계산입니다.)</p>
+<p>해결은 서버가 아니라 <b>나누는 법</b>에 있습니다. 합계라면 조각마다 먼저 더해서 "a는 이 조각에 12만"처럼 한 줄로 줄여 보내면 됩니다. 나눠 더한 뒤 합쳐도 합계는 같기 때문입니다. 평균은 그렇지 않으니 합과 개수를 따로 보내고 마지막에 나눕니다.</p><div class="cx-play" data-cx="l3"><label for="l3-in">서버 수를 늘려 보세요 (쪽지 100만 장, 한 키가 40%)</label><input id="l3-in" type="range" min="1" max="50" step="1" value="4"><output for="l3-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">배치 vs 스트림, ETL vs ELT, OLTP vs OLAP</div>
     <div class="tbl"><table>
@@ -750,11 +790,11 @@ big.show()                          # 행동: 이때 실행
       <tr><td class="id">그래프</td><td>Neo4j. 관계 탐색, 사기 탐지</td></tr>
     </table></div>
     <p><b>CAP 정리</b>: 분산 시스템은 일관성(C, 모든 곳이 같은 값을 봄), 가용성(A, 언제나 응답함), 분할 내성(P, 네트워크가 끊겨도 동작함) 셋을 동시에 모두 보장할 수 없습니다. 네트워크 분할(P)은 피할 수 없습니다. 그래서 분할이 생기면 C와 A 중 하나를 고릅니다(CP 또는 AP). &quot;P를 포기해 CA를 고른다&quot;는 분산 환경에서는 현실적이지 않습니다.</p>
-    <p><b>파일 형식</b>: CSV는 사람이 읽기 쉬운 행 기반 텍스트이고 타입 정보가 없습니다. <b>Parquet</b>는 열 기반 이진 형식으로 압축이 잘 되고 필요한 열만 읽습니다. 예를 들어 10개 열 표에서 1개 열만 집계하면, Parquet는 이상적으로 약 1/10만 읽고 CSV는 전체를 읽어야 합니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l3-c5" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>파일 형식</b>: CSV는 사람이 읽기 쉬운 행 기반 텍스트이고 타입 정보가 없습니다. <b>Parquet</b>는 열 기반 이진 형식으로 압축이 잘 되고 필요한 열만 읽습니다. 예를 들어 10개 열 표에서 1개 열만 집계하면, Parquet는 이상적으로 약 1/10만 읽고 CSV는 전체를 읽어야 합니다.</p>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>MapReduce: 분산 처리를 함수 두 개로</b>구글은 2004년 논문에서 개발자가 map과 reduce 두 함수만 쓰면 되는 프로그래밍 모델을 소개했습니다. 데이터 나누기, 동시 실행, 장애 처리는 시스템이 맡습니다. 값싼 서버 수천 대에서는 장애가 일상이라는 전제로 설계한 것이 핵심입니다. 교훈은 &quot;고장 나는 것이 정상&quot;이라는 가정이 분산 시스템 설계의 출발점이라는 점입니다.<small class="src">출처: J. Dean, S. Ghemawat, MapReduce: Simplified Data Processing on Large Clusters (Google, 2004)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l3-c6" aria-hidden="true" style="background-image:url(img/mlops-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>MapReduce: 분산 처리를 함수 두 개로</b>구글은 2004년 논문에서 개발자가 map과 reduce 두 함수만 쓰면 되는 프로그래밍 모델을 소개했습니다. 데이터 나누기, 동시 실행, 장애 처리는 시스템이 맡습니다. 값싼 서버 수천 대에서는 장애가 일상이라는 전제로 설계한 것이 핵심입니다. 교훈은 &quot;고장 나는 것이 정상&quot;이라는 가정이 분산 시스템 설계의 출발점이라는 점입니다.<small class="src">출처: J. Dean, S. Ghemawat, MapReduce: Simplified Data Processing on Large Clusters (Google, 2004)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -766,16 +806,16 @@ big.show()                          # 행동: 이때 실행
 chunks = ["a b a", "b a", "c"]
 mapped = [(w, 1) for c in chunks
           for w in c.split()]
-</code></pre></li>
+</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>chunks</code>는 조각 세 개입니다. 진짜라면 서로 다른 컴퓨터에 하나씩 있을 글입니다.</li><li><code>c.split()</code>은 빈칸에서 잘라 단어로 만듭니다. "a b a"는 a, b, a입니다.</li><li>단어마다 (단어, 1)이라는 쪽지를 씁니다. 결과는 (a,1) (b,1) (a,1) (b,1) (a,1) (c,1), 모두 6장입니다.</li><li>아직 세지 않았습니다. "하나 봤다"는 쪽지만 썼을 뿐이라, 조각끼리 서로 기다릴 필요가 없습니다.</li></ol></details><!--/cx--></li>
         <li>Shuffle: 같은 키끼리 모읍니다. <pre class="code"><code>groups = defaultdict(list)
 for k, v in mapped:
     groups[k].append(v)
 print(dict(groups))
-</code></pre><span class="out">예상 결과: {'a': [1, 1, 1], 'b': [1, 1], 'c': [1]}</span></li>
+</code></pre><span class="out">예상 결과: {'a': [1, 1, 1], 'b': [1, 1], 'c': [1]}</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>defaultdict(list)</code>는 처음 보는 이름표를 만나면 빈 상자를 자동으로 만들어 주는 사전입니다.</li><li>쪽지를 하나씩 꺼내 k에는 단어, v에는 1이 들어갑니다. <code>append</code>는 그 단어의 상자에 1을 넣습니다.</li><li>a 쪽지가 3장이라 a 상자는 [1, 1, 1], b는 [1, 1], c는 [1]입니다. 1을 모두 세면 6개로 쪽지 수와 같습니다.</li><li><code>dict(groups)</code>는 보기 좋게 보통 사전으로 바꿔 찍은 것입니다.</li></ol></details><!--/cx--></li>
         <li>Reduce: 키별로 합칩니다. <pre class="code"><code>print({k: sum(v) for k, v in groups.items()})
-</code></pre><span class="out">예상 결과: {'a': 3, 'b': 2, 'c': 1}</span></li>
+</code></pre><span class="out">예상 결과: {'a': 3, 'b': 2, 'c': 1}</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>groups.items()</code>는 상자를 이름표와 내용으로 짝지어 하나씩 꺼냅니다.</li><li><code>sum(v)</code>는 상자 안의 1을 더합니다. a는 1 + 1 + 1 = 3, b는 2, c는 1입니다.</li><li>상자마다 따로 더하니 이 일도 여러 컴퓨터가 나눠 할 수 있습니다. 같은 단어가 한 상자에 모여 있기만 하면 됩니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> chunks에 &quot;c c&quot;를 추가해 c의 개수가 어떻게 바뀌는지 먼저 예상한 뒤 실행해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> chunks에 &quot;c c&quot;를 추가해 c의 개수가 어떻게 바뀌는지 먼저 예상한 뒤 실행해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>"c c"를 넣으면 쪽지가 (c,1) 두 장 늘어 모두 8장입니다.</li><li>c 상자는 [1]에서 [1, 1, 1]이 되고, c는 1에서 <b>3</b>이 됩니다. a = 3, b = 2는 그대로입니다.</li><li>검산: 3 + 2 + 3 = 8로 쪽지 수와 같습니다.</li><li>조각이 하나 더 늘어도 Map과 Reduce 코드는 한 글자도 바뀌지 않습니다. 데이터가 커지면 코드를 고치는 대신 컴퓨터를 늘리는 구조입니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>Shuffle 결과가 레슨의 손계산과 같은 모양입니다. 실제 분산 시스템은 조각을 서로 다른 컴퓨터에서 처리하고, Shuffle 단계에서 네트워크로 키별로 모은다는 점만 다릅니다. (이 코드는 한 컴퓨터에서 흉내만 낸 것입니다.)</p></details>
     </div>
   </div>
@@ -851,26 +891,26 @@ print(dict(groups))
 <section class="lesson" id="l4">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
   <h2>클라우드 AI 서비스</h2>
-  <p class="hook">같은 AI 플랫폼의 이름이 2년 사이에 두 번 바뀌기도 합니다. 시험 문제에는 어느 이름이 나올까요?</p>
+  <p class="hook">같은 AI 플랫폼의 이름이 2년 사이에 두 번 바뀌기도 합니다. 시험 문제에는 어느 이름이 나올까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l4-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 0%"></span>직접 요리, 밀키트, <b>배달</b>. 어디까지 맡길까</a><a href="#l4-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span>소방 설비는 건물 주인 몫, <b>누구를 들일지</b>는 내 몫</a><a href="#l4-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span>뒤로 갈수록 <b>대신 관리</b>해 주는 칸(파랑)이 는다</a><a href="#l4-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 0%"></span>앱 전체를 맡겨도 <b>데이터와 권한</b>은 내 책임</a><a href="#l4-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 20%"></span>호출만 하기, <b>대형 모델</b> 쓰기, 내 데이터로 학습</a><a href="#l4-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span>하루 종일 대신 2시간만 돌리면 <b>12분의 1</b></a><a href="#l4-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span>간판은 바뀌어도 <b>3계층</b> 구조는 그대로다</a><a href="#l4-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 20%"></span>약정 할인은 <b>많이 쓸 때만</b> 이득이다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>GPU 서버(AI 계산에 쓰는 고성능 컴퓨터)를 직접 사서 설치하면 수개월과 큰 초기 비용이 듭니다. 클라우드는 필요한 만큼 빌려 쓰고 쓴 만큼 냅니다. 게다가 이미지 인식이나 문서 추출 같은 흔한 기능은 이미 완성된 API(프로그램끼리 주고받는 창구)로 제공됩니다.</p><p>무엇을 직접 만들고 무엇을 빌릴지가 AI 프로젝트의 비용과 속도를 정합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>집에서 요리할지, 밀키트를 살지, 배달시킬지 고르는 것과 같습니다. 직접 요리(IaaS)는 자유롭지만 손이 많이 가고, 배달(SaaS)은 편하지만 메뉴가 정해져 있습니다. 다만 음식은 먹으면 끝이지만, 클라우드는 한 업체에 익숙해질수록 다른 곳으로 옮기기 어려워집니다. 이것을 종속(lock-in)이라고 합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l4-c0" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>집에서 요리할지, 밀키트를 살지, 배달시킬지 고르는 것과 같습니다. 직접 요리(IaaS)는 자유롭지만 손이 많이 가고, 배달(SaaS)은 편하지만 메뉴가 정해져 있습니다. 다만 음식은 먹으면 끝이지만, 클라우드는 한 업체에 익숙해질수록 다른 곳으로 옮기기 어려워집니다. 이것을 종속(lock-in)이라고 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">IaaS·PaaS·SaaS</span>. 클라우드가 대신 관리해 주는 범위가 점점 넓어지는 3단계 서비스 모델입니다. 각각 서버 빌리기, 개발 환경 빌리기, 완성된 앱 쓰기에 가깝습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c2" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><span class="term">IaaS·PaaS·SaaS</span>. 클라우드가 대신 관리해 주는 범위가 점점 넓어지는 3단계 서비스 모델입니다. 각각 서버 빌리기, 개발 환경 빌리기, 완성된 앱 쓰기에 가깝습니다.</li>
       <li><span class="term">공동 책임 모델</span>. 클라우드 사업자는 클라우드 자체의 보안을 책임지고, 고객은 클라우드 안에 올린 데이터와 설정의 보안을 책임집니다.</li>
-      <li><span class="term">AI 서비스 3계층</span>. 사전 구축 API, ML 플랫폼, 파운데이션 모델 서비스 순으로 직접 할 일이 늘어납니다.</li>
+      <li><span class="term">AI 서비스 3계층</span>. 사전 구축 API, 파운데이션 모델 서비스, ML 플랫폼 순으로 대체로 직접 할 일이 늘어납니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 저녁을 해결하는 세 방법이 있습니다. 주방만 빌려 재료부터 사서 요리하기(IaaS), 손질된 밀키트로 조리만 하기(PaaS), 완성된 음식을 배달시키기(SaaS)입니다. 뒤로 갈수록 편하지만 메뉴를 내 마음대로 바꾸기는 어렵습니다.</p><p>주방 건물의 소방 설비는 건물 주인 몫이지만, 어떤 재료를 쓰고 누구를 초대할지는 내 몫입니다. 이것이 곧 <b>공동 책임 모델</b>입니다. 클라우드 안에 넣은 데이터와 권한은 어느 방식이든 내 책임입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 저녁을 해결하는 세 방법이 있습니다. 주방만 빌려 재료부터 사서 요리하기(IaaS), 손질된 밀키트로 조리만 하기(PaaS), 완성된 음식을 배달시키기(SaaS)입니다. 뒤로 갈수록 편하지만 메뉴를 내 마음대로 바꾸기는 어렵습니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l4-c1" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx-->주방 건물의 소방 설비는 건물 주인 몫이지만, 어떤 재료를 쓰고 누구를 초대할지는 내 몫입니다. 이것이 곧 <b>공동 책임 모델</b>입니다. 클라우드 안에 넣은 데이터와 권한은 어느 방식이든 내 책임입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -878,7 +918,7 @@ print(dict(groups))
       <li><b>2000년대 중반 · 퍼블릭 클라우드</b>서버를 빌려 쓰는 IaaS가 널리 퍼졌습니다. AWS는 2006년에 S3(3월)와 EC2 베타(8월)를 내놓았습니다(AWS 뉴스 블로그, TechCrunch 기준). <em>그런데</em> ML 환경은 여전히 직접 꾸려야 했습니다.</li>
       <li><b>2010년대 후반~2021 · ML 플랫폼</b>학습과 배포를 묶어 대신 관리해 주는 ML 플랫폼이 각 회사에서 나왔습니다(Azure Machine Learning Studio 2015.2 정식, Azure Machine Learning service 2018.12 정식, Amazon SageMaker 2017.11.29 발표, Vertex AI 2021.5.18 정식 발표). <em>그런데</em> 대형 언어 모델이 등장하면서, 모델을 직접 학습하지 않고 호출해 쓰려는 수요가 커졌습니다.</li>
       <li><b>2023.4 · Amazon Bedrock</b>AWS가 파운데이션 모델 API 서비스 Bedrock을 4월 발표하고 9월 28일 정식 출시했습니다. <em>그런데</em> 경쟁이 빨라서 이름과 구성이 자주 바뀌었습니다.</li>
-      <li><b>2025.11~2026.4 · 이름 개편</b>Azure AI Foundry가 Microsoft Foundry로(2025.11), Vertex AI는 Gemini Enterprise Agent Platform으로(2026.4 발표) 개편되었습니다. 이름이 바뀌어도 사전 구축 API, ML 플랫폼, 파운데이션 모델 서비스라는 3계층은 같습니다. 다음은 그 위에서 실험을 관리하는 법입니다.</li>
+      <li><b>2025.11~2026.4 · 이름 개편</b>Azure AI Foundry가 Microsoft Foundry로(2025.11), Vertex AI는 Gemini Enterprise Agent Platform으로(2026.4 발표) 개편되었습니다. 이름이 바뀌어도 사전 구축 API, 파운데이션 모델 서비스, ML 플랫폼이라는 3계층은 같습니다. 다음은 그 위에서 실험을 관리하는 법입니다.</li>
     </ol>
   </div>
 
@@ -889,17 +929,17 @@ print(dict(groups))
       <tr><td class="id">PaaS</td><td>앱과 데이터 (런타임과 OS는 제공)</td></tr>
       <tr><td class="id">SaaS</td><td>사용 설정과 데이터, 계정 (앱 전체 제공)</td></tr>
     </table></div>
-    <p>공동 책임 모델에서 <b>데이터, 계정과 권한(IAM), 모델과 프롬프트의 설정</b>은 어느 계층에서도 고객 책임입니다. 사업자는 데이터센터, 하드웨어, 하이퍼바이저(가상 서버를 나누는 소프트웨어) 등을 책임집니다. 위로 갈수록(SaaS) 사업자 몫이 늘지만, 고객 몫이 0이 되지는 않습니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c3" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx-->공동 책임 모델에서 <b>데이터, 계정과 권한(IAM), 모델과 프롬프트의 설정</b>은 어느 계층에서도 고객 책임입니다. 사업자는 데이터센터, 하드웨어, 하이퍼바이저(가상 서버를 나누는 소프트웨어) 등을 책임집니다. 위로 갈수록(SaaS) 사업자 몫이 늘지만, 고객 몫이 0이 되지는 않습니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>&quot;SaaS니까 보안은 전부 사업자 책임&quot;은 오답입니다. 누가 접근할 수 있는지, 어떤 데이터를 넣는지는 항상 고객 책임입니다.</div>
   </div>
 
   <div class="blk"><div class="lab">AI 서비스 3계층과 3사 대응표</div>
-    <p>① <b>사전 구축 API</b>: 학습 없이 호출만 합니다(이미지, 음성, 번역, 문서 추출). ② <b>ML 플랫폼</b>: 내 데이터로 모델을 학습, 배포, 관리합니다. ③ <b>파운데이션 모델 서비스</b>: 이미 학습된 대형 모델(LLM 등)을 API로 씁니다. 필요하면 파인튜닝(내 데이터로 더 가르치기), RAG(문서를 찾아 답에 붙이기), 에이전트(스스로 일을 이어 가는 AI)를 얹습니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c4" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->① <b>사전 구축 API</b>: 학습 없이 호출만 합니다(이미지, 음성, 번역, 문서 추출). ② <b>파운데이션 모델 서비스</b>: 이미 학습된 대형 모델(LLM 등)을 API로 씁니다. 필요하면 파인튜닝(내 데이터로 더 가르치기), RAG(문서를 찾아 답에 붙이기), 에이전트(스스로 일을 이어 가는 AI)를 얹습니다. ③ <b>ML 플랫폼</b>: 내 데이터로 모델을 학습, 배포, 관리합니다.</p>
     <div class="tbl"><table>
       <tr><th>계층</th><th>AWS / Azure / Google</th></tr>
       <tr><td class="id">사전 구축 API</td><td>Rekognition, Comprehend, Textract 등 / Foundry Tools(옛 Azure AI Services) / Vision AI, Cloud Speech-to-Text, Cloud Translation 등</td></tr>
-      <tr><td class="id">ML 플랫폼</td><td>Amazon SageMaker(AI) / Azure Machine Learning / Gemini Enterprise Agent Platform(옛 Vertex AI)</td></tr>
       <tr><td class="id">파운데이션 모델</td><td>Amazon Bedrock / Microsoft Foundry(옛 Azure AI Foundry) / Gemini Enterprise Agent Platform의 모델 서비스</td></tr>
+      <tr><td class="id">ML 플랫폼</td><td>Amazon SageMaker(AI) / Azure Machine Learning / Gemini Enterprise Agent Platform(옛 Vertex AI)</td></tr>
     </table></div>
     <div class="note"><b>이름이 자주 바뀝니다</b> 2026년 12월 기준 웹 확인 결과: Azure AI Foundry는 2025년 11월 Microsoft Foundry로 바뀌었고, Azure AI Services는 Foundry Tools로 재명명되었습니다. Google은 2026년 4월 22일 Cloud Next에서 Vertex AI를 Gemini Enterprise Agent Platform으로 개편했다고 발표했습니다(Vertex AI Studio는 Agent Studio, Agent Engine은 Agent Runtime 등). Google은 앞으로 Vertex AI 기능을 이 플랫폼으로만 내놓는다고 밝혔습니다. AWS는 SageMaker가 Unified Studio를 포함한 통합 환경으로 확장되었고 SageMaker AI와 Bedrock이 계속 핵심입니다. 시험 문제는 옛 이름(Vertex AI 등)을 쓸 수 있으니 두 이름을 모두 알아 두세요. 최신 이름은 각 사 공식 문서(Azure 업데이트, Google Cloud 블로그, AWS 문서)에서 직접 확인하세요.</div>
   </div>
@@ -913,13 +953,18 @@ print(dict(groups))
       <tr><td class="id">제약</td><td>표준 기능으로 충분 / 데이터 주권(데이터를 둘 장소의 통제권), 특수 하드웨어, 맞춤 기능 필요</td></tr>
     </table></div>
     <p><b>비용 요소</b>는 컴퓨트(GPU 시간), 스토리지, 네트워크 전송(외부로 나가는 egress), 호출량(LLM은 토큰 단위), 관리형 서비스 추가 요금, 인건비입니다.</p>
-    <p>손계산(가상 가격): 실시간 엔드포인트(요청을 바로 받는 서버)가 시간당 1달러라고 하면, 상시 24시간 × 30일 = 720달러입니다. 같은 모델을 배치로 하루 2시간만 돌리면 2 × 30 = 60달러, 12분의 1입니다. 결과가 몇 시간 늦어도 되는 업무라면 배치가 비용 면에서 훨씬 유리합니다. 또 LLM 호출이 요청당 2,000토큰이고 100만 토큰에 2달러라면, 요청 1회는 0.004달러입니다. 하루 10만 건이면 400달러입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c5" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx-->손계산(가상 가격): 실시간 엔드포인트(요청을 바로 받는 서버)가 시간당 1달러라고 하면, 상시 24시간 × 30일 = 720달러입니다. 같은 모델을 배치로 하루 2시간만 돌리면 2 × 30 = 60달러, 12분의 1입니다. 결과가 몇 시간 늦어도 되는 업무라면 배치가 비용 면에서 훨씬 유리합니다. 또 LLM 호출이 요청당 2,000토큰이고 100만 토큰에 2달러라면, 요청 1회는 0.004달러입니다. 하루 10만 건이면 400달러입니다.</p>
     <p>실제 요금표는 입력 토큰과 출력 토큰의 단가가 다르고(보통 출력이 더 비쌈), 같은 앞부분을 재사용하는 캐싱이나 급하지 않은 일을 모아 보내는 배치 호출에 할인이 붙는 경우가 많습니다. 그래서 견적을 낼 때는 입력과 출력을 나눠 계산합니다. 자세한 계산은 <a href="llm.html#l10">llm.html#l10</a>에 있습니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>학습 비용보다 <b>추론(서빙) 비용</b>이 쌓여서 더 커지는 경우가 많습니다. 추론은 학습된 모델로 답을 내는 일입니다. 또 클라우드 사이 데이터 이동(egress) 요금은 눈에 잘 띄지 않는 비용입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l4-c7" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>할인 약정, 언제부터 이득일까</h3>
+<p>클라우드에는 "한동안 계속 쓰겠다"고 약속하면 깎아 주는 예약 요금이 있습니다. 대신 <b>안 쓴 시간도 돈을 냅니다.</b> 가상 가격으로 따져 보겠습니다. 서버가 시간당 1달러, 약정하면 40% 할인이고, 한 달은 24 × 30 = 720시간입니다.</p>
+<p>약정 요금은 얼마를 쓰든 720 × 0.6 = <b>432달러</b>입니다. 쓴 만큼 내는 요금은 하루 사용 시간 × 30달러입니다.</p>
+<div class="tbl"><table><tr><th>하루 사용</th><th>쓴 만큼</th><th>약정</th></tr><tr><td>2시간</td><td><b>60달러</b></td><td>432달러</td></tr><tr><td><b>12시간</b></td><td><b>360달러</b></td><td>432달러</td></tr><tr><td>14.4시간</td><td>432달러</td><td>432달러</td></tr><tr><td>24시간</td><td>720달러</td><td><b>432달러</b></td></tr></table></div>
+<p>두 요금이 만나는 곳은 하루 14.4시간, 곧 전체의 60%입니다. 40%를 깎아 주니 60%보다 많이 써야 본전입니다. 이런 방식이라면 <b>본전 사용률 = 100% − 할인율</b>로 바로 어림할 수 있습니다.</p>
+<p>그래서 늘 켜 두는 서버는 약정, 가끔 하는 학습은 쓴 만큼이 어울립니다. 실제 할인율, 기간, 중간에 그만둘 때의 조건은 회사와 상품마다 다르니 요금표에서 확인하세요. 앞으로 사용량이 줄 수 있다면 60%를 조금 넘는 정도로는 서두르지 않는 편이 안전합니다.</p><div class="cx-play" data-cx="l4"><label for="l4-in">하루 사용 시간을 바꿔 보세요 (가상: 시간당 1달러, 약정 40% 할인)</label><input id="l4-in" type="range" min="0" max="24" step="0.4" value="12"><output for="l4-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>이름이 바뀐 서비스: Azure AI Studio에서 Microsoft Foundry까지</b>Microsoft의 AI 개발 플랫폼은 2023년 11월 Azure AI Studio로 시작해 2024년 11월 Azure AI Foundry, 2025년 11월 Microsoft Foundry가 되었고 Azure AI Services는 Foundry Tools로 바뀌었습니다. 구글도 2026년 4월 Vertex AI를 Gemini Enterprise Agent Platform으로 개편한다고 발표했습니다. 교훈은 이름보다 3계층 구조와 역할을 외우고, 시험 안내서에 적힌 이름을 확인하라는 점입니다.<small class="src">출처: Microsoft Learn Foundry 문서, Google Cloud 블로그 Introducing Gemini Enterprise Agent Platform (2026.4)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l4-c6" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>이름이 바뀐 서비스: Azure AI Studio에서 Microsoft Foundry까지</b>Microsoft의 AI 개발 플랫폼은 2023년 11월 Azure AI Studio로 시작해 2024년 11월 Azure AI Foundry, 2025년 11월 Microsoft Foundry가 되었고 Azure AI Services는 Foundry Tools로 바뀌었습니다. 구글도 2026년 4월 Vertex AI를 Gemini Enterprise Agent Platform으로 개편한다고 발표했습니다. 교훈은 이름보다 3계층 구조와 역할을 외우고, 시험 안내서에 적힌 이름을 확인하라는 점입니다.<small class="src">출처: Microsoft Learn Foundry 문서, Google Cloud 블로그 Introducing Gemini Enterprise Agent Platform (2026.4)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -927,18 +972,18 @@ print(dict(groups))
       <p class="pt">공식 문서에서 서비스 이름 찾아 짝짓기</p>
       <p class="pm">준비물: 휴대폰 브라우저(계정 불필요) · 약 15분</p>
       <ol class="steps">
-        <li>아래 세 상황을 메모장에 적습니다. (가) 영수증 사진에서 금액 읽기, 담당 직원 없음 (나) 우리 회사 불량품 사진으로 분류 모델을 직접 학습 (다) 사내 문서에 질문하는 챗봇</li>
-        <li>각 상황이 사전 구축 API, ML 플랫폼, 파운데이션 모델 서비스 중 어느 계층인지 먼저 적습니다.</li>
-        <li>AWS, Microsoft Foundry, Google Cloud 공식 문서 첫 화면에서 그 계층에 해당하는 서비스 이름을 하나씩 찾아 적습니다. 이름이 바뀐 서비스는 옛 이름도 적습니다.<span class="out">관찰할 점: 같은 계층인데 회사마다 이름이 다릅니다</span></li>
-        <li>각 상황에 비용이 발생하는 요소(호출 수, GPU 시간, 토큰, 저장, 전송)를 한 줄씩 적습니다.</li>
+        <li>아래 세 상황을 메모장에 적습니다. (가) 영수증 사진에서 금액 읽기, 담당 직원 없음 (나) 우리 회사 불량품 사진으로 분류 모델을 직접 학습 (다) 사내 문서에 질문하는 챗봇<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>상황을 적을 때는 <b>계층을 가르는 단서</b>를 함께 남깁니다. 이 세 상황에는 단서가 이미 들어 있습니다.</p><ol><li>(가) "담당 직원 없음"은 모델을 돌볼 사람이 없다는 뜻입니다. 영수증 읽기는 누구에게나 비슷한 일이기도 합니다.</li><li>(나) "우리 회사 불량품 사진"과 "직접 학습"은 남이 만들어 둔 모델이 우리 불량을 모른다는 뜻입니다.</li><li>(다) "질문하는 챗봇"은 글을 이해하고 새로 써야 합니다. "사내 문서"는 그 재료가 우리 것이라는 뜻입니다.</li></ol></details><!--/cx--></li>
+        <li>각 상황이 사전 구축 API, 파운데이션 모델 서비스, ML 플랫폼 중 어느 계층인지 먼저 적습니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>두 가지를 차례로 물으면 정해집니다.</p><ol><li><b>이미 완성된 기능으로 되는가?</b> 되면 사전 구축 API입니다. (가)가 여기서 끝납니다.</li><li>안 되면, <b>큰 언어 모델에 글로 시켜서 되는가, 아니면 내 데이터로 학습해야 하는가?</b> 앞이면 파운데이션 모델 서비스, 뒤면 ML 플랫폼입니다. (다)는 앞, (나)는 뒤입니다.</li></ol><p>쉬운 쪽부터 묻는 까닭은 ML 플랫폼 쪽으로 갈수록 대체로 직접 할 일이 늘기 때문입니다. (다)에서 사내 문서를 학습시키지 않는 것도 같은 이유입니다. 문서를 찾아 답에 붙이는 방식(RAG)은 문서가 바뀌면 문서만 갈아 끼우면 됩니다.</p></details><!--/cx--></li>
+        <li>AWS, Microsoft Foundry, Google Cloud 공식 문서 첫 화면에서 그 계층에 해당하는 서비스 이름을 하나씩 찾아 적습니다. 이름이 바뀐 서비스는 옛 이름도 적습니다.<span class="out">관찰할 점: 같은 계층인데 회사마다 이름이 다릅니다</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>휴대폰으로 찾기 어려우면 본문의 대응표를 옮겨 적어도 됩니다. AWS, Microsoft, Google 순서입니다.</p><ol><li>(가) Textract · Foundry Tools(옛 Azure AI Services) · Vision AI</li><li>(나) SageMaker AI · Azure Machine Learning · Gemini Enterprise Agent Platform(옛 Vertex AI)</li><li>(다) Bedrock · Microsoft Foundry(옛 Azure AI Foundry) · Gemini Enterprise Agent Platform의 모델 서비스</li></ol><p>공식 문서에서 찾을 때는 이름보다 <b>설명 첫 줄</b>을 봅니다. "문서에서 글자를 뽑는다"면 (가), "모델을 학습하고 배포한다"면 (나), "파운데이션 모델을 API로 쓴다"면 (다)입니다. 옛 이름을 함께 적는 것은 시험 문제나 예전 글이 옛 이름을 쓰는 일이 있어서입니다. 이름은 이 책의 확인 시점(2026년 12월) 기준입니다.</p></details><!--/cx--></li>
+        <li>각 상황에 비용이 발생하는 요소(호출 수, GPU 시간, 토큰, 저장, 전송)를 한 줄씩 적습니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>이렇게 채운다 · 가상 예시</b><br>(가) 영수증 한 장을 읽을 때마다 = 호출 수<br>(나) 학습하는 동안의 GPU 시간 + 답을 기다리며 켜 둔 서버 시간 + 사진 저장<br>(다) 질문과 답의 토큰 + 문서를 저장하고 찾는 비용</p><p>(가)와 (다)의 모델 호출비는 안 쓰면 거의 안 나옵니다. 단 (다)의 검색 서버는 켜 둔 시간만큼 나올 수 있습니다. (나)는 요청이 없는 새벽에도 서버가 켜져 있으면 나옵니다. 비용 요소를 적을 때는 "무엇에 매기나" 옆에 <b>"안 쓸 때도 나오나"</b>를 함께 적어 두면 견적이 덜 틀립니다. 저장비는 세 상황 모두 자료를 지우지 않는 한 조금씩 나갑니다.</p></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 세 상황의 월 사용량을 가정해 가격 페이지의 단가로 대략의 월 비용을 계산해 보세요(결제나 가입은 하지 않습니다).</p>
+      <p class="try"><b>바꿔 보기</b> 세 상황의 월 사용량을 가정해 가격 페이지의 단가로 대략의 월 비용을 계산해 보세요(결제나 가입은 하지 않습니다).</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>가격 페이지를 열기 전에 계산하는 틀부터 만듭니다. 아래 단가는 모두 <b>가상 가격</b>이니, 실제로 할 때는 그 자리에 가격 페이지의 숫자를 넣으세요.</p><ol><li>(가) 한 달 1만 장 × 0.002달러 = <b>20달러</b>.</li><li>(나) 학습 10시간 × 3달러 = 30달러, 서버는 1달러 × 24시간 × 30일 = 720달러. 합 <b>750달러</b>.</li><li>(다) 직원 100명 × 하루 5번 × 20일 = 1만 번. 한 번에 2,000토큰이면 2,000만 토큰, 100만 토큰에 2달러면 <b>40달러</b>. 여기에 문서 저장과 검색 비용이 더해집니다.</li><li>(나)의 대부분은 학습이 아니라 켜 둔 서버입니다. 사진을 모아 하루 2시간만 돌리면 서버는 60달러, 합은 90달러로 줄어듭니다.</li></ol><p>이 숫자로 어느 서비스가 싸다고 말할 수는 없습니다. 사용량을 두 배로 바꿔 보고 <b>어느 항이 따라 커지는지</b> 보는 것이 이 연습의 목적입니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>예상 답: (가) 사전 구축 API(문서 추출 계열), (나) ML 플랫폼(SageMaker, Azure Machine Learning, Gemini Enterprise Agent Platform 등), (다) 파운데이션 모델 서비스와 검색 결합(Bedrock, Microsoft Foundry 등). 비용은 (가) 호출 수, (나) 학습과 엔드포인트의 GPU 시간, (다) 토큰과 저장입니다. 서비스 이름은 개편이 잦으므로 그날의 공식 문서가 정답입니다.</p></details>
     </div>
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>I·P·S = 직접·반만·그대로</b> IaaS는 서버만 빌리고, PaaS는 앱과 데이터만 관리하고, SaaS는 완성품을 씁니다.</p><p><b>사전·플랫폼·파운데이션 = 호출·학습·대형</b> 사전 구축 API는 호출만, ML 플랫폼은 내 데이터 학습, 파운데이션 서비스는 대형 모델을 활용합니다.</p><p><b>집 안은 내 몫</b> 클라우드 안에 넣은 데이터와 권한은 어느 서비스 모델에서도 고객 책임입니다.</p></div>
+    <div class="memo"><p><b>I·P·S = 직접·반만·그대로</b> IaaS는 서버만 빌리고, PaaS는 앱과 데이터만 관리하고, SaaS는 완성품을 씁니다.</p><p><b>사전·파운데이션·플랫폼 = 호출·대형·학습</b> 사전 구축 API는 호출만, 파운데이션 서비스는 대형 모델 활용, ML 플랫폼은 내 데이터로 학습합니다.</p><p><b>집 안은 내 몫</b> 클라우드 안에 넣은 데이터와 권한은 어느 서비스 모델에서도 고객 책임입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
@@ -974,7 +1019,7 @@ print(dict(groups))
         <button class="opt" type="button" data-ok>ML 플랫폼 (SageMaker, Azure ML 등)</button>
         <button class="opt" type="button" data-why="SaaS 업무 앱은 AI 모델 학습 환경이 아닙니다. 모델 개발과 배포 도구를 제공하는 계층이 따로 있습니다.">SaaS 업무 애플리케이션</button>
       </div>
-      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>학습, 배포, 레지스트리를 묶어 제공하는 것이 ML 플랫폼입니다. 사전 구축은 호출, 플랫폼은 학습, 파운데이션 서비스는 대형 모델 활용으로 구분하세요. 내 데이터로 학습하면 플랫폼.</p></div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>학습, 배포, 레지스트리를 묶어 제공하는 것이 ML 플랫폼입니다. 사전 구축은 호출, 파운데이션 서비스는 대형 모델 활용, 플랫폼은 학습으로 구분하세요. 내 데이터로 학습하면 플랫폼.</p></div>
     </div>
     <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>클라우드 AI 서비스 선택에 대한 설명으로 옳지 않은 것은? (AWS AI Practitioner 유형)</p>
       <div class="opts">
@@ -1009,14 +1054,14 @@ print(dict(groups))
 <section class="lesson" id="l5">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
   <h2>실험 관리와 피처 스토어</h2>
-  <p class="hook">모델 코드는 ML 시스템 전체에서 작은 부분일 뿐이라는 지적이 있습니다. 나머지는 데이터, 설정, 서빙, 모니터링입니다.</p>
+  <p class="hook">모델 코드는 ML 시스템 전체에서 작은 부분일 뿐이라는 지적이 있습니다. 나머지는 데이터, 설정, 서빙, 모니터링입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l5-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 40%"></span>"진짜최종"만 쌓이면 <b>그 모델</b>을 다시 못 만든다</a><a href="#l5-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span>레시피, 재료, 오븐까지 <b>전부</b> 적어 둔다</a><a href="#l5-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span>코드, 데이터, 설정, 점수를 <b>한 실행</b>으로 묶는다</a><a href="#l5-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 40%"></span>이름은 같은데 학습은 20, 서빙은 <b>30</b></a><a href="#l5-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 60%"></span>예측하던 때보다 <b>뒤의 값</b>은 가리고 학습한다</a><a href="#l5-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span>평가를 <b>통과한 모델만</b> 등록한다</a><a href="#l5-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span><b>스키마 검증</b>이 약하면 엉뚱한 값이 들어온다</a><a href="#l5-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 60%"></span>여러 번 돌려 고른 1등에는 <b>운</b>도 섞여 있다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>&quot;지난달 그 모델이 제일 좋았는데 어떻게 만들었더라?&quot; 노트북 파일명이 final_v3_진짜최종.ipynb로 쌓이는 팀은 같은 성능을 다시 낼 수 없습니다. 감사나 사고 조사에서 &quot;이 모델은 어떤 데이터로 만들었나&quot;에 답하지 못하면, 책임 있는 AI도 할 수 없습니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l5-c0" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>&quot;지난달 그 모델이 제일 좋았는데 어떻게 만들었더라?&quot; 노트북 파일명이 final_v3_진짜최종.ipynb로 쌓이는 팀은 같은 성능을 다시 낼 수 없습니다. 감사나 사고 조사에서 &quot;이 모델은 어떤 데이터로 만들었나&quot;에 답하지 못하면, 책임 있는 AI도 할 수 없습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>요리 연구 노트와 같습니다. 레시피(코드), 재료와 분량(데이터), 오븐 온도와 도구(환경)를 전부 적어야 같은 맛을 다시 냅니다. 실험 추적은 매번의 시도 기록이고, 모델 레지스트리는 정식 메뉴판입니다. 다만 요리는 재료 상태가 매번 조금씩 달라도 넘어갈 수 있지만, 모델은 난수 시드(무작위 값의 출발점) 하나만 달라도 결과가 달라질 수 있습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l5-c1" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p>요리 연구 노트와 같습니다. 레시피(코드), 재료와 분량(데이터), 오븐 온도와 도구(환경)를 전부 적어야 같은 맛을 다시 냅니다. 실험 추적은 매번의 시도 기록이고, 모델 레지스트리는 정식 메뉴판입니다. 다만 요리는 재료 상태가 매번 조금씩 달라도 넘어갈 수 있지만, 모델은 난수 시드(무작위 값의 출발점) 하나만 달라도 결과가 달라질 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1055,18 +1100,23 @@ with mlflow.start_run():
     mlflow.sklearn.log_model(model, name="m")
 </code></pre>
     <p>위 코드는 흐름을 보여 주는 예시입니다(model은 미리 학습해 둔 모델, 실행 확인 못 함). MLflow 3부터는 모델 이름을 <code>name=</code>으로 넘기고, 옛 <code>artifact_path=</code>는 사용 중단 예고 상태입니다(MLflow 3 공식 이전 안내, 2026-12 확인).</p>
-    <p>핵심은 <b>한 번의 실행(run)에 코드 커밋, 데이터 버전, 파라미터, 지표, 모델 파일이 함께 묶이는 것</b>입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l5-c2" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx-->핵심은 <b>한 번의 실행(run)에 코드 커밋, 데이터 버전, 파라미터, 지표, 모델 파일이 함께 묶이는 것</b>입니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>Git은 코드 버전 관리용이라 대용량 데이터와 모델을 관리하기에는 맞지 않습니다. 데이터 버전은 별도 도구가 필요합니다. 또 코드만 같아도 데이터나 라이브러리 버전이 다르면 결과가 달라집니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l5-c7" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>몇 번 돌렸는지도 적어야 하는 이유</h3>
+<p>실험 기록에는 점수만이 아니라 <b>몇 번 시도했는지</b>도 남깁니다. 많이 돌릴수록 1등 점수가 저절로 높아지기 때문입니다.</p>
+<p><b>가상 예시</b> 설정을 바꿔 가며 여러 번 실험했는데, 사실 모든 설정의 실력이 똑같이 80%라고 하겠습니다. 100문제로 재면 어떤 때는 77점, 어떤 때는 84점이 나옵니다. 실력이 아니라 어떤 문제가 걸렸느냐의 차이입니다. 그중 가장 높은 점수만 고르면 이렇게 됩니다.</p>
+<div class="tbl"><table><tr><th>실험 횟수</th><th>1등 점수(평균)</th><th>부풀려진 몫</th></tr><tr><td>1번</td><td>80.0점</td><td>0점</td></tr><tr><td>5번</td><td>84.6점</td><td>4.6점</td></tr><tr><td><b>20번</b></td><td><b>87.2점</b></td><td><b>7.2점</b></td></tr><tr><td>100번</td><td>89.4점</td><td>9.4점</td></tr></table></div>
+<p>아무것도 나아지지 않았는데 20번 돌리면 1등은 87점입니다. 이 표는 실험마다 운이 서로 상관없다고 보고 계산한 평균입니다. 같은 문제로 계속 재면 점수들이 함께 움직여 부풀려지는 폭이 이보다 작을 때가 많습니다. 그래도 방향은 같습니다.</p>
+<p>그래서 두 가지를 지킵니다. 고를 때 쓰지 않은 시험 세트로 1등을 <b>한 번 더</b> 재고, 보고할 때는 "20번 중 1등"이라고 함께 적습니다. 이 현상(승자의 저주)과 기록기를 작게 만드는 실습은 <a href="aiback.html#l9">AI 백엔드 책 레슨 9</a>에 있습니다.</p><div class="cx-play" data-cx="l5"><label for="l5-in">실험 횟수를 늘려 보세요 (모든 설정의 진짜 실력은 80점)</label><input id="l5-in" type="range" min="1" max="100" step="1" value="20"><output for="l5-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">피처 스토어와 학습-서빙 편향</div>
     <p><b>오프라인 스토어</b>는 과거 전체 이력(데이터 웨어하우스, 레이크)으로 학습 데이터를 만듭니다. <b>온라인 스토어</b>는 키-값 DB처럼 밀리초 단위로 최신 피처를 줍니다. 같은 정의가 두 저장소에 똑같이 맞춰집니다.</p>
     <p><b>학습-서빙 편향(training-serving skew)</b>은 학습 때와 서빙 때 피처 계산이 달라 성능이 떨어지는 문제입니다. 손계산 예를 봅시다. 고객 최근 구매액이 [10, 20, 30]일 때입니다.</p>
     <ul class="plain">
       <li>학습(데이터 과학자가 SQL로 계산): 평균 = (10+20+30)/3 = 20</li>
-      <li>서빙(엔지니어가 다시 구현): 최근 1건만 사용 = 30</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c3" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx-->서빙(엔지니어가 다시 구현): 최근 1건만 사용 = 30</li>
     </ul>
-    <p>같은 이름의 피처가 20과 30으로 달라서, 모델이 학습한 것과 다른 입력을 받습니다. 피처 스토어는 정의를 한 곳에 두어 이를 막습니다. 또 <b>시점 정확성(point-in-time correctness)</b>도 제공합니다. 학습할 때 예측 시점 이후의 값이 새어 들어가지 않게(데이터 누수 방지), 과거 시점 기준으로 조인(두 표를 이어 붙이기)하는 기능입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l5-c4" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx-->같은 이름의 피처가 20과 30으로 달라서, 모델이 학습한 것과 다른 입력을 받습니다. 피처 스토어는 정의를 한 곳에 두어 이를 막습니다. 또 <b>시점 정확성(point-in-time correctness)</b>도 제공합니다. 학습할 때 예측 시점 이후의 값이 새어 들어가지 않게(데이터 누수 방지), 과거 시점 기준으로 조인(두 표를 이어 붙이기)하는 기능입니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>학습-서빙 편향은 &quot;시간이 지나 데이터 분포가 변하는 드리프트&quot;와 다릅니다. 편향은 배포 첫날부터 코드가 서로 달라서 생기고, 드리프트는 세상이 변해서 서서히 생깁니다.</div>
   </div>
 
@@ -1074,7 +1124,7 @@ with mlflow.start_run():
     <ul class="plain">
       <li><b>파이프라인</b>: 데이터 수집 → 검증 → 전처리 → 학습 → 평가 → 등록 → 배포를 단계(DAG, 방향 비순환 그래프)로 정해 둡니다. 도구 예는 Airflow, Kubeflow Pipelines, SageMaker Pipelines입니다.</li>
       <li><b>오케스트레이터</b>(파이프라인 지휘 도구)는 순서, 의존성, 재시도, 스케줄, 실패 알림을 관리합니다.</li>
-      <li><b>모델 레지스트리</b>: 평가를 통과한 모델만 등록하고, 단계(스테이징 → 운영)와 승인 이력을 기록합니다. 도구마다 표시 방식이 다릅니다. MLflow는 고정된 단계(Staging, Production) 기능을 사용 중단 예고로 돌리고, 버전에 붙였다 옮기는 별칭(alias, 예: champion)과 태그를 권합니다. 개념은 같고 이름표를 옮겨 다는 방식으로 바뀐 것입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c5" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>모델 레지스트리</b>: 평가를 통과한 모델만 등록하고, 단계(스테이징 → 운영)와 승인 이력을 기록합니다. 도구마다 표시 방식이 다릅니다. MLflow는 고정된 단계(Staging, Production) 기능을 사용 중단 예고로 돌리고, 버전에 붙였다 옮기는 별칭(alias, 예: champion)과 태그를 권합니다. 개념은 같고 이름표를 옮겨 다는 방식으로 바뀐 것입니다.</li>
     </ul>
     <div class="tbl"><table>
       <tr><th>수준(구글 모형)</th><th>특징</th></tr>
@@ -1086,7 +1136,7 @@ with mlflow.start_run():
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>Uber Palette 메타 스토어 재설계</b>Uber는 Michelangelo 위의 피처 스토어 Palette가 쓰는 메타데이터 저장소에서 2021년에 사고가 있었다고 밝혔습니다. 원인 중 하나는 약한 스키마 검증이었고, 2024년 1월 기술 블로그에 공개했습니다. 이후 저장소를 다시 설계했습니다. 교훈은 피처 스토어의 정의와 스키마도 코드처럼 검증하고 버전 관리해야 한다는 점입니다.<small class="src">출처: Uber Engineering Blog, Palette Meta Store Journey (2024.1)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l5-c6" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>Uber Palette 메타 스토어 재설계</b>Uber는 Michelangelo 위의 피처 스토어 Palette가 쓰는 메타데이터 저장소에서 2021년에 사고가 있었다고 밝혔습니다. 원인 중 하나는 약한 스키마 검증이었고, 2024년 1월 기술 블로그에 공개했습니다. 이후 저장소를 다시 설계했습니다. 교훈은 피처 스토어의 정의와 스키마도 코드처럼 검증하고 버전 관리해야 한다는 점입니다.<small class="src">출처: Uber Engineering Blog, Palette Meta Store Journey (2024.1)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1105,16 +1155,16 @@ def run(seed):
 m1, X = run(0)
 m2, _ = run(0)
 m3, _ = run(1)
-</code></pre></li>
+</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>make_classification</code>은 연습용 가짜 데이터를 만듭니다. 200줄, 특성 20칸짜리 표 X와 정답 0·1이 든 y가 나옵니다.</li><li><code>random_state=seed</code>는 무작위로 뽑는 순서를 정하는 번호입니다. 번호가 같으면 200줄이 모두 똑같이 나옵니다.</li><li><code>def run(seed)</code>는 데이터를 만들고 학습까지 한 뒤 모델과 X를 돌려주는 함수입니다.</li><li>m1과 m2는 시드 0, m3만 시드 1입니다. <code>_</code>는 "받지만 쓰지 않겠다"는 이름입니다.</li></ol></details><!--/cx--></li>
         <li>계수가 같은지 확인합니다. <pre class="code"><code>print("같은 시드:", np.allclose(m1.coef_, m2.coef_))
 print("다른 시드:", np.allclose(m1.coef_, m3.coef_))
-</code></pre><span class="out">예상 결과: 같은 시드: True / 다른 시드: False</span></li>
+</code></pre><span class="out">예상 결과: 같은 시드: True / 다른 시드: False</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>coef_</code>는 학습이 정한 계수 20개입니다. 컴퓨터가 구한 첫 계수는 시드 0에서 −0.102, 시드 1에서 −0.273입니다.</li><li><code>np.allclose</code>는 두 줄의 숫자가 아주 작은 오차 안에서 모두 같은지 묻습니다. 하나라도 다르면 거짓입니다.</li><li>m1과 m2는 20개가 모두 같아 True, m1과 m3는 첫 칸부터 달라 False입니다.</li><li>여기서 시드가 바꾼 것은 <b>데이터</b>입니다. 같은 코드에 다른 데이터를 넣으면 다른 모델이 나온다는 뜻입니다.</li></ol></details><!--/cx--></li>
         <li>모델을 파일로 저장하고 다시 불러와 같은 예측을 하는지 봅니다. <pre class="code"><code>joblib.dump(m1, "model_v1.joblib")
 back = joblib.load("model_v1.joblib")
 print((back.predict(X) == m1.predict(X)).all())
-</code></pre><span class="out">예상 결과: True (현재 폴더에 model_v1.joblib 파일이 생깁니다)</span></li>
+</code></pre><span class="out">예상 결과: True (현재 폴더에 model_v1.joblib 파일이 생깁니다)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>dump</code>는 모델을 파일에 써 넣고, <code>load</code>는 파일에서 되살립니다.</li><li><code>predict(X)</code>는 200줄마다 0이나 1을 답합니다. 되살린 모델과 원래 모델의 답을 한 줄씩 견주면 참이 200개 나옵니다.</li><li><code>.all()</code>은 모두 참일 때만 True입니다. 199개만 같아도 False입니다.</li><li>저장된 것은 계수와 절편 같은 학습 결과입니다. 데이터도, 어떤 시드였는지도 파일 이름만 봐서는 알 수 없습니다. 그래서 다음의 메모가 필요합니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 파일 이름을 model_v2.joblib로 저장하고 어떤 시드와 데이터 버전으로 만들었는지 메모 파일에 같이 적어 보세요. 이것이 가장 작은 모델 레지스트리입니다. joblib 파일은 믿을 수 있는 출처의 것만 여세요.</p>
+      <p class="try"><b>바꿔 보기</b> 파일 이름을 model_v2.joblib로 저장하고 어떤 시드와 데이터 버전으로 만들었는지 메모 파일에 같이 적어 보세요. 이것이 가장 작은 모델 레지스트리입니다. joblib 파일은 믿을 수 있는 출처의 것만 여세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>메모는 이렇게 적는다 · 가상 예시</b><br>파일: model_v2.joblib<br>만든 날과 사람: 12월 24일, 나<br>코드: practice5.py, 커밋 a1b2c3d(가상)<br>데이터: make_classification, 200줄, 시드 1<br>환경: (여기에 파이썬과 scikit-learn의 실제 버전 번호)<br>설정: max_iter 200<br>점수: 시험 데이터 없음, 아직 안 잼<br>상태: 연습용, 쓰지 않음</p><ol><li>코드, 데이터, 환경이 한 줄씩 있습니다. 이 셋이 있으면 파일을 잃어버려도 다시 만들 수 있습니다.</li><li>점수를 안 쟀으면 안 쟀다고 적습니다. 빈칸으로 두면 나중에 잊은 것인지 안 잰 것인지 모릅니다.</li><li>환경을 적는 까닭은 joblib 파일이 다른 버전의 라이브러리에서는 안 열리거나 결과가 달라질 수 있기 때문입니다.</li><li>버전은 <code>import sklearn; print(sklearn.__version__)</code>으로 봅니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>시드가 같으면 결과가 같고, 다르면 달라진다는 것이 재현성의 핵심입니다. 코드뿐 아니라 시드와 데이터 버전도 기록해야 합니다. 저장했다가 불러와도 예측이 같으니, 파일 하나가 모델의 한 버전이 됩니다.</p></details>
     </div>
   </div>
@@ -1129,7 +1179,7 @@ print((back.predict(X) == m1.predict(X)).all())
       <p>배포 첫날부터 성능이 낮습니다. 용의자는 (가) 데이터 드리프트 (나) 학습-서빙 편향 (다) 컨셉 드리프트입니다. 단서가 있습니다. 학습에서는 최근 30일 평균 주문액을 쓰고, 서빙 코드는 최근 7일 평균을 씁니다. 주문액이 30일 중 앞 23일은 각 10, 최근 7일은 각 30일 때 두 값을 계산하고 문제를 설명하세요.</p>
       <details><summary>힌트 1</summary><p>30일 평균 = (23×10 + 7×30)/30 입니다.</p></details>
       <details><summary>힌트 2</summary><p>7일 평균은 최근 7일만 봅니다.</p></details>
-      <details class="ans"><summary>모범 답안</summary><p>30일 평균 = (230 + 210)/30 = 440/30 ≈ <b>14.7</b>, 7일 평균 = <b>30</b>. 같은 피처 이름인데 값이 두 배 가까이 달라서, 모델이 학습한 것과 다른 입력이 들어갑니다. 이것이 학습-서빙 편향입니다. 피처 정의를 피처 스토어 한 곳에 두어 해결합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>30일 평균 = (230 + 210)/30 = 440/30 ≈ <b>14.7</b>, 7일 평균 = <b>30</b>. 같은 피처 이름인데 값이 두 배 넘게 달라서, 모델이 학습한 것과 다른 입력이 들어갑니다. 이것이 학습-서빙 편향입니다. 피처 정의를 피처 스토어 한 곳에 두어 해결합니다.</p></details>
     </div>
   </div>
 
@@ -1190,26 +1240,26 @@ print((back.predict(X) == m1.predict(X)).all())
 <section class="lesson" id="l6">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
   <h2>배포 전략</h2>
-  <p class="hook">배포 한 번 잘못해서 45분 만에 수천억 원이 사라진 회사가 있습니다.</p>
+  <p class="hook">배포 한 번 잘못해서 45분 만에 수천억 원이 사라진 회사가 있습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l6-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 80%"></span>새 메뉴는 <b>일부 테이블</b>에만 먼저 내 본다</a><a href="#l6-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span>초당 2명이 30초씩 머물면 안에는 평소 <b>60명</b></a><a href="#l6-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span>만들어만 보고 손님에게 <b>안 내면</b> 섀도 배포</a><a href="#l6-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 80%"></span>모아서 할지, 바로 할지, <b>기기 안</b>에서 할지</a><a href="#l6-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 100%"></span>딱 맞추면 10대, 여유를 두면 <b>15대</b></a><a href="#l6-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span>늘릴지 되돌릴지, <b>숫자 기준</b>을 먼저 정한다</a><a href="#l6-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span>덜 끝난 배포 하나로 45분에 약 <b>4억 4천만 달러</b> 손실</a><a href="#l6-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 100%"></span>조금만 내보내면 안전한 대신 <b>늦게</b> 알아챈다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>노트북에서 잘 돌던 모델을 그대로 서비스에 올리면 문제가 생길 수 있습니다. 응답이 느리거나, 트래픽(접속량)이 몰려 서버가 멈추거나, 새 모델이 오히려 나빠져도 모르고 지나갈 수 있습니다. 어떻게 서빙(서비스로 내보내 답을 내기)하고, 어떻게 안전하게 교체하며, 문제가 생기면 어떻게 되돌릴지를 미리 정해 두어야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>식당 새 메뉴 출시와 같습니다. 전체 손님에게 한 번에 내놓기보다 일부 테이블에서 먼저 시험하고(카나리), 반응이 나쁘면 옛 메뉴로 돌아갑니다(롤백). 다만 메뉴는 손님 반응이 바로 보이지만, 모델은 정답(라벨)이 늦게 오는 경우가 많습니다. 그래서 좋은지 나쁜지 판단하는 데 시간이 걸립니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l6-c0" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>식당 새 메뉴 출시와 같습니다. 전체 손님에게 한 번에 내놓기보다 일부 테이블에서 먼저 시험하고(카나리), 반응이 나쁘면 옛 메뉴로 돌아갑니다(롤백). 다만 메뉴는 손님 반응이 바로 보이지만, 모델은 정답(라벨)이 늦게 오는 경우가 많습니다. 그래서 좋은지 나쁜지 판단하는 데 시간이 걸립니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">추론 방식</span>. 배치, 실시간(온라인), 스트리밍, 엣지(기기 안) 중에서 얼마나 빨리 답해야 하는지와 비용을 보고 고릅니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c3" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><span class="term">추론 방식</span>. 배치, 실시간(온라인), 스트리밍, 엣지(기기 안) 중에서 얼마나 빨리 답해야 하는지와 비용을 보고 고릅니다.</li>
       <li><span class="term">점진적 배포</span>. 블루그린, 카나리, 섀도, A/B로 위험을 줄이며 새 모델을 내보내고, 문제가 생기면 롤백합니다.</li>
       <li><span class="term">CI/CD/CT</span>. 코드를 합치고 배포하는 일을 자동화하는 것(CI/CD)에 모델 재학습(Continuous Training)을 더한 것이 ML의 특징입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 점심시간 식당에 초당 2명씩 손님이 오고 한 명이 식사하는 시간이 평균 30초라면, 식당 안에는 평소 2 × 30 = 60명이 앉아 있습니다. 좌석이 40개면 줄이 생깁니다.</p><p>새 메뉴를 전 테이블에 한꺼번에 내지 않고 한 테이블에만 먼저 내보고 반응을 보는 것이 <b>카나리 배포</b>이고, 주방에서 새 메뉴를 만들어 보기만 하고 손님에게는 내지 않는 것이 <b>섀도 배포</b>입니다. 좌석 수를 늘리고 줄이는 일이 <b>오토스케일링</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l6-c1" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 점심시간 식당에 초당 2명씩 손님이 오고 한 명이 식사하는 시간이 평균 30초라면, 식당 안에는 평소 2 × 30 = 60명이 앉아 있습니다. 좌석이 40개면 줄이 생깁니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l6-c2" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx-->새 메뉴를 전 테이블에 한꺼번에 내지 않고 한 테이블에만 먼저 내보고 반응을 보는 것이 <b>카나리 배포</b>이고, 주방에서 새 메뉴를 만들어 보기만 하고 손님에게는 내지 않는 것이 <b>섀도 배포</b>입니다. 좌석 수를 늘리고 줄이는 일이 <b>오토스케일링</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1240,7 +1290,7 @@ print((back.predict(X) == m1.predict(X)).all())
     <div class="formula">동시 처리 중 요청 수 = 처리량(요청/초) × 지연(초)<small>리틀의 법칙입니다. 서버가 동시에 견뎌야 하는 요청 수를 계산합니다.</small></div>
     <p>초당 100건, 요청당 0.2초라면 평균 100 × 0.2 = <b>20건</b>이 동시에 처리 중입니다. 복제본(같은 모델 서버의 복사본) 1개가 초당 10건을 처리한다면 필요한 복제본 수는 다음과 같습니다.</p>
     <ul class="plain">
-      <li>정확히 맞추면 100 ÷ 10 = 10개입니다. 하지만 목표 사용률 70%로 여유를 두면 100 ÷ (10 × 0.7) = 14.3 → <b>15개</b>(올림)</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c4" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->정확히 맞추면 100 ÷ 10 = 10개입니다. 하지만 목표 사용률 70%로 여유를 두면 100 ÷ (10 × 0.7) = 14.3 → <b>15개</b>(올림)</li>
       <li>이것이 <b>오토스케일링</b>(서버 수 자동 조절)의 계산 기준입니다. 트래픽이 줄면 복제본도 줄여 비용을 아낍니다.</li>
     </ul>
     <p><b>절충</b>: 배칭(여러 요청을 묶어 한 번에 추론)은 처리량과 GPU 효율을 올립니다. 하지만 묶는 동안 기다리므로 지연이 늘어납니다. 빠른 응답이 중요한 서비스는 작은 배치를, 처리량이 중요한 서비스는 큰 배치를 씁니다.</p>
@@ -1258,12 +1308,16 @@ print((back.predict(X) == m1.predict(X)).all())
     <ul class="plain">
       <li><b>CI</b>: 코드와 데이터 검증, 모델 테스트를 자동으로 실행합니다. <b>CD</b>: 학습 파이프라인과 모델 서비스를 자동으로 배포합니다. <b>CT</b>: 새 데이터가 생기거나 성능이 떨어지면 자동으로 다시 학습합니다.</li>
       <li><b>롤백</b>: 이전 모델 버전을 레지스트리에 보관해 두고, 지표가 기준선(임계값)을 넘어 나빠지면 자동 또는 수동으로 되돌립니다. 모델뿐 아니라 피처와 설정도 함께 되돌려야 합니다.</li>
-      <li><b>판정 기준은 미리 숫자로</b>: 카나리를 늘릴지 되돌릴지는 배포 전에 정한 기준(오류율, 지연, 사업 지표 하한)으로 정합니다. 지연은 평균이 아니라 <b>p95, p99</b>(100건 중 느린 쪽 5건, 1건이 겪는 시간)를 봅니다. 평균이 0.2초여도 p99가 3초면 100명 중 1명은 3초를 기다립니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c5" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>판정 기준은 미리 숫자로</b>: 카나리를 늘릴지 되돌릴지는 배포 전에 정한 기준(오류율, 지연, 사업 지표 하한)으로 정합니다. 지연은 평균이 아니라 <b>p95, p99</b>(100건 중 느린 쪽 5건, 1건이 겪는 시간)를 봅니다. 평균이 0.2초여도 p99가 3초면 100명 중 1명은 3초를 기다립니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l6-c7" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>카나리는 얼마나 열고, 언제까지 볼까</h3>
+<p>카나리 5%면 안전하다고 하지만, 손님이 적은 서비스에서는 5%로는 <b>아무것도 알 수 없을</b> 때가 있습니다. <b>가상 예시</b>로 옛 모델은 요청의 1%, 새 모델은 3%를 실패한다고 하고 5%만 10분 동안 보내 보겠습니다.</p>
+<div class="tbl"><table><tr><th>10분, 5%</th><th>초당 240건</th><th>초당 2건</th></tr><tr><td>받은 요청</td><td>7,200건</td><td>60건</td></tr><tr><td>새 모델의 실패</td><td><b>216건</b></td><td><b>1.8건</b></td></tr><tr><td>옛 모델이었다면</td><td>72건</td><td>0.6건</td></tr><tr><td>1,000건까지</td><td>약 83초</td><td>약 2시간 47분</td></tr></table></div>
+<p>큰 서비스는 216건과 72건이라 바로 보입니다. 작은 서비스는 한두 건 차이라 나빠진 것인지 우연인지 가릴 수 없습니다. 카나리에서 조용했다는 말은 "괜찮다"가 아니라 "아직 못 봤다"일 수 있습니다.</p>
+<p>그래서 비율과 함께 <b>몇 건을 볼 때까지</b> 기다릴지 정합니다. 여기서는 1,000건을 기준으로 삼았습니다(설명을 위해 정한 수입니다). 작은 서비스라면 비율을 높이거나 더 오래 지켜봅니다. 사용자가 다치면 안 되는 일이라면 먼저 섀도로 충분히 모아 볼 수 있습니다.</p><div class="cx-play" data-cx="l6"><label for="l6-in">초당 2건인 서비스에서 카나리 비율을 바꿔 보세요 (%)</label><input id="l6-in" type="range" min="1" max="100" step="1" value="5"><output for="l6-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>Knight Capital의 배포 사고</b>2012년 8월 1일 Knight Capital은 새 소프트웨어 배포가 완전하지 않은 상태에서 약 45분간 4백만 건이 넘는 체결(거래 성사)을 일으켰습니다. 회사 발표 기준 약 4억 4천만 달러 손실을 입었습니다. SEC는 배포 실패로 생긴 자동 경보 97건이 있었으나 대응이 없었다고 밝혔고, 1,200만 달러 과징금을 부과했습니다. 교훈은 배포 자동화, 검증, 경보에 대한 대응, 즉시 롤백 절차가 함께 있어야 한다는 점입니다.<small class="src">출처: SEC 보도자료 2013-222, Knight Capital 8-K(2012), Fortune(2012.8.2)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l6-c6" aria-hidden="true" style="background-image:url(img/mlops-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>Knight Capital의 배포 사고</b>2012년 8월 1일 Knight Capital은 새 소프트웨어 배포가 완전하지 않은 상태에서 약 45분간 4백만 건이 넘는 체결(거래 성사)을 일으켰습니다. 회사 발표 기준 약 4억 4천만 달러 손실을 입었습니다. SEC는 배포 실패로 생긴 자동 경보 97건이 있었으나 대응이 없었다고 밝혔고, 1,200만 달러 과징금을 부과했습니다. 교훈은 배포 자동화, 검증, 경보에 대한 대응, 즉시 롤백 절차가 함께 있어야 한다는 점입니다.<small class="src">출처: SEC 보도자료 2013-222, Knight Capital 8-K(2012), Fortune(2012.8.2)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1274,16 +1328,16 @@ print((back.predict(X) == m1.predict(X)).all())
         <li>초당 요청과 지연으로 동시 요청 수(리틀의 법칙)를 구합니다. <pre class="code"><code>import math
 rps, latency = 240, 0.25
 print("동시 요청:", rps * latency)
-</code></pre><span class="out">예상 결과: 동시 요청: 60.0</span></li>
+</code></pre><span class="out">예상 결과: 동시 요청: 60.0</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>rps</code>는 초당 요청 수(requests per second), <code>latency</code>는 요청 하나에 걸리는 시간(초)입니다. 쉼표로 두 이름에 한꺼번에 값을 넣었습니다.</li><li>240 × 0.25 = 60. 한 요청이 0.25초 머무니, 어느 순간을 찍어도 직전 0.25초 동안 들어온 60건이 안에 있습니다.</li><li>60.0처럼 소수점이 붙은 것은 0.25가 소수라 결과도 소수로 나왔기 때문입니다.</li></ol></details><!--/cx--></li>
         <li>복제본 한 개가 초당 20건을 처리하고 목표 사용률이 60%일 때, 필요한 개수를 올림으로 구합니다. <pre class="code"><code>per_replica, target = 20, 0.6
 need = math.ceil(rps / (per_replica * target))
 print("복제본 수:", need)
-</code></pre><span class="out">예상 결과: 복제본 수: 20</span></li>
+</code></pre><span class="out">예상 결과: 복제본 수: 20</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>복제본 하나가 초당 20건을 처리하지만 60%만 쓰기로 했으니 실제로 맡기는 양은 20 × 0.6 = 12건입니다.</li><li>240 ÷ 12 = 20. 딱 떨어져 올릴 것이 없습니다.</li><li><code>math.ceil</code>은 올림입니다. 14.3대가 필요하면 14대로는 모자라니 15대로 올립니다.</li><li>여유를 두지 않으면 240 ÷ 20 = 12대입니다. 8대는 갑자기 몰릴 때를 위한 여유입니다.</li></ol></details><!--/cx--></li>
         <li>카나리 비율을 늘려 가며 새 모델에 가는 트래픽을 봅니다. <pre class="code"><code>for rate in (0.05, 0.25, 1.0):
     print("카나리", rate, "-&gt;", rps * rate, "rps")
-</code></pre><span class="out">예상 결과: 12.0, 60.0, 240.0 rps</span></li>
+</code></pre><span class="out">예상 결과: 12.0, 60.0, 240.0 rps</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>for rate in (…)</code>은 비율 세 개를 차례로 꺼냅니다.</li><li>240 × 0.05 = 12, 240 × 0.25 = 60, 240 × 1.0 = 240입니다.</li><li>앞 단계와 이어 보면, 새 모델도 복제본 하나가 12건을 맡으니 5%일 때는 새 복제본 1대, 25%일 때는 5대면 됩니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> rps를 500으로, target을 0.8로 바꿔 복제본 수가 어떻게 변하는지 먼저 손으로 계산하고 코드로 확인해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> rps를 500으로, target을 0.8로 바꿔 복제본 수가 어떻게 변하는지 먼저 손으로 계산하고 코드로 확인해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>분모부터 구합니다. 20 × 0.8 = 16건.</li><li>500 ÷ 16 = 31.25이고, 31대면 31 × 16 = 496건으로 4건이 모자랍니다. 그래서 32대입니다.</li><li>target을 0.6으로 두었다면 500 ÷ 12 = 41.7, 곧 42대입니다. 목표를 0.8로 높여 10대를 아낀 셈입니다.</li><li>대신 여유가 줄었습니다. 32대가 전부 힘껏 돌면 초당 640건, 42대면 840건까지 버팁니다. 요청이 700건으로 뛰는 날이 있다면 32대는 밀리기 시작합니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>500 ÷ (20 × 0.8) = 31.25이므로 올림해서 32개입니다. 목표 사용률을 높이면 서버는 줄지만, 갑자기 트래픽이 몰릴 때 여유가 줄어드는 절충이 있습니다.</p></details>
     </div>
   </div>
@@ -1360,14 +1414,14 @@ print("복제본 수:", need)
 <section class="lesson" id="l7">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
   <h2>모니터링과 드리프트</h2>
-  <p class="hook">검색어로 독감 유행을 알아맞히던 서비스가 2012~13 독감 시즌에는 공식 집계의 약 두 배를 예측했습니다. 서버는 멀쩡했습니다.</p>
+  <p class="hook">검색어로 독감 유행을 알아맞히던 서비스가 2012~13 독감 시즌에는 공식 집계의 약 두 배를 예측했습니다. 서버는 멀쩡했습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l7-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 0%"></span>작년 지도로 달린다. 엔진은 멀쩡한데 <b>길이</b> 바뀌었다</a><a href="#l7-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span>똑같이 더운데 덜 사 먹는다. <b>컨셉 드리프트</b></a><a href="#l7-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span>구간별 차이를 모으니 PSI <b>0.241</b>. 주의 구간 끝자락</a><a href="#l7-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 0%"></span>두 누적선이 가장 벌어진 만큼이 <b>D = 0.2</b></a><a href="#l7-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 20%"></span>정답이 늦게 오면 <b>대리 지표</b>부터 본다</a><a href="#l7-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span>경보가 너무 많으면 사람이 <b>무시하게</b> 된다</a><a href="#l7-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span>2012~13 시즌 독감 예측은 공식 집계의 <b>약 두 배</b></a><a href="#l7-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 20%"></span>하루치는 출렁이고, <b>한 달 평균</b>은 늦게 내려간다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>일반 소프트웨어는 고장 나면 에러가 납니다. 하지만 ML 모델은 <b>조용히 나빠집니다</b>. 서버는 정상이고 응답도 빠른데 예측이 점점 틀려지는 일이 흔합니다. 세상이 변하면 어제 배운 규칙이 오늘은 맞지 않기 때문입니다.</p><p>그래서 시스템 상태와 따로, 데이터와 예측의 품질을 계속 지켜봐야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>작년 지도로 운전하는 내비게이션과 같습니다. 엔진(서버)은 멀쩡하고 화면도 잘 뜨지만, 새로 생긴 길과 막힌 길을 몰라 틀린 안내를 합니다. 지도는 새로 받으면 되지만, 모델은 무엇이 바뀌었는지(입력인지 규칙인지)부터 진단해야 알맞은 처방이 나옵니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l7-c0" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>작년 지도로 운전하는 내비게이션과 같습니다. 엔진(서버)은 멀쩡하고 화면도 잘 뜨지만, 새로 생긴 길과 막힌 길을 몰라 틀린 안내를 합니다. 지도는 새로 받으면 되지만, 모델은 무엇이 바뀌었는지(입력인지 규칙인지)부터 진단해야 알맞은 처방이 나옵니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1379,7 +1433,7 @@ print("복제본 수:", need)
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 아이스크림 가게가 &quot;기온이 높을수록 많이 팔린다&quot;는 규칙으로 주문량을 정합니다. 올해 유난히 더운 날이 많아져 기온 분포가 작년과 달라졌다면 입력이 변한 것입니다. 이때 규칙은 아직 맞을 수도 있습니다.</p><p>반대로 기온은 같은데 건강 열풍으로 사람들이 아이스크림을 덜 먹기 시작했다면, 입력은 그대로인데 기온과 판매량의 관계가 바뀐 것입니다. 앞의 경우가 <b>데이터 드리프트</b>, 뒤의 경우가 <b>컨셉 드리프트</b>입니다. 두 경우 모두 서버는 멀쩡하므로 따로 감시해야 합니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 아이스크림 가게가 &quot;기온이 높을수록 많이 팔린다&quot;는 규칙으로 주문량을 정합니다. 올해 유난히 더운 날이 많아져 기온 분포가 작년과 달라졌다면 입력이 변한 것입니다. 이때 규칙은 아직 맞을 수도 있습니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l7-c1" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx-->반대로 기온은 같은데 건강 열풍으로 사람들이 아이스크림을 덜 먹기 시작했다면, 입력은 그대로인데 기온과 판매량의 관계가 바뀐 것입니다. 앞의 경우가 <b>데이터 드리프트</b>, 뒤의 경우가 <b>컨셉 드리프트</b>입니다. 두 경우 모두 서버는 멀쩡하므로 따로 감시해야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1413,26 +1467,31 @@ print("복제본 수:", need)
       <li>낮음: (0.3−0.5) × ln(0.6) = (−0.2)(−0.511) = 0.102</li>
       <li>중간: 0 × ln(1) = 0</li>
       <li>높음: (0.4−0.2) × ln(2) = (0.2)(0.693) = 0.139</li>
-      <li>합계 PSI ≈ <b>0.241</b></li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c2" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx-->합계 PSI ≈ <b>0.241</b></li>
     </ul>
     <p>관례적 해석(업계 경험칙)은 0.1 미만 안정, 0.1~0.25 주의, 0.25 초과 큰 변화입니다. 0.241은 주의 구간의 끝자락입니다. 이 기준은 법칙이 아니라 조직이 정합니다.</p>
-    <p><b>KS 검정(Kolmogorov-Smirnov)</b>은 연속형 변수(키처럼 이어진 값)에서 두 누적분포(CDF)의 최대 차이 D를 봅니다. 위 표의 누적은 기준 0.5, 0.8, 1.0 / 현재 0.3, 0.6, 1.0이므로 차이는 0.2, 0.2, 0 → <b>D = 0.2</b>입니다. D가 클수록, 표본이 많을수록 p값이 작아집니다. p값이 작으면 분포가 다르다고 판단합니다. 범주형(종류로 나뉜 값)에는 카이제곱 검정을 씁니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l7-c3" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><b>KS 검정(Kolmogorov-Smirnov)</b>은 연속형 변수(키처럼 이어진 값)에서 두 누적분포(CDF)의 최대 차이 D를 봅니다. 위 표의 누적은 기준 0.5, 0.8, 1.0 / 현재 0.3, 0.6, 1.0이므로 차이는 0.2, 0.2, 0 → <b>D = 0.2</b>입니다. D가 클수록, 표본이 많을수록 p값이 작아집니다. p값이 작으면 분포가 다르다고 판단합니다. 범주형(종류로 나뉜 값)에는 카이제곱 검정을 씁니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>표본이 매우 크면 아주 작은 차이도 통계적으로 유의(우연이 아니라고 볼 만함)해집니다. 유의한 것과 실무에서 중요한 것은 다르므로 효과 크기(PSI, D)도 함께 봅니다.</div>
   </div>
 
   <div class="blk"><div class="lab">지표 종류, 정답 지연, 재학습, 경보, 사고 대응</div>
     <ul class="plain">
       <li><b>운영 지표</b>는 지연, 오류율, 처리량, GPU·메모리 같은 서버 건강 상태입니다. <b>모델 지표</b>는 정확도, 재현율, 예측 분포, 입력 분포, 데이터 품질(결측, 범위)입니다.</li>
-      <li><b>정답 지연(delayed labels)</b>: 대출 부도처럼 정답이 몇 달 뒤에 옵니다. 그동안은 정답 없이 볼 수 있는 대리 지표(입력 드리프트, 예측 분포 변화, 사용자 행동)를 감시합니다. 정답이 오면 성능을 나중에 확인합니다. 일부를 뽑아 사람이 직접 라벨을 붙이는 방법도 씁니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c4" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><b>정답 지연(delayed labels)</b>: 대출 부도처럼 정답이 몇 달 뒤에 옵니다. 그동안은 정답 없이 볼 수 있는 대리 지표(입력 드리프트, 예측 분포 변화, 사용자 행동)를 감시합니다. 정답이 오면 성능을 나중에 확인합니다. 일부를 뽑아 사람이 직접 라벨을 붙이는 방법도 씁니다.</li>
       <li><b>재학습 트리거</b>(재학습을 시작하는 조건): 일정 주기, 성능이 기준 아래로 하락, 드리프트가 기준 초과, 새 데이터가 일정량 쌓임. 드리프트가 곧 재학습은 아닙니다. 원인을 진단하고 새 모델이 실제로 더 나은지 검증한 뒤 교체합니다.</li>
-      <li><b>경보 설계</b>: 임계값(경보를 울릴 기준선)은 영향의 크기를 보고 정합니다. 심각도 등급(즉시 호출 vs 일일 보고), 담당자, 대응 절차(런북)를 붙입니다. 경보가 너무 많으면 사람들이 경보를 무시하게 되는데, 이를 경보 피로(alert fatigue)라고 합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c5" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>경보 설계</b>: 임계값(경보를 울릴 기준선)은 영향의 크기를 보고 정합니다. 심각도 등급(즉시 호출 vs 일일 보고), 담당자, 대응 절차(런북)를 붙입니다. 경보가 너무 많으면 사람들이 경보를 무시하게 되는데, 이를 경보 피로(alert fatigue)라고 합니다.</li>
       <li><b>사고 대응</b>: 탐지 → 격리·완화(롤백, 안전 모드, 규칙 기반 대체) → 원인 분석 → 복구 → <b>사후 검토</b> 순서입니다. 사후 검토에서는 사람을 탓하지 않고 원인과 재발 방지책을 문서로 남깁니다.</li>
       <li><b>생성형 AI(LLM) 서비스라면</b>: 답이 글이라 정확도를 바로 셀 수 없습니다. 그래서 일부 응답을 뽑아 사람이나 심사용 모델이 채점하고, 근거 없는 답(환각) 비율, 거절 비율, 사용자 평가, 토큰 비용, 지연을 함께 봅니다. 사업자가 모델 버전을 바꾸면 같은 프롬프트의 답이 달라지므로, 버전을 고정하고 바꿀 때마다 평가 세트를 다시 돌립니다. 요청 한 건의 흐름을 따라가는 추적(트레이싱)은 <a href="aiback.html#l10">aiback.html#l10</a>에 있습니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l7-c7" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>며칠 치를 모아서 볼까</h3>
+<p>성능을 볼 때는 최근 며칠 치를 모아 평균을 냅니다. 이 길이를 창이라고 합니다. <b>가상 예시</b>로 하루 100건의 정답이 들어오고, 정확도 90%이던 모델이 어느 날부터 70%로 떨어졌다고 하겠습니다. 경보는 평균이 85% 아래로 내려가면 울립니다.</p>
+<p>7일 창이라면 첫날에는 (90 × 6 + 70) ÷ 7 ≈ 87.1%라 조용합니다. 둘째 날에는 (90 × 5 + 70 × 2) ÷ 7 ≈ 84.3%라 울립니다.</p>
+<div class="tbl"><table><tr><th>창</th><th>알아채는 날</th><th>멀쩡한 날 헛경보</th></tr><tr><td>1일</td><td>1일째</td><td>4.0%</td></tr><tr><td><b>7일</b></td><td><b>2일째</b></td><td>0.1% 미만</td></tr><tr><td>14일</td><td>4일째</td><td>0.1% 미만</td></tr><tr><td>30일</td><td>8일째</td><td>0.1% 미만</td></tr></table></div>
+<p>30일 창은 나쁜 날이 8일 쌓여야 울립니다. 그렇다고 하루치만 보면, 모델이 멀쩡해도 100건 중 맞힌 것이 85건에 못 미치는 날이 우연히 4%쯤 나옵니다. 한 달에 한 번꼴로 헛경보가 울리는 셈이고, 이런 지표가 수십 개면 경보 피로가 됩니다.</p>
+<p>알아채는 날은 하루하루의 흔들림을 빼고 평균으로 계산한 값입니다. 하루 건수가 적을수록 흔들림이 커지니 창을 더 길게 잡습니다. 짧은 창은 큰 사고용, 긴 창은 서서히 나빠지는 것용으로 <b>둘을 함께</b> 두기도 합니다.</p><div class="cx-play" data-cx="l7"><label for="l7-in">창의 길이를 바꿔 보세요 (90%에서 70%로 떨어진 모델)</label><input id="l7-in" type="range" min="1" max="30" step="1" value="7"><output for="l7-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>Google Flu Trends의 과대 예측</b>Lazer 등은 2014년 Science 논문에서 Google Flu Trends가 2012~13 시즌에 인플루엔자 유사 질환 진료 비율을 CDC 집계의 약 두 배로 예측했다고 보고했습니다. 2011~12 시즌에도 50% 넘게 과대 예측했다고 밝혔습니다. 또 몇 주 늦은 CDC 자료만 써도 더 잘 맞았다고 지적했습니다. 교훈은 입력 분포 변화를 감시하고, 실제 정답 자료로 주기적으로 바로잡아야 한다는 점입니다.<small class="src">출처: D. Lazer, R. Kennedy, G. King, A. Vespignani, The Parable of Google Flu, Science 343 (2014)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l7-c6" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>Google Flu Trends의 과대 예측</b>Lazer 등은 2014년 Science 논문에서 Google Flu Trends가 2012~13 시즌에 인플루엔자 유사 질환 진료 비율을 CDC 집계의 약 두 배로 예측했다고 보고했습니다. 2011~12 시즌에도 50% 넘게 과대 예측했다고 밝혔습니다. 또 몇 주 늦은 CDC 자료만 써도 더 잘 맞았다고 지적했습니다. 교훈은 입력 분포 변화를 감시하고, 실제 정답 자료로 주기적으로 바로잡아야 한다는 점입니다.<small class="src">출처: D. Lazer, R. Kennedy, G. King, A. Vespignani, The Parable of Google Flu, Science 343 (2014)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1447,20 +1506,20 @@ now = rng.normal(0.5, 1, 5000)
 q = [0, .2, .4, .6, .8, 1]
 edges = np.quantile(train, q)
 edges[0], edges[-1] = -np.inf, np.inf
-</code></pre></li>
+</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>default_rng(0)</code>은 시드 0으로 고정한 난수 뽑기입니다. <code>normal(0, 1, 5000)</code>은 평균 0, 표준편차 1인 종 모양에서 5,000개를 뽑습니다.</li><li>컴퓨터가 뽑은 처음 세 값은 0.126, −0.132, 0.640입니다. now는 평균만 0.5로 옮겨 뽑았습니다.</li><li><code>quantile</code>은 순서대로 세웠을 때 20%, 40% … 자리의 값을 찾습니다. 여기서는 −0.845, −0.279, 0.254, 0.847입니다. 이 네 칼로 자르면 train이 다섯 구간에 1,000개씩 들어갑니다.</li><li>마지막 줄은 양 끝을 −∞와 ∞로 바꿉니다. now에는 train의 최댓값보다 큰 값이 있을 수 있는데, 끝을 막아 두면 그 값이 어느 칸에도 안 들어가기 때문입니다.</li></ol></details><!--/cx--></li>
         <li>구간별 비율을 구해 PSI를 계산합니다. <pre class="code"><code>e = np.histogram(train, edges)[0] / len(train)
 a = np.histogram(now, edges)[0] / len(now)
 psi = np.sum((a - e) * np.log(a / e))
 print("PSI:", round(psi, 3))
-</code></pre><span class="out">예상 결과: PSI: 0.251 (약 0.25. 0.25 근처이므로 큰 변화 경계)</span></li>
+</code></pre><span class="out">예상 결과: PSI: 0.251 (약 0.25. 0.25 근처이므로 큰 변화 경계)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>histogram</code>은 구간마다 몇 개가 들었는지 셉니다. <code>[0]</code>은 그 개수만 꺼낸다는 뜻이고, 5,000으로 나누면 비율입니다.</li><li>e는 다섯 칸 모두 0.2입니다. 0.126은 −0.279와 0.254 사이라 셋째 칸으로 들어갔습니다.</li><li>a는 0.085, 0.127, 0.179, 0.232, 0.377입니다. 오른쪽으로 옮겼으니 뒤 칸이 붐빕니다.</li><li>첫 칸: (0.085 − 0.2) × ln(0.085 ÷ 0.2) = (−0.115) × (−0.856) = 0.098.</li><li>나머지는 0.033, 0.002, 0.005, 0.112이고 모두 더하면 0.251입니다. 대부분이 <b>양 끝 두 칸</b>에서 나왔습니다.</li></ol></details><!--/cx--></li>
         <li>두 누적분포의 최대 차이 KS D를 구합니다. <pre class="code"><code>xs = np.sort(np.concatenate([train, now]))
 def cdf(s):
     return np.searchsorted(np.sort(s), xs, "right") / len(s)
 d = np.abs(cdf(train) - cdf(now)).max()
 print("KS D:", round(d, 3))
-</code></pre><span class="out">예상 결과: KS D: 0.218 (약 0.22)</span></li>
+</code></pre><span class="out">예상 결과: KS D: 0.218 (약 0.22)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>concatenate</code>로 두 묶음을 잇고 <code>sort</code>로 줄을 세워 1만 개의 눈금을 만듭니다.</li><li><code>cdf(s)</code>는 눈금마다 "s 가운데 이 값 이하가 몇 %인가"를 답합니다. <code>searchsorted</code>는 정렬된 줄에서 그 값이 들어갈 자리를 찾는데, 자리 번호가 곧 이하인 개수입니다.</li><li>1만 개의 눈금에서 두 비율의 차이를 구하고 <code>max</code>로 가장 큰 것만 남깁니다.</li><li>가장 벌어진 곳은 눈금 0.168입니다. train은 57.2%가 그 이하인데 now는 35.4%뿐입니다. 57.2 − 35.4 = 21.8%p, 곧 0.218입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> now의 평균을 0.1과 1.0으로 바꿔 PSI가 어떻게 달라지는지 확인해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> now의 평균을 0.1과 1.0으로 바꿔 PSI가 어떻게 달라지는지 확인해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>평균 0.1: 다섯 칸의 비율이 0.167, 0.175, 0.205, 0.216, 0.237입니다. 0.2에서 조금씩만 벗어나 PSI는 0.017입니다.</li><li>평균 1.0: 첫 칸은 0.034로 비고 마지막 칸은 0.569로 붐벼 PSI는 0.873입니다.</li><li>이동은 0.1에서 0.5로 5배인데 PSI는 0.017에서 0.251로 약 15배입니다. 차이와 로그를 곱하니, 변화가 작을 때는 대략 제곱으로 커집니다. 뽑기의 흔들림이 없다면 0.009에서 0.221로 약 25배입니다. 0.1 쪽 값에 표본 5,000개의 우연이 섞여 15배로 보입니다.</li><li>그래서 PSI가 두 배라고 분포가 두 배 움직인 것은 아닙니다. KS D는 0.068, 0.218, 0.394로 훨씬 완만하게 커집니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>평균 이동 0.1이면 PSI 약 0.02(안정), 0.5면 약 0.25, 1.0이면 약 0.87입니다. 이동이 클수록 PSI가 커집니다. KS D도 약 0.07, 0.22, 0.39로 함께 커집니다. 숫자는 난수 시드가 같을 때의 값이며, 환경에 따라 끝자리가 조금 다를 수 있습니다.</p></details>
     </div>
   </div>
@@ -1536,14 +1595,14 @@ print("KS D:", round(d, 3))
 <section class="lesson" id="l8">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
   <h2>공정성·설명가능성·프라이버시</h2>
-  <p class="hook">같은 위험 예측 도구를 두고 한쪽은 편향됐다고, 다른 쪽은 공정하다고 주장했고, 두 주장 모두 수학적으로 틀리지 않았습니다.</p>
+  <p class="hook">같은 위험 예측 도구를 두고 한쪽은 편향됐다고, 다른 쪽은 공정하다고 주장했고, 두 주장 모두 수학적으로 틀리지 않았습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l8-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 40%"></span>전체 평균이 좋아도 <b>한 학교만</b> 불리한지 살핀다</a><a href="#l8-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span>A반 20명 중 10명, B반 6명. 비율 <b>0.6</b></a><a href="#l8-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span>과거의 차별이 <b>데이터에 그대로</b> 담긴다</a><a href="#l8-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 40%"></span>갚을 사람 중 승인된 비율은 둘 다 <b>75%</b></a><a href="#l8-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 60%"></span>그런데 승인율은 <b>42%와 31%</b>로 다르다</a><a href="#l8-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span>사람이 <b>도장만</b> 찍으면 감독이 아니다</a><a href="#l8-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span>최대 오류율이 밝은 피부 남성 <b>0.8%</b>, 어두운 피부 여성 <b>34.7%</b></a><a href="#l8-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 60%"></span>동전으로 답을 섞어도 <b>전체 비율</b>은 되살린다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>채용, 대출, 의료처럼 사람의 삶을 가르는 결정에 AI를 쓰면, 평균 정확도가 높아도 특정 집단에게만 불리할 수 있습니다. 또 &quot;AI가 그렇게 판단했다&quot;만으로는 거절당한 사람에게 이유를 설명할 수 없습니다. 학습 데이터에서 개인정보가 새어 나올 수도 있습니다.</p><p>그래서 책임 있는 AI는 공정성, 설명가능성, 프라이버시를 재고 관리할 수 있는 항목으로 만듭니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>시험 채점의 공정성 점검과 같습니다. 전체 평균 점수가 좋아도 특정 학교 학생만 불리하지 않은지(공정성), 채점 기준표를 공개할 수 있는지(설명가능성), 답안지에 적힌 이름을 가려 두는지(프라이버시)를 따로 살핍니다. 다만 공정하다는 말의 뜻이 하나가 아닙니다. 그래서 어느 기준으로 공정하다고 할지부터 사회적 합의가 필요합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l8-c0" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>시험 채점의 공정성 점검과 같습니다. 전체 평균 점수가 좋아도 특정 학교 학생만 불리하지 않은지(공정성), 채점 기준표를 공개할 수 있는지(설명가능성), 답안지에 적힌 이름을 가려 두는지(프라이버시)를 따로 살핍니다. 다만 공정하다는 말의 뜻이 하나가 아닙니다. 그래서 어느 기준으로 공정하다고 할지부터 사회적 합의가 필요합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1555,7 +1614,7 @@ print("KS D:", round(d, 3))
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 장학금 AI가 A반 20명 중 10명(50%), B반 20명 중 6명(30%)을 뽑았습니다. 비율은 6 ÷ 10 = 0.6으로 0.8 아래입니다. 숫자만 보면 B반이 불리합니다.</p><p>그런데 &quot;정말 자격 있는 학생 중 뽑힌 비율&quot;이 두 반에서 같다면 어떨까요? 반별로 자격 있는 학생 수가 다르면, 이 두 기준은 서로 어긋날 수 있습니다. 앞의 기준이 <b>인구통계적 동등성</b>, 뒤의 기준이 <b>기회 균등</b>입니다. 어느 쪽을 공정이라 할지는 상황에 맞춰 정하고, 그 기준을 밝혀야 합니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l8-c1" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p><b>가상 예시</b> 장학금 AI가 A반 20명 중 10명(50%), B반 20명 중 6명(30%)을 뽑았습니다. 비율은 6 ÷ 10 = 0.6으로 0.8 아래입니다. 숫자만 보면 B반이 불리합니다.</p><p>그런데 &quot;정말 자격 있는 학생 중 뽑힌 비율&quot;이 두 반에서 같다면 어떨까요? 반별로 자격 있는 학생 수가 다르면, 이 두 기준은 서로 어긋날 수 있습니다. 앞의 기준이 <b>인구통계적 동등성</b>, 뒤의 기준이 <b>기회 균등</b>입니다. 어느 쪽을 공정이라 할지는 상황에 맞춰 정하고, 그 기준을 밝혀야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1568,7 +1627,7 @@ print("KS D:", round(d, 3))
 
   <div class="blk"><div class="lab">편향의 원천과 공정성 지표 손계산</div>
     <ul class="plain">
-      <li><b>역사적 편향</b>: 과거의 차별이 데이터에 그대로 담깁니다. <b>표집 편향</b>: 특정 집단의 데이터가 적게 모입니다. <b>측정·라벨 편향</b>: 대리 변수나 주관적 라벨을 씁니다(예: 체포 기록을 범죄의 대리로 사용). <b>집계 편향</b>: 서로 다른 집단에 하나의 모델을 똑같이 적용합니다. <b>피드백 루프</b>: 모델의 결정이 다음 데이터를 만듭니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c2" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><b>역사적 편향</b>: 과거의 차별이 데이터에 그대로 담깁니다. <b>표집 편향</b>: 특정 집단의 데이터가 적게 모입니다. <b>측정·라벨 편향</b>: 대리 변수나 주관적 라벨을 씁니다(예: 체포 기록을 범죄의 대리로 사용). <b>집계 편향</b>: 서로 다른 집단에 하나의 모델을 똑같이 적용합니다. <b>피드백 루프</b>: 모델의 결정이 다음 데이터를 만듭니다.</li>
       <li>민감 속성(성별, 인종 등)을 빼도 <b>대리 변수</b>(우편번호 등)가 같은 정보를 대신 전해서 편향이 남습니다.</li>
     </ul>
     <p>대출 승인 모델을 봅시다. 집단 A, B는 각 100명입니다. A는 실제 상환 가능자가 40명, B는 20명입니다. TP는 상환 가능자를 맞게 승인한 수이고, FP는 상환 불가자를 잘못 승인한 수입니다. 모델 결과는 다음과 같습니다.</p>
@@ -1578,8 +1637,8 @@ print("KS D:", round(d, 3))
       <tr><td class="id">B (가능 20, 불가 80)</td><td>15</td><td>16</td></tr>
     </table></div>
     <ul class="plain">
-      <li><b>인구통계적 동등성(Demographic Parity)</b>: 승인율이 같아야 합니다. A = 42/100 = 0.42, B = 31/100 = 0.31. 차이 0.11, 비율 0.31/0.42 = 0.74. 이 비율이 0.8 미만이면 흔히 쓰는 80% 규칙(four-fifths rule)에 걸립니다. <b>불충족</b>.</li>
-      <li><b>기회 균등(Equal Opportunity)</b>: 진짜 양성(실제 상환 가능자)의 TPR(진짜 양성 중 맞게 승인한 비율)이 같아야 합니다. A = 30/40 = 0.75, B = 15/20 = 0.75. <b>충족</b>.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c4" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>인구통계적 동등성(Demographic Parity)</b>: 승인율이 같아야 합니다. A = 42/100 = 0.42, B = 31/100 = 0.31. 차이 0.11, 비율 0.31/0.42 = 0.74. 이 비율이 0.8 미만이면 흔히 쓰는 80% 규칙(four-fifths rule)에 걸립니다. <b>불충족</b>.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c3" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><b>기회 균등(Equal Opportunity)</b>: 진짜 양성(실제 상환 가능자)의 TPR(진짜 양성 중 맞게 승인한 비율)이 같아야 합니다. A = 30/40 = 0.75, B = 15/20 = 0.75. <b>충족</b>.</li>
       <li><b>균등화 오즈(Equalized Odds)</b>: TPR과 FPR(진짜 음성 중 잘못 승인한 비율)이 모두 같아야 합니다. FPR A = 12/60 = 0.20, B = 16/80 = 0.20. <b>충족</b>.</li>
       <li><b>예측 일치성(정밀도 동등)</b>: 승인된 사람 중 실제 상환 가능자의 비율이 같아야 합니다. A = 30/42 = 0.71, B = 15/31 = 0.48. <b>불충족</b>.</li>
     </ul>
@@ -1598,14 +1657,19 @@ print("KS D:", round(d, 3))
       <li><b>모델 카드</b>: 모델의 용도, 한계, 평가 결과(집단별 성능), 윤리적 고려를 정리한 문서입니다. <b>데이터시트</b>: 데이터셋의 출처, 수집 방법, 구성, 써도 되는 용도와 쓰면 안 되는 용도를 정리한 문서입니다. 모델 카드는 모델, 데이터시트는 데이터에 대한 문서입니다.</li>
       <li><b>차등 프라이버시(Differential Privacy)</b>: 한 사람의 데이터가 있든 없든 결과가 거의 같도록 노이즈를 더합니다. 개인을 얼마나 보호하는지가 수학으로 정의됩니다. 프라이버시 예산 ε이 작을수록 보호가 강하고 정확도는 떨어집니다.</li>
       <li><b>연합 학습(Federated Learning)</b>: 데이터를 한곳에 모으지 않습니다. 각 기기나 기관에서 학습한 결과(모델 업데이트)만 서버로 보내 합칩니다. 원본이 새어 나갈 위험은 줄지만, 업데이트에서 정보를 빼내는 공격이 가능합니다. 그래서 차등 프라이버시와 함께 쓰기도 합니다.</li>
-      <li><b>사람 개입(HITL)</b>: 위험이 큰 결정에서 사람이 검토하고 뒤집을 수 있게 하는 설계입니다. 다만 사람이 AI 결정을 그냥 승인만 하는 형식적 개입은 효과가 없습니다(자동화 편향, 곧 기계 판단을 그대로 믿는 경향).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c5" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>사람 개입(HITL)</b>: 위험이 큰 결정에서 사람이 검토하고 뒤집을 수 있게 하는 설계입니다. 다만 사람이 AI 결정을 그냥 승인만 하는 형식적 개입은 효과가 없습니다(자동화 편향, 곧 기계 판단을 그대로 믿는 경향).</li>
       <li><b>설명과 사람 검토는 법적 권리이기도 합니다</b>: 한국 개인정보 보호법 제37조의2(2024년 3월 15일 시행)는 사람이 끼지 않은 완전 자동화 결정에 대해 정보주체가 설명과 검토를 요구할 수 있게 하고, 권리나 의무에 중대한 영향을 주면 거부할 수 있게 합니다. EU의 GDPR 제22조도 비슷한 취지입니다. 그래서 국소 설명과 사람 개입 절차는 선택 기능이 아니라 준비해 둘 대응 수단입니다(<a href="forecast.html#l12">forecast.html#l12</a>).</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>연합 학습은 프라이버시를 <b>완전히 보장하지 않습니다</b>. 차등 프라이버시의 ε은 클수록 프라이버시가 약합니다. SHAP과 LIME은 모두 모델을 만든 뒤에 붙이는 사후(post-hoc) 설명입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l8-c7" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>노이즈를 섞고도 답을 알아내는 법</h3>
+<p>차등 프라이버시는 답에 노이즈를 더합니다. 그러면 결과도 망가지지 않을까요? 동전 설문으로 확인해 보겠습니다. 질문은 "숙제를 베낀 적이 있나요?"이고, 각자 몰래 동전을 던집니다. <b>앞면이면 솔직하게</b> 답하고, 뒷면이면 한 번 더 던져 앞면은 "네", 뒷면은 "아니요"라고 답합니다.</p>
+<p><b>가상 예시</b> 1,000명 중 200명(20%)이 베꼈다면, 평균적으로 500명이 솔직하게 답해 "네"가 100명, 나머지 500명은 동전 때문에 "네"가 250명, 모두 350명입니다. 조사하는 사람은 350명만 보고 거꾸로 풉니다. 350 − 250 = 100명이 솔직한 500명에서 나온 "네"이니 100 ÷ 500 = <b>20%</b>입니다.</p>
+<p>한 사람은 보호됩니다. "네"라고 했어도 동전 때문일 수 있어서입니다. 베낀 사람이 "네"라고 할 확률은 75%, 안 베낀 사람은 25%라 답 하나로 알 수 있는 것은 3배 차이까지입니다. 이 배수에 자연로그를 씌운 ln 3 ≈ 1.10이 바로 <b>ε</b>입니다.</p>
+<div class="tbl"><table><tr><th>솔직할 확률</th><th>ε</th><th>흔한 오차</th></tr><tr><td>10%</td><td>0.20</td><td>±15.8%p</td></tr><tr><td><b>50%</b></td><td><b>1.10</b></td><td>±3.0%p</td></tr><tr><td>90%</td><td>2.94</td><td>±1.5%p</td></tr></table></div>
+<p>오차는 1,000명에게 물었을 때 추정값이 보통 흔들리는 폭(표준오차)입니다. ε이 작을수록 한 사람은 잘 숨지만 전체 숫자가 흐려집니다. 사람이 많으면 흐려지는 폭이 줄어듭니다. 이것은 답마다 섞는 방식입니다. 모은 뒤 결과에 한 번 더하면 같은 ε에서 오차가 훨씬 작습니다. 모두가 규칙대로 답했을 때의 계산이고, 실제 제품은 더 정교한 방법을 씁니다.</p><div class="cx-play" data-cx="l8"><label for="l8-in">솔직하게 답할 확률을 바꿔 보세요 (%, 1,000명 조사)</label><input id="l8-in" type="range" min="5" max="95" step="5" value="50"><output for="l8-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>Gender Shades: 집단별 오류율 격차</b>Buolamwini와 Gebru는 2018년 상용 얼굴 성별 분류기 3종을 평가했습니다. 어두운 피부의 여성은 오류율이 최대 34.7%인 반면, 밝은 피부의 남성은 최대 0.8%라고 보고했습니다. 기존 벤치마크(성능 비교용) 데이터는 밝은 피부 비율이 79.6%(IJB-A), 86.2%(Adience)로 한쪽에 치우쳐 있었습니다. 교훈은 전체 평균 정확도가 아니라 집단별 성능을 따로 측정해야 한다는 점입니다.<small class="src">출처: J. Buolamwini, T. Gebru, Gender Shades, PMLR 81 (FAT* 2018); MIT News (2018.2)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l8-c6" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>Gender Shades: 집단별 오류율 격차</b>Buolamwini와 Gebru는 2018년 상용 얼굴 성별 분류기 3종을 평가했습니다. 어두운 피부의 여성은 오류율이 최대 34.7%인 반면, 밝은 피부의 남성은 최대 0.8%라고 보고했습니다. 기존 벤치마크(성능 비교용) 데이터는 밝은 피부 비율이 79.6%(IJB-A), 86.2%(Adience)로 한쪽에 치우쳐 있었습니다. 교훈은 전체 평균 정확도가 아니라 집단별 성능을 따로 측정해야 한다는 점입니다.<small class="src">출처: J. Buolamwini, T. Gebru, Gender Shades, PMLR 81 (FAT* 2018); MIT News (2018.2)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1619,17 +1683,17 @@ g = np.array([0]*100 + [1]*100)
 p = np.zeros(200, int)
 p[:30] = 1; p[40:52] = 1
 p[100:115] = 1; p[120:136] = 1
-</code></pre></li>
+</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>[1]*40</code>은 1을 40번 늘어놓은 줄입니다. y는 1이 40개, 0이 60개(여기까지 A), 1이 20개, 0이 80개(B)로 모두 200명입니다. 1은 실제로 갚을 수 있는 사람입니다.</li><li>g는 집단입니다. 앞의 100명은 0(A), 뒤의 100명은 1(B)입니다.</li><li>p는 모델의 승인입니다. 먼저 모두 0(거절)으로 두고 승인한 사람만 1로 바꿉니다.</li><li><code>p[:30]</code>은 0번부터 29번까지 30명, 갚을 수 있는 A라 TP 30입니다. <code>p[40:52]</code>는 12명, 못 갚는 A라 FP 12입니다.</li><li>B도 같습니다. 100~114번 15명이 TP, 120~135번 16명이 FP입니다. 순서는 표의 숫자를 맞추려고 정한 것일 뿐입니다.</li></ol></details><!--/cx--></li>
         <li>집단별 지표를 출력합니다. <pre class="code"><code>for k, name in ((0, "A"), (1, "B")):
     m = g == k
     sel = p[m].mean()
     tpr = p[m &amp; (y == 1)].mean()
     fpr = p[m &amp; (y == 0)].mean()
     print(name, round(sel, 2), round(tpr, 2), round(fpr, 2))
-</code></pre><span class="out">예상 결과: A 0.42 0.75 0.2 / B 0.31 0.75 0.2 (선택률, TPR, FPR 순)</span></li>
-        <li>출력을 보고 어떤 공정성 정의가 충족되는지 판단합니다.<span class="out">관찰할 점: TPR과 FPR은 같고 선택률만 다릅니다</span></li>
+</code></pre><span class="out">예상 결과: A 0.42 0.75 0.2 / B 0.31 0.75 0.2 (선택률, TPR, FPR 순)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>m = g == k</code>는 그 집단이면 참입니다. <code>p[m]</code>은 그 집단의 승인만 골라낸 줄입니다.</li><li>0과 1의 <code>mean()</code>은 1의 비율입니다. A의 선택률은 42 ÷ 100 = 0.42.</li><li><code>m &amp; (y == 1)</code>은 "그 집단이면서 갚을 수 있는 사람"입니다. A는 40명 중 30명이라 0.75, 이것이 TPR입니다.</li><li><code>y == 0</code>으로 바꾸면 FPR입니다. A는 60명 중 12명, 0.2.</li><li>B는 31 ÷ 100, 15 ÷ 20, 16 ÷ 80을 차례로 구한 것입니다.</li></ol></details><!--/cx--></li>
+        <li>출력을 보고 어떤 공정성 정의가 충족되는지 판단합니다.<span class="out">관찰할 점: TPR과 FPR은 같고 선택률만 다릅니다</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>코드가 없는 단계입니다. 출력 두 줄을 <b>세로로</b> 견주며 정의를 하나씩 대 봅니다.</p><p><b>이렇게 채운다</b><br>선택률 0.42와 0.31: 다르다 → 인구통계적 동등성 불충족<br>TPR 0.75와 0.75: 같다 → 기회 균등 충족<br>TPR도 FPR도 같다 → 균등화 오즈 충족</p><p>왜 선택률만 다를까요? 두 집단에 같은 잣대(갚을 사람의 75%, 못 갚을 사람의 20% 승인)를 댔는데 갚을 수 있는 사람의 수가 40명과 20명으로 다르기 때문입니다. A는 40 × 0.75 + 60 × 0.2 = 42명, B는 20 × 0.75 + 80 × 0.2 = 31명이 됩니다.</p><p>그러니 결론은 "공정하다"나 "불공정하다" 한마디가 아니라 "균등화 오즈로는 충족, 인구통계적 동등성으로는 불충족"이라고 <b>기준 이름을 붙여</b> 적습니다. 실제 데이터에서는 숫자가 딱 같은 일이 드물어, 얼마까지를 같다고 볼지도 미리 정합니다.</p></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> B 집단의 <code>p[100:115] = 1</code> 을 <code>p[100:110] = 1</code> 로 바꿔 실행해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> B 집단의 <code>p[100:115] = 1</code> 을 <code>p[100:110] = 1</code> 로 바꿔 실행해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>p[100:110]</code>은 10명입니다. 갚을 수 있는 B 가운데 승인된 사람이 15명에서 10명으로 줄었습니다.</li><li>선택률: (10 + 16) ÷ 100 = 0.26. TPR: 10 ÷ 20 = 0.5. FPR: 16 ÷ 80 = 0.2 그대로입니다.</li><li>TPR이 0.75와 0.5로 갈려 기회 균등이 깨졌고, TPR과 FPR이 둘 다 같아야 하는 균등화 오즈도 함께 깨졌습니다.</li><li>FPR만 보고 있었다면 아무 변화도 못 봤을 것입니다. 갚을 수 있는데 거절된 B는 5명에서 10명으로 두 배가 됐습니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>처음 결과는 TPR과 FPR이 같아 균등화 오즈를 만족하지만, 선택률은 0.42 대 0.31로 달라 인구통계적 동등성은 어긋납니다. 바꿔 보면 B의 선택률이 0.26, TPR이 0.5로 바뀌어 기회 균등도 깨집니다. 지표 하나만 보면 놓치는 것이 있다는 것을 숫자로 확인한 것입니다.</p></details>
     </div>
   </div>
@@ -1705,26 +1769,26 @@ p[100:115] = 1; p[120:136] = 1
 <section class="lesson" id="l9">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
   <h2>AI 보안</h2>
-  <p class="hook">사람 눈에는 똑같은 사진인데 모델은 전혀 다른 답을 내놓습니다. 사진에 눈에 안 띄는 잡음을 더했을 뿐입니다.</p>
+  <p class="hook">사람 눈에는 똑같은 사진인데 모델은 전혀 다른 답을 내놓습니다. 사진에 눈에 안 띄는 잡음을 더했을 뿐입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l9-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 80%"></span>경비, 금고 문, 신원 확인, 카메라를 <b>겹쳐</b> 둔다</a><a href="#l9-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span>"무료"를 "무.료"로 바꿔 필터를 <b>통과</b>한다</a><a href="#l9-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span>학습 때는 독을 섞고, 쓸 때는 <b>입력</b>으로 속인다</a><a href="#l9-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 80%"></span>0.4씩 움직였을 뿐인데 점수가 <b>1에서 −1로</b></a><a href="#l9-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 100%"></span>읽은 문서에 <b>숨은 지시</b>가 모델을 가로챈다</a><a href="#l9-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span>받아 온 모델 안에 <b>나쁜 코드</b>가 있을 수 있다</a><a href="#l9-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span>대화 봇 Tay는 공개 <b>하루 만에</b> 내려졌다</a><a href="#l9-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 100%"></span>제멋대로 잡음은 지워지고, <b>맞춘 잡음</b>은 쌓인다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>AI 시스템은 일반 소프트웨어의 약점에 더해 AI만의 공격 표면(공격받을 수 있는 부분)을 갖습니다. 학습 데이터에 독을 섞을 수 있습니다. 입력에 눈에 안 보이는 잡음을 더할 수 있습니다. 질의를 반복해 모델을 훔칠 수도 있고, 챗봇에게 규칙을 무시하라고 속일 수도 있습니다.</p><p>방어는 모델 한 곳만이 아니라 데이터, 모델, 배포, 운영 전 구간에 겹겹이 있어야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>은행 금고 보안과 같습니다. 입구 경비(입력 검증), 금고 문(접근 통제), 내부 직원 신원 확인(공급망), 감시 카메라(모니터링)를 겹쳐 둡니다. 다만 금고는 몸으로 들어오는 침입만 막으면 됩니다. 반면 AI는 허용된 정상 통로(질의)로 들어온 입력 자체가 공격이 될 수 있다는 점이 다릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l9-c0" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>은행 금고 보안과 같습니다. 입구 경비(입력 검증), 금고 문(접근 통제), 내부 직원 신원 확인(공급망), 감시 카메라(모니터링)를 겹쳐 둡니다. 다만 금고는 몸으로 들어오는 침입만 막으면 됩니다. 반면 AI는 허용된 정상 통로(질의)로 들어온 입력 자체가 공격이 될 수 있다는 점이 다릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">공격 시점으로 구분</span>. 학습 때 공격(중독, 백도어), 추론 때 공격(회피, 인젝션), 모델 자체를 노리는 공격(추출, 역전, 멤버십 추론)으로 나눕니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c2" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><span class="term">공격 시점으로 구분</span>. 학습 때 공격(중독, 백도어), 추론 때 공격(회피, 인젝션), 모델 자체를 노리는 공격(추출, 역전, 멤버십 추론)으로 나눕니다.</li>
       <li><span class="term">공급망 위험</span>. 외부 모델, 데이터, 패키지, 플러그인을 믿고 가져오면 그 안의 위험도 함께 들어옵니다.</li>
       <li><span class="term">방어 계층(defense in depth)</span>. 한 방어가 뚫려도 다음 방어가 막도록 여러 층을 둡니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 스팸 필터가 &quot;무료&quot;라는 단어가 들어오면 스팸으로 분류한다고 합시다. 공격자가 &quot;무.료&quot;나 &quot;공짜&quot;로 바꿔 쓰면 필터를 통과합니다. 모델은 그대로인데 입력만 살짝 바꿔 속인 것입니다.</p><p>이것이 곧 <b>회피 공격(적대적 예제)</b>입니다. 만약 공격자가 필터를 학습시키는 신고 데이터에 일부러 정상 메일을 스팸이라고 계속 신고했다면, 학습 단계를 노린 <b>데이터 중독</b>입니다. 공격하는 시점이 다릅니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l9-c1" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 스팸 필터가 &quot;무료&quot;라는 단어가 들어오면 스팸으로 분류한다고 합시다. 공격자가 &quot;무.료&quot;나 &quot;공짜&quot;로 바꿔 쓰면 필터를 통과합니다. 모델은 그대로인데 입력만 살짝 바꿔 속인 것입니다.</p><p>이것이 곧 <b>회피 공격(적대적 예제)</b>입니다. 만약 공격자가 필터를 학습시키는 신고 데이터에 일부러 정상 메일을 스팸이라고 계속 신고했다면, 학습 단계를 노린 <b>데이터 중독</b>입니다. 공격하는 시점이 다릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1749,14 +1813,19 @@ p[100:115] = 1; p[120:136] = 1
     <p>회피 공격을 손으로 따라가 봅니다. 선형 점수 s = w·x, w = (3, −2), x = (1, 1)이면 점수 s = 3−2 = 1(양성)입니다. 점수를 가장 크게 낮추려고 각 성분을 ε = 0.4만큼 w의 부호와 반대로 움직입니다(FGSM의 기본 아이디어).</p>
     <ul class="plain">
       <li>x′ = (1 − 0.4, 1 + 0.4) = (0.6, 1.4)</li>
-      <li>s′ = 3×0.6 − 2×1.4 = 1.8 − 2.8 = <b>−1.0</b> (음성으로 뒤집힘)</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c3" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx-->s′ = 3×0.6 − 2×1.4 = 1.8 − 2.8 = <b>−1.0</b> (음성으로 뒤집힘)</li>
       <li>점수 변화 = −ε × Σ|w| = −0.4 × 5 = −2. 차원이 클수록 작은 잡음이 모여 큰 변화를 만듭니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>회피는 <b>추론 시점</b>, 중독과 백도어는 <b>학습 시점</b>입니다. 백도어는 중독의 한 형태이지만, 트리거가 있을 때만 작동한다는 점이 다릅니다. 모델 추출은 모델을 훔치고, 모델 역전은 학습 데이터를 되살립니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l9-c7" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>같은 크기의 잡음인데 왜 하나만 위험할까</h3>
+<p>사진에는 늘 자잘한 잡음이 있지만 모델은 대개 잘 버팁니다. 그런데 공격자의 잡음은 크기가 같아도 통합니다. 차이는 <b>방향</b>입니다.</p>
+<p>계산이 쉽게 가중치가 모두 1인 선형 모델을 봅시다. 특성이 4개이고 각각 0.1씩 움직입니다. 아무렇게나 움직이면 +와 −가 섞여 대부분 서로 지워집니다. 가능한 16가지 중 점수가 가장 많이(−0.4) 떨어지는 것은 넷 다 −인 한 가지뿐이고, 6가지는 변화가 0입니다. 공격자는 바로 그 한 가지를 고릅니다.</p>
+<div class="tbl"><table><tr><th>특성 수</th><th>제멋대로</th><th>방향을 맞춤</th></tr><tr><td>4</td><td>0.2</td><td>0.4</td></tr><tr><td><b>100</b></td><td>1</td><td><b>10</b></td></tr><tr><td>10,000</td><td>10</td><td>1,000</td></tr></table></div>
+<p>제멋대로인 잡음의 변화는 보통 0.1 × √(특성 수)만큼입니다(표준편차). 맞춘 잡음은 0.1 × (특성 수)로 고스란히 쌓입니다. 특성이 100배가 되면 앞의 것은 10배, 뒤의 것은 100배가 됩니다. 그래서 칸이 많은 사진 같은 입력에서 작은 잡음이 힘을 얻습니다.</p>
+<p>방어할 때도 같은 점을 기억하세요. 무작위 잡음을 넣어 시험해 멀쩡했다고 공격에도 멀쩡하다는 뜻은 아닙니다. 실제 신경망은 직선이 아니고 가중치도 제각각이라 숫자는 이 표와 다릅니다. 신경망에서 방향을 찾는 식은 <a href="apps.html#l10">비전·강화학습 책 레슨 10</a>에서 다룹니다.</p><div class="cx-play" data-cx="l9"><label for="l9-in">특성 수를 늘려 보세요 (한 칸에 0.1씩, 원래 점수는 5)</label><input id="l9-in" type="range" min="1" max="400" step="1" value="100"><output for="l9-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">LLM 위협과 OWASP Top 10 개요</div>
-    <p>LLM은 지시와 데이터를 같은 텍스트로 받아서 둘을 구분하기 어렵습니다. 핵심 위협은 세 가지입니다. <b>프롬프트 인젝션</b>은 입력이나 외부 문서에 숨은 지시로 모델의 동작을 가로채는 것입니다(직접형과 간접형이 있습니다). <b>민감 정보 노출</b>은 학습 데이터, 시스템 프롬프트, 사내 문서가 새어 나가는 것입니다. <b>과도한 권한(Excessive Agency)</b>은 에이전트가 필요 이상의 도구와 권한을 가진 경우입니다. 오작동이나 공격이 있을 때 피해가 커집니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l9-c4" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->LLM은 지시와 데이터를 같은 텍스트로 받아서 둘을 구분하기 어렵습니다. 핵심 위협은 세 가지입니다. <b>프롬프트 인젝션</b>은 입력이나 외부 문서에 숨은 지시로 모델의 동작을 가로채는 것입니다(직접형과 간접형이 있습니다). <b>민감 정보 노출</b>은 학습 데이터, 시스템 프롬프트, 사내 문서가 새어 나가는 것입니다. <b>과도한 권한(Excessive Agency)</b>은 에이전트가 필요 이상의 도구와 권한을 가진 경우입니다. 오작동이나 공격이 있을 때 피해가 커집니다.</p>
     <div class="tbl"><table>
       <tr><th>OWASP LLM Top 10 (2025판)</th></tr>
       <tr><td>LLM01 Prompt Injection / LLM02 Sensitive Information Disclosure / LLM03 Supply Chain / LLM04 Data and Model Poisoning / LLM05 Improper Output Handling</td></tr>
@@ -1772,7 +1841,7 @@ p[100:115] = 1; p[120:136] = 1
 
   <div class="blk"><div class="lab">공급망, 방어 계층, 레드팀</div>
     <ul class="plain">
-      <li><b>공급망 위험</b>: 악성 사전학습 모델(pickle로 코드 실행), 오염된 공개 데이터셋, 약점이 있는 라이브러리와 플러그인이 있습니다. 대책은 출처와 해시 검증, 안전한 포맷(safetensors, ONNX), 모델과 데이터의 구성 목록(AI-BOM, SBOM), 사설 레지스트리입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c5" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>공급망 위험</b>: 악성 사전학습 모델(pickle로 코드 실행), 오염된 공개 데이터셋, 약점이 있는 라이브러리와 플러그인이 있습니다. 대책은 출처와 해시 검증, 안전한 포맷(safetensors, ONNX), 모델과 데이터의 구성 목록(AI-BOM, SBOM), 사설 레지스트리입니다.</li>
       <li><b>데이터 계층</b>: 접근 통제, 출처 검증, 이상한 샘플 찾기, 개인정보 최소화.</li>
       <li><b>모델 계층</b>: 적대적 학습(속이는 입력을 미리 학습), 입력 정제, 출력 필터, 속도 제한과 질의 감시(추출 방어), 차등 프라이버시.</li>
       <li><b>애플리케이션 계층</b>: 꼭 필요한 권한만 준 도구, 위험한 행동은 사람 승인, 출력 검증, 지시와 데이터 분리, 로그와 이상 탐지.</li>
@@ -1781,7 +1850,7 @@ p[100:115] = 1; p[120:136] = 1
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>Tay: 공개 하루 만에 내려진 대화 봇</b>Microsoft는 2016년 3월 23일 Twitter에 대화 봇 Tay를 공개했습니다. 출시 후 24시간 안에 일부 사용자가 계획적으로 Tay의 응답 능력을 악용하는 것을 알게 되어 3월 24일 내렸습니다. Microsoft 연구 책임자는 의도하지 않은 불쾌한 글에 대해 사과했습니다. 교훈은 사용자 입력에서 배우거나 반응하는 시스템에는 출시 전 악의적 입력에 대한 시험, 필터, 즉시 중단 수단이 필요하다는 점입니다.<small class="src">출처: TechCrunch(2016.3.24), PCWorld(2016.3.25), Microsoft 공식 입장 보도</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l9-c6" aria-hidden="true" style="background-image:url(img/mlops-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>Tay: 공개 하루 만에 내려진 대화 봇</b>Microsoft는 2016년 3월 23일 Twitter에 대화 봇 Tay를 공개했습니다. 출시 후 24시간 안에 일부 사용자가 계획적으로 Tay의 응답 능력을 악용하는 것을 알게 되어 3월 24일 내렸습니다. Microsoft 연구 책임자는 의도하지 않은 불쾌한 글에 대해 사과했습니다. 교훈은 사용자 입력에서 배우거나 반응하는 시스템에는 출시 전 악의적 입력에 대한 시험, 필터, 즉시 중단 수단이 필요하다는 점입니다.<small class="src">출처: TechCrunch(2016.3.24), PCWorld(2016.3.25), Microsoft 공식 입장 보도</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1797,16 +1866,16 @@ X, y = make_classification(
 m = LogisticRegression(max_iter=300).fit(X, y)
 x = X[:1]
 print(m.predict(x)[0], round(m.decision_function(x)[0], 2))
-</code></pre><span class="out">예상 결과: 1 2.93 (예측 1, 점수 약 2.93)</span></li>
+</code></pre><span class="out">예상 결과: 1 2.93 (예측 1, 점수 약 2.93)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>make_classification</code>으로 300줄, 특성 20칸짜리 연습용 데이터를 만들고 로지스틱 회귀를 학습합니다.</li><li><code>X[:1]</code>은 첫 줄 하나만, 표 모양을 지켜 꺼낸 것입니다.</li><li><code>decision_function</code>은 점수 w·x + b입니다. 20칸을 계수와 곱해 더하고 절편 b(0.29)를 더하니 2.93이 나왔습니다. 계수는 학습으로 컴퓨터가 정한 값이라 손으로 구하지는 않습니다.</li><li>점수가 0보다 크면 1, 작으면 0으로 답합니다. 2.93은 경계에서 꽤 안쪽입니다. 확률로 바꾸면 약 95%입니다.</li></ol></details><!--/cx--></li>
         <li>점수를 줄이는 방향(계수의 부호 반대)으로 모든 특성을 ε만큼 움직입니다. <pre class="code"><code>w = m.coef_[0]
 s = 1 if m.predict(x)[0] == 1 else -1
 for eps in (0.1, 0.3, 0.6):
     xa = x - s * eps * np.sign(w)
     print(eps, m.predict(xa)[0],
           round(m.decision_function(xa)[0], 2))
-</code></pre><span class="out">예상 결과: 0.1 1 2.11 / 0.3 1 0.47 / 0.6 0 -2.0 (ε=0.6에서 예측이 뒤집힘)</span></li>
+</code></pre><span class="out">예상 결과: 0.1 1 2.11 / 0.3 1 0.47 / 0.6 0 -2.0 (ε=0.6에서 예측이 뒤집힘)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>np.sign(w)</code>는 계수가 양수면 1, 음수면 −1입니다. s는 지금 예측이 1이면 1이라, <code>x - s * eps * sign(w)</code>는 모든 칸을 점수가 내려가는 쪽으로 eps만큼 옮깁니다.</li><li>한 칸이 줄이는 점수는 eps × |계수|입니다. 20칸을 모으면 eps × (절댓값의 합)이고, 이 모델에서 그 합은 8.21입니다.</li><li>0.1이면 2.93 − 0.82 = 2.11. 0.3이면 2.93 − 2.46 = 0.47. 아직 0보다 커서 답은 1입니다.</li><li>0.6이면 2.93 − 4.93 = −2.00. 0을 넘어가 답이 0으로 뒤집혔습니다.</li><li>뒤집히는 자리는 2.93 ÷ 8.21 ≈ 0.357입니다. eps가 이보다 크면 속고, 작으면 버팁니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> eps를 1.0 하나만 넣어 점수가 얼마나 더 내려가는지 보세요(약 -5.28). 20개 특성 모두를 조금씩 움직이는 것이 핵심입니다.</p>
+      <p class="try"><b>바꿔 보기</b> eps를 1.0 하나만 넣어 점수가 얼마나 더 내려가는지 보세요(약 -5.28). 20개 특성 모두를 조금씩 움직이는 것이 핵심입니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>2.93 − 1.0 × 8.21 = −5.28입니다. eps를 0.6에서 1.0으로 0.4 늘리니 8.21 × 0.4 ≈ 3.28이 더 내려갔습니다. 선형 모델이라 늘린 만큼 똑같은 비율로 내려갑니다.</li><li>방향의 힘을 보려고 크기는 0.6으로 두고 칸마다 부호를 아무렇게나 뽑아 2만 번 돌려 봤습니다. 답이 뒤집힌 것은 약 5%였습니다. 방향을 맞추면 단번에 뒤집히는 크기입니다.</li><li>이 숫자는 이 작은 모델과 이 한 줄에서 나온 값입니다. 다른 모델이나 다른 줄에서는 달라집니다. 허락받지 않은 남의 서비스에는 시험하지 않습니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>각 특성을 ε만큼만 바꿔도 점수 변화는 ε × (계수 절댓값의 합)으로 모입니다. 특성이 많을수록 작은 변화가 크게 쌓여 예측이 뒤집힙니다. 방어 방법으로는 입력 범위 검사, 적대적 학습, 이상한 입력 탐지가 있습니다.</p></details>
     </div>
   </div>
@@ -1883,14 +1952,14 @@ for eps in (0.1, 0.3, 0.6):
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
   <h2>규제와 표준</h2>
-  <p class="hook">법을 어기면 전 세계 매출의 7%까지 벌금이 나올 수 있습니다. 그런데 어떤 AI가 법이 말하는 위험한 AI인지는 누가 정할까요?</p>
+  <p class="hook">법을 어기면 전 세계 매출의 7%까지 벌금이 나올 수 있습니다. 그런데 어떤 AI가 법이 말하는 위험한 AI인지는 누가 정할까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l10-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:0% 0%"></span>통학버스는 엄격하게, <b>장난감 차</b>는 거의 규제 없이</a><a href="#l10-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span>같은 모델도 스팸엔 가볍게, <b>채용</b>엔 엄격하게</a><a href="#l10-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span>벌금 상한은 고정액과 매출 비율 중 <b>큰 쪽</b>. 중소기업은 작은 쪽</a><a href="#l10-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:100% 0%"></span>고위험이면 기록, <b>사람의 감독</b>, 평가가 따라온다</a><a href="#l10-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:0% 100%"></span>서비스로 내놓는 생성형 AI 결과물에는 <b>AI라고 표시</b>한다(예외 있음)</a><a href="#l10-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span>목록을 만들고, 등급을 나누고, <b>책임자</b>를 둔다</a><a href="#l10-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span>규제 <b>날짜는 바뀔 수 있다</b>. 구조부터 익힌다</a><a href="#l10-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:100% 100%"></span>중소기업이 아니면 금지 관행의 상한은 매출 <b>5억 유로</b>부터 커진다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>앞의 아홉 레슨의 기술(품질, 모니터링, 공정성, 보안)은 이제 법과 표준이 요구하는 사항이 되었습니다. 규제는 &quot;무엇을 증명해야 하는가&quot;를 정합니다. 표준은 &quot;어떻게 체계를 갖추는가&quot;를 알려 줍니다.</p><p>시험에서도 실무에서도 날짜, 등급, 의무를 구조로 기억해야 합니다. 법 조문 전체를 외우는 것이 아니라 큰 틀을 잡는 것이 목표입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>자동차 규제와 같습니다. 어린이 통학버스는 엄격한 기준(고위험), 일반 승용차는 기본 안전 기준, 장난감 자동차는 거의 규제가 없습니다. 위험이 클수록 검사와 책임이 무거워집니다. 다만 자동차는 종류가 눈에 보이지만, AI는 같은 모델이라도 어디에 쓰이느냐에 따라 등급이 바뀐다는 점이 다릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l10-c0" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:0% 0%"></span><!--/cx--><p>자동차 규제와 같습니다. 어린이 통학버스는 엄격한 기준(고위험), 일반 승용차는 기본 안전 기준, 장난감 자동차는 거의 규제가 없습니다. 위험이 클수록 검사와 책임이 무거워집니다. 다만 자동차는 종류가 눈에 보이지만, AI는 같은 모델이라도 어디에 쓰이느냐에 따라 등급이 바뀐다는 점이 다릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1902,7 +1971,7 @@ for eps in (0.1, 0.3, 0.6):
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 놀이공원에는 안전 기준이 있습니다. 회전목마는 간단한 점검만 받습니다. 롤러코스터는 키 제한과 안전장치 검사 같은 엄격한 기준을 따릅니다. 안전장치 없이 사람을 태우는 기구는 아예 운영할 수 없습니다. 같은 부품이라도 어디에 쓰이는지에 따라 기준이 달라집니다.</p><p>AI 규제도 같습니다. 같은 모델이라도 스팸 분류에 쓰면 가볍게, 채용 선별에 쓰면 엄격하게, 금지된 용도면 아예 못 씁니다. 이것이 곧 <b>용도에 따른 위험 기반 접근</b>입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 놀이공원에는 안전 기준이 있습니다. 회전목마는 간단한 점검만 받습니다. 롤러코스터는 키 제한과 안전장치 검사 같은 엄격한 기준을 따릅니다. 안전장치 없이 사람을 태우는 기구는 아예 운영할 수 없습니다. 같은 부품이라도 어디에 쓰이는지에 따라 기준이 달라집니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l10-c1" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span><!--/cx-->AI 규제도 같습니다. 같은 모델이라도 스팸 분류에 쓰면 가볍게, 채용 선별에 쓰면 엄격하게, 금지된 용도면 아예 못 씁니다. 이것이 곧 <b>용도에 따른 위험 기반 접근</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1924,9 +1993,9 @@ for eps in (0.1, 0.3, 0.6):
       <tr><td class="id">최소</td><td>스팸 필터, 게임 AI 등. 자율 규범</td></tr>
     </table></div>
     <ul class="plain">
-      <li><b>고위험 제공자 의무</b>: 위험관리 체계, 데이터 거버넌스, 기술 문서, 로그 기록, 사용자 정보 제공, <b>사람의 감독</b>, 정확성·견고성·사이버보안, 품질관리 체계, 적합성 평가, 시판 후 모니터링입니다. 적합성 평가는 기준을 지켰는지 확인받는 절차입니다. 이 책 레슨 2, 5, 7, 8, 9의 내용이 그대로 법적 요구가 됩니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c3" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:100% 0%"></span><!--/cx--><b>고위험 제공자 의무</b>: 위험관리 체계, 데이터 거버넌스, 기술 문서, 로그 기록, 사용자 정보 제공, <b>사람의 감독</b>, 정확성·견고성·사이버보안, 품질관리 체계, 적합성 평가, 시판 후 모니터링입니다. 적합성 평가는 기준을 지켰는지 확인받는 절차입니다. 이 책 레슨 2, 5, 7, 8, 9의 내용이 그대로 법적 요구가 됩니다.</li>
       <li><b>GPAI(범용 AI 모델) 의무</b>: 기술 문서, 저작권 정책, 학습 데이터 요약 공개입니다. 시스템 위험이 큰 모델은 평가, 사고 보고, 사이버보안이 추가됩니다. 시스템 위험을 판단할 때는 학습 연산량 기준이 쓰입니다. 누적 학습 연산량이 10^25 FLOPs를 넘으면 시스템 위험이 있는 모델로 추정합니다(AI Act 제51조, EUR-Lex). 실무에서는 집행위가 2025년 7월 공개한 GPAI 실천 강령(Code of Practice)에 서명해 따르는 것이 의무 준수를 보이는 대표적인 방법입니다. 서명은 자율입니다.</li>
-      <li><b>벌금</b>: 금지 관행 위반은 최대 3,500만 유로 또는 전 세계 연 매출의 7% 중 큰 금액입니다. 그 밖의 의무 위반은 1,500만 유로 또는 3% 중 큰 금액, 당국에 틀린 정보를 낸 경우는 750만 유로 또는 1% 중 큰 금액입니다. 중소기업은 반대로 둘 중 작은 금액이 상한입니다(제99조).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c2" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span><!--/cx--><b>벌금</b>: 금지 관행 위반은 최대 3,500만 유로 또는 전 세계 연 매출의 7% 중 큰 금액입니다. 그 밖의 의무 위반은 1,500만 유로 또는 3% 중 큰 금액, 당국에 틀린 정보를 낸 경우는 750만 유로 또는 1% 중 큰 금액입니다. 중소기업은 반대로 둘 중 작은 금액이 상한입니다(제99조).</li>
     </ul>
     <p><b>적용 일정(2026년 12월 13일 기준 재확인)</b></p>
     <div class="tbl"><table>
@@ -1947,7 +2016,7 @@ for eps in (0.1, 0.3, 0.6):
     <ul class="plain">
       <li><b>시행일</b>: 2026년 1월 22일입니다(시행령은 1월 20일 국무회의 의결). 정식 명칭은 「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」입니다.</li>
       <li><b>고영향 AI</b>: 생명, 안전, 기본권에 중대한 영향을 줄 수 있는 AI입니다(의료, 교통, 채용, 대출 심사 등이 예시). 사업자는 위험관리 방안, 설명 방안, 이용자 보호, 사람의 관리·감독, 안전사고 모니터링 등의 책무를 집니다. 법 제2조 제4호는 이를 "생명, 신체의 안전, 기본권에 중대한 영향을 미치거나 위험을 초래할 우려가 있는" AI로 정의하며 에너지, 의료, 채용, 대출 심사 등 영역을 나열합니다(KLRI 영문 법령 기준). 과기정통부는 최종 의사결정에 사람이 개입하면 통제 가능한 것으로 보아 고영향 대상에서 제외한다고 밝혔습니다(2026.1.21 보도자료). 이 예외의 세부 조건은 조문이 아니라 정부 설명이므로 고영향 해당 여부는 과기정통부 확인 절차(시행령 제25조, 30일 이내 회신)로 확인합니다.</li>
-      <li><b>투명성 의무</b>: 생성형 AI와 고영향 AI 서비스는 이용자에게 사전 고지하고 AI 결과물임을 표시해야 합니다. 딥페이크처럼 실제와 구별하기 어려운 결과물은 명확히 표시해야 합니다. 시행령 제23조 제4항은 이용 사실이 제품 이름, 화면 문구, 결과물로 명백한 경우, 사업자 내부 업무에만 쓰는 경우, 과기정통부 장관이 고시한 경우에 고지·표시를 전부 또는 일부 적용하지 않을 수 있다고 정합니다(KLRI 법령 기준).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c4" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:0% 100%"></span><!--/cx--><b>투명성 의무</b>: 생성형 AI와 고영향 AI 서비스는 이용자에게 사전 고지하고 AI 결과물임을 표시해야 합니다. 딥페이크처럼 실제와 구별하기 어려운 결과물은 명확히 표시해야 합니다. 시행령 제23조 제4항은 이용 사실이 제품 이름, 화면 문구, 결과물로 명백한 경우, 사업자 내부 업무에만 쓰는 경우, 과기정통부 장관이 고시한 경우에 고지·표시를 전부 또는 일부 적용하지 않을 수 있다고 정합니다(KLRI 법령 기준).</li>
       <li><b>해외 사업자</b>: 시행령 제29조 기준(전년도 매출 1조 원 이상, AI 서비스 매출 100억 원 이상, 직전 3개월 일평균 국내 이용자 100만 명 이상 중 하나)에 해당하면 국내 대리인을 지정해야 합니다. 법 제43조 제1항은 사전 고지 불이행, 국내 대리인 미지정, 시정명령 불이행에 3,000만 원 이하 과태료를 정합니다(2026-11 기준 KLRI 법령). 과기정통부는 과태료 계도 기간을 최소 1년 이상 운영하고 사실조사는 중대한 사회 문제가 생긴 예외적 경우에만 한다고 밝혔습니다(2026.1.21 보도자료). 계도 기간의 정확한 끝나는 날은 법령에 없습니다.</li>
       <li><b>안전성 확보 의무(법 제32조)</b>: 고영향 AI와 별개의 축입니다. 학습에 쓴 누적 연산량이 10^26 FLOPs 이상이고 과기정통부 고시 기준에 해당하는 초대형 AI 시스템은 위험 식별·평가·완화와 안전사고 관리 체계를 갖추고 결과를 제출해야 합니다. EU의 GPAI 시스템 위험 추정 기준(10^25)보다 10배 높습니다. 그런 모델을 API로 가져다 서비스만 만든 사업자는 대상이 아니라고 정부가 설명했습니다(전자신문 2026.1.21, 디지털데일리 2026.7.21 보도 기준).</li>
       <li><b>시행 뒤의 변화</b>: 2026년 7월 21일 개정 법과 시행령이 시행되어 공공기관의 AI 제품·서비스 우선 고려, AI 제품·서비스 확인 제도 같은 진흥 조항이 늘었습니다. 과기정통부는 제도개선 연구반 의견을 바탕으로 하위 법령을 더 손보겠다고 밝혔습니다(2026.11.16 보도). 이 레슨의 시행령 조 번호는 2026년 11월 확인본 기준이고 2026년 12월에 원문을 다시 대조하지 못했습니다(확인 필요). 실무에 쓰기 전에 국가법령정보센터의 현행 조문을 확인하세요.</li>
@@ -1982,14 +2051,19 @@ for eps in (0.1, 0.3, 0.6):
     </table></div>
     <ul class="plain">
       <li><b>영향 평가</b>: 배포 전에 이 AI가 누구에게 어떤 영향을 줄지 평가하는 절차입니다. AI 영향평가, EU의 기본권 영향평가, 개인정보 영향평가는 서로 겹칩니다. 목적, 데이터, 영향받는 집단, 위험, 줄이는 방법(완화책), 사람 개입, 다시 검토하는 주기를 적습니다.</li>
-      <li><b>조직 거버넌스 만들기</b>: ① AI 시스템 목록(인벤토리) ② 용도별 위험 등급 분류 ③ 책임자와 위원회 ④ 개발 단계별 점검 관문(게이트) ⑤ 사고 대응과 사후 검토 ⑥ 교육 ⑦ 내부 감사의 순서로 갖춥니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c5" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span><!--/cx--><b>조직 거버넌스 만들기</b>: ① AI 시스템 목록(인벤토리) ② 용도별 위험 등급 분류 ③ 책임자와 위원회 ④ 개발 단계별 점검 관문(게이트) ⑤ 사고 대응과 사후 검토 ⑥ 교육 ⑦ 내부 감사의 순서로 갖춥니다.</li>
     </ul>
     <p>벌금 손계산: 연 매출 20억 유로 기업이 금지 관행을 위반하면 7% = 1.4억 유로입니다. 고정액 3,500만 유로와 비교해 큰 값이므로 <b>1.4억 유로</b>가 상한입니다. 연 매출 3억 유로면 7% = 2,100만 유로로 3,500만이 더 커서, 상한은 <b>3,500만 유로</b>입니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>ISO/IEC 42001은 <b>인증</b>을 받을 수 있는 관리체계 표준이고, 23894는 위험관리 <b>지침</b>, 22989는 <b>용어</b> 표준입니다. NIST AI RMF는 인증이 없습니다. 인증을 받았다고 법을 지킨 것이 자동으로 되지는 않습니다. 42005(영향평가)는 지침이고, 42006은 기업이 아니라 <b>인증기관</b>이 지키는 표준입니다. 인증서를 받을 때는 발급 기관이 42006에 따라 인정받은 곳인지 확인합니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l10-c7" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:100% 100%"></span><h3>"둘 중 큰 쪽"은 어디서 갈릴까</h3>
+<p>바로 위 손계산에서 매출 20억 유로 기업은 7%가, 3억 유로 기업은 고정액이 상한이었습니다. 갈리는 자리는 두 값이 같아지는 매출입니다. 3,500만 ÷ 0.07 = <b>5억 유로</b>. 본문의 나머지 두 줄도 같은 방법으로 구합니다.</p>
+<div class="tbl"><table><tr><th>위반</th><th>고정액 · 비율</th><th>갈리는 매출</th></tr><tr><td>금지 관행</td><td>3,500만 · 7%</td><td><b>5억 유로</b></td></tr><tr><td>그 밖의 의무</td><td>1,500만 · 3%</td><td>5억 유로</td></tr><tr><td>틀린 정보 제출</td><td>750만 · 1%</td><td>7.5억 유로</td></tr></table></div>
+<p>중소기업이 아니면서 매출이 이보다 적은 기업은 매출이 얼마든 상한이 고정액으로 같고, 큰 기업은 매출을 따라 올라갑니다. 고정액만 있으면 아주 큰 기업에게는 가볍고, 비율만 있으면 매출이 적은 기업의 상한이 아주 작아집니다. 둘을 함께 두어 양쪽을 메운 것으로 볼 수 있습니다.</p>
+<p>중소기업은 본문대로 <b>작은 쪽</b>이 상한입니다. 매출 2,000만 유로인 중소기업이라면 7%인 140만 유로와 3,500만 유로 중 140만 유로입니다. 같은 식을 뒤집어 부담을 낮춘 것으로 볼 수 있습니다. 소형 중견기업도 상한이 따로 있으니 현행 조문을 확인하세요.</p>
+<p>이 숫자는 <b>상한</b>이지 실제로 매겨지는 금액이 아닙니다. 여기서는 본문에 적힌 숫자로 구조를 익힐 뿐 법률 자문이 아니니, 실제 판단은 현행 조문과 전문가에게 확인하세요.</p><div class="cx-play" data-cx="l10"><label for="l10-in">전 세계 연 매출을 바꿔 보세요 (억 유로, 금지 관행, 중소기업 아님)</label><input id="l10-in" type="range" min="0.5" max="20" step="0.5" value="5"><output for="l10-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>EU의 고위험 AI 일정 연기(AI 옴니버스)</b>EU는 규정 (EU) 2026/1744(AI 옴니버스)를 2026년 7월 24일 관보에 게재하고 7월 27일 발효시켜, 단독형 고위험 AI 의무를 2027년 12월 2일, 제품 내장형을 2028년 8월 2일로 미뤘습니다. 교훈은 규제 일정이 바뀔 수 있으니, 날짜보다 구조(등급, 의무 항목)를 먼저 익히고 출제 기준일을 확인하는 것입니다.<small class="src">출처: 규정 (EU) 2026/1744, 유럽연합 관보 L 시리즈 2026.7.24(EUR-Lex), 2026-11 확인, 2026-12 재확인</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l10-c6" aria-hidden="true" style="background-image:url(img/mlops-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span><!--/cx--><b>EU의 고위험 AI 일정 연기(AI 옴니버스)</b>EU는 규정 (EU) 2026/1744(AI 옴니버스)를 2026년 7월 24일 관보에 게재하고 7월 27일 발효시켜, 단독형 고위험 AI 의무를 2027년 12월 2일, 제품 내장형을 2028년 8월 2일로 미뤘습니다. 교훈은 규제 일정이 바뀔 수 있으니, 날짜보다 구조(등급, 의무 항목)를 먼저 익히고 출제 기준일을 확인하는 것입니다.<small class="src">출처: 규정 (EU) 2026/1744, 유럽연합 관보 L 시리즈 2026.7.24(EUR-Lex), 2026-11 확인, 2026-12 재확인</small></div>
     <div class="case"><b>한국 인공지능기본법 시행</b>2026년 1월 22일 시행되었고, 정부는 과태료 계도 기간을 최소 1년 이상 운영하고 사실조사도 예외적인 경우로 제한한다고 밝혔습니다. 교훈은 법이 시행돼도 바로 처벌하지 않는 계도 기간이 있다는 점입니다. 이 기간에 위험관리와 고지 체계를 준비하라는 신호입니다.<small class="src">출처: 과학기술정보통신부 보도자료(정책브리핑 korea.kr, 2026.1.21), 인공지능기본법 및 시행령(KLRI 영문 법령, 2026-11 확인)</small></div>
   </div>
 
@@ -2000,12 +2074,12 @@ for eps in (0.1, 0.3, 0.6):
       <ol class="steps">
         <li>내가 속한 조직이나 학교에서 쓰는 AI 서비스 3개를 아래 양식으로 적습니다. <pre class="code"><code>이름 | 용도 | 영향받는 사람 | 위험 등급 | 담당자
 (예) 이력서 선별 | 채용 | 지원자 | 고위험 | 인사팀장
-</code></pre></li>
-        <li>각 시스템의 등급을 금지, 고위험, 투명성, 최소 중 하나로 짐작해 적고, 그 근거(용도)도 함께 적습니다.</li>
-        <li>Govern, Map, Measure, Manage 각각에 대해 &quot;지금 있는 것&quot;과 &quot;없는 것&quot;을 한 줄씩 적습니다.</li>
-        <li>없는 것 중 가장 급한 하나를 골라 담당자와 기한을 정합니다.</li>
+</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>이렇게 채운다 · 가상 예시</b><br>과제 자동 채점 | 학생 글쓰기 평가 | 학생 | 고위험 | 교무부장<br>홍보용 AI 그림 | 학교 안내문 | 보는 사람 | 투명성 | 홍보 담당<br>게임 동아리의 AI 상대 | 놀이 | 동아리 학생 | 최소 | 동아리 교사</p><p>한 학교를 떠올려 채웠습니다. 요령은 세 가지입니다.</p><ol><li>이름에는 제품 이름보다 <b>하는 일</b>을 적습니다. 같은 제품도 하는 일이 다르면 줄을 나눕니다.</li><li>영향받는 사람은 쓰는 사람이 아니라 <b>결과를 겪는 사람</b>입니다. 채점 AI를 쓰는 것은 교사지만 영향은 학생이 받습니다.</li><li>담당자가 떠오르지 않으면 "없음"이라고 적습니다. 그 빈칸이 이 표에서 가장 쓸모 있는 발견일 때가 많습니다.</li></ol></details><!--/cx--></li>
+        <li>각 시스템의 등급을 금지, 고위험, 투명성, 최소 중 하나로 짐작해 적고, 그 근거(용도)도 함께 적습니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>본문의 EU 등급표에서 위부터 내려오며 처음 걸리는 등급을 고릅니다.</p><p><b>이렇게 채운다 · 가상 예시</b><br>과제 자동 채점: 고위험. 근거 = 교육 평가에 쓴다<br>홍보용 AI 그림: 투명성. 근거 = AI 생성물이라 표시 대상일 수 있음. 만든 쪽과 쓰는 쪽의 의무가 다르다<br>게임 상대: 최소. 근거 = 게임 AI</p><p>근거를 "글쓰기 모델이라서"가 아니라 "<b>평가에 쓰니까</b>"라고 적는 것이 핵심입니다. 같은 모델로 교사가 수업 자료의 맞춤법만 본다면 근거가 달라지고 등급도 다시 따져야 합니다.</p><p>이 단계는 구조를 익히는 <b>짐작</b>입니다. 법률 자문이 아니며, 실제 해당 여부는 조문의 조건과 예외까지 보고 전문가나 담당 기관에 확인해야 합니다. 한국 법은 이 네 등급이 아니라 고영향 AI라는 다른 틀을 씁니다.</p></details><!--/cx--></li>
+        <li>Govern, Map, Measure, Manage 각각에 대해 &quot;지금 있는 것&quot;과 &quot;없는 것&quot;을 한 줄씩 적습니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>이렇게 채운다 · 가상 예시</b><br>Govern: 있음 = 전산 담당 교사 / 없음 = AI를 새로 들일 때 누가 허락하는지<br>Map: 있음 = 방금 만든 목록 / 없음 = 학생과 학부모가 겪을 문제를 물어본 적<br>Measure: 있음 = (비어 있음) / 없음 = 교사 채점과 얼마나 다른지 잰 값<br>Manage: 있음 = 점수 이의 신청 창구 / 없음 = 채점이 이상할 때 멈추는 절차</p><ol><li>Govern은 <b>누가 정하나</b>, Map은 <b>어디에 쓰이고 누가 영향받나</b>, Measure는 <b>숫자로 쟀나</b>, Manage는 <b>문제가 나면 어떻게 하나</b>로 바꿔 물으면 쉽습니다.</li><li>"있는 것"에는 증거를 댈 수 있는 것만 적습니다. 문서, 이름, 기록 가운데 하나도 없으면 없는 것입니다.</li></ol></details><!--/cx--></li>
+        <li>없는 것 중 가장 급한 하나를 골라 담당자와 기한을 정합니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>이렇게 채운다 · 가상 예시</b><br>가장 급한 것: 채점이 교사와 얼마나 다른지 잰 적이 없다<br>할 일: 과제 50장을 교사와 AI가 따로 채점해 점수 차이를 표로 만든다<br>담당: 교무부장 / 기한: 2주 뒤 금요일</p><ol><li>급한 것은 두 가지로 고릅니다. <b>잘못되면 얼마나 크게 다치나</b>, 그리고 <b>지금 이미 쓰고 있나</b>. 채점은 성적에 닿고 이미 쓰는 중이라 앞에 놓았습니다.</li><li>재는 일을 먼저 고른 까닭은, 차이를 알아야 멈출지 계속 쓸지도 정할 수 있기 때문입니다.</li><li>"채점 품질 개선"은 끝났는지 알 수 없는 말입니다. 50장, 표, 금요일처럼 <b>끝난 것을 눈으로 확인할 수 있게</b> 적습니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 등급이 고위험인 시스템 하나에 대해 사람 감독 방법과 사고 대응 절차를 한 줄씩 더 적어 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> 등급이 고위험인 시스템 하나에 대해 사람 감독 방법과 사고 대응 절차를 한 줄씩 더 적어 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p><b>이렇게 채운다 · 가상 예시</b><br>사람 감독: 교사가 AI 점수를 보기 전에 다섯 장에 한 장을 먼저 채점한다. 10점 넘게 다르면 교사 점수를 쓰고 이유를 적는다<br>사고 대응: 이상을 알리면 교무부장이 당일 자동 채점을 끈다 → 그 반의 과제를 교사가 다시 채점 → 원인을 찾아 기록 → 고친 뒤 50장을 다시 비교하고 켠다 → 재발 방지책을 적는다</p><ol><li>"교사가 확인한다"만 적으면 레슨 8에서 본 도장만 찍는 감독이 되기 쉽습니다. AI 점수를 <b>보기 전에</b> 채점하게 하면 그 점수에 끌려가는 일이 줄어듭니다.</li><li>사고 대응은 레슨 7의 순서(탐지, 격리·완화, 원인 분석, 복구, 사후 검토)를 한 줄로 줄인 것입니다.</li><li>다섯 장에 한 장, 10점은 설명을 위해 정한 값입니다. 실제 기준은 앞 단계에서 잰 차이를 보고 정합니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>채운 예(가상): 챗봇 | 고객 문의 | 고객 | 투명성(AI임을 알림) | 고객지원팀 / 스팸 필터 | 메일 | 직원 | 최소 | IT팀. NIST 점검: Govern = AI 책임자 지정 없음 → 지정 필요, Map = 시스템 목록 있음, Measure = 오탐률 측정 없음, Manage = 문제 시 끄는 절차 없음. 가장 급한 것은 &quot;끄는 절차와 담당자&quot;입니다. 이 목록 하나가 조직 AI 거버넌스의 첫 단계입니다.</p></details>
     </div>
   </div>
@@ -2090,7 +2164,7 @@ for eps in (0.1, 0.3, 0.6):
     <li>데이터 품질 5차원: 정확성, 완전성, 일관성, 적시성, 유일성. 가명은 복원 가능, 익명은 불가능. k-익명성의 k는 최소 그룹 크기</li>
     <li>MapReduce는 Map, Shuffle, Reduce. Spark는 변환은 지연, 행동에서 실행. ETL은 변환 후 적재, ELT는 적재 후 변환</li>
     <li>DW는 정형, 쓰기 전 스키마. 레이크는 원본, 읽을 때 스키마. 레이크하우스는 둘을 합친 것. CAP는 분할이 생기면 C와 A 중 하나를 고름</li>
-    <li>클라우드: IaaS, PaaS, SaaS. 데이터와 권한은 항상 고객 책임. AI 3계층은 사전 구축 API, ML 플랫폼, 파운데이션 모델 서비스</li>
+    <li>클라우드: IaaS, PaaS, SaaS. 데이터와 권한은 항상 고객 책임. AI 3계층은 사전 구축 API, 파운데이션 모델 서비스, ML 플랫폼</li>
     <li>재현성은 코드, 데이터, 환경. 피처 스토어는 학습-서빙 편향을 막는다. 성숙도는 수준 0, 1, 2</li>
     <li>배포: 배치, 실시간, 스트리밍, 엣지. 블루그린, 카나리, 섀도, A/B. 동시 요청 = 처리량 × 지연</li>
     <li>드리프트: P(X) 데이터, P(Y|X) 컨셉, P(Y) 라벨 이동. PSI 0.1, 0.25 경험칙. 정답 지연 시 대리 지표</li>
@@ -2347,6 +2421,307 @@ for eps in (0.1, 0.3, 0.6):
 
 </script>
 
+<!--findkit-->
+<script>
+/* FindKit — 페이지 안 키워드 찾기 · 바로가기 · 보던 곳으로 돌아가기 (모든 아티팩트 공용)
+   사용: FindKit.init({ bottom:0, items:fn, snapshot:fn, restore:fn, extra:[...] })
+   - items(): [{label, text, go()}] — go 는 화면을 바꾸고 보여 줄 요소를 돌려준다. 없으면 본문 DOM 을 읽는다.
+   - snapshot()/restore(s): 탭·필터 같은 화면 상태 저장/복원. 스크롤 위치는 자동 처리.
+   - extra: 늘 검색되는 바로가기 [{label, text, href}] (다른 아티팩트 링크 등).
+   - 즐겨찾기(★): 보던 곳·찾은 곳을 여러 개 저장(localStorage). 빈 검색창 아래 목록에서 다시 간다. */
+(function(){
+  if (window.FindKit) return;
+  var CSS = '' +
+  '.fk-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + var(--fk-b,0px) + env(safe-area-inset-bottom,0px));z-index:60;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 14px var(--f-body,system-ui,sans-serif);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
+  '.fk-panel{position:fixed;inset:0;z-index:70;background:var(--bg,Canvas);color:var(--ink,CanvasText);display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif);padding-top:env(safe-area-inset-top,0px)}' +
+  '.fk-top{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line,#ccd);background:var(--surface,Canvas)}' +
+  '.fk-top input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--bg,Canvas);color:inherit}' +
+  '.fk-btn{border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 13px var(--f-body,system-ui,sans-serif);border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
+  '.fk-btn.pri{background:var(--accent,var(--a1,#2C4FE0));border-color:var(--accent,var(--a1,#2C4FE0));color:#fff}' +
+  '.fk-btn:disabled{opacity:.45;cursor:default}' +
+  '.fk-info{margin:0;padding:8px 16px;font-size:13px;color:var(--muted,GrayText)}' +
+  '.fk-list{flex:1;overflow:auto;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}' +
+  '.fk-r{display:block;width:100%;text-align:left;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);border-radius:10px;padding:9px 12px;font:15px/1.5 var(--f-body,system-ui,sans-serif);cursor:pointer}' +
+  '.fk-r small{display:block;font-size:12px;font-weight:600;color:var(--accent,var(--a1,#2C4FE0));margin-bottom:2px}' +
+  '.fk-r mark,.fk-hit{background:#ffe066;color:#111;border-radius:2px;padding:0 1px}' +
+  '.fk-cur{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:3px;border-radius:4px}' +
+  '.fk-bar{position:fixed;left:0;right:0;bottom:calc(var(--fk-b,0px));z-index:65;background:var(--surface,Canvas);color:var(--ink,CanvasText);border-top:2px solid var(--accent,var(--a1,#2C4FE0));box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-body,system-ui,sans-serif)}' +
+  '.fk-bar .fk-n{font:600 13px var(--f-mono,ui-monospace,monospace);min-width:52px;text-align:center}' +
+  '.fk-bar .fk-q{flex:1 1 100%;font-size:12px;color:var(--muted,GrayText);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+  '.fk-fab:focus-visible,.fk-btn:focus-visible,.fk-r:focus-visible{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:2px}' +
+  '.fk-fab[hidden],.fk-panel[hidden],.fk-bar[hidden]{display:none!important}' +
+  '.fk-favh{margin:6px 0 2px;font:700 14px var(--f-body,system-ui,sans-serif)}' +
+  '.fk-fr{display:flex;gap:6px;align-items:stretch}.fk-fr .fk-r{flex:1;min-width:0}' +
+  '.fk-fr .fk-del{flex:none;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--muted,GrayText);border-radius:10px;padding:0 12px;font-size:16px;cursor:pointer}' +
+  '.fk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--fk-b,0px));z-index:80;background:var(--ink,#222);color:var(--bg,#fff);padding:8px 14px;border-radius:999px;font:600 13px var(--f-body,system-ui,sans-serif);pointer-events:none}' +
+  '@media print{.fk-fab,.fk-bar,.fk-panel{display:none!important}}';
+
+  var BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,td,th,pre,summary,figcaption,blockquote,.script,.qen,.uses,.switch,.room';
+  var SKIP = 'script,style,noscript,#toc,nav,.fk-panel,.fk-bar,.fk-fab,.resume,.rec-tools,[aria-hidden="true"]';
+
+  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+  function low(s){ return norm(s).toLowerCase(); }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  /* 본문에서 검색 단위 블록 모으기: 안쪽(가장 작은) 블록만 */
+  function blocks(root){
+    root = root || document.querySelector('main') || document.body;
+    var all = Array.prototype.slice.call(root.querySelectorAll(BLOCK));
+    return all.filter(function(el){
+      if (el.closest(SKIP)) return false;
+      var h = el.closest('[hidden]'); if (h && h !== root) return false;
+      if (!norm(el.textContent)) return false;
+      /* 안에 다른 블록이 있으면 그 블록이 대신 잡히므로 제외 (단, 자기 글자가 따로 있으면 유지) */
+      var inner = el.querySelector(BLOCK);
+      if (inner && !el.matches('summary,h1,h2,h3,h4,h5')){
+        var own = ''; el.childNodes.forEach(function(n){ if (n.nodeType === 3) own += n.textContent; });
+        if (!norm(own)) return false;
+      }
+      return true;
+    });
+  }
+  /* 블록이 속한 곳 이름 (섹션 제목 · 접힌 주제 이름) */
+  function labelOf(el){
+    var parts = [], d = el.closest('details');
+    var sec = el.closest('section,article,.card,.sec');
+    if (sec){
+      var h = sec.querySelector('h2,h3,h4');
+      var n = sec.querySelector('.lnum');
+      if (h && h !== el) parts.push((n ? norm(n.textContent) + ' · ' : '') + norm(h.textContent));
+    }
+    if (d){ var s = d.querySelector('summary'); if (s && s !== el && !s.contains(el)){ var tn = s.querySelector('.tname'); parts.push(norm((tn || s).textContent).slice(0, 40)); } }
+    if (!parts.length){
+      var prev = el, hh = null;
+      while (prev && !hh){
+        var p = prev.previousElementSibling;
+        while (p){ if (/^H[1-4]$/.test(p.tagName)){ hh = p; break; } var q = p.querySelector && p.querySelector('h2,h3'); if (q){ hh = q; break; } p = p.previousElementSibling; }
+        prev = prev.parentElement;
+      }
+      if (hh && hh !== el) parts.push(norm(hh.textContent));
+    }
+    return parts.join(' › ').slice(0, 80) || '본문';
+  }
+
+  function domItems(){
+    return blocks().map(function(el){ return { label: labelOf(el), text: el.textContent, go: function(){ return el; } }; });
+  }
+
+  /* 화면에 하이라이트 */
+  function unmark(){
+    Array.prototype.forEach.call(document.querySelectorAll('mark.fk-hit'), function(m){
+      var p = m.parentNode; if (!p) return; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.fk-cur'), function(e){ e.classList.remove('fk-cur'); });
+  }
+  function mark(el, terms){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function(t){
+      var s = t.nodeValue, ls = s.toLowerCase(), hits = [];
+      terms.forEach(function(term){ var i = 0; while ((i = ls.indexOf(term, i)) >= 0){ hits.push([i, i + term.length]); i += term.length; } });
+      if (!hits.length) return;
+      hits.sort(function(a,b){ return a[0]-b[0]; });
+      var frag = document.createDocumentFragment(), pos = 0;
+      hits.forEach(function(h){
+        if (h[0] < pos) return;
+        frag.appendChild(document.createTextNode(s.slice(pos, h[0])));
+        var m = document.createElement('mark'); m.className = 'fk-hit'; m.textContent = s.slice(h[0], h[1]); frag.appendChild(m);
+        pos = h[1];
+      });
+      frag.appendChild(document.createTextNode(s.slice(pos)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  function snippet(text, terms){
+    var t = norm(text), lt = t.toLowerCase(), i = lt.indexOf(terms[0]); if (i < 0) i = 0;
+    var a = Math.max(0, i - 30), b = Math.min(t.length, i + terms[0].length + 60);
+    var s = (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
+    var h = esc(s);
+    terms.forEach(function(term){
+      var re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      h = h.replace(re, function(x){ return '<mark>' + x + '</mark>'; });
+    });
+    return h;
+  }
+
+  var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
+  var KEY = 'findkit:' + location.pathname;
+  var FT = document.querySelector('meta[name="findkit-title"]');
+  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
+
+  /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
+  function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
+  function favPut(a){ try { localStorage.setItem(FKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
+  function keyOf(el){ return norm(el.textContent).slice(0, 100); }
+  function headOff(){ var hd = document.querySelector('header.top, header'); return hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0; }
+  function topBlock(){
+    var off = headOff(), bs = blocks();
+    for (var i = 0; i < bs.length; i++){ var r = bs[i].getBoundingClientRect(); if (r.height && r.bottom > off + 8 && r.top < window.innerHeight) return bs[i]; }
+    return null;
+  }
+  function toast(msg){
+    var t = document.createElement('div'); t.className = 'fk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1800);
+  }
+  function favAdd(el, y, snap){
+    var a = favs(), k = el ? keyOf(el) : '';
+    var t = el ? (labelOf(el) + ' — ' + norm(el.textContent).slice(0, 40)) : ('위치 ' + Math.round(y));
+    if (a.some(function(f){ return k ? f.k === k : Math.abs(f.y - y) < 40; })){ toast('이미 즐겨찾기에 있습니다'); return; }
+    a.unshift({ t: t, k: k, y: Math.round(y), s: snap || null, d: new Date().toISOString().slice(0, 10) });
+    toast(favPut(a.slice(0, 50)) ? '★ 즐겨찾기에 저장했습니다' : '이 화면에서는 저장할 수 없습니다');
+  }
+  function favList(){
+    var a = favs();
+    if (!a.length) return '<p class="fk-info">★ 즐겨찾기가 비어 있습니다. 위 "★ 보던 곳 저장"이나 찾은 곳에서 "★"를 누르면 여기에 모입니다.</p>';
+    return '<p class="fk-favh">★ 즐겨찾기 ' + a.length + '</p>' + a.map(function(f, i){
+      return '<div class="fk-fr"><button type="button" class="fk-r" data-fav="' + i + '"><small>' + esc(f.d || '') + '</small>' + esc(f.t || '') + '</button>' +
+        '<button type="button" class="fk-del" data-favdel="' + i + '" aria-label="즐겨찾기에서 빼기: ' + esc(f.t || '') + '">×</button></div>';
+    }).join('');
+  }
+  function favGo(i){
+    var f = favs()[i]; if (!f) return;
+    var hit = null;
+    if (f.k){
+      if (O.restore && f.s) O.restore(f.s);
+      var src = O.items ? O.items() : domItems();
+      for (var j = 0; j < src.length && !hit; j++){ if (!src[j].href && norm(src[j].text).slice(0, 100) === f.k) hit = src[j]; }
+    }
+    if (hit){ res = [hit]; terms = []; lastQ = '★ ' + (f.t || ''); jump(0); return; }
+    idx = 0; res = []; unmark(); closeOpened();
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    if (O.restore && f.s) O.restore(f.s);
+    window.scrollTo(0, f.y || 0);
+    fab.hidden = true; bar.hidden = false;
+    bar.querySelector('.fk-q').textContent = '★ ' + (f.t || '');
+    bar.querySelector('.fk-n').textContent = '';
+    bar.querySelector('[data-fk="prev"]').disabled = true; bar.querySelector('[data-fk="next"]').disabled = true;
+  }
+
+  function ui(){
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    if (O.bottom) document.documentElement.style.setProperty('--fk-b', O.bottom + 'px');
+    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fk-fab';
+    fab.textContent = '찾기 ★'; fab.setAttribute('aria-label', '키워드 찾기와 즐겨찾기 (단축키 /)');
+    document.body.appendChild(fab);
+    panel = document.createElement('div'); panel.className = 'fk-panel'; panel.hidden = true;
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '키워드 찾기');
+    panel.innerHTML = '<div class="fk-top"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(O.placeholder || '키워드 입력 (예: 시제, 카페)') + '" aria-label="찾을 키워드">' +
+      '<button type="button" class="fk-btn" data-fk="favhere" title="찾기 창을 열기 전 보던 곳을 즐겨찾기에 저장">★ 보던 곳 저장</button><button type="button" class="fk-btn" data-fk="close">닫기</button></div>' +
+      '<p class="fk-info" role="status"></p><div class="fk-list"></div>';
+    document.body.appendChild(panel);
+    input = panel.querySelector('input'); list = panel.querySelector('.fk-list'); info = panel.querySelector('.fk-info');
+    bar = document.createElement('div'); bar.className = 'fk-bar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '찾기 결과 이동');
+    bar.innerHTML = '<span class="fk-q"></span>' +
+      '<button type="button" class="fk-btn" data-fk="prev" aria-label="이전 결과">‹ 이전</button><span class="fk-n"></span>' +
+      '<button type="button" class="fk-btn" data-fk="next" aria-label="다음 결과">다음 ›</button>' +
+      '<button type="button" class="fk-btn" data-fk="list">목록</button>' +
+      '<button type="button" class="fk-btn" data-fk="favcur" aria-label="이곳을 즐겨찾기에 저장">★</button>' +
+      '<button type="button" class="fk-btn pri" data-fk="back">보던 곳으로</button>' +
+      '<button type="button" class="fk-btn" data-fk="stay" aria-label="여기서 계속 읽기">여기 머물기</button>';
+    document.body.appendChild(bar);
+
+    fab.addEventListener('click', open);
+    input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(search, 160); });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); search(); if (res.length) jump(0); }
+      if (e.key === 'Escape') closePanel();
+    });
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('[data-fk]'); if (b){ act(b.getAttribute('data-fk')); return; }
+      var fd = e.target.closest('[data-favdel]'); if (fd){ var a = favs(); a.splice(+fd.getAttribute('data-favdel'), 1); favPut(a); search(); return; }
+      var fv = e.target.closest('[data-fav]'); if (fv){ favGo(+fv.getAttribute('data-fav')); return; }
+      var r = e.target.closest('.fk-r'); if (r) jump(+r.getAttribute('data-i'));
+    });
+    document.addEventListener('keydown', function(e){
+      var tag = (e.target.tagName || '').toLowerCase();
+      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable && panel.hidden){ e.preventDefault(); open(); }
+    });
+  }
+
+  function open(){
+    if (!back){ var tb = bar.hidden ? topBlock() : null; back = { y: window.pageYOffset, s: O.snapshot ? O.snapshot() : null, el: tb }; }
+    bar.hidden = true; panel.hidden = false; fab.hidden = true;
+    document.documentElement.style.overflow = 'hidden';
+    if (!input.value){ try { input.value = sessionStorage.getItem(KEY) || ''; } catch(e){} }
+    search(); input.focus(); input.select();
+  }
+  function closePanel(){
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    if (idx >= 0 && back){ bar.hidden = false; } else { fab.hidden = false; if (!res.length || idx < 0) back = null; }
+  }
+
+  function search(){
+    var q = low(input.value); lastQ = input.value;
+    try { sessionStorage.setItem(KEY, input.value); } catch(e){}
+    terms = q ? q.split(' ').filter(Boolean) : [];
+    res = []; idx = -1;
+    if (!terms.length){ list.innerHTML = favList(); info.textContent = '찾을 키워드를 입력하세요. 결과를 누르면 그곳으로 가고, "보던 곳으로"를 누르면 지금 보던 곳으로 돌아옵니다.'; return; }
+    var src = (O.extra || []).map(function(x){ return { label: x.label, text: x.text, href: x.href }; })
+      .concat(O.items ? O.items() : domItems());
+    src.forEach(function(it){
+      var t = low(it.text + ' ' + (it.href ? it.label : ''));
+      if (terms.every(function(term){ return t.indexOf(term) >= 0; })) res.push(it);
+    });
+    var shown = res.slice(0, 80);
+    info.textContent = res.length ? res.length + '곳에서 찾았습니다' + (res.length > 80 ? ' (앞 80곳 표시 — 키워드를 더 넣어 좁혀 보세요)' : '') : '"' + norm(input.value) + '" 이(가) 이 페이지에 없습니다.';
+    list.innerHTML = shown.map(function(it, i){
+      return '<button type="button" class="fk-r" data-i="' + i + '"><small>' + esc(it.label || '') + (it.href ? ' · 새 창' : '') + '</small>' + snippet(it.text, terms) + '</button>';
+    }).join('');
+  }
+
+  function closeOpened(){ opened.forEach(function(d){ d.open = false; }); opened = []; }
+
+  function jump(i){
+    if (i < 0 || i >= res.length) return;
+    var it = res[i];
+    if (it.href){ window.open(it.href, '_blank', 'noopener'); return; }
+    idx = i; unmark(); closeOpened();
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    var el = it.go(); if (!el) return;
+    for (var d = el.parentElement; d; d = d.parentElement){ if (d.tagName === 'DETAILS' && !d.open){ d.open = true; opened.push(d); } }
+    if (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open){ el.parentElement.open = true; opened.push(el.parentElement); }
+    if (el.classList.contains('veil')) el.classList.remove('veil');
+    mark(el, terms); el.classList.add('fk-cur');
+    var hd = document.querySelector('header.top, header'), off = hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - off - Math.max(60, (window.innerHeight - off) * 0.25);
+    window.scrollTo(0, Math.max(0, y));
+    fab.hidden = true; bar.hidden = false;
+    bar.querySelector('.fk-q').textContent = (lastQ.charAt(0) === '★' ? norm(lastQ) : '찾는 말: ' + norm(lastQ) + (it.label ? ' · ' + it.label : ''));
+    bar.querySelector('.fk-n').textContent = (i + 1) + ' / ' + res.length;
+    bar.querySelector('[data-fk="prev"]').disabled = i === 0;
+    bar.querySelector('[data-fk="next"]').disabled = i === res.length - 1;
+  }
+
+  function act(a){
+    if (a === 'close') return closePanel();
+    if (a === 'prev') return jump(idx - 1);
+    if (a === 'next') return jump(idx + 1);
+    if (a === 'list'){ bar.hidden = true; panel.hidden = false; document.documentElement.style.overflow = 'hidden'; input.focus(); return; }
+    if (a === 'back'){
+      unmark(); closeOpened(); bar.hidden = true; fab.hidden = false; idx = -1;
+      var b = back; back = null;
+      if (b){ if (O.restore && b.s) O.restore(b.s); window.scrollTo(0, b.y); }
+      return;
+    }
+    if (a === 'favhere'){ if (back) favAdd(back.el, back.y, back.s); else favAdd(topBlock(), window.pageYOffset, O.snapshot ? O.snapshot() : null); if (!terms.length) search(); return; }
+    if (a === 'favcur'){ var el = document.querySelector('.fk-cur'); favAdd(el, window.pageYOffset, O.snapshot ? O.snapshot() : null); return; }
+    if (a === 'stay'){ unmark(); opened = []; bar.hidden = true; fab.hidden = false; idx = -1; back = null; }
+  }
+
+  window.FindKit = {
+    blocks: blocks, labelOf: labelOf,
+    init: function(o){
+      O = o || {};
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
+    }
+  };
+})();
+
+</script>
+<script>
+FindKit.init({});
+</script>
+<!--/findkit-->
 <style id="quest-css">
 /* 퀘스트 모드 (quest.js) — style.css 토큰만 사용. q- 접두 */
 .q-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
@@ -3226,307 +3601,48 @@ revSync(); applyMode(); refresh(); hashOpen(); onScroll(); fkSync();
 }
 })();
 </script>
-
-<!--findkit-->
-<script>
-/* FindKit — 페이지 안 키워드 찾기 · 바로가기 · 보던 곳으로 돌아가기 (모든 아티팩트 공용)
-   사용: FindKit.init({ bottom:0, items:fn, snapshot:fn, restore:fn, extra:[...] })
-   - items(): [{label, text, go()}] — go 는 화면을 바꾸고 보여 줄 요소를 돌려준다. 없으면 본문 DOM 을 읽는다.
-   - snapshot()/restore(s): 탭·필터 같은 화면 상태 저장/복원. 스크롤 위치는 자동 처리.
-   - extra: 늘 검색되는 바로가기 [{label, text, href}] (다른 아티팩트 링크 등).
-   - 즐겨찾기(★): 보던 곳·찾은 곳을 여러 개 저장(localStorage). 빈 검색창 아래 목록에서 다시 간다. */
+<!--cx--><script>
+(function(){var CX={
+l1:v=>{const k=24*v/100,f=x=>x.toFixed(1).replace('.0','');return `열어 본 사람 ${f(48*v/100)}명, 남은 손님 <b>${f(k)}명</b><br>`+(v==0?'아무도 안 열면 예측이 맞아도 소용이 없다':v<50?'지금(12명)보다 줄었다':v==50?'지금의 상태다':v<=80?'모델은 그대로인데 손님이 더 남는다':'이탈자를 100% 찾는 모델(20명)보다도 많다')},
+l2:v=>{const p=v/100,e=p*p+(1-p)**2,c=(0.9-e)/(1-e);return `둘 다 불량이라 한 사진 ${v-5}장<br>우연 일치 ${(e*100).toFixed(1)}%, 카파 <b>${c.toFixed(2).replace('-','−')}</b><br>`+(v==5?'불량을 하나도 함께 고르지 못했다. 우연보다 못하다':v<=12?'일치율 90%가 대부분 우연으로 설명된다':v<40?'불량이 드물수록 90%의 값어치가 떨어진다':'반반에 가까우면 90%는 꽤 믿을 만하다')},
+l3:v=>{const e=100/v,t=Math.max(e,40),f=x=>x.toFixed(1).replace('.0','');return `고르게 나뉘면 ${f(e)}초, 쏠리면 <b>${f(t)}초</b><br>`+(v==1?'한 대면 나눌 것이 없다':v==2?'아직은 차이가 없다. 두 대가 50만 장씩 맡는다':v<10?'a를 맡은 서버를 모두가 기다린다':'서버를 더 늘려도 40초 그대로다. 나누는 법을 바꿔야 한다')},
+l4:v=>{v=+v;const a=v*30,d=Math.round(Math.abs(a-432)),h=v.toFixed(1).replace('.0','');return `하루 ${h}시간 (${(v/24*100).toFixed(0)}%)<br>쓴 만큼 ${Math.round(a)}달러, 약정 432달러<br>`+(v==0?'하나도 안 써도 약정 요금은 나온다':d==0?'<b>여기가 본전이다</b>':a<432?`<b>쓴 만큼</b> 내는 쪽이 ${d}달러 싸다`:`<b>약정</b>이 ${d}달러 싸다`)},
+l5:v=>{let p=Math.pow(0.2,100),c=0,s=0;for(let k=0;k<100;k++){c+=p;s+=1-Math.pow(Math.min(c,1),v);p=p*(100-k)/(k+1)*4}return `${v}번 중 1등의 점수는 평균 <b>${s.toFixed(1)}점</b><br>`+(v==1?'한 번만 재면 평균은 진짜 실력과 같다':`진짜 실력보다 ${(s-80).toFixed(1)}점 높아 보인다. `+(v<10?'처음 몇 번에 빠르게 오른다':v<50?'오르는 폭은 줄지만 계속 오른다':'실력은 여전히 80점이다'))},
+l6:v=>{const s=50000/v,m=Math.round(s/60),t=m>=60?`${Math.floor(m/60)}시간`+(m%60?` ${m%60}분`:''):`${m}분`;return `10분 동안 ${12*v}건, 새 모델의 실패 약 ${(0.36*v).toFixed(1)}건<br>1,000건이 모이기까지 <b>약 ${t}</b><br>`+(v==100?'가장 빨리 알지만 모든 손님이 새 모델을 겪는다':v<14?'정한 1,000건을 채우는 데 한 시간이 넘게 걸린다':v<50?'겪는 손님과 기다리는 시간을 맞바꾼다':'빨리 아는 대신 많은 손님이 새 모델을 겪는다')},
+l7:v=>{v=+v;const d=Math.floor(v/4)+1,a=90-20*d/v;return `${v}일 창: 떨어진 지 <b>${d}일째</b>에 울린다<br>그날의 평균 ${a.toFixed(1)}%<br>`+(v==1?'가장 빠르지만 하루의 우연에도 울린다':v<4?'빠르다. 헛경보는 하루치만 볼 때보다 줄어든다':v<12?'며칠 안에 알아채고 헛경보도 드물다':v<24?'나쁜 답이 여러 날 나간 뒤에 안다':'일주일 가까이, 또는 그보다 늦게 안다')},
+l8:v=>{const q=v/100,r=(1+q)/(1-q),y=0.2*q+(1-q)/2,s=Math.sqrt(y*(1-y)/1000)/q*100;return `ε = <b>${Math.log(r).toFixed(2)}</b> (답 하나로 ${r.toFixed(1)}배까지 구별)<br>20%를 물으면 보통 ±${s.toFixed(1)}%p 흔들린다<br>`+(v<=15?'잘 숨지만 1,000명으로는 숫자가 너무 흐리다':v<=30?'한 사람은 잘 숨고 전체가 흐릿하게 보인다':v<=60?'한 사람도 꽤 숨고 전체도 보인다':v<=80?'전체는 또렷하지만 한 사람의 답을 꽤 짐작할 수 있다':'숫자는 또렷하지만 답이 거의 드러난다')},
+l9:v=>{v=+v;const a=0.1*v,r=0.1*Math.sqrt(v),s=5-a;return `제멋대로: 보통 ${r.toFixed(1)}만큼 흔들린다<br>맞춘 잡음: 5 − ${a.toFixed(1)} = <b>${s.toFixed(1).replace('-','−')}</b><br>`+(v==1?'특성이 하나면 둘의 크기가 같다':v<50?'아직 0 위라 답이 바뀌지 않는다':v==50?'딱 경계에 닿았다':'맞춘 잡음은 답을 뒤집는다. 제멋대로인 잡음은 보통 5에 못 미친다')},
+l10:v=>{v=+v;const p=Math.round(v*700),w=x=>{const a=Math.floor(x/10000),r=x%10000;return [a?a+'억':'',r?r.toLocaleString('en-US')+'만':''].filter(Boolean).join(' ')};return `매출 ${v}억 유로의 7% = ${w(p)} 유로<br>고정액 3,500만 유로와 비교해 상한은 <b>${w(Math.max(p,3500))} 유로</b><br>`+(p<3500?'고정액이 더 크다. 매출이 달라도 상한은 같다':p==3500?'두 값이 같아지는 자리다':'7%가 더 크다. 매출을 따라 상한이 올라간다')}};
 (function(){
-  if (window.FindKit) return;
-  var CSS = '' +
-  '.fk-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + var(--fk-b,0px) + env(safe-area-inset-bottom,0px));z-index:60;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 14px var(--f-body,system-ui,sans-serif);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
-  '.fk-panel{position:fixed;inset:0;z-index:70;background:var(--bg,Canvas);color:var(--ink,CanvasText);display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif);padding-top:env(safe-area-inset-top,0px)}' +
-  '.fk-top{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line,#ccd);background:var(--surface,Canvas)}' +
-  '.fk-top input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--bg,Canvas);color:inherit}' +
-  '.fk-btn{border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 13px var(--f-body,system-ui,sans-serif);border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
-  '.fk-btn.pri{background:var(--accent,var(--a1,#2C4FE0));border-color:var(--accent,var(--a1,#2C4FE0));color:#fff}' +
-  '.fk-btn:disabled{opacity:.45;cursor:default}' +
-  '.fk-info{margin:0;padding:8px 16px;font-size:13px;color:var(--muted,GrayText)}' +
-  '.fk-list{flex:1;overflow:auto;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}' +
-  '.fk-r{display:block;width:100%;text-align:left;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);border-radius:10px;padding:9px 12px;font:15px/1.5 var(--f-body,system-ui,sans-serif);cursor:pointer}' +
-  '.fk-r small{display:block;font-size:12px;font-weight:600;color:var(--accent,var(--a1,#2C4FE0));margin-bottom:2px}' +
-  '.fk-r mark,.fk-hit{background:#ffe066;color:#111;border-radius:2px;padding:0 1px}' +
-  '.fk-cur{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:3px;border-radius:4px}' +
-  '.fk-bar{position:fixed;left:0;right:0;bottom:calc(var(--fk-b,0px));z-index:65;background:var(--surface,Canvas);color:var(--ink,CanvasText);border-top:2px solid var(--accent,var(--a1,#2C4FE0));box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-body,system-ui,sans-serif)}' +
-  '.fk-bar .fk-n{font:600 13px var(--f-mono,ui-monospace,monospace);min-width:52px;text-align:center}' +
-  '.fk-bar .fk-q{flex:1 1 100%;font-size:12px;color:var(--muted,GrayText);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-  '.fk-fab:focus-visible,.fk-btn:focus-visible,.fk-r:focus-visible{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:2px}' +
-  '.fk-fab[hidden],.fk-panel[hidden],.fk-bar[hidden]{display:none!important}' +
-  '.fk-favh{margin:6px 0 2px;font:700 14px var(--f-body,system-ui,sans-serif)}' +
-  '.fk-fr{display:flex;gap:6px;align-items:stretch}.fk-fr .fk-r{flex:1;min-width:0}' +
-  '.fk-fr .fk-del{flex:none;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--muted,GrayText);border-radius:10px;padding:0 12px;font-size:16px;cursor:pointer}' +
-  '.fk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--fk-b,0px));z-index:80;background:var(--ink,#222);color:var(--bg,#fff);padding:8px 14px;border-radius:999px;font:600 13px var(--f-body,system-ui,sans-serif);pointer-events:none}' +
-  '@media print{.fk-fab,.fk-bar,.fk-panel{display:none!important}}';
-
-  var BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,td,th,pre,summary,figcaption,blockquote,.script,.qen,.uses,.switch,.room';
-  var SKIP = 'script,style,noscript,#toc,nav,.fk-panel,.fk-bar,.fk-fab,.resume,.rec-tools,[aria-hidden="true"]';
-
-  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
-  function low(s){ return norm(s).toLowerCase(); }
-  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-  /* 본문에서 검색 단위 블록 모으기: 안쪽(가장 작은) 블록만 */
-  function blocks(root){
-    root = root || document.querySelector('main') || document.body;
-    var all = Array.prototype.slice.call(root.querySelectorAll(BLOCK));
-    return all.filter(function(el){
-      if (el.closest(SKIP)) return false;
-      var h = el.closest('[hidden]'); if (h && h !== root) return false;
-      if (!norm(el.textContent)) return false;
-      /* 안에 다른 블록이 있으면 그 블록이 대신 잡히므로 제외 (단, 자기 글자가 따로 있으면 유지) */
-      var inner = el.querySelector(BLOCK);
-      if (inner && !el.matches('summary,h1,h2,h3,h4,h5')){
-        var own = ''; el.childNodes.forEach(function(n){ if (n.nodeType === 3) own += n.textContent; });
-        if (!norm(own)) return false;
-      }
-      return true;
-    });
-  }
-  /* 블록이 속한 곳 이름 (섹션 제목 · 접힌 주제 이름) */
-  function labelOf(el){
-    var parts = [], d = el.closest('details');
-    var sec = el.closest('section,article,.card,.sec');
-    if (sec){
-      var h = sec.querySelector('h2,h3,h4');
-      var n = sec.querySelector('.lnum');
-      if (h && h !== el) parts.push((n ? norm(n.textContent) + ' · ' : '') + norm(h.textContent));
-    }
-    if (d){ var s = d.querySelector('summary'); if (s && s !== el && !s.contains(el)){ var tn = s.querySelector('.tname'); parts.push(norm((tn || s).textContent).slice(0, 40)); } }
-    if (!parts.length){
-      var prev = el, hh = null;
-      while (prev && !hh){
-        var p = prev.previousElementSibling;
-        while (p){ if (/^H[1-4]$/.test(p.tagName)){ hh = p; break; } var q = p.querySelector && p.querySelector('h2,h3'); if (q){ hh = q; break; } p = p.previousElementSibling; }
-        prev = prev.parentElement;
-      }
-      if (hh && hh !== el) parts.push(norm(hh.textContent));
-    }
-    return parts.join(' › ').slice(0, 80) || '본문';
-  }
-
-  function domItems(){
-    return blocks().map(function(el){ return { label: labelOf(el), text: el.textContent, go: function(){ return el; } }; });
-  }
-
-  /* 화면에 하이라이트 */
-  function unmark(){
-    Array.prototype.forEach.call(document.querySelectorAll('mark.fk-hit'), function(m){
-      var p = m.parentNode; if (!p) return; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.fk-cur'), function(e){ e.classList.remove('fk-cur'); });
-  }
-  function mark(el, terms){
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
-    while ((n = w.nextNode())) nodes.push(n);
-    nodes.forEach(function(t){
-      var s = t.nodeValue, ls = s.toLowerCase(), hits = [];
-      terms.forEach(function(term){ var i = 0; while ((i = ls.indexOf(term, i)) >= 0){ hits.push([i, i + term.length]); i += term.length; } });
-      if (!hits.length) return;
-      hits.sort(function(a,b){ return a[0]-b[0]; });
-      var frag = document.createDocumentFragment(), pos = 0;
-      hits.forEach(function(h){
-        if (h[0] < pos) return;
-        frag.appendChild(document.createTextNode(s.slice(pos, h[0])));
-        var m = document.createElement('mark'); m.className = 'fk-hit'; m.textContent = s.slice(h[0], h[1]); frag.appendChild(m);
-        pos = h[1];
-      });
-      frag.appendChild(document.createTextNode(s.slice(pos)));
-      t.parentNode.replaceChild(frag, t);
-    });
-  }
-  function snippet(text, terms){
-    var t = norm(text), lt = t.toLowerCase(), i = lt.indexOf(terms[0]); if (i < 0) i = 0;
-    var a = Math.max(0, i - 30), b = Math.min(t.length, i + terms[0].length + 60);
-    var s = (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
-    var h = esc(s);
-    terms.forEach(function(term){
-      var re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-      h = h.replace(re, function(x){ return '<mark>' + x + '</mark>'; });
-    });
-    return h;
-  }
-
-  var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
-  var KEY = 'findkit:' + location.pathname;
-  var FT = document.querySelector('meta[name="findkit-title"]');
-  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
-
-  /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
-  function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
-  function favPut(a){ try { localStorage.setItem(FKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
-  function keyOf(el){ return norm(el.textContent).slice(0, 100); }
-  function headOff(){ var hd = document.querySelector('header.top, header'); return hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0; }
-  function topBlock(){
-    var off = headOff(), bs = blocks();
-    for (var i = 0; i < bs.length; i++){ var r = bs[i].getBoundingClientRect(); if (r.height && r.bottom > off + 8 && r.top < window.innerHeight) return bs[i]; }
-    return null;
-  }
-  function toast(msg){
-    var t = document.createElement('div'); t.className = 'fk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
-    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1800);
-  }
-  function favAdd(el, y, snap){
-    var a = favs(), k = el ? keyOf(el) : '';
-    var t = el ? (labelOf(el) + ' — ' + norm(el.textContent).slice(0, 40)) : ('위치 ' + Math.round(y));
-    if (a.some(function(f){ return k ? f.k === k : Math.abs(f.y - y) < 40; })){ toast('이미 즐겨찾기에 있습니다'); return; }
-    a.unshift({ t: t, k: k, y: Math.round(y), s: snap || null, d: new Date().toISOString().slice(0, 10) });
-    toast(favPut(a.slice(0, 50)) ? '★ 즐겨찾기에 저장했습니다' : '이 화면에서는 저장할 수 없습니다');
-  }
-  function favList(){
-    var a = favs();
-    if (!a.length) return '<p class="fk-info">★ 즐겨찾기가 비어 있습니다. 위 "★ 보던 곳 저장"이나 찾은 곳에서 "★"를 누르면 여기에 모입니다.</p>';
-    return '<p class="fk-favh">★ 즐겨찾기 ' + a.length + '</p>' + a.map(function(f, i){
-      return '<div class="fk-fr"><button type="button" class="fk-r" data-fav="' + i + '"><small>' + esc(f.d || '') + '</small>' + esc(f.t || '') + '</button>' +
-        '<button type="button" class="fk-del" data-favdel="' + i + '" aria-label="즐겨찾기에서 빼기: ' + esc(f.t || '') + '">×</button></div>';
-    }).join('');
-  }
-  function favGo(i){
-    var f = favs()[i]; if (!f) return;
-    var hit = null;
-    if (f.k){
-      if (O.restore && f.s) O.restore(f.s);
-      var src = O.items ? O.items() : domItems();
-      for (var j = 0; j < src.length && !hit; j++){ if (!src[j].href && norm(src[j].text).slice(0, 100) === f.k) hit = src[j]; }
-    }
-    if (hit){ res = [hit]; terms = []; lastQ = '★ ' + (f.t || ''); jump(0); return; }
-    idx = 0; res = []; unmark(); closeOpened();
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    if (O.restore && f.s) O.restore(f.s);
-    window.scrollTo(0, f.y || 0);
-    fab.hidden = true; bar.hidden = false;
-    bar.querySelector('.fk-q').textContent = '★ ' + (f.t || '');
-    bar.querySelector('.fk-n').textContent = '';
-    bar.querySelector('[data-fk="prev"]').disabled = true; bar.querySelector('[data-fk="next"]').disabled = true;
-  }
-
-  function ui(){
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    if (O.bottom) document.documentElement.style.setProperty('--fk-b', O.bottom + 'px');
-    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fk-fab';
-    fab.textContent = '찾기 ★'; fab.setAttribute('aria-label', '키워드 찾기와 즐겨찾기 (단축키 /)');
-    document.body.appendChild(fab);
-    panel = document.createElement('div'); panel.className = 'fk-panel'; panel.hidden = true;
-    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '키워드 찾기');
-    panel.innerHTML = '<div class="fk-top"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(O.placeholder || '키워드 입력 (예: 시제, 카페)') + '" aria-label="찾을 키워드">' +
-      '<button type="button" class="fk-btn" data-fk="favhere" title="찾기 창을 열기 전 보던 곳을 즐겨찾기에 저장">★ 보던 곳 저장</button><button type="button" class="fk-btn" data-fk="close">닫기</button></div>' +
-      '<p class="fk-info" role="status"></p><div class="fk-list"></div>';
-    document.body.appendChild(panel);
-    input = panel.querySelector('input'); list = panel.querySelector('.fk-list'); info = panel.querySelector('.fk-info');
-    bar = document.createElement('div'); bar.className = 'fk-bar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '찾기 결과 이동');
-    bar.innerHTML = '<span class="fk-q"></span>' +
-      '<button type="button" class="fk-btn" data-fk="prev" aria-label="이전 결과">‹ 이전</button><span class="fk-n"></span>' +
-      '<button type="button" class="fk-btn" data-fk="next" aria-label="다음 결과">다음 ›</button>' +
-      '<button type="button" class="fk-btn" data-fk="list">목록</button>' +
-      '<button type="button" class="fk-btn" data-fk="favcur" aria-label="이곳을 즐겨찾기에 저장">★</button>' +
-      '<button type="button" class="fk-btn pri" data-fk="back">보던 곳으로</button>' +
-      '<button type="button" class="fk-btn" data-fk="stay" aria-label="여기서 계속 읽기">여기 머물기</button>';
-    document.body.appendChild(bar);
-
-    fab.addEventListener('click', open);
-    input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(search, 160); });
-    input.addEventListener('keydown', function(e){
-      if (e.key === 'Enter'){ e.preventDefault(); search(); if (res.length) jump(0); }
-      if (e.key === 'Escape') closePanel();
-    });
-    document.addEventListener('click', function(e){
-      var b = e.target.closest('[data-fk]'); if (b){ act(b.getAttribute('data-fk')); return; }
-      var fd = e.target.closest('[data-favdel]'); if (fd){ var a = favs(); a.splice(+fd.getAttribute('data-favdel'), 1); favPut(a); search(); return; }
-      var fv = e.target.closest('[data-fav]'); if (fv){ favGo(+fv.getAttribute('data-fav')); return; }
-      var r = e.target.closest('.fk-r'); if (r) jump(+r.getAttribute('data-i'));
-    });
-    document.addEventListener('keydown', function(e){
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable && panel.hidden){ e.preventDefault(); open(); }
-    });
-  }
-
-  function open(){
-    if (!back){ var tb = bar.hidden ? topBlock() : null; back = { y: window.pageYOffset, s: O.snapshot ? O.snapshot() : null, el: tb }; }
-    bar.hidden = true; panel.hidden = false; fab.hidden = true;
-    document.documentElement.style.overflow = 'hidden';
-    if (!input.value){ try { input.value = sessionStorage.getItem(KEY) || ''; } catch(e){} }
-    search(); input.focus(); input.select();
-  }
-  function closePanel(){
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    if (idx >= 0 && back){ bar.hidden = false; } else { fab.hidden = false; if (!res.length || idx < 0) back = null; }
-  }
-
-  function search(){
-    var q = low(input.value); lastQ = input.value;
-    try { sessionStorage.setItem(KEY, input.value); } catch(e){}
-    terms = q ? q.split(' ').filter(Boolean) : [];
-    res = []; idx = -1;
-    if (!terms.length){ list.innerHTML = favList(); info.textContent = '찾을 키워드를 입력하세요. 결과를 누르면 그곳으로 가고, "보던 곳으로"를 누르면 지금 보던 곳으로 돌아옵니다.'; return; }
-    var src = (O.extra || []).map(function(x){ return { label: x.label, text: x.text, href: x.href }; })
-      .concat(O.items ? O.items() : domItems());
-    src.forEach(function(it){
-      var t = low(it.text + ' ' + (it.href ? it.label : ''));
-      if (terms.every(function(term){ return t.indexOf(term) >= 0; })) res.push(it);
-    });
-    var shown = res.slice(0, 80);
-    info.textContent = res.length ? res.length + '곳에서 찾았습니다' + (res.length > 80 ? ' (앞 80곳 표시 — 키워드를 더 넣어 좁혀 보세요)' : '') : '"' + norm(input.value) + '" 이(가) 이 페이지에 없습니다.';
-    list.innerHTML = shown.map(function(it, i){
-      return '<button type="button" class="fk-r" data-i="' + i + '"><small>' + esc(it.label || '') + (it.href ? ' · 새 창' : '') + '</small>' + snippet(it.text, terms) + '</button>';
-    }).join('');
-  }
-
-  function closeOpened(){ opened.forEach(function(d){ d.open = false; }); opened = []; }
-
-  function jump(i){
-    if (i < 0 || i >= res.length) return;
-    var it = res[i];
-    if (it.href){ window.open(it.href, '_blank', 'noopener'); return; }
-    idx = i; unmark(); closeOpened();
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    var el = it.go(); if (!el) return;
-    for (var d = el.parentElement; d; d = d.parentElement){ if (d.tagName === 'DETAILS' && !d.open){ d.open = true; opened.push(d); } }
-    if (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open){ el.parentElement.open = true; opened.push(el.parentElement); }
-    if (el.classList.contains('veil')) el.classList.remove('veil');
-    mark(el, terms); el.classList.add('fk-cur');
-    var hd = document.querySelector('header.top, header'), off = hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0;
-    var y = el.getBoundingClientRect().top + window.pageYOffset - off - Math.max(60, (window.innerHeight - off) * 0.25);
-    window.scrollTo(0, Math.max(0, y));
-    fab.hidden = true; bar.hidden = false;
-    bar.querySelector('.fk-q').textContent = (lastQ.charAt(0) === '★' ? norm(lastQ) : '찾는 말: ' + norm(lastQ) + (it.label ? ' · ' + it.label : ''));
-    bar.querySelector('.fk-n').textContent = (i + 1) + ' / ' + res.length;
-    bar.querySelector('[data-fk="prev"]').disabled = i === 0;
-    bar.querySelector('[data-fk="next"]').disabled = i === res.length - 1;
-  }
-
-  function act(a){
-    if (a === 'close') return closePanel();
-    if (a === 'prev') return jump(idx - 1);
-    if (a === 'next') return jump(idx + 1);
-    if (a === 'list'){ bar.hidden = true; panel.hidden = false; document.documentElement.style.overflow = 'hidden'; input.focus(); return; }
-    if (a === 'back'){
-      unmark(); closeOpened(); bar.hidden = true; fab.hidden = false; idx = -1;
-      var b = back; back = null;
-      if (b){ if (O.restore && b.s) O.restore(b.s); window.scrollTo(0, b.y); }
+  'use strict';
+  var D = document;
+  D.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.cx-strip a');
+    if (!a) return;
+    var t = D.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    var h = D.querySelector('.cx-hit');
+    if (h) h.classList.remove('cx-hit');
+    t.classList.add('cx-hit');
+    for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    var les = t.closest('.lesson');
+    if (t.closest('.q-fold') && D.body.classList.contains('q-fast') && !les.classList.contains('q-open')){
+      /* 접힌 문단: 주소(#)를 바꾸면 퀘스트 엔진이 펼치고 단추 글도 고친다 */
+      if (location.hash === a.getAttribute('href')) history.replaceState(null, '', location.pathname + location.search);
       return;
     }
-    if (a === 'favhere'){ if (back) favAdd(back.el, back.y, back.s); else favAdd(topBlock(), window.pageYOffset, O.snapshot ? O.snapshot() : null); if (!terms.length) search(); return; }
-    if (a === 'favcur'){ var el = document.querySelector('.fk-cur'); favAdd(el, window.pageYOffset, O.snapshot ? O.snapshot() : null); return; }
-    if (a === 'stay'){ unmark(); opened = []; bar.hidden = true; fab.hidden = false; idx = -1; back = null; }
-  }
-
-  window.FindKit = {
-    blocks: blocks, labelOf: labelOf,
-    init: function(o){
-      O = o || {};
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
-    }
-  };
+    e.preventDefault();
+    t.scrollIntoView({ block: 'start' });
+  });
+  Object.keys(CX).forEach(function(k){
+    var p = D.querySelector('.cx-play[data-cx="' + k + '"]');
+    if (!p) return;
+    var i = p.querySelector('input'), o = p.querySelector('output');
+    function draw(){ o.innerHTML = CX[k](+i.value); }
+    i.addEventListener('input', draw);
+    draw();
+  });
 })();
-
-</script>
-<script>
-FindKit.init({});
-</script>
-<!--/findkit-->
-</body>
+})();
+</script><!--/cx--></body>
 </html>

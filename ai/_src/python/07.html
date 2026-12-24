@@ -76,7 +76,7 @@ from sklearn.linear_model import LogisticRegression
 clf = LogisticRegression(max_iter=1000)
 pipe = Pipeline([("sc", StandardScaler()), ("clf", clf)])
 pipe.fit(X_tr, y_tr)
-print(round(pipe.score(X_te, y_te), 2))</code></pre><span class="out">예상 결과: 0.98</span></li></ol><p class="try"><b>바꿔 보기</b> <code>test_size</code> 를 0.5 로 바꿔 보세요. 학습셋 평균과 전체 평균의 차이가 어떻게 달라지나요? Pipeline 점수는 얼마나 변하나요?</p><details><summary>결과 확인</summary><p>올바른 방법에서 학습셋 변환 결과의 평균은 0, 테스트셋은 0 이 아닌 값(약 0.18, 0.15)입니다. 테스트셋 평균이 0 이 아닌 것이 정상입니다. 전체로 fit 하면 평균이 13.00, 2.34 로 학습셋 평균(12.96, 2.29)과 달라지는데, 그 차이가 테스트 정보가 섞인 흔적입니다. 평가 점수는 약 0.98 입니다.</p></details></div>
+print(round(pipe.score(X_te, y_te), 2))</code></pre><span class="out">예상 결과: 0.98</span></li></ol><p class="try"><b>바꿔 보기</b> <code>test_size</code> 를 0.5 로 바꿔 보세요. 학습셋 평균과 전체 평균의 차이가 어떻게 달라지나요? Pipeline 점수는 얼마나 변하나요?</p><details><summary>결과 확인</summary><p>올바른 방법에서 학습셋 변환 결과의 평균은 0, 테스트셋은 0 이 아닌 값(약 0.18, 0.15)입니다. 테스트셋 평균이 0 이 아닌 것이 정상입니다. 전체로 fit 하면 평균이 13.00, 2.34 로 학습셋 평균(12.96, 2.29)과 달라지는데, 그 차이가 테스트 정보가 섞인 흔적입니다. 평가 점수는 약 0.98 입니다. <code>test_size</code> 를 0.5로 바꾸면 학습셋 평균은 12.97, 2.19이고 전체 평균과의 차이는 0.03, 0.14입니다. 점수는 약 0.96입니다(scikit-learn 버전에 따라 조금 다를 수 있음).</p></details></div>
   </div>
   <div class="blk"><div class="lab">외우는 법</div>
     <div class="memo"><p><b>분할 먼저, fit 은 학습만, 테스트는 transform 만</b> 이 한 줄이 누수 방지의 전부입니다. Pipeline 이 이 순서를 자동으로 지켜 줍니다.</p><p><b>표준화는 0·1, 정규화는 0~1</b> 표준화 = 평균 0, 표준편차 1. 정규화(Min-Max) = 최소 0, 최대 1.</p></div>

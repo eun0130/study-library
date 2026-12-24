@@ -64,7 +64,7 @@
     <details class="proc"><summary><span class="pid">4</span><span class="pn">Transformer 인코더 통과</span></summary><div class="pbody"><p>셀프 어텐션(자기 자신 안에서 서로 보는 어텐션)이 모든 패치 쌍을 봅니다. 196개 패치끼리의 쌍은 196² = 38,416 개입니다. 해상도를 높이면 쌍의 수가 제곱으로 늘어납니다.</p></div></details>
     <div class="tbl"><table>
       <tr><th>구분</th><th>CNN</th><th>ViT</th></tr>
-      <tr><td class="id">귀납 편향</td><td>지역성·평행이동 불변이 구조에 내장</td><td>거의 없음, 데이터로 배움</td></tr>
+      <tr><td class="id">귀납 편향</td><td>지역성·평행이동 등변(물체가 옮겨 가면 특징도 따라 옮겨 감)이 구조에 내장</td><td>거의 없음, 데이터로 배움</td></tr>
       <tr><td class="id">작은 데이터</td><td>유리</td><td>불리, 대규모 사전학습 필요</td></tr>
       <tr><td class="id">시야</td><td>층을 쌓아야 넓어짐</td><td>첫 층부터 전역</td></tr>
     </table></div>

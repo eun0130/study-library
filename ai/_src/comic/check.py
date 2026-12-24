@@ -4,7 +4,6 @@ import html, pathlib, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/study-artifact/scripts"))
 import comickit
-from PIL import Image
 from playwright.sync_api import sync_playwright
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -49,9 +48,8 @@ with ThreadPoolExecutor(4) as ex:
             if num(o) and [x for x in num(o)[:6] if x not in num(e)]:
                 print(f"실습 대조 {lid}-{k} 실행: {o} | 본문: {e}")
 
-ims = {"strip": [], "more": [], "practice": []}
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome"); g = b.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    b = p.chromium.launch(channel="chrome", args=["--disable-gpu"]); g = b.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     g.on("pageerror", lambda e: bad.append(f"JS {e}"))
     g.on("requestfailed", lambda r: bad.append("그림 없음 " + r.url[-40:]) if "img/" in r.url else None)
     g.goto(page.as_uri()); g.wait_for_timeout(900)
@@ -75,15 +73,22 @@ with sync_playwright() as p:
         shots.mkdir(parents=True, exist_ok=True)
         g.set_viewport_size({"width": 390, "height": 844})
         g.add_style_tag(content="header.top,.fk-fab,.q-fab{display:none!important}")
-        for lid in lessons:
-            for k, sel in (("strip", ".cx-strip"), ("more", ".cx-more"), ("practice", ".practice")):
-                f = shots / "x.png"; g.locator(f"#{lid} {sel}").first.screenshot(path=str(f))
-                ims[k].append(Image.open(f).convert("RGB").copy())
+        # 칸마다 찍으면 PC가 바쁠 때 멈춘다. 요소를 5열로 모아 종류별로 한 장만 찍는다 (검사가 끝난 뒤라 옮겨도 된다)
+        for k, sel in (("strip", ".cx-strip"), ("more", ".cx-more"), ("practice", ".practice")):
+            g.evaluate("""([ids, sel]) => {
+                const kids = [...document.body.children]; kids.forEach(e => e.style.removeProperty('display'));
+                const els = ids.map(i => document.querySelector('#' + i + ' ' + sel)), ws = els.map(e => e.getBoundingClientRect().width);
+                document.querySelectorAll('.shot').forEach(e => e.remove());
+                const box = document.createElement('div'); box.className = 'shot';
+                box.style.cssText = 'position:absolute;z-index:99999;left:0;top:0;width:1825px;background:#888;display:grid;grid-template-columns:repeat(5,365px);gap:10px 0;align-items:start';
+                els.forEach((e, i) => { const s = document.createElement('section'); s.className = 'lesson'; s.id = 'shot' + i;
+                    s.style.cssText = 'margin:0;padding:0;border:0;width:' + ws[i] + 'px'; s.append(e); box.append(s) });
+                kids.forEach(e => e.style.setProperty('display', 'none', 'important'));  // 긴 본문까지 그리지 않게
+                document.body.append(box); scrollTo(0, 0) }""", [lessons, sel])
+            g.evaluate("async () => { const i = [...document.querySelectorAll('.shot img')]; await Promise.all(i.map(x => x.decode().catch(() => 0))) }")
+            h = g.evaluate("document.querySelector('.shot').offsetHeight")
+            f = shots / f"{slug}-{k}.png"
+            g.screenshot(path=str(f), full_page=True, clip={"x": 0, "y": 0, "width": 1825, "height": min(h, 16000)}, animations="disabled")
+            print(f, h)
     b.close()
-if shots:
-    for k, part in ims.items():
-        n = 5; h = [max(i.height for i in part[r:r + n]) for r in range(0, len(part), n)]
-        c = Image.new("RGB", (n * 365, sum(h) + 10 * len(h)), "gray")
-        for j, i in enumerate(part): c.paste(i, (j % n * 365, sum(h[:j // n]) + j // n * 10))
-        c.save(shots / f"{slug}-{k}.png"); print(shots / f"{slug}-{k}.png", c.size)
 print("\n".join(bad)); print("RESULT", "FAIL" if bad else "OK")

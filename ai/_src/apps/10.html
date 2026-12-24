@@ -116,7 +116,7 @@ print(round(float(p), 3), grad.round(3))</code></pre><span class="out">예상 �
     print(eps, xa.round(2), round(float(sig(w @ xa)), 3))</code></pre><span class="out">예상 결과: 0.0 [0.5 0.2 0.4] 0.731<br>0.3 [0.2 0.5 0.1] 0.488<br>1.0 [-0.5  1.2 -0.6] 0.076</span></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> y 를 0 으로 바꾸면 기울기 부호와 결과 확률이 어떻게 달라질까요?</p>
-      <details><summary>결과 확인</summary><p>처음 확률 0.731 이 eps 0.3 에서 0.488 로 내려가, 0.5 를 기준으로 예측이 뒤집힙니다. eps 1.0 에서는 0.076 이 됩니다. 입력을 조금만 바꿔도 확신이 크게 흔들립니다.</p></details>
+      <details><summary>결과 확인</summary><p>처음 확률 0.731 이 eps 0.3 에서 0.488 로 내려가, 0.5 를 기준으로 예측이 뒤집힙니다. eps 1.0 에서는 0.076 이 됩니다. 정해진 방향으로 바꾸면 확신이 크게 흔들립니다. 여기서는 원리가 보이도록 변화를 크게 잡았습니다.</p></details>
     </div>
   </div>
 
