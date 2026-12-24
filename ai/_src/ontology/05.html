@@ -4,11 +4,11 @@
   <p class="hook">어떤 동물이 개이면서 동시에 고양이라고 적혀 있어도, 아무 말 없이 받아들이는 시스템이 있습니다. 컴퓨터는 "아니다"라고 적어 주기 전까지 "모른다"로 보기 때문입니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>RDFS(레슨 3)로는 "개는 동물이다" 정도만 쓸 수 있습니다. 그런데 현실의 규칙은 더 까다롭습니다. "개와 고양이는 겹치지 않는다", "보호자는 한 명뿐이다", "동물을 가진 사람은 반려인이다"처럼요. 이런 규칙을 컴퓨터가 계산할 수 있는 형태로 적는 언어가 <b>OWL</b>(오울, Web Ontology Language)입니다.</p></div>
+    <div class="why-box"><p>RDFS(레슨 3)로는 "개는 동물이다" 정도만 쓸 수 있습니다. 그런데 현실의 규칙은 더 까다롭습니다. "개와 고양이는 겹치지 않는다", "보호자는 한 명뿐이다", "동물의 보호자이면 반려인이다"처럼요. 이런 규칙을 컴퓨터가 계산할 수 있는 형태로 적는 언어가 <b>OWL</b>(오울, Web Ontology Language)입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>법원의 "증거 불충분"을 떠올려 보세요. 범행의 증거가 없다고 해서 "무죄"가 확정된 것은 아니고 단지 "알 수 없다"입니다. OWL의 세계도 같아서, 적혀 있지 않은 것은 거짓이 아니라 <b>아직 모르는 것</b>입니다. 반대로 은행 창구 장부는 "기록이 없으면 없는 거래"로 봅니다. 그 차이가 이 레슨의 가장 중요한 한계이자 특징입니다.</p></div>
+    <div class="analogy"><p>아직 수사 중인 사건을 떠올려 보세요. 증거가 나오지 않았다고 해서 "그런 일은 없었다"가 되는 것은 아니고, 단지 "아직 알 수 없다"입니다. OWL의 세계도 같아서, 적혀 있지 않은 것은 거짓이 아니라 <b>아직 모르는 것</b>입니다. 반대로 은행 창구 장부는 "기록이 없으면 없는 거래"로 봅니다. 그 차이가 이 레슨의 가장 중요한 한계이자 특징입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -20,7 +20,7 @@
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> "반려인이란 동물의 보호자인 사람"이라고 정의해 둡니다. 그다음 사실을 적습니다. 미나는 초코의 보호자(<span class="mono">choco hasOwner mina</span>)이고 초코는 개입니다.</p>
+    <div class="ex"><p><b>가상 예시</b> "반려인이란 동물의 보호자인 것(ownerOf로 동물과 이어진 것)"이라고 정의해 둡니다. 그다음 사실을 적습니다. 미나는 초코의 보호자(<span class="mono">choco hasOwner mina</span>)이고 초코는 개입니다.</p>
       <p>1단계, 속성 ownerOf는 hasOwner의 역이라서 "미나 ownerOf 초코"가 생깁니다. 2단계, 초코는 동물이므로 미나는 "동물과 ownerOf로 이어진 것"이 됩니다. 3단계, 그 정의에 맞으므로 미나는 반려인으로 분류됩니다. 이것이 곧 <b>정의된 클래스로 개체를 분류</b>한다는 뜻입니다.</p></div>
   </div>
 
@@ -75,7 +75,7 @@ ex:Dog owl:disjointWith ex:Cat .</code></pre>
       <tr><th>구분</th><th>폐쇄 세계(CWA)</th><th>개방 세계(OWA)</th></tr>
       <tr><td class="id">쓰는 곳</td><td>DB, SQL</td><td>OWL</td></tr>
       <tr><td class="id">없는 사실</td><td>거짓</td><td>모름</td></tr>
-      <tr><td class="id">빠진 값</td><td>NULL, 오류로 잡음</td><td>그냥 아직 모름</td></tr>
+      <tr><td class="id">빠진 값</td><td>NULL로 남음. NOT NULL이면 오류</td><td>그냥 아직 모름</td></tr>
     </table></div>
     <p>손으로 따라가 봅니다. <span class="mono">Dog ⊑ ≤1 hasOwner</span>(보호자는 최대 한 명)라는 규칙이 있고, 초코의 보호자로 mina와 minaKim이 적혀 있습니다. DB 사고방식이라면 "두 명이라 위반"입니다. 그런데 OWL은 이름이 다르다고 다른 사람이라고 단정하지 않아서(유일 이름 가정 없음) "mina와 minaKim은 같은 사람(<span class="mono">owl:sameAs</span>)"이라고 추론합니다. 오류가 나려면 <span class="mono">owl:differentFrom</span>으로 둘이 다르다고 따로 적어야 합니다(여럿을 한꺼번에 다르다고 적을 때는 <span class="mono">owl:AllDifferent</span>).</p>
     <p><span class="mono">owl:sameAs</span>는 힘이 셉니다. 두 이름이 같은 대상이라고 하는 순간 한쪽에 적힌 모든 사실이 다른 쪽에도 참이 됩니다. "비슷하다", "관련 있다" 정도에 쓰면 엉뚱한 사실이 섞이므로, 완전히 같은 대상일 때만 씁니다.</p>
@@ -130,13 +130,13 @@ for s, p, o in g2:
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>∃는 있다, ∀는 전부</b> ∃(Exists)는 거꾸로 쓴 E, ∀(All)은 거꾸로 쓴 A입니다. some은 ∃, all은 ∀.</p><p><b>필요는 한 방향, 필요충분은 양방향</b> subClassOf 는 한 화살표, equivalentClass 는 양쪽 화살표입니다.</p><p><b>OWL은 증거 불충분, DB는 장부</b> 안 적혀 있으면 OWL은 모른다, DB는 없다.</p></div>
+    <div class="memo"><p><b>∃는 있다, ∀는 전부</b> ∃(Exists)는 거꾸로 쓴 E, ∀(All)은 거꾸로 쓴 A입니다. some은 ∃, all은 ∀.</p><p><b>필요는 한 방향, 필요충분은 양방향</b> subClassOf 는 한 화살표, equivalentClass 는 양쪽 화살표입니다.</p><p><b>OWL은 수사 중, DB는 장부</b> 안 적혀 있으면 OWL은 모른다, DB는 없다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">범인 찾기: 분류가 안 되는 이유</p>
-      <p>"고양이 보호자(CatOwner)는 Cat과 ownerOf로 이어진 사람"이라고 <span class="mono">CatOwner rdfs:subClassOf [someValuesFrom Cat]</span>로 적고, 미나가 나비(고양이)의 보호자라는 사실을 넣었습니다. 그런데 미나가 CatOwner로 분류되지 않습니다. 범인은 무엇일까요?</p>
+      <p>"고양이 보호자(CatOwner)는 Cat과 ownerOf로 이어진 것"이라고 <span class="mono">CatOwner rdfs:subClassOf [someValuesFrom Cat]</span>로 적고, 미나가 나비(고양이)의 보호자라는 사실을 넣었습니다. 그런데 미나가 CatOwner로 분류되지 않습니다. 범인은 무엇일까요?</p>
       <details><summary>힌트 1</summary><p>subClassOf는 한 방향입니다. 조건을 만족하는 것이 클래스의 멤버라는 반대 방향이 있나요?</p></details>
       <details><summary>힌트 2</summary><p>자동 분류가 되려면 필요충분 조건(양방향)이 필요합니다.</p></details>
       <details class="ans"><summary>모범 답안</summary><p>범인은 subClassOf입니다. 이 정의는 "CatOwner이면 조건을 만족한다"만 말하고, "조건을 만족하면 CatOwner다"는 말하지 않습니다. owl:equivalentClass로 바꾸면 미나가 조건(ownerOf로 Cat과 이어짐)을 만족하므로 CatOwner로 분류됩니다.</p></details>
@@ -160,7 +160,7 @@ for s, p, o in g2:
         <button class="opt" type="button" data-why="적히지 않은 것이 자동으로 참이 되지는 않습니다. 규칙에서 끌어낼 수 있을 때만 참이 되며 그것은 추론입니다.">참으로 본다</button>
         <button class="opt" type="button" data-ok>아직 모르는 것으로 본다</button>
       </div>
-      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 개방 세계에서는 안 적힌 것이 모름입니다. 기억 한 줄: OWL은 증거 불충분, DB는 장부.</p></div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 개방 세계에서는 안 적힌 것이 모름입니다. 기억 한 줄: OWL은 수사 중, DB는 장부.</p></div>
     </div>
     <div class="quiz"><p class="q"><small>Q2 중간</small>조건을 만족하는 개체를 자동으로 그 클래스로 분류하게 하려면 어떻게 정의해야 할까요?</p>
       <div class="opts">

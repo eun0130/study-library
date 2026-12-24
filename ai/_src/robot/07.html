@@ -133,7 +133,7 @@ rclpy.init()
 rclpy.spin(Talker())</code></pre></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 2단계 depth 를 5 로 바꾸고 spin_once 를 5번 돌려 보세요.</p>
-      <details><summary>결과 확인</summary><p>[0, 1, 2, 3, 4] 가 모두 도착합니다. 보관 개수가 충분하면 느린 구독자도 메시지를 놓치지 않습니다. 대신 메모리와 지연이 늘어난다는 대가가 있습니다. 5단계의 숫자 10 이 실제 ROS 2 의 history depth 입니다.</p></details>
+      <details><summary>결과 확인</summary><p>[0, 1, 2, 3, 4] 가 모두 도착합니다. 잠깐 몰린 메시지는 보관 개수가 충분하면 놓치지 않습니다. 계속 느리면 결국 넘칩니다. 보관 개수를 늘리면 메모리와 지연이 늘어난다는 대가도 있습니다. 5단계의 숫자 10 이 실제 ROS 2 의 history depth 입니다.</p></details>
     </div>
   </div>
 

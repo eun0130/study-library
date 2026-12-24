@@ -64,7 +64,7 @@
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 세탁기는 "물 받기 → 돌리기 → 헹굼 → 탈수"를 정해 둔 시간표대로 합니다. 옷이 많든 적든 시간표는 그대로입니다.</p><p>로봇 청소기는 달라요. 벽이 가까워지면(감지) "돌아야겠다"고 정하고(판단) 바퀴를 꺾습니다(행동). 가구를 옮겨 놓아도 길을 바꿉니다. 이렇게 주변의 변화를 보고 행동을 바꾸는 것이 곧 <b>감지·판단·행동 루프</b>이고, 이 고리가 있어야 로봇이라 부를 수 있습니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 세탁기는 "물 받기 → 돌리기 → 헹굼 → 탈수"를 정해 둔 시간표대로 합니다. 옷이 많든 적든 시간표는 그대로입니다.</p><p>로봇 청소기는 달라요. 벽이 가까워지면(감지) "돌아야겠다"고 정하고(판단) 바퀴를 꺾습니다(행동). 가구를 옮겨 놓아도 길을 바꿉니다. 이렇게 주변의 변화를 보고 행동을 바꾸는 것이 곧 <b>감지·판단·행동 루프</b>이고, 이 고리가 있어야 로봇이라 부를 수 있습니다. 다만 정해진 순서만 되풀이하는 산업용 팔도 관례로 로봇이라 부릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -99,7 +99,7 @@
       <tr><td class="id">산업용 6축 팔</td><td>6 = 위치 3 + 자세 3</td></tr>
       <tr><td class="id">7축 팔</td><td>7 = 6 + 여유 1 (여유 자유도)</td></tr>
     </table></div>
-    <p>토리는 몸의 자유도가 3 인데 바퀴 두 개로만 조종하므로, 옆으로 바로 미끄러져 가지는 못합니다. 이 때문에 주차처럼 앞뒤로 여러 번 움직여야 합니다. 이 속사정은 레슨 3 에서 다시 만납니다.</p>
+    <p>토리는 몸의 자유도가 3 인데 바퀴 두 개로만 조종하므로, 옆으로 바로 미끄러져 가지는 못합니다. 그래서 옆으로 옮기려면 돌고, 가고, 다시 돌아야 합니다. 이 속사정은 레슨 3 에서 다시 만납니다.</p>
     <p>자율성은 사람이 얼마나 개입하느냐의 정도입니다. 아래는 이 책이 설명을 위해 쓰는 4단계이고, 국제 표준 단계가 아닙니다.</p>
     <div class="chips"><span class="chip">1 원격조종</span><span class="chip">2 보조(사람이 판단)</span><span class="chip">3 조건부 자율</span><span class="chip">4 완전 자율</span></div>
     <div class="trap"><b>자주 틀리는 함정</b>6축 팔이라고 해서 작업 공간 어디든 어떤 자세로든 닿는 것은 아닙니다. 자유도는 필요 조건일 뿐, 팔 길이와 관절 각도 한계가 도달 범위를 정합니다. 이것은 레슨 3 의 작업공간입니다.</div>
@@ -669,7 +669,7 @@ print(round(run(4)[0], 3))</code></pre><span class="out">예상 결과: 0.16 (�
     print(aw, round(ys.max(), 3))</code></pre><span class="out">예상 결과: False 1.194 / True 1.0</span></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> (1) 2단계에서 ki = 40 으로 올려 최댓값을 보세요. (2) <code>run(9, 0, dt=0.12)</code> 의 앞 값을 찍어 보세요.</p>
-      <details><summary>결과 확인</summary><p>(1) 최댓값이 약 1.19 로 더 커집니다. I 가 클수록 오버슈트가 커집니다. (2) 제어 주기 0.12 초에서는 값이 4.32, −11.06, 39.12 처럼 부호를 바꾸며 커집니다. 같은 Kp 라도 주기가 길면 불안정해진다는 뜻입니다.</p></details>
+      <details><summary>결과 확인</summary><p>(1) 최댓값이 약 1.19 로 더 커집니다. I 가 클수록 오버슈트가 커집니다. (2) 제어 주기 0.12 초에서는 처음 세 값이 4.32, −11.06, 39.12 로 부호를 바꾸며 커집니다. 그 뒤로는 명령이 한계(umax 99)에 잘려 ±27 근처를 오갑니다. 같은 Kp 라도 주기가 길면 불안정해진다는 뜻입니다.</p></details>
     </div>
   </div>
 
@@ -772,7 +772,7 @@ print(round(run(4)[0], 3))</code></pre><span class="out">예상 결과: 0.16 (�
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 친구 둘이 "지금 몇 시야?"에 답합니다. 내 시계는 오늘 아침 2분 틀렸고(믿음 중간), 친구 시계는 방금 맞춘 것(믿음 높음)입니다. 두 값이 다르면 친구 쪽에 더 무게를 둔 평균을 냅니다.</p><p>이처럼 "내 예측"과 "새 측정"을 각자의 불확실성에 비례한 무게로 섞는 것이 <b>칼만 필터</b>입니다. 무게가 곧 칼만 이득(K)입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 친구 둘이 "지금 몇 시야?"에 답합니다. 내 시계는 오늘 아침 2분 틀렸고(믿음 중간), 친구 시계는 방금 맞춘 것(믿음 높음)입니다. 두 값이 다르면 친구 쪽에 더 무게를 둔 평균을 냅니다.</p><p>이처럼 "내 예측"과 "새 측정"을 각자의 불확실성이 작을수록 더 큰 무게로 섞는 것이 <b>칼만 필터</b>입니다. 무게가 곧 칼만 이득(K)입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -999,7 +999,7 @@ print(round(g, 3), round(P**0.5, 3))</code></pre><span class="out">예상 결과
       <tr><td class="id">RRT*</td><td>가지를 다시 이어 길이 줄어듦. 점근 최적</td></tr>
       <tr><td class="id">DWA</td><td>지금 속도(v, ω) 후보를 비용으로 평가해 고름. 지역 계획</td></tr>
     </table></div>
-    <p>RRT 는 처음 찾은 길을 그대로 쓰기 때문에 빠르지만 구불구불할 수 있어 최단을 보장하지 않습니다. 표본이 늘수록 최적 경로의 비용에 가까워지는 성질(점근 최적)은 RRT* 만 가집니다. 표본 기반 방법은 <b>확률적 완전성</b>을 가집니다. 길이 있다면 표본이 늘수록 찾을 확률이 1 에 가까워지지만, 길이 없다고 단정해 주지는 못합니다.</p>
+    <p>RRT 는 처음 찾은 길을 그대로 쓰기 때문에 빠르지만 구불구불할 수 있어 최단을 보장하지 않습니다. 표본이 늘수록 최적 경로의 비용에 가까워지는 성질(점근 최적)은 이 표에서는 RRT* 만 가집니다. 표본 기반 방법은 <b>확률적 완전성</b>을 가집니다. 길이 있다면 표본이 늘수록 찾을 확률이 1 에 가까워지지만, 길이 없다고 단정해 주지는 못합니다.</p>
     <details class="proc" open><summary><span class="pid">DWA</span><span class="pn">속도 창과 궤적 시간 계산</span></summary>
       <div class="pbody"><p><b>속도 창</b>: 현재 v = 0.4 m/s, 최대 가속도 0.5 m/s², 제어 주기 0.2 초라면 다음 주기에 낼 수 있는 속도는 0.4 ± 0.5·0.2 = <b>0.3 ~ 0.5 m/s</b>. 이 안의 후보만 평가합니다.</p>
       <p><b>궤적 시간</b>(사다리꼴 속도): 거리 4 m, 최고속도 1 m/s, 가속도 0.5 m/s². 가속 2초에 1 m, 감속 2초에 1 m, 나머지 2 m 를 1 m/s 로 2초. 합계 <b>6초</b>.</p></div>
@@ -1266,7 +1266,7 @@ rclpy.init()
 rclpy.spin(Talker())</code></pre></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 2단계 depth 를 5 로 바꾸고 spin_once 를 5번 돌려 보세요.</p>
-      <details><summary>결과 확인</summary><p>[0, 1, 2, 3, 4] 가 모두 도착합니다. 보관 개수가 충분하면 느린 구독자도 메시지를 놓치지 않습니다. 대신 메모리와 지연이 늘어난다는 대가가 있습니다. 5단계의 숫자 10 이 실제 ROS 2 의 history depth 입니다.</p></details>
+      <details><summary>결과 확인</summary><p>[0, 1, 2, 3, 4] 가 모두 도착합니다. 잠깐 몰린 메시지는 보관 개수가 충분하면 놓치지 않습니다. 계속 느리면 결국 넘칩니다. 보관 개수를 늘리면 메모리와 지연이 늘어난다는 대가도 있습니다. 5단계의 숫자 10 이 실제 ROS 2 의 history depth 입니다.</p></details>
     </div>
   </div>
 
@@ -1471,7 +1471,7 @@ print("size xyz", w.round(3))</code></pre><span class="out">예상 결과: objec
 <pre class="code"><code>print("fits gripper across y:", bool(w[1] &lt; 0.08))</code></pre><span class="out">예상 결과: fits gripper across y: True</span></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 상자의 y 범위를 ±0.05 로 넓혀(폭 약 10 cm) 4단계를 다시 보세요. 판정이 어떻게 바뀌나요? 또 RANSAC 반복을 100 에서 3 으로 줄이면 평면 점 수가 어떻게 되나요?</p>
-      <details><summary>결과 확인</summary><p>폭이 약 0.1 m 로 늘어 8 cm 그리퍼에는 들어가지 않으므로 False 가 되고, 이때는 x 방향(약 6 cm)으로 잡도록 방향을 바꿔야 합니다. 반복을 줄이면 우연히 상자 윗면 같은 잘못된 평면을 고를 확률이 커집니다. 상자 아랫부분 점이 탁자 점으로 섞여 물체 점이 100개가 아닌 73개로 줄어든 것도 확인하세요(1 cm 이내는 평면으로 봅니다).</p></details>
+      <details><summary>결과 확인</summary><p>폭이 약 0.1 m 로 늘어 8 cm 그리퍼에는 들어가지 않으므로 False 가 되고, 이때는 x 방향(약 6 cm)으로 잡도록 방향을 바꿔야 합니다. 반복을 줄이면 우연히 기울어진 잘못된 평면을 고를 확률이 커집니다. 상자 아랫부분 점이 탁자 점으로 섞여 물체 점이 100개가 아닌 73개로 줄어든 것도 확인하세요(1 cm 이내는 평면으로 봅니다).</p></details>
     </div>
   </div>
 
@@ -1495,7 +1495,7 @@ print("size xyz", w.round(3))</code></pre><span class="out">예상 결과: objec
       <p>아미가 0.8 kg 물건을 평행 그리퍼로 잡습니다. 접촉 마찰 계수 μ = 0.4, 안전율 1.5 일 때 한 손가락이 줘야 할 수직력은 몇 N 인가요? (g = 9.8)</p>
       <details><summary>힌트 1</summary><p>2μN ≥ mg 를 N 에 대해 푸세요.</p></details>
       <details><summary>힌트 2</summary><p>mg = 0.8 × 9.8 = 7.84 N 입니다.</p></details>
-      <details class="ans"><summary>모범 답안</summary><p>N ≥ 7.84 ÷ (2 × 0.4) = 7.84 ÷ 0.8 = <b>9.8 N</b>. 안전율 1.5 를 곱하면 9.8 × 1.5 = <b>14.7 N</b>. 물체를 가속해 옮기면 g 대신 g + 가속도를 써야 하므로 여유가 필요합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>N ≥ 7.84 ÷ (2 × 0.4) = 7.84 ÷ 0.8 = <b>9.8 N</b>. 안전율 1.5 를 곱하면 9.8 × 1.5 = <b>14.7 N</b>. 위로 가속하면 g 대신 g + 가속도를 씁니다. 옆으로 가속할 때도 힘이 더 듭니다. 그래서 여유가 필요합니다.</p></details>
     </div>
   </div>
 
@@ -1518,7 +1518,7 @@ print("size xyz", w.round(3))</code></pre><span class="out">예상 결과: objec
     </div>
     <div class="quiz"><p class="q"><small>Q3 응용</small>f = 600 픽셀, 중심 (320, 240), 깊이 Z = 0.5 m 일 때 픽셀 u = 380 은 카메라 기준 X 로 몇 m 인가요?</p>
       <div class="opts">
-        <button class="opt" type="button" data-why="380 ÷ 600 × 0.5 로 중심을 빼지 않고 계산한 값(0.317)이 아닙니다. 중심 320 을 먼저 빼야 중심에서 얼마나 떨어졌는지가 나옵니다.">약 0.32 m</button>
+        <button class="opt" type="button" data-why="380 ÷ 600 × 0.5 로 중심을 빼지 않고 계산한 값(0.317)입니다. 중심 320 을 먼저 빼야 중심에서 얼마나 떨어졌는지가 나옵니다.">약 0.32 m</button>
         <button class="opt" type="button" data-ok>0.05 m</button>
         <button class="opt" type="button" data-why="깊이 Z 를 곱하지 않고 (u − cₓ) ÷ f 만 한 값 0.1 입니다. 거리 0.5 m 를 곱해야 실제 길이 0.05 m 가 됩니다.">0.1 m</button>
       </div>
@@ -1579,7 +1579,7 @@ print("size xyz", w.round(3))</code></pre><span class="out">예상 결과: objec
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
     <ol class="chain">
-      <li><b>1988 · ALVINN (Pomerleau)</b>카메라 이미지로 도로 조향을 신경망에 배우게 한 초기 모방학습 연구입니다. <em>그런데</em> 시범에 없던 상황에서 오차가 쌓이는 문제가 따라다녔습니다.</li>
+      <li><b>1988 · ALVINN (Pomerleau)</b>1988년 학회(NIPS)에서 발표되고 논문집은 1989년에 나왔습니다. 카메라 이미지로 도로 조향을 신경망에 배우게 한 초기 모방학습 연구입니다. <em>그런데</em> 시범에 없던 상황에서 오차가 쌓이는 문제가 따라다녔습니다.</li>
       <li><b>2011 · DAgger (Ross, Gordon, Bagnell)</b>AISTATS 2011 논문에서 정책이 직접 방문한 상태에 전문가 정답을 붙여 데이터를 모으는 방법을 제안하고, 이 반복이 이론적으로 오차를 선형으로 묶는다고 보였습니다. <em>그런데</em> 전문가가 계속 정답을 줘야 합니다.</li>
       <li><b>2016~2017 · 학습 기반 파지 (레슨 8)</b>Levine 외(2016), Dex-Net 2.0(2017)이 신경망으로 파지를 풀었습니다. <em>그런데</em> 실제 로봇으로 수십만 번 시도하는 것은 비싸고, 물건 집기를 넘어 긴 동작 전체를 어떻게 가르칠지가 남았습니다.</li>
       <li><b>2017 · 도메인 랜덤화 (Tobin 외)</b>시뮬레이터에서 질감, 조명 등을 무작위로 바꿔 학습하면 실제 이미지에서도 물체 위치를 찾을 수 있음을 보였습니다(IROS 2017). <em>그런데</em> 접촉이 많은 손 조작까지 되는지는 불분명했습니다.</li>
@@ -2008,7 +2008,7 @@ for it in range(3):
     <dt><span class="mono">Overshoot</span> 오버슈트</dt><dd>목표를 넘어갔다 돌아오는 정도</dd>
     <dt><span class="mono">Integral windup</span> 적분 와인드업</dt><dd>포화 중 적분 항이 쌓여 생기는 큰 오버슈트</dd>
     <dt><span class="mono">Odometry</span> 오도메트리</dt><dd>바퀴 회전으로 이동을 세는 방식. 오차가 쌓임</dd>
-    <dt><span class="mono">Kalman filter</span> 칼만 필터</dt><dd>예측과 측정을 불확실성 비율로 섞는 추정기(1960)</dd>
+    <dt><span class="mono">Kalman filter</span> 칼만 필터</dt><dd>예측과 측정 중 덜 불확실한 쪽에 더 무게를 두어 섞는 추정기(1960)</dd>
     <dt><span class="mono">Particle filter / MCL</span></dt><dd>입자 여러 개로 위치 분포를 표현하는 추정(몬테카를로 위치 추정)</dd>
     <dt><span class="mono">SLAM</span></dt><dd>지도를 만들면서 동시에 자기 위치를 추정</dd>
     <dt><span class="mono">Loop closure</span> 루프 클로저</dt><dd>이미 간 곳을 알아보고 쌓인 오차를 고치는 일</dd>

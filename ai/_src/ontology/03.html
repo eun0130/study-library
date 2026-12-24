@@ -20,7 +20,7 @@
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 병원 약속표에 "개는 동물이다"와 "choco 는 개다"가 적혀 있습니다. 동물 목록을 뽑으라고 하면 choco 는 "개"라고만 적혀 있어 빠집니다.</p><p>그런데 "개는 동물이다"를 약속으로 적어 두면 규칙 하나("choco 가 개이고 개가 동물이면 choco 는 동물")로 choco 를 동물 목록에 넣을 수 있습니다. 이렇게 약속을 써서 없는 사실을 끌어내는 일이 곧 <b>추론</b>이고, 약속을 적는 어휘가 <b>RDFS</b>입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 병원 기록에 "choco 는 개다"만 적혀 있습니다. 동물 목록을 뽑으라고 하면 choco 는 "개"라고만 적혀 있어 빠집니다.</p><p>그런데 "개는 동물이다"를 약속으로 적어 두면 규칙 하나("choco 가 개이고 개가 동물이면 choco 는 동물")로 choco 를 동물 목록에 넣을 수 있습니다. 이렇게 약속을 써서 없는 사실을 끌어내는 일이 곧 <b>추론</b>이고, 약속을 적는 어휘가 <b>RDFS</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -38,7 +38,7 @@
       <tr><td class="id">rdfs:Class</td><td>클래스의 클래스. "Dog 는 클래스다"를 선언</td></tr>
       <tr><td class="id">rdfs:subClassOf</td><td>하위 클래스. Dog subClassOf Animal. 이행적(전이)이라 사슬로 이어짐</td></tr>
       <tr><td class="id">rdfs:subPropertyOf</td><td>하위 속성. treatedBy subPropertyOf hasCaregiver</td></tr>
-      <tr><td class="id">rdfs:domain</td><td>이 속성을 주어로 쓴 쪽은 이 클래스에 속한다고 추론</td></tr>
+      <tr><td class="id">rdfs:domain</td><td>이 속성을 쓴 트리플의 주어는 이 클래스에 속한다고 추론</td></tr>
       <tr><td class="id">rdfs:range</td><td>이 속성의 목적어는 이 클래스에 속한다고 추론</td></tr>
       <tr><td class="id">rdfs:label · comment</td><td>사람용 이름과 설명(언어 태그 가능). 추론과 무관</td></tr>
     </table></div>
@@ -178,7 +178,7 @@ print(types(bad, "mina"))</code></pre><span class="out">예상 결과: ['Animal'
     </div>
     <div class="quiz"><p class="q"><small>Q4 실전 유형</small>RDFS 의 domain 과 range 에 대한 설명으로 옳지 않은 것은? (설계 리뷰 유형)</p>
       <div class="opts">
-        <button class="opt" type="button" data-why="옳은 설명입니다. 속성을 주어로 쓴 트리플의 주어가 domain 클래스에 속한다는 새 사실을 추론하게 합니다.">domain 은 주어가 그 클래스에 속한다고 추론하게 한다</button>
+        <button class="opt" type="button" data-why="옳은 설명입니다. 이 속성을 쓴 트리플의 주어가 domain 클래스에 속한다는 새 사실을 추론하게 합니다.">domain 은 주어가 그 클래스에 속한다고 추론하게 한다</button>
         <button class="opt" type="button" data-why="옳은 설명입니다. 속성의 목적어가 range 클래스에 속한다고 추론하게 합니다. 리터럴이 목적어이면 자료형을 range 로 쓸 수 있습니다.">range 는 목적어가 그 클래스에 속한다고 추론하게 한다</button>
         <button class="opt" type="button" data-why="옳은 설명입니다. RDF Schema 1.1 은 domain 이 여러 개이면 주어가 그 모든 클래스에 속한다고 읽습니다.">domain 을 두 개 적으면 주어는 두 클래스 모두에 속한다고 읽는다</button>
         <button class="opt" type="button" data-ok>domain 은 해당 속성을 쓸 수 있는 주어를 제한해 위반 데이터를 거부한다</button>

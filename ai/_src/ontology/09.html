@@ -54,10 +54,10 @@
       <tr><td class="id">질의 언어</td><td>SPARQL / Cypher, GQL</td></tr>
       <tr><td class="id">뜻과 추론</td><td>RDFS, OWL 표준이 있음 / 표준 온톨로지 층은 없음</td></tr>
     </table></div>
-    <div class="trap"><b>자주 틀리는 함정 (RDF 그래프 vs 속성 그래프)</b>"그래프니까 같은 것"이 아닙니다. 치료 날짜처럼 <b>관계 자체에 정보</b>를 붙일 때 속성 그래프는 간선에 속성을 달면 되지만, RDF 1.1 은 치료 사건을 별도 노드로 만들어야 합니다. 반대로 데이터를 서로 다른 기관이 공유하고 뜻을 표준으로 맞추려면 RDF 가 유리합니다.</div>
+    <div class="trap"><b>자주 틀리는 함정 (RDF 그래프 vs 속성 그래프)</b>"그래프니까 같은 것"이 아닙니다. 치료 날짜처럼 관계 자체에 정보를 붙일 때 속성 그래프는 간선에 속성을 달면 되지만, RDF 1.1 에서는 보통 치료 사건을 별도 노드로 만듭니다(진술을 노드로 적는 reification 이나 이름 붙인 그래프를 쓰는 길도 있습니다). 반대로 데이터를 서로 다른 기관이 공유하고 뜻을 표준으로 맞추려면 RDF 가 유리합니다.</div>
     <ul class="plain">
-      <li><b>RDF 1.2</b>: 2026-11-16 판은 W3C 후보 권고안 초안(Candidate Recommendation Draft)입니다. 트리플을 다른 트리플의 목적어로 쓰는 <b>triple term</b>(이전에 RDF-star 로 불린 기능)이 들어 있습니다. triple term 은 목적어 자리에만 올 수 있고, 보통 <code>rdf:reifies</code> 로 "이 진술을 가리키는 노드"를 만들어 거기에 출처나 날짜를 붙입니다. 아직 권고안이 아니므로 확정되기 전까지 바뀔 수 있습니다. W3C 표준은 작업 초안, 후보 권고안, 제안 권고안, 권고안(Recommendation, 확정된 표준) 순으로 나아갑니다. 2026-12 확인 기준 최신 권고안은 RDF 1.1 입니다. 상태는 바뀌므로 w3.org 에서 날짜를 다시 확인하세요.</li>
-      <li><b>SPARQL 1.2</b>: 2026-12-11 판이 작업 초안(Working Draft)입니다(2026-12 확인). 최신 권고안은 2013년 3월의 SPARQL 1.1 입니다.</li>
+      <li><b>RDF 1.2</b>: 2026-11-16 판은 W3C 후보 권고안 초안(Candidate Recommendation Draft)입니다. 트리플을 다른 트리플의 목적어로 쓰는 <b>triple term</b>(이전에 RDF-star 로 불린 기능)이 들어 있습니다. triple term 은 목적어 자리에만 올 수 있고, 보통 <code>rdf:reifies</code> 로 "이 진술을 가리키는 노드"를 만들어 거기에 출처나 날짜를 붙입니다. 아직 권고안이 아니므로 확정되기 전까지 바뀔 수 있습니다. W3C 표준은 작업 초안, 후보 권고안, 권고안(Recommendation, 확정된 표준) 순으로 나아갑니다(그 사이의 제안 권고안 단계는 2025-08-18 절차 문서에서 없어졌습니다). 2026-12-25 확인 기준 최신 권고안은 RDF 1.1 입니다. 상태는 바뀌므로 w3.org 에서 날짜를 다시 확인하세요.</li>
+      <li><b>SPARQL 1.2</b>: 2026-12-22 판이 작업 초안(Working Draft)입니다(2026-12-25 확인). 최신 권고안은 2013년 3월의 SPARQL 1.1 입니다.</li>
       <li><b>GQL</b>: ISO/IEC 39075:2024 로 2024년 4월 12일 첫 판이 나왔고, 핵심 문법은 Cypher 와 비슷하다고 알려져 있습니다.</li>
     </ul>
   </div>
@@ -77,7 +77,7 @@
       <li><b>COVESA VSS</b>: COVESA 가 이끄는 차량 신호 명세로, 차량 신호의 문법과 목록을 정의합니다. 공식 저장소 기준 최신 릴리스는 6.1 입니다(2026-09 릴리스, 2026-12 확인). 자체 문법을 정의한 명세이므로, RDF 지식 그래프에 합치려면 매핑을 따로 정해야 합니다.</li>
       <li><b>Palantir Foundry</b>: 공식 문서에서 Ontology 는 객체 유형(object type), 링크 유형(link type), 액션 유형(action type)으로 구성됩니다. 액션은 사용자 정의 로직에 따라 객체의 속성을 바꾸는 하나의 트랜잭션입니다.</li>
     </ul>
-    <div class="trap"><b>자주 틀리는 함정 (온톨로지 vs 지식 그래프, W3C 식 vs 제품 식)</b>온톨로지는 클래스와 속성의 <b>약속(스키마)</b>이고 지식 그래프는 거기에 <b>사실까지 채운 것</b>입니다. 또 제품 문서에서 말하는 Ontology 는 같은 단어를 쓰지만 RDF/OWL 표준이 아니라 그 제품의 모델링 방식입니다. 이름이 같아도 형식과 추론 방식이 같다고 단정하지 말고 문서를 확인하세요.</div>
+    <div class="trap"><b>자주 틀리는 함정 (온톨로지 vs 지식 그래프, W3C 식 vs 제품 식)</b>온톨로지는 클래스와 속성의 약속(스키마)이고 지식 그래프는 거기에 사실까지 채운 것입니다. 또 제품 문서에서 말하는 Ontology 는 같은 단어를 쓰지만 RDF/OWL 표준이 아니라 그 제품의 모델링 방식입니다. 이름이 같아도 형식과 추론 방식이 같다고 단정하지 말고 문서를 확인하세요.</div>
     <div class="tbl"><table>
       <tr><th>비교</th><th>W3C 식 온톨로지 / 제품 식(Foundry 등)</th></tr>
       <tr><td class="id">목적</td><td>조직 밖과도 뜻을 맞추고 추론 / 한 플랫폼 안에서 업무 대상을 조회하고 조작</td></tr>
@@ -200,7 +200,7 @@ for s, p, o in sorted(g.triples((EX.choco, None, None))):
         <button class="opt" type="button" data-ok>트리플을 다른 트리플의 목적어로 쓰는 triple term 은 2014년 권고된 RDF 1.1 에 이미 들어 있다</button>
         <button class="opt" type="button" data-why="옳은 설명입니다. GQL 은 ISO/IEC 39075:2024 로 2024년에 국제 표준이 된 속성 그래프 질의 언어입니다.">GQL 은 속성 그래프를 위한 ISO 표준 질의 언어이다</button>
       </div>
-      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>옳지 않은 것은 세 번째입니다. triple term 은 RDF 1.2 에서 새로 들어오는 기능이고, RDF 1.1 에서는 사건 노드를 따로 만들어야 합니다. RDF 1.2 는 2026-12 확인 기준 아직 후보 권고안 초안이니, 표준 상태는 w3.org 에서 날짜를 확인하는 습관이 필요합니다.</p></div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>옳지 않은 것은 세 번째입니다. triple term 은 RDF 1.2 에서 새로 들어오는 기능이고, RDF 1.1 에서는 보통 사건 노드를 따로 만듭니다. RDF 1.2 는 2026-12 확인 기준 아직 후보 권고안 초안이니, 표준 상태는 w3.org 에서 날짜를 확인하는 습관이 필요합니다.</p></div>
     </div>
   </div>
 
