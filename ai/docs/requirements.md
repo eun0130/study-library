@@ -56,4 +56,5 @@
 - 재발 방지(업무용 책): 표본·시드 하나로 낸 숫자(갈림값, 순위, "섞으면 후하다")를 일반 결론처럼 쓰지 않는다. 여러 번 다시 뽑아 보고 흔들리는 폭을 함께 적는다. 보고서 자동화 예시에는 "3주째" 같은 해석 문장을 글자로 박지 않는다.
 - 미확인: report 의 실제 Excel·Jira·Splunk 화면, defect 의 QLoRA·토크나이저 코드 실행.
 - 따로 있는 책(ai-dlc, ai-native-kpi, splunk)은 페이지가 곧 원문이다. check.py 의 ALONE 표와 comickit 으로 직접 넣는다. aspice 두 권은 쉬운 예시·실습이 없어 그것부터 채운다.
-- 다음: ai-dlc, ai-native-kpi, splunk, aspice, 그다음 devbase, llmeng, aitools, ai-master.
+- 처리 (2026-12-25): splunk 12레슨 완료(지적 13건). 로그 건수는 검색창(대소문자 안 가림)과 rex(가림)를 나눠 센다. 미확인: 실제 Splunk 화면에서의 SPL 실행.
+- 다음: aspice, 그다음 devbase, llmeng, aitools, ai-master.
