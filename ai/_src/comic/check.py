@@ -16,7 +16,7 @@ src = comickit.strip(doc)
 bad = []
 lessons = [m.group(1) for m in re.finditer(r'<section class="lesson[^"]*" id="(l\d+)">.*?</section>', doc, re.S) if "cx-strip" in m.group(0)]
 SEC = r'<(?:section|header|footer).*?</(?:section|header|footer)>'
-body = (ROOT / "_src" / f"{slug}.body.html").read_text(encoding="utf-8")
+body = (ROOT / ("rag-src/body.html" if slug == "rag" else f"_src/{slug}.body.html")).read_text(encoding="utf-8")  # rag 는 rag-src/build.py 로 만든다
 if re.findall(SEC, body, re.S) != re.findall(SEC, src, re.S)[:len(re.findall(SEC, body, re.S))]:
     print("NOTE 본문 조각과 페이지 섹션이 다름 (조립 단계의 변환인지 확인)")
 

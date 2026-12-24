@@ -38,7 +38,7 @@
 </div>
 
 <div class="blk"><div class="lab">계기판과 Supervisor를 읽는 법</div>
-<p><b>Context Window(한 요청의 맥락 용량) 게이지</b>는 누적 요금계가 아닙니다. <code>context_window.measure()</code>는 응답에 input/output usage가 있으면 마지막 호출의 입력+출력 합계를 사용하고, Instructions·Tools·Context의 세부 비중은 길이 기반 추정값에 비례해 배분합니다. 응답 대기 중이나 도구 결과를 추가한 직후에는 추정치입니다. API 기반 합계와 항목별 실제 측정을 혼동하지 마세요.</p>
+<p><b>Context Window(한 요청의 맥락 용량) 게이지</b>는 누적 요금계가 아닙니다. <code>context_window.measure()</code>는 응답에 input/output usage가 있으면 마지막 호출의 입력+출력 합계를 사용하고, 세부 항목은 입력을 Instructions·Tools·Context의 추정 비중대로 나누고, 출력은 모두 Context에 더합니다. 응답 대기 중이나 도구 결과를 추가한 직후에는 추정치입니다. API 기반 합계와 항목별 실제 측정을 혼동하지 마세요.</p>
 <p><b>가상 예시</b> 마지막 모델 요청의 입력 100, 출력 20이라면 게이지 합계는 120입니다. 앞선 요청 80토큰이 있었다고 게이지를 200으로 읽으면 안 됩니다. 80+120은 두 요청 토큰 합계 예시이며 실제 요금은 모델·입출력 구분·청구 규칙 등을 추가로 확인해야 합니다. 현재 소스의 용량 상수도 프로젝트 설정값이지 여기서 검증한 모든 모델의 공식 사양은 아닙니다.</p>
 <p><b>Supervisor(총괄 역할)</b>인 연구책임자는 <code>delegate_research</code>와 <code>delegate_experiment</code>로 일을 나눕니다. 자료조사 역할은 MCP 도구와 웹 검색, 실험수행 역할은 <code>run_python</code>과 <code>read_data_file</code>을 받도록 코드에서 나눕니다. 총괄이 보고를 검토하라는 지침이 있어도 보고의 정확성까지 자동 보장하지는 않습니다.</p>
 <p><b>중지의 한계</b>는 중요합니다. 이 구현은 다음 단계·도구 호출 직전 <code>should_stop</code>을 검사합니다. 이미 시작된 모델 호출이나 연구원 작업을 중간에 끊는 즉시 취소 기능은 아닙니다. 기본 루프 한도는 일반 도구 6단계, 총괄·연구원 10단계입니다. 반복·시간·외부 행동의 허용 범위는 별도로 검토해야 합니다.</p>
@@ -57,7 +57,7 @@
 <ol class="steps">
 <li>프로젝트 루트 <code>D:/1.AI/AI_Agent_BTrack/ai-agent/</code> 아래의 <code>rag-sim/mcp_server.py</code>를 읽기 전용으로 여세요. TOOL_NAME·입력 스키마·HTTP_PORT를 찾아 종이에 적으세요. 파일을 실행하거나 설정을 바꾸지 않습니다.</li>
 <li><b>가상 예시</b> 질문을 “SRAM 소프트 에러 근거 찾기”로 정하세요. <code>tools/list → 모델의 도구·인자 선택 → 앱 실행 → tools/call → 검색 결과 → function_call_output → 최종 답변</code>을 한 줄로 그리세요. 모델 선택과 실제 검색 실행 사이에 선을 그어 구분하세요.</li>
-<li><code>lab/retrieve.py</code>의 <code>search()</code>와 <code>agent-sim/lab/runner.py</code>의 <code>run()</code>을 읽으세요. 모델 요청, 앱 실행, 결과 연결 지점을 표시하세요. 가상 인자는 <code>{"query":"SRAM soft error","k":3}</code>로 씁니다. DB·비밀 설정·실제 자료는 열지 않습니다.</li>
+<li><code>rag-sim/lab/retrieve.py</code>의 <code>search()</code>와 <code>agent-sim/lab/runner.py</code>의 <code>run()</code>을 읽으세요. 모델 요청, 앱 실행, 결과 연결 지점을 표시하세요. 가상 인자는 <code>{"query":"SRAM soft error","k":3}</code>로 씁니다. DB·비밀 설정·실제 자료는 열지 않습니다.</li>
 <li><code>agent-sim/lab/context_window.py</code>의 <code>measure()</code>를 읽고 가상 사용량 입력100·출력20을 대입하세요. 합계120 옆에 “마지막 요청”, 세부 비중 옆에 “추정 배분”이라고 쓰세요. 앞 요청80을 포함한 200과 구분하세요.</li>
 <li><code>line-sim/server.py</code>의 GET·POST 경로와 <code>API_GUIDE.md</code> 2부를 대조하세요. “현재 코드: 생산라인 조회·제어 / 추가 명세: 감시·판정·조사” 두 칸을 채우고, 오류를 0으로 바꾸지 않는다는 규칙을 적으세요.</li>
 </ol>
@@ -87,7 +87,7 @@
 </div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>앱이 등록 항목을 실행합니다. 주문서를 쓴 일과 자료실에서 찾은 일은 다른 사건입니다.</p></div></div>
 
 <div class="quiz"><p class="q"><small>Q2 중간</small>계기판에 API 기반 합계120이 표시됩니다. 올바른 해석은?</p><div class="opts">
-<button class="opt" type="button" data-why="세부 항목은 길이 기반 추정 후 비례 배분됩니다. API가 지침별 토큰을 직접 측정한 값은 아닙니다.">지침·도구·맥락의 항목별 수치도 모두 API의 직접 측정값입니다.</button>
+<button class="opt" type="button" data-why="세부 항목은 입력을 길이로 추정한 비중대로 나누고 출력을 맥락에 더한 값입니다. API가 지침별 토큰을 직접 측정한 값은 아닙니다.">지침·도구·맥락의 항목별 수치도 모두 API의 직접 측정값입니다.</button>
 <button class="opt" type="button" data-ok>마지막 호출 입력+출력 합계이며, 항목별 비중은 추정 배분입니다.</button>
 <button class="opt" type="button" data-why="이 계기판은 마지막 호출의 점유량을 표시합니다. 누적 사용량·실제 요금은 별도 자료가 필요합니다.">모든 호출의 누적 청구량이 반드시120입니다.</button>
 </div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>마지막 요청의 합계와 항목 추정을 구분하세요. 계기판을 영수증으로 읽지 않는 것이 핵심입니다.</p></div></div>
@@ -99,6 +99,6 @@
 </div><div class="fb" hidden><p class="verdict"></p><p class="why" hidden>현재 구현과 추가 명세를 분리하세요. 설계도가 있다는 사실과 그 기능이 완공됐다는 사실은 다릅니다.</p></div></div>
 </div>
 
-<div class="blk"><div class="link"><b>연결 고리</b><span>검색을 도구로 연결하고 실행 경계를 추적했습니다. 다음 실습에서는 그림·표가 많은 문서를 텍스트만 읽었을 때와 페이지 이미지까지 읽었을 때를 비교하겠습니다.</span></div></div>
+<div class="blk"><div class="link"><b>연결 고리</b><span>검색을 도구로 연결하고 실행 경계를 추적했습니다. 다음 실습에서는 그림·표가 많은 문서에서 글과 그림을 따로 찾는 구조를 보고, 평가 방법을 설계하겠습니다.</span></div></div>
 <button class="btn done-btn" type="button">이 레슨 완료 표시</button>
 </section>

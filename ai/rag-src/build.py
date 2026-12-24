@@ -86,7 +86,7 @@ terms = [
 ('MCP', 'Model Context Protocol. 앱과 도구·자료 제공 서버를 연결하는 규약. 연결 자체가 검색 품질·권한 검증을 보장하지는 않습니다.'),
 ('Noul', '로컬 Jev 리랭커가 질문과 후보의 관련성을 판정받는 데 사용하는 타입. 코드에서 받은 값과 실제 운영에서의 정답률은 구분해야 합니다.'),
 ('MMR', 'Maximal Marginal Relevance. 관련성과 이미 선택한 결과와의 중복을 함께 고려해 다양한 결과를 고르는 방법.'),
-('캡션 누출', '평가 질문·정답을 보고 캡션이나 색인을 조정해 독립 평가가 훼손되는 문제. 평가 세트를 먼저 분리합니다.'),
+('캡션 누출', '캡션을 보고 평가 질문을 만들어 캡션 신호에 유리해지는 문제. 캡션을 보지 않고 만든 질문을 따로 둡니다.'),
 ]
 glossary = '<section id="glossary"><h2>용어집과 한 장 요약</h2><dl class="gl">' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in terms) + '''</dl>
 <div class="note"><b>전체를 기억하는 여섯 동사</b> 모으기 → 나누기 → 찾기 → 골라 주기 → 답하기 → 검증하기. 운영에서는 권한과 최신성을 이 흐름 전체에 적용합니다.</div>
@@ -117,8 +117,12 @@ if gl.exists():
 glossary = glossary.replace('학습 자료 작성일 2026-11-27.', '학습 자료 작성일 2026-11-27, B Track 적용편·개선 실험실 추가 2026-11-28, 내용 검수와 최신 정보 보완 2026-12-13.')
 parts = [head] + original + applied + [(ROOT/'btrack-sources.html').read_text(encoding='utf-8'), glossary]
 body = ROOT/'body.html'
-body.write_text('\n'.join(parts), encoding='utf-8')
+body.write_text('\n'.join(parts), encoding='utf-8', newline='\n')
 subprocess.run([sys.executable, 'C:/Users/tk/.claude/skills/study-artifact/scripts/assemble.py',
                 str(body), str(ROOT.parent/'rag.html'), '--title', 'RAG 완전 정복',
                 '--desc', '개념부터 B Track 코드 적용까지 17레슨·실습 17개·퀴즈 51문으로 배우는 검색 증강 생성',
                 '--key', 'rag-study-v1', '--accent', '#0d6a6a', '#55c4bd'], check=True)
+# 그림 요약 + 내용 보완 (docs/comic-design.md)
+comic = ROOT.parent/'_src/comic/rag.py'
+if comic.exists():
+    subprocess.run([sys.executable, 'C:/Users/tk/.claude/skills/study-artifact/scripts/comickit.py', str(ROOT.parent/'rag.html'), str(comic)], check=True)
