@@ -928,7 +928,7 @@ for q, ans in qs.items():
           s[top].round(2))
     hit += ans in top
 print("recall@2 =", hit / len(qs))</code></pre><span class="out">예상 결과: [0, 4] [0.39 0.32], [2, 4] [0.59 0. ], recall@2 = 1.0</span></li>
-      </ol><p class="try"><b>바꿔 보기</b> 질문에 how can i return my money 를 추가하고 정답을 0으로 두세요. 단어가 겹치지 않을 때 검색이 어떻게 되는지 보세요. 그리고 이것이 의미 검색이 필요한 이유인지 생각해 보세요.</p><details><summary>결과 확인</summary><p>return과 money는 문서에 없어 키워드 방식은 정답 문서를 상위에 올리지 못합니다(점수가 거의 0). 동의어를 이해하는 임베딩 검색이나 하이브리드가 필요한 장면입니다. 위 코드는 실행 확인 완료, 확장 질문의 결과는 직접 확인하세요.</p></details></div></div>
+      </ol><p class="try"><b>바꿔 보기</b> 질문에 how can i return my money 를 추가하고 정답을 0으로 두세요. 단어가 겹치지 않을 때 검색이 어떻게 되는지 보세요. 그리고 이것이 의미 검색이 필요한 이유인지 생각해 보세요.</p><details><summary>결과 확인</summary><p>return과 money는 문서에 없어 키워드 방식은 정답 문서를 상위에 올리지 못합니다(점수가 정확히 0). 동의어를 이해하는 임베딩 검색이나 하이브리드가 필요한 장면입니다. 위 코드는 실행 확인 완료, 확장 질문의 결과는 직접 확인하세요.</p></details></div></div>
   <div class="blk"><div class="lab">외우는 법</div><div class="memo"><p><b>수청임색검재생</b> 수집, 청킹, 임베딩, 색인, 검색, 재순위, 생성입니다. 일곱 글자로 파이프라인(작업이 이어지는 순서)을 외웁니다.</p><p><b>넓게 찾고 좁게 고른다</b> 1차 검색은 넓게, 재순위는 정밀하게.</p><p><b>BM25는 철자, 밀집은 뜻</b> 정확한 철자가 중요하면 BM25, 비슷한 뜻이 중요하면 임베딩 검색입니다.</p></div></div>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">

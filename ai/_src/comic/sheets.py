@@ -1,7 +1,7 @@
 """생성 그림(4칸 × n줄) -> ai/img/*.webp. 칸 테두리를 잘라 내고, 숫자가 정확해야 하는 칸은 직접 그린다."""
 import math, pathlib
 from PIL import Image, ImageDraw
-RAW = pathlib.Path("D:/0.study/comic/art")
+RAW = pathlib.Path("D:/0.study/comic/art")  # 생성 원본 PNG (저장소 밖)
 OUT = pathlib.Path(__file__).parents[2] / "img"
 C, INSET, INK, BLUE = 240, 10, "#111111", "#a3c1e6"
 
@@ -12,6 +12,23 @@ def cells(name, first=0, count=24):
     for c in range(first, first + count):
         x, y = c % 4 * w, c // 4 * h
         yield im.crop((round(x) + INSET, round(y) + INSET, round(x + w) - INSET, round(y + h) - INSET)).resize((C, C), Image.LANCZOS)
+
+
+def cut(name):
+    """줄 높이가 고르지 않은 장: 회색 칸막이 줄을 찾아 자르고, 비율을 지켜 흰 칸에 앉힌다"""
+    im = Image.open(RAW / f"{name}.png").convert("RGB"); g = im.convert("L"); W, H = im.size
+
+    def edges(size, n, dark):
+        out = [0]
+        for i in range(1, n):
+            c = round(size * i / n); out.append(max(range(c - size // 20, c + size // 20), key=dark))
+        return out + [size]
+    ys = edges(H, 6, lambda y: sum(1 for x in range(0, W, 3) if g.getpixel((x, y)) < 225))
+    for r in range(6):
+        xs = edges(W, 4, lambda x: sum(1 for y in range(ys[r] + 8, ys[r + 1] - 8, 3) if g.getpixel((x, y)) < 225))
+        for c in range(4):
+            t = im.crop((xs[c] + 7, ys[r] + 7, xs[c + 1] - 7, ys[r + 1] - 7)); t.thumbnail((C, C), Image.LANCZOS)
+            o = Image.new("RGB", (C, C), "white"); o.paste(t, ((C - t.width) // 2, (C - t.height) // 2)); yield o
 
 
 def pies(items):
@@ -111,11 +128,12 @@ def save(out, tiles):
     print(out, (OUT / f"{out}.webp").stat().st_size // 1024, "KB")
 
 
-b0 = list(cells("sheet1", 16, 8)); b0[3] = draw(bulbs); save("basic-0", b0)
-b1 = list(cells("basic-1"))
-b1[8] = pies([(120, 120, 88, 8, 3)])                                                       # 피자 3/8
-b1[10] = pies([(68, 66, 42, 3, 1), (120, 66, "+"), (172, 66, 42, 6, 1), (70, 176, "="), (128, 176, 42, 2, 1)])  # 1/3 + 1/6 = 1/2
-b1[13] = draw(bars)
-save("basic-1", b1)
-b2 = list(cells("basic-2")); b2[6] = draw(clocks); save("basic-2", b2)
-b3 = list(cells("basic-3")); b3[1] = draw(doubling); b3[4] = draw(blocks); b3[14] = draw(table); save("basic-3", b3)
+if __name__ == "__main__":
+    b0 = list(cells("sheet1", 16, 8)); b0[3] = draw(bulbs); save("basic-0", b0)
+    b1 = list(cells("basic-1"))
+    b1[8] = pies([(120, 120, 88, 8, 3)])                                                       # 피자 3/8
+    b1[10] = pies([(68, 66, 42, 3, 1), (120, 66, "+"), (172, 66, 42, 6, 1), (70, 176, "="), (128, 176, 42, 2, 1)])  # 1/3 + 1/6 = 1/2
+    b1[13] = draw(bars)
+    save("basic-1", b1)
+    b2 = list(cells("basic-2")); b2[6] = draw(clocks); save("basic-2", b2)
+    b3 = list(cells("basic-3")); b3[1] = draw(doubling); b3[4] = draw(blocks); b3[14] = draw(table); save("basic-3", b3)

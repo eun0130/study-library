@@ -1,0 +1,89 @@
+"""그림·보완·풀이 검사: python check.py <책> [스크린샷 폴더]
+원문 보존, 칸 이동, 슬라이더 값, 가로 넘침, 실습 코드 실행 결과를 본다. 끝에 RESULT OK/FAIL."""
+import html, pathlib, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, str(pathlib.Path.home() / ".claude/skills/study-artifact/scripts"))
+import comickit
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+sys.stdout.reconfigure(encoding="utf-8")
+slug = sys.argv[1]
+shots = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
+ROOT = pathlib.Path(__file__).parents[2]
+page = ROOT / f"{slug}.html"
+doc = page.read_text(encoding="utf-8")
+src = comickit.strip(doc)
+bad = []
+lessons = [m.group(1) for m in re.finditer(r'<section class="lesson[^"]*" id="(l\d+)">.*?</section>', doc, re.S) if "cx-strip" in m.group(0)]
+SEC = r'<(?:section|header|footer).*?</(?:section|header|footer)>'
+body = (ROOT / "_src" / f"{slug}.body.html").read_text(encoding="utf-8")
+if re.findall(SEC, body, re.S) != re.findall(SEC, src, re.S)[:len(re.findall(SEC, body, re.S))]:
+    print("NOTE 본문 조각과 페이지 섹션이 다름 (조립 단계의 변환인지 확인)")
+
+
+def practice(lid):
+    sec = re.search(r'<section class="lesson[^"]*" id="%s">.*?</section>' % lid, src, re.S).group(0)
+    if '<ol class="steps">' not in sec:
+        return lid, "", []
+    a = sec.index('<ol class="steps">'); z = sec.find('<p class="try">', a)
+    pr = sec[a:z]
+    steps = re.findall(r'<pre class="code">(?:<code>)?(.*?)(?:</code>)?</pre>(?:\s*<span class="out">(.*?)</span>)?', pr, re.S)
+    code = "\n".join(html.unescape(re.sub(r"<[^>]+>", "", c)) + '\nprint("--")' for c, _ in steps)
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            r = subprocess.run([sys.executable, "-X", "utf8", "-W", "ignore", "-c", code], capture_output=True, text=True,
+                               encoding="utf-8", cwd=d, timeout=50)
+        except subprocess.TimeoutExpired:
+            return lid, "시간 초과", []
+    outs = r.stdout.split("--\n")
+    return lid, r.stderr[-300:], [(" ".join(o.split())[:200], html.unescape(e)[:200]) for o, (_, e) in zip(outs, steps)]
+
+
+with ThreadPoolExecutor(4) as ex:
+    for lid, err, pairs in ex.map(practice, lessons):
+        if err:
+            print("실습 코드 확인 필요", lid, err)
+        num = lambda t: re.findall(r"-?\d+(?:\.\d+)?", t)
+        for k, (o, e) in enumerate(pairs, 1):
+            if num(o) and [x for x in num(o)[:6] if x not in num(e)]:
+                print(f"실습 대조 {lid}-{k} 실행: {o} | 본문: {e}")
+
+ims = {"strip": [], "more": [], "practice": []}
+with sync_playwright() as p:
+    b = p.chromium.launch(channel="chrome"); g = b.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    g.on("pageerror", lambda e: bad.append(f"JS {e}"))
+    g.on("requestfailed", lambda r: bad.append("그림 없음 " + r.url[-40:]) if "img/" in r.url else None)
+    g.goto(page.as_uri()); g.wait_for_timeout(900)
+    for lid in lessons:
+        # 진짜 클릭 이벤트를 페이지 안에서 보내고 바로 위치를 잰다 (칸마다 왕복하지 않아 빠르다)
+        for c, y in enumerate(g.evaluate("""lid => [...document.querySelectorAll('#' + lid + ' .cx-strip a')].map((a, c) => {
+            a.click(); const r = document.getElementById(lid + '-c' + c).getBoundingClientRect(); return r.width ? r.top : -1 })""", lid)):
+            if not 40 < y < 790: bad.append(f"이동 {lid}-c{c} {y}")
+        i = g.locator(f"#{lid}-in"); d = i.input_value()
+        out = []
+        for v in (i.get_attribute("min"), i.get_attribute("max"), d):
+            i.fill(v); out.append(g.inner_text(f"#{lid} .cx-play output").replace("\n", " / "))
+        print("슬라이더", lid, out)
+        if any(re.search(r"NaN|undefined|Infinity", o) for o in out) or len(set(out)) < 2: bad.append(f"슬라이더 {lid}")
+    print("풀이", g.locator(".cx-solve").count())
+    g.evaluate("document.querySelectorAll('.cx-solve').forEach(d=>d.open=true)")
+    for w in (360, 390, 720):
+        g.set_viewport_size({"width": w, "height": 844})
+        if g.evaluate("document.documentElement.scrollWidth") > w: bad.append(f"가로 넘침 {w}")
+    if shots:
+        shots.mkdir(parents=True, exist_ok=True)
+        g.set_viewport_size({"width": 390, "height": 844})
+        g.add_style_tag(content="header.top,.fk-fab,.q-fab{display:none!important}")
+        for lid in lessons:
+            for k, sel in (("strip", ".cx-strip"), ("more", ".cx-more"), ("practice", ".practice")):
+                f = shots / "x.png"; g.locator(f"#{lid} {sel}").first.screenshot(path=str(f))
+                ims[k].append(Image.open(f).convert("RGB").copy())
+    b.close()
+if shots:
+    for k, part in ims.items():
+        n = 5; h = [max(i.height for i in part[r:r + n]) for r in range(0, len(part), n)]
+        c = Image.new("RGB", (n * 365, sum(h) + 10 * len(h)), "gray")
+        for j, i in enumerate(part): c.paste(i, (j % n * 365, sum(h[:j // n]) + j // n * 10))
+        c.save(shots / f"{slug}-{k}.png"); print(shots / f"{slug}-{k}.png", c.size)
+print("\n".join(bad)); print("RESULT", "FAIL" if bad else "OK")

@@ -2173,6 +2173,7 @@ l10:v=>{const h=v/100,f=1-12*h,e=-0.5*f**5;return `η = ${h.toFixed(2)}, 다섯 
     var h = D.querySelector('.cx-hit');
     if (h) h.classList.remove('cx-hit');
     t.classList.add('cx-hit');
+    for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
     var les = t.closest('.lesson');
     if (t.closest('.q-fold') && D.body.classList.contains('q-fast') && !les.classList.contains('q-open')){
       /* 접힌 문단: 주소(#)를 바꾸면 퀘스트 엔진이 펼치고 단추 글도 고친다 */

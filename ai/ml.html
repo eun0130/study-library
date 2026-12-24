@@ -249,7 +249,33 @@ ul.more li b{color:var(--accent)}
 .trap b{display:block;margin-bottom:2px}
 
 </style>
-</head>
+<!--cx--><style>
+.cx-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px}
+.cx-strip a{color:inherit;text-decoration:none;font-size:14.5px;line-height:1.45;border-radius:6px}
+.cx-strip b{color:var(--accent)}
+.cx-pic{display:block;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background-color:#fff;background-repeat:no-repeat}
+.cx-strip .cx-pic{margin-bottom:5px}
+.cx-in{float:right;width:96px;margin:2px 0 8px 12px;scroll-margin-top:84px}
+:has(>.cx-in)::after{content:"";display:block;clear:both}
+.cx-in.cx-hit{outline:3px solid var(--accent);outline-offset:2px}
+.cx-more{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.cx-more h3{margin:0 0 6px}
+.cx-more th,.cx-more td:first-child,.cx-more .nw td{white-space:nowrap}
+.cx-more td{font-variant-numeric:tabular-nums}
+.practice .cx-solve{margin:8px 0 4px;font-size:15px}
+.cx-solve summary{padding:10px 0}
+.cx-solve ol{margin:2px 0 6px;padding-left:1.4em}
+.cx-solve li{margin:5px 0}
+.cx-solve p{margin:4px 0}
+.cx-play{clear:both;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.cx-play label{display:block;font-weight:600}
+.cx-play input{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent)}
+.cx-play input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cx-play output{display:block;min-height:3.4em;font-variant-numeric:tabular-nums}
+.cx-play output b{color:var(--accent)}
+@media (min-width:640px){.cx-strip{grid-template-columns:repeat(4,1fr)}}
+@media print{.cx-play{display:none}}
+</style><!--/cx--></head>
 <body data-key="ai-ml-study-v1">
 <header class="top">
   <div class="wrap">
@@ -298,26 +324,26 @@ ul.more li b{color:var(--accent)}
 <section class="lesson" id="l1">
   <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 1 / 10</span></div>
   <h2>머신러닝 개요</h2>
-  <p class="hook">1959년 IBM의 아서 새뮤얼은 체커 두는 프로그램을 연구하며 논문 제목에 "머신러닝"이라는 말을 올렸습니다. 규칙을 일일이 가르치지 않았는데 어떻게 실력이 늘었을까요?</p>
+  <p class="hook">1959년 IBM의 아서 새뮤얼은 체커 두는 프로그램을 연구하며 논문 제목에 "머신러닝"이라는 말을 올렸습니다. 규칙을 일일이 가르치지 않았는데 어떻게 실력이 늘었을까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l1-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 0%"></span>스팸 규칙을 사람이 쓰면 <b>끝이 없다</b></a><a href="#l1-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span>설명서 대신 <b>예시</b>를 보여 준다</a><a href="#l1-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span>사과와 배 사진 <b>20장</b>을 이름과 함께 보여 준다</a><a href="#l1-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 0%"></span>데이터와 답을 넣으면 <b>규칙</b>이 나온다</a><a href="#l1-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 20%"></span>정답이면 지도, 없으면 비지도, 보상이면 <b>강화</b></a><a href="#l1-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span>숫자를 맞히면 회귀, 종류를 고르면 <b>분류</b></a><a href="#l1-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span>체커 프로그램은 <b>자기 자신과</b> 두며 늘었다</a><a href="#l1-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 20%"></span>기준선을 옮겨 <b>덜 틀리는 곳</b>을 찾는다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>스팸 메일을 걸러내는 규칙을 사람이 직접 쓴다고 해 봅시다. "무료"가 들어가면 스팸, "회의"가 들어가면 정상... 규칙은 끝없이 늘어나고 스팸 제작자는 금방 피해 갑니다. 그래서 <b>예시를 많이 보여 주고 규칙은 컴퓨터가 찾게 하는</b> 방식이 필요해졌습니다. 이것이 머신러닝(Machine Learning, 기계학습)입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l1-c0" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>스팸 메일을 걸러내는 규칙을 사람이 직접 쓴다고 해 봅시다. "무료"가 들어가면 스팸, "회의"가 들어가면 정상... 규칙은 끝없이 늘어나고 스팸 제작자는 금방 피해 갑니다. 그래서 <b>예시를 많이 보여 주고 규칙은 컴퓨터가 찾게 하는</b> 방식이 필요해졌습니다. 이것이 머신러닝(Machine Learning, 기계학습)입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>아이에게 "고양이"를 가르칠 때 귀의 길이나 수염의 규칙을 설명하지 않고 고양이 사진을 여러 장 보여 줍니다. 아이는 스스로 고양이다움을 익힙니다. 머신러닝도 설명서 대신 <b>예시</b>로 배웁니다. 다만 아이와 달리 모델은 예시에 없던 상황에서 쉽게 틀립니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l1-c1" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>아이에게 "고양이"를 가르칠 때 귀의 길이나 수염의 규칙을 설명하지 않고 고양이 사진을 여러 장 보여 줍니다. 아이는 스스로 고양이다움을 익힙니다. 머신러닝도 설명서 대신 <b>예시</b>로 배웁니다. 다만 아이와 달리 모델은 예시에 없던 상황에서 쉽게 틀립니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">머신러닝</span>은 규칙을 하나하나 프로그래밍하지 않고 <b>데이터로부터 패턴(규칙)을 학습</b>해 예측하고 판단하는 기술입니다. 셋의 포함 관계는 인공지능(AI, 사람처럼 판단하는 기술) ⊃ 머신러닝(ML) ⊃ 딥러닝(DL, 여러 층의 신경망으로 배우는 기술)입니다.</li>
-      <li><span class="term">학습 방식</span>은 정답(라벨)이 있는지, 보상이 있는지로 나뉩니다. 지도, 비지도, 준지도, 자기지도, 강화 학습이 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c4" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><span class="term">학습 방식</span>은 정답(라벨)이 있는지, 보상이 있는지로 나뉩니다. 지도, 비지도, 준지도, 자기지도, 강화 학습이 있습니다.</li>
       <li><span class="term">파라미터 vs 하이퍼파라미터</span>. 파라미터는 학습으로 <b>모델이 찾는 값</b>(회귀 계수, 가중치: 입력이 결과에 미치는 영향의 크기), 하이퍼파라미터는 학습 전에 <b>사람이 정하는 값</b>(k, 학습률, 트리 깊이)입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 과일 가게에서 사과와 배를 구분하는 법을 아이에게 가르칩니다. "둥글고 빨가면 사과"라고 규칙을 말해 주는 대신, 사과와 배 사진 20장을 보여 주고 이름을 알려 줍니다.</p><p>그 뒤 새 과일을 보여 주면 아이는 "이건 사과 사진들과 더 닮았네"라고 답합니다. 사진이 <b>특성</b>(색, 모양)이고 이름이 <b>라벨</b>입니다. 사진을 많이 볼수록 정확해지는 과정이 <b>학습</b>, 새 과일을 맞히는 일이 <b>예측</b>입니다. 이것이 곧 <b>지도학습</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l1-c2" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><p><b>가상 예시</b> 과일 가게에서 사과와 배를 구분하는 법을 아이에게 가르칩니다. "둥글고 빨가면 사과"라고 규칙을 말해 주는 대신, 사과와 배 사진 20장을 보여 주고 이름을 알려 줍니다.</p><p>그 뒤 새 과일을 보여 주면 아이는 "이건 사과 사진들과 더 닮았네"라고 답합니다. 사진이 <b>특성</b>(색, 모양)이고 이름이 <b>라벨</b>입니다. 사진을 많이 볼수록 정확해지는 과정이 <b>학습</b>, 새 과일을 맞히는 일이 <b>예측</b>입니다. 이것이 곧 <b>지도학습</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -329,7 +355,7 @@ ul.more li b{color:var(--accent)}
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">규칙 기반 vs 머신러닝</div>
+  <div class="blk"><div class="lab">규칙 기반 vs 머신러닝</div><!--cx--><span class="cx-pic cx-in" id="l1-c3" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx-->
     <div class="tbl"><table>
       <tr><th>구분</th><th>입력 → 출력</th></tr>
       <tr><td class="id">규칙 기반</td><td>데이터 + <b>규칙</b> → 답. 규칙은 사람이 씀</td></tr>
@@ -337,9 +363,13 @@ ul.more li b{color:var(--accent)}
     </table></div>
     <div class="formula">AI ⊃ ML ⊃ DL<small>AI는 지능적 행동 전반, ML은 데이터로 학습하는 AI, DL은 여러 층의 신경망을 쓰는 ML</small></div>
     <div class="note"><b>용어 정리</b> 특성(feature, 독립변수, 입력)은 모델이 보는 열이고, 라벨(label, 타깃, 종속변수, 정답)은 맞히려는 값입니다. 한 행은 샘플(sample, 관측치)입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l1-c7" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>컴퓨터가 규칙을 "찾는다"는 것</h3>
+<p><b>가상 예시</b> 메일 8통에서 느낌표(!) 수를 셌습니다. 정상은 0, 1, 2, 5개, 스팸은 3, 4, 6, 8개입니다. 규칙의 모양은 사람이 "느낌표가 k개 이상이면 스팸"으로 정하고, k는 컴퓨터가 하나씩 넣어 틀린 수를 셉니다.</p>
+<div class="tbl"><table><tr><th>k</th><th>정상을 스팸으로</th><th>놓친 스팸</th><th>틀린 합</th></tr><tr><td>1</td><td>3</td><td>0</td><td>3</td></tr><tr><td><b>3</b></td><td>1</td><td>0</td><td><b>1</b></td></tr><tr><td>5</td><td>1</td><td>2</td><td>3</td></tr></table></div>
+<p>가장 적게 틀리는 k = 3이 배운 규칙입니다. 여기서 <b>k는 파라미터</b>이고, 틀린 수를 줄여 가는 이 과정이 학습입니다. (k-NN의 k와는 글자만 같습니다.)</p>
+<p>그래도 하나는 틀립니다. 느낌표 5개인 정상 메일 때문입니다. 이런 메일까지 맞히려면 "무료" 같은 다른 특성이 더 필요합니다. 또 이 8통에서 가장 좋았다고 새 메일에서도 가장 좋다는 보장은 없습니다. 그래서 <a href="#l2">다음 레슨</a>의 평가가 필요합니다.</p><div class="cx-play" data-cx="l1"><label for="l1-in">기준 k를 옮겨 틀린 수를 보세요 (느낌표 k개 이상이면 스팸)</label><input id="l1-in" type="range" min="0" max="9" step="1" value="3"><output for="l1-in"></output></div></div><!--/cx--></div>
 
-  <div class="blk"><div class="lab">학습 방식 5가지</div>
+  <div class="blk"><div class="lab">학습 방식 5가지</div><!--cx--><span class="cx-pic cx-in" id="l1-c5" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx-->
     <div class="tbl"><table>
       <tr><th>방식</th><th>특징과 예</th></tr>
       <tr><td class="id">지도학습</td><td>입력과 정답 쌍으로 배움. 회귀, 분류. 예: 집값 예측, 스팸 분류</td></tr>
@@ -369,7 +399,7 @@ ul.more li b{color:var(--accent)}
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>체커를 스스로 배운 프로그램</b>아서 새뮤얼은 IBM에서 체커 프로그램을 만들었습니다. 이 프로그램은 자기 자신과 대국하며 수의 가치를 평가하는 방식을 스스로 고쳐 나갔고, 1959년 논문에 실렸습니다. 사람이 모든 규칙을 쓰지 않아도 경험으로 실력이 는다는 점 때문에 머신러닝의 출발점으로 자주 언급됩니다.<small class="src">출처: A. L. Samuel, "Some Studies in Machine Learning Using the Game of Checkers", IBM Journal of Research and Development, 1959</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l1-c6" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>체커를 스스로 배운 프로그램</b>아서 새뮤얼은 IBM에서 체커 프로그램을 만들었습니다. 이 프로그램은 자기 자신과 대국하며 수의 가치를 평가하는 방식을 스스로 고쳐 나갔고, 1959년 논문에 실렸습니다. 사람이 모든 규칙을 쓰지 않아도 경험으로 실력이 는다는 점 때문에 머신러닝의 출발점으로 자주 언급됩니다.<small class="src">출처: A. L. Samuel, "Some Studies in Machine Learning Using the Game of Checkers", IBM Journal of Research and Development, 1959</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -381,23 +411,23 @@ ul.more li b{color:var(--accent)}
 <pre class="code"><code>from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 X, y = load_iris(return_X_y=True)
-print(X.shape, y.shape)</code></pre><span class="out">예상 결과: (150, 4) (150,)</span></li>
+print(X.shape, y.shape)</code></pre><span class="out">예상 결과: (150, 4) (150,)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>load_iris</code>는 붓꽃 150송이의 기록을 꺼냅니다. <code>return_X_y=True</code>는 "입력 X와 정답 y로 나눠 달라"는 뜻입니다.</li><li>X는 150줄 4칸짜리 표(꽃받침과 꽃잎의 길이·너비), y는 품종 번호 0, 1, 2가 150개 늘어선 줄입니다.</li><li><code>shape</code>는 크기를 알려 줍니다. (150,)처럼 뒤가 빈 것은 한 줄짜리라는 표시입니다.</li></ol></details><!--/cx--></li>
         <li>학습용 70%와 시험용 30%로 나눕니다.
 <pre class="code"><code>Xtr, Xte, ytr, yte = train_test_split(
-    X, y, test_size=0.3, random_state=0)</code></pre></li>
+    X, y, test_size=0.3, random_state=0)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>test_size=0.3</code>이니 150 × 0.3 = 45송이가 시험용, 나머지 105송이가 학습용입니다.</li><li>뽑기 전에 순서를 섞습니다. <code>random_state=0</code>은 섞는 방법에 붙인 번호라, 같은 번호면 누가 돌려도 같은 45송이가 뽑힙니다.</li></ol></details><!--/cx--></li>
         <li>k-NN 분류기(이웃 3개)를 학습하고 시험 점수를 봅니다.
 <pre class="code"><code>from sklearn.neighbors import KNeighborsClassifier
 m = KNeighborsClassifier(n_neighbors=3)
 m.fit(Xtr, ytr)
-print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 0.978</span></li>
+print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 0.978</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>fit</code>은 학습입니다. k-NN은 105송이를 외워 두기만 합니다.</li><li><code>score</code>는 시험용 45송이마다 가장 가까운 3송이의 다수결로 답을 내고, 맞힌 비율을 셉니다.</li><li>컴퓨터가 센 결과는 45송이 중 44송이. 44 ÷ 45 = 0.9778, 반올림해 0.978입니다.</li></ol></details><!--/cx--></li>
         <li>하이퍼파라미터 k만 바꿔 점수를 비교합니다.
 <pre class="code"><code>for k in (1, 15, 100):
     mk = KNeighborsClassifier(n_neighbors=k)
     mk.fit(Xtr, ytr)
-    print(k, round(mk.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 1 0.978 / 15 0.978 / 100 0.6 (한 줄씩 출력)</span></li>
+    print(k, round(mk.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 1 0.978 / 15 0.978 / 100 0.6 (한 줄씩 출력)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>for k in (1, 15, 100)</code>은 k를 바꿔 가며 같은 일을 세 번 합니다.</li><li>k = 1과 15는 둘 다 44송이를 맞혀 0.978입니다.</li><li>k = 100은 27송이만 맞혀 27 ÷ 45 = 0.6입니다. 학습용이 105송이뿐이니 거의 모두에게 묻는 셈이라, 가까운 이웃의 뜻이 사라졌습니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> k = 100 은 학습 표본(105개)과 비슷합니다. 점수가 왜 급락했는지 생각해 보세요. random_state 를 1 로 바꾸면 점수가 조금 달라집니다.</p>
-      <details><summary>결과 확인</summary><p>k 가 너무 크면 거의 모든 점이 가장 많은 클래스(분류 결과의 종류)로 분류되어 과소적합(너무 단순해서 못 맞힘)이 됩니다. k 는 사람이 정하는 하이퍼파라미터입니다. 또 나누는 방식에 따라 점수가 흔들린다는 것도 확인할 수 있습니다.</p></details>
+      <p class="try"><b>바꿔 보기</b> k = 100 은 학습 표본(105개)과 비슷합니다. 점수가 왜 급락했는지 생각해 보세요. random_state 를 2 로 바꾸면 k = 3 은 1.0, k = 100 은 0.422 로 달라집니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>학습용 105송이의 품종 수는 34, 32, 39송이입니다. 100송이에게 물으면 수가 가장 적은 품종 1은 다수결에서 이기지 못합니다. 실제로 k = 100은 45송이 중 어느 것도 품종 1이라고 답하지 않았습니다.</li><li><code>random_state=2</code>는 다른 45송이를 뽑습니다. k = 3은 45송이를 모두 맞혀 45 ÷ 45 = 1.0, k = 100은 19송이만 맞혀 19 ÷ 45 = 0.422입니다. 이번에는 학습용의 품종 수가 33, 35, 37송이라, 가장 적은 품종 0을 한 번도 답하지 못했습니다. 같은 모델도 어떤 꽃이 뽑혔느냐에 따라 점수가 흔들립니다.</li></ol></details><!--/cx-->
+      <details><summary>결과 확인</summary><p>k 가 너무 크면 가까운 이웃보다 학습용 전체의 품종 수에 끌려갑니다. 여기서는 가장 적은 품종 1을 한 번도 답하지 못해 과소적합(너무 단순해서 못 맞힘)이 됩니다. k 는 사람이 정하는 하이퍼파라미터입니다. 또 나누는 방식에 따라 점수가 흔들린다는 것도 확인할 수 있습니다.</p></details>
     </div>
   </div>
 
@@ -473,26 +503,26 @@ print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 
 <section class="lesson" id="l2">
   <div class="lhead"><span class="lv lv1">L1 입문</span><span class="lnum">레슨 2 / 10</span></div>
   <h2>과적합과 편향-분산</h2>
-  <p class="hook">학습 점수 100점, 시험 점수 40점. 시험이 어려웠던 걸까요, 문제를 통째로 외운 걸까요? 모델도 똑같이 속입니다.</p>
+  <p class="hook">학습 점수 100점, 시험 점수 40점. 시험이 어려웠던 걸까요, 문제를 통째로 외운 걸까요? 모델도 똑같이 속입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l2-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 40%"></span>기출 답만 외우면 <b>새 문제</b>에서 무너진다</a><a href="#l2-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span>기출 100점에 새 문제 50점. <b>격차</b>가 신호</a><a href="#l2-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span>학습, 검증, 시험. 시험은 <b>마지막에 한 번</b></a><a href="#l2-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 40%"></span>5조각이 돌아가며 <b>한 번씩</b> 검증을 맡는다</a><a href="#l2-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 60%"></span>편향은 <b>치우침</b>, 분산은 <b>흩어짐</b></a><a href="#l2-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span>시험 정보가 학습에 새면 점수가 <b>부풀려진다</b></a><a href="#l2-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span>검색어로 본 독감은 여러 시즌 <b>실제보다 높았다</b></a><a href="#l2-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 60%"></span>너무 단순해도, 너무 복잡해도 <b>오차가 크다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>학습 데이터에서 정확도 99%인 모델이 실제 서비스에서는 70%라면 쓸모가 없습니다. 모델은 <b>처음 보는 데이터</b>에서 잘해야 합니다. 이것을 일반화(generalization) 성능이라 합니다. 일반화를 믿을 수 있게 재고, 무너지는 원인을 진단하는 방법이 이 레슨입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>기출문제 답만 통째로 외운 학생은 기출에서 100점을 맞지만 새 문제에서 무너집니다(과적합). 아예 공부를 안 한 학생은 기출도 새 문제도 못 풉니다(과소적합). 좋은 학생은 원리를 이해합니다. 단, 모델은 "원리"를 이해하는 게 아니라 통계적 패턴을 잡는다는 점이 다릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l2-c0" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>기출문제 답만 통째로 외운 학생은 기출에서 100점을 맞지만 새 문제에서 무너집니다(과적합). 아예 공부를 안 한 학생은 기출도 새 문제도 못 풉니다(과소적합). 좋은 학생은 원리를 이해합니다. 단, 모델은 "원리"를 이해하는 게 아니라 통계적 패턴을 잡는다는 점이 다릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">과적합(overfitting)</span>은 학습 데이터의 잡음(우연히 섞인 쓸모없는 값)까지 외워 <b>학습 오차는 낮고 검증·시험 오차는 높은</b> 상태입니다. <span class="term">과소적합(underfitting)</span>은 모델이 너무 단순해 <b>둘 다 높은</b> 상태입니다.</li>
-      <li><span class="term">데이터 분할</span>. 학습(train)은 모델을 가르치고, 검증(validation)은 하이퍼파라미터·모델을 고르고, 시험(test)은 <b>마지막에 한 번만</b> 최종 성능을 잽니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c2" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><span class="term">데이터 분할</span>. 학습(train)은 모델을 가르치고, 검증(validation)은 하이퍼파라미터·모델을 고르고, 시험(test)은 <b>마지막에 한 번만</b> 최종 성능을 잽니다.</li>
       <li><span class="term">편향-분산 절충(bias-variance tradeoff)</span>. 모델이 복잡해질수록 편향(예측이 한쪽으로 치우친 정도)은 줄고 분산(데이터가 바뀔 때 예측이 흔들리는 정도)은 늘어서, 전체 오차는 U자 모양이 됩니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 시험 전날 기출문제 20개의 답만 통째로 외운 학생이 있습니다. 같은 기출을 풀면 100점인데, 처음 보는 문제가 나오면 50점입니다. 원리를 이해한 학생은 기출 90점, 새 문제 85점입니다.</p><p>비교해 보면 외운 학생은 <b>학습 100, 시험 50</b>으로 격차가 큽니다. 기출에 지나치게 맞춘 상태이므로 이것이 곧 <b>과적합</b>이고, 격차를 보면 알아챌 수 있습니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l2-c1" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p><b>가상 예시</b> 시험 전날 기출문제 20개의 답만 통째로 외운 학생이 있습니다. 같은 기출을 풀면 100점인데, 처음 보는 문제가 나오면 50점입니다. 원리를 이해한 학생은 기출 90점, 새 문제 85점입니다.</p><p>비교해 보면 외운 학생은 <b>학습 100, 시험 50</b>으로 격차가 큽니다. 기출에 지나치게 맞춘 상태이므로 이것이 곧 <b>과적합</b>이고, 격차를 보면 알아챌 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -523,12 +553,12 @@ print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 
     <div class="note"><b>어떤 분할을 쓸까</b> 질문은 하나입니다. "운영에서 모델이 만날 데이터는 학습 데이터와 어떤 관계인가?" 새 환자를 만나면 환자 단위로(그룹), 내일을 맞히면 시간 순서로, 그 밖에는 층화 k-겹으로 나눕니다. 무작위 k-겹은 행들이 서로 독립일 때만 믿을 수 있습니다.</div>
     <div class="note"><b>층화 k-겹</b> 분류에서 각 조각의 클래스(정답 종류) 비율을 전체와 같게 맞춥니다. 클래스 수가 한쪽으로 쏠린 불균형 데이터에서 꼭 필요합니다.</div>
     <details class="proc"><summary><span class="pid">손계산</span><span class="pn">5-겹 교차검증 150개 표본</span></summary>
-      <div class="pbody"><p>n = 150, k = 5이면 한 조각은 150 ÷ 5 = <b>30개</b>. 매 회 검증 30개, 학습 120개이고 모델은 5번 학습합니다. 점수가 0.80, 0.84, 0.78, 0.82, 0.86이면 평균은 (0.80 + 0.84 + 0.78 + 0.82 + 0.86) ÷ 5 = <b>0.82</b>. LOOCV라면 학습 149개로 150번 학습합니다.</p></div>
+      <div class="pbody"><p><!--cx--><span class="cx-pic cx-in" id="l2-c3" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx-->n = 150, k = 5이면 한 조각은 150 ÷ 5 = <b>30개</b>. 매 회 검증 30개, 학습 120개이고 모델은 5번 학습합니다. 점수가 0.80, 0.84, 0.78, 0.82, 0.86이면 평균은 (0.80 + 0.84 + 0.78 + 0.82 + 0.86) ÷ 5 = <b>0.82</b>. LOOCV라면 학습 149개로 150번 학습합니다.</p></div>
     </details>
     <div class="formula">부트스트랩: 한 번도 뽑히지 않을 확률 = (1 − 1/n)ⁿ → 1/e ≈ 0.368<small>n이 크면 표본의 약 63.2%가 뽑히고 약 36.8%는 OOB(Out-Of-Bag)로 남음</small></div>
   </div>
 
-  <div class="blk"><div class="lab">과적합 진단과 편향-분산</div>
+  <div class="blk"><div class="lab">과적합 진단과 편향-분산</div><!--cx--><span class="cx-pic cx-in" id="l2-c4" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx-->
     <div class="tbl"><table>
       <tr><th>학습 / 검증 오차</th><th>진단</th></tr>
       <tr><td class="id">낮음 / 높음 (격차 큼)</td><td>과적합. 고분산</td></tr>
@@ -542,12 +572,18 @@ print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 
       <li><b>과소적합 대처</b>는 더 복잡한 모델을 쓰고, 특성을 더하고, 정규화를 약하게 하고, 더 오래 학습하는 것입니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>단순한 모델 = 고편향·저분산, 복잡한 모델 = 저편향·고분산입니다. "복잡하면 편향도 높다"는 틀린 말입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l2-c7" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>편향² + 분산을 숫자로 확인하기</h3>
+<p><b>가상 예시</b> 맞혀야 할 값은 10이고 잡음은 없다고 하겠습니다. 같은 방법을 서로 다른 학습 데이터 4벌로 학습시켜 예측 4개를 얻었습니다.</p>
+<p>단순한 모델은 늘 7이라고 답합니다. 복잡한 모델은 10, 14, 6, 10으로 평균은 맞지만 출렁입니다. 둘을 반씩 섞으면 8.5, 10.5, 6.5, 8.5입니다.</p>
+<div class="tbl"><table><tr><th>모델</th><th>편향²</th><th>분산</th><th>합</th></tr><tr><td>단순</td><td>9</td><td>0</td><td>9</td></tr><tr><td>복잡</td><td>0</td><td>8</td><td>8</td></tr><tr><td>반씩</td><td>2.25</td><td>2</td><td><b>4.25</b></td></tr></table></div>
+<p>"반씩"을 따라가 보면, 예측의 평균은 8.5이니 편향²은 (8.5 − 10)² = 2.25입니다. 분산은 예측이 그 평균에서 벗어난 정도로 (0 + 4 + 4 + 0) ÷ 4 = 2입니다. 여기서는 이 네 예측을 전부로 보고 4로 나눕니다.</p>
+<p>둘의 합은 (예측 − 10)² 네 개를 바로 평균한 값, (2.25 + 0.25 + 12.25 + 2.25) ÷ 4 = 4.25와 같습니다.</p>
+<p>편향을 조금 받아들이고 분산을 크게 줄이니 합이 작아졌습니다. 다음 레슨의 정규화가 노리는 것이 이 거래입니다. 실제로는 정답 10을 모르니 이 표를 직접 만들 수 없고, 검증 오차로 짐작합니다.</p><div class="cx-play" data-cx="l2"><label for="l2-in">복잡한 모델을 섞는 비율을 바꿔 보세요 (%)</label><input id="l2-in" type="range" min="0" max="100" step="5" value="50"><output for="l2-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">데이터 누수(data leakage)</div>
     <p>시험 때 알 수 없는 정보가 학습에 새어 들어가는 것입니다. 오프라인 점수는 높은데 운영에서 무너지는 대표 원인입니다.</p>
     <ul class="plain">
-      <li><b>전처리 누수</b>: 전체 데이터로 평균·표준편차를 구해 스케일링(값의 크기 맞추기)한 뒤 나누는 경우입니다. 반드시 학습 세트로만 fit(평균 등을 계산)하고, 검증·시험에는 transform(그 값으로 변환)만 합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c5" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>전처리 누수</b>: 전체 데이터로 평균·표준편차를 구해 스케일링(값의 크기 맞추기)한 뒤 나누는 경우입니다. 반드시 학습 세트로만 fit(평균 등을 계산)하고, 검증·시험에는 transform(그 값으로 변환)만 합니다.</li>
       <li><b>타깃 누수</b>: 정답을 간접적으로 담은 특성을 쓰는 경우입니다(예: 대출 연체 예측에 "연체 후 독촉 횟수").</li>
       <li><b>중복·시간 누수</b>: 같은 사람의 데이터가 학습·시험에 섞이는 경우입니다. 시계열(시간 순서 데이터)을 무작위로 섞어서, 미래 데이터로 과거를 맞히게 되는 경우도 있습니다.</li>
       <li><b>선택 누수</b>: 전체 데이터에서 정답과 상관이 높은 특성을 먼저 고른 뒤 교차검증하는 경우입니다. 특성 선택, 결측치 채우기, 오버샘플링도 모두 "학습"이므로 조각마다 학습 쪽에서만 다시 해야 합니다. scikit-learn 에서는 전처리와 모델을 Pipeline 으로 묶어 통째로 cross_val_score 에 넣으면 자동으로 지켜집니다(<a href="python.html#l7">python.html#l7</a>).</li>
@@ -557,7 +593,7 @@ print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>구글 독감 트렌드의 오차</b>구글은 검색어로 독감 유행을 알아맞히는 서비스를 운영했습니다. 2014년 레이저 등은 이 서비스가 미국 CDC 자료보다 여러 시즌 연속 높게 나왔다고 분석했습니다. 원인으로는 우연히 독감과 함께 움직인 검색어에 과적합한 점 등을 꼽았습니다. 아무리 큰 데이터라도 검증 없이 믿으면 안 된다는 교훈입니다.<small class="src">출처: D. Lazer 외, "The Parable of Google Flu: Traps in Big Data Analysis", Science, 2014</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l2-c6" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>구글 독감 트렌드의 오차</b>구글은 검색어로 독감 유행을 알아맞히는 서비스를 운영했습니다. 2014년 레이저 등은 이 서비스가 미국 CDC 자료보다 여러 시즌 연속 높게 나왔다고 분석했습니다. 원인으로는 우연히 독감과 함께 움직인 검색어에 과적합한 점 등을 꼽았습니다. 아무리 큰 데이터라도 검증 없이 믿으면 안 된다는 교훈입니다.<small class="src">출처: D. Lazer 외, "The Parable of Google Flu: Traps in Big Data Analysis", Science, 2014</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -570,21 +606,21 @@ print(round(m.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 
 from sklearn.model_selection import train_test_split
 X, y = load_breast_cancer(return_X_y=True)
 Xtr, Xte, ytr, yte = train_test_split(
-    X, y, test_size=0.3, random_state=0)</code></pre></li>
+    X, y, test_size=0.3, random_state=0)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>유방암 데이터는 569명, 특성 30개입니다. 정답은 0(악성)과 1(양성, 해롭지 않은 혹)입니다.</li><li>30%를 떼면 시험용 171명, 학습용 398명입니다.</li></ol></details><!--/cx--></li>
         <li>깊이 제한 없는 트리와 깊이 3인 트리의 두 점수를 비교합니다.
 <pre class="code"><code>from sklearn.tree import DecisionTreeClassifier
 for d in (None, 3):
     t = DecisionTreeClassifier(max_depth=d, random_state=0)
     t.fit(Xtr, ytr)
     print(d, round(t.score(Xtr, ytr), 3),
-          round(t.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: None 1.0 0.912 / 3 0.967 0.947 (한 줄씩 출력)</span></li>
+          round(t.score(Xte, yte), 3))</code></pre><span class="out">예상 결과: None 1.0 0.912 / 3 0.967 0.947 (한 줄씩 출력)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>max_depth</code>는 질문을 몇 번까지 이어 갈지입니다. <code>None</code>은 제한 없음입니다.</li><li>제한이 없으면 학습용을 전부 맞힐 때까지 쪼갭니다. 여기서는 깊이 7, 마지막 칸 19개까지 자라 학습 점수 1.0이 됐습니다.</li><li>시험용은 171명 중 156명을 맞혀 0.912. 학습 점수와의 차이는 0.088입니다.</li><li>깊이 3은 질문 3번이 끝이라 학습용도 다 못 맞힙니다(0.967). 대신 시험용은 162명, 162 ÷ 171 = 0.947. 차이는 0.020으로 줄었습니다.</li></ol></details><!--/cx--></li>
         <li>5-겹 교차검증으로 깊이 3 트리의 점수를 5번 재고 평균을 냅니다.
 <pre class="code"><code>from sklearn.model_selection import cross_val_score
 t = DecisionTreeClassifier(max_depth=3, random_state=0)
 cv = cross_val_score(t, X, y, cv=5)
-print(cv.round(3), round(cv.mean(), 3))</code></pre><span class="out">예상 결과: [0.912 0.895 0.939 0.947 0.894] 0.917</span></li>
+print(cv.round(3), round(cv.mean(), 3))</code></pre><span class="out">예상 결과: [0.912 0.895 0.939 0.947 0.894] 0.917</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>cv=5</code>는 569명을 5조각으로 나누라는 뜻입니다. 한 조각은 약 114명입니다.</li><li>조각마다 나머지로 새 트리를 학습하고 그 조각으로 채점하니 점수가 5개 나옵니다.</li><li>평균: (0.912 + 0.895 + 0.939 + 0.947 + 0.894) ÷ 5 = 4.587 ÷ 5 = 0.917.</li><li>가장 낮은 점수는 0.894, 높은 점수는 0.947입니다. 한 번만 나눠 재면 이만큼 운에 흔들릴 수 있습니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> max_depth 를 1, 2, 5, 10 으로 바꿔 학습 점수와 시험 점수의 격차가 어떻게 변하는지 표로 적어 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> max_depth 를 1, 2, 5, 10 으로 바꿔 학습 점수와 시험 점수의 격차가 어떻게 변하는지 표로 적어 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>scikit-learn 1.9.1에서 돌린 결과입니다. 깊이 1: 학습 0.930, 시험 0.895(차이 0.035). 깊이 2: 0.960, 0.947(0.012). 깊이 5: 0.987, 0.936(0.052). 깊이 10: 1.0, 0.912(0.088). 차이는 반올림하기 전 점수로 뺀 값입니다.</p><p>깊이 1은 둘 다 낮은 과소적합입니다. 깊이 2까지는 시험 점수도 함께 오릅니다. 3을 지나면 학습 점수만 오르고 시험 점수는 내려가 차이가 벌어지는 과적합입니다. 깊이 10이 제한 없음과 같은 까닭은 트리가 깊이 7에서 이미 다 자랐기 때문입니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>깊이 제한이 없으면 학습 점수가 1.0 이지만 시험 점수는 약 0.91 로 격차가 큽니다. 깊이 3 은 학습 약 0.97, 시험 약 0.95 로 격차가 줄어듭니다. 깊이가 너무 낮으면 둘 다 낮아지는 과소적합이 나타납니다.</p></details>
     </div>
   </div>
@@ -664,26 +700,26 @@ print(cv.round(3), round(cv.mean(), 3))</code></pre><span class="out">예상 결
 <section class="lesson" id="l3">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 3 / 10</span></div>
   <h2>선형 회귀와 정규화</h2>
-  <p class="hook">키 큰 부모의 자녀는 대체로 부모만큼 크지 않습니다. 1880년대 한 영국 학자가 이 현상에 붙인 이름이 오늘 "회귀"라는 말의 기원입니다.</p>
+  <p class="hook">키 큰 부모의 자녀는 대체로 부모만큼 크지 않습니다. 1880년대 한 영국 학자가 이 현상에 붙인 이름이 오늘 "회귀"라는 말의 기원입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l3-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 80%"></span>흩어진 점들에 가장 가까운 <b>직선</b>을 긋는다</a><a href="#l3-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span>1도 오를 때마다 <b>6잔</b>씩. 이것이 기울기</a><a href="#l3-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span>빗나간 세로 거리를 <b>제곱해 더한다</b></a><a href="#l3-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 80%"></span>R² 0.6은 들쭉날쭉의 <b>60%</b>를 설명했다는 뜻</a><a href="#l3-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 100%"></span>닮은 변수 둘은 <b>누구 공인지</b> 가리기 어렵다</a><a href="#l3-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span>RMSE 0.693은 MAE 0.64보다 크다. <b>큰 오차</b>에 민감</a><a href="#l3-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span>키 큰 부모의 자녀는 <b>평균적으로</b> 부모보다 덜 크다. 회귀의 유래</a><a href="#l3-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 100%"></span>릿지는 줄이고, 라쏘는 작은 것을 <b>0으로</b> 지운다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>"공부 시간이 1시간 늘면 점수가 몇 점 오를까?" "방이 하나 늘면 집값은 얼마나 오를까?" 이런 질문에 숫자로 답하는 가장 기본적인 도구가 선형 회귀(linear regression)입니다. 가장 단순하지만 결과를 풀어 말하기 쉬워서, 지금도 실무와 시험에서 가장 많이 나옵니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>점들이 흩어져 있는 종이에 자를 놓고 점들에 최대한 가깝게 직선을 긋는 일입니다. "가깝다"의 기준은 이렇습니다. 각 점에서 직선까지 세로 거리(잔차)를 제곱해 모두 더합니다. 이 값이 가장 작은 직선이 가장 가까운 직선입니다. 다만 실제 세상이 직선이 아니면 아무리 잘 그어도 틀린다는 한계가 있습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l3-c0" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>점들이 흩어져 있는 종이에 자를 놓고 점들에 최대한 가깝게 직선을 긋는 일입니다. "가깝다"의 기준은 이렇습니다. 각 점에서 직선까지 세로 거리(잔차)를 제곱해 모두 더합니다. 이 값이 가장 작은 직선이 가장 가까운 직선입니다. 다만 실제 세상이 직선이 아니면 아무리 잘 그어도 틀린다는 한계가 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">최소제곱법(OLS, Ordinary Least Squares)</span>. 잔차(실제값 − 예측값)를 제곱해 더한 값(SSE)이 가장 작아지는 계수(직선의 기울기 같은 값)를 찾습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c2" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><span class="term">최소제곱법(OLS, Ordinary Least Squares)</span>. 잔차(실제값 − 예측값)를 제곱해 더한 값(SSE)이 가장 작아지는 계수(직선의 기울기 같은 값)를 찾습니다.</li>
       <li><span class="term">결정계수 R²</span>는 모델이 설명해 내는 y의 들쭉날쭉함(변동)의 비율입니다. 학습 데이터에서는 0~1이며 클수록 잘 맞습니다. 처음 보는 시험 데이터에서는 평균으로 찍는 것보다 못하면 음수도 나옵니다.</li>
       <li><span class="term">정규화(regularization)</span>는 계수가 커지면 벌점을 주어 과적합(학습 데이터에만 지나치게 맞는 일)을 막습니다. Ridge는 L2, Lasso는 L1 벌점입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 카페에서 기온에 따라 아이스 음료가 팔리는 양을 기록했습니다. 기온이 1도 오를 때마다 대략 6잔씩 더 팔린다면, 그 "6"이 <b>기울기</b>이고 기온 0도일 때 팔리는 기본 양이 <b>절편</b>입니다.</p><p>직선으로 예측하면 실제와 조금씩 어긋나는데, 이 어긋남(잔차)을 제곱해 모두 더한 값이 가장 작은 직선을 고릅니다. 이것이 곧 <b>최소제곱법</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l3-c1" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 카페에서 기온에 따라 아이스 음료가 팔리는 양을 기록했습니다. 기온이 1도 오를 때마다 대략 6잔씩 더 팔린다면, 그 "6"이 <b>기울기</b>이고 기온 0도일 때 팔리는 기본 양이 <b>절편</b>입니다.</p><p>직선으로 예측하면 실제와 조금씩 어긋나는데, 이 어긋남(잔차)을 제곱해 모두 더한 값이 가장 작은 직선을 고릅니다. 이것이 곧 <b>최소제곱법</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -701,7 +737,7 @@ print(cv.round(3), round(cv.mean(), 3))</code></pre><span class="out">예상 결
     <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">x = 1~5, y = 2, 4, 5, 4, 5</span></summary>
       <div class="pbody"><p>x̄ = 3, ȳ = 4. Σ(x−x̄)(y−ȳ) = (−2)(−2) + (−1)(0) + (0)(1) + (1)(0) + (2)(1) = <b>6</b>. Σ(x−x̄)² = 4 + 1 + 0 + 1 + 4 = <b>10</b>.</p>
       <p>b₁ = 6 ÷ 10 = <b>0.6</b>, b₀ = 4 − 0.6 × 3 = <b>2.2</b>. 예측값은 2.8, 3.4, 4.0, 4.6, 5.2이고 잔차는 −0.8, 0.6, 1.0, −0.6, −0.2입니다.</p>
-      <p>SSE = 0.64 + 0.36 + 1 + 0.36 + 0.04 = <b>2.4</b>. SST = Σ(y−ȳ)² = 4 + 0 + 1 + 0 + 1 = <b>6</b>. R² = 1 − 2.4 ÷ 6 = <b>0.6</b>.</p></div>
+      <p><!--cx--><span class="cx-pic cx-in" id="l3-c3" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx-->SSE = 0.64 + 0.36 + 1 + 0.36 + 0.04 = <b>2.4</b>. SST = Σ(y−ȳ)² = 4 + 0 + 1 + 0 + 1 = <b>6</b>. R² = 1 − 2.4 ÷ 6 = <b>0.6</b>.</p></div>
     </details>
     <div class="formula">R² = 1 − SSE/SST = SSR/SST     수정 R² = 1 − (1−R²)(n−1)/(n−p−1)<small>SST 총변동 = SSR 설명된 변동 + SSE 설명 안 된 변동. 변수 개수 p에 벌점을 주는 것이 수정 R²</small></div>
     <p>위 예에서 n = 5, p = 1이면 수정 R² = 1 − 0.4 × 4 ÷ 3 = <b>0.467</b>입니다. 쓸모없는 변수를 넣으면 R²는 늘어도 수정 R²는 오히려 줄 수 있습니다.</p>
@@ -717,7 +753,7 @@ print(cv.round(3), round(cv.mean(), 3))</code></pre><span class="out">예상 결
       <tr><td class="id">정규성</td><td>잔차가 정규분포. Q-Q 그림, 샤피로-윌크 검정</td></tr>
     </table></div>
     <ul class="plain">
-      <li><b>다중공선성(multicollinearity)</b>: 독립변수(결과를 설명하는 입력)끼리 강하게 닮은 움직임(상관)을 보이는 상태입니다. 계수가 불안정하고 뜻을 읽기 어렵습니다. 예측 성능 자체는 크게 안 변할 수 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c4" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx--><b>다중공선성(multicollinearity)</b>: 독립변수(결과를 설명하는 입력)끼리 강하게 닮은 움직임(상관)을 보이는 상태입니다. 계수가 불안정하고 뜻을 읽기 어렵습니다. 예측 성능 자체는 크게 안 변할 수 있습니다.</li>
       <li><b>VIF(분산팽창계수)</b> = 1 ÷ (1 − R²ⱼ). 변수 j를 나머지 변수로 회귀한 R²ⱼ가 0.8이면 VIF = 1 ÷ 0.2 = <b>5</b>. 보통 10 이상(엄격하게는 5 이상)이면 다중공선성을 의심합니다.</li>
       <li><b>대처</b>는 변수를 빼거나, 변수를 합치거나, PCA(변수를 적은 수로 요약하는 방법)나 Ridge 정규화를 쓰는 것입니다.</li>
     </ul>
@@ -732,7 +768,7 @@ print(cv.round(3), round(cv.mean(), 3))</code></pre><span class="out">예상 결
       <tr><td class="id">MAE</td><td>Σ|y−ŷ| ÷ n. 이상치에 덜 민감</td></tr>
       <tr><td class="id">MAPE</td><td>Σ|y−ŷ|/|y| ÷ n × 100%. 비율로 본 오차, y = 0이면 계산 못 함</td></tr>
     </table></div>
-    <p>위 예: MSE = 2.4 ÷ 5 = <b>0.48</b>, RMSE = √0.48 ≈ <b>0.693</b>, MAE = (0.8 + 0.6 + 1.0 + 0.6 + 0.2) ÷ 5 = <b>0.64</b>. MAPE 예: 실제 100, 200에 예측 110, 180이면 (10% + 10%) ÷ 2 = <b>10%</b>.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l3-c5" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx-->위 예: MSE = 2.4 ÷ 5 = <b>0.48</b>, RMSE = √0.48 ≈ <b>0.693</b>, MAE = (0.8 + 0.6 + 1.0 + 0.6 + 0.2) ÷ 5 = <b>0.64</b>. MAPE 예: 실제 100, 200에 예측 110, 180이면 (10% + 10%) ÷ 2 = <b>10%</b>.</p>
   </div>
 
   <div class="blk"><div class="lab">정규화, 변수 선택, 정보 기준</div>
@@ -750,10 +786,15 @@ print(cv.round(3), round(cv.mean(), 3))</code></pre><span class="out">예상 결
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>정규화 전에는 반드시 특성을 표준화(평균 0, 표준편차 1로 맞추기)해야 합니다. 단위가 큰 변수는 계수가 작아서 벌점을 덜 받으니 불공정해지기 때문입니다. 표준화의 평균·표준편차도 학습 세트로만 구합니다(<a href="#l2">레슨 2</a>의 누수).</div>
     <div class="note"><b>scikit-learn 에서는</b> λ를 alpha 라고 부릅니다. Ridge 는 SSE + alpha·Σβ², Lasso 는 SSE ÷ (2n) + alpha·Σ|β| 를 줄이므로 두 모델의 alpha 는 눈금이 다릅니다. 같은 숫자를 넣고 "어느 쪽이 더 세다"고 비교하면 안 되고, 각각 교차검증(RidgeCV, LassoCV)으로 고릅니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l3-c7" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>라쏘만 정확히 0을 만드는 이유</h3>
+<p>다른 변수와 얽히지 않은 계수 하나만 보겠습니다. 벌점이 없을 때의 값이 0.4이고 벌점의 세기 λ는 1입니다. 계수 b를 정하면 내는 값은 "0.4에서 벗어난 벌 (b − 0.4)²"과 "크기 벌점"의 합입니다.</p>
+<div class="tbl"><table><tr><th>계수 b</th><th>릿지: +b²</th><th>라쏘: +|b|</th></tr><tr><td>0</td><td>0.16</td><td><b>0.16</b></td></tr><tr><td>0.1</td><td>0.10</td><td>0.19</td></tr><tr><td>0.2</td><td><b>0.08</b></td><td>0.24</td></tr><tr><td>0.4</td><td>0.16</td><td>0.40</td></tr></table></div>
+<p>릿지의 벌점 b²은 0 근처에서 거의 공짜입니다. 0.1의 벌점은 0.01뿐이니 굳이 0까지 가지 않습니다. 라쏘의 벌점 |b|는 0 바로 옆에서도 같은 비율로 붙어서, 얻는 것이 적은 계수는 아예 0이 됩니다.</p>
+<p>원래 3이던 큰 계수는 어떨까요? 같은 식에서 릿지는 3 ÷ (1 + 1) = 1.5, 라쏘는 3 − 0.5 = 2.5입니다. 릿지는 비율로 줄이고, 라쏘는 똑같은 양을 뺍니다. 실제 회귀에서는 변수들이 얽혀 있어 숫자는 달라집니다.</p>
+<p>벌점이 계수를 한 걸음씩 줄여 가는 표는 <a href="dl.html#l5">딥러닝 책 레슨 5</a>에 있습니다.</p><div class="cx-play" data-cx="l3"><label for="l3-in">벌점의 세기 λ를 바꿔 보세요 (원래 계수는 3과 0.4)</label><input id="l3-in" type="range" min="0" max="8" step="0.2" value="1"><output for="l3-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>골턴의 키 연구</b>골턴은 부모와 성인 자녀의 키 자료를 분석했습니다. 키가 큰 부모의 자녀는 평균적으로 부모보다 덜 크고, 작은 부모의 자녀는 덜 작다는 경향이 나왔습니다. 그는 이를 "평균으로의 회귀"라고 불렀습니다. 이것은 한 사람 한 사람이 아니라 집단 전체의 평균 경향이라는 점에 주의해야 합니다.<small class="src">출처: F. Galton, "Regression towards mediocrity in hereditary stature", Journal of the Anthropological Institute, 1886</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l3-c6" aria-hidden="true" style="background-image:url(img/ml-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>골턴의 키 연구</b>골턴은 부모와 성인 자녀의 키 자료를 분석했습니다. 키가 큰 부모의 자녀는 평균적으로 부모보다 덜 크고, 작은 부모의 자녀는 덜 작다는 경향이 나왔습니다. 그는 이를 "평균으로의 회귀"라고 불렀습니다. 이것은 한 사람 한 사람이 아니라 집단 전체의 평균 경향이라는 점에 주의해야 합니다.<small class="src">출처: F. Galton, "Regression towards mediocrity in hereditary stature", Journal of the Anthropological Institute, 1886</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -768,21 +809,21 @@ x = np.array([[1], [2], [3], [4], [5]])
 y = np.array([2, 4, 5, 4, 5])
 lr = LinearRegression().fit(x, y)
 print(round(lr.intercept_, 2), round(lr.coef_[0], 2))
-print(round(lr.score(x, y), 2))</code></pre><span class="out">예상 결과: 2.2 0.6 / 0.6 (절편 2.2, 기울기 0.6, R² 0.6)</span></li>
+print(round(lr.score(x, y), 2))</code></pre><span class="out">예상 결과: 2.2 0.6 / 0.6 (절편 2.2, 기울기 0.6, R² 0.6)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>x를 <code>[[1], [2], …]</code>처럼 겹괄호로 쓰는 것은 "한 줄에 한 샘플, 칸은 특성"이라는 표 모양을 맞추기 위해서입니다.</li><li><code>fit</code>이 위의 손계산을 대신합니다. 기울기 6 ÷ 10 = 0.6, 절편 4 − 0.6 × 3 = 2.2.</li><li><code>intercept_</code>는 절편, <code>coef_[0]</code>은 첫 번째 기울기입니다. 이름 끝의 밑줄은 "학습으로 얻은 값"이라는 표시입니다.</li><li>회귀에서 <code>score</code>는 정확도가 아니라 R²입니다. 1 − 2.4 ÷ 6 = 0.6.</li></ol></details><!--/cx--></li>
         <li>당뇨병 데이터를 표준화(평균 0, 표준편차 1로 맞추기)합니다. 정규화 전에는 반드시 표준화합니다.
 <pre class="code"><code>from sklearn.datasets import load_diabetes
 from sklearn.preprocessing import StandardScaler
 Xd, yd = load_diabetes(return_X_y=True)
-Xs = StandardScaler().fit_transform(Xd)</code></pre></li>
+Xs = StandardScaler().fit_transform(Xd)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>당뇨병 데이터는 442명, 특성 10개(나이, 체질량지수, 혈압, 혈액 수치 등)입니다.</li><li><code>fit_transform</code>은 특성마다 평균과 표준편차를 구한 뒤(fit) (값 − 평균) ÷ 표준편차로 바꿉니다(transform).</li><li>사실 이 데이터는 이미 평균 0, 표준편차 약 0.048로 눈금이 맞춰져 나옵니다. 그래서 여기서는 표준편차만 1로 커집니다. 단위가 제각각인 보통 데이터라면 이 단계가 눈금을 맞춰 줍니다.</li><li>눈금이 같으니 계수의 크기를 견줄 수 있습니다. 여기서는 시험 점수를 재지 않으므로 전체로 맞췄지만, 점수를 잴 때는 학습 세트로만 fit합니다.</li></ol></details><!--/cx--></li>
         <li>보통 회귀, Ridge, Lasso를 학습하고 계수가 0인 개수와 계수 절댓값 합을 봅니다.
 <pre class="code"><code>from sklearn.linear_model import Ridge, Lasso
 for M in (LinearRegression(), Ridge(alpha=10),
           Lasso(alpha=1.0)):
     M.fit(Xs, yd)
     print(type(M).__name__, int((M.coef_ == 0).sum()),
-          round(np.abs(M.coef_).sum(), 1))</code></pre><span class="out">예상 결과: LinearRegression 0 164.6 / Ridge 0 105.0 / Lasso 3 90.7</span></li>
+          round(np.abs(M.coef_).sum(), 1))</code></pre><span class="out">예상 결과: LinearRegression 0 164.6 / Ridge 0 105.0 / Lasso 3 90.7</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>for M in (…)</code>은 세 모델을 차례로 꺼내 똑같은 데이터로 학습시킵니다.</li><li><code>(M.coef_ == 0).sum()</code>은 정확히 0인 계수를 셉니다. 참은 1, 거짓은 0으로 더해집니다.</li><li><code>np.abs(…).sum()</code>은 계수의 절댓값 합입니다. 164.6에서 릿지 105.0, 라쏘 90.7로 줄었습니다.</li><li>라쏘가 지운 3개는 나이와 혈액 수치 s2, s4입니다. s1과 s2처럼 서로 닮은 혈액 수치에서는 한쪽을 지우는 일이 흔합니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> Lasso 의 alpha 를 0.1, 1, 5 로 바꿔 계수가 0 인 개수가 어떻게 변하는지 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> Lasso 의 alpha 를 0.1, 1, 5 로 바꿔 계수가 0 인 개수가 어떻게 변하는지 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>0인 계수는 alpha 0.1에서 1개, 1에서 3개, 5에서 5개입니다. 절댓값 합은 133.5, 90.7, 65.0으로 줄어듭니다. 벌점을 세게 할수록 남는 변수가 적어집니다. 어느 alpha가 좋은지는 이 표로 알 수 없고 교차검증으로 고릅니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>1단계는 손계산(b₀ = 2.2, b₁ = 0.6, R² = 0.6)과 같습니다. Ridge 는 계수를 줄이되 0 으로 만들지 않고, Lasso 는 3개를 정확히 0 으로 만들어 변수 선택 효과를 냅니다. alpha 를 키우면 0 이 되는 계수가 늘어납니다.</p></details>
     </div>
   </div>
@@ -858,26 +899,26 @@ for M in (LinearRegression(), Ridge(alpha=10),
 <section class="lesson" id="l4">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 4 / 10</span></div>
   <h2>로지스틱 회귀와 분류 평가</h2>
-  <p class="hook">정확도 99%인 암 검사에서 양성이 나왔는데 실제로 암일 확률은 의외로 낮을 수 있습니다. 병이 드물면 정확도는 거짓말을 합니다.</p>
+  <p class="hook">정확도 99%인 암 검사에서 양성이 나왔는데 실제로 암일 확률은 의외로 낮을 수 있습니다. 병이 드물면 정확도는 거짓말을 합니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l4-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 0%"></span>어떤 점수든 0과 1 사이 <b>확률</b>로 눌러 담는다</a><a href="#l4-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span>5명을 지목해 3명 적중. 놓친 환자는 <b>1명</b></a><a href="#l4-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span>맞힘과 틀림을 <b>네 칸</b>으로 나눠 센다</a><a href="#l4-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 0%"></span>기준을 낮추면 더 찾지만 <b>헛짚기</b>도 는다</a><a href="#l4-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 20%"></span>양성이 음성을 <b>앞설 확률</b>이 AUC</a><a href="#l4-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span>드문 클래스도 똑같이 세려면 <b>매크로</b></a><a href="#l4-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span>같은 모델도 지표에 따라 <b>공정함</b>이 갈린다</a><a href="#l4-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 20%"></span>오즈가 2배라고 확률도 <b>2배는 아니다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>"이 환자는 질병이 있다/없다", "이 거래는 사기다/아니다" 같은 예/아니오 문제에서 직선 회귀를 쓰면 예측값이 −3이나 2.5처럼 확률로 말이 안 되는 값이 나옵니다. 결과를 0~1 사이 확률로 바꿔 주는 장치가 필요하고, 그 확률을 평가하는 지표도 필요합니다. 분류 평가 지표는 자격증 시험에서 계산 문제로 가장 많이 나옵니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>직선 점수에 시그모이드(S자 곡선)라는 "압축기"를 달아 점수를 0~1 확률로 눌러 담습니다. 점수가 크게 올라도 확률은 1을 넘지 않습니다. 분류 평가는 병원의 검진과 같습니다. 환자를 놓치는 것(재현율)과 건강한 사람을 환자로 부르는 것(정밀도) 중 무엇이 더 무서운지에 따라 보는 지표가 달라집니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l4-c0" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>직선 점수에 시그모이드(S자 곡선)라는 "압축기"를 달아 점수를 0~1 확률로 눌러 담습니다. 점수가 크게 올라도 확률은 1을 넘지 않습니다. 분류 평가는 병원의 검진과 같습니다. 환자를 놓치는 것(재현율)과 건강한 사람을 환자로 부르는 것(정밀도) 중 무엇이 더 무서운지에 따라 보는 지표가 달라집니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">로지스틱 회귀(logistic regression)</span>는 선형식 z = b₀ + b₁x₁ + ... 을 시그모이드에 넣어 확률 p를 만들고 임계값(양성과 음성을 가르는 기준값, 보통 0.5)으로 분류합니다. 분류 알고리즘입니다.</li>
       <li><span class="term">오즈(odds)와 로짓(logit)</span>. 오즈 = p ÷ (1 − p), 로짓 = ln(오즈) = z. 오즈는 일어날 확률과 안 일어날 확률의 비입니다. 로짓이 선형식과 같습니다.</li>
-      <li><span class="term">혼동행렬(confusion matrix)</span>은 맞힘과 틀림을 네 칸(TP 진짜 양성, FP 가짜 양성, FN 놓친 양성, TN 진짜 음성)으로 센 표입니다. 이 네 칸에서 정확도, 정밀도, 재현율, 특이도, F1을 모두 계산합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c2" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><span class="term">혼동행렬(confusion matrix)</span>은 맞힘과 틀림을 네 칸(TP 진짜 양성, FP 가짜 양성, FN 놓친 양성, TN 진짜 음성)으로 센 표입니다. 이 네 칸에서 정확도, 정밀도, 재현율, 특이도, F1을 모두 계산합니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 병원에서 환자 10명 중 4명이 실제로 병이 있다고 합시다. 검사가 병이 있다고 한 5명 중 3명이 진짜 환자이고, 병이 있는데 놓친 사람이 1명입니다.</p><p>검사가 "있다"고 한 5명 중 맞은 것이 3명이므로 정밀도는 3/5, 진짜 환자 4명 중 찾은 것이 3명이므로 재현율은 3/4입니다. 놓치면 안 되는 병일수록 <b>재현율</b>을 더 봅니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l4-c1" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p><b>가상 예시</b> 병원에서 환자 10명 중 4명이 실제로 병이 있다고 합시다. 검사가 병이 있다고 한 5명 중 3명이 진짜 환자이고, 병이 있는데 놓친 사람이 1명입니다.</p><p>검사가 "있다"고 한 5명 중 맞은 것이 3명이므로 정밀도는 3/5, 진짜 환자 4명 중 찾은 것이 3명이므로 재현율은 3/4입니다. 놓치면 안 되는 병일수록 <b>재현율</b>을 더 봅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -894,12 +935,16 @@ for M in (LinearRegression(), Ridge(alpha=10),
     <ul class="plain">
       <li>예: z = 2이면 p = 1 ÷ (1 + e⁻²) = 1 ÷ 1.1353 ≈ <b>0.881</b>. p = 0.8이면 오즈 = 0.8 ÷ 0.2 = <b>4</b>, 로짓 = ln 4 ≈ 1.386.</li>
       <li><b>계수 해석</b>: x가 1 증가하면 로짓이 b만큼, <b>오즈가 eᵇ배</b>로 변합니다. b = 0.693이면 eᵇ = 2이므로 오즈비(odds ratio)가 2입니다. 확률이 2배가 되는 것이 아닙니다.</li>
-      <li><b>임계값(threshold)</b>은 기본이 0.5입니다. 낮추면 양성으로 더 많이 판정해서 재현율이 오르고 정밀도는 떨어지는 경향이 있습니다. 0.5는 관례일 뿐이므로, 놓치는 비용과 헛짚는 비용을 따져 <b>검증 데이터로</b> 고릅니다(시험 세트로 고르면 누수). scikit-learn 1.5부터는 TunedThresholdClassifierCV 가 교차검증으로 임계값을 골라 줍니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c3" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><b>임계값(threshold)</b>은 기본이 0.5입니다. 낮추면 양성으로 더 많이 판정해서 재현율이 오르고 정밀도는 떨어지는 경향이 있습니다. 0.5는 관례일 뿐이므로, 놓치는 비용과 헛짚는 비용을 따져 <b>검증 데이터로</b> 고릅니다(시험 세트로 고르면 누수). scikit-learn 1.5부터는 TunedThresholdClassifierCV 가 교차검증으로 임계값을 골라 줍니다.</li>
       <li>손실(오차)은 <b>로그 손실(교차 엔트로피)</b>로 재고, 최대우도법(데이터가 가장 잘 나오는 계수를 고르는 방법)으로 계수를 찾습니다. 한 번에 푸는 공식(닫힌 해)이 없습니다. 그래서 경사하강법(오차가 줄어드는 쪽으로 계수를 조금씩 옮기는 방법) 등으로 고쳐 가며 계산합니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>오즈비 2는 "확률이 2배"가 아니라 "오즈가 2배"입니다. 또 로지스틱 회귀의 결정 경계(두 클래스를 가르는 선)는 직선 모양(선형)입니다.</div>
     <div class="note"><b>scikit-learn 의 기본값 함정</b> LogisticRegression 은 아무 설정을 안 해도 L2 정규화(C = 1.0)가 걸려 있습니다. C 는 벌점 세기의 역수라서 작을수록 규제가 셉니다. 그래서 계수가 통계 프로그램(R, statsmodels)의 결과보다 작게 나오고, 오즈비로 해석할 때 차이가 납니다. 해석이 목적이면 C 를 아주 크게 주거나 statsmodels 를 쓰고, 특성은 표준화합니다. 또 1.8 판부터 penalty 인자는 없어질 예정(deprecated)이라 l1_ratio 와 C 로 조절합니다(scikit-learn 1.9.1 에서 확인, 2026-12).</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l4-c7" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>오즈가 2배면 확률은 얼마나 오를까</h3>
+<p>계수가 0.693이면 오즈가 2배입니다. 확률로는 처음에 어디 있었는지에 따라 다릅니다. 확률을 오즈로 바꾸고, 2배 한 뒤, 오즈 ÷ (1 + 오즈)로 되돌리면 됩니다.</p>
+<div class="tbl"><table><tr><th>처음 확률</th><th>오즈 2배</th><th>새 확률</th></tr><tr><td>1%</td><td>0.01 → 0.02</td><td>1.98%</td></tr><tr><td>10%</td><td>0.11 → 0.22</td><td>18.2%</td></tr><tr><td><b>50%</b></td><td>1 → 2</td><td><b>66.7%</b></td></tr><tr><td>90%</td><td>9 → 18</td><td>94.7%</td></tr></table></div>
+<p>드문 일(1%)에서는 확률도 거의 2배라 두 말이 비슷하게 들립니다. 흔한 일에서는 다릅니다. 90%의 2배는 180%라 말이 되지 않습니다. 그래서 "위험이 2배"라는 문장을 보면 오즈인지 확률인지부터 확인하세요.</p>
+<p>맨 위의 "양성인데 암일 확률은 낮다"는 이야기는 <a href="math.html#l6">AI 수학 책 레슨 6</a>에서 숫자로 풀어 줍니다.</p><div class="cx-play" data-cx="l4"><label for="l4-in">처음 확률을 바꿔 오즈가 2배일 때를 보세요 (%)</label><input id="l4-in" type="range" min="1" max="99" step="1" value="50"><output for="l4-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">혼동행렬과 지표 손계산</div>
     <div class="tbl"><table>
@@ -923,7 +968,7 @@ for M in (LinearRegression(), Ridge(alpha=10),
   <div class="blk"><div class="lab">ROC·AUC·PR 곡선</div>
     <ul class="plain">
       <li><b>ROC 곡선</b>은 임계값을 바꿔 가며 FPR(가로)에 대한 TPR(세로)을 그린 곡선입니다. FPR은 실제 음성을 양성이라고 잘못 말한 비율이고, TPR은 재현율과 같습니다. 곡선이 왼쪽 위로 붙을수록 좋습니다.</li>
-      <li><b>AUC</b>는 ROC 곡선 아래의 넓이입니다. 0.5는 무작위, 1.0은 완벽입니다. 뜻은 "무작위 양성이 무작위 음성보다 높은 점수를 받을 확률"입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c4" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><b>AUC</b>는 ROC 곡선 아래의 넓이입니다. 0.5는 무작위, 1.0은 완벽입니다. 뜻은 "무작위 양성이 무작위 음성보다 높은 점수를 받을 확률"입니다.</li>
       <li><b>PR 곡선</b>은 재현율(가로)에 대한 정밀도(세로)를 그린 곡선입니다. 양성이 매우 적은 불균형 데이터에서 ROC보다 성능 차이를 더 잘 드러냅니다. 무작위 모델의 기준선이 ROC-AUC 는 0.5이지만 PR-AUC 는 <b>양성 비율</b>입니다. 양성이 1%인 데이터에서 PR-AUC 0.30은 기준선 0.01의 30배입니다.</li>
     </ul>
     <details class="proc"><summary><span class="pid">손계산</span><span class="pn">AUC 쌍 세기</span></summary>
@@ -938,12 +983,12 @@ for M in (LinearRegression(), Ridge(alpha=10),
       <tr><td class="id">마이크로(micro)</td><td>모든 클래스의 TP·FP·FN을 합쳐서 한 번에 계산. 샘플 많은 클래스가 결과를 좌우</td></tr>
       <tr><td class="id">매크로(macro)</td><td>클래스별 지표를 구한 뒤 그냥 평균. 수가 적은 클래스도 똑같이 반영</td></tr>
     </table></div>
-    <p>예: A(TP 8, FP 2), B(TP 6, FP 4), C(TP 1, FP 1)의 정밀도는 0.8, 0.6, 0.5. 매크로 = 1.9 ÷ 3 ≈ <b>0.633</b>, 마이크로 = (8+6+1) ÷ (10+10+2) = 15 ÷ 22 ≈ <b>0.682</b>. 샘플마다 정답이 하나뿐인 다중 분류에서는 마이크로 정밀도 = 마이크로 재현율 = 정확도가 됩니다. 그래서 소수 클래스가 중요하면 매크로를 봅니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c5" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx-->예: A(TP 8, FP 2), B(TP 6, FP 4), C(TP 1, FP 1)의 정밀도는 0.8, 0.6, 0.5. 매크로 = 1.9 ÷ 3 ≈ <b>0.633</b>, 마이크로 = (8+6+1) ÷ (10+10+2) = 15 ÷ 22 ≈ <b>0.682</b>. 샘플마다 정답이 하나뿐인 다중 분류에서는 마이크로 정밀도 = 마이크로 재현율 = 정확도가 됩니다. 그래서 소수 클래스가 중요하면 매크로를 봅니다.</p>
     <div class="note"><b>정확도의 함정</b> 환자 10명, 정상 990명에서 전부 "정상"이라 답하면 정확도 99%이지만 재현율은 0%입니다. 불균형 데이터에서는 정확도 대신 재현율, F1, PR-AUC를 봅니다.</div>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>재범 예측 도구 COMPAS 논쟁</b>2016년 프로퍼블리카는 미국의 재범 위험 예측 도구 COMPAS를 분석했습니다. 재범하지 않은 사람 중 고위험으로 잘못 분류된 비율(FPR)이 흑인 피고인 약 45%, 백인 약 23%라고 보도했습니다. 개발사는 고위험으로 분류된 사람이 실제로 재범한 비율(정밀도에 해당)이 집단 간 비슷하다고 반박했습니다. 같은 모델도 어떤 지표를 보느냐에 따라 공정한지 아닌지의 판단이 갈립니다. 두 기준을 한꺼번에 맞출 수 없는 이유는 <a href="mlops.html#l8">mlops.html#l8</a>에서 다룹니다.<small class="src">출처: J. Angwin 외, "Machine Bias", ProPublica, 2016</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l4-c6" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>재범 예측 도구 COMPAS 논쟁</b>2016년 프로퍼블리카는 미국의 재범 위험 예측 도구 COMPAS를 분석했습니다. 재범하지 않은 사람 중 고위험으로 잘못 분류된 비율(FPR)이 흑인 피고인 약 45%, 백인 약 23%라고 보도했습니다. 개발사는 고위험으로 분류된 사람이 실제로 재범한 비율(정밀도에 해당)이 집단 간 비슷하다고 반박했습니다. 같은 모델도 어떤 지표를 보느냐에 따라 공정한지 아닌지의 판단이 갈립니다. 두 기준을 한꺼번에 맞출 수 없는 이유는 <a href="mlops.html#l8">mlops.html#l8</a>에서 다룹니다.<small class="src">출처: J. Angwin 외, "Machine Bias", ProPublica, 2016</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -962,7 +1007,7 @@ Xtr, Xte, ytr, yte = train_test_split(
     X, y, test_size=0.3, random_state=0, stratify=y)
 clf = make_pipeline(StandardScaler(), LogisticRegression())
 clf.fit(Xtr, ytr)
-p = clf.predict_proba(Xte)[:, 1]</code></pre></li>
+p = clf.predict_proba(Xte)[:, 1]</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>stratify=y</code>는 나눈 두 쪽의 클래스 비율을 전체와 같게 맞춥니다. 시험용 171명은 클래스 1이 107명, 0이 64명입니다.</li><li><code>make_pipeline</code>은 표준화와 로지스틱 회귀를 한 줄로 묶습니다. <code>fit</code>하면 학습 세트의 평균·표준편차만 씁니다.</li><li><code>predict_proba</code>는 사람마다 [0일 확률, 1일 확률]을 줍니다. <code>[:, 1]</code>은 "모든 줄의 둘째 칸", 곧 1일 확률입니다.</li></ol></details><!--/cx--></li>
         <li>임계값 0.5와 0.9로 혼동행렬(TN FP FN TP 순서)과 지표를 비교합니다.
 <pre class="code"><code>from sklearn.metrics import confusion_matrix as cm
 from sklearn.metrics import precision_score as ps
@@ -970,12 +1015,12 @@ from sklearn.metrics import recall_score as rs
 for th in (0.5, 0.9):
     pred = (p &gt;= th).astype(int)
     print(th, cm(yte, pred).ravel(),
-          round(ps(yte, pred), 3), round(rs(yte, pred), 3))</code></pre><span class="out">예상 결과: 0.5 [ 61 3 4 103] 0.972 0.963 / 0.9 [ 63 1 11 96] 0.99 0.897</span></li>
+          round(ps(yte, pred), 3), round(rs(yte, pred), 3))</code></pre><span class="out">예상 결과: 0.5 [ 61 3 4 103] 0.972 0.963 / 0.9 [ 63 1 11 96] 0.99 0.897</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>p &gt;= th</code>는 확률이 기준 이상인지 묻고, <code>astype(int)</code>가 참·거짓을 1·0으로 바꿉니다. <code>ravel</code>은 네 칸 표를 한 줄로 폅니다.</li><li>기준 0.5: TN 61, FP 3, FN 4, TP 103. 정밀도 103 ÷ (103+3) = 0.972, 재현율 103 ÷ (103+4) = 0.963.</li><li>기준 0.9: TN 63, FP 1, FN 11, TP 96. 정밀도 96 ÷ 97 = 0.990, 재현율 96 ÷ 107 = 0.897.</li><li>이 데이터에서 1은 해롭지 않은 혹입니다. 여기서 "재현율"은 암을 찾은 비율이 아니니, 숫자를 읽기 전에 무엇이 1인지 확인하세요.</li></ol></details><!--/cx--></li>
         <li>AUC 를 구합니다.
 <pre class="code"><code>from sklearn.metrics import roc_auc_score
-print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결과: 0.996</span></li>
+print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결과: 0.996</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>AUC는 짝 세기입니다. 1인 사람 107명과 0인 사람 64명으로 107 × 64 = 6,848쌍을 만듭니다.</li><li>1인 쪽의 확률이 더 높은 쌍이 6,818쌍. 6,818 ÷ 6,848 = 0.9956, 반올림해 0.996입니다.</li><li>기준값 하나를 정하지 않고 점수의 순서만 봅니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 임계값을 0.1 로 낮추면 재현율과 정밀도가 각각 어떻게 변할지 먼저 예상하고 실행해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> 임계값을 0.1 로 낮추면 재현율과 정밀도가 각각 어떻게 변할지 먼저 예상하고 실행해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>기준 0.1의 결과는 TN 54, FP 10, FN 0, TP 107입니다. 재현율은 107 ÷ 107 = 1.0으로 오르고, 정밀도는 107 ÷ 117 = 0.915로 내려갑니다. 해롭지 않은 혹은 하나도 놓치지 않지만, 악성 64명 중 10명을 해롭지 않다고 잘못 불렀습니다. 암을 찾는 일이라면 위험한 기준입니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>임계값을 0.5 에서 0.9 로 올리자 FP 가 3 에서 1 로 줄어 정밀도는 0.972 에서 0.99 로 올랐고, FN 이 4 에서 11 로 늘어 재현율은 0.963 에서 0.897 로 내려갔습니다. 임계값을 낮추면 반대로 재현율은 오르고 정밀도는 내려가는 경향입니다.</p></details>
     </div>
   </div>
@@ -987,10 +1032,10 @@ print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결�
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">내기: 정확도 98%를 이겨라</p>
-      <p>친구가 "내 스팸 필터는 정확도 98%야"라고 자랑합니다. (가상 예시) 실제 메일 1000통 중 스팸은 20통입니다. 내기 규칙은 이렇습니다. 친구 필터와 같은 정확도를 내면서 스팸을 한 통도 못 잡는 "게으른 모델"을 설명해 이기세요. 그다음 실제 필터의 결과 TP = 30, FP = 10, FN = 20, TN = 40으로 정확도, 정밀도, 재현율, 특이도, F1을 구하세요.</p>
+      <p>친구가 "내 스팸 필터는 정확도 98%야"라고 자랑합니다. (가상 예시) 실제 메일 1000통 중 스팸은 20통입니다. 내기 규칙은 이렇습니다. 친구 필터와 같은 정확도를 내면서 스팸을 한 통도 못 잡는 "게으른 모델"을 설명해 이기세요. 이번에는 다른 문제입니다. 메일 100통(스팸 50통)으로 시험한 다른 필터의 결과가 TP = 30, FP = 10, FN = 20, TN = 40일 때 정확도, 정밀도, 재현율, 특이도, F1을 구하세요.</p>
       <details><summary>힌트 1</summary><p>전부 "정상"이라고 답하면 맞히는 개수는? 그때 TP는 몇 개일까요?</p></details>
       <details><summary>힌트 2</summary><p>두 번째 계산에서 N = 100, 실제 양성 = TP + FN, 예측 양성 = TP + FP입니다. F1 = 2TP ÷ (2TP + FP + FN).</p></details>
-      <details class="ans"><summary>모범 답안</summary><p>전부 정상으로 답하면 980통이 맞아 정확도 <b>98%</b>이지만 TP = 0이라 재현율은 <b>0%</b>입니다. 내기는 정확도가 아니라 재현율로 이깁니다. 실제 필터의 결과는 정확도 70/100 = <b>0.70</b>, 정밀도 30/40 = <b>0.75</b>, 재현율 30/50 = <b>0.60</b>, 특이도 40/50 = <b>0.80</b>, F1 = 60/90 ≈ <b>0.667</b>. 검산: 2 × 0.75 × 0.6 ÷ 1.35 ≈ 0.667.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>전부 정상으로 답하면 980통이 맞아 정확도 <b>98%</b>이지만 TP = 0이라 재현율은 <b>0%</b>입니다. 내기는 정확도가 아니라 재현율로 이깁니다. 다른 필터의 결과는 정확도 70/100 = <b>0.70</b>, 정밀도 30/40 = <b>0.75</b>, 재현율 30/50 = <b>0.60</b>, 특이도 40/50 = <b>0.80</b>, F1 = 60/90 ≈ <b>0.667</b>. 검산: 2 × 0.75 × 0.6 ÷ 1.35 ≈ 0.667.</p></details>
     </div>
   </div>
 
@@ -1051,14 +1096,14 @@ print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결�
 <section class="lesson" id="l5">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
   <h2>kNN · 나이브 베이즈 · SVM</h2>
-  <p class="hook">스팸 메일 필터의 뿌리 중 하나가 18세기 목사 토머스 베이즈가 남긴 정리라면 믿기시나요?</p>
+  <p class="hook">스팸 메일 필터의 뿌리 중 하나가 18세기 목사 토머스 베이즈가 남긴 정리라면 믿기시나요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l5-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 40%"></span>가까운 이웃 k명에게 물어 <b>다수결</b></a><a href="#l5-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span>월급이 키를 누른다. <b>눈금부터</b> 맞춘다</a><a href="#l5-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span>이웃 3명이면 빨강, 5명이면 <b>파랑</b></a><a href="#l5-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 40%"></span>단어마다 확률을 곱해 <b>스팸 쪽인지</b> 잰다</a><a href="#l5-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 60%"></span>두 집단 사이에 <b>가장 넓은 길</b>을 낸다</a><a href="#l5-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span>C가 크면 <b>빡빡</b>하고, 작으면 느슨하다</a><a href="#l5-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span>단어별 확률을 합쳐 <b>메일을 걸렀다</b></a><a href="#l5-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 60%"></span>특성이 많아지면 <b>가까운 이웃</b>이 사라진다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>로지스틱 회귀는 직선(평면)으로만 경계를 긋습니다. 데이터가 복잡하게 얽혀 있으면 다른 생각이 필요합니다. "가까운 이웃을 따라가자"(kNN), "확률로 따져 보자"(나이브 베이즈), "두 집단 사이를 가장 넓게 벌리자"(SVM)는 서로 아주 다른 생각에서 나온 대표 분류기들입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>새 동네로 이사 와서 어느 마트가 좋은지 모를 때 kNN은 가장 가까운 이웃 k명에게 물어 다수결을 따릅니다. 나이브 베이즈는 "비싼 집, 큰 차, 큰 개"가 각각 부자일 확률을 따로 계산해 곱합니다. SVM은 부자 동네와 서민 동네 사이에 가장 넓은 완충 도로를 냅니다. 다만 어느 방식이든 데이터를 나타내는 방법이 나쁘면 소용없습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l5-c0" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>새 동네로 이사 와서 어느 마트가 좋은지 모를 때 kNN은 가장 가까운 이웃 k명에게 물어 다수결을 따릅니다. 나이브 베이즈는 "비싼 집, 큰 차, 큰 개"가 각각 부자일 확률을 따로 계산해 곱합니다. SVM은 부자 동네와 서민 동네 사이에 가장 넓은 완충 도로를 냅니다. 다만 어느 방식이든 데이터를 나타내는 방법이 나쁘면 소용없습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1070,7 +1115,7 @@ print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결�
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 새 동네에서 맛집을 고르는데 키(cm)와 월급(만 원)이 다른 두 사람을 비교하려 합니다. 키 차이 10cm와 월급 차이 100만 원을 그대로 더하면 월급 차이가 훨씬 커서 거리가 월급에 지배됩니다.</p><p>그래서 모든 특성을 같은 눈금(표준화)으로 맞춘 뒤 이웃을 찾습니다. 거리를 쓰는 <b>k-NN</b>과 <b>SVM</b>에 스케일링이 필수인 이유입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l5-c1" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p><b>가상 예시</b> 새 동네에서 맛집을 고르는데 키(cm)와 월급(만 원)이 다른 두 사람을 비교하려 합니다. 키 차이 10cm와 월급 차이 100만 원을 그대로 더하면 월급 차이가 훨씬 커서 거리가 월급에 지배됩니다.</p><p>그래서 모든 특성을 같은 눈금(표준화)으로 맞춘 뒤 이웃을 찾습니다. 거리를 쓰는 <b>k-NN</b>과 <b>SVM</b>에 스케일링이 필수인 이유입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1090,7 +1135,7 @@ print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결�
     </table></div>
     <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">k에 따라 결과가 바뀐다</span></summary>
       <div class="pbody"><p>빨강(R): A(1,1), B(2,1). 파랑(B): C(4,4), D(5,4), E(4,5). 새 점 Q(3,2)의 거리는 B = √2 ≈ 1.41, A = √5 ≈ 2.24, C = √5 ≈ 2.24, D = √8 ≈ 2.83, E = √10 ≈ 3.16입니다.</p>
-      <p>k = 1: B → <b>빨강</b>. k = 3: B, A, C → 빨강 2 : 파랑 1 → <b>빨강</b>. k = 5: 빨강 2 : 파랑 3 → <b>파랑</b>. k가 바뀌면 결과가 뒤집힙니다.</p></div>
+      <p><!--cx--><span class="cx-pic cx-in" id="l5-c2" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx-->k = 1: B → <b>빨강</b>. k = 3: B, A, C → 빨강 2 : 파랑 1 → <b>빨강</b>. k = 5: 빨강 2 : 파랑 3 → <b>파랑</b>. k가 바뀌면 결과가 뒤집힙니다.</p></div>
     </details>
     <ul class="plain">
       <li><b>k 고르기</b>: k가 작으면 잡음(쓸모없는 우연한 값)에 민감해져 과적합이 되고 경계가 복잡해집니다. k가 크면 경계가 뭉개져 과소적합이 됩니다. 두 갈래 분류에서는 동률을 막으려고 홀수 k를 씁니다. k는 교차검증으로 고릅니다.</li>
@@ -1098,13 +1143,18 @@ print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결�
       <li><b>차원의 저주</b>는 특성이 많아지면 모든 점이 비슷하게 멀어져서 "가까운 이웃"이라는 개념이 무너지는 일입니다. 모든 데이터와 거리를 계산해야 해서 예측이 느린 것도 약점입니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>k-NN의 k와 k-평균(k-means)의 k는 전혀 다릅니다. 앞은 이웃 수(정답이 있는 지도학습, 분류)이고, 뒤는 군집 수(정답이 없는 비지도학습)입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l5-c7" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>차원의 저주: 이웃이 왜 멀어질까</h3>
+<p>데이터가 상자 안에 고르게 퍼져 있고, 그중 <b>가까운 10%</b>를 모으고 싶다고 하겠습니다. 특성이 1개면 눈금의 10%만 보면 됩니다.</p>
+<p>특성이 2개면 네모 칸을 잡습니다. 넓이가 10%가 되려면 한 변은 √0.1 ≈ 0.316, 곧 두 눈금을 각각 31.6%씩 봐야 합니다. 특성이 d개면 한 변은 0.1을 1/d번 거듭제곱한 값입니다.</p>
+<div class="tbl"><table><tr><th>특성 수</th><th>눈금마다 볼 폭</th></tr><tr><td>1</td><td>10%</td></tr><tr><td>2</td><td>31.6%</td></tr><tr><td><b>10</b></td><td><b>79.4%</b></td></tr><tr><td>100</td><td>97.7%</td></tr></table></div>
+<p>특성 10개만 되어도 눈금마다 79%의 폭을 봐야 합니다. 모은 점은 여전히 전체의 10%지만, 눈금마다 79%에 걸쳐 흩어진 점들까지 "이웃"에 들어옵니다. 가깝다고 부르기 어렵습니다.</p>
+<p>실제 데이터는 특성끼리 닮아 있어 이보다 덜 심할 때가 많습니다. 그래도 쓸모없는 특성을 빼거나 차원을 줄이면(<a href="#l7">레슨 7</a>) k-NN에 도움이 될 때가 많습니다.</p><div class="cx-play" data-cx="l5"><label for="l5-in">특성 수를 늘려 보세요 (가까운 10%를 모으는 폭)</label><input id="l5-in" type="range" min="1" max="100" step="1" value="10"><output for="l5-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">나이브 베이즈</div>
     <div class="formula">P(C|x₁,x₂) ∝ P(C) × P(x₁|C) × P(x₂|C)<small>사후확률(증거를 본 뒤의 확률) ∝ 사전확률(증거 보기 전의 확률) × 각 특성의 우도(그 클래스에서 그 특성이 나올 가능성). 분모 P(x)는 클래스와 무관하므로 비교할 때 생략</small></div>
     <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">스팸 필터</span></summary>
       <div class="pbody"><p>메일 10통 중 스팸 4, 정상 6. 단어 "무료"는 스팸 4통 중 3통, 정상 6통 중 1통에 있고, "회의"는 스팸 1통, 정상 4통에 있습니다. 두 단어가 모두 든 새 메일은?</p>
-      <p>스팸 ∝ 0.4 × (3/4) × (1/4) = <b>0.075</b>. 정상 ∝ 0.6 × (1/6) × (4/6) = <b>0.0667</b>. 합 0.1417로 나누면 스팸 확률 = 0.075 ÷ 0.1417 ≈ <b>0.529</b>이므로 근소하게 스팸입니다.</p></div>
+      <p><!--cx--><span class="cx-pic cx-in" id="l5-c3" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx-->스팸 ∝ 0.4 × (3/4) × (1/4) = <b>0.075</b>. 정상 ∝ 0.6 × (1/6) × (4/6) = <b>0.0667</b>. 합 0.1417로 나누면 스팸 확률 = 0.075 ÷ 0.1417 ≈ <b>0.529</b>이므로 근소하게 스팸입니다.</p></div>
     </details>
     <ul class="plain">
       <li><b>라플라스 스무딩</b>은 확률이 0이 되는 것을 막는 방법입니다. 학습에서 한 번도 못 본 단어의 확률이 0이면 곱 전체가 0이 됩니다(제로 확률 문제). 그래서 모든 횟수에 1을 더합니다. 예: "당첨"이 정상 6통에 0번이면 (0+1) ÷ (6+2) = <b>0.125</b>(단어 있음/없음 두 경우 기준).</li>
@@ -1114,12 +1164,12 @@ print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결�
     <div class="trap"><b>자주 틀리는 함정</b>"조건부 독립"은 특성들이 클래스가 주어졌을 때 서로 독립이라는 뜻입니다. 특성끼리 아예 무관하다는 뜻(주변 독립)이 아닙니다.</div>
   </div>
 
-  <div class="blk"><div class="lab">SVM</div>
+  <div class="blk"><div class="lab">SVM</div><!--cx--><span class="cx-pic cx-in" id="l5-c4" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx-->
     <div class="formula">결정 경계 w·x + b = 0     마진 폭 = 2 ÷ ‖w‖<small>‖w‖를 작게 하면 마진이 넓어짐. 목적은 마진 최대화 = ‖w‖ 최소화</small></div>
     <ul class="plain">
       <li><b>서포트 벡터</b>는 경계에서 가장 가까워 마진 경계 위에 놓인 샘플입니다. 경계는 이 샘플들만으로 정해지므로 나머지를 빼도 바뀌지 않습니다. 오분류를 허용하는 소프트 마진에서는 마진 안쪽에 들어온 샘플과 잘못 분류된 샘플도 서포트 벡터에 들어갑니다. 그래서 C 가 작을수록 서포트 벡터가 많아집니다.</li>
       <li>손계산: w = (3, 4), b = −2이면 ‖w‖ = 5, 마진 폭 = 2/5 = <b>0.4</b>. 점 (1, 1)의 경계까지 거리 = |3 + 4 − 2| ÷ 5 = <b>1</b>.</li>
-      <li><b>소프트 마진과 C</b>: 완벽하게 나눌 수 없을 때 일부 오분류(잘못 나눔)를 허용합니다. <b>C가 크면</b> 오분류를 엄격히 막아서 마진이 좁아지고 과적합 위험이 있습니다. <b>C가 작으면</b> 마진이 넓고 단순해져서 과소적합 위험이 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c5" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>소프트 마진과 C</b>: 완벽하게 나눌 수 없을 때 일부 오분류(잘못 나눔)를 허용합니다. <b>C가 크면</b> 오분류를 엄격히 막아서 마진이 좁아지고 과적합 위험이 있습니다. <b>C가 작으면</b> 마진이 넓고 단순해져서 과소적합 위험이 있습니다.</li>
       <li><b>커널 트릭</b>: 데이터를 높은 차원으로 직접 옮기지 않고, 내적(두 점이 얼마나 비슷한지 나타내는 값)만 커널 함수로 계산해 비선형 경계를 만듭니다. 커널은 선형, 다항, <b>RBF(가우시안)</b>, 시그모이드가 있습니다.</li>
       <li><b>RBF 커널</b> K(x, x′) = exp(−γ‖x−x′‖²). 거리 제곱 4, γ = 0.5이면 e⁻² ≈ <b>0.135</b>. γ가 크면 영향 범위가 좁아서 경계가 복잡해지고(과적합), 작으면 단순해집니다(과소적합).</li>
     </ul>
@@ -1137,7 +1187,7 @@ print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결�
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>베이지안 스팸 필터</b>프로그래머 폴 그레이엄은 2002년 글 「A Plan for Spam」에서 단어별 스팸 확률을 베이즈 방식으로 합쳐 메일을 거르는 방법을 제안했습니다. 이후 많은 스팸 필터가 비슷한 생각을 썼습니다. 독립 가정은 거칠지만 빠르고 잘 작동한다는 대표적인 예입니다.<small class="src">출처: P. Graham, "A Plan for Spam", 2002</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l5-c6" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>베이지안 스팸 필터</b>프로그래머 폴 그레이엄은 2002년 글 「A Plan for Spam」에서 단어별 스팸 확률을 베이즈 방식으로 합쳐 메일을 거르는 방법을 제안했습니다. 이후 많은 스팸 필터가 비슷한 생각을 썼습니다. 독립 가정은 거칠지만 빠르고 잘 작동한다는 대표적인 예입니다.<small class="src">출처: P. Graham, "A Plan for Spam", 2002</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1150,7 +1200,7 @@ print(round(roc_auc_score(yte, p), 3))</code></pre><span class="out">예상 결�
 from sklearn.model_selection import train_test_split
 X, y = load_wine(return_X_y=True)
 Xtr, Xte, ytr, yte = train_test_split(
-    X, y, test_size=0.3, random_state=0, stratify=y)</code></pre></li>
+    X, y, test_size=0.3, random_state=0, stratify=y)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>와인 178병, 특성 13개, 품종 3가지입니다. 시험용은 30%인 54병, 학습용은 124병입니다.</li><li>특성의 크기가 제각각입니다. 프롤린(아미노산의 하나)은 평균 약 747에 표준편차 약 314인데, 색조는 평균 약 1에 표준편차 약 0.2입니다.</li></ol></details><!--/cx--></li>
         <li>스케일링 없이 k-NN, 스케일링 후 k-NN의 점수를 비교합니다.
 <pre class="code"><code>from sklearn.neighbors import KNeighborsClassifier as KNN
 from sklearn.preprocessing import StandardScaler
@@ -1158,16 +1208,16 @@ from sklearn.pipeline import make_pipeline
 raw = KNN(5).fit(Xtr, ytr)
 print(round(raw.score(Xte, yte), 3))
 sc = make_pipeline(StandardScaler(), KNN(5))
-print(round(sc.fit(Xtr, ytr).score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 0.722 / 0.963</span></li>
+print(round(sc.fit(Xtr, ytr).score(Xte, yte), 3))</code></pre><span class="out">예상 결과: 0.722 / 0.963</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>KNN(5)</code>는 이웃 5개로 정합니다. 앞줄의 <code>as KNN</code>은 긴 이름을 줄여 부르겠다는 뜻입니다.</li><li>그대로 거리를 재면 프롤린 차이 300 앞에서 색조 차이 0.2는 거의 보이지 않습니다. 거의 프롤린이 거리를 좌우해 54병 중 39병, 0.722입니다.</li><li>표준화하면 13개 특성이 비슷한 목소리를 냅니다. 54병 중 52병, 52 ÷ 54 = 0.963입니다.</li></ol></details><!--/cx--></li>
         <li>SVM의 C 를 바꿔 점수와 서포트 벡터 개수를 봅니다.
 <pre class="code"><code>from sklearn.svm import SVC
 for C in (0.01, 1, 100):
     s = make_pipeline(StandardScaler(), SVC(C=C))
     s.fit(Xtr, ytr)
     print(C, round(s.score(Xte, yte), 3),
-          s[-1].n_support_.sum())</code></pre><span class="out">예상 결과: 0.01 0.389 119 / 1 1.0 59 / 100 1.0 50</span></li>
+          s[-1].n_support_.sum())</code></pre><span class="out">예상 결과: 0.01 0.389 119 / 1 1.0 59 / 100 1.0 50</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>s[-1]</code>은 묶음의 마지막인 SVC를 꺼냅니다. <code>n_support_</code>는 클래스마다의 서포트 벡터 수이고 <code>sum</code>이 더합니다.</li><li>C = 0.01: 오분류를 거의 다 봐줘서 54병 중 21병(0.389)만 맞힙니다. 시험용에서 가장 많은 품종이 21병이니, 한 품종으로 찍는 것과 같은 점수입니다. 학습용 124병 중 119병이 서포트 벡터입니다.</li><li>C = 1과 100: 54병을 모두 맞힙니다. 서포트 벡터는 59개, 50개로 줄어듭니다.</li><li>시험용이 54병뿐이라 1.0이 "완벽한 모델"이라는 뜻은 아닙니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> SVC(kernel="linear") 로 바꾸거나 gamma 를 0.001, 1 로 바꿔 점수 변화를 확인해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> SVC(kernel="linear") 로 바꾸거나 gamma 를 0.001, 1 로 바꿔 점수 변화를 확인해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>다른 설정은 그대로 두고 표준화한 뒤 돌린 결과입니다. <code>kernel="linear"</code>는 1.0, <code>gamma=0.001</code>은 0.741, <code>gamma=1</code>은 0.63입니다.</p><p>0.001은 학습 점수도 0.798로 낮아 과소적합입니다. 1은 학습 점수가 1.0인데 시험만 낮으니 과적합입니다. 점수가 낮은 이유가 서로 반대라서 학습 점수까지 함께 봐야 합니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>스케일링만으로 점수가 약 0.72 에서 약 0.96 으로 올랐습니다. C 가 아주 작으면(0.01) 마진이 너무 넓어 과소적합이 되고 서포트 벡터가 119개로 많아집니다. C 가 커질수록 서포트 벡터가 59개, 50개로 줄어드는데, 이는 마진이 좁아진다는 신호입니다.</p></details>
     </div>
   </div>
@@ -1243,26 +1293,26 @@ for C in (0.01, 1, 100):
 <section class="lesson" id="l6">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
   <h2>결정 트리와 앙상블</h2>
-  <p class="hook">1907년 프랜시스 골턴은 장터에서 소 무게를 어림한 사람들의 값을 모았더니 군중의 중앙값이 전문가 못지않게 정확했다고 보고했습니다. 모델도 모으면 강해질까요?</p>
+  <p class="hook">1907년 프랜시스 골턴은 장터에서 소 무게를 어림한 사람들의 값을 모았더니 군중의 중앙값이 전문가 못지않게 정확했다고 보고했습니다. 모델도 모으면 강해질까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l6-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 80%"></span>질문을 이어 가며 후보를 계속 <b>쪼갠다</b></a><a href="#l6-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span>한 명 말고 <b>100명</b>에게 묻고 다수결</a><a href="#l6-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span>배깅은 <b>따로 나란히</b> 배워서 합친다</a><a href="#l6-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 80%"></span>부스팅은 <b>차례로</b> 앞사람의 실수를 고친다</a><a href="#l6-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 100%"></span>덜 섞이게 나눈다. 지니 <b>0.48에서 0.267로</b></a><a href="#l6-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span>틀린 표본의 무게가 <b>0.2에서 0.5로</b> 커진다</a><a href="#l6-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span>트리 숲이 깊이 영상에서 <b>몸 부위</b>를 가렸다</a><a href="#l6-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 100%"></span>따로 틀리면 70%짜리 11그루가 <b>92%</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>표 형태(정형) 데이터 대회와 실무에서 오랫동안 가장 강한 기본 선택은 트리 기반 앙상블(여러 모델을 합친 모델)이었고, 지금도 운영에서 가장 널리 씁니다. 랜덤 포레스트, XGBoost, LightGBM이 여기에 들어갑니다. (2025년부터 등장한 경쟁자는 아래 "표 데이터 모델의 현재 위치"에서 봅니다.) 값의 크기를 맞추는 스케일링이 필요 없고, 곧은 직선이 아닌 관계도 알아서 잡습니다. 한 그루의 트리는 약하지만 여러 그루를 모으면 강해집니다. 이 원리를 이해하면 자격증 문제 대부분이 풀립니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>스무고개입니다. "크기가 1m보다 큰가요?" 같은 질문으로 정답 후보를 계속 쪼갭니다. 한 사람보다 여러 사람이 각자 다른 경험으로 푼 뒤 다수결을 하면(배깅) 더 정확합니다. 앞사람이 틀린 문제를 뒷사람이 집중해서 고쳐 나가도(부스팅) 더 정확해집니다. 단, 모두가 같은 편견을 가지면 모아 봐야 소용이 없습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l6-c0" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>스무고개입니다. "크기가 1m보다 큰가요?" 같은 질문으로 정답 후보를 계속 쪼갭니다. 한 사람보다 여러 사람이 각자 다른 경험으로 푼 뒤 다수결을 하면(배깅) 더 정확합니다. 앞사람이 틀린 문제를 뒷사람이 집중해서 고쳐 나가도(부스팅) 더 정확해집니다. 단, 모두가 같은 편견을 가지면 모아 봐야 소용이 없습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">결정 트리(decision tree)</span>는 특성에 대한 질문으로 데이터를 계속 나눕니다. 나눌 때마다 <b>불순도(impurity, 클래스가 섞여 있는 정도)가 가장 많이 줄어드는</b> 질문을 고릅니다.</li>
-      <li><span class="term">배깅(bagging)</span>은 부트스트랩 표본(복원추출로 만든 표본)으로 모델을 서로 따로 여러 개 학습합니다. 그 결과를 평균 내거나 다수결로 정해서 <b>분산</b>(데이터가 바뀔 때 예측이 흔들리는 정도)을 줄입니다. 랜덤 포레스트가 대표입니다.</li>
-      <li><span class="term">부스팅(boosting)</span>은 모델을 <b>차례차례</b> 학습하며 앞 모델의 실수를 고쳐 <b>편향</b>(예측이 한쪽으로 치우친 정도)을 줄입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c2" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><span class="term">배깅(bagging)</span>은 부트스트랩 표본(복원추출로 만든 표본)으로 모델을 서로 따로 여러 개 학습합니다. 그 결과를 평균 내거나 다수결로 정해서 <b>분산</b>(데이터가 바뀔 때 예측이 흔들리는 정도)을 줄입니다. 랜덤 포레스트가 대표입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c3" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><span class="term">부스팅(boosting)</span>은 모델을 <b>차례차례</b> 학습하며 앞 모델의 실수를 고쳐 <b>편향</b>(예측이 한쪽으로 치우친 정도)을 줄입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 영화를 볼지 고민할 때 친구 한 명에게 물으면 그 친구 취향에 치우칩니다. 친구 100명에게 각자 다른 일부 정보를 주고 물어 다수결을 내면 훨씬 믿을 만합니다.</p><p>트리 한 그루가 한 친구이고 여러 그루의 다수결이 <b>랜덤 포레스트</b>입니다. 각자 다른 표본과 특성으로 보기 때문에 서로의 실수가 지워집니다. 이것이 곧 <b>배깅</b>의 효과인 분산 감소입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l6-c1" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 영화를 볼지 고민할 때 친구 한 명에게 물으면 그 친구 취향에 치우칩니다. 친구 100명에게 각자 다른 일부 정보를 주고 물어 다수결을 내면 훨씬 믿을 만합니다.</p><p>트리 한 그루가 한 친구이고 여러 그루의 다수결이 <b>랜덤 포레스트</b>입니다. 각자 다른 표본과 특성으로 보기 때문에 서로의 실수가 지워집니다. 이것이 곧 <b>배깅</b>의 효과인 분산 감소입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1279,7 +1329,7 @@ for C in (0.01, 1, 100):
     <div class="formula">지니 = 1 − Σpᵢ²     엔트로피 = −Σpᵢ log₂pᵢ     정보 이득 = 부모 불순도 − Σ(nₖ/n)·자식 불순도<small>불순도는 클래스가 섞인 정도. 한 클래스뿐이면 0이고, 이진에서 5:5일 때 최대(지니 0.5, 엔트로피 1). 정보 이득은 나눈 뒤 불순도가 줄어든 양</small></div>
     <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">부모 노드: 예 6, 아니오 4</span></summary>
       <div class="pbody"><p>부모 지니 = 1 − (0.6² + 0.4²) = 1 − 0.52 = <b>0.48</b>. 엔트로피 = −0.6 log₂0.6 − 0.4 log₂0.4 = 0.442 + 0.529 ≈ <b>0.971</b>.</p>
-      <p>어떤 질문으로 왼쪽 4개(예 4, 아니오 0)와 오른쪽 6개(예 2, 아니오 4)로 나눴습니다. 왼쪽 지니 = 0. 오른쪽 지니 = 1 − (1/9 + 4/9) = <b>0.444</b>. 가중 평균 = 0.4 × 0 + 0.6 × 0.444 = <b>0.267</b>. 지니 감소 = 0.48 − 0.267 = <b>0.213</b>.</p>
+      <p><!--cx--><span class="cx-pic cx-in" id="l6-c4" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->어떤 질문으로 왼쪽 4개(예 4, 아니오 0)와 오른쪽 6개(예 2, 아니오 4)로 나눴습니다. 왼쪽 지니 = 0. 오른쪽 지니 = 1 − (1/9 + 4/9) = <b>0.444</b>. 가중 평균 = 0.4 × 0 + 0.6 × 0.444 = <b>0.267</b>. 지니 감소 = 0.48 − 0.267 = <b>0.213</b>.</p>
       <p>엔트로피로는 오른쪽 = 0.918, 가중 = 0.6 × 0.918 = 0.551, <b>정보 이득</b> = 0.971 − 0.551 = <b>0.420</b>.</p></div>
     </details>
     <div class="tbl"><table>
@@ -1302,11 +1352,16 @@ for C in (0.01, 1, 100):
       <li><b>특성 중요도</b>는 특성이 분할에서 불순도를 줄인 양의 합입니다. 값의 종류가 많은 변수가 유리하게 나올 수 있습니다(레슨 10).</li>
       <li>주요 하이퍼파라미터는 트리 수(n_estimators), 최대 깊이, 후보 특성 수(max_features)입니다. scikit-learn 의 max_features 기본값은 분류가 "sqrt"(특성 수의 제곱근), 회귀가 1.0(전부)입니다. 즉 RandomForestRegressor 를 기본값으로 쓰면 특성을 고르지 않는 단순 배깅이 됩니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l6-c7" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>모으면 왜 강해질까, 그리고 언제 안 될까</h3>
+<p>둘 중 하나를 고르는 문제에서 한 그루가 70%를 맞힌다고 하겠습니다. 3그루가 <b>서로 상관없이</b> 틀린다면 다수결이 맞는 경우는 두 가지입니다.</p>
+<p>셋 다 맞음 0.7 × 0.7 × 0.7 = 0.343. 딱 둘만 맞음 3 × 0.7 × 0.7 × 0.3 = 0.441. 더하면 <b>0.784</b>입니다. 한 그루의 0.7보다 높습니다.</p>
+<div class="tbl"><table><tr><th>그루 수</th><th>따로 틀릴 때</th><th>똑같이 틀릴 때</th></tr><tr><td>1</td><td>70%</td><td>70%</td></tr><tr><td>3</td><td>78.4%</td><td>70%</td></tr><tr><td><b>11</b></td><td><b>92.2%</b></td><td>70%</td></tr><tr><td>21</td><td>97.4%</td><td>70%</td></tr></table></div>
+<p>모든 트리가 같은 문제에서 똑같이 틀리면 몇 그루를 모아도 70%입니다. 실제 숲은 두 열 사이 어딘가에 있습니다. 같은 데이터에서 자라 서로 닮기 때문입니다. 랜덤 포레스트가 표본과 특성을 <b>일부러 다르게</b> 주는 이유가 여기에 있습니다.</p>
+<p>한 그루가 반도 못 맞히면 거꾸로 됩니다. 40%짜리 11그루가 따로 틀리면 다수결은 약 24.7%로 더 나빠집니다.</p><div class="cx-play" data-cx="l6"><label for="l6-in">트리 수를 늘려 보세요 (한 그루의 정확도 70%)</label><input id="l6-in" type="range" min="1" max="51" step="2" value="11"><output for="l6-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">부스팅과 비교</div>
     <div class="formula">AdaBoost: α = ½ ln((1−ε)/ε)     오분류 가중치 × eᵅ, 정분류 × e⁻ᵅ<small>ε는 가중 오류율(틀린 표본의 가중치 합). 오류가 작을수록 그 모델의 투표권 α가 커짐</small></div>
-    <p>손계산: 표본 5개 가중치 각 0.2, 약한 모델이 1개 틀리면 ε = 0.2, α = ½ ln 4 = <b>0.693</b>(eᵅ = 2). 틀린 표본 0.2 × 2 = 0.4, 맞힌 4개는 0.2 × 0.5 = 0.1씩 = 0.4. 합 0.8로 나누어 가중치의 합을 1로 맞추면(정규화) 틀린 표본 <b>0.5</b>, 맞힌 표본 각 <b>0.125</b>입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l6-c5" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx-->손계산: 표본 5개 가중치 각 0.2, 약한 모델이 1개 틀리면 ε = 0.2, α = ½ ln 4 = <b>0.693</b>(eᵅ = 2). 틀린 표본 0.2 × 2 = 0.4, 맞힌 4개는 0.2 × 0.5 = 0.1씩 = 0.4. 합 0.8로 나누어 가중치의 합을 1로 맞추면(정규화) 틀린 표본 <b>0.5</b>, 맞힌 표본 각 <b>0.125</b>입니다.</p>
     <div class="tbl"><table>
       <tr><th>방법</th><th>핵심 특징</th></tr>
       <tr><td class="id">AdaBoost</td><td>틀린 표본의 가중치를 올려 다음 약한 학습기가 집중하게 함</td></tr>
@@ -1337,7 +1392,7 @@ for C in (0.01, 1, 100):
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>키넥트의 몸 부위 인식</b>마이크로소프트 연구진은 2011년 깊이 영상(거리를 담은 영상)의 각 픽셀(점)이 몸의 어느 부위인지 결정 트리 숲으로 가려냈습니다. 이렇게 한 장의 깊이 영상만으로 사람의 자세를 실시간으로 알아맞혔습니다. 단순한 트리를 많이 모으면 빠르고 정확한 시스템이 된다는 사례입니다.<small class="src">출처: J. Shotton 외, "Real-time human pose recognition in parts from single depth images", CVPR, 2011</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l6-c6" aria-hidden="true" style="background-image:url(img/ml-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>키넥트의 몸 부위 인식</b>마이크로소프트 연구진은 2011년 깊이 영상(거리를 담은 영상)의 각 픽셀(점)이 몸의 어느 부위인지 결정 트리 숲으로 가려냈습니다. 이렇게 한 장의 깊이 영상만으로 사람의 자세를 실시간으로 알아맞혔습니다. 단순한 트리를 많이 모으면 빠르고 정확한 시스템이 된다는 사례입니다.<small class="src">출처: J. Shotton 외, "Real-time human pose recognition in parts from single depth images", CVPR, 2011</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1350,7 +1405,7 @@ for C in (0.01, 1, 100):
 from sklearn.model_selection import train_test_split
 X, y = load_breast_cancer(return_X_y=True)
 Xtr, Xte, ytr, yte = train_test_split(
-    X, y, test_size=0.3, random_state=0, stratify=y)</code></pre></li>
+    X, y, test_size=0.3, random_state=0, stratify=y)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>569명을 학습 398명, 시험 171명으로 나눕니다.</li><li><code>stratify=y</code>는 두 쪽의 악성과 해롭지 않은 혹의 비율을 거의 같게 맞추고, <code>random_state=0</code>은 매번 같은 사람이 뽑히게 합니다.</li></ol></details><!--/cx--></li>
         <li>세 모델을 학습하고 시험 점수를 비교합니다. OOB 점수도 봅니다.
 <pre class="code"><code>from sklearn.tree import DecisionTreeClassifier as DT
 from sklearn.ensemble import RandomForestClassifier as RF
@@ -1362,15 +1417,15 @@ rf = RF(n_estimators=200, oob_score=True,
 gb = GB(random_state=0).fit(Xtr, ytr)
 for m in (t, rf, gb):
     print(round(m.score(Xte, yte), 3))
-print(round(rf.oob_score_, 3))</code></pre><span class="out">예상 결과: 0.906, 0.953, 0.936, 그리고 OOB 0.97 (한 줄씩 출력)</span></li>
+print(round(rf.oob_score_, 3))</code></pre><span class="out">예상 결과: 0.906, 0.953, 0.936, 그리고 OOB 0.97 (한 줄씩 출력)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>GB = GradientBoostingClassifier</code>는 긴 이름에 짧은 별명을 붙인 것입니다.</li><li>트리 한 그루는 171명 중 155명(0.906), 200그루의 숲은 163명(0.953), 부스팅은 160명(0.936)을 맞혔습니다.</li><li>숲과 부스팅의 차이는 3명입니다. 이 한 번으로 "숲이 늘 낫다"고 말할 수는 없습니다.</li><li><code>oob_score=True</code>를 주면 학습용 398명마다, 그 사람을 뽑지 않은 트리들에게만 물어 채점합니다. 398명 중 386명이 맞아 386 ÷ 398 = 0.970이고, 화면에는 0.97로 보입니다.</li></ol></details><!--/cx--></li>
         <li>레슨의 지니 손계산(예 6, 아니오 4)을 코드로 확인합니다.
 <pre class="code"><code>import numpy as np
 def gini(a, b):
     p = np.array([a, b]) / (a + b)
     return 1 - (p ** 2).sum()
-print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">예상 결과: 0.48 0.444</span></li>
+print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">예상 결과: 0.48 0.444</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>def gini(a, b)</code>는 두 개수를 받아 지니를 돌려주는 함수를 만듭니다.</li><li><code>np.array([6, 4]) / 10</code>은 [0.6, 0.4]입니다. <code>** 2</code>로 각각 제곱하면 0.36, 0.16, 더하면 0.52.</li><li>1 − 0.52 = 0.48. gini(2, 4)는 1 − (4/36 + 16/36) = 1 − 0.5556 = 0.444입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> n_estimators 를 10, 50, 500 으로 바꿔 RF 점수가 어떻게 변하는지 보세요. 트리 수가 늘어도 과적합이 심해지지 않는 편입니다.</p>
+      <p class="try"><b>바꿔 보기</b> n_estimators 를 10, 50, 500 으로 바꿔 RF 점수가 어떻게 변하는지 보세요. 트리 수가 늘어도 과적합이 심해지지 않는 편입니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>171명 중 맞힌 수와 점수입니다. 10그루 160명(0.936), 50그루 162명(0.947), 200그루 163명(0.953), 500그루 163명(0.953).</p><p>처음에는 오르다가 200그루부터 제자리입니다. 이미 충분히 많이 물어 다수결이 거의 굳었기 때문입니다. 트리를 늘리면 시간은 늘지만 점수가 계속 오르지는 않습니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>트리 한 그루는 약 0.906 인데 랜덤 포레스트는 약 0.953 으로 올라 분산 감소 효과가 보입니다. OOB 점수는 별도 검증 세트 없이 얻은 어림값입니다(학습 세트 안에서 구한 값이라 시험 점수와 다를 수 있습니다). 지니 값은 손계산 0.48, 0.444 와 같습니다.</p></details>
     </div>
   </div>
@@ -1446,14 +1501,14 @@ print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">
 <section class="lesson" id="l7">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 7 / 10</span></div>
   <h2>비지도 학습</h2>
-  <p class="hook">1854년 런던 콜레라 때 한 의사가 사망자 위치를 지도에 점으로 찍었더니 한 우물 주변에 몰려 있었습니다. 점들을 묶는 눈이 군집화의 시작입니다.</p>
+  <p class="hook">1854년 런던 콜레라 때 한 의사가 사망자 위치를 지도에 점으로 찍었더니 한 우물 주변에 몰려 있었습니다. 점들을 묶는 눈이 군집화의 시작입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l7-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 0%"></span>분류표 없이 <b>비슷한 것끼리</b> 모은다</a><a href="#l7-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span>가까운 깃발로 모이고, 깃발은 <b>한가운데로</b></a><a href="#l7-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span>k는 <b>팔꿈치처럼 꺾이는 곳</b>에서 고른다</a><a href="#l7-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 0%"></span>빽빽한 곳은 묶고, 외톨이는 <b>노이즈</b></a><a href="#l7-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 20%"></span>많은 특성을 <b>적은 축</b>으로 눌러서 본다</a><a href="#l7-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span>버터를 사면 빵도? 우연의 <b>1.25배</b></a><a href="#l7-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span>지도에 찍은 점들이 <b>한 우물</b> 둘레에 몰렸다</a><a href="#l7-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 20%"></span>처음 중심이 다르면 <b>다르게 묶이기도</b> 한다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>현실의 데이터는 대부분 정답 라벨이 없습니다. 고객 100만 명을 사람이 일일이 "VIP, 일반, 이탈 위험"으로 표시할 수는 없습니다. 정답 없이 데이터가 스스로 보여 주는 구조(그룹, 패턴, 핵심 축)를 찾아내는 것이 비지도 학습입니다. 고객을 나누는 마케팅, 이상 탐지(보통과 다른 것 찾기), 추천, 시각화의 출발점입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>잡동사니 서랍을 정리하는 일입니다. 정해진 분류표는 없지만 비슷한 것끼리 모으다 보면 "문구류, 충전기, 열쇠" 그룹이 생깁니다. 그룹의 개수와 기준은 사람이 정해야 합니다. 다른 기준으로 모으면 다른 그룹이 생긴다는 점이 정답 있는 분류와 다릅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l7-c0" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>잡동사니 서랍을 정리하는 일입니다. 정해진 분류표는 없지만 비슷한 것끼리 모으다 보면 "문구류, 충전기, 열쇠" 그룹이 생깁니다. 그룹의 개수와 기준은 사람이 정해야 합니다. 다른 기준으로 모으면 다른 그룹이 생긴다는 점이 정답 있는 분류와 다릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1465,7 +1520,7 @@ print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 학교 운동장에 학생 300명이 흩어져 서 있습니다. 선생님이 "깃발 3개를 꽂고 각자 가장 가까운 깃발 밑으로 모이세요"라고 합니다. 모인 뒤 각 무리의 한가운데로 깃발을 옮기고 다시 가까운 깃발로 모이게 합니다.</p><p>깃발이 더는 안 움직일 때까지 반복하면 무리가 완성됩니다. 깃발이 <b>중심</b>이고 이 반복이 <b>k-평균</b>입니다. 깃발을 몇 개 꽂을지(k)는 사람이 고릅니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l7-c1" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p><b>가상 예시</b> 학교 운동장에 학생 300명이 흩어져 서 있습니다. 선생님이 "깃발 3개를 꽂고 각자 가장 가까운 깃발 밑으로 모이세요"라고 합니다. 모인 뒤 각 무리의 한가운데로 깃발을 옮기고 다시 가까운 깃발로 모이게 합니다.</p><p>깃발이 더는 안 움직일 때까지 반복하면 무리가 완성됩니다. 깃발이 <b>중심</b>이고 이 반복이 <b>k-평균</b>입니다. 깃발을 몇 개 꽂을지(k)는 사람이 고릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1490,12 +1545,18 @@ print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">
       <p>재배정: 6은 |6−1.5| = 4.5 대 |6−8.33| = 2.33이므로 그대로 오른쪽. 바뀐 점이 없어 <b>수렴</b>(더는 변하지 않고 멈춤)합니다. 군집 안에서 중심과의 거리 제곱을 더한 값(SSE, inertia) =(0.25 + 0.25) + (5.44 + 1.78 + 13.44) ≈ <b>21.17</b>.</p></div>
     </details>
     <ul class="plain">
-      <li><b>엘보(elbow) 방법</b>은 k를 늘려 가며 SSE를 그렸을 때 팔꿈치처럼 꺾이는 지점을 적당한 k로 고르는 방법입니다. k가 늘수록 SSE는 항상 줄어들기 때문에, 줄어드는 폭이 확 꺾이는 곳을 봅니다. 실제 데이터에서는 꺾이는 곳이 뚜렷하지 않을 때가 많아, 실루엣 점수와 "이 묶음으로 업무에서 다르게 행동할 수 있는가"를 함께 봅니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c2" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><b>엘보(elbow) 방법</b>은 k를 늘려 가며 SSE를 그렸을 때 팔꿈치처럼 꺾이는 지점을 적당한 k로 고르는 방법입니다. k가 늘수록 SSE는 항상 줄어들기 때문에, 줄어드는 폭이 확 꺾이는 곳을 봅니다. 실제 데이터에서는 꺾이는 곳이 뚜렷하지 않을 때가 많아, 실루엣 점수와 "이 묶음으로 업무에서 다르게 행동할 수 있는가"를 함께 봅니다.</li>
       <li><b>실루엣 계수</b>는 s = (b − a) ÷ max(a, b)입니다. a는 같은 군집 안의 평균 거리, b는 가장 가까운 다른 군집까지의 평균 거리입니다. −1~1이며 1에 가까울수록 좋습니다. 위 예에서 점 2: a = 1, b = (4 + 5 + 10)/3 = 6.33이므로 s = 5.33 ÷ 6.33 ≈ <b>0.84</b>.</li>
       <li><b>한계</b>는 이렇습니다. 처음 중심을 어디에 두느냐에 따라 결과가 달라집니다(k-means++로 줄임). 둥근 군집만 가정하고, 이상치(튀는 값)와 스케일(값의 크기)에 민감하며, k를 미리 정해야 합니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>k-평균은 군집 중심을 평균으로 잡으므로 이상치에 약합니다. 중심을 실제 데이터 점으로 잡는 변형이 k-메도이드(k-medoids)입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l7-c7" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>처음 중심이 결과를 바꾸는 예</h3>
+<p>위의 점 1, 2, 6, 7, 12를 그대로 씁니다. 이번에는 처음 중심을 1과 7이 아니라 <b>1과 12</b>에 두겠습니다.</p>
+<ol><li>배정: 6은 1까지 5, 12까지 6이라 왼쪽입니다. 7은 6과 5라 오른쪽입니다. 묶음은 {1, 2, 6}과 {7, 12}입니다.</li>
+<li>새 중심: (1+2+6) ÷ 3 = 3, (7+12) ÷ 2 = 9.5.</li>
+<li>다시 배정: 6은 3까지 3, 9.5까지 3.5라 그대로 왼쪽입니다. 7은 4와 2.5라 그대로 오른쪽입니다. 바뀐 점이 없으니 멈춥니다.</li></ol>
+<div class="tbl"><table><tr><th>처음 중심</th><th>묶음</th><th>SSE</th></tr><tr><td><b>1, 7</b></td><td>{1, 2} {6, 7, 12}</td><td><b>21.17</b></td></tr><tr><td>1, 12</td><td>{1, 2, 6} {7, 12}</td><td>26.5</td></tr></table></div>
+<p>둘 다 "더는 바뀌지 않는" 상태이지만 SSE는 두 번째가 더 큽니다. k-평균은 지금 자리에서 나아질 길이 없으면 멈출 뿐, 가장 좋은 답을 찾았다고 보장하지 않습니다. 그래서 처음 중심을 바꿔 여러 번 돌리고(<code>n_init</code>) SSE가 가장 작은 결과를 고릅니다.</p><div class="cx-play" data-cx="l7"><label for="l7-in">둘째 중심의 처음 위치를 옮겨 보세요 (첫째는 1, 거리가 같으면 왼쪽)</label><input id="l7-in" type="range" min="2" max="12" step="1" value="7"><output for="l7-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">계층적 군집, DBSCAN, GMM, SOM</div>
     <p><b>계층적 군집</b>은 가까운 군집을 차례로 합치며(응집형) 덴드로그램(dendrogram, 나무 그림)을 만듭니다. 원하는 높이에서 자르면 군집 수가 정해지므로 k를 미리 정할 필요가 없습니다. 군집 {1, 2}와 {6, 7} 사이의 거리는 연결법(군집 사이 거리를 재는 방식)에 따라 다릅니다.</p>
@@ -1513,13 +1574,13 @@ print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">
       <tr><td class="id">SOM</td><td>자기조직화지도(Kohonen). 격자로 놓인 뉴런이 입력 분포를 닮도록 학습하며, 이웃 관계를 지켜 특성 많은 데이터를 낮은 차원의 지도로 바꿈</td></tr>
     </table></div>
     <ul class="plain">
-      <li><b>DBSCAN 점 종류</b>는 세 가지입니다. 핵심점은 eps 안에 자신을 포함해 minPts개 이상이 있는 점입니다. 경계점은 핵심점 근처에 있지만 스스로는 이웃이 부족한 점입니다. 노이즈는 어디에도 못 끼는 점입니다. 예: eps = 1.5, minPts = 3이고 점 {1, 2, 3, 10}이면 2는 핵심(1, 2, 3), 1과 3은 경계, 10은 <b>노이즈</b>.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c3" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><b>DBSCAN 점 종류</b>는 세 가지입니다. 핵심점은 eps 안에 자신을 포함해 minPts개 이상이 있는 점입니다. 경계점은 핵심점 근처에 있지만 스스로는 이웃이 부족한 점입니다. 노이즈는 어디에도 못 끼는 점입니다. 예: eps = 1.5, minPts = 3이고 점 {1, 2, 3, 10}이면 2는 핵심(1, 2, 3), 1과 3은 경계, 10은 <b>노이즈</b>.</li>
       <li><b>EM 알고리즘</b>은 두 단계를 반복합니다. E단계는 현재 모수(모델의 값)로 각 샘플이 군집에 속하는 정도를 계산하고, M단계는 그 정도로 평균, 공분산, 가중치를 새로 구합니다. 군집 수는 AIC·BIC로 고릅니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>k-평균은 하드 군집(하나에만 소속), GMM은 소프트 군집(확률 소속)입니다. DBSCAN은 밀도가 서로 다른 군집과 특성이 아주 많은 데이터(고차원)에 약합니다.</div>
   </div>
 
-  <div class="blk"><div class="lab">차원 축소 비교</div>
+  <div class="blk"><div class="lab">차원 축소 비교</div><!--cx--><span class="cx-pic cx-in" id="l7-c4" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->
     <div class="tbl"><table>
       <tr><th>방법</th><th>특징</th></tr>
       <tr><td class="id">PCA</td><td>선형, 비지도. 분산이 가장 큰 방향의 직교(서로 수직) 축. 설명 분산 비율로 축 개수를 고름(고유값 6, 3, 1이면 60%, 30%, 10%). 스케일링 필수</td></tr>
@@ -1535,7 +1596,7 @@ print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">
     <div class="formula">지지도(A→B) = P(A∩B)     신뢰도 = P(B|A)     향상도 = 신뢰도 ÷ P(B)<small>향상도 &gt; 1이면 양의 연관, = 1이면 독립, &lt; 1이면 음의 연관</small></div>
     <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">장바구니 5건</span></summary>
       <div class="pbody"><p>T1 {빵, 우유}, T2 {빵, 버터}, T3 {빵, 우유, 버터}, T4 {우유}, T5 {빵, 우유}. 빵 4건, 우유 4건, 버터 2건, 빵+우유 3건, 빵+버터 2건.</p>
-      <p><b>빵 → 우유</b>: 지지도 3/5 = 0.6, 신뢰도 3/4 = 0.75, 향상도 0.75 ÷ (4/5) = <b>0.9375</b>(1 미만, 음의 연관). <b>버터 → 빵</b>: 지지도 2/5 = 0.4, 신뢰도 2/2 = 1.0, 향상도 1.0 ÷ 0.8 = <b>1.25</b>(양의 연관).</p></div>
+      <p><!--cx--><span class="cx-pic cx-in" id="l7-c5" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>빵 → 우유</b>: 지지도 3/5 = 0.6, 신뢰도 3/4 = 0.75, 향상도 0.75 ÷ (4/5) = <b>0.9375</b>(1 미만, 음의 연관). <b>버터 → 빵</b>: 지지도 2/5 = 0.4, 신뢰도 2/2 = 1.0, 향상도 1.0 ÷ 0.8 = <b>1.25</b>(양의 연관).</p></div>
     </details>
     <ul class="plain">
       <li><b>Apriori</b>는 "자주 나오는 항목 묶음의 일부만 뽑은 묶음도 자주 나온다"는 성질을 씁니다. 그래서 지지도가 최소 기준에 못 미치는 묶음은, 그것을 포함하는 더 큰 묶음과 함께 후보에서 뺍니다(가지치기). 데이터를 여러 번 훑어야 하는 것이 단점입니다. FP-Growth는 트리를 써서 이 단점을 줄였습니다.</li>
@@ -1544,7 +1605,7 @@ print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>존 스노의 콜레라 지도</b>1854년 런던 소호 지역에서 콜레라가 퍼졌을 때, 의사 존 스노는 사망 지점을 지도에 표시했습니다. 그 결과 사망 지점이 브로드 스트리트 공동 우물 근처에 몰려 있음을 보였고, 우물 펌프 손잡이를 떼도록 설득했습니다. 위치 데이터를 묶어 보는 군집 분석의 옛날 대표 사례로 자주 언급됩니다.<small class="src">출처: J. Snow, "On the Mode of Communication of Cholera", 2판, 1855</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l7-c6" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>존 스노의 콜레라 지도</b>1854년 런던 소호 지역에서 콜레라가 퍼졌을 때, 의사 존 스노는 사망 지점을 지도에 표시했습니다. 그 결과 사망 지점이 브로드 스트리트 공동 우물 근처에 몰려 있음을 보였고, 우물 펌프 손잡이를 떼도록 설득했습니다. 위치 데이터를 묶어 보는 군집 분석의 옛날 대표 사례로 자주 언급됩니다.<small class="src">출처: J. Snow, "On the Mode of Communication of Cholera", 2판, 1855</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1555,7 +1616,7 @@ print(round(gini(6, 4), 3), round(gini(2, 4), 3))</code></pre><span class="out">
         <li>점 300개로 이루어진 3개 덩어리 데이터를 만듭니다.
 <pre class="code"><code>from sklearn.datasets import make_blobs
 X, _ = make_blobs(n_samples=300, centers=3,
-                  random_state=0)</code></pre></li>
+                  random_state=0)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>make_blobs</code>는 연습용 점을 만들어 줍니다. <code>centers=3</code>이니 중심 3곳을 정하고 그 둘레에 100개씩 흩뿌립니다.</li><li><code>X, _</code>의 밑줄은 "이 값은 안 쓴다"는 표시입니다. 어느 덩어리에서 나왔는지 적힌 정답을 일부러 버렸습니다.</li></ol></details><!--/cx--></li>
         <li>k = 2~5 로 군집화하고 SSE(inertia, 군집 안 거리 제곱의 합)와 실루엣 점수를 봅니다.
 <pre class="code"><code>from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
@@ -1563,7 +1624,7 @@ for k in (2, 3, 4, 5):
     km = KMeans(n_clusters=k, n_init=10, random_state=0)
     km.fit(X)
     print(k, round(km.inertia_, 1),
-          round(silhouette_score(X, km.labels_), 3))</code></pre><span class="out">예상 결과: 2 1010.1 0.446 / 3 536.4 0.484 / 4 448.6 0.411 / 5 372.2 0.39 (한 줄씩 출력)</span></li>
+          round(silhouette_score(X, km.labels_), 3))</code></pre><span class="out">예상 결과: 2 1010.1 0.446 / 3 536.4 0.484 / 4 448.6 0.411 / 5 372.2 0.39 (한 줄씩 출력)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>n_init=10</code>은 처음 중심을 바꿔 가며 10번 돌리고 SSE가 가장 작은 것을 남기라는 뜻입니다.</li><li><code>inertia_</code>가 SSE, <code>labels_</code>가 점마다 붙은 묶음 번호입니다. 점이 300개라 손으로는 못 하고 컴퓨터가 센 값입니다.</li><li>줄어든 폭을 빼 보세요. k = 2에서 3은 1010.1 − 536.4 = 473.7, 3에서 4는 87.8, 4에서 5는 76.4입니다. 3 다음부터 폭이 확 작아지니 팔꿈치는 3입니다.</li><li>실루엣도 0.446, 0.484, 0.411, 0.390으로 3이 가장 높습니다. 두 방법이 같은 답을 냈습니다.</li></ol></details><!--/cx--></li>
         <li>레슨의 장바구니 5건으로 버터 → 빵의 지지도, 신뢰도, 향상도를 계산합니다.
 <pre class="code"><code>T = [{"빵","우유"}, {"빵","버터"}, {"빵","우유","버터"},
      {"우유"}, {"빵","우유"}]
@@ -1572,9 +1633,9 @@ c = lambda s: sum(s &lt;= t for t in T)
 a, b = {"버터"}, {"빵"}
 sup = c(a | b) / n
 conf = c(a | b) / c(a)
-print(sup, conf, conf / (c(b) / n))</code></pre><span class="out">예상 결과: 0.4 1.0 1.25</span></li>
+print(sup, conf, conf / (c(b) / n))</code></pre><span class="out">예상 결과: 0.4 1.0 1.25</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>c = lambda s: …</code>는 이름 짧은 함수입니다. <code>s &lt;= t</code>는 "s가 t 안에 다 들어 있나"를 묻고, 참의 개수를 셉니다.</li><li>버터가 든 장바구니는 T2, T3로 2건. 버터와 빵이 함께 든 것도 2건. 빵은 T1, T2, T3, T5로 4건입니다.</li><li>지지도 2 ÷ 5 = 0.4, 신뢰도 2 ÷ 2 = 1.0.</li><li>향상도 1.0 ÷ (4 ÷ 5) = 1.25. <code>a | b</code>는 두 묶음을 합친 것입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> make_blobs 의 centers 를 4 로 바꾸고 같은 실행을 해서 실루엣 점수가 가장 높은 k 가 무엇인지 확인하세요.</p>
+      <p class="try"><b>바꿔 보기</b> make_blobs 의 centers 를 4 로 바꾸고 같은 실행을 해서 실루엣 점수가 가장 높은 k 가 무엇인지 확인하세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>k = 2, 3, 4, 5의 실루엣은 0.448, 0.457, 0.501, 0.453입니다. k = 4가 가장 높아 만들 때 정한 덩어리 수와 같습니다. 다만 차이가 크지 않습니다. 덩어리끼리 일부 겹치면 이렇게 답이 덜 뚜렷해집니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>SSE 는 k 가 늘수록 항상 줄지만 실루엣 점수는 k = 3 에서 약 0.484 로 가장 높습니다. 데이터를 3개 덩어리로 만들었으니 맞는 결과입니다. 연관 규칙 값 0.4, 1.0, 1.25 는 레슨의 손계산과 같습니다.</p></details>
     </div>
   </div>
@@ -1650,14 +1711,14 @@ print(sup, conf, conf / (c(b) / n))</code></pre><span class="out">예상 결과:
 <section class="lesson" id="l8">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
   <h2>특성 공학 · 불균형 · 튜닝</h2>
-  <p class="hook">신용카드 거래 약 28만 건 중 사기는 492건(약 0.17%). 전부 "정상"이라고 답해도 정확도가 약 99.8%입니다.</p>
+  <p class="hook">신용카드 거래 약 28만 건 중 사기는 492건(약 0.17%). 전부 "정상"이라고 답해도 정확도가 약 99.8%입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l8-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 40%"></span>레시피가 같아도 <b>재료 손질</b>이 맛을 가른다</a><a href="#l8-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span>썩은 사과를 다 놓쳐도 정확도는 <b>97%</b></a><a href="#l8-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span>거르거나, 맛보거나, <b>반죽에 섞거나</b></a><a href="#l8-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 40%"></span>소수 샘플과 이웃 <b>사이에</b> 새 점을 만든다</a><a href="#l8-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 60%"></span>늘리기는 <b>학습 쪽에만</b>, 시험은 그대로</a><a href="#l8-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span>후보 4 × 5 × 3 = <b>60조합</b>. 5겹이면 300번</a><a href="#l8-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span>28만여 건 가운데 사기는 <b>492건</b></a><a href="#l8-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 60%"></span>무작위 60번이면 상위 5%를 <b>95%</b>로 만난다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>실무에서 모델 성능을 가장 크게 바꾸는 것은 알고리즘 선택이 아니라 데이터를 어떻게 다듬느냐입니다. "쓰레기를 넣으면 쓰레기가 나온다(garbage in, garbage out)"는 말 그대로입니다. 이 레슨의 주제는 세 가지입니다. 어떤 특성을 넣을지, 수가 적은 클래스(소수 클래스)를 어떻게 다룰지, 설정값을 어떻게 찾을지입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>요리에서 레시피(알고리즘)가 같아도 재료 손질(특성 공학)이 맛을 좌우합니다. 불균형 데이터는 반 학생 100명 중 지각생 2명을 찾는 일과 같습니다. "전원 정시 출석"이라고 답하면 98점이지만 쓸모없습니다. 튜닝은 오븐 온도와 시간을 조금씩 바꿔 가며 맛을 보는 일입니다. 다만 맛 평가(검증)가 부정확하면 엉뚱한 설정을 고르게 됩니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l8-c0" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>요리에서 레시피(알고리즘)가 같아도 재료 손질(특성 공학)이 맛을 좌우합니다. 불균형 데이터는 반 학생 100명 중 지각생 2명을 찾는 일과 같습니다. "전원 정시 출석"이라고 답하면 98점이지만 쓸모없습니다. 튜닝은 오븐 온도와 시간을 조금씩 바꿔 가며 맛을 보는 일입니다. 다만 맛 평가(검증)가 부정확하면 엉뚱한 설정을 고르게 됩니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1669,13 +1730,13 @@ print(sup, conf, conf / (c(b) / n))</code></pre><span class="out">예상 결과:
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 사과 97개와 썩은 사과 3개가 섞인 상자에서 썩은 것을 찾습니다. "전부 멀쩡하다"고 답하면 정확도가 97%지만 썩은 사과를 하나도 못 찾았습니다.</p><p>썩은 사과를 놓칠 때 벌점을 크게 주면(클래스 가중치) 모델이 썩은 쪽에 더 신경 씁니다. 정확도는 조금 내려가도 <b>재현율</b>이 크게 오릅니다. 이것이 곧 <b>불균형 대처</b>입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l8-c1" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p><b>가상 예시</b> 사과 97개와 썩은 사과 3개가 섞인 상자에서 썩은 것을 찾습니다. "전부 멀쩡하다"고 답하면 정확도가 97%지만 썩은 사과를 하나도 못 찾았습니다.</p><p>썩은 사과를 놓칠 때 벌점을 크게 주면(클래스 가중치) 모델이 썩은 쪽에 더 신경 씁니다. 정확도는 조금 내려가도 <b>재현율</b>이 크게 오릅니다. 이것이 곧 <b>불균형 대처</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
     <ol class="chain">
       <li><b>1997 · 코하비와 존의 래퍼 방식</b>모델 성능으로 특성 묶음(부분집합)을 평가하는 방법을 정리했습니다. <em>그런데</em> 만들 수 있는 조합이 많아 계산이 오래 걸립니다.</li>
-      <li><b>2002 · 차울라 등의 SMOTE</b>소수 클래스의 합성 샘플(인공으로 만든 샘플)을 만들어 불균형을 줄였습니다. <em>그런데</em> 데이터를 다듬어도 모델의 설정값을 잘못 고르면 소용이 없었고, 모든 조합을 다 해 보기에는 경우가 너무 많았습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c3" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><b>2002 · 차울라 등의 SMOTE</b>소수 클래스의 합성 샘플(인공으로 만든 샘플)을 만들어 불균형을 줄였습니다. <em>그런데</em> 데이터를 다듬어도 모델의 설정값을 잘못 고르면 소용이 없었고, 모든 조합을 다 해 보기에는 경우가 너무 많았습니다.</li>
       <li><b>2012 · 버그스트라와 벤지오의 랜덤 탐색</b>그리드(모든 조합을 해 보는 방식)보다 무작위 탐색이 같은 시간으로 더 효율적임을 보였습니다. <em>그런데</em> 한 번 평가하는 데 드는 비용이 크면 무작위도 낭비입니다.</li>
       <li><b>2012 · 스눅 등의 베이지안 최적화</b>지금까지의 결과를 보고 잘될 것 같은 설정을 골라 시도하는 방식을 소개했습니다. <em>그런데</em> 나쁜 시도를 일찍 버리는 방법이 더 필요했습니다.</li>
       <li><b>2017 · 리 등의 Hyperband</b>성과가 나쁜 시도를 일찍 멈춰 시간과 계산 자원을 아낍니다. 이제 시간 순서가 있는 데이터를 다루는 다음 레슨으로 갑니다.</li>
@@ -1711,7 +1772,7 @@ print(sup, conf, conf / (c(b) / n))</code></pre><span class="out">예상 결과:
     <p>클래스 가중치는 보통 w = n ÷ (클래스 수 × 클래스별 개수)로 정합니다. n = 1000, 소수 50, 다수 950이면 소수 가중치 = 1000 ÷ (2 × 50) = <b>10</b>, 다수 = 1000 ÷ (2 × 950) ≈ <b>0.526</b>입니다.</p>
     <ul class="plain">
       <li>평가는 정확도 대신 재현율, 정밀도, F1, PR-AUC를 쓰고, 층화 분할(클래스 비율을 맞춰 나누기)을 합니다.</li>
-      <li><b>샘플링은 학습 세트에만</b> 적용합니다. 나누기 전에 하면 합성 샘플이 검증 세트로 새어 나가 성능이 부풀려집니다. 교차검증에서는 각 학습 폴드(나눈 조각)에만 적용하세요(파이프라인).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c4" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>샘플링은 학습 세트에만</b> 적용합니다. 나누기 전에 하면 합성 샘플이 검증 세트로 새어 나가 성능이 부풀려집니다. 교차검증에서는 각 학습 폴드(나눈 조각)에만 적용하세요(파이프라인).</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>SMOTE는 소수 데이터 사이에 새 점을 끼워 넣는 것(보간)이지 복제가 아닙니다. 단순 복제는 랜덤 오버샘플링입니다. 또 검증·시험 세트의 비율은 실제 분포 그대로 둬야 합니다.</div>
     <div class="note"><b>샘플링부터 하지 않습니다</b> 불균형은 그 자체가 병이 아닙니다. 순서는 ① 지표를 바꾸고(PR-AUC, 재현율) ② 임계값을 검증 데이터로 고르고(<a href="#l4">레슨 4</a>) ③ 그래도 부족하면 가중치, 마지막으로 샘플링입니다. 부스팅 같은 강한 모델에서는 임계값만 잘 골라도 SMOTE 와 비슷하다는 비교 연구가 있습니다(Elor·Averbuch-Elor, 2022). 또 가중치와 샘플링은 예측 확률을 실제보다 부풀립니다(van den Goorbergh 외, JAMIA 2022). 확률을 비용 계산에 쓸 거라면 가중치 없이 학습하거나 보정합니다(<a href="#l10">레슨 10</a>). 결함 데이터의 비교는 <a href="defect.html#l5">defect.html#l5</a>에 있습니다.</div>
@@ -1724,17 +1785,21 @@ print(sup, conf, conf / (c(b) / n))</code></pre><span class="out">예상 결과:
       <tr><td class="id">랜덤 탐색</td><td>범위에서 무작위로 뽑음. 같은 시간으로 중요한 파라미터를 더 다양하게 살피며, 보통 그리드보다 효율적</td></tr>
       <tr><td class="id">베이지안 탐색</td><td>지금까지의 결과로 대리 모델(결과를 어림해 주는 모델, GP·TPE)을 만들고 잘될 곳을 골라 시도. 평가가 비쌀 때 유리</td></tr>
     </table></div>
-    <p>손계산: 파라미터 3개의 후보가 4, 5, 3개이면 조합 4 × 5 × 3 = <b>60</b>, 5-겹 교차검증이면 모델 학습 60 × 5 = <b>300</b>회입니다. (합 4 + 5 + 3 = 12가 아닙니다.)</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l8-c5" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx-->손계산: 파라미터 3개의 후보가 4, 5, 3개이면 조합 4 × 5 × 3 = <b>60</b>, 5-겹 교차검증이면 모델 학습 60 × 5 = <b>300</b>회입니다. (합 4 + 5 + 3 = 12가 아닙니다.)</p>
     <ul class="plain">
       <li><b>조기 종료(early stopping)</b>는 검증 오차가 정해 둔 횟수(patience) 동안 나아지지 않으면 학습을 멈추는 방법입니다. 과적합과 시간을 함께 줄이며, 부스팅의 트리 수를 정할 때도 씁니다.</li>
       <li><b>중첩 교차검증(nested CV)</b>은 안쪽 반복에서 튜닝하고 바깥쪽 반복에서 성능을 재는 방법입니다. 튜닝에 쓴 검증 점수를 최종 성능으로 말하면 실제보다 좋게 나오므로 둘을 나눕니다. 바깥 5, 안쪽 3, 후보 10이면 약 5 × 3 × 10 = <b>150</b>회 학습합니다.</li>
       <li><b>튜닝의 분할도 데이터 구조를 따릅니다.</b> GridSearchCV 의 cv 에 숫자만 주면 무작위(층화) k-겹입니다. 한 사람의 행이 여러 줄이면 GroupKFold, 시간 순서가 있으면 TimeSeriesSplit 을 cv 에 넘깁니다. 그렇지 않으면 누수된 점수로 설정을 고르게 됩니다. 전처리는 Pipeline 에 넣어 통째로 탐색에 넘깁니다(SMOTE 같은 샘플링은 imbalanced-learn 의 Pipeline 을 써야 들어갑니다).</li>
     </ul>
     <div class="note"><b>실무 순서</b> 먼저 기준선 모델(baseline, 비교의 기준이 되는 단순한 모델)을 만들고, 특성 공학, 알고리즘 비교, 튜닝을 거쳐 마지막에 시험 세트로 최종 평가합니다. 튜닝부터 시작하지 않습니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l8-c7" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>무작위로 뽑는데 왜 격자보다 나을 때가 많을까</h3>
+<p>설정 두 개를 9번 시도한다고 하겠습니다. 격자는 3 × 3이라 설정마다 값을 <b>3가지</b>만 봅니다. 이어진 범위에서 무작위로 뽑으면 설정마다 서로 다른 값 <b>9가지</b>를 봅니다. 둘 중 하나만 점수에 중요하다면, 중요한 쪽을 세 배 촘촘히 본 셈입니다.</p>
+<p>몇 번이면 충분할까요? 정해 둔 범위에서 고르게 뽑으면, 한 번에 상위 5% 안에 들 확률은 5%, 못 들 확률은 95%입니다. n번 모두 못 들 확률은 0.95를 n번 곱한 값입니다.</p>
+<div class="tbl"><table><tr><th>시도 수</th><th>못 만남</th><th>만남</th></tr><tr><td>10</td><td>59.9%</td><td>40.1%</td></tr><tr><td>20</td><td>35.8%</td><td>64.2%</td></tr><tr><td><b>60</b></td><td>4.6%</td><td><b>95.4%</b></td></tr></table></div>
+<p>이 계산은 설정이 몇 개든 같습니다. 단, 상위 5%는 <b>내가 정한 범위 안</b>에서의 순위입니다. 범위가 엉뚱하면 60번을 뽑아도 좋은 설정은 없습니다. 검증 점수가 흔들리면 만나고도 못 알아볼 수 있습니다.</p><div class="cx-play" data-cx="l8"><label for="l8-in">무작위 시도 횟수를 바꿔 보세요</label><input id="l8-in" type="range" min="1" max="120" step="1" value="60"><output for="l8-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>신용카드 사기 탐지 공개 데이터</b>ULB 머신러닝 그룹이 공개한 데이터는 2013년 9월 유럽 카드 거래 이틀 치 284,807건 중 사기가 492건(0.172%)입니다. 이 정도로 치우치면 정확도는 의미가 없습니다. 그래서 PR 곡선, 재현율, 클래스 가중치, 샘플링이 꼭 필요하다는 것을 보여 주는, 교육에 자주 쓰이는 대표 사례입니다.<small class="src">출처: ULB Machine Learning Group 공개 데이터와 A. Dal Pozzolo 등의 연구, 2015</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l8-c6" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>신용카드 사기 탐지 공개 데이터</b>ULB 머신러닝 그룹이 공개한 데이터는 2013년 9월 유럽 카드 거래 이틀 치 284,807건 중 사기가 492건(0.172%)입니다. 이 정도로 치우치면 정확도는 의미가 없습니다. 그래서 PR 곡선, 재현율, 클래스 가중치, 샘플링이 꼭 필요하다는 것을 보여 주는, 교육에 자주 쓰이는 대표 사례입니다.<small class="src">출처: ULB Machine Learning Group 공개 데이터와 A. Dal Pozzolo 등의 연구, 2015</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1749,11 +1814,11 @@ X, y = make_classification(n_samples=5000, weights=[0.97],
     flip_y=0, class_sep=1.0, random_state=0)
 Xtr, Xte, ytr, yte = train_test_split(
     X, y, test_size=0.3, stratify=y, random_state=0)
-print(y.mean().round(3))</code></pre><span class="out">예상 결과: 0.03</span></li>
+print(y.mean().round(3))</code></pre><span class="out">예상 결과: 0.03</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>make_classification</code>은 연습용 분류 문제를 만듭니다. <code>weights=[0.97]</code>은 0번(정상)을 97%로 하라는 뜻, <code>flip_y=0</code>은 정답을 일부러 뒤집지 말라는 뜻입니다.</li><li><code>y.mean()</code>은 0과 1의 평균이라 곧 1의 비율입니다. 5000건 중 150건, 150 ÷ 5000 = 0.03.</li><li>시험용은 1500건이고 비율을 맞춰 나눴으니 양성이 45건입니다.</li></ol></details><!--/cx--></li>
         <li>전부 0(정상)으로 예측할 때의 정확도를 봅니다.
 <pre class="code"><code>import numpy as np
 from sklearn.metrics import accuracy_score
-print(round(accuracy_score(yte, np.zeros_like(yte)), 3))</code></pre><span class="out">예상 결과: 0.97</span></li>
+print(round(accuracy_score(yte, np.zeros_like(yte)), 3))</code></pre><span class="out">예상 결과: 0.97</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>np.zeros_like(yte)</code>는 yte와 길이가 같은 0만 가득한 줄입니다. 아무것도 배우지 않고 전부 "정상"이라 답한 셈입니다.</li><li>1500건 중 정상 1455건을 맞히니 1455 ÷ 1500 = 0.97입니다. 이제부터 0.97은 잘한 점수가 아니라 출발선입니다.</li></ol></details><!--/cx--></li>
         <li>클래스 가중치 없음과 balanced 의 정확도와 재현율을 비교합니다.
 <pre class="code"><code>from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import recall_score
@@ -1761,20 +1826,20 @@ for cw in (None, "balanced"):
     m = LogisticRegression(class_weight=cw).fit(Xtr, ytr)
     p = m.predict(Xte)
     print(cw, round(accuracy_score(yte, p), 3),
-          round(recall_score(yte, p), 3))</code></pre><span class="out">예상 결과: None 0.993 0.867 / balanced 0.963 0.978</span></li>
+          round(recall_score(yte, p), 3))</code></pre><span class="out">예상 결과: None 0.993 0.867 / balanced 0.963 0.978</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>가중치 없음: 양성 45건 중 39건을 찾고 4건을 헛짚었습니다. 재현율 39 ÷ 45 = 0.867, 정확도 (1451 + 39) ÷ 1500 = 0.993.</li><li><code>balanced</code>는 위의 식으로 무게를 정합니다. 학습용 3500건 중 양성 105건이니 양성 무게는 3500 ÷ (2 × 105) ≈ 16.7, 정상은 약 0.52입니다.</li><li>그러자 44건을 찾았고 헛짚은 것은 55건으로 늘었습니다. 재현율 44 ÷ 45 = 0.978, 정확도 (1400 + 44) ÷ 1500 = 0.963.</li></ol></details><!--/cx--></li>
         <li>가중치 없는 모델에서 임계값만 낮춰 재현율을 봅니다.
 <pre class="code"><code>m = LogisticRegression().fit(Xtr, ytr)
 pp = m.predict_proba(Xte)[:, 1]
 for th in (0.5, 0.2, 0.1):
-    print(th, round(recall_score(yte, pp &gt;= th), 3))</code></pre><span class="out">예상 결과: 0.5 0.867 / 0.2 0.956 / 0.1 0.978</span></li>
+    print(th, round(recall_score(yte, pp &gt;= th), 3))</code></pre><span class="out">예상 결과: 0.5 0.867 / 0.2 0.956 / 0.1 0.978</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>모델은 그대로 두고 기준만 내립니다. 45건 중 찾은 수는 기준 0.5에서 39건, 0.2에서 43건, 0.1에서 44건입니다.</li><li>39 ÷ 45 = 0.867, 43 ÷ 45 = 0.956, 44 ÷ 45 = 0.978.</li><li>헛짚은 수도 4, 14, 27건으로 늘어납니다. 기준 0.1은 balanced와 똑같이 44건을 찾으면서 헛짚기는 55건이 아니라 27건입니다. 양성이 45건뿐인 한 번의 결과라 늘 이렇지는 않습니다.</li><li>여기서는 원리를 보려고 시험 세트에서 견줬습니다. 실제로는 검증 데이터로 기준을 고르고, 시험 세트는 마지막에 한 번만 씁니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> weights=[0.99] 로 더 불균형하게 만들어 같은 실행을 하고, 재현율이 어떻게 변하는지 보세요. 또 3단계의 두 모델에서 m.predict_proba(Xte)[:, 1].mean() 을 찍어 실제 양성 비율 0.03과 비교해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> weights=[0.99] 로 더 불균형하게 만들어 같은 실행을 하고, 재현율이 어떻게 변하는지 보세요. 또 3단계의 두 모델에서 m.predict_proba(Xte)[:, 1].mean() 을 찍어 실제 양성 비율 0.03과 비교해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>weights=[0.99]</code>: 시험용 양성이 15건뿐입니다. 가중치 없음은 10건을 찾아 0.667, balanced는 13건으로 0.867입니다. 기준 0.5, 0.2, 0.1은 0.667, 0.733, 0.867입니다.</li><li>15건이면 한 건만 달라져도 재현율이 1 ÷ 15 ≈ 0.067씩 움직입니다. 드문 데이터일수록 점수 하나를 곧이곧대로 믿기 어렵습니다.</li><li>평균 확률: 3단계의 두 모델은 0.034와 0.080입니다. 진짜 비율 0.03에 비해 balanced는 약 2.7배로 부풀었습니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>전부 정상으로 답해도 정확도가 약 0.97 이라 정확도는 믿을 수 없습니다. 클래스 가중치를 주면 재현율이 약 0.87 에서 약 0.98 로 오르고 정확도는 약 0.96 으로 내려갑니다. 임계값만 낮춰도 비슷한 효과가 납니다. 평균 예측 확률은 가중치 없는 모델이 약 0.03 으로 실제 비율과 맞고, balanced 모델은 약 0.08 로 부풀어 있습니다. 가중치는 순위는 살리지만 확률 값은 틀어 놓는다는 뜻입니다. SMOTE 는 imbalanced-learn 라이브러리가 필요해 이 실습에서 쓰지 않았습니다.</p></details>
     </div>
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>필터 · 래퍼 · 임베디드</b> 체(통계)로 거르면 필터, 직접 먹어 보면(모델 학습) 래퍼, 반죽에 섞여 있으면 임베디드입니다.</p><p><b>샘플링은 학습에만</b> SMOTE와 스케일링의 fit은 항상 데이터를 나눈 뒤 학습 세트에서만 합니다.</p><p><b>그리드는 곱셈</b> 조합 수는 후보 수를 곱한 값이고, 학습 횟수는 거기에 폴드 수를 또 곱한 값입니다.</p></div>
+    <div class="memo"><p><!--cx--><span class="cx-pic cx-in" id="l8-c2" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><b>필터 · 래퍼 · 임베디드</b> 체(통계)로 거르면 필터, 직접 먹어 보면(모델 학습) 래퍼, 반죽에 섞여 있으면 임베디드입니다.</p><p><b>샘플링은 학습에만</b> SMOTE와 스케일링의 fit은 항상 데이터를 나눈 뒤 학습 세트에서만 합니다.</p><p><b>그리드는 곱셈</b> 조합 수는 후보 수를 곱한 값이고, 학습 횟수는 거기에 폴드 수를 또 곱한 값입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
@@ -1849,14 +1914,14 @@ for th in (0.5, 0.2, 0.1):
 <section class="lesson" id="l9">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
   <h2>시계열 · 추천 · 이상 탐지</h2>
-  <p class="hook">2006년 한 회사가 추천 정확도를 10% 높이면 100만 달러를 주겠다며 공개 대회를 열었고, 우승팀은 2009년에야 나왔습니다.</p>
+  <p class="hook">2006년 한 회사가 추천 정확도를 10% 높이면 100만 달러를 주겠다며 공개 대회를 열었고, 우승팀은 2009년에야 나왔습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l9-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 80%"></span>어제와 그제가 내일을 알려 준다. <b>순서</b>가 정보</a><a href="#l9-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span>차이를 구하고 한 번 더 구하면 <b>1, 1, 1</b></a><a href="#l9-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span>새 값 절반, 옛 평활값 절반. 10, 11, <b>13</b></a><a href="#l9-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 80%"></span>항상 과거로 배우고 <b>미래로</b> 확인한다</a><a href="#l9-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 100%"></span>취향이 비슷한 사람이 본 것을 <b>권한다</b></a><a href="#l9-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span>무작위로 쪼개면 외톨이가 <b>먼저</b> 떨어진다</a><a href="#l9-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span>오차를 10% 줄이는 팀에 <b>100만 달러</b></a><a href="#l9-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 100%"></span>멀리 있는 점은 <b>첫 칼</b>에 잘려 나오기 쉽다</a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>지금까지 배운 모델은 표의 각 행이 서로 독립이라고 가정했습니다. 그러나 매출, 기온, 주가는 어제가 오늘에 영향을 주는 시간 순서 데이터입니다. 넷플릭스는 사용자와 영상의 관계를 다루고, 카드사는 수억 건 중 드문 사기를 찾아야 합니다. 이 세 가지는 각각 특별한 도구가 필요한, 실무에서 자주 만나는 과제입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>시계열(시간 순서대로 모은 데이터)은 일기 예보와 같습니다. 어제와 그제 날씨가 내일을 알려 주고, 계절 흐름과 오랜 기간의 추세가 겹쳐 있습니다. 추천은 취향이 비슷한 친구에게 "이거 봤어?"라고 묻는 일이고, 이상 탐지는 군중 속에서 혼자 튀는 사람을 찾는 일입니다. 다만 과거 패턴이 미래에도 이어진다는 보장은 없습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l9-c0" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>시계열(시간 순서대로 모은 데이터)은 일기 예보와 같습니다. 어제와 그제 날씨가 내일을 알려 주고, 계절 흐름과 오랜 기간의 추세가 겹쳐 있습니다. 추천은 취향이 비슷한 친구에게 "이거 봤어?"라고 묻는 일이고, 이상 탐지는 군중 속에서 혼자 튀는 사람을 찾는 일입니다. 다만 과거 패턴이 미래에도 이어진다는 보장은 없습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1868,7 +1933,7 @@ for th in (0.5, 0.2, 0.1):
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 한 주 동안 아침 기온이 10, 12, 15, 19, 24도로 매일 오릅니다. 이대로는 평균이 계속 변하는 "정상이 아닌" 자료입니다. 하루씩 차이(오늘 − 어제)를 구하면 2, 3, 4, 5로 변화 폭만 남습니다.</p><p>그 폭의 차이를 한 번 더 구하면 1, 1, 1로 일정해집니다. 이렇게 차이를 구하는 것이 <b>차분</b>이고, 추세를 없애 <b>정상성</b>을 만드는 방법입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l9-c1" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p><b>가상 예시</b> 한 주 동안 아침 기온이 10, 12, 15, 19, 24도로 매일 오릅니다. 이대로는 평균이 계속 변하는 "정상이 아닌" 자료입니다. 하루씩 차이(오늘 − 어제)를 구하면 2, 3, 4, 5로 변화 폭만 남습니다.</p><p>그 폭의 차이를 한 번 더 구하면 1, 1, 1로 일정해집니다. 이렇게 차이를 구하는 것이 <b>차분</b>이고, 추세를 없애 <b>정상성</b>을 만드는 방법입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1877,7 +1942,7 @@ for th in (0.5, 0.2, 0.1):
       <li><b>1970 · 박스와 젠킨스의 ARIMA</b>자기회귀(과거 값으로 예측), 차분, 이동평균(과거 오차로 예측)을 합친 체계적인 방법을 책으로 정리했습니다. <em>그런데</em> 시간이 아니라 사용자와 아이템의 관계를 다루는 문제에는 다른 도구가 필요했습니다.</li>
       <li><b>1992 · 골드버그 등의 협업 필터링</b>비슷한 사용자의 평가로 추천하는 아이디어를 "Tapestry" 시스템으로 소개했습니다. <em>그런데</em> 신규 사용자와 희소한 평점이 약점이었습니다.</li>
       <li><b>2006~2009 · 넷플릭스 프라이즈</b>행렬 분해(큰 표를 작은 두 표의 곱으로 나누는 방법) 계열이 큰 성과를 냈습니다. <em>그런데</em> 보통 패턴이 아닌 드문 이상을 찾는 문제는 따로 풀어야 했습니다.</li>
-      <li><b>2000 · LOF, 2008 · Isolation Forest</b>이웃과 빽빽한 정도를 비교하는 LOF와, 무작위로 쪼개 혼자 떨어지는 점을 찾는 Isolation Forest라는 이상 탐지법이 나왔습니다. 이제 이런 모델이 왜 그렇게 판단했는지 묻는 다음 레슨으로 갑니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c5" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>2000 · LOF, 2008 · Isolation Forest</b>이웃과 빽빽한 정도를 비교하는 LOF와, 무작위로 쪼개 혼자 떨어지는 점을 찾는 Isolation Forest라는 이상 탐지법이 나왔습니다. 이제 이런 모델이 왜 그렇게 판단했는지 묻는 다음 레슨으로 갑니다.</li>
     </ol>
   </div>
 
@@ -1901,17 +1966,17 @@ for th in (0.5, 0.2, 0.1):
   <div class="blk"><div class="lab">지수평활과 시계열 교차검증</div>
     <div class="formula">sₜ = αyₜ + (1 − α)sₜ₋₁     0 &lt; α ≤ 1<small>α가 크면 최근 값에 민감하고, 작으면 부드러움. 평활은 들쭉날쭉한 값을 매끄럽게 만드는 일. 다음 시점 예측은 마지막 평활값 sₜ</small></div>
     <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">α = 0.5, y = 10, 12, 15</span></summary>
-      <div class="pbody"><p>s₁ = y₁ = 10. s₂ = 0.5 × 12 + 0.5 × 10 = <b>11</b>. s₃ = 0.5 × 15 + 0.5 × 11 = <b>13</b>. 다음 값의 예측은 <b>13</b>입니다.</p></div>
+      <div class="pbody"><p><!--cx--><span class="cx-pic cx-in" id="l9-c2" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx-->s₁ = y₁ = 10. s₂ = 0.5 × 12 + 0.5 × 10 = <b>11</b>. s₃ = 0.5 × 15 + 0.5 × 11 = <b>13</b>. 다음 값의 예측은 <b>13</b>입니다.</p></div>
     </details>
     <ul class="plain">
       <li>지수평활에는 세 가지가 있습니다. 단순 지수평활은 수준(평균 높이)만 보고, Holt는 수준과 추세를, Holt-Winters는 수준과 추세와 계절성을 봅니다.</li>
-      <li><b>시계열 교차검증</b>은 무작위로 섞으면 안 됩니다. 미래 데이터로 과거를 맞히는 누수가 생기기 때문입니다. 확장 창(학습 구간을 점점 늘림) 또는 이동 창(같은 길이의 구간을 옮김)으로 항상 <b>과거로 학습, 미래로 검증</b>합니다. 예: [1~3 → 4], [1~4 → 5], [1~5 → 6]. 7일 뒤를 맞히는 모델이라면 학습 끝과 검증 시작 사이도 그만큼 띄웁니다(TimeSeriesSplit 의 gap). 어제 값 같은 지연(lag) 특성과 이동 평균은 예측 시점에 이미 아는 값으로만 만듭니다. 실습은 <a href="forecast.html#l3">forecast.html#l3</a>, 시간 누수 점검은 <a href="dataeng.html#l9">dataeng.html#l9</a>에 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c3" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><b>시계열 교차검증</b>은 무작위로 섞으면 안 됩니다. 미래 데이터로 과거를 맞히는 누수가 생기기 때문입니다. 확장 창(학습 구간을 점점 늘림) 또는 이동 창(같은 길이의 구간을 옮김)으로 항상 <b>과거로 학습, 미래로 검증</b>합니다. 예: [1~3 → 4], [1~4 → 5], [1~5 → 6]. 7일 뒤를 맞히는 모델이라면 학습 끝과 검증 시작 사이도 그만큼 띄웁니다(TimeSeriesSplit 의 gap). 어제 값 같은 지연(lag) 특성과 이동 평균은 예측 시점에 이미 아는 값으로만 만듭니다. 실습은 <a href="forecast.html#l3">forecast.html#l3</a>, 시간 누수 점검은 <a href="dataeng.html#l9">dataeng.html#l9</a>에 있습니다.</li>
       <li>비교 기준으로, 직전 값을 그대로 예측값으로 쓰는 단순 예측(naive)을 먼저 둡니다. 복잡한 모델이 이것을 못 이기면 쓸 이유가 없습니다.</li>
     </ul>
     <div class="note"><b>요즘 실무의 선택지(2026-12 기준)</b> 시계열이 몇 개뿐이면 지수평활·ARIMA 가 여전히 좋은 출발점입니다. 상품 수천 개처럼 시계열이 많으면 지연 특성과 달력 특성을 만들어 부스팅 트리 하나로 한꺼번에 학습하는 방식이 표준입니다(M5 대회 사례는 <a href="forecast.html#l3">forecast.html#l3</a>). 2024년부터는 여러 시계열로 미리 학습해 두어 추가 학습 없이 예측하는 시계열 기초 모델(아마존 Chronos, 구글 TimesFM 등)도 나왔습니다. 어느 쪽이든 내 데이터의 백테스트(과거 시점으로 돌아가 예측해 보기)에서 단순 예측을 이기는지로 고릅니다.</div>
   </div>
 
-  <div class="blk"><div class="lab">추천 시스템</div>
+  <div class="blk"><div class="lab">추천 시스템</div><!--cx--><span class="cx-pic cx-in" id="l9-c4" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->
     <div class="tbl"><table>
       <tr><th>방식</th><th>원리 · 약점</th></tr>
       <tr><td class="id">협업 필터링</td><td>사용자 기반(비슷한 사용자가 좋아한 것) 또는 아이템 기반. 아이템 정보가 필요 없음 / 콜드 스타트, 희소성(평점이 거의 비어 있음)</td></tr>
@@ -1937,10 +2002,15 @@ for th in (0.5, 0.2, 0.1):
     <div class="formula">Isolation Forest 점수 s = 2^(−E(h)/c(n))<small>E(h)는 평균 경로 길이, c(n)은 값을 맞추는 정규화 상수. 경로가 평균과 같으면 0.5, 짧으면 1에 가까워 이상, 0.5보다 작으면 정상</small></div>
     <p>E(h) ÷ c(n) = 1이면 s = 2⁻¹ = <b>0.5</b>(애매), 0.25이면 s = 2^(−0.25) ≈ <b>0.84</b>(이상 의심)입니다. scikit-learn 의 score_samples 는 이 점수의 부호를 뒤집어 돌려주므로 <b>낮을수록 이상</b>입니다. 논문 식과 방향이 반대라는 점에 주의하세요.</p>
     <div class="trap"><b>자주 틀리는 함정</b>이상 탐지는 정답 라벨이 거의 없는 비지도·준지도 방식으로 하는 경우가 많고, 정확도는 의미가 없습니다. 이상 비율(contamination)이 점수 기준을 좌우합니다. Isolation Forest의 핵심은 군집화나 거리 계산이 아닙니다. 라벨이 조금이라도 있으면 그것으로 PR-AUC 나 "점수 상위 100건 중 진짜 이상 수"를 재어 방법을 고릅니다. 라벨이 충분하면 불균형 분류(<a href="#l8">레슨 8</a>)로 푸는 쪽이 대개 더 정확합니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l9-c7" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>칼질 횟수로 이상을 찾는 계산</h3>
+<p>Isolation Forest가 하는 일을 점 다섯 개로 따라가 보겠습니다. 점은 1, 2, 3, 4, 20입니다. 가장 작은 값과 가장 큰 값 사이에서 아무 데나 골라 한 번 자릅니다.</p>
+<p>전체 길이는 20 − 1 = 19이고, 4와 20 사이의 빈틈은 16입니다. 칼이 빈틈에 떨어질 확률은 16 ÷ 19 ≈ 84%이고, 그러면 20은 <b>한 번 만에</b> 혼자 남습니다. 가운데 있는 3은 양쪽을 다 잘라야 하니 한 번에는 절대 혼자가 되지 못합니다.</p>
+<div class="tbl"><table><tr><th>점</th><th>첫 칼에 혼자</th><th>평균 칼질 수</th></tr><tr><td><b>20</b></td><td>84.2%</td><td><b>1.17번</b></td></tr><tr><td>1</td><td>5.3%</td><td>2.68번</td></tr><tr><td>3</td><td>0%</td><td>3.44번</td></tr></table></div>
+<p>평균 칼질 수는 혼자 남을 때까지 자르는 모든 경우를 계산한 값입니다. 이것이 위 공식의 경로 길이이고, 짧을수록 이상에 가깝습니다. 점 사이의 거리를 하나하나 재지 않아도 되는 까닭입니다.</p>
+<p>실제로는 특성도 무작위로 고르고, 이런 트리를 많이 만들어 평균을 냅니다.</p><div class="cx-play" data-cx="l9"><label for="l9-in">다섯 번째 점을 멀리 옮겨 보세요 (나머지는 1, 2, 3, 4)</label><input id="l9-in" type="range" min="5" max="40" step="1" value="20"><output for="l9-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>넷플릭스 프라이즈</b>넷플릭스는 2006년 자사 추천 알고리즘 Cinematch보다 예측 오차를 10% 줄이는 팀에 100만 달러를 걸었습니다. 2009년 BellKor's Pragmatic Chaos 팀이 이를 달성했습니다. 이후 넷플릭스는 우승 방식 전체가 아니라 일부 알고리즘만 서비스에 썼다고 밝혔습니다. 시험용 데이터에서 점수가 좋아지는 것과 실제 서비스에서 가치가 있는 것은 다르다는 교훈입니다.<small class="src">출처: Netflix Tech Blog, "Netflix Recommendations: Beyond the 5 stars", 2012</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l9-c6" aria-hidden="true" style="background-image:url(img/ml-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>넷플릭스 프라이즈</b>넷플릭스는 2006년 자사 추천 알고리즘 Cinematch보다 예측 오차를 10% 줄이는 팀에 100만 달러를 걸었습니다. 2009년 BellKor's Pragmatic Chaos 팀이 이를 달성했습니다. 이후 넷플릭스는 우승 방식 전체가 아니라 일부 알고리즘만 서비스에 썼다고 밝혔습니다. 시험용 데이터에서 점수가 좋아지는 것과 실제 서비스에서 가치가 있는 것은 다르다는 교훈입니다.<small class="src">출처: Netflix Tech Blog, "Netflix Recommendations: Beyond the 5 stars", 2012</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1951,17 +2021,17 @@ for th in (0.5, 0.2, 0.1):
         <li>기온 자료를 1차, 2차 차분합니다.
 <pre class="code"><code>import numpy as np
 y = np.array([10, 12, 15, 19, 24])
-print(np.diff(y), np.diff(y, n=2))</code></pre><span class="out">예상 결과: [2 3 4 5] [1 1 1]</span></li>
+print(np.diff(y), np.diff(y, n=2))</code></pre><span class="out">예상 결과: [2 3 4 5] [1 1 1]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>np.diff(y)</code>는 뒤 값에서 앞 값을 뺍니다. 12−10 = 2, 15−12 = 3, 19−15 = 4, 24−19 = 5.</li><li><code>n=2</code>는 그 결과를 한 번 더 뺍니다. 3−2 = 1, 4−3 = 1, 5−4 = 1.</li><li>뺄 때마다 값이 하나씩 줄어 5개, 4개, 3개가 됩니다.</li></ol></details><!--/cx--></li>
         <li>지수평활(α = 0.5)로 마지막 평활값을 구합니다.
 <pre class="code"><code>s = y[0]
 for v in y[1:]:
     s = 0.5 * v + 0.5 * s
-print(s)</code></pre><span class="out">예상 결과: 20.0 (손계산 10 → 11 → 13 → 16 → 20)</span></li>
+print(s)</code></pre><span class="out">예상 결과: 20.0 (손계산 10 → 11 → 13 → 16 → 20)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>y[1:]</code>은 둘째 값부터 끝까지입니다. 첫 값 10은 출발점 s로 이미 썼습니다.</li><li>12: 0.5×12 + 0.5×10 = 11. 15: 0.5×15 + 0.5×11 = 13.</li><li>19: 0.5×19 + 0.5×13 = 16. 24: 0.5×24 + 0.5×16 = 20.</li><li>실제 마지막 값은 24인데 평활값은 20입니다. 계속 오르는 자료에서는 이렇게 뒤처집니다. 추세까지 보는 Holt가 필요한 이유입니다.</li></ol></details><!--/cx--></li>
         <li>시계열 교차검증은 항상 과거로 학습하고 미래로 검증합니다.
 <pre class="code"><code>from sklearn.model_selection import TimeSeriesSplit
 tss = TimeSeriesSplit(n_splits=3)
 for tr, te in tss.split(np.arange(8)):
-    print(tr, te)</code></pre><span class="out">예상 결과: [0 1] [2 3] / [0 1 2 3] [4 5] / [0 1 2 3 4 5] [6 7]</span></li>
+    print(tr, te)</code></pre><span class="out">예상 결과: [0 1] [2 3] / [0 1 2 3] [4 5] / [0 1 2 3 4 5] [6 7]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>np.arange(8)</code>은 0부터 7까지의 번호입니다. 여기서는 시간 순서라고 보면 됩니다.</li><li>8개를 (3 + 1)로 나누면 한 조각이 2개입니다.</li><li>앞 2개로 배워 다음 2개를 확인하고, 앞 4개로 배워 다음 2개, 앞 6개로 배워 마지막 2개를 확인합니다. 어느 줄에서도 학습 번호가 검증 번호보다 뒤에 있지 않습니다.</li></ol></details><!--/cx--></li>
         <li>정상 점 200개에 일부러 이상한 점 2개를 섞고, 이상 탐지법인 Isolation Forest 로 찾습니다.
 <pre class="code"><code>from sklearn.ensemble import IsolationForest
 rng = np.random.RandomState(0)
@@ -1969,9 +2039,9 @@ Xn = np.r_[rng.normal(0, 1, (200, 2)),
            [[6, 6], [-7, 5]]]
 iso = IsolationForest(random_state=0,
                       contamination=0.01).fit(Xn)
-print(np.where(iso.predict(Xn) == -1)[0])</code></pre><span class="out">예상 결과: [135 200 201] (200, 201 이 섞은 이상 점입니다)</span></li>
+print(np.where(iso.predict(Xn) == -1)[0])</code></pre><span class="out">예상 결과: [135 200 201] (200, 201 이 섞은 이상 점입니다)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>rng.normal(0, 1, (200, 2))</code>은 0 둘레에 모이는 점 200개를 뽑습니다. 컴퓨터가 뽑은 값입니다. <code>np.r_</code>는 그 아래에 이상한 점 2개를 이어 붙여, 이 둘의 번호가 200과 201이 됩니다.</li><li><code>predict</code>는 정상이면 1, 이상이면 −1을 줍니다. <code>np.where(… == -1)</code>은 −1인 자리의 번호를 찾습니다.</li><li>점수(낮을수록 이상)는 201번 −0.851, 200번 −0.846, 135번 −0.640, 그다음 점이 −0.620입니다.</li><li><code>contamination=0.01</code>은 가장 이상한 1%에서 선을 긋습니다. 202개의 1%는 약 2개인데, 선이 셋째와 넷째 점수 사이에 놓여 3개가 걸렸습니다. 점수로 보면 135번은 앞의 둘과 뚝 떨어져 있습니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> contamination 을 0.05 로 바꾸면 더 많은 점이 이상으로 판정됩니다. 정상 구석 점이 같이 잡히는 이유를 생각해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> contamination 을 0.05 로 바꾸면 더 많은 점이 이상으로 판정됩니다. 정상 구석 점이 같이 잡히는 이유를 생각해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>0.05로 바꾸면 202개의 5%, 약 10개 언저리에 선이 그어져 11개가 이상으로 나옵니다. 섞은 점은 여전히 2개뿐이니 나머지 9개는 정상 무리의 가장자리 점입니다.</p><p>모델이 이상을 더 찾은 것이 아니라, 사람이 "5%는 이상"이라고 정해 준 만큼 채운 것입니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>1차 차분 2 3 4 5, 2차 차분 1 1 1 은 레슨의 손계산과 같습니다. TimeSeriesSplit 은 학습 구간이 점점 늘고 검증 구간은 항상 그 뒤에 있습니다. Isolation Forest 는 섞은 이상 점(200, 201)을 잡아내지만, 정상 분포 가장자리의 135번 점도 함께 이상으로 판정했습니다. 이상 비율(contamination) 설정이 판정 기준을 좌우합니다.</p></details>
     </div>
   </div>
@@ -2047,26 +2117,26 @@ print(np.where(iso.predict(Xn) == -1)[0])</code></pre><span class="out">예상 �
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
   <h2>해석가능성과 실험 설계</h2>
-  <p class="hook">두 치료 중 A가 모든 환자 그룹에서 더 잘 낫는데, 전체 평균으로는 B가 더 잘 낫는 것으로 나옵니다. 어떻게 가능할까요?</p>
+  <p class="hook">두 치료 중 A가 모든 환자 그룹에서 더 잘 낫는데, 전체 평균으로는 B가 더 잘 낫는 것으로 나옵니다. 어떻게 가능할까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l10-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:0% 0%"></span>모델이 <b>무엇을 보고</b> 판단했는지 알아야 한다</a><a href="#l10-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span>왜 그런 답인지 항목별 <b>몫</b>으로 설명한다</a><a href="#l10-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span>혼자면 똑같이 1만 원인 둘. 순서를 모두 따지면 <b>반씩</b></a><a href="#l10-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:100% 0%"></span>80%라고 말했으면 <b>열에 여덟</b>은 맞아야 한다</a><a href="#l10-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:0% 100%"></span>한 열을 섞으니 0.90이 0.78로. <b>0.12</b>만큼 중요</a><a href="#l10-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span>동전 던지듯 <b>무작위로</b> 나눠야 비교가 된다</a><a href="#l10-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span>익사가 느는 건 아이스크림이 아니라 <b>더위</b> 탓</a><a href="#l10-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:100% 100%"></span>어려운 환자를 많이 맡으면 <b>평균이 낮아진다</b></a></div><!--/cx-->
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>정확한 모델만으로는 부족합니다. 은행은 대출을 거절한 이유를 설명해야 하고, 병원은 모델이 무엇을 보고 판단했는지 알아야 합니다. 또 "새 추천 모델이 매출을 올렸다"는 주장은 그냥 비교해서는 안 되고, 미리 짜 둔 실험으로 확인해야 합니다. 이 레슨은 현실 세계에서 모델을 믿을 수 있게 만드는 기술을 다룹니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l10-c0" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:0% 0%"></span><!--/cx--><p>정확한 모델만으로는 부족합니다. 은행은 대출을 거절한 이유를 설명해야 하고, 병원은 모델이 무엇을 보고 판단했는지 알아야 합니다. 또 "새 추천 모델이 매출을 올렸다"는 주장은 그냥 비교해서는 안 되고, 미리 짜 둔 실험으로 확인해야 합니다. 이 레슨은 현실 세계에서 모델을 믿을 수 있게 만드는 기술을 다룹니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>입시 상담 후 "왜 이 학교가 합격 가능성이 높나요?"라고 물으면 점수, 내신, 면접 같은 항목이 각각 얼마나 보탬이 됐는지 설명해 주어야 믿음이 갑니다(해석). 새 학습법이 효과 있는지는 학생을 무작위로 두 반으로 나눠 비교해야 알 수 있습니다(실험). 다만 설명이 그럴듯하다고 해서 원인과 결과(인과)가 증명된 것은 아닙니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l10-c1" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span><!--/cx--><p>입시 상담 후 "왜 이 학교가 합격 가능성이 높나요?"라고 물으면 점수, 내신, 면접 같은 항목이 각각 얼마나 보탬이 됐는지 설명해 주어야 믿음이 갑니다(해석). 새 학습법이 효과 있는지는 학생을 무작위로 두 반으로 나눠 비교해야 알 수 있습니다(실험). 다만 설명이 그럴듯하다고 해서 원인과 결과(인과)가 증명된 것은 아닙니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">해석가능성(interpretability)</span>. 모델이 왜 그렇게 예측했는지 설명할 수 있는 정도입니다. 전역 설명은 모델 전체가 무엇에 민감한지(특성 중요도, PDP)를 말하고, 지역 설명은 예측 하나의 이유(LIME, SHAP)를 말합니다.</li>
-      <li><span class="term">보정(calibration)</span>. 모델이 "80%"라고 말한 사례의 약 80%가 실제로 양성이어야 그 확률을 믿을 수 있습니다. 이렇게 확률이 실제와 맞는 정도를 보정이라고 합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c3" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:100% 0%"></span><!--/cx--><span class="term">보정(calibration)</span>. 모델이 "80%"라고 말한 사례의 약 80%가 실제로 양성이어야 그 확률을 믿을 수 있습니다. 이렇게 확률이 실제와 맞는 정도를 보정이라고 합니다.</li>
       <li><span class="term">인과와 실험</span>. 함께 움직이는 것(상관)이 원인과 결과(인과)는 아닙니다. 무작위로 나눠 비교하는 A/B 테스트가 인과 효과를 재는 가장 믿을 만한 방법입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 두 친구 철수와 영희가 함께 밥을 먹고 3만 원이 나왔습니다. 철수만 먹었다면 1만 원, 영희만 먹었다면 1만 원이었는데 둘이 함께 먹으니 3만 원입니다. 누가 얼마씩 내는 게 공평할까요?</p><p>철수가 먼저 온 경우와 나중에 온 경우를 모두 따져 평균을 내면 각자의 기여를 정할 수 있습니다. 철수가 먼저 오면 1만 원, 나중에 오면 3만 − 1만 = 2만 원을 보탠 셈이니 평균 1만 5천 원이고, 영희도 같습니다. 이렇게 들어오는 순서를 모두 평균 내어 몫을 나누는 방식이 <b>섀플리 값</b>이고, 이것이 곧 <b>SHAP</b>의 아이디어입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l10-c2" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span><!--/cx--><p><b>가상 예시</b> 두 친구 철수와 영희가 함께 밥을 먹고 3만 원이 나왔습니다. 철수만 먹었다면 1만 원, 영희만 먹었다면 1만 원이었는데 둘이 함께 먹으니 3만 원입니다. 누가 얼마씩 내는 게 공평할까요?</p><p>철수가 먼저 온 경우와 나중에 온 경우를 모두 따져 평균을 내면 각자의 기여를 정할 수 있습니다. 철수가 먼저 오면 1만 원, 나중에 오면 3만 − 1만 = 2만 원을 보탠 셈이니 평균 1만 5천 원이고, 영희도 같습니다. 이렇게 들어오는 순서를 모두 평균 내어 몫을 나누는 방식이 <b>섀플리 값</b>이고, 이것이 곧 <b>SHAP</b>의 아이디어입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -2089,7 +2159,7 @@ print(np.where(iso.predict(Xn) == -1)[0])</code></pre><span class="out">예상 �
       <tr><td class="id">LIME</td><td>한 예측 주변에서 설명용 직선 모델(선형 모델)을 학습(지역). 뽑은 표본과 설정에 따라 결과가 흔들릴 수 있음</td></tr>
       <tr><td class="id">SHAP</td><td>섀플리 값으로 각 특성의 기여를 나눔. 합 = 예측 − 기준값</td></tr>
     </table></div>
-    <p><b>순열 중요도 손계산</b>: 기준 정확도가 0.90이고 특성 X를 섞은 뒤 0.78이면 중요도 = 0.90 − 0.78 = <b>0.12</b>입니다. 섞어도 0.90이면 중요도는 0이고, 이는 모델이 X를 쓰지 않는다는 뜻입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l10-c4" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:0% 100%"></span><!--/cx--><b>순열 중요도 손계산</b>: 기준 정확도가 0.90이고 특성 X를 섞은 뒤 0.78이면 중요도 = 0.90 − 0.78 = <b>0.12</b>입니다. 섞어도 0.90이면 중요도는 0이고, 이는 모델이 X를 쓰지 않는다는 뜻입니다.</p>
     <details class="proc" open><summary><span class="pid">손계산</span><span class="pn">섀플리 값 2개 특성</span></summary>
       <div class="pbody"><p>기준 예측(특성 없음)은 50입니다. 특성 A만 알면 60, B만 알면 55, 둘 다 알면 70입니다. 각 특성의 기여는 들어오는 순서를 모두 따져 평균을 냅니다.</p>
       <p>A의 기여 = ½[(60 − 50) + (70 − 55)] = ½(10 + 15) = <b>12.5</b>. B의 기여 = ½[(55 − 50) + (70 − 60)] = ½(5 + 10) = <b>7.5</b>. 합 12.5 + 7.5 = 20 = 70 − 50이므로 예측과 기준값의 차이가 빠짐없이 나뉩니다.</p></div>
@@ -2118,11 +2188,11 @@ print(np.where(iso.predict(Xn) == -1)[0])</code></pre><span class="out">예상 �
     <div class="trap"><b>자주 틀리는 함정</b>정확도나 AUC가 높아도 확률 보정은 나쁠 수 있습니다. 순위만 맞으면 AUC는 높기 때문입니다. 보정은 확률 값을 비용 계산에 쓸 때 특히 중요합니다.</div>
   </div>
 
-  <div class="blk"><div class="lab">A/B 테스트, 인과, 분포 이동</div>
+  <div class="blk"><div class="lab">A/B 테스트, 인과, 분포 이동</div><!--cx--><span class="cx-pic cx-in" id="l10-c5" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span><!--/cx-->
     <ul class="plain">
       <li><b>A/B 테스트</b>는 사용자를 무작위로 대조군(A, 기존 방식)과 실험군(B, 새 방식)에 나누어 지표를 비교하는 실험입니다. 무작위로 나누면 교란(결과에 섞여 드는 다른 원인)이 사라집니다. 지표, 기간, 표본 크기를 미리 정하고, 중간에 결과를 보고 멈추지 않습니다. 중간에 꼭 봐야 하면 그것을 허용하도록 설계된 순차 검정을 씁니다. 결과를 읽기 전에 두 그룹 인원이 계획한 비율(예 50:50)대로 들어왔는지도 확인합니다. 크게 어긋나면(표본 비율 불일치, SRM) 배정이나 기록에 고장이 있다는 신호이므로 결과를 버립니다.</li>
       <li><b>표본 크기 근사식</b>(유의수준 5%, 검정력 80%)은 그룹당 n ≈ 16 × p(1−p) ÷ δ²입니다. 전환율 p = 0.10에서 δ = 0.01(1%p)을 알아내려면 n ≈ 16 × 0.09 ÷ 0.0001 = <b>14,400명</b>(그룹당)이 필요합니다.</li>
-      <li><b>상관 ≠ 인과</b>: 아이스크림 판매와 익사 사고는 함께 늘지만, 둘 다 더운 날씨(교란변수) 때문입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c6" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span><!--/cx--><b>상관 ≠ 인과</b>: 아이스크림 판매와 익사 사고는 함께 늘지만, 둘 다 더운 날씨(교란변수) 때문입니다.</li>
       <li><b>심슨의 역설</b>은 전체 합산에서는 B가 앞서는데 모든 하위 그룹에서는 A가 앞서는 현상입니다. 그룹 크기가 서로 크게 다를 때 생기므로, 층(그룹)별로 나눠 보아야 합니다.</li>
       <li><b>분포 이동</b>은 학습 때와 운영 때 데이터가 달라지는 일입니다. 공변량 이동(입력 분포 P(x) 변화), 레이블 이동(P(y) 변화), 개념 드리프트(P(y|x) 변화)가 있습니다. 이렇게 달라지면 성능이 무너집니다.</li>
     </ul>
@@ -2135,7 +2205,12 @@ print(np.where(iso.predict(Xn) == -1)[0])</code></pre><span class="out">예상 �
       <tr><td class="id">신뢰</td><td>해석과 확률 보정이 필요한가, 결과를 설명할 책임은 누구에게 있는가</td></tr>
       <tr><td class="id">운영</td><td>분포 이동을 지켜보는가, 재학습 기준은, 응답 지연과 비용은</td></tr>
     </table></div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l10-c7" aria-hidden="true" style="background-image:url(img/ml-4.webp);background-size:400% 200%;background-position:100% 100%"></span><h3>합계가 뒤집히는 순간을 계산해 보기</h3>
+<p>아래 실제 사례(신장 결석)의 숫자를 미리 씁니다. 치료 A의 성공률은 작은 결석 93.1%, 큰 결석 73.0%입니다. B는 86.7%와 68.8%입니다. 어느 쪽이든 A가 앞섭니다.</p>
+<p>전체 성공률은 두 숫자를 <b>환자 비율만큼 섞은 값</b>입니다. A는 맡은 환자의 75%가 큰 결석이라 0.25 × 93.1 + 0.75 × 73.0 ≈ 78.0%로 끌려 내려갑니다. B는 큰 결석이 23%뿐이라 82.6%입니다. 치료가 아니라 환자 구성이 순위를 뒤집었습니다.</p>
+<div class="tbl"><table><tr><th>큰 결석 비율</th><th>A 전체</th><th>B 전체</th></tr><tr><td>실제 (75, 23%)</td><td>78.0%</td><td><b>82.6%</b></td></tr><tr><td>둘 다 49%</td><td><b>83.3%</b></td><td>77.9%</td></tr></table></div>
+<p>49%는 두 치료의 환자 700명을 합쳤을 때 큰 결석의 비율(343명)입니다. 같은 비율로 맞춰 섞으면 A가 다시 앞섭니다. 무작위로 나누면 이 비율이 처음부터 비슷해지니 따로 맞출 일이 줄어듭니다.</p>
+<p>무엇으로 나눌지는 조심해서 고릅니다. 결석 크기처럼 치료 <b>전에</b> 정해진 것이어야 합니다. 치료 때문에 달라진 값으로 나누면 오히려 비교가 틀어질 수 있습니다.</p><div class="cx-play" data-cx="l10"><label for="l10-in">A가 맡은 환자 중 큰 결석의 비율을 바꿔 보세요 (%)</label><input id="l10-in" type="range" min="0" max="100" step="1" value="75"><output for="l10-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
     <div class="case"><b>신장 결석 치료의 심슨의 역설</b>1986년 BMJ에 실린 비교 연구에서 치료 A는 작은 결석 87건 중 81건(93%), 큰 결석 263건 중 192건(73%)에서 성공했고, 치료 B는 작은 결석 270건 중 234건(87%), 큰 결석 80건 중 55건(69%)에서 성공했습니다. 두 그룹 모두 A가 앞서는데 전체 합산은 A 273/350(78%), B 289/350(83%)로 B가 앞섭니다. 치료하기 어려운 큰 결석 환자가 A에 몰려 있었기 때문입니다. 그룹을 합쳐서 비교하면 위험하다는 것을 보여 줍니다.<small class="src">출처: C. R. Charig 외, BMJ, 1986</small></div>
@@ -2161,11 +2236,11 @@ r = permutation_importance(rf, Xte, yte, n_repeats=10,
                            random_state=0)
 for i in r.importances_mean.argsort()[::-1][:3]:
     print(d.feature_names[i],
-          round(r.importances_mean[i], 3))</code></pre><span class="out">예상 결과: worst radius 0.021 / worst area 0.019 / worst texture 0.016</span></li>
+          round(r.importances_mean[i], 3))</code></pre><span class="out">예상 결과: worst radius 0.021 / worst area 0.019 / worst texture 0.016</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>숲 200그루는 시험용 171명 중 163명을 맞힙니다. 163 ÷ 171 = 0.953이 기준 점수입니다.</li><li><code>permutation_importance</code>는 특성 한 열의 값만 사람끼리 뒤섞고 다시 채점합니다. <code>n_repeats=10</code>이라 열마다 10번 섞어 떨어진 점수를 평균 냅니다. 섞는 순서는 컴퓨터가 뽑습니다.</li><li><code>argsort()[::-1][:3]</code>은 작은 것부터 줄 세우고, 뒤집고, 앞의 3개만 남깁니다.</li><li>worst radius의 0.021은 171명 × 0.021 ≈ 3.6, 곧 평균 서너 명을 더 틀렸다는 뜻입니다.</li><li>값이 작은 까닭이 있습니다. radius(반지름)와 area(넓이)는 거의 같이 움직여서, 하나를 섞어도 다른 하나가 메워 줍니다.</li></ol></details><!--/cx--></li>
         <li>Brier 점수를 구하고 손계산 값 0.07 과 비교합니다.
 <pre class="code"><code>from sklearn.metrics import brier_score_loss as bs
 print(round(bs(yte, rf.predict_proba(Xte)[:, 1]), 3))
-print(round(bs([1, 0, 1], [0.9, 0.2, 0.6]), 3))</code></pre><span class="out">예상 결과: 0.04 / 0.07</span></li>
+print(round(bs([1, 0, 1], [0.9, 0.2, 0.6]), 3))</code></pre><span class="out">예상 결과: 0.04 / 0.07</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>Brier 점수는 (확률 − 실제)²의 평균입니다. 둘째 줄부터 보면 (0.9−1)² = 0.01, (0.2−0)² = 0.04, (0.6−1)² = 0.16.</li><li>합 0.21 ÷ 3 = 0.07. 손계산과 같습니다.</li><li>첫 줄은 같은 계산을 171명에게 한 것으로 0.04입니다. 늘 0.5라고만 답하면 (0.5)² = 0.25가 나오니 그보다 훨씬 낫습니다.</li></ol></details><!--/cx--></li>
         <li>치료 A, B 의 성공/전체 건수로 심슨의 역설을 확인합니다.
 <pre class="code"><code>a = {"작은": (81, 87), "큰": (192, 263)}
 b = {"작은": (234, 270), "큰": (55, 80)}
@@ -2173,9 +2248,9 @@ for g in (a, b):
     rate = {k: round(v[0] / v[1], 3) for k, v in g.items()}
     tot = sum(v[0] for v in g.values()) / sum(
         v[1] for v in g.values())
-    print(rate, round(tot, 3))</code></pre><span class="out">예상 결과: {작은: 0.931, 큰: 0.73} 0.78 / {작은: 0.867, 큰: 0.688} 0.826</span></li>
+    print(rate, round(tot, 3))</code></pre><span class="out">예상 결과: {작은: 0.931, 큰: 0.73} 0.78 / {작은: 0.867, 큰: 0.688} 0.826</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>"작은": (81, 87)</code>은 이름표가 붙은 칸입니다. <code>v[0]</code>은 성공, <code>v[1]</code>은 전체입니다.</li><li>A: 81 ÷ 87 = 0.931, 192 ÷ 263 = 0.730. 합치면 (81+192) ÷ (87+263) = 273 ÷ 350 = 0.78.</li><li>B: 234 ÷ 270 = 0.867, 55 ÷ 80 = 0.688. 합치면 289 ÷ 350 = 0.826.</li><li>합칠 때 비율끼리 평균 내지 않고 성공 수와 전체 수를 각각 더한 것이 핵심입니다. 그래서 환자가 많은 그룹이 결과를 끌고 갑니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> n_repeats 를 3 으로 줄이면 중요도 순위가 흔들리는지 확인해 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> n_repeats 를 3 으로 줄이면 중요도 순위가 흔들리는지 확인해 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>3번만 섞으면 worst radius 0.023, worst area 0.014, worst texture 0.014입니다. 순서는 그대로지만 2위와 3위가 거의 붙었습니다. 171명에서 0.002는 한 명도 안 되는 차이라, 이런 순위는 반복 수나 <code>random_state</code>에 따라 바뀔 수 있습니다.</p></details><!--/cx-->
       <details><summary>결과 확인</summary><p>순열 중요도는 섞었을 때 정확도가 떨어진 정도입니다. 값이 작아도(0.02 안팎) 순위로 보면 의미가 있습니다. 심슨의 역설은 이렇게 나타납니다. 두 그룹 모두 A 가 높은데(0.931 > 0.867, 0.73 > 0.688) 합산은 B 가 높습니다(0.826 > 0.78). 그룹 크기가 다르기 때문이며, 그룹별로 나눠 비교해야 합니다.</p></details>
     </div>
   </div>
@@ -2522,6 +2597,307 @@ for g in (a, b):
 
 </script>
 
+<!--findkit-->
+<script>
+/* FindKit — 페이지 안 키워드 찾기 · 바로가기 · 보던 곳으로 돌아가기 (모든 아티팩트 공용)
+   사용: FindKit.init({ bottom:0, items:fn, snapshot:fn, restore:fn, extra:[...] })
+   - items(): [{label, text, go()}] — go 는 화면을 바꾸고 보여 줄 요소를 돌려준다. 없으면 본문 DOM 을 읽는다.
+   - snapshot()/restore(s): 탭·필터 같은 화면 상태 저장/복원. 스크롤 위치는 자동 처리.
+   - extra: 늘 검색되는 바로가기 [{label, text, href}] (다른 아티팩트 링크 등).
+   - 즐겨찾기(★): 보던 곳·찾은 곳을 여러 개 저장(localStorage). 빈 검색창 아래 목록에서 다시 간다. */
+(function(){
+  if (window.FindKit) return;
+  var CSS = '' +
+  '.fk-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + var(--fk-b,0px) + env(safe-area-inset-bottom,0px));z-index:60;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 14px var(--f-body,system-ui,sans-serif);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
+  '.fk-panel{position:fixed;inset:0;z-index:70;background:var(--bg,Canvas);color:var(--ink,CanvasText);display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif);padding-top:env(safe-area-inset-top,0px)}' +
+  '.fk-top{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line,#ccd);background:var(--surface,Canvas)}' +
+  '.fk-top input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--bg,Canvas);color:inherit}' +
+  '.fk-btn{border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 13px var(--f-body,system-ui,sans-serif);border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
+  '.fk-btn.pri{background:var(--accent,var(--a1,#2C4FE0));border-color:var(--accent,var(--a1,#2C4FE0));color:#fff}' +
+  '.fk-btn:disabled{opacity:.45;cursor:default}' +
+  '.fk-info{margin:0;padding:8px 16px;font-size:13px;color:var(--muted,GrayText)}' +
+  '.fk-list{flex:1;overflow:auto;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}' +
+  '.fk-r{display:block;width:100%;text-align:left;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);border-radius:10px;padding:9px 12px;font:15px/1.5 var(--f-body,system-ui,sans-serif);cursor:pointer}' +
+  '.fk-r small{display:block;font-size:12px;font-weight:600;color:var(--accent,var(--a1,#2C4FE0));margin-bottom:2px}' +
+  '.fk-r mark,.fk-hit{background:#ffe066;color:#111;border-radius:2px;padding:0 1px}' +
+  '.fk-cur{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:3px;border-radius:4px}' +
+  '.fk-bar{position:fixed;left:0;right:0;bottom:calc(var(--fk-b,0px));z-index:65;background:var(--surface,Canvas);color:var(--ink,CanvasText);border-top:2px solid var(--accent,var(--a1,#2C4FE0));box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-body,system-ui,sans-serif)}' +
+  '.fk-bar .fk-n{font:600 13px var(--f-mono,ui-monospace,monospace);min-width:52px;text-align:center}' +
+  '.fk-bar .fk-q{flex:1 1 100%;font-size:12px;color:var(--muted,GrayText);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+  '.fk-fab:focus-visible,.fk-btn:focus-visible,.fk-r:focus-visible{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:2px}' +
+  '.fk-fab[hidden],.fk-panel[hidden],.fk-bar[hidden]{display:none!important}' +
+  '.fk-favh{margin:6px 0 2px;font:700 14px var(--f-body,system-ui,sans-serif)}' +
+  '.fk-fr{display:flex;gap:6px;align-items:stretch}.fk-fr .fk-r{flex:1;min-width:0}' +
+  '.fk-fr .fk-del{flex:none;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--muted,GrayText);border-radius:10px;padding:0 12px;font-size:16px;cursor:pointer}' +
+  '.fk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--fk-b,0px));z-index:80;background:var(--ink,#222);color:var(--bg,#fff);padding:8px 14px;border-radius:999px;font:600 13px var(--f-body,system-ui,sans-serif);pointer-events:none}' +
+  '@media print{.fk-fab,.fk-bar,.fk-panel{display:none!important}}';
+
+  var BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,td,th,pre,summary,figcaption,blockquote,.script,.qen,.uses,.switch,.room';
+  var SKIP = 'script,style,noscript,#toc,nav,.fk-panel,.fk-bar,.fk-fab,.resume,.rec-tools,[aria-hidden="true"]';
+
+  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+  function low(s){ return norm(s).toLowerCase(); }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  /* 본문에서 검색 단위 블록 모으기: 안쪽(가장 작은) 블록만 */
+  function blocks(root){
+    root = root || document.querySelector('main') || document.body;
+    var all = Array.prototype.slice.call(root.querySelectorAll(BLOCK));
+    return all.filter(function(el){
+      if (el.closest(SKIP)) return false;
+      var h = el.closest('[hidden]'); if (h && h !== root) return false;
+      if (!norm(el.textContent)) return false;
+      /* 안에 다른 블록이 있으면 그 블록이 대신 잡히므로 제외 (단, 자기 글자가 따로 있으면 유지) */
+      var inner = el.querySelector(BLOCK);
+      if (inner && !el.matches('summary,h1,h2,h3,h4,h5')){
+        var own = ''; el.childNodes.forEach(function(n){ if (n.nodeType === 3) own += n.textContent; });
+        if (!norm(own)) return false;
+      }
+      return true;
+    });
+  }
+  /* 블록이 속한 곳 이름 (섹션 제목 · 접힌 주제 이름) */
+  function labelOf(el){
+    var parts = [], d = el.closest('details');
+    var sec = el.closest('section,article,.card,.sec');
+    if (sec){
+      var h = sec.querySelector('h2,h3,h4');
+      var n = sec.querySelector('.lnum');
+      if (h && h !== el) parts.push((n ? norm(n.textContent) + ' · ' : '') + norm(h.textContent));
+    }
+    if (d){ var s = d.querySelector('summary'); if (s && s !== el && !s.contains(el)){ var tn = s.querySelector('.tname'); parts.push(norm((tn || s).textContent).slice(0, 40)); } }
+    if (!parts.length){
+      var prev = el, hh = null;
+      while (prev && !hh){
+        var p = prev.previousElementSibling;
+        while (p){ if (/^H[1-4]$/.test(p.tagName)){ hh = p; break; } var q = p.querySelector && p.querySelector('h2,h3'); if (q){ hh = q; break; } p = p.previousElementSibling; }
+        prev = prev.parentElement;
+      }
+      if (hh && hh !== el) parts.push(norm(hh.textContent));
+    }
+    return parts.join(' › ').slice(0, 80) || '본문';
+  }
+
+  function domItems(){
+    return blocks().map(function(el){ return { label: labelOf(el), text: el.textContent, go: function(){ return el; } }; });
+  }
+
+  /* 화면에 하이라이트 */
+  function unmark(){
+    Array.prototype.forEach.call(document.querySelectorAll('mark.fk-hit'), function(m){
+      var p = m.parentNode; if (!p) return; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.fk-cur'), function(e){ e.classList.remove('fk-cur'); });
+  }
+  function mark(el, terms){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function(t){
+      var s = t.nodeValue, ls = s.toLowerCase(), hits = [];
+      terms.forEach(function(term){ var i = 0; while ((i = ls.indexOf(term, i)) >= 0){ hits.push([i, i + term.length]); i += term.length; } });
+      if (!hits.length) return;
+      hits.sort(function(a,b){ return a[0]-b[0]; });
+      var frag = document.createDocumentFragment(), pos = 0;
+      hits.forEach(function(h){
+        if (h[0] < pos) return;
+        frag.appendChild(document.createTextNode(s.slice(pos, h[0])));
+        var m = document.createElement('mark'); m.className = 'fk-hit'; m.textContent = s.slice(h[0], h[1]); frag.appendChild(m);
+        pos = h[1];
+      });
+      frag.appendChild(document.createTextNode(s.slice(pos)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  function snippet(text, terms){
+    var t = norm(text), lt = t.toLowerCase(), i = lt.indexOf(terms[0]); if (i < 0) i = 0;
+    var a = Math.max(0, i - 30), b = Math.min(t.length, i + terms[0].length + 60);
+    var s = (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
+    var h = esc(s);
+    terms.forEach(function(term){
+      var re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      h = h.replace(re, function(x){ return '<mark>' + x + '</mark>'; });
+    });
+    return h;
+  }
+
+  var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
+  var KEY = 'findkit:' + location.pathname;
+  var FT = document.querySelector('meta[name="findkit-title"]');
+  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
+
+  /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
+  function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
+  function favPut(a){ try { localStorage.setItem(FKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
+  function keyOf(el){ return norm(el.textContent).slice(0, 100); }
+  function headOff(){ var hd = document.querySelector('header.top, header'); return hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0; }
+  function topBlock(){
+    var off = headOff(), bs = blocks();
+    for (var i = 0; i < bs.length; i++){ var r = bs[i].getBoundingClientRect(); if (r.height && r.bottom > off + 8 && r.top < window.innerHeight) return bs[i]; }
+    return null;
+  }
+  function toast(msg){
+    var t = document.createElement('div'); t.className = 'fk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1800);
+  }
+  function favAdd(el, y, snap){
+    var a = favs(), k = el ? keyOf(el) : '';
+    var t = el ? (labelOf(el) + ' — ' + norm(el.textContent).slice(0, 40)) : ('위치 ' + Math.round(y));
+    if (a.some(function(f){ return k ? f.k === k : Math.abs(f.y - y) < 40; })){ toast('이미 즐겨찾기에 있습니다'); return; }
+    a.unshift({ t: t, k: k, y: Math.round(y), s: snap || null, d: new Date().toISOString().slice(0, 10) });
+    toast(favPut(a.slice(0, 50)) ? '★ 즐겨찾기에 저장했습니다' : '이 화면에서는 저장할 수 없습니다');
+  }
+  function favList(){
+    var a = favs();
+    if (!a.length) return '<p class="fk-info">★ 즐겨찾기가 비어 있습니다. 위 "★ 보던 곳 저장"이나 찾은 곳에서 "★"를 누르면 여기에 모입니다.</p>';
+    return '<p class="fk-favh">★ 즐겨찾기 ' + a.length + '</p>' + a.map(function(f, i){
+      return '<div class="fk-fr"><button type="button" class="fk-r" data-fav="' + i + '"><small>' + esc(f.d || '') + '</small>' + esc(f.t || '') + '</button>' +
+        '<button type="button" class="fk-del" data-favdel="' + i + '" aria-label="즐겨찾기에서 빼기: ' + esc(f.t || '') + '">×</button></div>';
+    }).join('');
+  }
+  function favGo(i){
+    var f = favs()[i]; if (!f) return;
+    var hit = null;
+    if (f.k){
+      if (O.restore && f.s) O.restore(f.s);
+      var src = O.items ? O.items() : domItems();
+      for (var j = 0; j < src.length && !hit; j++){ if (!src[j].href && norm(src[j].text).slice(0, 100) === f.k) hit = src[j]; }
+    }
+    if (hit){ res = [hit]; terms = []; lastQ = '★ ' + (f.t || ''); jump(0); return; }
+    idx = 0; res = []; unmark(); closeOpened();
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    if (O.restore && f.s) O.restore(f.s);
+    window.scrollTo(0, f.y || 0);
+    fab.hidden = true; bar.hidden = false;
+    bar.querySelector('.fk-q').textContent = '★ ' + (f.t || '');
+    bar.querySelector('.fk-n').textContent = '';
+    bar.querySelector('[data-fk="prev"]').disabled = true; bar.querySelector('[data-fk="next"]').disabled = true;
+  }
+
+  function ui(){
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    if (O.bottom) document.documentElement.style.setProperty('--fk-b', O.bottom + 'px');
+    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fk-fab';
+    fab.textContent = '찾기 ★'; fab.setAttribute('aria-label', '키워드 찾기와 즐겨찾기 (단축키 /)');
+    document.body.appendChild(fab);
+    panel = document.createElement('div'); panel.className = 'fk-panel'; panel.hidden = true;
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '키워드 찾기');
+    panel.innerHTML = '<div class="fk-top"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(O.placeholder || '키워드 입력 (예: 시제, 카페)') + '" aria-label="찾을 키워드">' +
+      '<button type="button" class="fk-btn" data-fk="favhere" title="찾기 창을 열기 전 보던 곳을 즐겨찾기에 저장">★ 보던 곳 저장</button><button type="button" class="fk-btn" data-fk="close">닫기</button></div>' +
+      '<p class="fk-info" role="status"></p><div class="fk-list"></div>';
+    document.body.appendChild(panel);
+    input = panel.querySelector('input'); list = panel.querySelector('.fk-list'); info = panel.querySelector('.fk-info');
+    bar = document.createElement('div'); bar.className = 'fk-bar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '찾기 결과 이동');
+    bar.innerHTML = '<span class="fk-q"></span>' +
+      '<button type="button" class="fk-btn" data-fk="prev" aria-label="이전 결과">‹ 이전</button><span class="fk-n"></span>' +
+      '<button type="button" class="fk-btn" data-fk="next" aria-label="다음 결과">다음 ›</button>' +
+      '<button type="button" class="fk-btn" data-fk="list">목록</button>' +
+      '<button type="button" class="fk-btn" data-fk="favcur" aria-label="이곳을 즐겨찾기에 저장">★</button>' +
+      '<button type="button" class="fk-btn pri" data-fk="back">보던 곳으로</button>' +
+      '<button type="button" class="fk-btn" data-fk="stay" aria-label="여기서 계속 읽기">여기 머물기</button>';
+    document.body.appendChild(bar);
+
+    fab.addEventListener('click', open);
+    input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(search, 160); });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); search(); if (res.length) jump(0); }
+      if (e.key === 'Escape') closePanel();
+    });
+    document.addEventListener('click', function(e){
+      var b = e.target.closest('[data-fk]'); if (b){ act(b.getAttribute('data-fk')); return; }
+      var fd = e.target.closest('[data-favdel]'); if (fd){ var a = favs(); a.splice(+fd.getAttribute('data-favdel'), 1); favPut(a); search(); return; }
+      var fv = e.target.closest('[data-fav]'); if (fv){ favGo(+fv.getAttribute('data-fav')); return; }
+      var r = e.target.closest('.fk-r'); if (r) jump(+r.getAttribute('data-i'));
+    });
+    document.addEventListener('keydown', function(e){
+      var tag = (e.target.tagName || '').toLowerCase();
+      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable && panel.hidden){ e.preventDefault(); open(); }
+    });
+  }
+
+  function open(){
+    if (!back){ var tb = bar.hidden ? topBlock() : null; back = { y: window.pageYOffset, s: O.snapshot ? O.snapshot() : null, el: tb }; }
+    bar.hidden = true; panel.hidden = false; fab.hidden = true;
+    document.documentElement.style.overflow = 'hidden';
+    if (!input.value){ try { input.value = sessionStorage.getItem(KEY) || ''; } catch(e){} }
+    search(); input.focus(); input.select();
+  }
+  function closePanel(){
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    if (idx >= 0 && back){ bar.hidden = false; } else { fab.hidden = false; if (!res.length || idx < 0) back = null; }
+  }
+
+  function search(){
+    var q = low(input.value); lastQ = input.value;
+    try { sessionStorage.setItem(KEY, input.value); } catch(e){}
+    terms = q ? q.split(' ').filter(Boolean) : [];
+    res = []; idx = -1;
+    if (!terms.length){ list.innerHTML = favList(); info.textContent = '찾을 키워드를 입력하세요. 결과를 누르면 그곳으로 가고, "보던 곳으로"를 누르면 지금 보던 곳으로 돌아옵니다.'; return; }
+    var src = (O.extra || []).map(function(x){ return { label: x.label, text: x.text, href: x.href }; })
+      .concat(O.items ? O.items() : domItems());
+    src.forEach(function(it){
+      var t = low(it.text + ' ' + (it.href ? it.label : ''));
+      if (terms.every(function(term){ return t.indexOf(term) >= 0; })) res.push(it);
+    });
+    var shown = res.slice(0, 80);
+    info.textContent = res.length ? res.length + '곳에서 찾았습니다' + (res.length > 80 ? ' (앞 80곳 표시 — 키워드를 더 넣어 좁혀 보세요)' : '') : '"' + norm(input.value) + '" 이(가) 이 페이지에 없습니다.';
+    list.innerHTML = shown.map(function(it, i){
+      return '<button type="button" class="fk-r" data-i="' + i + '"><small>' + esc(it.label || '') + (it.href ? ' · 새 창' : '') + '</small>' + snippet(it.text, terms) + '</button>';
+    }).join('');
+  }
+
+  function closeOpened(){ opened.forEach(function(d){ d.open = false; }); opened = []; }
+
+  function jump(i){
+    if (i < 0 || i >= res.length) return;
+    var it = res[i];
+    if (it.href){ window.open(it.href, '_blank', 'noopener'); return; }
+    idx = i; unmark(); closeOpened();
+    panel.hidden = true; document.documentElement.style.overflow = '';
+    var el = it.go(); if (!el) return;
+    for (var d = el.parentElement; d; d = d.parentElement){ if (d.tagName === 'DETAILS' && !d.open){ d.open = true; opened.push(d); } }
+    if (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open){ el.parentElement.open = true; opened.push(el.parentElement); }
+    if (el.classList.contains('veil')) el.classList.remove('veil');
+    mark(el, terms); el.classList.add('fk-cur');
+    var hd = document.querySelector('header.top, header'), off = hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - off - Math.max(60, (window.innerHeight - off) * 0.25);
+    window.scrollTo(0, Math.max(0, y));
+    fab.hidden = true; bar.hidden = false;
+    bar.querySelector('.fk-q').textContent = (lastQ.charAt(0) === '★' ? norm(lastQ) : '찾는 말: ' + norm(lastQ) + (it.label ? ' · ' + it.label : ''));
+    bar.querySelector('.fk-n').textContent = (i + 1) + ' / ' + res.length;
+    bar.querySelector('[data-fk="prev"]').disabled = i === 0;
+    bar.querySelector('[data-fk="next"]').disabled = i === res.length - 1;
+  }
+
+  function act(a){
+    if (a === 'close') return closePanel();
+    if (a === 'prev') return jump(idx - 1);
+    if (a === 'next') return jump(idx + 1);
+    if (a === 'list'){ bar.hidden = true; panel.hidden = false; document.documentElement.style.overflow = 'hidden'; input.focus(); return; }
+    if (a === 'back'){
+      unmark(); closeOpened(); bar.hidden = true; fab.hidden = false; idx = -1;
+      var b = back; back = null;
+      if (b){ if (O.restore && b.s) O.restore(b.s); window.scrollTo(0, b.y); }
+      return;
+    }
+    if (a === 'favhere'){ if (back) favAdd(back.el, back.y, back.s); else favAdd(topBlock(), window.pageYOffset, O.snapshot ? O.snapshot() : null); if (!terms.length) search(); return; }
+    if (a === 'favcur'){ var el = document.querySelector('.fk-cur'); favAdd(el, window.pageYOffset, O.snapshot ? O.snapshot() : null); return; }
+    if (a === 'stay'){ unmark(); opened = []; bar.hidden = true; fab.hidden = false; idx = -1; back = null; }
+  }
+
+  window.FindKit = {
+    blocks: blocks, labelOf: labelOf,
+    init: function(o){
+      O = o || {};
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
+    }
+  };
+})();
+
+</script>
+<script>
+FindKit.init({});
+</script>
+<!--/findkit-->
 <style id="quest-css">
 /* 퀘스트 모드 (quest.js) — style.css 토큰만 사용. q- 접두 */
 .q-board{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
@@ -3401,307 +3777,48 @@ revSync(); applyMode(); refresh(); hashOpen(); onScroll(); fkSync();
 }
 })();
 </script>
-
-<!--findkit-->
-<script>
-/* FindKit — 페이지 안 키워드 찾기 · 바로가기 · 보던 곳으로 돌아가기 (모든 아티팩트 공용)
-   사용: FindKit.init({ bottom:0, items:fn, snapshot:fn, restore:fn, extra:[...] })
-   - items(): [{label, text, go()}] — go 는 화면을 바꾸고 보여 줄 요소를 돌려준다. 없으면 본문 DOM 을 읽는다.
-   - snapshot()/restore(s): 탭·필터 같은 화면 상태 저장/복원. 스크롤 위치는 자동 처리.
-   - extra: 늘 검색되는 바로가기 [{label, text, href}] (다른 아티팩트 링크 등).
-   - 즐겨찾기(★): 보던 곳·찾은 곳을 여러 개 저장(localStorage). 빈 검색창 아래 목록에서 다시 간다. */
+<!--cx--><script>
+(function(){var CX={
+l1:v=>{const f=[0,1,2,5].filter(x=>x>=v).length,m=[3,4,6,8].filter(x=>x<v).length;return `k = ${v}: 정상을 스팸으로 ${f}통, 놓친 스팸 ${m}통<br>틀린 합 <b>${f+m}통</b>. `+(v==0?'전부 스팸이라 부른다':v==9?'전부 정상이라 부른다':v==3?'여기가 가장 적다':v<3?'기준이 낮아 정상을 많이 잡는다':'기준이 높아 스팸을 놓친다')},
+l2:v=>{const w=v/100,b=9*(1-w)**2,s=8*w*w;return `편향² ${b.toFixed(2)} + 분산 ${s.toFixed(2)} = <b>${(b+s).toFixed(2)}</b><br>`+(v==0?'단순한 모델만. 치우침이 전부다':v==100?'복잡한 모델만. 흔들림이 전부다':v>=50&&v<=55?'이 근처가 가장 작다':v<50?'아직 치우침이 크다':'흔들림이 커진다')},
+l3:v=>{v=+v;const r=b=>(b/(1+v)).toFixed(2),l=b=>{const x=b-v/2;return x<1e-9?'<b>0</b>':x.toFixed(2)};return `λ = ${v.toFixed(1)}<br>릿지: 3은 ${r(3)}, 0.4는 ${r(0.4)}<br>라쏘: 3은 ${l(3)}, 0.4는 ${l(0.4)}<br>`+(v==0?'벌점이 없으면 원래 값 그대로다':v<0.8?'아직 둘 다 살아 있다':v<6?'라쏘는 작은 계수를 지웠다':'라쏘는 둘 다 지웠다. 벌점이 너무 세다')},
+l4:v=>{const p=v/100,o=p/(1-p),q=2*p/(1+p),f=x=>x<1?x.toFixed(3):x.toFixed(2);return `오즈 ${f(o)} → ${f(2*o)}<br>확률 ${v}% → <b>${(q*100).toFixed(1)}%</b> (${(q/p).toFixed(2)}배)<br>`+(v<=10?'드문 일이라 확률도 2배 가까이 된다':v<70?'2배에 못 미친다':'이미 높아서 조금만 오른다')},
+l5:v=>{const s=Math.pow(0.1,1/v)*100;return `특성 ${v}개: 눈금마다 <b>${s.toFixed(1)}%</b>를 봐야 한다<br>`+(s<15?'정말 가까운 이웃이다':s<50?'아직 이웃이라 할 만하다':s<90?'이웃이라기엔 너무 넓다':'눈금의 거의 끝에서 끝까지다')},
+l6:v=>{v=+v;let s=0;for(let k=(v+1)/2;k<=v;k++){let c=1;for(let i=1;i<=k;i++)c=c*(v-k+i)/i;s+=c*0.7**k*0.3**(v-k)}return `${v}그루가 따로 틀리면 <b>${(s*100).toFixed(1)}%</b><br>모두 똑같이 틀리면 70%<br>`+(v==1?'한 그루뿐이라 그대로다':v<=11?'빠르게 좋아진다':v<=25?'좋아지는 폭이 줄어든다':'더 늘려도 거의 그대로다')},
+l7:v=>{const X=[1,2,6,7,12];let c=[1,+v],g;for(let t=0;t<20;t++){g=[[],[]];X.forEach(x=>g[Math.abs(x-c[0])<=Math.abs(x-c[1])?0:1].push(x));c=g.map(a=>a.reduce((s,x)=>s+x,0)/a.length)}const e=g.reduce((s,a,j)=>s+a.reduce((u,x)=>u+(x-c[j])**2,0),0);return `처음 1, ${v} → 묶음 {${g[0].join(', ')}} {${g[1].join(', ')}}<br>SSE <b>${e.toFixed(2)}</b>. `+(e<22?'이 다섯 점에서 가장 좋은 묶음이다':'덜 좋은 곳에서 멈췄다')},
+l8:v=>{const m=0.95**v*100;return `${v}번 뽑아 상위 5%를 만날 확률 <b>${(100-m).toFixed(1)}%</b><br>`+(v<14?'아직 못 만날 때가 더 많다':v<59?'만날 때가 더 많다':v<=70?'95%를 넘었다':'더 뽑아도 조금씩만 오른다')},
+l9:v=>{v=+v;const h=(P,t)=>{if(P.length<2)return 0;const s=P[P.length-1]-P[0];let e=1;for(let i=1;i<P.length;i++){const L=P.slice(0,i);e+=(P[i]-P[i-1])/s*h(L.includes(t)?L:P.slice(i),t)}return e},P=[1,2,3,4,v];return `점 ${v}, 첫 칼에 혼자 될 확률 <b>${((v-4)/(v-1)*100).toFixed(1)}%</b><br>평균 칼질: 점 ${v}: ${h(P,v).toFixed(2)}번, 점 3: ${h(P,3).toFixed(2)}번<br>`+(v==5?'간격이 고르니 아직 튀는 점이 아니다':v<12?'조금 떨어져 있다':'금방 떨어져 나온다. 이상으로 볼 만하다')},
+l10:v=>{const w=v/100,a=(81/87*(1-w)+192/263*w)*100,b=(234/270*(1-w)+55/80*w)*100;return `A 전체 <b>${a.toFixed(1)}%</b>, 실제 B 전체 82.6%<br>B도 같은 비율이었다면 ${b.toFixed(1)}%<br>`+(v==0?'작은 결석만 맡으면 A의 성공률은 93.1%다':v==100?'큰 결석만 맡으면 73.0%까지 내려간다':v<=52?'실제 B보다 높다':'실제 B보다 낮아 보인다. 순위가 뒤집혔다')}};
 (function(){
-  if (window.FindKit) return;
-  var CSS = '' +
-  '.fk-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + var(--fk-b,0px) + env(safe-area-inset-bottom,0px));z-index:60;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 14px var(--f-body,system-ui,sans-serif);border-radius:999px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}' +
-  '.fk-panel{position:fixed;inset:0;z-index:70;background:var(--bg,Canvas);color:var(--ink,CanvasText);display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif);padding-top:env(safe-area-inset-top,0px)}' +
-  '.fk-top{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line,#ccd);background:var(--surface,Canvas)}' +
-  '.fk-top input{flex:1;min-width:0;font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--bg,Canvas);color:inherit}' +
-  '.fk-btn{border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);font:600 13px var(--f-body,system-ui,sans-serif);border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}' +
-  '.fk-btn.pri{background:var(--accent,var(--a1,#2C4FE0));border-color:var(--accent,var(--a1,#2C4FE0));color:#fff}' +
-  '.fk-btn:disabled{opacity:.45;cursor:default}' +
-  '.fk-info{margin:0;padding:8px 16px;font-size:13px;color:var(--muted,GrayText)}' +
-  '.fk-list{flex:1;overflow:auto;padding:0 max(14px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}' +
-  '.fk-r{display:block;width:100%;text-align:left;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--ink,CanvasText);border-radius:10px;padding:9px 12px;font:15px/1.5 var(--f-body,system-ui,sans-serif);cursor:pointer}' +
-  '.fk-r small{display:block;font-size:12px;font-weight:600;color:var(--accent,var(--a1,#2C4FE0));margin-bottom:2px}' +
-  '.fk-r mark,.fk-hit{background:#ffe066;color:#111;border-radius:2px;padding:0 1px}' +
-  '.fk-cur{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:3px;border-radius:4px}' +
-  '.fk-bar{position:fixed;left:0;right:0;bottom:calc(var(--fk-b,0px));z-index:65;background:var(--surface,Canvas);color:var(--ink,CanvasText);border-top:2px solid var(--accent,var(--a1,#2C4FE0));box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-body,system-ui,sans-serif)}' +
-  '.fk-bar .fk-n{font:600 13px var(--f-mono,ui-monospace,monospace);min-width:52px;text-align:center}' +
-  '.fk-bar .fk-q{flex:1 1 100%;font-size:12px;color:var(--muted,GrayText);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-  '.fk-fab:focus-visible,.fk-btn:focus-visible,.fk-r:focus-visible{outline:3px solid var(--accent,var(--a1,#2C4FE0));outline-offset:2px}' +
-  '.fk-fab[hidden],.fk-panel[hidden],.fk-bar[hidden]{display:none!important}' +
-  '.fk-favh{margin:6px 0 2px;font:700 14px var(--f-body,system-ui,sans-serif)}' +
-  '.fk-fr{display:flex;gap:6px;align-items:stretch}.fk-fr .fk-r{flex:1;min-width:0}' +
-  '.fk-fr .fk-del{flex:none;border:1px solid var(--line,#ccd);background:var(--surface,Canvas);color:var(--muted,GrayText);border-radius:10px;padding:0 12px;font-size:16px;cursor:pointer}' +
-  '.fk-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + var(--fk-b,0px));z-index:80;background:var(--ink,#222);color:var(--bg,#fff);padding:8px 14px;border-radius:999px;font:600 13px var(--f-body,system-ui,sans-serif);pointer-events:none}' +
-  '@media print{.fk-fab,.fk-bar,.fk-panel{display:none!important}}';
-
-  var BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,td,th,pre,summary,figcaption,blockquote,.script,.qen,.uses,.switch,.room';
-  var SKIP = 'script,style,noscript,#toc,nav,.fk-panel,.fk-bar,.fk-fab,.resume,.rec-tools,[aria-hidden="true"]';
-
-  function norm(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
-  function low(s){ return norm(s).toLowerCase(); }
-  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-  /* 본문에서 검색 단위 블록 모으기: 안쪽(가장 작은) 블록만 */
-  function blocks(root){
-    root = root || document.querySelector('main') || document.body;
-    var all = Array.prototype.slice.call(root.querySelectorAll(BLOCK));
-    return all.filter(function(el){
-      if (el.closest(SKIP)) return false;
-      var h = el.closest('[hidden]'); if (h && h !== root) return false;
-      if (!norm(el.textContent)) return false;
-      /* 안에 다른 블록이 있으면 그 블록이 대신 잡히므로 제외 (단, 자기 글자가 따로 있으면 유지) */
-      var inner = el.querySelector(BLOCK);
-      if (inner && !el.matches('summary,h1,h2,h3,h4,h5')){
-        var own = ''; el.childNodes.forEach(function(n){ if (n.nodeType === 3) own += n.textContent; });
-        if (!norm(own)) return false;
-      }
-      return true;
-    });
-  }
-  /* 블록이 속한 곳 이름 (섹션 제목 · 접힌 주제 이름) */
-  function labelOf(el){
-    var parts = [], d = el.closest('details');
-    var sec = el.closest('section,article,.card,.sec');
-    if (sec){
-      var h = sec.querySelector('h2,h3,h4');
-      var n = sec.querySelector('.lnum');
-      if (h && h !== el) parts.push((n ? norm(n.textContent) + ' · ' : '') + norm(h.textContent));
-    }
-    if (d){ var s = d.querySelector('summary'); if (s && s !== el && !s.contains(el)){ var tn = s.querySelector('.tname'); parts.push(norm((tn || s).textContent).slice(0, 40)); } }
-    if (!parts.length){
-      var prev = el, hh = null;
-      while (prev && !hh){
-        var p = prev.previousElementSibling;
-        while (p){ if (/^H[1-4]$/.test(p.tagName)){ hh = p; break; } var q = p.querySelector && p.querySelector('h2,h3'); if (q){ hh = q; break; } p = p.previousElementSibling; }
-        prev = prev.parentElement;
-      }
-      if (hh && hh !== el) parts.push(norm(hh.textContent));
-    }
-    return parts.join(' › ').slice(0, 80) || '본문';
-  }
-
-  function domItems(){
-    return blocks().map(function(el){ return { label: labelOf(el), text: el.textContent, go: function(){ return el; } }; });
-  }
-
-  /* 화면에 하이라이트 */
-  function unmark(){
-    Array.prototype.forEach.call(document.querySelectorAll('mark.fk-hit'), function(m){
-      var p = m.parentNode; if (!p) return; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.fk-cur'), function(e){ e.classList.remove('fk-cur'); });
-  }
-  function mark(el, terms){
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
-    while ((n = w.nextNode())) nodes.push(n);
-    nodes.forEach(function(t){
-      var s = t.nodeValue, ls = s.toLowerCase(), hits = [];
-      terms.forEach(function(term){ var i = 0; while ((i = ls.indexOf(term, i)) >= 0){ hits.push([i, i + term.length]); i += term.length; } });
-      if (!hits.length) return;
-      hits.sort(function(a,b){ return a[0]-b[0]; });
-      var frag = document.createDocumentFragment(), pos = 0;
-      hits.forEach(function(h){
-        if (h[0] < pos) return;
-        frag.appendChild(document.createTextNode(s.slice(pos, h[0])));
-        var m = document.createElement('mark'); m.className = 'fk-hit'; m.textContent = s.slice(h[0], h[1]); frag.appendChild(m);
-        pos = h[1];
-      });
-      frag.appendChild(document.createTextNode(s.slice(pos)));
-      t.parentNode.replaceChild(frag, t);
-    });
-  }
-  function snippet(text, terms){
-    var t = norm(text), lt = t.toLowerCase(), i = lt.indexOf(terms[0]); if (i < 0) i = 0;
-    var a = Math.max(0, i - 30), b = Math.min(t.length, i + terms[0].length + 60);
-    var s = (a ? '…' : '') + t.slice(a, b) + (b < t.length ? '…' : '');
-    var h = esc(s);
-    terms.forEach(function(term){
-      var re = new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-      h = h.replace(re, function(x){ return '<mark>' + x + '</mark>'; });
-    });
-    return h;
-  }
-
-  var O = {}, panel, input, list, info, bar, fab, res = [], idx = -1, terms = [], back = null, opened = [], timer = null, lastQ = '';
-  var KEY = 'findkit:' + location.pathname;
-  var FT = document.querySelector('meta[name="findkit-title"]');
-  var FKEY = 'findkit-fav:' + location.pathname + '|' + ((FT && FT.getAttribute('content')) || document.title || '');
-
-  /* ── 즐겨찾기 ── {t:이름, k:블록 글자 앞부분, y, s:snapshot, d:날짜} */
-  function favs(){ try { return JSON.parse(localStorage.getItem(FKEY) || '[]') || []; } catch(e){ return []; } }
-  function favPut(a){ try { localStorage.setItem(FKEY, JSON.stringify(a)); return true; } catch(e){ return false; } }
-  function keyOf(el){ return norm(el.textContent).slice(0, 100); }
-  function headOff(){ var hd = document.querySelector('header.top, header'); return hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0; }
-  function topBlock(){
-    var off = headOff(), bs = blocks();
-    for (var i = 0; i < bs.length; i++){ var r = bs[i].getBoundingClientRect(); if (r.height && r.bottom > off + 8 && r.top < window.innerHeight) return bs[i]; }
-    return null;
-  }
-  function toast(msg){
-    var t = document.createElement('div'); t.className = 'fk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
-    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 1800);
-  }
-  function favAdd(el, y, snap){
-    var a = favs(), k = el ? keyOf(el) : '';
-    var t = el ? (labelOf(el) + ' — ' + norm(el.textContent).slice(0, 40)) : ('위치 ' + Math.round(y));
-    if (a.some(function(f){ return k ? f.k === k : Math.abs(f.y - y) < 40; })){ toast('이미 즐겨찾기에 있습니다'); return; }
-    a.unshift({ t: t, k: k, y: Math.round(y), s: snap || null, d: new Date().toISOString().slice(0, 10) });
-    toast(favPut(a.slice(0, 50)) ? '★ 즐겨찾기에 저장했습니다' : '이 화면에서는 저장할 수 없습니다');
-  }
-  function favList(){
-    var a = favs();
-    if (!a.length) return '<p class="fk-info">★ 즐겨찾기가 비어 있습니다. 위 "★ 보던 곳 저장"이나 찾은 곳에서 "★"를 누르면 여기에 모입니다.</p>';
-    return '<p class="fk-favh">★ 즐겨찾기 ' + a.length + '</p>' + a.map(function(f, i){
-      return '<div class="fk-fr"><button type="button" class="fk-r" data-fav="' + i + '"><small>' + esc(f.d || '') + '</small>' + esc(f.t || '') + '</button>' +
-        '<button type="button" class="fk-del" data-favdel="' + i + '" aria-label="즐겨찾기에서 빼기: ' + esc(f.t || '') + '">×</button></div>';
-    }).join('');
-  }
-  function favGo(i){
-    var f = favs()[i]; if (!f) return;
-    var hit = null;
-    if (f.k){
-      if (O.restore && f.s) O.restore(f.s);
-      var src = O.items ? O.items() : domItems();
-      for (var j = 0; j < src.length && !hit; j++){ if (!src[j].href && norm(src[j].text).slice(0, 100) === f.k) hit = src[j]; }
-    }
-    if (hit){ res = [hit]; terms = []; lastQ = '★ ' + (f.t || ''); jump(0); return; }
-    idx = 0; res = []; unmark(); closeOpened();
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    if (O.restore && f.s) O.restore(f.s);
-    window.scrollTo(0, f.y || 0);
-    fab.hidden = true; bar.hidden = false;
-    bar.querySelector('.fk-q').textContent = '★ ' + (f.t || '');
-    bar.querySelector('.fk-n').textContent = '';
-    bar.querySelector('[data-fk="prev"]').disabled = true; bar.querySelector('[data-fk="next"]').disabled = true;
-  }
-
-  function ui(){
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    if (O.bottom) document.documentElement.style.setProperty('--fk-b', O.bottom + 'px');
-    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fk-fab';
-    fab.textContent = '찾기 ★'; fab.setAttribute('aria-label', '키워드 찾기와 즐겨찾기 (단축키 /)');
-    document.body.appendChild(fab);
-    panel = document.createElement('div'); panel.className = 'fk-panel'; panel.hidden = true;
-    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '키워드 찾기');
-    panel.innerHTML = '<div class="fk-top"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(O.placeholder || '키워드 입력 (예: 시제, 카페)') + '" aria-label="찾을 키워드">' +
-      '<button type="button" class="fk-btn" data-fk="favhere" title="찾기 창을 열기 전 보던 곳을 즐겨찾기에 저장">★ 보던 곳 저장</button><button type="button" class="fk-btn" data-fk="close">닫기</button></div>' +
-      '<p class="fk-info" role="status"></p><div class="fk-list"></div>';
-    document.body.appendChild(panel);
-    input = panel.querySelector('input'); list = panel.querySelector('.fk-list'); info = panel.querySelector('.fk-info');
-    bar = document.createElement('div'); bar.className = 'fk-bar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '찾기 결과 이동');
-    bar.innerHTML = '<span class="fk-q"></span>' +
-      '<button type="button" class="fk-btn" data-fk="prev" aria-label="이전 결과">‹ 이전</button><span class="fk-n"></span>' +
-      '<button type="button" class="fk-btn" data-fk="next" aria-label="다음 결과">다음 ›</button>' +
-      '<button type="button" class="fk-btn" data-fk="list">목록</button>' +
-      '<button type="button" class="fk-btn" data-fk="favcur" aria-label="이곳을 즐겨찾기에 저장">★</button>' +
-      '<button type="button" class="fk-btn pri" data-fk="back">보던 곳으로</button>' +
-      '<button type="button" class="fk-btn" data-fk="stay" aria-label="여기서 계속 읽기">여기 머물기</button>';
-    document.body.appendChild(bar);
-
-    fab.addEventListener('click', open);
-    input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(search, 160); });
-    input.addEventListener('keydown', function(e){
-      if (e.key === 'Enter'){ e.preventDefault(); search(); if (res.length) jump(0); }
-      if (e.key === 'Escape') closePanel();
-    });
-    document.addEventListener('click', function(e){
-      var b = e.target.closest('[data-fk]'); if (b){ act(b.getAttribute('data-fk')); return; }
-      var fd = e.target.closest('[data-favdel]'); if (fd){ var a = favs(); a.splice(+fd.getAttribute('data-favdel'), 1); favPut(a); search(); return; }
-      var fv = e.target.closest('[data-fav]'); if (fv){ favGo(+fv.getAttribute('data-fav')); return; }
-      var r = e.target.closest('.fk-r'); if (r) jump(+r.getAttribute('data-i'));
-    });
-    document.addEventListener('keydown', function(e){
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable && panel.hidden){ e.preventDefault(); open(); }
-    });
-  }
-
-  function open(){
-    if (!back){ var tb = bar.hidden ? topBlock() : null; back = { y: window.pageYOffset, s: O.snapshot ? O.snapshot() : null, el: tb }; }
-    bar.hidden = true; panel.hidden = false; fab.hidden = true;
-    document.documentElement.style.overflow = 'hidden';
-    if (!input.value){ try { input.value = sessionStorage.getItem(KEY) || ''; } catch(e){} }
-    search(); input.focus(); input.select();
-  }
-  function closePanel(){
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    if (idx >= 0 && back){ bar.hidden = false; } else { fab.hidden = false; if (!res.length || idx < 0) back = null; }
-  }
-
-  function search(){
-    var q = low(input.value); lastQ = input.value;
-    try { sessionStorage.setItem(KEY, input.value); } catch(e){}
-    terms = q ? q.split(' ').filter(Boolean) : [];
-    res = []; idx = -1;
-    if (!terms.length){ list.innerHTML = favList(); info.textContent = '찾을 키워드를 입력하세요. 결과를 누르면 그곳으로 가고, "보던 곳으로"를 누르면 지금 보던 곳으로 돌아옵니다.'; return; }
-    var src = (O.extra || []).map(function(x){ return { label: x.label, text: x.text, href: x.href }; })
-      .concat(O.items ? O.items() : domItems());
-    src.forEach(function(it){
-      var t = low(it.text + ' ' + (it.href ? it.label : ''));
-      if (terms.every(function(term){ return t.indexOf(term) >= 0; })) res.push(it);
-    });
-    var shown = res.slice(0, 80);
-    info.textContent = res.length ? res.length + '곳에서 찾았습니다' + (res.length > 80 ? ' (앞 80곳 표시 — 키워드를 더 넣어 좁혀 보세요)' : '') : '"' + norm(input.value) + '" 이(가) 이 페이지에 없습니다.';
-    list.innerHTML = shown.map(function(it, i){
-      return '<button type="button" class="fk-r" data-i="' + i + '"><small>' + esc(it.label || '') + (it.href ? ' · 새 창' : '') + '</small>' + snippet(it.text, terms) + '</button>';
-    }).join('');
-  }
-
-  function closeOpened(){ opened.forEach(function(d){ d.open = false; }); opened = []; }
-
-  function jump(i){
-    if (i < 0 || i >= res.length) return;
-    var it = res[i];
-    if (it.href){ window.open(it.href, '_blank', 'noopener'); return; }
-    idx = i; unmark(); closeOpened();
-    panel.hidden = true; document.documentElement.style.overflow = '';
-    var el = it.go(); if (!el) return;
-    for (var d = el.parentElement; d; d = d.parentElement){ if (d.tagName === 'DETAILS' && !d.open){ d.open = true; opened.push(d); } }
-    if (el.tagName === 'SUMMARY' && el.parentElement && !el.parentElement.open){ el.parentElement.open = true; opened.push(el.parentElement); }
-    if (el.classList.contains('veil')) el.classList.remove('veil');
-    mark(el, terms); el.classList.add('fk-cur');
-    var hd = document.querySelector('header.top, header'), off = hd && getComputedStyle(hd).position.match(/sticky|fixed/) ? hd.offsetHeight : 0;
-    var y = el.getBoundingClientRect().top + window.pageYOffset - off - Math.max(60, (window.innerHeight - off) * 0.25);
-    window.scrollTo(0, Math.max(0, y));
-    fab.hidden = true; bar.hidden = false;
-    bar.querySelector('.fk-q').textContent = (lastQ.charAt(0) === '★' ? norm(lastQ) : '찾는 말: ' + norm(lastQ) + (it.label ? ' · ' + it.label : ''));
-    bar.querySelector('.fk-n').textContent = (i + 1) + ' / ' + res.length;
-    bar.querySelector('[data-fk="prev"]').disabled = i === 0;
-    bar.querySelector('[data-fk="next"]').disabled = i === res.length - 1;
-  }
-
-  function act(a){
-    if (a === 'close') return closePanel();
-    if (a === 'prev') return jump(idx - 1);
-    if (a === 'next') return jump(idx + 1);
-    if (a === 'list'){ bar.hidden = true; panel.hidden = false; document.documentElement.style.overflow = 'hidden'; input.focus(); return; }
-    if (a === 'back'){
-      unmark(); closeOpened(); bar.hidden = true; fab.hidden = false; idx = -1;
-      var b = back; back = null;
-      if (b){ if (O.restore && b.s) O.restore(b.s); window.scrollTo(0, b.y); }
+  'use strict';
+  var D = document;
+  D.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.cx-strip a');
+    if (!a) return;
+    var t = D.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    var h = D.querySelector('.cx-hit');
+    if (h) h.classList.remove('cx-hit');
+    t.classList.add('cx-hit');
+    for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    var les = t.closest('.lesson');
+    if (t.closest('.q-fold') && D.body.classList.contains('q-fast') && !les.classList.contains('q-open')){
+      /* 접힌 문단: 주소(#)를 바꾸면 퀘스트 엔진이 펼치고 단추 글도 고친다 */
+      if (location.hash === a.getAttribute('href')) history.replaceState(null, '', location.pathname + location.search);
       return;
     }
-    if (a === 'favhere'){ if (back) favAdd(back.el, back.y, back.s); else favAdd(topBlock(), window.pageYOffset, O.snapshot ? O.snapshot() : null); if (!terms.length) search(); return; }
-    if (a === 'favcur'){ var el = document.querySelector('.fk-cur'); favAdd(el, window.pageYOffset, O.snapshot ? O.snapshot() : null); return; }
-    if (a === 'stay'){ unmark(); opened = []; bar.hidden = true; fab.hidden = false; idx = -1; back = null; }
-  }
-
-  window.FindKit = {
-    blocks: blocks, labelOf: labelOf,
-    init: function(o){
-      O = o || {};
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
-    }
-  };
+    e.preventDefault();
+    t.scrollIntoView({ block: 'start' });
+  });
+  Object.keys(CX).forEach(function(k){
+    var p = D.querySelector('.cx-play[data-cx="' + k + '"]');
+    if (!p) return;
+    var i = p.querySelector('input'), o = p.querySelector('output');
+    function draw(){ o.innerHTML = CX[k](+i.value); }
+    i.addEventListener('input', draw);
+    draw();
+  });
 })();
-
-</script>
-<script>
-FindKit.init({});
-</script>
-<!--/findkit-->
-</body>
+})();
+</script><!--/cx--></body>
 </html>
