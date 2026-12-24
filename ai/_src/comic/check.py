@@ -10,14 +10,15 @@ sys.stdout.reconfigure(encoding="utf-8")
 slug = sys.argv[1]
 shots = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
 ROOT = pathlib.Path(__file__).parents[2]
-ALONE = {"aidlc": "ai-dlc/ai-dlc.html", "tracekpi": "ai-native-kpi/trace-kpi.html", "splunk": "splunk/splunk.html"}  # 조립 원본 없이 페이지가 곧 원문인 책
+ALONE = {"aidlc": "ai-dlc/ai-dlc.html", "tracekpi": "ai-native-kpi/trace-kpi.html", "splunk": "splunk/splunk.html",
+         "aspice": "aspice/aspice40.html", "cyber": "aspice/cybersecurity.html"}  # 조립 원본 없이 페이지가 곧 원문인 책
 page = ROOT.parent / ALONE[slug] if slug in ALONE else ROOT / f"{slug}.html"
 doc = page.read_text(encoding="utf-8")
 src = comickit.strip(doc)
 bad = []
-lessons = [m.group(1) for m in re.finditer(r'<section class="lesson[^"]*" id="(l\d+)">.*?</section>', doc, re.S) if "cx-strip" in m.group(0)]
+lessons = [m.group(1) for m in re.finditer(r'<section class="lesson[^"]*" id="([lc]\d+)">.*?</section>', doc, re.S) if "cx-strip" in m.group(0)]
 SEC = r'<(?:section|header|footer).*?</(?:section|header|footer)>'
-body = comickit.strip(subprocess.run(["git", "show", "HEAD:" + ALONE[slug]], cwd=ROOT.parent, capture_output=True, check=True).stdout.decode("utf-8")) \
+body = comickit.strip(subprocess.run(["git", "show", "HEAD:./" + page.name], cwd=page.parent, capture_output=True, check=True).stdout.decode("utf-8")) \
     if slug in ALONE else (ROOT / ("rag-src/body.html" if slug == "rag" else f"_src/{slug}.body.html")).read_text(encoding="utf-8")  # rag 는 rag-src/build.py 로 만든다
 if re.findall(SEC, body, re.S) != re.findall(SEC, src, re.S)[:len(re.findall(SEC, body, re.S))]:
     print("NOTE 본문 조각과 페이지 섹션이 다름 (조립 단계의 변환인지 확인)")
