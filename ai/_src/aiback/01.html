@@ -179,7 +179,7 @@ srv.shutdown()</code></pre>
 content-type: application/json
 content-length: 22
 
-{"error": "not found"}</pre></div><p>해설: 첫 줄의 404 가 핵심입니다. 호출한 쪽은 본문을 해석하기 전에 상태 코드로 분기합니다. 헤더 이름 대소문자는 서버마다 다르지만 HTTP 에서는 구분하지 않습니다.</p></details>
+{"error": "not found"}</pre></div><p>해설: 첫 줄의 404 가 핵심입니다. 호출한 쪽은 본문을 해석하기 전에 상태 코드로 분기합니다. 헤더 이름 대소문자는 서버마다 다르지만 HTTP 에서는 구분하지 않습니다. 이 레슨의 연습 서버는 Content-Type 을 붙이지 않아 그 줄이 없고, 첫 줄도 HTTP/1.0 으로 시작합니다.</p></details>
       <p><b>예시 2</b> 같은 자원에 POST 를 보냈는데 서버가 405 를 돌려주는 경우를 봅니다.</p>
       <pre class="code">curl -i -X POST http://localhost:8000/health</pre>
       <ol class="walk">

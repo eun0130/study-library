@@ -15,7 +15,7 @@
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">감독자(supervisor)</span> 구조는 한 에이전트가 일을 나누고 워커에게 위임하고 결과를 합치는 중앙 집중형입니다. 이외에 감독자 아래 또 감독자가 있는 계층형, 에이전트끼리 직접 주고받는 네트워크(피어)형이 있습니다. 대화의 주도권을 다른 에이전트에게 통째로 넘기는 것은 <span class="term">핸드오프(handoff)</span>라고 부릅니다. 일의 구조가 분명하면 중앙형이 통제하기 쉽습니다.</li>
-      <li><span class="term">신뢰성 부품</span>: <span class="term">재시도(retry)</span>는 일시 오류에만 하고 간격을 늘려(지수 백오프) 부담을 줍니다. 재시도해도 안전하려면 작업이 <span class="term">멱등(idempotent)</span>해야 합니다(두 번 해도 한 번 한 결과). <span class="term">타임아웃</span>은 한 작업이 전체를 붙잡지 못하게 하고, <span class="term">예산 상한</span>(단계·토큰·비용)은 폭주를 막습니다.</li>
+      <li><span class="term">신뢰성 부품</span>: <span class="term">재시도(retry)</span>는 일시 오류에만 하고 간격을 늘려(지수 백오프) 상대 서버의 부담을 줄입니다. 재시도해도 안전하려면 작업이 <span class="term">멱등(idempotent)</span>해야 합니다(두 번 해도 한 번 한 결과). <span class="term">타임아웃</span>은 한 작업이 전체를 붙잡지 못하게 하고, <span class="term">예산 상한</span>(단계·토큰·비용)은 폭주를 막습니다.</li>
       <li><span class="term">병렬과 합치기</span>: 서로 독립인 하위 작업을 동시에 돌리는 <span class="term">팬아웃(fan-out)</span>과 결과를 모으는 <span class="term">팬인(fan-in)</span>이 기본 틀입니다. 일부가 실패해도 성공한 부분으로 계속할지(부분 성공), 전체를 실패로 볼지 미리 정해야 합니다.</li>
     </ol>
   </div>
@@ -147,9 +147,10 @@ def worker(inp: dict):
         <li><code>add_conditional_edges(START, fan_out)</code> 라우팅 함수가 Send 목록을 돌려주면 병렬 실행이 시작됩니다(그래프 연결 코드는 생략).</li>
       </ol>
       <p class="ask"><b>결과 예측</b> topics 가 ["RAG", "HNSW", "MCP"] 일 때 notes 에는 몇 개가 쌓이고, 리듀서를 지우면 어떻게 될까요?</p>
-      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">리듀서 있음: notes 3개(순서는 실행 완료 순서에 좌우될 수 있음)
-리듀서 없음: 같은 키를 동시에 쓰려 해 오류이거나
-             마지막 값만 남음(버전·설정에 따라 다름)</pre></div><p>해설: 병렬 노드가 같은 키를 쓸 때는 합치는 규칙이 반드시 필요합니다. 순서 의존이 있는 결과는 항목 번호를 함께 담아 나중에 정렬하세요.</p></details>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">리듀서 있음: notes 3개
+  (끝난 순서가 아니라 보낸 순서)
+리듀서 없음: InvalidUpdateError 로 멈춤
+  (한 단계에 한 키로 값이 여럿 옴)</pre></div><p>해설: 병렬 노드가 같은 키를 쓸 때는 합치는 규칙이 반드시 필요합니다. 두 결과는 LangGraph 1.3.6 에서 확인했습니다(2026-12-25). 순서가 중요한 결과는 버전이 바뀌어도 안전하도록 항목 번호를 함께 담으세요.</p></details>
       <p><b>예시 2</b> 감독자 노드가 다음 칸과 상태 변경을 함께 돌려주는 Command 입니다.</p>
       <pre class="code">from typing import Literal
 from langgraph.types import Command

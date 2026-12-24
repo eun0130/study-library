@@ -56,7 +56,7 @@ with mlflow.start_run(run_name="rf-baseline"):
 
 df = mlflow.search_runs(order_by=["metrics.auc_test DESC"])</code></pre>
     <p>위 코드는 실행 확인 못 함(MLflow 서버 필요). <span class="mono">autolog</span> 가 라이브러리 호출을 보고 파라미터와 지표를 대신 적고, <span class="mono">search_runs</span> 는 기록을 표(DataFrame)로 돌려줍니다. 서버는 <span class="mono">mlflow server --host 127.0.0.1 --port 5000</span> 으로 띄우고 화면에서 실행 비교를 봅니다. 함수 이름과 인자는 버전마다 달라질 수 있어 공식 문서에서 버전 확인하세요.</p>
-    <div class="note"><b>MLflow 3 에서 달라진 두 가지(2026-12 확인, 최신은 3.18 대)</b> (1) 3.7.0 부터 추적 서버의 기본 저장소가 폴더(<span class="mono">./mlruns</span>)에서 SQLite 파일(<span class="mono">sqlite:///mlflow.db</span>)로 바뀌었습니다. 옛 글의 "mlruns 폴더가 생깁니다"와 다르게 보여도 정상입니다. 여러 사람이 쓰는 서버는 PostgreSQL 같은 DB 를 권합니다. (2) 모델을 기록할 때 <span class="mono">log_model</span> 의 <span class="mono">artifact_path</span> 인자 대신 <span class="mono">name</span> 을 씁니다. 추적 서버 화면에는 기본으로 로그인이 없으므로 인터넷에 그대로 열어 두지 않습니다.</div>
+    <div class="note"><b>MLflow 3 에서 달라진 두 가지(2026-12-25 확인, 최신은 3.19 대)</b> (1) 3.7.0 부터 추적 서버의 기본 저장소가 폴더(<span class="mono">./mlruns</span>)에서 SQLite 파일(<span class="mono">sqlite:///mlflow.db</span>)로 바뀌었습니다. 옛 글의 "mlruns 폴더가 생깁니다"와 다르게 보여도 정상입니다. 여러 사람이 쓰는 서버는 PostgreSQL 같은 DB 를 권합니다. (2) 모델을 기록할 때 <span class="mono">log_model</span> 의 <span class="mono">artifact_path</span> 인자 대신 <span class="mono">name</span> 을 씁니다. 추적 서버 화면에는 기본으로 로그인이 없으므로 인터넷에 그대로 열어 두지 않습니다.</div>
     <pre class="code"><code>mlflow.register_model(model_uri, "churn")
 c = mlflow.MlflowClient()
 c.set_registered_model_alias("churn", "champion", 3)
@@ -164,7 +164,7 @@ git status --short</pre>
       </ol>
       <p class="ask"><b>결과 예측</b> Git 이 "추가할 새 파일"로 보여 주는 것은 무엇일까요? data/train.csv 자체는?</p>
       <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">?? data/.gitignore
-?? data/train.csv.dvc</pre></div><p>해설: 작은 포인터 파일 train.csv.dvc 와 원본을 무시하는 .gitignore 만 Git 에 올라갑니다. 수 GB 원본은 Git 이 아니라 dvc push 로 원격 저장소에 갑니다. 출력 모양은 설정과 버전에 따라 조금 다를 수 있습니다.</p></details>
+?? data/train.csv.dvc</pre></div><p>해설: 작은 포인터 파일 train.csv.dvc 와 원본을 무시하는 .gitignore 만 Git 에 올라갑니다. 수 GB 원본은 Git 이 아니라 dvc push 로 원격 저장소에 갑니다. data 폴더에 Git 이 이미 추적하는 파일이 하나도 없으면 두 줄 대신 <code>?? data/</code> 한 줄로 묶여 나옵니다. <code>git status --short -uall</code> 을 쓰면 파일별로 보입니다.</p></details>
     </div>
   </div>
 

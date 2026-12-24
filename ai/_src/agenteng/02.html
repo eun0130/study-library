@@ -125,7 +125,7 @@ try:
 except KeyError as e:
     print("계획 실행 실패, 없는 키:", e)</code></pre><span class="out">예상 결과: 계획 실행 실패, 없는 키: '배'</span></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 5단계 뒤에 react() 를 호출해 보세요. policy 가 "배"를 찾다 KeyError 로 멈춥니다. 도구가 오류를 관찰로 돌려주도록 lookup 을 고치면 ReAct 가 다른 행동을 고를 기회가 생깁니다.</p>
+      <p class="try"><b>바꿔 보기</b> 5단계 뒤에 react() 를 호출해 보세요. policy 가 "배"를 찾다 KeyError 로 멈춥니다. 도구가 오류를 관찰로 돌려주도록 lookup 을 고치고, 그 오류를 보면 다른 행동을 고르도록 policy 도 고치면 ReAct 가 길을 바꿀 수 있습니다.</p>
       <details><summary>결과 확인</summary><p>ReAct 는 4번, Plan-and-Execute 는 1번의 LLM 호출로 같은 6600을 얻었습니다. 대신 5단계처럼 도구가 실패하면 계획은 끝까지 가다 멈추고, 재계획이 필요합니다. 비평가는 정수와 100원 단위 규칙으로 틀린 답 두 개를 잡았습니다. 값이 틀려도 규칙이 모르는 오류(예: 가격이 둘 다 잘못)는 못 잡는다는 한계도 기억하세요.</p></details>
     </div>
   </div>
