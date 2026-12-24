@@ -85,29 +85,29 @@ def make_orders(days=140, seed=7):
 y = make_orders()
 print(len(y), y[:7], y.mean().round(1))</pre>
         <span class="out">예상 결과: 140 [ 80  93  93  93 127 153  71] 112.7</span></li>
-        <li>앞 112일을 학습, 뒤 28일을 시험으로 나누고 기준선 3개의 MAE(평균 절대 오차)를 잽니다.
+        <li>앞 112일을 학습, 뒤 28일을 시험으로 나누고 기준선 3개의 MAE(평균 절대 오차)를 잽니다. "마지막 값"은 학습 마지막 날(일요일) 값을 28일 내내 쓰는 방식입니다.
 <pre class="code">train, test = y[:112], y[112:]
 f_mean = np.full(len(test), train.mean())
 f_last = np.full(len(test), train[-1])
 f_week = np.array([y[105 + (i % 7)] for i in range(28)])
-for name, f in [("평균", f_mean), ("어제 값", f_last),
+for name, f in [("평균", f_mean), ("마지막 값", f_last),
                 ("지난주 같은 요일", f_week)]:
     print(name, "MAE", np.abs(test - f).mean().round(1))</pre>
-        <span class="out">예상 결과: 평균 MAE 22.9 / 어제 값 MAE 30.8 / 지난주 같은 요일 MAE 6.1</span></li>
+        <span class="out">예상 결과: 평균 MAE 22.9 / 마지막 값 MAE 30.8 / 지난주 같은 요일 MAE 6.1</span></li>
         <li>비용으로 바꿉니다. 모자라면 1개당 30(가상, 놓친 매출), 남으면 1개당 6(가상, 폐기 비용)이라고 가정합니다.
 <pre class="code">c_short, c_over = 30, 6
 def cost(actual, f):
     short = np.clip(actual - f, 0, None)
     over = np.clip(f - actual, 0, None)
     return (c_short * short + c_over * over).sum()
-for name, f in [("평균", f_mean), ("어제 값", f_last),
+for name, f in [("평균", f_mean), ("마지막 값", f_last),
                 ("지난주 같은 요일", f_week)]:
     print(name, "비용", int(cost(test, f)))</pre>
-        <span class="out">예상 결과: 평균 비용 14728 / 어제 값 비용 25332 / 지난주 같은 요일 비용 2796</span></li>
+        <span class="out">예상 결과: 평균 비용 14728 / 마지막 값 비용 25332 / 지난주 같은 요일 비용 2796</span></li>
         <li>절감액을 계산합니다: 평균 방식에서 지난주 방식으로 바꾸면 14728 − 2796 = 11932(28일, 가상 단위).</li>
       </ol>
       <p class="try"><b>바꿔 보기</b> <code>c_short, c_over = 10, 10</code>으로 바꿔 순위가 바뀌는지 보세요. 데이터 생성의 <code>seed</code>를 바꾸면 숫자가 어떻게 흔들리나요?</p>
-      <details><summary>결과 확인</summary><p>비용이 같아도 지난주 방식이 이깁니다(6424 대 1700). 이 데이터는 요일 패턴이 강하기 때문입니다. 어제 값 기준선이 가장 나쁜 이유는 일요일에서 월요일처럼 요일이 바뀌는 날 크게 틀리기 때문입니다.</p></details>
+      <details><summary>결과 확인</summary><p>비용이 같아도 지난주 방식이 이깁니다(6424 대 1700). 이 데이터는 요일 패턴이 강하기 때문입니다. 마지막 값 기준선은 학습 마지막 날(일요일) 91개를 28일 내내 그대로 씁니다. 그래서 많이 팔리는 금요일과 토요일에 크게 모자랍니다.</p></details>
     </div>
   </div>
 

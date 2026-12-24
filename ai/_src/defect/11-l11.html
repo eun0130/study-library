@@ -32,7 +32,7 @@
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">조금 더 깊이: 세 가지 텍스트 표현</div>
+  <div class="blk"><div class="lab">조금 더 깊이: 네 가지 텍스트 분류 방법</div>
     <div class="tbl"><table>
       <tr><th>방법</th><th>장점</th><th>약점</th></tr>
       <tr><td class="id">TF-IDF</td><td>빠르고 가볍고 계수로 해석 가능. CPU만으로 충분</td><td>동의어, 문맥을 모름</td></tr>
@@ -40,7 +40,7 @@
       <tr><td class="id">LLM에 그냥 묻기</td><td>학습 없이 지시문과 예시 몇 개로 분류. 라벨이 거의 없을 때 출발점</td><td>호출 비용, 사내 데이터 반출 규정, 답이 흔들림. 사람이 라벨링한 시험 세트로 채점해야 함</td></tr>
       <tr><td class="id">파인튜닝 LLM</td><td>문맥과 긴 글(버그 리포트)에 강함</td><td>GPU, 시간, 비용. 라벨 품질에 민감</td></tr>
     </table></div>
-    <div class="note"><b>비교 관점</b> 세 방법을 같은 시험 세트, 같은 지표(ROC-AUC, F1)로 비교하세요. 이 책에서는 CPU로 돌아가는 TF-IDF만 실행해 확인했습니다. 임베딩과 LLM의 성능 수치는 직접 재 보기 전에는 쓰지 않습니다. 임베딩을 쓰고 싶다면 문장 임베딩 모델의 출력(숫자 벡터)을 TF-IDF 자리에 그대로 넣으면 됩니다.</div>
+    <div class="note"><b>비교 관점</b> 네 방법을 같은 시험 세트, 같은 지표(ROC-AUC, F1)로 비교하세요. 이 책에서는 CPU로 돌아가는 TF-IDF만 실행해 확인했습니다. 임베딩과 LLM의 성능 수치는 직접 재 보기 전에는 쓰지 않습니다. 임베딩을 쓰고 싶다면 문장 임베딩 모델의 출력(숫자 벡터)을 TF-IDF 자리에 그대로 넣으면 됩니다.</div>
   </div>
 
   <div class="blk"><div class="lab">조금 더 깊이: 회사에서는 글보다 연결이 먼저</div>

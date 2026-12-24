@@ -15,7 +15,7 @@
 <li><span class="term">분리와 정제</span>: 학습/검증/시험을 겹치지 않게 나누고, 정제(중복 제거, 라벨 검수, 개인정보·비밀 제거)는 <b>분리 전에</b> 해서 같은 예제가 양쪽에 걸치지 않게 합니다.</li></ol>
 </div>
 <div class="blk"><div class="lab">쉬운 예시</div>
-<div class="ex"><p><b>가상 예시</b> 커밋 메시지 4개가 있습니다. (1) "Fix crash on timeout in parser" (2) "fix crash on timeout in parser" (3) "Add tests for cache" (4) "Fix crash on timeout in parser (token=abc123)".</p>
+<div class="ex"><p><b>가상 예시</b> 커밋 메시지 4개가 있습니다. (1) "Fix crash on timeout in parser (token=def456)" (2) "fix crash on timeout in parser (token=xyz789)" (3) "Add tests for cache" (4) "Fix crash on timeout in parser (token=abc123)".</p>
 <p>(1)(2)(4)는 대소문자와 비밀 토큰만 다른 <b>같은 예제</b>입니다. 정제하면 토큰은 가리고 하나만 남아 예제는 2개가 됩니다. 이걸 그냥 학습/시험에 흩뿌리면 (1)로 배우고 (2)로 시험을 보는 꼴이 되어 점수가 후하게 나옵니다.</p>
 <p>이것이 곧 <b>중복 제거와 누수 방지</b>가 데이터 준비의 핵심인 이유입니다.</p></div>
 </div>
@@ -148,7 +148,7 @@ print(open("val.jsonl", encoding="utf-8").readline().strip())</pre><span class="
 (2) {"input":"Add tests for cache","output":"other"}
 (3) {"input":"Fix crash on login","output":"bug"}
 (4) {"input":"Bump version of parser","output":"bug"}
-(5) {"input":"Deploy key AKIAABCDEFGH1234","output":"other"}</pre><p>각 줄의 문제를 찾아보세요. 정상인 줄도 있습니다.</p><details><summary>힌트 1</summary><p>이메일과 키 모양을 찾아보세요. 그리고 같은 문장이 두 번 나오나요?</p></details><details><summary>힌트 2</summary><p>버전 올리기(Bump version) 커밋은 보통 버그 수정일까요?</p></details><details class="ans"><summary>모범 답안</summary><p>(1) 개인정보(이메일)가 있고, 이메일을 가리면 (3)과 같은 문장이 되어 중복입니다. (4) 라벨 오류 의심(버전 올리기를 bug 로 표시). (5) 비밀(키)이 들어 있으므로 마스킹하거나 제외해야 합니다. (2)는 정상입니다.</p></details></div>
+(5) {"input":"Deploy key AKIAABCDEFGH1234","output":"other"}</pre><p>각 줄의 문제를 찾아보세요. 정상인 줄도 있습니다.</p><details><summary>힌트 1</summary><p>이메일과 키 모양을 찾아보세요. 그리고 같은 문장이 두 번 나오나요?</p></details><details><summary>힌트 2</summary><p>버전 올리기(Bump version) 커밋은 보통 버그 수정일까요?</p></details><details class="ans"><summary>모범 답안</summary><p>(1) 개인정보(이메일)가 있습니다. 가린 뒤 괄호 꼬리표까지 떼면 (3)과 같은 문장입니다. 이 레슨 코드는 꼬리표를 남기므로, 따로 떼어야 중복으로 잡힙니다. (4) 라벨 오류 의심(버전 올리기를 bug 로 표시). (5) 비밀(키)이 들어 있으므로 마스킹하거나 제외해야 합니다. (2)는 정상입니다.</p></details></div>
 </div>
 <div class="blk"><div class="lab">미션 2</div>
 <div class="mission"><p class="mt">설계 미션: 분리 방식 정하기</p><p>같은 버그 수정이 여러 브랜치에 체리픽(cherry-pick, 커밋을 다른 브랜치에 복사)되어 메시지가 거의 같은 커밋이 여러 개입니다. 커밋을 무작위로 섞어 학습/시험으로 나누면 어떤 문제가 생기고 어떻게 나누면 좋을까요?</p><details><summary>힌트 1</summary><p>거의 같은 커밋이 양쪽에 들어가면 시험이 어떻게 될까요?</p></details><details><summary>힌트 2</summary><p>시간순이나 묶음 단위로 나누는 방법이 있습니다.</p></details><details class="ans"><summary>모범 답안</summary><p>거의 같은 커밋이 학습과 시험에 걸쳐 시험이 쉬워져 점수가 부풀려집니다. 같은 수정 묶음(체리픽 그룹, 같은 이슈 번호, 같은 저장소)은 통째로 한쪽에 두고, 가능하면 시간순으로 과거는 학습, 최근은 시험으로 나눕니다.</p></details></div>

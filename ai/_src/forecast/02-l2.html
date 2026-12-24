@@ -46,7 +46,7 @@
       <tr><td class="id">편향(bias)</td><td>평균(예측 − 실제). 0에서 멀면 한쪽으로 치우친 예측. 오차 크기 지표와 꼭 같이 봄</td></tr>
     </table></div>
     <p>쉬운 예시의 숫자로 계산해 봅니다. 실제 10, 12, 8(합 30), 절대 오차 1, 2, 1(합 4)이므로 WAPE = 4 ÷ 30 = 13.3%입니다. 학습 구간에서 "어제 값" 예측의 MAE 가 2였다면 MASE = 1.33 ÷ 2 = 0.67로 나이브보다 낫습니다. 편향은 (+1 − 2 + 1) ÷ 3 = 0이라 치우침이 없습니다. 계절이 있는 데이터의 MASE 는 분모에 계절 나이브의 MAE 를 씁니다.</p>
-    <div class="trap"><b>자주 틀리는 함정</b>MAPE 는 "실제값 분모"라서 판매가 2개인 날 12개로 예측하면 오차가 500%가 됩니다. 평균 안에 이런 날이 하나만 있어도 전체 MAPE 가 부풀어, 판매가 적은 상품에는 MAE 나 MASE 를 씁니다. 같은 자료(실제 100, 100, 100, 2 / 오차 모두 10)의 WAPE 는 30 ÷ 302 = 9.9%로 차분합니다. 또 MAPE 는 모자라게 예측하면 벌이 최대 100%인데 넘치게 예측하면 끝이 없어서, MAPE 로 모델을 고르면 낮게 예측하는 모델이 뽑히기 쉽습니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>MAPE 는 "실제값 분모"라서 판매가 2개인 날 12개로 예측하면 오차가 500%가 됩니다. 평균 안에 이런 날이 하나만 있어도 전체 MAPE 가 부풀어, 판매가 적은 상품에는 MAE 나 MASE 를 씁니다. 같은 자료(실제 100, 100, 100, 2 / 오차 10, 10, 0, 10)의 WAPE 는 30 ÷ 302 = 9.9%로 차분합니다. 또 MAPE 는 모자라게 예측하면 벌이 최대 100%인데 넘치게 예측하면 끝이 없어서, MAPE 로 모델을 고르면 낮게 예측하는 모델이 뽑히기 쉽습니다.</div>
     <div class="note"><b>간헐 수요(intermittent demand)</b> 부품이나 느리게 팔리는 상품처럼 0이 대부분인 수요입니다. MAPE 는 계산할 수 없고, 나이브나 평균 예측은 "매일 0.3개" 같은 쓸모없는 값을 냅니다. 전용 방법은 수요가 생기는 간격과 생길 때의 크기를 따로 평활하는 Croston(1972)과 그 편향을 고친 SBA, 단종 위험을 반영하는 TSB 입니다. 평가는 MASE 와 분위수 손실(<a href="#l4">레슨 4</a>)로 하고, 발주는 평균이 아니라 "이번 주기에 몇 개까지 나갈 수 있나"(분위수)로 정합니다.</div>
   </div>
 
@@ -125,9 +125,9 @@ print("MAE", mae(a, f), "MAPE", round(mape(a, f), 1),
       "sMAPE", round(smape(a, f), 1))</pre>
       <ol class="walk">
         <li><code>a</code> 마지막 값 2가 아주 작은 실제 판매입니다.</li>
-        <li><code>f</code> 모든 날 오차가 10개로 같습니다(마지막 날 포함).</li>
+        <li><code>f</code> 셋째 날만 오차가 0이고 나머지는 10개씩 틀립니다(마지막 날 포함).</li>
       </ol>
-      <p class="ask"><b>결과 예측</b> 오차가 똑같이 10인데 MAPE 는 MAE 와 달리 얼마나 커질까요?</p>
+      <p class="ask"><b>결과 예측</b> 마지막 날도 똑같이 10개 틀렸을 뿐인데 MAPE 는 MAE 와 달리 얼마나 커질까요?</p>
       <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">MAE 7.5 MAPE 130.0 sMAPE 40.7</pre></div><p>해설: 마지막 날의 백분율 오차가 10/2 = 500%이고 나머지가 10%, 10%, 0%라 평균은 130%입니다. sMAPE 는 40.7%로 눌러 주지만 여전히 큽니다.</p></details>
       <p><b>예시 2</b> 이동평균 창 크기를 바꿉니다.</p>
       <pre class="code">for k in (3, 14):
@@ -190,7 +190,7 @@ print("MAE", mae(a, f), "MAPE", round(mape(a, f), 1),
         <button class="opt" type="button" data-ok>130%</button>
         <button class="opt" type="button" data-why="40.7%는 sMAPE 입니다. 분모를 실제와 예측의 평균으로 쓴 값이라 MAPE 보다 작게 나옵니다.">40.7%</button>
       </div>
-      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>(10% + 10% + 0% + 500%)/4 = 130%입니다. 오차 크기는 모두 10이지만 분모가 작으면 비율이 폭발합니다. 기억법: 분모가 작으면 MAPE 가 터진다.</p></div>
+      <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>(10% + 10% + 0% + 500%)/4 = 130%입니다. 틀린 날의 오차는 모두 10이지만 분모가 작으면 비율이 폭발합니다. 기억법: 분모가 작으면 MAPE 가 터진다.</p></div>
     </div>
     <div class="quiz"><p class="q"><small>Q4 자격증 유형</small>시계열 기준선과 지표에 대한 설명 중 옳지 않은 것은? (빅데이터분석기사 유형)</p>
       <div class="opts">

@@ -52,4 +52,8 @@
 - 제품 버전 문장은 금방 낡는다(pgvector 1.0, 쿠버네티스 1.38, dbt v2 등). 책을 고칠 때마다 공식 출처로 다시 보고 "YYYY-MM-DD 확인"을 붙인다.
 - 미확인: agenteng LlamaIndex·pgvector SQL, aiback Docker·쿠버네티스·Celery·GitHub Actions 예시 실행, aisec 판례·사고 수치.
 - 업무용 책 (2026-12-25 사용자 확인 요청): defect, forecast, report 를 먼저, 그다음 ai-dlc, ai-native-kpi, splunk, aspice.
-- 다음: 업무용 책, devbase, llmeng, aitools, ai-master.
+- 처리 (2026-12-25): defect, forecast, report 36레슨 완료. 다른 에이전트 적대적 리뷰 지적 반영(defect 19, forecast 24, report 24건, 원래 본문 오류 포함).
+- 재발 방지(업무용 책): 표본·시드 하나로 낸 숫자(갈림값, 순위, "섞으면 후하다")를 일반 결론처럼 쓰지 않는다. 여러 번 다시 뽑아 보고 흔들리는 폭을 함께 적는다. 보고서 자동화 예시에는 "3주째" 같은 해석 문장을 글자로 박지 않는다.
+- 미확인: report 의 실제 Excel·Jira·Splunk 화면, defect 의 QLoRA·토크나이저 코드 실행.
+- 따로 있는 책(ai-dlc, ai-native-kpi, splunk)은 페이지가 곧 원문이다. check.py 의 ALONE 표와 comickit 으로 직접 넣는다. aspice 두 권은 쉬운 예시·실습이 없어 그것부터 채운다.
+- 다음: ai-dlc, ai-native-kpi, splunk, aspice, 그다음 devbase, llmeng, aitools, ai-master.

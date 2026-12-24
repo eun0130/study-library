@@ -37,7 +37,7 @@
   </table></div>
   <div class="tbl"><table>
     <tr><th>상황</th><th>알맞은 방법</th></tr>
-    <tr><td>비용이 대칭</td><td>평균 예측, 임계값 0.5</td></tr>
+    <tr><td>비용이 대칭</td><td>중앙값 예측(0.5 분위수), 임계값 0.5</td></tr>
     <tr><td>부족이 더 비쌈</td><td>높은 분위수, 낮은 임계값</td></tr>
     <tr><td>사건이 끝나지 않은 데이터</td><td>생존 분석(중도절단 고려)</td></tr>
     <tr><td>정답 없이 이상 탐지</td><td>IsolationForest 등 비지도</td></tr>
@@ -63,7 +63,7 @@
     <dt><span class="mono">Data leakage</span> 데이터 누수</dt><dd>예측 시점에 알 수 없는 정보가 학습에 섞이는 실수</dd>
     <dt><span class="mono">Lag feature</span> 지연 특성</dt><dd>며칠 전 값처럼 과거의 값을 입력 열로 쓰는 특성</dd>
     <dt><span class="mono">Safety stock</span> 안전재고</dt><dd>수요 예측 오차에 대비해 더 쌓아 두는 재고</dd>
-    <dt><span class="mono">Service level</span> 서비스 수준</dt><dd>품절 없이 수요를 채우는 확률 목표(예: 95%)</dd>
+    <dt><span class="mono">Service level</span> 서비스 수준</dt><dd>품절이 없는 주기의 비율 목표(예: 95%). 수량으로 재는 충족률과 다릅니다</dd>
     <dt><span class="mono">Quantile forecast</span> 분위수 예측</dt><dd>평균 대신 "70% 확률로 이 값 이하" 같은 지점을 예측</dd>
     <dt><span class="mono">Prediction interval</span> 예측 구간</dt><dd>미래 값이 들어올 범위. 점 예측과 함께 보고합니다</dd>
     <dt><span class="mono">Newsvendor</span> 뉴스벤더 문제</dt><dd>남으면 손해, 모자라면 손해인 한 번 주문의 최적 수량 문제</dd>
@@ -83,7 +83,7 @@
     <dt><span class="mono">Confounder</span> 교란 변수</dt><dd>원인과 결과 둘 다에 영향을 줘 가짜 상관을 만드는 변수</dd>
     <dt><span class="mono">A/B test</span> A/B 테스트</dt><dd>무작위로 두 집단을 나눠 처치 효과를 비교하는 실험</dd>
     <dt><span class="mono">Poisson arrival</span> 포아송 도착</dt><dd>콜이 서로 독립적으로 무작위 도착하는 모형. 평균 도착률로 설명합니다</dd>
-    <dt><span class="mono">Erlang C</span> 어랭 C</dt><dd>대기가 생기는 콜센터에서 필요한 상담원 수와 대기 확률을 계산하는 공식</dd>
+    <dt><span class="mono">Erlang C</span> 얼랑 C</dt><dd>대기가 생기는 콜센터에서 필요한 상담원 수와 대기 확률을 계산하는 공식</dd>
     <dt><span class="mono">Extreme imbalance</span> 극단적 불균형</dt><dd>불량이나 사기가 1% 미만으로 드문 상태. 정확도가 의미 없어집니다</dd>
     <dt><span class="mono">Cost-sensitive threshold</span> 비용 민감 임계값</dt><dd>두 오류의 비용 비율로 정한 결정 경계</dd>
     <dt><span class="mono">PSI</span> 모집단 안정성 지수</dt><dd>두 분포의 구간별 비율 차이를 하나의 숫자로 만든 드리프트 지표</dd>

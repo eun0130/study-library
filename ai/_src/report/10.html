@@ -15,7 +15,7 @@
 <div class="blk"><div class="lab">핵심 개념 3가지</div>
 <ol class="key">
 <li><span class="term">질문 → 차트</span>: 추세는 선, 비교는 막대, 구성(전체 중 몫)은 누적 막대, 분포는 상자 그림·히스토그램. 차트를 먼저 고르지 말고 질문을 먼저 정합니다.</li>
-<li><span class="term">결론 제목(action title)</span>: "주별 결함 수" 대신 "FTL 결함이 W48부터 평소의 2.6배". 제목만 읽어도 결론을 알 수 있게 씁니다.</li>
+<li><span class="term">결론 제목(action title)</span>: "주별 결함 수" 대신 "FTL 결함, W48 이후 평균이 평소의 2.6배". 제목만 읽어도 결론을 알 수 있게 씁니다.</li>
 <li><span class="term">거짓말 지수(Lie Factor)</span>: 그림에 보이는 변화율 ÷ 데이터의 실제 변화율. 변화율은 (둘째 값 − 첫째 값) ÷ 첫째 값입니다. 터프티가 제안한 생각으로, 1에서 멀수록 그림이 데이터를 왜곡합니다. 잘린 축, 이중 축, 3D, 파이 남용이 흔한 원인입니다.</li>
 </ol>
 </div>
@@ -60,7 +60,7 @@
 <text x="200" y="32" font-size="9" fill="var(--accent)">8.4%</text><text x="254" y="108" font-size="9" fill="var(--ink)">1.6%</text>
 </svg></div><figcaption class="cap">W50 시험 실패율(BOOT 3.1, FTL 8.4, NAND 2.7, HOST 1.6, POWER 2.2%). 왼쪽은 FTL 이 HOST 의 69배로, 오른쪽은 실제대로 약 5배로 보입니다.</figcaption></figure>
 <figure><div class="svgbox"><svg viewBox="0 0 320 150" width="100%" role="img" aria-label="FTL 결함 추세와 나머지 평균">
-<text x="6" y="14" font-size="10" fill="var(--ink)">FTL 결함, W48부터 평소의 2.6배</text>
+<text x="6" y="14" font-size="10" fill="var(--ink)">FTL 결함, W48 이후 평균이 평소의 2.6배</text>
 <line x1="40" y1="130" x2="300" y2="130" stroke="var(--line)"/><line x1="228.8" y1="24" x2="228.8" y2="130" stroke="var(--line)" stroke-dasharray="3 3"/>
 <text x="150" y="30" font-size="9" fill="var(--muted)">Splunk 오류 2배(W47)</text>
 <polyline fill="none" stroke="var(--muted)" stroke-width="1" points="40,118 63.6,112 87.2,112 110.8,116 134.4,120 158,122 181.6,106 205.2,112 228.8,118 252.4,114 276,114 299.6,116"/>
@@ -120,7 +120,7 @@ ax.axvline(47, color="0.5", ls=":")
 ax.text(46.8, 11, "Splunk errors x2", ha="right",
         fontsize=8)
 ax.set_ylim(0, None)
-ax.set_title("FTL bugs 2.6x usual since W48; rest flat",
+ax.set_title("FTL bugs avg 2.6x usual since W48",
              loc="left")
 fig.savefig("good.png", dpi=150, bbox_inches="tight")</code></pre><span class="out">예상 결과: 같은 폴더에 good.png 가 생깁니다. 모양은 위 "FTL 결함" 그림과 같습니다.</span></li>
 <li>나쁜 차트: W50 실패율 막대를 축 1.5%에서 자르고, 보이는 배수와 실제 배수를 비교합니다.<pre class="code"><code>t = pd.read_csv("test_results.csv")
@@ -199,7 +199,7 @@ fig.savefig("bad.png", dpi=150, bbox_inches="tight")</code></pre><span class="ou
 <div class="opts">
 <button class="opt" type="button" data-why="지표 이름만 있는 제목입니다. 대시보드에는 맞지만, 보고서에서는 결론을 읽는 사람이 직접 찾아야 합니다.">주별 컴포넌트 결함 수 추이</button>
 <button class="opt" type="button" data-why="데이터 출처는 제목이 아니라 차트 아래 작은 글씨로 적습니다. 제목 자리는 결론에 씁니다.">Jira 내보내기 2026-W39~W50</button>
-<button class="opt" type="button" data-ok>FTL 결함이 W48부터 평소의 2.6배, 나머지는 평소 수준</button>
+<button class="opt" type="button" data-ok>FTL 결함, W48 이후 평균이 평소의 2.6배. 나머지는 뚜렷한 증가 없음</button>
 </div>
 <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 제목만 읽고도 결론과 크기를 알 수 있습니다. 제목은 이름표가 아니라 한 줄 결론입니다.</p></div></div>
 <div class="quiz"><p class="q"><small>Q4 함정</small>보고서 차트에 대한 설명으로 <b>옳지 않은</b> 것은?</p>
