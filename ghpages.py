@@ -6,6 +6,7 @@ main 브랜치의 파일을 그대로 쓰되, HTML 안의 Claude 아티팩트 �
 
   python ghpages.py          # 만들고 push
   python ghpages.py --dry    # 만들기만 하고 남은 외부 링크 보고
+  python ghpages.py --only ai-daily index.html   # 이 폴더·파일만 갱신(나머지는 그대로 둔다)
 """
 import os, posixpath, re, shutil, subprocess, sys, tempfile
 
@@ -19,6 +20,7 @@ MAP = {
     "KniG9s": "ai-native-kpi/trace-kpi.html",  # AI-Native 추적성과 KPI
     "N2Rims": "cuda/index.html",          # CUDA 프로그래밍 완전 정복
     "G8umow": "invest/index.html",        # 주식·부동산 스터디
+    "Kko2cr": "ai-daily/index.html",      # AI 하루 수업
     "N81iUU": "index.html",               # 아티팩트 서재 → 사이트 첫 화면
 }
 LINK = re.compile(r'https://claude\.ai/artifact/([A-Za-z0-9]+)(/[A-Za-z0-9_./-]+\.html)?(#[^"\'\s<>]*)?')
@@ -47,8 +49,12 @@ def rewrite(doc, page):
     return LINK.sub(sub, doc), left
 
 
-def build(out):
+def build(out, only=()):
     files = [f for f in git("ls-files").splitlines() if f != "ghpages.py"]
+    if only:
+        files = [f for f in files if any(f == o or f.startswith(o + "/") for o in only)]
+        if not files:
+            sys.exit("--only 에 맞는 파일이 없음 (git add 했는지 확인)")
     left_all = {}
     for f in files:
         src = os.path.join(ROOT, f)
@@ -71,6 +77,9 @@ def build(out):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     dry = "--dry" in sys.argv
+    only = [a.strip("/") for a in sys.argv[sys.argv.index("--only") + 1:] if a != "--dry"] if "--only" in sys.argv else []
+    if "--only" in sys.argv and not only:
+        sys.exit("--only 뒤에 폴더나 파일을 적는다")
     tmp = tempfile.mkdtemp(prefix="ghpages-")
     wt = os.path.join(tmp, "site")
     have = git("ls-remote", "--heads", "origin", "gh-pages").strip()
@@ -81,12 +90,12 @@ def main():
         git("worktree", "add", "-q", "--detach", wt)
         git("checkout", "-q", "--orphan", "gh-pages", cwd=wt)
     try:
-        for name in os.listdir(wt):  # 생성 브랜치 내용만 비운다 (.git 제외)
+        for name in [] if only else os.listdir(wt):  # 생성 브랜치 내용만 비운다 (.git 제외)
             if name == ".git":
                 continue
             p = os.path.join(wt, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
-        n, left = build(wt)
+        n, left = build(wt, only)
         print("files", n)
         for f, ls in left.items():
             print("LEFT", f, ls)

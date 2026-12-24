@@ -10,6 +10,7 @@
 !/index.html
 !/cuda/
 !/invest/
+!/ai-daily/
 /invest/_*
 !/ghpages.py
 !/.nojekyll
