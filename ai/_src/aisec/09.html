@@ -62,7 +62,7 @@ def share(M, item):        # 다른 장르 취향 사용자 중 상위 3 노출 
     return round(float(seen[taste != 0].mean()), 2)
 
 fake = np.zeros((10, I))
-fake[:, [3, 4, 8]] = 1     # 가짜 계정이 목표(3)와 인기 상품을 같이 평가
+fake[:, [3, 4, 8]] = 1     # 가짜 계정이 목표(3)와 다른 장르 영화(4, 8)를 같이 평가
 R2 = np.vstack([R, fake])
 print("공격 전:", share(R, 3), " 공격 후:", share(R2, 3))
 _, cnt = np.unique(R2, axis=0, return_counts=True)
@@ -73,9 +73,9 @@ cand = [11, 8, 6, 2, 3, 1]            # 재정렬할 후보
 def valid(raw):
     try:
         ids = json.loads(raw)
-    except ValueError:
+        return sorted(ids) == sorted(cand)  # 후보 순서만 바뀌어야 함
+    except (ValueError, TypeError):  # JSON 이 아니거나 목록이 아님
         return False
-    return sorted(ids) == sorted(cand)  # 후보 순서만 바뀌어야 함
 
 outs = ["[2, 3, 1, 11, 8, 6]",
         "[2, 3, 1, 11, 8, 99]",

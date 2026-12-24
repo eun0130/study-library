@@ -50,7 +50,7 @@
     <ul class="plain">
       <li><b>쓰면 좋을 때</b> 여러 모델 제공사를 바꿔 가며 비교한다, 스트리밍·도구·검색기·메모리를 표준 인터페이스로 엮고 싶다, 팀이 이미 LangChain 생태계(LangGraph, 추적 도구)를 쓴다.</li>
       <li><b>직접 API 가 나을 때</b> 호출이 한두 번뿐이다, 프롬프트와 응답을 한 줄도 가리지 않고 보고 싶다, 의존성과 버전 변동을 최소로 하고 싶다. 레슨 1 사례에서 본 Anthropic 의 권고도 같은 방향입니다.</li>
-      <li><b>버전 확인</b> 클래스 이름과 import 경로가 1.0 전후로 바뀌었습니다. 예제를 복사하기 전에 설치한 버전의 문서를 열고, 프로젝트에서는 버전을 고정(pin)하세요. 1.0 릴리스 노트는 2.0 전까지 호환을 깨는 변경을 하지 않겠다고 밝혔고, 2026-12 에 확인한 변경 기록의 최신은 1.x(1.5)입니다. 이 레슨의 create_agent, init_chat_model, @tool 은 그대로 유효합니다.</li>
+      <li><b>버전 확인</b> 클래스 이름과 import 경로가 1.0 전후로 바뀌었습니다. 예제를 복사하기 전에 설치한 버전의 문서를 열고, 프로젝트에서는 버전을 고정(pin)하세요. 1.0 릴리스 노트는 2.0 전까지 호환을 깨는 변경을 하지 않겠다고 밝혔고, 최신은 1.7 입니다(1.7.1, PyPI, 2026-12-25 확인). 이 레슨의 create_agent, init_chat_model, @tool 은 그대로 유효합니다.</li>
     </ul>
     <div class="note"><b>문서 위치</b> LCEL(Runnable, <code>|</code>)은 langchain-core 레퍼런스(reference.langchain.com 의 Runnable, pipe 항목)에 설명되어 있고, <code>runnable_1 | runnable_2</code> 는 <code>runnable_1.pipe(runnable_2)</code> 와 같다고 적혀 있습니다(2026-11 기준). 코드는 이 개념을 기준으로 적었으니 설치한 버전의 레퍼런스와 대조하세요.</div>
   </div>

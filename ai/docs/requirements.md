@@ -48,4 +48,8 @@
 - 휴대폰 표: 첫 칸(td.id) 줄바꿈 금지 때문에 옆 칸이 45px로 눌리던 문제를 공용 style.css 에서 고침(폭 640 이하에서 줄바꿈). 새 표를 넣으면 폭 390에서 눌린 칸이 없는지 본다.
 - 시험 제도(cert)는 자주 바뀐다. AWS MLA-C01 마지막 응시일 2027-01-13(2026-12-25 확인): 그 뒤 cert l1·l6·l8·99-tail 을 갱신한다.
 - 미확인: robot l7 ROS 2 코드 실행, rag l13~l15 의 B Track 앱 실제 동작, 일부 시험 응시료(AICE, AIGP, PMI-CPMAI).
-- 다음: agenteng, aiback, aisec, dataeng, 나머지.
+- 처리 (2026-12-25): agenteng, aiback, aisec, dataeng 40레슨 완료. 다른 에이전트 적대적 리뷰 지적 반영(agenteng 17, aiback 13, aisec 27, dataeng 17건, 원래 본문 오류 포함).
+- 제품 버전 문장은 금방 낡는다(pgvector 1.0, 쿠버네티스 1.38, dbt v2 등). 책을 고칠 때마다 공식 출처로 다시 보고 "YYYY-MM-DD 확인"을 붙인다.
+- 미확인: agenteng LlamaIndex·pgvector SQL, aiback Docker·쿠버네티스·Celery·GitHub Actions 예시 실행, aisec 판례·사고 수치.
+- 업무용 책 (2026-12-25 사용자 확인 요청): defect, forecast, report 를 먼저, 그다음 ai-dlc, ai-native-kpi, splunk, aspice.
+- 다음: 업무용 책, devbase, llmeng, aitools, ai-master.

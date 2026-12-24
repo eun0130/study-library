@@ -58,7 +58,7 @@
     </table></div>
     <p>세 도구 모두 의존성, 재시도, 모니터링 화면을 제공합니다. 고르는 기준은 팀의 파이썬 숙련도, 이미 쓰는 생태계, 운영 부담(직접 운영 vs 관리형 서비스)입니다. 기능과 버전은 빠르게 바뀌므로 공식 문서에서 확인하세요(버전 확인).</p>
     <ul class="plain">
-      <li><b>Airflow (2026-12 기준)</b> 최신은 3.4.0(2026년 11월)입니다. Airflow 2 는 2026년 4월 22일 지원이 끝나(EOL) 보안 패치가 나오지 않습니다. 인터넷의 예제 다수가 2.x 문법(from airflow.decorators ...)이니 날짜와 import 경로를 먼저 봅니다.</li>
+      <li><b>Airflow</b> 최신은 3.4.1(2026-12-11)입니다(2026-12-25 확인). Airflow 2 는 2026년 4월 22일 지원이 끝나(EOL) 보안 패치가 나오지 않습니다. 인터넷의 예제 다수가 2.x 문법(from airflow.decorators ...)이니 날짜와 import 경로를 먼저 봅니다.</li>
       <li><b>Dagster 와 Prefect</b> 2026년 7월 13일 Prefect 가 Dagster Labs 인수를 발표했습니다. Dagster 측은 오픈소스와 이름을 그대로 유지하며 계속 개발한다고 밝혔습니다(Dagster 블로그). 두 도구는 따로 출시되고 있으며(Dagster 1.13 대, Prefect 3 대) 통합 방향은 확인 필요입니다.</li>
     </ul>
   </div>
@@ -124,7 +124,7 @@ backfill(date(2026, 11, 2), date(2026, 11, 4))
 q = "SELECT * FROM daily ORDER BY day"
 print(db.execute(q).fetchall())</code></pre><span class="out">예상 결과: [('2026-11-01', 100), ('2026-11-02', 200), ('2026-11-03', 300), ('2026-11-04', 400)]</span></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 3번의 run("11-01", retries=2) 를 retries=1 로 바꾸면 출력이 어떻게 될까요?</p>
+      <p class="try"><b>바꿔 보기</b> 3번 마지막 줄의 run("11-01") 을 run("11-01", retries=1) 로 바꾸면 출력이 어떻게 될까요?</p>
       <details><summary>결과 확인</summary><p>extract 가 두 번 시도에서 모두 실패해 끝내 실패하고, transform 과 load 는 "건너뜀"이 됩니다. 앞 작업이 실패하면 뒤 작업을 돌리지 않는 것이 의존성 관리의 핵심입니다. 실제로 실행해 확인했습니다. 단 calls 카운터가 이미 올라가 있으면 결과가 달라지니 처음부터 새로 실행하세요.</p></details>
     </div>
   </div>

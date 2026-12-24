@@ -251,7 +251,33 @@ ul.more li b{color:var(--accent)}
 .trap b{display:block;margin-bottom:2px}
 
 </style>
-</head>
+<!--cx--><style>
+.cx-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px}
+.cx-strip a{color:inherit;text-decoration:none;font-size:14.5px;line-height:1.45;border-radius:6px}
+.cx-strip b{color:var(--accent)}
+.cx-pic{display:block;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background-color:#fff;background-repeat:no-repeat}
+.cx-strip .cx-pic{margin-bottom:5px}
+.cx-in{float:right;width:96px;margin:2px 0 8px 12px;scroll-margin-top:84px}
+:has(>.cx-in)::after{content:"";display:block;clear:both}
+.cx-in.cx-hit{outline:3px solid var(--accent);outline-offset:2px}
+.cx-more{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.cx-more h3{margin:0 0 6px}
+.cx-more th,.cx-more td:first-child,.cx-more .nw td{white-space:nowrap}
+.cx-more td{font-variant-numeric:tabular-nums}
+.practice .cx-solve{margin:8px 0 4px;font-size:15px}
+.cx-solve summary{padding:10px 0}
+.cx-solve ol{margin:2px 0 6px;padding-left:1.4em}
+.cx-solve li{margin:5px 0}
+.cx-solve p{margin:4px 0}
+.cx-play{clear:both;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.cx-play label{display:block;font-weight:600}
+.cx-play input{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent)}
+.cx-play input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cx-play output{display:block;min-height:3.4em;font-variant-numeric:tabular-nums}
+.cx-play output b{color:var(--accent)}
+@media (min-width:640px){.cx-strip{grid-template-columns:repeat(4,1fr)}}
+@media print{.cx-play{display:none}}
+</style><!--/cx--></head>
 <body data-key="ai-aiback-study-v1">
 <header class="top">
   <div class="wrap">
@@ -299,27 +325,27 @@ ul.more li b{color:var(--accent)}
 <section class="lesson" id="l1">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 1 / 10</span></div>
   <h2>HTTP 와 REST API 설계</h2>
-  <p class="hook">AI 모델을 부르는 일은 마법이 아니라 글자 몇 줄을 주고받는 일입니다. 그 글자의 모양을 알면 어떤 AI 서비스의 API 문서도 읽힙니다.</p>
+  <p class="hook">AI 모델을 부르는 일은 마법이 아니라 글자 몇 줄을 주고받는 일입니다. 그 글자의 모양을 알면 어떤 AI 서비스의 API 문서도 읽힙니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l1-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 0%"></span>내 노트북 밖에서도 쓰려면 <b>통신 약속</b>이 필요하다</a><a href="#l1-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span>요청은 <b>주문서</b>, 응답은 영수증</a><a href="#l1-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span>두 번 눌러도 덮어쓰면 1칸, 추가하면 <b>2줄</b></a><a href="#l1-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 0%"></span>여러 번 보내도 <b>서버 상태</b>가 같으면 멱등</a><a href="#l1-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 20%"></span><b>빈 줄</b>이 헤더와 본문을 나눈다</a><a href="#l1-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span>4xx는 <b>부른 쪽</b>, 5xx는 서버 쪽 잘못</a><a href="#l1-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span>실패를 200으로 감추면 <b>모니터링</b>도 속는다</a><a href="#l1-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 20%"></span>답을 못 받았다고 <b>일이 안 된 것</b>은 아니다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="devbase.html#l6">devbase.html#l6</a> 에서 파이썬으로 웹 API 를 부르는 쪽(클라이언트)을 배웠습니다. 여기서는 그 요청을 받아 주는 쪽(서버)이 어떤 약속을 지켜야 하는지 봅니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>모델을 노트북 안에서만 돌리면 나 혼자만 씁니다. 웹 앱, 모바일 앱, 다른 팀의 서버가 모델을 쓰려면 모두가 이해하는 <b>통신 약속</b>이 필요합니다. 그 약속이 HTTP(HyperText Transfer Protocol, 하이퍼텍스트 전송 규약)입니다.</p><p>약속을 대충 만들면 재시도할 때 같은 결제가 두 번 되거나, 오류가 났는데 "성공(200)"이라고 응답해 호출한 쪽이 영영 모르는 사고가 납니다. 이 레슨은 그 약속의 어휘를 정확히 익힙니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l1-c0" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>모델을 노트북 안에서만 돌리면 나 혼자만 씁니다. 웹 앱, 모바일 앱, 다른 팀의 서버가 모델을 쓰려면 모두가 이해하는 <b>통신 약속</b>이 필요합니다. 그 약속이 HTTP(HyperText Transfer Protocol, 하이퍼텍스트 전송 규약)입니다.</p><p>약속을 대충 만들면 재시도할 때 같은 결제가 두 번 되거나, 오류가 났는데 "성공(200)"이라고 응답해 호출한 쪽이 영영 모르는 사고가 납니다. 이 레슨은 그 약속의 어휘를 정확히 익힙니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>식당 주문서를 떠올려 보세요. 주문서에는 <b>무엇을 할지</b>(주문, 취소, 메뉴 보기), <b>대상</b>(어느 테이블, 어느 메뉴), <b>세부 요청</b>(맵기 조절)이 적힙니다. 주방은 결과와 함께 <b>처리 결과 코드</b>(조리 완료, 재료 없음, 주방 마비)를 돌려줍니다. HTTP 요청은 주문서, 응답은 영수증입니다. 비유의 한계: 식당은 대화가 이어지지만 HTTP 는 요청마다 새 주문서를 쓰는 것이 기본이라 서버가 지난 주문을 기억해 주지 않습니다(무상태).</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l1-c1" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>식당 주문서를 떠올려 보세요. 주문서에는 <b>무엇을 할지</b>(주문, 취소, 메뉴 보기), <b>대상</b>(어느 테이블, 어느 메뉴), <b>세부 요청</b>(맵기 조절)이 적힙니다. 주방은 결과와 함께 <b>처리 결과 코드</b>(조리 완료, 재료 없음, 주방 마비)를 돌려줍니다. HTTP 요청은 주문서, 응답은 영수증입니다. 비유의 한계: 식당은 대화가 이어지지만 HTTP 는 요청마다 새 주문서를 쓰는 것이 기본이라 서버가 지난 주문을 기억해 주지 않습니다(무상태).</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">요청과 응답</span>. 요청은 <b>메서드(method)·경로(path)·헤더(header)·본문(body)</b>, 응답은 <b>상태 코드(status code)·헤더·본문</b>으로 이루어집니다.</li>
       <li><span class="term">REST</span>(Representational State Transfer). 세상의 것을 <b>자원(resource)</b>으로 보고, 주소(URL)는 명사, 동작은 HTTP 메서드로 표현하는 설계 스타일입니다. 서버는 요청 사이의 상태를 기억하지 않습니다(stateless).</li>
-      <li><span class="term">멱등성(idempotent)</span>. 같은 요청을 여러 번 보내도 서버 상태가 한 번 보낸 것과 같은 성질입니다. 네트워크는 끊기므로 재시도가 안전한지가 설계의 핵심입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c3" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">멱등성(idempotent)</span>. 같은 요청을 여러 번 보내도 서버 상태가 한 번 보낸 것과 같은 성질입니다. 네트워크는 끊기므로 재시도가 안전한지가 설계의 핵심입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 학원 출석부가 있습니다. 철수가 3시에 "출석 체크"를 눌렀는데 화면이 멈춰 응답을 못 받았습니다. 그래서 한 번 더 누릅니다.</p>
+    <div class="ex"><p><!--cx--><span class="cx-pic cx-in" id="l1-c2" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><b>가상 예시</b> 학원 출석부가 있습니다. 철수가 3시에 "출석 체크"를 눌렀는데 화면이 멈춰 응답을 못 받았습니다. 그래서 한 번 더 누릅니다.</p>
     <p>출석부가 "철수의 3시 출석 = 체크"라고 <b>칸을 정해 덮어쓰는</b> 방식이면 두 번 눌러도 칸은 1개, 값은 그대로입니다. 반대로 "출석 기록을 한 줄 <b>추가</b>"하는 방식이면 두 번 누르면 2줄이 됩니다. 앞의 것이 PUT 의 성질(멱등), 뒤의 것이 POST 의 성질(멱등 아님)입니다. 이것이 곧 <b>재시도 안전성</b>입니다.</p></div>
   </div>
 
@@ -343,7 +369,7 @@ Content-Length: 32
 {"text": "good day", "top_k": 3}</code></pre>
     <ul class="plain">
       <li><b>첫 줄</b> 메서드 + 경로 + 프로토콜 버전. <b>Host</b> 는 어느 서버인지, <b>Content-Type</b> 은 본문의 형식, <b>Authorization</b> 은 신원 증명입니다(레슨 4).</li>
-      <li><b>빈 줄</b> 이 헤더와 본문의 경계입니다. <b>Content-Length</b> 는 본문의 바이트 수입니다(글자 수가 아닙니다. 한글은 3바이트).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c4" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><b>빈 줄</b> 이 헤더와 본문의 경계입니다. <b>Content-Length</b> 는 본문의 바이트 수입니다(글자 수가 아닙니다. 한글은 3바이트).</li>
     </ul>
     <pre class="code"><code>HTTP/1.1 200 OK
 Content-Type: application/json
@@ -378,16 +404,21 @@ Content-Length: 30
       <tr><td class="id">429</td><td>요청이 너무 많음. Retry-After 로 대기 시간 안내(레슨 4)</td></tr>
       <tr><td class="id">500 / 502 / 503 / 504</td><td>서버 내부 오류 / 잘못된 상류 응답 / 일시 과부하 / 상류 시간 초과</td></tr>
     </table></div>
-    <p>앞자리가 그룹입니다. 2xx 성공, 4xx <b>호출한 쪽</b> 잘못, 5xx <b>서버</b> 잘못. 4xx 는 같은 요청을 다시 보내도 소용없고(408 시간 초과와 429 제외), 5xx 와 429 는 기다린 뒤 재시도 대상입니다. 단, 멱등이 아닌 POST 는 5xx 나 시간 초과 뒤에 "서버가 이미 처리했을 수도 있다"는 점이 문제입니다. 멱등 키 없이 자동 재시도하면 같은 작업이 두 번 실행될 수 있습니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l1-c5" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx-->앞자리가 그룹입니다. 2xx 성공, 4xx <b>호출한 쪽</b> 잘못, 5xx <b>서버</b> 잘못. 4xx 는 같은 요청을 다시 보내도 소용없고(408 시간 초과와 429 제외), 5xx 와 429 는 기다린 뒤 재시도 대상입니다. 단, 멱등이 아닌 POST 는 5xx 나 시간 초과 뒤에 "서버가 이미 처리했을 수도 있다"는 점이 문제입니다. 멱등 키 없이 자동 재시도하면 같은 작업이 두 번 실행될 수 있습니다.</p>
     <p>오류 본문의 모양은 RFC 9457(Problem Details)이 표준 형식을 제안합니다. <span class="mono">type, title, status, detail</span> 같은 필드를 담은 JSON 입니다(media type 은 application/problem+json).</p>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l1-c7" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>시간 초과 뒤에 다시 보내도 될까</h3>
+<p>답이 안 왔을 때 부른 쪽은 두 가지를 <b>구분할 수 없습니다</b>. 요청이 가다가 사라졌을 수도 있고, 서버는 일을 끝냈는데 답장만 사라졌을 수도 있습니다.</p>
+<p><b>가상 예시</b> 주문 POST 1,000건 중 20건이 시간 초과입니다. 10건은 요청이, 10건은 답장이 사라졌습니다. 다시 보낸 20건은 모두 무사히 도착한다고 하겠습니다.</p>
+<div class="tbl"><table><tr><th>시간 초과 뒤</th><th>빠진 주문</th><th>두 번 된 주문</th></tr><tr><td>그냥 포기</td><td>10</td><td>0</td></tr><tr><td>그냥 다시 보냄</td><td>0</td><td><b>10</b></td></tr><tr><td><b>같은 키로 다시</b></td><td><b>0</b></td><td><b>0</b></td></tr></table></div>
+<p>포기하면 가다가 사라진 10건이 빠지고, 무작정 다시 보내면 이미 처리된 10건이 겹칩니다. 멱등 키를 붙이면 서버가 "이 키는 끝낸 일"임을 알아보고 <b>처음 결과를 다시</b> 돌려줍니다.</p>
+<p>조건이 둘 있습니다. 다시 보낼 때 <b>같은 키</b>를 써야 하고(새 키면 새 주문입니다), 서버는 주문과 키를 <b>한꺼번에</b> 저장해야 합니다. 주문만 저장되고 키가 빠진 채 서버가 죽으면 다시 겹칩니다.</p><div class="cx-play" data-cx="l1"><label for="l1-in">시간 초과 20건 중 답장만 사라진 건수를 바꿔 보세요</label><input id="l1-in" type="range" min="0" max="20" step="1" value="10"><output for="l1-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">REST 설계 규칙 6가지</div>
     <ul class="plain">
       <li><b>명사 복수형 경로</b> /v1/notes, /v1/notes/7. 동사는 메서드가 맡습니다(/getNote 같은 이름은 피함).</li>
       <li><b>버전을 경로나 헤더에</b> /v1/ 처럼 두면 나중에 호환이 깨지는 변경을 /v2/ 로 낼 수 있습니다.</li>
       <li><b>목록은 페이지로</b> ?limit=20&amp;cursor=abc. 한 번에 수만 건을 주지 않습니다.</li>
-      <li><b>오류에 상태 코드를 정직하게</b> 실패했는데 200 + {"ok": false} 로 감추면 모니터링과 재시도 로직이 모두 속습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c6" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>오류에 상태 코드를 정직하게</b> 실패했는데 200 + {"ok": false} 로 감추면 모니터링과 재시도 로직이 모두 속습니다.</li>
       <li><b>재시도 안전 장치</b> 생성 요청에 Idempotency-Key 헤더를 받는 방식이 널리 쓰입니다. IETF 에서는 아직 초안(draft-ietf-httpapi-idempotency-key-header) 단계입니다. 2026-12 확인 기준 최신은 09 판(2026-11-21)이며 RFC 가 아닙니다.</li>
       <li><b>AI 특수 사정</b> 추론은 오래 걸립니다. 짧으면 동기 200, 길면 202 + 작업 주소(레슨 5), 토큰을 흘려 보낼 땐 스트리밍(레슨 3).</li>
     </ul>
@@ -419,7 +450,7 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(body)
     def body(self):
         n = int(self.headers.get("Content-Length", 0))
-        return json.loads(self.rfile.read(n))</code></pre></li>
+        return json.loads(self.rfile.read(n))</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>NOTES = {}</code>는 번호로 메모를 찾는 빈 사전입니다. 이 서버의 저장소 전부입니다.</li><li><code>class H(…)</code>는 파이썬이 준 요청 처리기를 바탕으로 내 처리기를 만듭니다. <code>self</code>는 지금 처리 중인 요청 하나입니다.</li><li><code>json.dumps(obj).encode()</code>는 파이썬 값을 JSON 글자로, 다시 바이트로 바꿉니다. 그래서 <code>len(body)</code>가 글자 수가 아닌 <b>바이트 수</b>가 됩니다.</li><li><code>reply</code>는 상태 코드, 헤더, 빈 줄(<code>end_headers</code>), 본문 차례로 내보냅니다. 본문에서 배운 응답의 모양 그대로입니다.</li><li><code>body</code>는 Content-Length만큼만 읽습니다. 길이를 모르면 어디까지가 본문인지 알 수 없습니다. 여기까지는 준비라 아무것도 찍히지 않습니다.</li></ol></details><!--/cx--></li>
         <li>같은 클래스 안에 GET, POST, PUT 처리를 이어 붙입니다. POST 는 번호를 서버가 정하고, PUT 은 번호를 클라이언트가 정합니다.
 <pre class="code"><code>    def do_GET(self):
         k = self.path.rsplit("/", 1)[-1]
@@ -432,7 +463,7 @@ class H(BaseHTTPRequestHandler):
     def do_PUT(self):
         k = self.path.rsplit("/", 1)[-1]
         NOTES[k] = self.body()
-        self.reply(200, {"id": k})</code></pre></li>
+        self.reply(200, {"id": k})</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>앞 단계의 <code>class H</code> <b>바로 아래에 이어 붙여야</b> 합니다. 앞의 칸을 따로 실행한 뒤 이 칸만 돌리면 들여쓰기 오류(IndentationError)가 납니다.</p><ol><li><code>do_GET</code>처럼 이름이 do_메서드인 함수를 만들면 그 메서드의 요청이 오면 저절로 불립니다.</li><li><code>self.path.rsplit("/", 1)[-1]</code>은 주소를 마지막 /에서 한 번 잘라 뒤쪽을 꺼냅니다. /notes/9면 "9"입니다.</li><li>POST는 지금 개수 + 1을 새 번호로 씁니다. 부를 때마다 개수가 늘어 번호도 달라집니다.</li><li>PUT은 주소에 적힌 번호 칸에 그냥 넣습니다. 이미 있으면 덮어씁니다.</li></ol></details><!--/cx--></li>
         <li>서버를 스레드로 띄우고, 상태 코드만 돌려주는 호출 도우미를 만듭니다. 포트 0 은 "비어 있는 포트를 알아서"라는 뜻입니다.
 <pre class="code"><code>srv = HTTPServer(("127.0.0.1", 0), H)
 t = threading.Thread(target=srv.serve_forever, daemon=True)
@@ -445,7 +476,7 @@ def call(method, path, obj=None):
     req = request.Request(base + path, data, method=method)
     try:
         with request.urlopen(req) as r: return r.status
-    except error.HTTPError as e: return e.code</code></pre></li>
+    except error.HTTPError as e: return e.code</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>threading.Thread(…)</code>는 서버를 뒤에서 돌리는 일꾼을 만듭니다. 그래야 같은 프로그램에서 서버도 돌고 요청도 보냅니다.</li><li><code>daemon=True</code>는 프로그램이 끝나면 일꾼도 함께 끝내라는 뜻입니다.</li><li><code>srv.server_port</code>로 컴퓨터가 고른 빈 포트 번호를 알아내 주소를 만듭니다.</li><li><code>urlopen</code>은 4xx, 5xx가 오면 오류를 던집니다. <code>except</code>가 그것을 받아 코드만 돌려주므로 404도 숫자로 볼 수 있습니다.</li></ol></details><!--/cx--></li>
         <li>같은 요청을 두 번씩 보내 봅니다.
 <pre class="code"><code>a = call("POST", "/notes", {"t": "a"})
 b = call("POST", "/notes", {"t": "a"})
@@ -455,9 +486,9 @@ d = call("PUT", "/notes/9", {"t": "b"})
 print(c, d, len(NOTES))
 print(call("GET", "/notes/7"), call("DELETE", "/notes/1"))
 srv.shutdown()</code></pre>
-        <span class="out">예상 결과(실제 실행): 첫 줄 <code>201 201 2</code>, 둘째 줄 <code>200 200 3</code>, 셋째 줄 <code>404 501</code></span></li>
+        <span class="out">예상 결과(실제 실행): 첫 줄 <code>201 201 2</code>, 둘째 줄 <code>200 200 3</code>, 셋째 줄 <code>404 501</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>POST 첫 번째: 비어 있으니 번호 1. 두 번째: 1개 있으니 번호 2. 내용이 같아도 2개가 됩니다. 그래서 <code>201 201 2</code>입니다.</li><li>PUT /notes/9는 두 번 모두 9번 칸입니다. 1, 2, 9 세 칸이 되어 <code>200 200 3</code>입니다.</li><li>/notes/7은 만든 적이 없어 404입니다.</li><li>DELETE는 1번 메모가 있는데도 501입니다. 파이썬이 <code>do_DELETE</code>를 찾았는데 없어서 대신 답한 것입니다.</li><li><code>srv.shutdown()</code>이 서버를 끕니다. 빼먹으면 이 프로그램이 끝날 때까지 포트를 잡고 있습니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 4단계의 POST 를 세 번으로 늘리면 <code>len(NOTES)</code> 는 얼마가 될까요? PUT 을 세 번으로 늘리면 달라질까요?</p>
+      <p class="try"><b>바꿔 보기</b> 4단계의 POST 를 세 번으로 늘리면 <code>len(NOTES)</code> 는 얼마가 될까요? PUT 을 세 번으로 늘리면 달라질까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>POST 세 번이면 번호 1, 2, 3이 생겨 첫 줄 끝이 3입니다. 그 뒤 PUT이 9번을 더해 둘째 줄 끝은 4가 됩니다.</li><li>PUT만 세 번으로 늘리면 둘째 줄 끝은 여전히 3입니다. 9번 칸을 세 번 덮어썼을 뿐입니다.</li><li>개수 + 1로 번호를 정하는 방법은 연습용입니다. 지우기 기능을 더했다고 해 봅시다. 1, 2, 3번만 있을 때 1번을 지우면 남은 것이 2개라 새 번호가 3이 되어, 이미 있는 3번을 <b>덮어씁니다</b>. 실제로는 DB가 겹치지 않는 번호를 줍니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>POST 는 한 번 보낼 때마다 새 번호가 생겨 첫 줄 끝 숫자가 3 이 됩니다. PUT /notes/9 는 몇 번을 보내도 9번 칸 하나만 덮어쓰므로 개수는 그대로입니다. 서버가 DELETE 를 만들지 않았으므로 501(구현 안 됨)이 나옵니다. 405(허용 안 되는 메서드)와 구분하세요.</p></details>
     </div>
   </div>
@@ -477,7 +508,7 @@ srv.shutdown()</code></pre>
 content-type: application/json
 content-length: 22
 
-{"error": "not found"}</pre></div><p>해설: 첫 줄의 404 가 핵심입니다. 호출한 쪽은 본문을 해석하기 전에 상태 코드로 분기합니다. 헤더 이름 대소문자는 서버마다 다르지만 HTTP 에서는 구분하지 않습니다.</p></details>
+{"error": "not found"}</pre></div><p>해설: 첫 줄의 404 가 핵심입니다. 호출한 쪽은 본문을 해석하기 전에 상태 코드로 분기합니다. 헤더 이름 대소문자는 서버마다 다르지만 HTTP 에서는 구분하지 않습니다. 이 레슨의 연습 서버는 Content-Type 을 붙이지 않아 그 줄이 없고, 첫 줄도 HTTP/1.0 으로 시작합니다.</p></details>
       <p><b>예시 2</b> 같은 자원에 POST 를 보냈는데 서버가 405 를 돌려주는 경우를 봅니다.</p>
       <pre class="code">curl -i -X POST http://localhost:8000/health</pre>
       <ol class="walk">
@@ -561,28 +592,28 @@ allow: GET</pre></div><p>해설: 405 는 경로는 있는데 그 메서드를 �
 <section class="lesson" id="l2">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 2 / 10</span></div>
   <h2>FastAPI 첫 서버와 Pydantic 검증</h2>
-  <p class="hook">변수에 <span class="mono">int</span> 라고 적었을 뿐인데 검증도, 오류 메시지도, 설명서 웹페이지도 저절로 생깁니다. 그래서 오늘날 AI 서비스 서버의 기본 선택지가 되었습니다.</p>
-  <p class="note">먼저 읽기: <a href="python.html#l3">python.html#l3</a> 에서 클래스와 예외를, <a href="#l1">레슨 1</a> 에서 메서드와 상태 코드를 배웠습니다. 여기서는 그 약속을 코드 몇 줄로 지키는 방법입니다. 버전 확인: 이 레슨의 코드는 FastAPI 0.135.3 + Pydantic 2.12.5 와, 2026-12 최신인 FastAPI 0.168.0 + Pydantic 2.14.4 두 조합에서 돌려 같은 출력을 확인했습니다. 최신 조합에서는 TestClient 를 쓸 때 httpx 대신 httpx2 설치를 권하는 경고가 한 줄 뜨지만 결과는 같습니다.</p>
+  <p class="hook">변수에 <span class="mono">int</span> 라고 적었을 뿐인데 검증도, 오류 메시지도, 설명서 웹페이지도 저절로 생깁니다. 그래서 오늘날 AI 서비스 서버의 기본 선택지가 되었습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l2-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 40%"></span>이상한 입력은 모델에 닿기 전 <b>문 앞</b>에서 막는다</a><a href="#l2-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span>규격이 안 맞는 소포는 <b>이유를 적어</b> 돌려보낸다</a><a href="#l2-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span>셋 중 둘이 막혔다. <b>빈 글</b>과 숫자가 아닌 글자</a><a href="#l2-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 40%"></span>코드에서 <b>설명서</b>가 저절로 나온다</a><a href="#l2-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 60%"></span>응답 모델에 없는 <b>비밀 칸</b>은 안 나간다</a><a href="#l2-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span>막히는 일을 async def에 넣으면 <b>모두</b> 기다린다</a><a href="#l2-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span>모델은 서버가 켜질 때 <b>한 번만</b> 올린다</a><a href="#l2-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 60%"></span>자리가 40개면 <b>41번째</b>는 다음 차례다</a></div><!--/cx-->
+  <p class="note">먼저 읽기: <a href="python.html#l3">python.html#l3</a> 에서 클래스와 예외를, <a href="#l1">레슨 1</a> 에서 메서드와 상태 코드를 배웠습니다. 여기서는 그 약속을 코드 몇 줄로 지키는 방법입니다. 버전 확인: 이 레슨의 코드는 FastAPI 0.135.3 + Pydantic 2.12.5 와, FastAPI 0.168.0 + Pydantic 2.14.4 두 조합에서 돌려 같은 출력을 확인했습니다(2026-12-25 확인 기준 FastAPI 최신은 0.168.4). 뒤의 조합에서는 TestClient 를 쓸 때 httpx 대신 httpx2 설치를 권하는 경고가 한 줄 뜨지만 결과는 같습니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>모델 서버에는 이상한 입력이 끊임없이 들어옵니다. 빈 문자열, 너무 긴 글, 숫자 자리에 들어온 "abc". 이를 모델에 그대로 넣으면 서버가 죽거나 엉뚱한 결과를 냅니다. 입력을 <b>문 앞에서 검사</b>하고, 결과의 모양도 <b>약속된 틀</b>로만 내보내야 합니다.</p><p>레슨 1 의 서버는 이 모든 것을 손으로 짰습니다. FastAPI 는 타입 힌트(변수가 어떤 종류인지 적는 표기)를 읽어 이를 자동화합니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l2-c0" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>모델 서버에는 이상한 입력이 끊임없이 들어옵니다. 빈 문자열, 너무 긴 글, 숫자 자리에 들어온 "abc". 이를 모델에 그대로 넣으면 서버가 죽거나 엉뚱한 결과를 냅니다. 입력을 <b>문 앞에서 검사</b>하고, 결과의 모양도 <b>약속된 틀</b>로만 내보내야 합니다.</p><p>레슨 1 의 서버는 이 모든 것을 손으로 짰습니다. FastAPI 는 타입 힌트(변수가 어떤 종류인지 적는 표기)를 읽어 이를 자동화합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>우체국 접수 창구입니다. 창구 직원은 소포 상자(요청)가 규격 안에 들어오는지 보고, 규격 밖이면 "무엇이 왜 안 되는지" 적어서 돌려보냅니다. 통과한 소포만 안쪽 작업자(모델)에게 가고, 나갈 때는 송장(응답 모델)에 적힌 항목만 내보냅니다. 비유의 한계: 실제 창구는 사람이 판단하지만 Pydantic 은 규칙으로만 검사하므로 "내용이 말이 되는가"는 못 봅니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l2-c1" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p>우체국 접수 창구입니다. 창구 직원은 소포 상자(요청)가 규격 안에 들어오는지 보고, 규격 밖이면 "무엇이 왜 안 되는지" 적어서 돌려보냅니다. 통과한 소포만 안쪽 작업자(모델)에게 가고, 나갈 때는 송장(응답 모델)에 적힌 항목만 내보냅니다. 비유의 한계: 실제 창구는 사람이 판단하지만 Pydantic 은 규칙으로만 검사하므로 "내용이 말이 되는가"는 못 봅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">경로 연산(path operation)</span>. <span class="mono">@app.post("/classify")</span> 처럼 "이 메서드와 이 주소로 오면 이 함수를 실행"을 연결하는 데코레이터(함수 위에 붙이는 표시)입니다.</li>
       <li><span class="term">Pydantic 모델</span>. <span class="mono">BaseModel</span> 을 상속한 클래스에 필드와 제약을 적으면 들어오는 JSON 의 검증과 타입 변환, 나가는 JSON 의 직렬화(파이썬 값을 JSON 으로 바꾸기)가 자동입니다.</li>
-      <li><span class="term">자동 문서(OpenAPI)</span>. FastAPI 는 코드에서 OpenAPI 명세(/openapi.json)를 만들고, 그 위에 <span class="mono">/docs</span>(Swagger UI)와 <span class="mono">/redoc</span> 페이지를 제공합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c3" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><span class="term">자동 문서(OpenAPI)</span>. FastAPI 는 코드에서 OpenAPI 명세(/openapi.json)를 만들고, 그 위에 <span class="mono">/docs</span>(Swagger UI)와 <span class="mono">/redoc</span> 페이지를 제공합니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 감정 분류 API 가 <span class="mono">text</span>(1~20자)와 <span class="mono">top_k</span>(1~10, 기본 3)를 받습니다. 세 사람이 요청을 보냅니다.</p>
-    <p>철수는 <span class="mono">{"text": "good day"}</span> 를 보냈습니다. 통과하고 top_k 는 기본값 3 이 채워집니다. 영희는 <span class="mono">{"text": ""}</span> 를 보냈습니다. 1자 미만이라 입구에서 막힙니다. 민수는 <span class="mono">{"text": "a", "top_k": "abc"}</span> 를 보냈습니다. "abc" 는 정수가 아니라 막힙니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c2" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx-->철수는 <span class="mono">{"text": "good day"}</span> 를 보냈습니다. 통과하고 top_k 는 기본값 3 이 채워집니다. 영희는 <span class="mono">{"text": ""}</span> 를 보냈습니다. 1자 미만이라 입구에서 막힙니다. 민수는 <span class="mono">{"text": "a", "top_k": "abc"}</span> 를 보냈습니다. "abc" 는 정수가 아니라 막힙니다.</p>
     <p>막힌 두 사람에게는 "어느 필드가 왜"가 담긴 422 응답이 갑니다. 이것이 곧 <b>입력 검증</b>입니다.</p></div>
   </div>
 
@@ -620,15 +651,15 @@ def classify():
       <li><b>타입 변환</b> 기본 모드에서는 <span class="mono">"3"</span> 같은 문자열이 정수 필드에 들어오면 3 으로 바꿔 줍니다(엄격 모드를 켜면 거부). 모델에 "abc" 가 오면 변환 실패로 422.</li>
       <li><b>Field 제약</b> <span class="mono">min_length, max_length, ge(이상), le(이하), gt, lt, pattern</span>.</li>
       <li><b>422 응답 구조</b> <span class="mono">{"detail": [{"loc": ["body","text"], "msg": "...", "type": "string_too_short"}]}</span>. <span class="mono">loc</span> 이 위치(본문, 쿼리, 경로, 헤더), <span class="mono">type</span> 이 기계가 읽는 오류 이름입니다. 메시지 문구는 버전에 따라 다를 수 있어 <span class="mono">type</span> 으로 분기하는 편이 안전합니다.</li>
-      <li><b>response_model</b> 응답을 이 모델의 필드로만 걸러서 내보냅니다. 함수가 실수로 <span class="mono">password</span> 를 담아 돌려줘도 모델에 없으면 나가지 않습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c4" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>response_model</b> 응답을 이 모델의 필드로만 걸러서 내보냅니다. 함수가 실수로 <span class="mono">password</span> 를 담아 돌려줘도 모델에 없으면 나가지 않습니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>필수 헤더(예: API 키)가 아예 없으면 FastAPI 는 401 이 아니라 <b>422</b> 를 돌려줍니다(헤더 누락도 입력 검증 실패이기 때문). 401 로 응답하고 싶다면 헤더를 선택값으로 받고 직접 확인해 예외를 던지는 식으로 만듭니다. 또 FastAPI 는 JSON 문법이 깨진 본문(type 이 json_invalid)도 422 로 응답합니다. 레슨 1 의 일반 규칙(400)과 달리 이 프레임워크의 관례를 따로 외워 두세요. 하나 더, 본문은 멀쩡한 JSON 인데 <span class="mono">Content-Type: application/json</span> 헤더를 빼먹거나 text/plain 으로 보내도 422 입니다(type 이 model_attributes_type, 0.135 와 0.168 에서 실행 확인). curl 로 시험할 때 가장 자주 만나는 422 가 이것입니다.</div>
   </div>
 
   <div class="blk"><div class="lab">def 와 async def, 모델은 한 번만 로드</div>
-    <p>모델 서버에서 가장 흔한 실수는 <b>async def 안에서 오래 걸리는 동기 함수</b>(모델 추론 등)를 부르는 것입니다. async def 는 서버의 이벤트 루프(일을 번갈아 처리하는 한 줄기)에서 직접 돌므로, 안에서 막히면 서버 전체가 멈춥니다. 일반 <span class="mono">def</span> 로 쓰면 FastAPI 가 스레드 풀(기본 40개)에 넘겨 다른 요청을 계속 받습니다. 이미 async def 로 짠 함수 안에서 막는 호출을 써야 한다면 <span class="mono">await run_in_threadpool(함수, 인자)</span> 로 감싸 스레드로 보냅니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c5" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx-->모델 서버에서 가장 흔한 실수는 <b>async def 안에서 오래 걸리는 동기 함수</b>(모델 추론 등)를 부르는 것입니다. async def 는 서버의 이벤트 루프(일을 번갈아 처리하는 한 줄기)에서 직접 돌므로, 안에서 막히면 서버 전체가 멈춥니다. 일반 <span class="mono">def</span> 로 쓰면 FastAPI 가 스레드 풀(기본은 서버 프로세스 하나에 40개)에 넘겨 다른 요청을 계속 받습니다. 이미 async def 로 짠 함수 안에서 막는 호출을 써야 한다면 <span class="mono">await run_in_threadpool(함수, 인자)</span> 로 감싸 스레드로 보냅니다.</p>
     <div class="formula">async def + 막히는 호출 0.2초 × 요청 10개 = 순서대로 2.0초<small>def 로 쓰고 스레드 4개가 나눠 받으면 약 3묶음, 0.6초 안팎(단순 계산, 모델이 CPU/GPU 를 나눠 쓰면 더 걸림)</small></div>
-    <p>모델은 요청마다 읽지 말고 서버가 켜질 때 한 번 올립니다. FastAPI 의 <span class="mono">lifespan</span> 이 그 자리입니다(예전에는 on_startup 이벤트).</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c6" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx-->모델은 요청마다 읽지 말고 서버가 켜질 때 한 번 올립니다. FastAPI 의 <span class="mono">lifespan</span> 이 그 자리입니다(예전에는 on_startup 이벤트).</p>
     <pre class="code"><code>@asynccontextmanager
 async def lifespan(app):
     MODEL["w"] = 2.0       # 시작 때 한 번 로드
@@ -641,7 +672,13 @@ app = FastAPI(lifespan=lifespan)
 def predict(x: float):
     return {"y": MODEL["w"] * x}</code></pre>
     <p>인증 같은 공통 검사는 <span class="mono">Depends</span>(의존성 주입)로 함수 밖에 두고 여러 경로에 붙입니다. <span class="mono">TestClient(app)</span> 를 <span class="mono">with</span> 로 쓰면 lifespan 도 함께 실행됩니다(실제로 돌려 <span class="mono">{'y': 6.0}</span> 확인).</p>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l2-c7" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>def로 바꿨는데 왜 또 줄을 설까</h3>
+<p>def 함수는 스레드 풀로 가서 서로 막지 않는다고 했습니다. 하지만 풀에도 <b>자리 수</b>가 있습니다. 기본은 서버 프로세스(실행 중인 서버 프로그램) 하나에 40개이고, 여기서는 프로세스가 하나라고 하겠습니다. 꽉 차면 다음 사람은 빈자리가 날 때까지 기다립니다.</p>
+<p><b>가상 예시</b> 한 번에 0.5초 막히는 함수에 여러 명이 동시에 왔습니다. 40명씩 차례로 들어간다고 보면 마지막 사람의 시간은 차례 수 × 0.5초입니다.</p>
+<div class="tbl"><table><tr><th>동시에 온 사람</th><th>차례</th><th>마지막 사람</th></tr><tr><td>40명</td><td>1</td><td>0.5초</td></tr><tr><td><b>41명</b></td><td><b>2</b></td><td><b>1.0초</b></td></tr><tr><td>100명</td><td>3</td><td>1.5초</td></tr><tr><td>200명</td><td>5</td><td>2.5초</td></tr></table></div>
+<p>PC 한 대에 서버를 띄워 한 번 재 보니 40명은 마지막이 0.6초, 41명은 1.02초였습니다. 딱 한 명 차이로 한 차례가 더 생깁니다.</p>
+<p>놓치기 쉬운 것은 <b>상태 확인 주소</b>(/health)입니다. 이것도 def로 만들면 같은 풀에서 줄을 섭니다. 40자리가 찬 상태에서 부르니 0.4초쯤 기다렸고, async def로 만든 것은 거의 바로 답했습니다. 바로 답하는 가벼운 확인은 async def가 맞습니다.</p>
+<p>이 표는 그저 기다리는 함수의 이야기입니다. 진짜 모델 계산은 CPU나 GPU를 나눠 쓰므로 40개가 함께 빨라지지 않습니다. 자리를 늘리기만 해서는 풀리지 않는 까닭입니다.</p><div class="cx-play" data-cx="l2"><label for="l2-in">동시에 온 사람 수를 바꿔 보세요 (프로세스 하나, 자리 40개, 한 번에 0.5초)</label><input id="l2-in" type="range" min="1" max="200" step="1" value="41"><output for="l2-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
     <div class="case"><b>Swagger 에서 OpenAPI 로</b>API 를 기계가 읽는 형식으로 적는 Swagger 명세는 2015년 SmartBear 가 리눅스 재단 산하 OpenAPI Initiative 에 기증하면서 OpenAPI 라는 이름의 개방 표준이 되었습니다. 이후 3.0 이 2017년에 나왔고, 그 덕분에 FastAPI 처럼 코드에서 명세를 만들고 그 명세로 문서 화면과 클라이언트 코드를 자동 생성하는 도구들이 같은 형식을 공유합니다. 교훈: 문서가 코드와 따로 놀지 않게 하는 가장 쉬운 방법은 문서를 코드에서 만드는 것입니다.<small class="src">출처: OpenAPI Initiative(openapis.org), 연혁 문서, 2015~2017</small></div>
@@ -670,26 +707,26 @@ class Res(BaseModel):
 @app.post("/classify", response_model=Res)
 def classify(req: Req):
     label = "pos" if "good" in req.text else "neg"
-    return {"label": label, "score": 0.9, "secret": "x"}</code></pre></li>
+    return {"label": label, "score": 0.9, "secret": "x"}</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>class Req(BaseModel)</code>은 들어올 JSON의 틀입니다. text는 1~20자, top_k는 1~10이고 안 보내면 3입니다.</li><li><code>class Res</code>는 나갈 JSON의 틀입니다. label과 score 두 칸뿐입니다.</li><li><code>@app.post("/classify", …)</code>는 "POST로 이 주소에 오면 아래 함수를 부르라"는 표시입니다.</li><li><code>"pos" if "good" in req.text else "neg"</code>는 글에 good이 들어 있는지 보는 <b>가짜 모델</b>입니다. 0.9도 늘 같은 값입니다.</li></ol></details><!--/cx--></li>
         <li>정상 요청을 보냅니다.
 <pre class="code"><code>c = TestClient(app)
 r = c.post("/classify", json={"text": "good day"})
 print(r.status_code, r.json())</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>200 {'label': 'pos', 'score': 0.9}</code>. secret 이 걸러졌습니다.</span></li>
+        <span class="out">예상 결과(실제 실행): <code>200 {'label': 'pos', 'score': 0.9}</code>. secret 이 걸러졌습니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>TestClient(app)</code>는 포트를 열지 않고 앱을 바로 부르는 시험 도구입니다. 그래서 끌 서버도 없습니다.</li><li>"good day"에 good이 있어 label은 pos입니다.</li><li>top_k를 안 보냈으니 3이 채워집니다. 다만 이 가짜 모델은 top_k를 쓰지 않아 결과에 보이지 않습니다.</li><li>함수는 secret까지 세 칸을 돌려줬지만 Res에는 두 칸뿐이라 둘만 나갑니다. 최신 조합에서는 httpx2를 권하는 경고가 한 줄 보일 수 있습니다.</li></ol></details><!--/cx--></li>
         <li>규칙에 어긋난 요청을 보내고 오류 위치와 종류를 읽습니다.
 <pre class="code"><code>r = c.post("/classify", json={"text": "", "top_k": 99})
 print(r.status_code)
 for e in r.json()["detail"]:
     print(e["loc"], e["type"])</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>422</code> 다음 줄에 <code>['body', 'text'] string_too_short</code>, <code>['body', 'top_k'] less_than_equal</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>422</code> 다음 줄에 <code>['body', 'text'] string_too_short</code>, <code>['body', 'top_k'] less_than_equal</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>빈 글은 0자라 <code>min_length=1</code>에 걸립니다. 종류 이름이 string_too_short, 곧 글이 너무 짧다입니다.</li><li>99는 <code>le=10</code>(10 이하)에 걸립니다. less_than_equal은 "작거나 같아야 한다"는 규칙 이름입니다.</li><li>첫 오류에서 멈추지 않고 <b>틀린 곳을 모두</b> 알려 줍니다. 고치는 쪽은 한 번에 다 고칠 수 있습니다.</li><li><code>loc</code>의 첫 칸 body는 본문에서 틀렸다는 뜻입니다. 함수 안쪽은 한 번도 실행되지 않았습니다.</li></ol></details><!--/cx--></li>
         <li>타입이 틀린 요청과, 자동 생성된 문서 주소를 확인합니다.
 <pre class="code"><code>r = c.post("/classify", json={"text": "a", "top_k": "abc"})
 print(r.json()["detail"][0]["msg"])
 print(sorted(c.get("/openapi.json").json()["paths"]))
 print(c.get("/docs").status_code)</code></pre>
-        <span class="out">예상 결과(실제 실행, Pydantic 2.12): <code>Input should be a valid integer, unable to parse string as an integer</code> 다음 <code>['/classify']</code>, <code>200</code>. 메시지 문구는 버전에 따라 다를 수 있습니다.</span></li>
+        <span class="out">예상 결과(실제 실행, Pydantic 2.12): <code>Input should be a valid integer, unable to parse string as an integer</code> 다음 <code>['/classify']</code>, <code>200</code>. 메시지 문구는 버전에 따라 다를 수 있습니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>"abc"는 정수로 바꿀 수 없어 막힙니다. <code>["detail"][0]["msg"]</code>는 첫 오류의 설명 글입니다. "정수가 와야 하는데 글자를 정수로 읽을 수 없다"는 뜻입니다.</li><li><code>/openapi.json</code>은 우리가 만든 적 없는 주소입니다. FastAPI가 코드에서 만든 설명서이고 paths에 주소 목록이 있습니다.</li><li><code>sorted(…)</code>는 사전을 이름순 목록으로 바꿉니다. 만든 주소가 하나라 ['/classify']입니다.</li><li><code>/docs</code>의 200은 사람이 보는 설명서 화면도 있다는 뜻입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> <code>Res</code> 에 <code>secret: str</code> 필드를 추가하고 2단계를 다시 실행하면 출력이 어떻게 바뀔까요? 또 <code>top_k</code> 를 문자열 <code>"5"</code> 로 보내면?</p>
+      <p class="try"><b>바꿔 보기</b> <code>Res</code> 에 <code>secret: str</code> 필드를 추가하고 2단계를 다시 실행하면 출력이 어떻게 바뀔까요? 또 <code>top_k</code> 를 문자열 <code>"5"</code> 로 보내면?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>Res에 secret 칸을 만들면 <code>{'label': 'pos', 'score': 0.9, 'secret': 'x'}</code>가 나갑니다. 막아 주던 것은 함수가 아니라 <b>Res라는 틀</b>이었습니다.</li><li>top_k에 "5"를 보내면 200입니다. 글자 "5"는 뜻이 분명한 정수라 5로 바꿔 받습니다. "abc"는 바꿀 길이 없어 422였습니다.</li><li>"99"를 보내면 어떨까요? 먼저 99로 바뀌고 그다음 10 이하 규칙에 걸려 422입니다. <b>변환이 먼저, 범위 검사가 나중</b>입니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>Res 에 secret 을 넣으면 응답에 <code>'secret': 'x'</code> 가 포함됩니다. response_model 이 허용한 필드만 내보내기 때문입니다. "5" 는 기본 모드에서 정수 5 로 변환되어 통과합니다. 변환을 막으려면 Pydantic 의 strict 설정을 씁니다.</p></details>
     </div>
   </div>
@@ -707,7 +744,7 @@ print(c.get("/docs").status_code)</code></pre>
       </ol>
       <p class="ask"><b>결과 예측</b> 서버 로그의 마지막 두 줄에는 어떤 상태 코드가 찍힐까요?</p>
       <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">127.0.0.1 - "POST /classify HTTP/1.1" 200 OK
-127.0.0.1 - "POST /classify HTTP/1.1" 422 Unprocessable Entity</pre></div><p>해설: 접속 로그가 곧 상태 코드 기록입니다. 422 가 갑자기 늘면 클라이언트가 규칙을 어기기 시작한 것이고, 500 이 늘면 서버 쪽 문제입니다.</p></details>
+127.0.0.1 - "POST /classify HTTP/1.1" 422 Unprocessable Content</pre></div><p>해설: 접속 로그가 곧 상태 코드 기록입니다. 422 의 이름은 RFC 9110 에서 Unprocessable Content 로 바뀌었고, 파이썬 3.12 까지는 옛 이름 Unprocessable Entity 로 찍힙니다. 422 가 갑자기 늘면 클라이언트가 규칙을 어기기 시작한 것이고, 500 이 늘면 서버 쪽 문제입니다.</p></details>
       <p><b>예시 2</b> 아래 함수를 서버에 올리고 터미널 3개에서 동시에 호출합니다. 막는 호출 <code>time.sleep(1)</code> 이 모델 추론을 흉내 냅니다.</p>
       <pre class="code">@app.get("/slow")
 async def slow():
@@ -750,7 +787,7 @@ def      : 약 1초 (스레드 풀에서 동시에 처리)</pre></div><p>해설:
       <div class="opts">
         <button class="opt" type="button" data-why="404 는 주소의 자원이 없을 때입니다. 주소는 맞고 본문 내용이 규칙에 어긋난 경우입니다.">404 Not Found</button>
         <button class="opt" type="button" data-why="500 은 서버 코드가 예외로 죽었을 때입니다. 검증 실패는 함수가 실행되기 전에 걸러져 호출한 쪽 잘못으로 처리됩니다.">500 Internal Server Error</button>
-        <button class="opt" type="button" data-ok>422 Unprocessable Entity</button>
+        <button class="opt" type="button" data-ok>422 Unprocessable Content</button>
       </div>
       <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>Pydantic 검증 실패는 422 이고 detail 에 위치(loc)와 종류(type)가 담깁니다. 함수 본문은 실행되지도 않습니다. 기억: 형식은 맞는데 값이 안 맞으면 422.</p></div>
     </div>
@@ -794,28 +831,28 @@ def      : 약 1초 (스레드 풀에서 동시에 처리)</pre></div><p>해설:
 <section class="lesson" id="l3">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 3 / 10</span></div>
   <h2>스트리밍 응답: SSE · WebSocket · LLM 토큰 스트리밍</h2>
-  <p class="hook">LLM 이 글자를 한 글자씩 보여 주는 것은 연출이 아니라 실제로 만들어지는 대로 흘려 보내는 것입니다. 사용자가 느끼는 속도는 "다 끝날 때까지"보다 "첫 글자가 언제 보이나"에 크게 좌우됩니다.</p>
+  <p class="hook">LLM 이 글자를 한 글자씩 보여 주는 것은 연출이 아니라 실제로 만들어지는 대로 흘려 보내는 것입니다. 사용자가 느끼는 속도는 "다 끝날 때까지"보다 "첫 글자가 언제 보이나"에 크게 좌우됩니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l3-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 80%"></span>5초 빈 화면 대신 <b>첫 글자부터</b> 읽는다</a><a href="#l3-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span>다 되면 한 쟁반, 아니면 <b>나오는 대로</b> 한 접시씩</a><a href="#l3-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span>총 5.4초는 같고, 첫 글자가 <b>0.4초</b>에 보인다</a><a href="#l3-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 80%"></span>SSE는 서버에서 <b>한쪽으로만</b> 보낸다</a><a href="#l3-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 100%"></span><b>빈 줄</b>을 만나야 이벤트 하나가 끝난다</a><a href="#l3-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span>중간 장비가 모아 보내면 <b>한꺼번에</b> 도착한다</a><a href="#l3-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span>200이 나간 뒤에는 실패해도 <b>500으로 못 바꾼다</b></a><a href="#l3-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 100%"></span>토큰마다 싸면 <b>포장지</b>가 더 무겁다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="llm.html#l10">llm.html#l10</a> 에서 서빙과 스트리밍이 왜 체감 속도에 중요한지, <a href="mlops.html#l6">mlops.html#l6</a> 에서 지연·처리량 손계산을 배웠습니다. 여기서는 그 스트림을 <b>서버 코드로 직접 보내고 받는</b> 방법입니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>답변이 200 토큰이고 토큰 하나에 25밀리초(ms)가 걸리면 생성에만 5초입니다. 한 번에 보내면 사용자는 5초 넘게 빈 화면을 봅니다. 흘려 보내면 첫 토큰이 보이는 순간부터 읽기 시작합니다.</p><p>또 하나의 이유는 안정성입니다. 긴 응답을 한 번에 만들다 중간에 끊기면 아무것도 못 받지만, 스트림이면 받은 만큼은 남습니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l3-c0" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>답변이 200 토큰이고 토큰 하나에 25밀리초(ms)가 걸리면 생성에만 5초입니다. 한 번에 보내면 사용자는 5초 넘게 빈 화면을 봅니다. 흘려 보내면 첫 토큰이 보이는 순간부터 읽기 시작합니다.</p><p>또 하나의 이유는 안정성입니다. 긴 응답을 한 번에 만들다 중간에 끊기면 아무것도 못 받지만, 스트림이면 받은 만큼은 남습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>뷔페와 코스 요리의 차이입니다. 한 번에 보내는 응답은 모든 요리가 완성될 때까지 기다린 뒤 한 쟁반으로 내오는 방식이고, 스트리밍은 요리가 나오는 대로 한 접시씩 내오는 방식입니다. 총 시간은 같아도 첫 입이 훨씬 빠릅니다. 비유의 한계: 요리는 접시가 순서를 바꿔 나와도 되지만 토큰은 반드시 순서대로 이어 붙여야 합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l3-c1" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p>뷔페와 코스 요리의 차이입니다. 한 번에 보내는 응답은 모든 요리가 완성될 때까지 기다린 뒤 한 쟁반으로 내오는 방식이고, 스트리밍은 요리가 나오는 대로 한 접시씩 내오는 방식입니다. 총 시간은 같아도 첫 입이 훨씬 빠릅니다. 비유의 한계: 요리는 접시가 순서를 바꿔 나와도 되지만 토큰은 반드시 순서대로 이어 붙여야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">스트리밍(streaming)</span>. 응답 본문을 한꺼번에 닫지 않고 연결을 연 채 조각(chunk)으로 계속 보내는 방식입니다. 체감 지표는 <b>TTFT</b>(Time To First Token, 첫 토큰까지의 시간)와 토큰 간 간격입니다.</li>
-      <li><span class="term">SSE</span>(Server-Sent Events). 서버에서 클라이언트로만 일방적으로 보내는 텍스트 스트림입니다. Content-Type 은 <span class="mono">text/event-stream</span>, 이벤트는 빈 줄로 구분합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c3" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><span class="term">SSE</span>(Server-Sent Events). 서버에서 클라이언트로만 일방적으로 보내는 텍스트 스트림입니다. Content-Type 은 <span class="mono">text/event-stream</span>, 이벤트는 빈 줄로 구분합니다.</li>
       <li><span class="term">WebSocket</span>. 한 번 연결을 맺으면 <b>양방향</b>으로 자유롭게 메시지를 주고받는 프로토콜(RFC 6455)입니다. 음성 대화처럼 클라이언트도 계속 보내야 할 때 씁니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 답변 200 토큰, 첫 토큰까지 0.4초, 이후 토큰마다 0.025초(초당 40개)입니다.</p>
-    <p>한 번에 보내면 0.4 + 200 × 0.025 = 5.4초 뒤에 전체가 나타납니다. 스트리밍이면 0.4초에 첫 글자가 보이고 그 뒤로 초당 40토큰이 이어집니다. 5.4초가 걸리는 것은 같지만 사용자는 0.4초 만에 읽기 시작합니다. 이것이 곧 <b>TTFT 를 줄이는 스트리밍의 효과</b>입니다.</p></div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l3-c2" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx-->한 번에 보내면 0.4 + 200 × 0.025 = 5.4초 뒤에 전체가 나타납니다. 스트리밍이면 0.4초에 첫 글자가 보이고 그 뒤로 초당 40토큰이 이어집니다. 5.4초가 걸리는 것은 같지만 사용자는 0.4초 만에 읽기 시작합니다. 이것이 곧 <b>TTFT 를 줄이는 스트리밍의 효과</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -845,17 +882,22 @@ data: [DONE]
       <tr><td class="id">retry:</td><td>재연결 대기 시간(밀리초)</td></tr>
       <tr><td class="id">: 로 시작</td><td>주석. 연결 유지용 하트비트로 씀</td></tr>
     </table></div>
-    <p>빈 줄(<span class="mono">\n\n</span>)이 이벤트의 끝입니다. 이것을 빼먹으면 클라이언트는 이벤트를 영영 완성하지 못합니다. 코드 쪽에서 가장 흔한 실수가 이 빈 줄입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l3-c4" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->빈 줄(<span class="mono">\n\n</span>)이 이벤트의 끝입니다. 이것을 빼먹으면 클라이언트는 이벤트를 영영 완성하지 못합니다. 코드 쪽에서 가장 흔한 실수가 이 빈 줄입니다.</p>
     <p>LLM API 의 스트림은 이 형식 위에 자기 규칙을 얹습니다. 예를 들어 OpenAI 의 Chat Completions 는 각 줄 data 에 JSON 조각을 담고 마지막에 <span class="mono">data: [DONE]</span> 을 보냅니다. 같은 회사의 더 새로운 Responses API 는 <span class="mono">response.output_text.delta, response.completed</span> 처럼 이름이 붙은 이벤트를 씁니다. Anthropic Messages API 는 <span class="mono">message_start, content_block_delta, message_stop</span> 같은 이름의 이벤트를 씁니다. API 마다 이벤트 이름이 다르고 바뀔 수 있으므로 쓰기 전에 공식 문서를 확인하세요.</p>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l3-c7" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>토큰을 하나씩 보낼까, 묶어 보낼까</h3>
+<p>SSE는 조각마다 <span class="mono">data: {"delta": "…"}</span>와 빈 줄을 붙입니다. id 줄은 빼고 이 포장지를 세면 <b>21바이트</b>입니다(data: 와 뒤 칸 6, 여는 부분 11, 닫는 따옴표와 괄호 2, 줄바꿈 2). 영어 토큰 하나를 4바이트라 하면 포장지가 내용의 5배가 넘습니다.</p>
+<p><b>가상 예시</b> 토큰 200개가 0.025초마다 하나씩 나옵니다. 몇 개씩 묶어 보낼지 바꿔 보겠습니다. 마지막 [DONE]과 통신 머리말은 뺐습니다.</p>
+<div class="tbl"><table><tr><th>한 번에 묶는 수</th><th>바이트</th><th>글이 느는 간격</th></tr><tr><td>1개</td><td>5,000</td><td>0.025초</td></tr><tr><td><b>5개</b></td><td><b>1,640</b></td><td><b>0.125초</b></td></tr><tr><td>20개</td><td>1,010</td><td>0.5초</td></tr><tr><td>200개</td><td>821</td><td>한꺼번에</td></tr></table></div>
+<p>5개씩이면 이벤트가 40개라 40 × 21 + 800 = 1,640바이트입니다. 양은 3분의 1로 줄고 글은 1초에 8번 늘어나 여전히 흐르는 것처럼 보입니다. 20개씩 묶으면 더 줄어드는 양은 얼마 안 되는데 0.5초마다 덜컥거립니다.</p>
+<p>묶으면 <b>첫 글자도 늦어집니다</b>. 5개를 모으느라 0.1초 더 기다립니다. 그래서 첫 조각은 바로 보내고 그다음부터 조금씩 묶는 방법도 있습니다. 한 사람에게 5,000바이트는 작은 양입니다. 동시에 받는 사람이 아주 많거나 화면을 그리는 일이 버거울 때 따져 볼 문제입니다.</p><div class="cx-play" data-cx="l3"><label for="l3-in">한 번에 묶는 토큰 수를 바꿔 보세요 (200토큰, 0.025초마다 하나)</label><input id="l3-in" type="range" min="1" max="40" step="1" value="5"><output for="l3-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">서버 구현과 운영 함정</div>
-    <p>FastAPI 에서는 제너레이터(yield 로 값을 하나씩 내놓는 함수)를 <span class="mono">StreamingResponse</span> 에 넘기면 됩니다. 최신 FastAPI 는 <span class="mono">EventSourceResponse</span> 와 <span class="mono">ServerSentEvent</span> 로 SSE 형식을 대신 만들어 줍니다(0.135 와 2026-12 최신 0.168 에서 실행 확인. 그보다 옛 버전에는 없으니 쓰는 버전을 보세요).</p>
+    <p>FastAPI 에서는 제너레이터(yield 로 값을 하나씩 내놓는 함수)를 <span class="mono">StreamingResponse</span> 에 넘기면 됩니다. 최신 FastAPI 는 <span class="mono">EventSourceResponse</span> 와 <span class="mono">ServerSentEvent</span> 로 SSE 형식을 대신 만들어 줍니다(0.135 와 0.168 에서 실행 확인. 그보다 옛 버전에는 없으니 쓰는 버전을 보세요).</p>
     <ul class="plain">
-      <li><b>버퍼링 함정</b> nginx 같은 프록시와 일부 로드 밸런서는 응답을 모아서 보냅니다. 그러면 스트림이 한꺼번에 도착합니다. 응답 헤더에 <span class="mono">X-Accel-Buffering: no</span>, <span class="mono">Cache-Control: no-cache</span> 를 넣고 gzip 압축도 확인합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c5" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>버퍼링 함정</b> nginx 같은 프록시와 일부 로드 밸런서는 응답을 모아서 보냅니다. 그러면 스트림이 한꺼번에 도착합니다. 응답 헤더에 <span class="mono">X-Accel-Buffering: no</span>, <span class="mono">Cache-Control: no-cache</span> 를 넣고 gzip 압축도 확인합니다.</li>
       <li><b>유휴 시간 초과</b> 오래 조용하면 중간 장비가 연결을 끊습니다. 15~30초마다 주석 줄(<span class="mono">: ping</span>)을 보냅니다(숫자는 환경마다 다르므로 쓰는 프록시·로드밸런서의 유휴 시간 제한 설정을 직접 보세요).</li>
       <li><b>클라이언트가 떠났을 때</b> 사용자가 창을 닫아도 서버는 계속 생성할 수 있습니다. 그러면 GPU 시간과 비용이 낭비됩니다. 연결 끊김을 감지해 생성을 중단해야 합니다. FastAPI 에서는 제너레이터 안에서 <span class="mono">await request.is_disconnected()</span> 를 확인하거나 취소 예외를 받아 모델 호출도 함께 취소합니다.</li>
-      <li><b>스트림 도중의 오류</b> 첫 조각을 보낼 때 상태 코드 200 이 이미 나갔습니다. 그 뒤에 모델이 실패해도 500 으로 바꿀 수 없습니다. 그래서 오류를 <span class="mono">event: error</span> 같은 이벤트로 약속해 보내고, 클라이언트는 "200 을 받았다"가 아니라 "끝 신호를 받았다"로 성공을 판단해야 합니다. 끝 신호 없이 끊긴 응답은 잘린 답입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c6" aria-hidden="true" style="background-image:url(img/aiback-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>스트림 도중의 오류</b> 첫 조각을 보낼 때 상태 코드 200 이 이미 나갔습니다. 그 뒤에 모델이 실패해도 500 으로 바꿀 수 없습니다. 그래서 오류를 <span class="mono">event: error</span> 같은 이벤트로 약속해 보내고, 클라이언트는 "200 을 받았다"가 아니라 "끝 신호를 받았다"로 성공을 판단해야 합니다. 끝 신호 없이 끊긴 응답은 잘린 답입니다.</li>
       <li><b>브라우저 EventSource 의 한계</b> GET 만 되고 Authorization 같은 사용자 지정 헤더를 못 보냅니다. 그래서 LLM 챗 화면은 POST 로 요청하고 <span class="mono">fetch</span> 의 스트림 본문을 직접 읽는 방식을 자주 씁니다.</li>
     </ul>
     <div class="tbl"><table>
@@ -896,7 +938,7 @@ HDR = {"Cache-Control": "no-cache",
 @app.get("/chat")
 def chat():
     return StreamingResponse(
-        sse(), media_type="text/event-stream", headers=HDR)</code></pre></li>
+        sse(), media_type="text/event-stream", headers=HDR)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>TOKENS</code>는 모델이 차례로 낸 조각 네 개라고 칩니다. 진짜 모델은 없습니다.</li><li><code>yield</code>는 값을 하나 내놓고 그 자리에 멈췄다가, 다음을 달라고 하면 이어 갑니다. <code>return</code>은 한 번 내놓고 끝나는 것이 다릅니다.</li><li><code>enumerate</code>는 0부터 번호를 붙여 줍니다. 첫 조각은 <code>id: 0</code>, <code>data: {"delta": "Hel"}</code>, 빈 줄이 됩니다.</li><li><code>\n</code>은 줄바꿈입니다. 두 번 이어지면 앞 줄이 끝나고 <b>빈 줄 하나</b>가 생깁니다.</li><li>이 코드에는 쉬는 시간이 없어 네 조각이 눈 깜짝할 사이에 나갑니다. 흐르는 모습을 보려면 조각 사이에 쉬게 해야 합니다.</li></ol></details><!--/cx--></li>
         <li>스트림으로 받아 토큰을 이어 붙입니다.
 <pre class="code"><code>c = TestClient(app)
 out = ""
@@ -909,7 +951,7 @@ with c.stream("GET", "/chat") as r:
                 break
             out += json.loads(p)["delta"]
             print(repr(out))</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>200 text/event-stream; charset=utf-8</code> 다음 <code>'Hel'</code>, <code>'Hello'</code>, <code>'Hello, w'</code>, <code>'Hello, world'</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>200 text/event-stream; charset=utf-8</code> 다음 <code>'Hel'</code>, <code>'Hello'</code>, <code>'Hello, w'</code>, <code>'Hello, world'</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>c.stream</code>은 응답이 끝나기를 기다리지 않고 여는 방법이고, <code>iter_lines()</code>는 한 줄씩 꺼냅니다.</li><li><code>id: 0</code> 줄은 data로 시작하지 않아 지나칩니다.</li><li><code>line[6:]</code>은 앞의 여섯 글자 <code>data: </code>(쌍점 뒤 빈칸까지)를 떼어 냅니다.</li><li>남은 글을 JSON으로 읽어 delta만 이어 붙입니다. Hel + lo + , w + orld로 네 번 자랍니다.</li><li>[DONE]은 JSON이 아닙니다. 먼저 확인해 <code>break</code>로 나가지 않으면 json.loads가 오류를 냅니다.</li></ol></details><!--/cx--></li>
         <li>SSE 파서를 직접 씁니다.
 <pre class="code"><code>def parse_sse(raw):
     events = []
@@ -927,13 +969,13 @@ with c.stream("GET", "/chat") as r:
         if ev["data"] or len(ev) > 1:
             ev["data"] = "\n".join(ev["data"])
             events.append(ev)
-    return events</code></pre></li>
+    return events</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>raw.split("\n\n")</code>이 핵심입니다. 빈 줄에서 잘라 이벤트 덩어리로 나눕니다.</li><li>안쪽 반복은 덩어리의 줄을 하나씩 봅니다. 빈 줄과 <code>:</code>로 시작하는 주석은 건너뜁니다.</li><li><code>line.partition(":")</code>은 <b>첫</b> 쌍점에서만 앞, 쌍점, 뒤로 나눕니다. JSON 안의 쌍점은 건드리지 않습니다.</li><li>data는 여러 줄일 수 있어 목록에 모았다가 마지막에 줄바꿈으로 잇습니다. 나머지는 이름표를 붙여 넣습니다.</li><li><code>len(ev) &gt; 1</code>은 data 말고 다른 칸이 있다는 뜻입니다. 브라우저의 표준 동작은 data가 없는 이벤트를 전하지 않으니, 이 줄은 구조를 보기 위한 학습용입니다.</li></ol></details><!--/cx--></li>
         <li>파서를 시험합니다. 여러 줄 data, event 이름, 주석 줄이 섞인 글을 넣습니다.
 <pre class="code"><code>raw = (": ping\n\nid: 1\nevent: token\ndata: Hel\n"
        "data: lo\n\ndata: [DONE]\n\n")
 for e in parse_sse(raw):
     print(e)</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>{'data': 'Hel\nlo', 'id': '1', 'event': 'token'}</code> 와 <code>{'data': '[DONE]'}</code>. 주석 줄 ping 은 이벤트가 되지 않습니다.</span></li>
+        <span class="out">예상 결과(실제 실행): <code>{'data': 'Hel\nlo', 'id': '1', 'event': 'token'}</code> 와 <code>{'data': '[DONE]'}</code>. 주석 줄 ping 은 이벤트가 되지 않습니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>빈 줄로 자르면 덩어리는 <code>: ping</code>, 토큰, [DONE], 그리고 맨 끝의 빈 글로 넷입니다.</li><li>ping은 주석이라 남는 것이 없어 버려집니다. 맨 끝 빈 글도 버려집니다.</li><li>토큰 덩어리에는 data가 두 줄입니다. 두 값을 줄바꿈으로 이어 <code>'Hel\nlo'</code>가 됩니다. 'Hello'가 아닙니다.</li><li>그래서 이벤트는 두 개입니다. data가 맨 앞에 찍히는 것은 사전에 가장 먼저 넣었기 때문입니다.</li></ol></details><!--/cx--></li>
         <li>최신 FastAPI 의 내장 SSE 도 같은 모양인지 확인합니다(0.135 이상 필요. 0.168 에서도 같은 출력).
 <pre class="code"><code>from fastapi.sse import EventSourceResponse, ServerSentEvent
 
@@ -947,9 +989,9 @@ async def chat2():
 r = TestClient(app2).get("/chat")
 print(r.headers["content-type"])
 print(repr(r.text))</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>text/event-stream; charset=utf-8</code> 다음 <code>'data: {"delta": "Hel"}\nid: 0\n\ndata: {"delta": "lo"}\nid: 1\n\n'</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>text/event-stream; charset=utf-8</code> 다음 <code>'data: {"delta": "Hel"}\nid: 0\n\ndata: {"delta": "lo"}\nid: 1\n\n'</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>EventSourceResponse</code>를 쓰면 빈 줄과 data: 를 우리가 붙이지 않아도 됩니다.</li><li><code>TOKENS[:2]</code>는 앞의 두 조각만 씁니다.</li><li>결과를 보면 data가 먼저, id가 뒤입니다. 1단계와 순서가 반대지만 한 덩어리 안의 줄 순서는 상관없어 같은 이벤트입니다.</li><li>이쪽은 [DONE]을 보내지 않았습니다. 끝 신호는 SSE 규칙이 아니라 <b>우리가 정하는 약속</b>이라 필요하면 직접 보내야 합니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 1단계의 <code>yield</code> 문자열에서 끝의 <code>\n\n</code> 중 한 개를 <code>\n</code> 하나로 바꾸면 3단계 파서의 결과가 어떻게 달라질까요?</p>
+      <p class="try"><b>바꿔 보기</b> 1단계의 <code>yield</code> 문자열에서 끝의 <code>\n\n</code> 중 한 개를 <code>\n</code> 하나로 바꾸면 3단계 파서의 결과가 어떻게 달라질까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>토큰 네 개의 끝이 <code>\n</code> 하나뿐이면 빈 줄은 맨 끝 [DONE] 뒤에만 남습니다.</li><li>그래서 이벤트는 다섯 개가 아니라 <b>한 개</b>입니다. data 다섯 줄이 줄바꿈으로 이어지고 마지막이 [DONE]입니다.</li><li>id는 0, 1, 2, 3이 차례로 덮어써 '3'만 남습니다.</li><li>2단계의 읽는 코드는 이 실수를 알아채지 못합니다. 한 줄씩 보며 data: 만 찾기 때문에 여전히 Hello, world가 나옵니다. 규칙대로 읽는 브라우저에서만 고장 납니다. 시험은 <b>진짜 파서</b>로 해야 합니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>빈 줄이 없으면 이벤트 경계가 사라져 인접한 이벤트들이 한 덩어리로 합쳐집니다. 파서는 id, data 줄을 한 이벤트로 섞어 읽고 뒤 이벤트의 data 가 앞 이벤트 data 에 줄바꿈으로 붙어 버립니다. 그래서 형식의 핵심은 빈 줄입니다.</p></details>
     </div>
   </div>
@@ -1058,20 +1100,20 @@ out 에 같은 답변이 한 번 더 붙음 (Hello, worldHello, world)</pre></di
 <section class="lesson" id="l4">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 4 / 10</span></div>
   <h2>인증·권한·속도 제한: API 키·OAuth 2.0·JWT·비밀 관리</h2>
-  <p class="hook">긴 문자열 하나가 계정의 전부인 시대입니다. 모델 API 서버는 그 문자열이 진짜인지 확인하고, 그 사람이 할 수 있는 일만 허락하고, 한꺼번에 몰려도 버티게 해야 합니다.</p>
+  <p class="hook">긴 문자열 하나가 계정의 전부인 시대입니다. 모델 API 서버는 그 문자열이 진짜인지 확인하고, 그 사람이 할 수 있는 일만 허락하고, 한꺼번에 몰려도 버티게 해야 합니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l4-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 0%"></span>인증 없는 API는 <b>내 GPU</b>를 공짜로 열어 둔 것</a><a href="#l4-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span>입구에서 확인하고, <b>손목 밴드</b> 색대로 태운다</a><a href="#l4-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span>한꺼번에 6건. 4건은 통과, <b>2건은 429</b></a><a href="#l4-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 0%"></span>누구인지 모르면 401, <b>권한이 없으면</b> 403</a><a href="#l4-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 20%"></span>JWT 본문은 <b>누구나 읽는다</b>. 암호가 아니다</a><a href="#l4-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span>키는 한 번만 보여 주고 <b>해시만</b> 보관한다</a><a href="#l4-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span>또 막히면 1, 2, 4, 8초. <b>두 배씩</b> 기다린다</a><a href="#l4-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 20%"></span>고정 창이면 1분 60번인데 <b>2초에 120번</b>이 들어온다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="devbase.html#l6">devbase.html#l6</a> 에서 API 키를 환경 변수에 보관하는 습관을, <a href="mlops.html#l9">mlops.html#l9</a> 에서 AI 보안의 큰 그림을 배웠습니다. 여기서는 <b>서버가 키를 발급하고 검증하고 제한하는</b> 쪽을 직접 만듭니다. 공격 관점은 <a href="aisec.html#l1">aisec.html#l1</a> 에서 이어 봅니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>모델 호출은 돈입니다. 인증 없는 추론 API 는 누구나 내 GPU 를 공짜로 쓰게 열어 둔 것과 같습니다. 인증이 있어도 한 사용자가 초당 수천 건을 보내면 다른 사용자가 못 씁니다.</p><p>그래서 세 질문에 차례로 답해야 합니다. <b>누구인가</b>(인증), <b>무엇을 해도 되는가</b>(인가), <b>얼마나 자주 해도 되는가</b>(속도 제한).</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l4-c0" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>모델 호출은 돈입니다. 인증 없는 추론 API 는 누구나 내 GPU 를 공짜로 쓰게 열어 둔 것과 같습니다. 인증이 있어도 한 사용자가 초당 수천 건을 보내면 다른 사용자가 못 씁니다.</p><p>그래서 세 질문에 차례로 답해야 합니다. <b>누구인가</b>(인증), <b>무엇을 해도 되는가</b>(인가), <b>얼마나 자주 해도 되는가</b>(속도 제한).</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>놀이공원입니다. 입구에서 신분을 확인하고 손목 밴드를 채우는 것이 인증, 밴드 색에 따라 탈 수 있는 놀이기구가 정해지는 것이 인가, 놀이기구마다 한 번에 들어가는 인원이 정해져 줄을 서는 것이 속도 제한입니다. 밴드를 잃어버리면 남이 내 밴드로 놀 수 있듯 키가 유출되면 그대로 도용됩니다. 비유의 한계: 밴드는 현장에서 바로 끊을 수 있지만 이미 발급된 JWT 는 만료 전까지 서버가 마음대로 끊기 어렵습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l4-c1" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>놀이공원입니다. 입구에서 신분을 확인하고 손목 밴드를 채우는 것이 인증, 밴드 색에 따라 탈 수 있는 놀이기구가 정해지는 것이 인가, 놀이기구마다 한 번에 들어가는 인원이 정해져 줄을 서는 것이 속도 제한입니다. 밴드를 잃어버리면 남이 내 밴드로 놀 수 있듯 키가 유출되면 그대로 도용됩니다. 비유의 한계: 밴드는 현장에서 바로 끊을 수 있지만 이미 발급된 JWT 는 만료 전까지 서버가 마음대로 끊기 어렵습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">인증(authentication)과 인가(authorization)</span>. 인증은 "너 누구니"(401 이 대응), 인가는 "그 일을 해도 되니"(403 이 대응)입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c3" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">인증(authentication)과 인가(authorization)</span>. 인증은 "너 누구니"(401 이 대응), 인가는 "그 일을 해도 되니"(403 이 대응)입니다.</li>
       <li><span class="term">토큰</span>. 요청에 실어 신원을 증명하는 문자열입니다. 서버가 DB 와 대조하는 <b>API 키</b>, 서명으로 스스로 증명하는 <b>JWT</b>, 다른 서비스에 내 계정 접근을 위임하는 <b>OAuth 2.0</b> 이 대표적입니다.</li>
       <li><span class="term">속도 제한(rate limiting)</span>. 정해진 시간에 허용하는 요청 수를 제한하고, 넘으면 <b>429</b> 와 Retry-After 로 기다릴 시간을 알려 줍니다.</li>
     </ol>
@@ -1079,7 +1121,7 @@ out 에 같은 답변이 한 번 더 붙음 (Hello, worldHello, world)</pre></di
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 한 사용자의 한도가 "버킷 용량 4개, 초당 2개 보충"입니다. 버킷에는 요청권이 처음에 4개 들어 있고 요청 한 건마다 1개를 씁니다.</p>
-    <p>순간적으로 6건을 보내면 앞의 4건은 통과하고 뒤의 2건은 429 입니다. 버킷이 비었습니다. 1초를 기다리면 2개가 채워지므로 그때 2건이 더 통과합니다. 긴 시간 평균은 초당 2건, 순간 몰림은 4건까지 허용하는 셈입니다. 이것이 곧 <b>토큰 버킷</b>입니다.</p></div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c2" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx-->순간적으로 6건을 보내면 앞의 4건은 통과하고 뒤의 2건은 429 입니다. 버킷이 비었습니다. 1초를 기다리면 2개가 채워지므로 그때 2건이 더 통과합니다. 긴 시간 평균은 초당 2건, 순간 몰림은 4건까지 허용하는 셈입니다. 이것이 곧 <b>토큰 버킷</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1088,7 +1130,7 @@ out 에 같은 답변이 한 번 더 붙음 (Hello, worldHello, world)</pre></di
       <li><b>2012 · OAuth 2.0 (RFC 6749, 6750)</b>서명을 HTTPS 에 맡기고 Bearer 토큰으로 단순화했습니다. <em>그런데</em> 서버마다 토큰 형식이 제각각이었습니다.</li>
       <li><b>2015 · JWT (RFC 7519)</b>서명된 JSON 으로 토큰 형식을 표준화했습니다. <em>그런데</em> 같은 해 여러 라이브러리가 서명 검증을 건너뛰는 허점이 드러났습니다.</li>
       <li><b>2015 · PKCE (RFC 7636)</b>모바일 앱처럼 비밀을 못 숨기는 클라이언트의 인증 코드를 가로채기 어렵게 만들었습니다. <em>그런데</em> 허용되는 흐름이 너무 많아 잘못 쓰기 쉬웠습니다.</li>
-      <li><b>2025년 이후 · OAuth 2.1 초안과 보안 모범 사례</b>2025년 1월 OAuth 2.0 보안 모범 사례가 RFC 9700 으로 나왔고, 이를 한 문서로 묶는 OAuth 2.1 이 진행 중입니다. 위험한 두 흐름(토큰을 주소창으로 바로 받는 implicit, 앱이 비밀번호를 직접 받는 password)을 빼고 인가 코드 흐름에는 PKCE 를 필수로 합니다(2026-12 확인 기준 draft-ietf-oauth-v2-1-17, 2026-10 판으로 아직 RFC 가 아닌 초안입니다). <em>그런데</em> 요청이 몰리는 작업은 서버가 바로 처리하기 어렵습니다. 다음 레슨은 큐입니다.</li>
+      <li><b>2025년 이후 · OAuth 2.1 초안과 보안 모범 사례</b>2025년 1월 OAuth 2.0 보안 모범 사례가 RFC 9700 으로 나왔고, 이를 한 문서로 묶는 OAuth 2.1 이 진행 중입니다. 위험한 두 흐름(토큰을 주소창으로 바로 받는 implicit, 앱이 비밀번호를 직접 받는 password)을 빼고 인가 코드 흐름에는 PKCE 를 필수로 합니다(2026-12-25 확인 기준 draft-ietf-oauth-v2-1-18, 2026-12-11 판으로 아직 RFC 가 아닌 초안입니다). <em>그런데</em> 요청이 몰리는 작업은 서버가 바로 처리하기 어렵습니다. 다음 레슨은 큐입니다.</li>
     </ol>
   </div>
 
@@ -1108,7 +1150,7 @@ out 에 같은 답변이 한 번 더 붙음 (Hello, worldHello, world)</pre></di
 eyJzdWIiOiJ1MSIsImV4...   (본문)   {"sub":"u1","exp":1000}
 Zk3...                    (서명)   HMAC-SHA256(헤더.본문, 비밀키)</code></pre>
     <ul class="plain">
-      <li>세 조각을 점(.)으로 잇고 각각 base64url 로 인코딩합니다. <b>인코딩이지 암호화가 아닙니다.</b> 누구나 본문을 읽을 수 있으므로 비밀번호나 개인정보를 넣지 않습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c4" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->세 조각을 점(.)으로 잇고 각각 base64url 로 인코딩합니다. <b>인코딩이지 암호화가 아닙니다.</b> 누구나 본문을 읽을 수 있으므로 비밀번호나 개인정보를 넣지 않습니다.</li>
       <li><b>서명</b>은 본문이 바뀌지 않았음을 증명합니다(변조 방지). 서버는 같은 비밀키로 다시 계산해 비교합니다. 비교는 <span class="mono">hmac.compare_digest</span> 같은 고정 시간 비교를 씁니다.</li>
       <li><b>exp</b>(만료 시각, 1970년 이후 초 단위)를 반드시 검사하고 수명을 짧게 둡니다. 서버가 따로 목록을 두지 않는 한 만료 전 폐기가 어렵습니다.</li>
       <li><b>alg</b> 를 토큰이 주장하는 대로 믿으면 안 됩니다. 서버가 허용하는 알고리즘을 고정합니다(none 금지). 모범 사례는 RFC 8725 에 있습니다.</li>
@@ -1122,7 +1164,7 @@ Zk3...                    (서명)   HMAC-SHA256(헤더.본문, 비밀키)</code
     <details class="proc"><summary><span class="pid">2</span><span class="pn">서버 간 호출은 클라이언트 자격 증명</span></summary><div class="pbody"><p>사람이 없는 서버끼리의 호출(예: 배치 작업이 모델 API 를 부름)은 client credentials 방식으로 client_id 와 비밀을 내고 토큰을 받습니다. 토큰은 짧게, 권한(scope)은 최소로.</p></div></details>
     <details class="proc"><summary><span class="pid">3</span><span class="pn">액세스 토큰과 리프레시 토큰</span></summary><div class="pbody"><p>액세스 토큰은 API 호출마다 보내고 수명이 짧습니다. 리프레시 토큰은 새 액세스 토큰을 받을 때만 <b>인가 서버에</b> 보내고 API 서버에는 보내지 않습니다.</p></div></details>
     <ul class="plain">
-      <li><b>키 발급</b> 원문은 만들 때 한 번만 보여 주고 DB 에는 <b>해시만</b> 저장합니다. 키 앞에 접두어(<span class="mono">sk_</span>)를 붙이면 유출 검색과 구분이 쉽습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c5" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>키 발급</b> 원문은 만들 때 한 번만 보여 주고 DB 에는 <b>해시만</b> 저장합니다. 키 앞에 접두어(<span class="mono">sk_</span>)를 붙이면 유출 검색과 구분이 쉽습니다.</li>
       <li><b>해시 선택</b> 충분히 길고 무작위인 키는 SHA-256 한 번이면 됩니다. 사람이 정한 비밀번호는 argon2, bcrypt, scrypt 같은 일부러 느린 해시를 씁니다.</li>
       <li><b>보관</b> 코드와 저장소에 쓰지 않고 환경 변수나 시크릿 매니저(클라우드의 비밀 금고)에 둡니다. <span class="mono">.env</span> 는 <span class="mono">.gitignore</span> 에 넣습니다. 로그에는 앞 몇 글자만 남깁니다.</li>
       <li><b>운영</b> 키마다 scope 와 한도를 두고, 주기적 교체(rotation)와 즉시 폐기 절차를 만들어 둡니다. 유출이 의심되면 폐기가 먼저입니다.</li>
@@ -1141,8 +1183,13 @@ Zk3...                    (서명)   HMAC-SHA256(헤더.본문, 비밀키)</code
     </table></div>
     <p>LLM 서비스는 요청 수와 함께 <b>토큰 수</b>(분당 처리 토큰)로도 제한합니다. 한 요청이 가볍든 무겁든 같은 1건으로 세면 불공평하기 때문입니다. 제한은 키별, 사용자별, 모델별로 겁니다.</p>
     <div class="note"><b>복제본이 여러 개일 때</b> 실습처럼 버킷을 서버 메모리에 두면 서버 4대가 각자 버킷을 가져 실제 한도가 4배가 됩니다. 운영에서는 Redis 같은 공유 저장소에 카운터를 두거나 앞단의 API 게이트웨이에서 제한합니다. IP 주소로 제한할 때는 프록시 뒤에서 모든 요청이 같은 IP 로 보이거나, 클라이언트가 X-Forwarded-For 를 꾸며 보낼 수 있다는 점도 확인합니다.</div>
-    <p>제한에 걸린 클라이언트는 바로 재시도하지 말고 Retry-After 를 따르거나 <b>지수 백오프</b>(1, 2, 4, 8초처럼 대기를 두 배씩 늘리기)에 <b>지터</b>(무작위 흔들기)를 더합니다. 모두가 같은 순간에 재시도하면 서버가 또 몰립니다.</p>
-  </div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l4-c6" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx-->제한에 걸린 클라이언트는 바로 재시도하지 말고 Retry-After 를 따르거나 <b>지수 백오프</b>(1, 2, 4, 8초처럼 대기를 두 배씩 늘리기)에 <b>지터</b>(무작위 흔들기)를 더합니다. 모두가 같은 순간에 재시도하면 서버가 또 몰립니다.</p>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l4-c7" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>1분에 60번으로 막았는데 왜 2초에 120번이 들어올까</h3>
+<p>위 표의 "창 경계에 2배 몰림"을 그려 보겠습니다. 고정 창은 12시 00분 칸, 12시 01분 칸처럼 <b>1분마다 세던 수를 0으로</b> 되돌립니다. 누가 00분 59초에 60번, 01분 00초에 60번을 보내면 칸마다 60번이라 모두 통과합니다.</p>
+<p>같은 "1분에 60번"도 방식마다 가장 많이 몰릴 때가 다릅니다. 토큰 버킷은 1초에 1개씩 채운다고 하겠습니다.</p>
+<div class="tbl"><table><tr><th>방식</th><th>2초에 최대</th><th>1분에 최대</th></tr><tr><td>고정 창</td><td><b>120</b></td><td>120</td></tr><tr><td>슬라이딩 창</td><td>60</td><td>60</td></tr><tr><td>버킷, 용량 60</td><td>62</td><td><b>120</b></td></tr><tr><td><b>버킷, 용량 10</b></td><td><b>12</b></td><td><b>70</b></td></tr></table></div>
+<p>버킷에서는 가득 찬 것을 한 번에 쓰고, 그동안 새로 채워진 만큼 더 씁니다. 용량 10이면 2초에 10 + 2 = 12번, 1분에 10 + 60 = 70번입니다.</p>
+<p>용량을 60으로 잡으면 첫 1분에 60 + 60 = 120번이 됩니다. 토큰 버킷을 썼다고 저절로 안전해지지 않습니다. <b>채우는 속도</b>는 긴 평균을, <b>용량</b>은 한꺼번에 견딜 양을 정합니다. 용량은 서버가 한꺼번에 받아도 되는 수에서 거꾸로 고릅니다.</p><div class="cx-play" data-cx="l4"><label for="l4-in">버킷 용량을 바꿔 보세요 (1초에 1개씩 채움)</label><input id="l4-in" type="range" min="1" max="60" step="1" value="10"><output for="l4-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
     <div class="case"><b>JWT 라이브러리의 서명 검증 허점(2015)</b>보안 연구자 팀 맥린은 2015년 3월 여러 언어의 JWT 라이브러리를 점검해 두 가지 문제를 알렸습니다. 하나는 헤더의 알고리즘을 none 으로 바꾸면 서명 없이 통과시키는 구현, 다른 하나는 공개키를 HMAC 비밀키처럼 써서 서명을 위조할 수 있는 구현이었습니다. 교훈: 토큰이 자기 알고리즘을 정하게 두지 말고 서버가 허용 알고리즘을 고정해야 합니다.<small class="src">출처: Tim McLean, Critical vulnerabilities in JSON Web Token libraries, Auth0 블로그, 2015</small></div>
@@ -1173,7 +1220,7 @@ def verify(tok, key, now):
     pad = "=" * (-len(body) % 4)
     raw = base64.urlsafe_b64decode(body + pad)
     claims = json.loads(raw)
-    return "expired" if claims["exp"] &lt;= now else claims</code></pre></li>
+    return "expired" if claims["exp"] &lt;= now else claims</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>b64</code>는 바이트를 주소에 써도 되는 글자로 바꾸고 끝의 = 를 뗍니다. 누구나 되돌릴 수 있습니다.</li><li><code>sign</code>은 헤더와 본문을 점으로 이은 글에 비밀키를 섞어 HMAC-SHA256 도장을 찍습니다. 결과는 32바이트입니다.</li><li><code>verify</code>는 받은 헤더와 본문으로 <b>같은 계산을 다시</b> 해 도장을 견줍니다. 도장에서 비밀키를 꺼내는 것이 아닙니다.</li><li><code>"=" * (-len(body) % 4)</code>는 길이가 4의 배수가 되도록 떼었던 = 를 채웁니다. 이 실습의 본문은 35글자라 1개입니다.</li><li>순서도 뜻이 있습니다. 도장을 먼저 확인하고 그다음 본문을 읽습니다. 위조된 본문의 exp는 볼 필요가 없습니다.</li></ol></details><!--/cx--></li>
         <li>정상, 만료, 본문 위조 세 경우를 시험합니다.
 <pre class="code"><code>key = secrets.token_bytes(32)
 tok = sign({"sub": "u1", "exp": 1000}, key)
@@ -1183,7 +1230,7 @@ h, b, s = tok.split(".")
 evil = {"sub": "admin", "exp": 9999}
 fake = b64(json.dumps(evil).encode())
 print(verify(f"{h}.{fake}.{s}", key, now=999))</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>{'sub': 'u1', 'exp': 1000}</code>, <code>expired</code>, <code>bad signature</code>. 비밀키는 무작위라 토큰 모양은 실행마다 다르지만 결과는 같습니다. 만료 판정이 <code>&lt;=</code> 인 이유: RFC 7519 는 exp 시각 "이전"까지만 유효하다고 정하므로 딱 그 시각부터 만료입니다. 이 학습용 verify 는 iss, aud 검사와 형식이 깨진 토큰 처리가 없습니다.</span></li>
+        <span class="out">예상 결과(실제 실행): <code>{'sub': 'u1', 'exp': 1000}</code>, <code>expired</code>, <code>bad signature</code>. 비밀키는 무작위라 토큰 모양은 실행마다 다르지만 결과는 같습니다. 만료 판정이 <code>&lt;=</code> 인 이유: RFC 7519 는 exp 시각 "이전"까지만 유효하다고 정하므로 딱 그 시각부터 만료입니다. 이 학습용 verify 는 iss, aud 검사와 형식이 깨진 토큰 처리가 없습니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>secrets.token_bytes(32)</code>는 컴퓨터가 뽑은 무작위 32바이트 비밀키입니다. 토큰의 도장은 실행할 때마다 달라집니다.</li><li>now가 999면 만료 1000보다 앞이라 본문을 그대로 돌려줍니다.</li><li>now가 1001이면 도장은 맞지만 1000 &lt;= 1001이라 expired입니다.</li><li>셋째는 본문만 admin으로 바꾸고 <b>옛 도장</b>을 그대로 붙였습니다. 다시 계산한 도장과 달라 bad signature입니다. 새 도장을 만들려면 비밀키가 있어야 합니다.</li></ol></details><!--/cx--></li>
         <li>API 키를 발급하고 DB 에는 해시만 저장합니다.
 <pre class="code"><code>DB = {}
 def issue(user):
@@ -1196,7 +1243,7 @@ def check(key):
 k = issue("alice")
 print(k[:3], len(k), check(k), check("sk_wrong"))
 print(len(next(iter(DB))), k not in DB)</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>sk_ 25 alice None</code> 다음 줄 <code>64 True</code>. 키 원문은 DB 에 없고 64자리 해시만 있습니다.</span></li>
+        <span class="out">예상 결과(실제 실행): <code>sk_ 25 alice None</code> 다음 줄 <code>64 True</code>. 키 원문은 DB 에 없고 64자리 해시만 있습니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>token_urlsafe(16)</code>은 무작위 16바이트를 글자로 바꿉니다. 16 × 8 = 128비트를 글자 하나에 6비트씩 담으니 21.3, 올려서 22글자입니다.</li><li>앞의 sk_ 3글자를 더해 <code>len(k)</code>는 25입니다.</li><li>DB에는 sha256의 결과를 이름표로 씁니다. 256비트를 글자 하나에 4비트씩(16진수) 적어 64글자입니다.</li><li><code>check</code>는 받은 키를 같은 방법으로 바꿔 찾습니다. sk_wrong은 DB에 없는 지문이라 None입니다.</li><li><code>next(iter(DB))</code>는 첫 이름표를 꺼내는 표현입니다. <code>k not in DB</code>의 True가 원문이 없다는 증거입니다.</li></ol></details><!--/cx--></li>
         <li>토큰 버킷(용량 5, 초당 2 보충)을 만들어 시간을 건너뛰며 시험합니다.
 <pre class="code"><code>class Bucket:
     def __init__(self, rate, cap):
@@ -1215,9 +1262,9 @@ b = Bucket(rate=2, cap=5)
 print([b.allow(0.0) for _ in range(7)])
 print(b.allow(0.5), b.allow(0.5))
 print(b.allow(3.0, cost=4), round(b.tokens, 1))</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>[True, True, True, True, True, False, False]</code> 다음 <code>True False</code>, 마지막 <code>True 1</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>[True, True, True, True, True, False, False]</code> 다음 <code>True False</code>, 마지막 <code>True 1</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>allow</code>는 부를 때마다 지난 시간 × 속도만큼 채우고(<code>min</code>으로 용량에서 멈춤), 남았으면 하나 씁니다. 뒤에서 도는 시계가 필요 없습니다.</li><li>시각 0에 일곱 번: 5개를 차례로 쓰고 0이 되어 뒤의 둘은 False입니다.</li><li>시각 0.5: 0.5 × 2 = 1개가 찼습니다. 첫 번은 True, 바로 다음은 False입니다.</li><li>시각 3.0: 2.5초 동안 5개가 차서 다시 가득입니다. 4개를 쓰면 1개가 남아 <code>True 1</code>입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 4단계의 마지막 줄에서 <code>b.allow(3.0, cost=4)</code> 를 <code>b.allow(3.0, cost=6)</code> 으로 바꾸면 어떻게 될까요? 이유는?</p>
+      <p class="try"><b>바꿔 보기</b> 4단계의 마지막 줄에서 <code>b.allow(3.0, cost=4)</code> 를 <code>b.allow(3.0, cost=6)</code> 으로 바꾸면 어떻게 될까요? 이유는?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>비용 6은 용량 5보다 큽니다. 가득 차도 5 &gt;= 6이 거짓이라 False입니다.</li><li>이때 쓰지는 않았으므로 토큰은 5개가 그대로 남습니다. 마지막 줄은 <code>False 5</code>입니다.</li><li>이런 요청에 429와 "잠시 뒤 다시"를 주면 영원히 다시 보냅니다. 용량보다 큰 요청은 기다려도 안 되니 <b>400 계열의 다른 오류</b>로 "너무 크다"고 알리는 편이 맞습니다(본문 크기가 문제면 413).</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p><code>False</code> 가 나옵니다. 버킷 용량이 5 라서 아무리 오래 기다려도 토큰이 5를 넘지 못하므로 비용 6짜리 요청은 영원히 통과할 수 없습니다. 큰 요청(토큰 수 많은 프롬프트)을 허용하려면 용량을 키워야 합니다. 2단계에서 비밀키를 바꿔 검증하면 정상 토큰도 bad signature 가 됩니다.</p></details>
     </div>
   </div>
@@ -1328,28 +1375,28 @@ def check(tok, api_key):
 <section class="lesson" id="l5">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 5 / 10</span></div>
   <h2>백그라운드 작업과 큐: 작업 큐·Celery/RQ·재시도·멱등성</h2>
-  <p class="hook">추론이 40초 걸리는데 사용자는 몇 초면 창을 닫습니다. 해법은 더 빠른 모델만이 아니라 "번호표를 드릴 테니 나중에 결과를 가져가세요"라는 약속입니다.</p>
+  <p class="hook">추론이 40초 걸리는데 사용자는 몇 초면 창을 닫습니다. 해법은 더 빠른 모델만이 아니라 "번호표를 드릴 테니 나중에 결과를 가져가세요"라는 약속입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l5-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 40%"></span>문서 1,000개는 <b>몇 초 안에</b> 못 끝낸다</a><a href="#l5-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span>번호표를 주고 <b>바로 다음 손님</b>을 받는다</a><a href="#l5-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span>한 건 2초, 6건을 둘이 나누면 <b>6초</b></a><a href="#l5-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 40%"></span>두 번 실행돼도 <b>결과는 하나</b>가 되게</a><a href="#l5-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 60%"></span>받자마자 확인하면 <b>쓰러질 때</b> 일도 사라진다</a><a href="#l5-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span>잠깐 난 오류는 기다리고, <b>틀린 입력</b>은 바로 실패</a><a href="#l5-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span>자꾸 실패한 일은 <b>따로 모아</b> 사람이 본다</a><a href="#l5-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 60%"></span>일손이 남아도 <b>몰려 오면</b> 줄을 선다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="mlops.html#l5">mlops.html#l5</a> 에서 파이프라인 오케스트레이션의 개념을, <a href="mlops.html#l6">mlops.html#l6</a> 에서 배치 추론과 지연 계산을 배웠습니다. 데이터 쪽 스케줄러(Airflow 등)는 <a href="dataeng.html#l7">dataeng.html#l7</a> 에서 다룹니다. 여기서는 <b>사용자 요청 뒤에서 일을 넘겨 처리하는 작업 큐</b>입니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>웹 요청은 몇 초 안에 끝나야 합니다. 문서 1,000개 임베딩, 긴 비디오 요약, 이미지 생성 같은 일은 수십 초에서 수 분이 걸립니다. 요청 안에서 처리하면 연결이 끊기고, 서버 스레드가 묶이고, 중간에 실패하면 처음부터 다시 해야 합니다.</p><p>일을 <b>큐(대기열)에 넣고 즉시 번호표(작업 ID)를 돌려준 뒤</b> 별도의 일꾼(워커)이 천천히 처리하게 하면 이 문제가 풀립니다. 대신 "한 번만 실행" 보장이 어려워져 재시도와 멱등성이 중요해집니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l5-c0" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>웹 요청은 몇 초 안에 끝나야 합니다. 문서 1,000개 임베딩, 긴 비디오 요약, 이미지 생성 같은 일은 수십 초에서 수 분이 걸립니다. 요청 안에서 처리하면 연결이 끊기고, 서버 스레드가 묶이고, 중간에 실패하면 처음부터 다시 해야 합니다.</p><p>일을 <b>큐(대기열)에 넣고 즉시 번호표(작업 ID)를 돌려준 뒤</b> 별도의 일꾼(워커)이 천천히 처리하게 하면 이 문제가 풀립니다. 대신 "한 번만 실행" 보장이 어려워져 재시도와 멱등성이 중요해집니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>인기 식당의 번호표와 진동벨입니다. 주문을 받는 창구(웹 서버)는 번호표를 건네고 바로 다음 손님을 받습니다. 주문서는 주방 앞 대기줄(큐)에 쌓이고 요리사(워커)가 순서대로 만듭니다. 완성되면 번호가 불립니다. 비유의 한계: 식당 주문은 한 번만 조리되지만 큐 시스템은 장애 때 같은 주문이 두 번 조리될 수 있어 두 번 받아도 문제가 없게 설계해야 합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l5-c1" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p>인기 식당의 번호표와 진동벨입니다. 주문을 받는 창구(웹 서버)는 번호표를 건네고 바로 다음 손님을 받습니다. 주문서는 주방 앞 대기줄(큐)에 쌓이고 요리사(워커)가 순서대로 만듭니다. 완성되면 번호가 불립니다. 비유의 한계: 식당 주문은 한 번만 조리되지만 큐 시스템은 장애 때 같은 주문이 두 번 조리될 수 있어 두 번 받아도 문제가 없게 설계해야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">작업 큐(task queue)</span>. 생산자(요청을 받는 서버)가 작업을 <b>브로커</b>(메시지를 보관하는 중간 저장소, 예: Redis, RabbitMQ)에 넣으면 <b>워커</b>가 꺼내 실행합니다. 결과는 별도 저장소에 둡니다.</li>
       <li><span class="term">전달 의미</span>. at-most-once(최대 한 번, 유실 가능), at-least-once(최소 한 번, 중복 가능), exactly-once(정확히 한 번). 실무 큐는 대체로 <b>at-least-once</b> 입니다.</li>
-      <li><span class="term">멱등성(idempotency)</span>. 같은 작업이 두 번 실행되어도 결과가 한 번 실행한 것과 같게 만드는 성질입니다. at-least-once 의 중복 실행을 안전하게 만드는 열쇠입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c3" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><span class="term">멱등성(idempotency)</span>. 같은 작업이 두 번 실행되어도 결과가 한 번 실행한 것과 같게 만드는 성질입니다. at-least-once 의 중복 실행을 안전하게 만드는 열쇠입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 문서 임베딩 주문이 6건 들어옵니다. 한 건당 2초, 워커는 2명입니다.</p>
-    <p>동시에 2건씩 처리하면 6 ÷ 2 = 3묶음, 3 × 2초 = 6초 만에 끝납니다. 워커가 1명이면 12초입니다. 사용자는 요청 직후 "작업 번호 a1b2"만 받고 떠나며, 나중에 <span class="mono">GET /jobs/a1b2</span> 로 상태(대기, 진행, 완료)를 확인합니다. 이것이 곧 <b>작업 큐와 상태 조회</b>입니다.</p></div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l5-c2" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx-->동시에 2건씩 처리하면 6 ÷ 2 = 3묶음, 3 × 2초 = 6초 만에 끝납니다. 워커가 1명이면 12초입니다. 사용자는 요청 직후 "작업 번호 a1b2"만 받고 떠나며, 나중에 <span class="mono">GET /jobs/a1b2</span> 로 상태(대기, 진행, 완료)를 확인합니다. 이것이 곧 <b>작업 큐와 상태 조회</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1378,10 +1425,10 @@ def check(tok, api_key):
 
   <div class="blk"><div class="lab">재시도와 멱등성 설계</div>
     <ul class="plain">
-      <li><b>확인(ack)의 시점</b> 워커가 작업을 받자마자 확인하면(early ack) 중간에 죽을 때 작업이 사라지고, 끝낸 뒤 확인하면(late ack) 죽을 때 다른 워커가 다시 받아 <b>중복 실행</b>이 생깁니다. Celery 의 <span class="mono">acks_late</span>, SQS 의 가시성 시간 초과(visibility timeout)가 이 개념입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c4" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>확인(ack)의 시점</b> 워커가 작업을 받자마자 확인하면(early ack) 중간에 죽을 때 작업이 사라지고, 끝낸 뒤 확인하면(late ack) 죽을 때 다른 워커가 다시 받아 <b>중복 실행</b>이 생깁니다. Celery 의 <span class="mono">acks_late</span>, SQS 의 가시성 시간 초과(visibility timeout)가 이 개념입니다.</li>
       <li><b>긴 작업의 두 함정</b> (1) Redis 브로커와 SQS 는 작업을 꺼낸 뒤 정해진 시간(가시성 시간 초과, Celery 의 Redis 기본값 1시간) 안에 확인이 없으면 다른 워커에게 다시 줍니다. 작업이 이보다 길면 <b>아직 돌고 있는데 한 번 더 시작</b>됩니다. 가장 긴 작업보다 넉넉히 잡습니다. (2) Celery 는 acks_late 를 켜도 워커 프로세스가 메모리 부족 등으로 강제 종료되면 기본적으로 작업을 다시 넣지 않습니다. 다시 받으려면 <span class="mono">task_reject_on_worker_lost</span> 를 함께 켭니다(Celery 문서 기준, 쓰는 버전에서 확인).</li>
-      <li><b>무엇을 재시도할까</b> 일시 오류(연결 끊김, 429, 5xx)는 재시도하고, 영구 오류(잘못된 입력 400)는 즉시 실패시킵니다. 재시도 간격은 지수 백오프에 지터(레슨 4)를 더하고 횟수에 상한을 둡니다.</li>
-      <li><b>데드 레터 큐(DLQ)</b> 정해진 횟수 뒤에도 실패한 작업을 별도 큐에 모아 사람이 원인을 봅니다. 독이 든 작업 하나가 무한 재시도로 워커를 막는 일을 막습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c5" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>무엇을 재시도할까</b> 일시 오류(연결 끊김, 429, 5xx)는 재시도하고, 영구 오류(잘못된 입력 400)는 즉시 실패시킵니다. 재시도 간격은 지수 백오프에 지터(레슨 4)를 더하고 횟수에 상한을 둡니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c6" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>데드 레터 큐(DLQ)</b> 정해진 횟수 뒤에도 실패한 작업을 별도 큐에 모아 사람이 원인을 봅니다. 독이 든 작업 하나가 무한 재시도로 워커를 막는 일을 막습니다.</li>
       <li><b>멱등 만들기</b> 작업마다 고유한 job_id(또는 클라이언트의 Idempotency-Key)를 두고 결과 테이블의 <b>기본 키(PRIMARY KEY)</b> 로 삼습니다. 이미 있으면 건너뜁니다. "있나 확인하고 없으면 넣기"는 두 워커가 동시에 확인하는 경쟁 상태에 취약하므로 DB 의 유일 제약으로 막아야 안전합니다.</li>
       <li><b>GPU 작업의 설정</b> 한 워커가 한 번에 한 작업만 받게 하고(미리 가져오기 prefetch 를 1 로), 작업마다 시간 제한을 둡니다. 긴 작업을 여러 개 미리 쥐고 있으면 다른 워커가 놀기 때문입니다.</li>
     </ul>
@@ -1393,7 +1440,12 @@ def embed(self, doc_id):
     ...  # 같은 doc_id 가 두 번 와도 안전하게</code></pre>
     <p>위 Celery 코드는 실행 확인 못 함(브로커 필요). 옵션 이름은 Celery 문서에서 버전 확인하세요.</p>
     <div class="formula">대기열 길이 = (도착률 − 처리율) × 시간<small>도착이 처리보다 빠르면 큐는 끝없이 쌓이고 마지막 사용자의 기다림은 계속 늘어납니다</small></div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l5-c7" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>일꾼이 노는 시간도 있는데 왜 줄을 설까</h3>
+<p>위 식대로면 처리가 도착보다 빠를 때 큐는 끝없이 쌓이지는 않습니다. 그렇다고 <b>기다림이 0</b>인 것은 아닙니다. 평균이 아니라 <b>오는 모양</b>이 줄을 만듭니다.</p>
+<p><b>가상 예시</b> 1분에 12건이 오고, 워커 1명이 한 건에 4초씩 일합니다. 하는 일은 1분에 48초, 12초는 놉니다(가동률 80%). 똑같은 12건을 몰아서 보내 보겠습니다.</p>
+<div class="tbl"><table><tr><th>오는 모양</th><th>평균 대기</th><th>마지막 대기</th></tr><tr><td>5초마다 1건</td><td>0초</td><td>0초</td></tr><tr><td>15초마다 3건</td><td>4초</td><td>8초</td></tr><tr><td>30초마다 6건</td><td>10초</td><td>20초</td></tr><tr><td><b>1분마다 12건</b></td><td><b>22초</b></td><td><b>44초</b></td></tr></table></div>
+<p>3건이 함께 오면 0초, 4초, 8초를 기다리니 평균 4초입니다. 12건이면 마지막은 앞의 11건을 기다려 11 × 4 = 44초입니다. 워커가 하는 일의 양은 네 줄 모두 같습니다.</p>
+<p>그래서 "평균 가동률 80%니까 괜찮다"는 말만으로는 모자랍니다. 큐의 <b>가장 오래된 작업이 몇 초째 기다리는지</b>를 함께 봐야 합니다. 12건 묶음에 워커를 2명 두면 마지막 대기는 20초로 줄고, 대신 둘 다 시간의 60%를 놉니다. 급하지 않은 묶음은 나눠 보내게 하는 것도 방법입니다. 사람이 제멋대로 올 때의 계산은 <a href="forecast.html#l9">업무 예측 책 레슨 9</a>에 있습니다.</p><div class="cx-play" data-cx="l5"><label for="l5-in">한 번에 몰려 오는 건수를 바꿔 보세요 (한 건 4초, 1분 평균 12건)</label><input id="l5-in" type="range" min="1" max="12" step="1" value="12"><output for="l5-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
     <div class="case"><b>Stripe 의 멱등 키</b>결제 API 업체 Stripe 는 요청에 <span class="mono">Idempotency-Key</span> 헤더를 붙이게 합니다. 네트워크가 끊겨 응답을 못 받은 클라이언트가 같은 키로 다시 보내면, 서버는 새로 결제하지 않고 첫 요청의 결과를 그대로 돌려줍니다. 엔지니어링 글에서는 이 설계를 재시도 안전성의 핵심으로 설명합니다. 교훈: 중복 실행은 막을 수 없으니 중복되어도 안전하게 만든다는 발상이 현대 API 의 기본입니다.<small class="src">출처: Stripe API 문서(Idempotent requests), Brandur Leach, Designing robust and predictable APIs with idempotency, Stripe 블로그, 2017</small></div>
@@ -1420,7 +1472,7 @@ def flaky_embed(job):
     n = calls[job["id"]] = calls.get(job["id"], 0) + 1
     if job["id"] == "b" and n &lt; 3:
         raise ConnectionError("upstream down")
-    return f"vec({job['text']})"</code></pre></li>
+    return f"vec({job['text']})"</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>:memory:</code>는 파일을 만들지 않고 메모리에만 두는 연습용 DB입니다. 프로그램이 끝나면 사라집니다.</li><li><code>check_same_thread=False</code>는 만든 일꾼이 아닌 다른 스레드도 DB를 쓰게 합니다. 대신 겹치지 않게 <code>lock</code>(한 번에 한 명만 들어가는 자물쇠)을 씁니다.</li><li><code>calls.get(id, 0) + 1</code>은 이 작업을 몇 번째 부르는지 셉니다. 처음이면 0 + 1 = 1입니다.</li><li>작업 b는 1, 2번째에 <code>raise</code>로 일부러 오류를 냅니다. 3번째부터 <code>vec(B)</code>를 돌려줍니다.</li></ol></details><!--/cx--></li>
         <li>워커를 만듭니다. 이미 끝난 작업은 건너뛰고, 연결 오류는 4번 미만이면 큐에 다시 넣습니다.
 <pre class="code"><code>def worker():
     while True:
@@ -1440,7 +1492,7 @@ def flaky_embed(job):
                 if job["tries"] &lt; 4:
                     print("retry", job["id"], job["tries"])
                     q.put(job)
-        q.task_done()</code></pre></li>
+        q.task_done()</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>while True</code>는 끝없이 되풀이합니다. <code>q.get()</code>은 일이 없으면 올 때까지 기다립니다.</li><li>먼저 done 표를 봅니다. 이미 있으면 skip입니다. 이것이 두 번 와도 한 번처럼 만드는 줄입니다.</li><li>없으면 일을 하고 <b>성공한 뒤에</b> 결과를 적습니다. 실패한 b는 표에 없으니 다시 와도 건너뛰지 않습니다.</li><li>실패하면 tries를 1 올리고 4보다 작으면 큐의 <b>맨 뒤</b>에 다시 넣습니다. 4번째 실패면 아무 말 없이 버려집니다.</li><li>이 연습은 기다리지 않고 바로 다시 넣습니다. 실제로는 본문처럼 간격을 두 배씩 늘립니다. 워커가 여럿이면 "보고 나서 넣기" 사이에 끼어들 수 있어 DB의 기본 키가 마지막 방어선입니다.</li></ol></details><!--/cx--></li>
         <li>워커를 켜고 작업 a, b, 그리고 a 의 중복을 넣습니다.
 <pre class="code"><code>threading.Thread(target=worker, daemon=True).start()
 for j in ("a", "b", "a"):
@@ -1448,9 +1500,9 @@ for j in ("a", "b", "a"):
 q.join()
 n = db.execute("SELECT count(*) FROM done").fetchone()
 print(sorted(calls.items()), n)</code></pre>
-        <span class="out">예상 결과(실제 실행): 차례로 <code>ok a vec(A)</code>, <code>retry b 1</code>, <code>skip a</code>, <code>retry b 2</code>, <code>ok b vec(B)</code>, 마지막 줄 <code>[('a', 1), ('b', 3)] (2,)</code></span></li>
+        <span class="out">예상 결과(실제 실행): 차례로 <code>ok a vec(A)</code>, <code>retry b 1</code>, <code>skip a</code>, <code>retry b 2</code>, <code>ok b vec(B)</code>, 마지막 줄 <code>[('a', 1), ('b', 3)] (2,)</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>큐의 변화를 따라갑니다. 처음 [a, b, a].</li><li>a를 꺼내 성공: <code>ok a</code>. 큐는 [b, a].</li><li>b를 꺼내 1번째 실패: <code>retry b 1</code>, 맨 뒤로. 큐는 [a, b].</li><li>두 번째 a는 표에 있어 <code>skip a</code>. 큐는 [b].</li><li>b가 2번째 실패: <code>retry b 2</code>. 다시 꺼내 3번째에 성공: <code>ok b</code>.</li><li><code>q.join()</code>은 넣은 일이 모두 끝날 때까지 기다립니다. 다시 넣은 것도 셉니다.</li><li>a는 두 번 왔지만 실제로 부른 것은 1번, b는 3번입니다. 끝난 작업은 두 건이라 <code>(2,)</code>입니다. 쉼표는 칸이 하나인 묶음이라는 표시입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 2단계에서 <code>if job["tries"] &lt; 4</code> 를 <code>&lt; 2</code> 로 바꾸면 마지막 줄은 어떻게 될까요?</p>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 <code>if job["tries"] &lt; 4</code> 를 <code>&lt; 2</code> 로 바꾸면 마지막 줄은 어떻게 될까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>b의 첫 실패: tries 1 &lt; 2라 다시 넣습니다. 둘째 실패: tries 2 &lt; 2는 거짓이라 넣지 않습니다.</li><li>그래서 b를 부른 횟수는 2, 표에는 a 하나뿐이라 <code>[('a', 1), ('b', 2)] (1,)</code>입니다.</li><li>화면에는 ok a, retry b 1, skip a까지만 나오고 b를 <b>포기했다는 말이 없습니다</b>. 조용히 사라진 것입니다. else를 하나 달아 따로 모으면 그것이 데드 레터 큐의 시작입니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>b 는 첫 실패 뒤 한 번 다시 시도하고 둘째 실패에서 포기합니다. 그래서 <code>[('a', 1), ('b', 2)] (1,)</code> 이 됩니다. 성공한 작업이 1개뿐이고, 포기된 b 는 실제 시스템이라면 데드 레터 큐로 보내 사람이 확인할 대상입니다.</p></details>
     </div>
   </div>
@@ -1557,20 +1609,20 @@ Task embed[...] raised unexpected: ConnectionError</pre></div><p>해설: 재시�
 <section class="lesson" id="l6">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 6 / 10</span></div>
   <h2>Docker: 이미지·컨테이너·Dockerfile·GPU 컨테이너</h2>
-  <p class="hook">"제 컴퓨터에서는 되는데요"는 컨테이너 이전 시대의 가장 유명한 변명이었습니다. 컨테이너는 서버와 워커, 라이브러리 버전까지 한 상자에 담아 이 변명을 없앱니다.</p>
+  <p class="hook">"제 컴퓨터에서는 되는데요"는 컨테이너 이전 시대의 가장 유명한 변명이었습니다. 컨테이너는 서버와 워커, 라이브러리 버전까지 한 상자에 담아 이 변명을 없앱니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l6-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 80%"></span>실행에 필요한 모든 것을 <b>한 덩어리</b>로 굳힌다</a><a href="#l6-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span>무엇이 들었든 <b>같은 크레인</b>으로 옮긴다</a><a href="#l6-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span>코드만 고치면 <b>2MB 층</b>만 새로 만든다</a><a href="#l6-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 80%"></span>이미지는 요리법, 컨테이너는 <b>만든 요리</b></a><a href="#l6-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 100%"></span>잘 안 바뀌는 것을 <b>먼저</b>, 자주 바뀌는 것은 나중에</a><a href="#l6-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span>이미지에 넣은 비밀은 <b>층에 남는다</b></a><a href="#l6-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span>호스트 드라이버는 컨테이너 속 CUDA의 <b>요구 버전 이상</b></a><a href="#l6-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 100%"></span>다음 줄에서 지워도 <b>아래층</b>에는 그대로 있다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="mlops.html#l5">mlops.html#l5</a> 에서 재현성(코드, 데이터, 환경)을, <a href="mlops.html#l6">mlops.html#l6</a> 에서 컨테이너가 모델과 의존성을 한 묶음으로 만든다는 개념을 배웠습니다. 여기서는 <b>Dockerfile 을 직접 쓰고 캐시와 GPU 설정까지</b> 다룹니다. GPU 스택(드라이버, Toolkit, 라이브러리)은 <a href="https://claude.ai/artifact/N2RimsSf9pcAmbjH8UEAUL">CUDA 학습서</a>의 레슨 10 에 있습니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>모델 서버는 파이썬 버전, 라이브러리 버전, CUDA 버전이 모두 맞아야 돕니다. 내 노트북에서 맞춘 조합을 서버에 똑같이 만들기는 어렵고, 팀원마다 조금씩 다르면 "되는 사람"과 "안 되는 사람"이 생깁니다.</p><p>컨테이너는 실행에 필요한 모든 것을 <b>이미지(image)</b> 한 덩어리로 굳히고, 어디서 실행해도 같은 환경을 보장합니다. 레슨 5 의 서버, 워커, Redis 를 각각 컨테이너로 만들면 배포가 "이미지 이름 하나 지정"으로 줄어듭니다.</p></div>
+    <div class="why-box"><p>모델 서버는 파이썬 버전, 라이브러리 버전, CUDA 버전이 모두 맞아야 돕니다. 내 노트북에서 맞춘 조합을 서버에 똑같이 만들기는 어렵고, 팀원마다 조금씩 다르면 "되는 사람"과 "안 되는 사람"이 생깁니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l6-c0" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx-->컨테이너는 실행에 필요한 모든 것을 <b>이미지(image)</b> 한 덩어리로 굳히고, 어디서 실행해도 같은 환경을 보장합니다. 레슨 5 의 서버, 워커, Redis 를 각각 컨테이너로 만들면 배포가 "이미지 이름 하나 지정"으로 줄어듭니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>해운 컨테이너입니다. 배에 싣는 화물이 신발이든 냉동 생선이든 상자 규격이 같아서 어느 항구, 어느 배에서도 같은 크레인으로 다룹니다. Docker 이미지는 안에 무엇이 들었든 같은 방식으로 실행할 수 있는 표준 상자입니다. 비유의 한계: 해운 컨테이너는 화물을 물리적으로 분리하지만, Docker 컨테이너는 <b>호스트 컴퓨터의 커널(운영체제의 핵심)을 공유</b>하면서 프로세스만 분리합니다. 가상 머신(VM)처럼 운영체제를 통째로 싣지 않습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l6-c1" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p>해운 컨테이너입니다. 배에 싣는 화물이 신발이든 냉동 생선이든 상자 규격이 같아서 어느 항구, 어느 배에서도 같은 크레인으로 다룹니다. Docker 이미지는 안에 무엇이 들었든 같은 방식으로 실행할 수 있는 표준 상자입니다. 비유의 한계: 해운 컨테이너는 화물을 물리적으로 분리하지만, Docker 컨테이너는 <b>호스트 컴퓨터의 커널(운영체제의 핵심)을 공유</b>하면서 프로세스만 분리합니다. 가상 머신(VM)처럼 운영체제를 통째로 싣지 않습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">이미지와 컨테이너</span>. 이미지는 읽기 전용 <b>레이어(층)</b>를 겹쳐 만든 실행 재료이고, 컨테이너는 그 이미지를 실제로 실행 중인 격리된 프로세스입니다. 요리법(이미지) 하나로 요리(컨테이너)를 여러 번 만들 수 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c3" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><span class="term">이미지와 컨테이너</span>. 이미지는 읽기 전용 <b>레이어(층)</b>를 겹쳐 만든 실행 재료이고, 컨테이너는 그 이미지를 실제로 실행 중인 격리된 프로세스입니다. 요리법(이미지) 하나로 요리(컨테이너)를 여러 번 만들 수 있습니다.</li>
       <li><span class="term">Dockerfile</span>. 이미지를 만드는 레시피입니다. 대부분의 줄(FROM, COPY, RUN)이 레이어 하나가 되고, 앞 줄이 바뀌지 않으면 그 레이어는 <b>캐시</b>를 재사용합니다.</li>
       <li><span class="term">격리 방식</span>. 리눅스의 네임스페이스(namespace, 프로세스·네트워크 같은 보이는 범위를 나눔)와 cgroup(CPU·메모리 사용량 제한)으로 프로세스를 가둡니다. 그래서 VM 보다 가볍고 빨리 뜹니다.</li>
     </ol>
@@ -1578,7 +1630,7 @@ Task embed[...] raised unexpected: ConnectionError</pre></div><p>해설: 재시�
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 이미지 층이 세 개입니다. 기본 파이썬 120MB, 라이브러리 설치 800MB, 내 코드 2MB.</p>
-    <p>코드를 한 줄 고치면 마지막 2MB 층만 새로 만들고 아래 두 층은 캐시에서 가져옵니다. 올릴 때도 바뀐 2MB 만 보내면 됩니다. 반대로 라이브러리를 먼저 설치하기 전에 코드를 복사해 두면 코드가 바뀔 때마다 800MB 설치부터 다시 합니다. 이것이 곧 <b>레이어 캐시와 Dockerfile 줄 순서</b>입니다.</p></div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l6-c2" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx-->코드를 한 줄 고치면 마지막 2MB 층만 새로 만들고 아래 두 층은 캐시에서 가져옵니다. 올릴 때도 바뀐 2MB 만 보내면 됩니다. 반대로 라이브러리를 먼저 설치하기 전에 코드를 복사해 두면 코드가 바뀔 때마다 800MB 설치부터 다시 합니다. 이것이 곧 <b>레이어 캐시와 Dockerfile 줄 순서</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1604,7 +1656,7 @@ CMD ["uvicorn", "app.main:app", \
      "--host", "0.0.0.0", "--port", "8000"]</code></pre>
     <ul class="plain">
       <li><b>FROM</b> 출발 이미지. 버전을 고정합니다(<span class="mono">latest</span> 는 어느 날 바뀌어 재현성이 깨집니다).</li>
-      <li><b>COPY 순서</b> 잘 안 바뀌는 것(requirements.txt)을 먼저, 자주 바뀌는 것(app 코드)을 나중에. 위 예시처럼 해야 코드 수정이 설치 층의 캐시를 깨지 않습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c4" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx--><b>COPY 순서</b> 잘 안 바뀌는 것(requirements.txt)을 먼저, 자주 바뀌는 것(app 코드)을 나중에. 위 예시처럼 해야 코드 수정이 설치 층의 캐시를 깨지 않습니다.</li>
       <li><b>USER</b> root 가 아닌 일반 사용자로 실행해 침투 피해를 줄입니다.</li>
       <li><b>--host 0.0.0.0</b> 컨테이너 안에서 127.0.0.1 만 듣게 하면 밖에서 접속이 안 됩니다. 모든 인터페이스에서 받도록 합니다.</li>
       <li><b>CMD 는 배열 형식</b>(exec 형식)으로 써야 종료 신호가 서버 프로세스에 바로 전달됩니다.</li>
@@ -1623,13 +1675,18 @@ CMD ["uvicorn", "app.main:app", \
     </table></div>
     <ul class="plain">
       <li><b>.dockerignore</b> <span class="mono">.git, .env, __pycache__, 큰 데이터</span> 를 빌드 재료에서 뺍니다. 안 그러면 이미지가 커지고 비밀이 따라 들어갑니다.</li>
-      <li><b>비밀은 이미지에 넣지 않기</b> <span class="mono">ENV API_KEY=...</span> 나 COPY 로 넣은 .env 는 이미지의 층에 영구히 남아 누구나 꺼낼 수 있습니다. 실행 시 주입하거나 시크릿 기능을 씁니다(레슨 4). 빌드 도중에만 필요한 비밀(사설 패키지 저장소 토큰 등)은 ARG 로 넘기지 말고 <span class="mono">RUN --mount=type=secret,id=이름</span> 을 씁니다. ARG 값도 이미지 기록(docker history)에 남기 때문입니다. 실행 때 <span class="mono">-e</span> 로 준 값은 그 서버에서 <span class="mono">docker inspect</span> 로 보이므로, 운영에서는 오케스트레이터의 시크릿(레슨 7)이나 시크릿 매니저에서 읽습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c5" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>비밀은 이미지에 넣지 않기</b> <span class="mono">ENV API_KEY=...</span> 나 COPY 로 넣은 .env 는 이미지의 층에 영구히 남아 누구나 꺼낼 수 있습니다. 실행 시 주입하거나 시크릿 기능을 씁니다(레슨 4). 빌드 도중에만 필요한 비밀(사설 패키지 저장소 토큰 등)은 ARG 로 넘기지 말고 <span class="mono">RUN --mount=type=secret,id=이름</span> 을 씁니다. ARG 값도 이미지 기록(docker history)에 남기 때문입니다. 실행 때 <span class="mono">-e</span> 로 준 값은 그 서버에서 <span class="mono">docker inspect</span> 로 보이므로, 운영에서는 오케스트레이터의 시크릿(레슨 7)이나 시크릿 매니저에서 읽습니다.</li>
       <li><b>CPU 종류 맞추기</b> 애플 실리콘 맥(arm64)에서 만든 이미지를 일반 서버(amd64)에서 실행하면 <span class="mono">exec format error</span> 로 죽습니다. <span class="mono">docker build --platform linux/amd64</span> 로 대상에 맞춰 빌드합니다.</li>
       <li><b>태그는 움직인다</b> 버전 태그도 같은 이름으로 다시 밀어 올릴 수 있습니다. 완전히 고정하려면 <span class="mono">이미지@sha256:...</span> 다이제스트(내용 지문)로 가리킵니다.</li>
       <li><b>멀티 스테이지 빌드</b> 빌드용 도구가 든 이미지에서 결과물만 가벼운 이미지로 옮겨 최종 크기를 줄입니다.</li>
       <li><b>모델 가중치</b> 이미지에 구우면 재현성은 좋지만 수십 GB 이미지가 되어 배포가 느립니다. 시작할 때 객체 저장소에서 내려받거나 볼륨으로 붙이는 방법과 저울질합니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l6-c7" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>분명히 지웠는데 왜 이미지가 안 줄까</h3>
+<p>층은 한번 만들어지면 바뀌지 않습니다. 뒤의 줄에서 파일을 지우면 Docker는 아래층을 고치는 대신 "이 파일은 없는 것으로 보라"는 <b>가림막</b>을 위에 덮습니다. 컨테이너 안에서는 안 보이지만 용량은 그대로입니다.</p>
+<p><b>가상 예시</b> 기본 이미지 120MB 위에 300MB 압축 파일을 받아 500MB로 풀고 압축 파일을 지웁니다.</p>
+<div class="tbl"><table><tr><th>쓰는 법</th><th>더한 층</th><th>합(MB)</th></tr><tr><td>RUN 세 줄</td><td>120+300+500</td><td><b>920</b></td></tr><tr><td><b>&amp;&amp;로 한 줄</b></td><td>120+500</td><td><b>620</b></td></tr><tr><td>50MB만 옮김</td><td>120+50</td><td>170</td></tr></table></div>
+<p>층은 <b>그 줄이 끝난 모습</b>을 찍습니다. 한 줄 안에서 받고, 풀고, 지우면 압축 파일은 찍히기 전에 사라집니다. 셋째 줄이 본문의 멀티 스테이지 빌드입니다. 빌드용 이미지에서 꼭 쓸 것만 옮겨 담습니다.</p>
+<p>비밀도 같은 이치입니다. .env를 COPY한 뒤 다음 줄에서 rm 해도 아래층을 꺼내면 읽힙니다. 이미 그렇게 만들어 올렸다면 줄을 고치는 것으로 끝나지 않고 <b>키를 폐기</b>해야 합니다. 층마다 얼마인지는 <span class="mono">docker history 이미지</span>로 봅니다. 저장소에 올릴 때는 압축되어 숫자가 더 작게 보일 수 있습니다.</p><div class="cx-play" data-cx="l6"><label for="l6-in">받은 압축 파일의 크기를 바꿔 보세요 (MB, 풀면 500MB)</label><input id="l6-in" type="range" min="0" max="500" step="20" value="300"><output for="l6-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">GPU 컨테이너</div>
     <div class="tbl"><table>
@@ -1640,7 +1697,7 @@ CMD ["uvicorn", "app.main:app", \
     </table></div>
     <pre class="code"><code>docker run --rm --gpus all \
   nvidia/cuda:12.4.0-base-ubuntu22.04 nvidia-smi</code></pre>
-    <p>위 명령은 컨테이너 안에서 GPU 목록을 확인하는 흔한 점검입니다(예시 이미지 태그 12.4.0-base-ubuntu22.04 와 더 새 태그 13.5.0-base-ubuntu22.04 모두 2026-12 에 Docker Hub 에서 확인했습니다. NVIDIA 는 오래된 태그를 지우는 정책이 있고 latest 태그는 없으므로, 쓸 때 nvidia/cuda 태그 목록에서 버전을 골라 적으세요). 호스트 드라이버는 컨테이너 속 CUDA 버전이 요구하는 최소 버전 이상이어야 합니다. 둘이 어긋나면 "드라이버가 CUDA 버전에 비해 너무 오래됨" 같은 오류가 납니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l6-c6" aria-hidden="true" style="background-image:url(img/aiback-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx-->위 명령은 컨테이너 안에서 GPU 목록을 확인하는 흔한 점검입니다(예시 이미지 태그 12.4.0-base-ubuntu22.04 와 더 새 태그 13.5.0-base-ubuntu22.04 모두 2026-12 에 Docker Hub 에서 확인했습니다. NVIDIA 는 오래된 태그를 지우는 정책이 있고 latest 태그는 없으므로, 쓸 때 nvidia/cuda 태그 목록에서 버전을 골라 적으세요). 호스트 드라이버는 컨테이너 속 CUDA 버전이 요구하는 최소 버전 이상이어야 합니다. 둘이 어긋나면 "드라이버가 CUDA 버전에 비해 너무 오래됨" 같은 오류가 납니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>컨테이너 안에 GPU 드라이버를 설치하려고 하지 마세요. 드라이버는 호스트 커널과 맞물려 있어 호스트에 한 번만 설치하고 Toolkit 이 연결해 줍니다. PyTorch 를 pip 로 설치하면 CUDA 런타임 라이브러리가 함께 들어오는 배포판이 있어 이미지 선택이 단순해집니다. 다만 어떤 조합이 되는지는 PyTorch 공식 설치 안내에서 버전을 확인합니다.</div>
   </div>
 
@@ -1666,7 +1723,7 @@ def build(steps, files, cache):
             hits += 1
         cache.add(key)
         parent = key
-    return hits</code></pre></li>
+    return hits</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><p>이 실습은 Docker를 쓰지 않는 파이썬 모형입니다.</p><ol><li><code>steps</code>의 한 칸은 (명령, 복사하는 파일들)의 짝입니다.</li><li><code>data</code>는 복사하는 파일의 내용을 이어 붙인 글입니다. 복사가 없으면 빈 글입니다.</li><li>지문은 앞 줄 지문 + 명령 + 파일 내용으로 만듭니다. <b>앞 줄 지문이 들어가는 것</b>이 핵심입니다. 앞이 달라지면 뒤도 모두 달라집니다.</li><li><code>cache</code>는 본 적 있는 지문을 모아 둔 집합입니다. 있으면 재사용(hits)으로 셉니다.</li></ol></details><!--/cx--></li>
         <li>같은 일을 하는 두 Dockerfile 을 목록으로 적습니다. 나쁜 쪽은 코드와 의존성 파일을 한꺼번에 복사합니다.
 <pre class="code"><code>files = {"requirements.txt": "fastapi==1", "app.py": "v1"}
 FROM = ("FROM python:3.12-slim", [])
@@ -1674,7 +1731,7 @@ PIP = ("RUN pip install -r requirements.txt", [])
 REQ, APP = ["requirements.txt"], ["app.py"]
 bad = [FROM, ("COPY . .", REQ + APP), PIP]
 good = [FROM, ("COPY requirements.txt .", REQ),
-        PIP, ("COPY app.py .", APP)]</code></pre></li>
+        PIP, ("COPY app.py .", APP)]</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>"app.py": "v1"</code>은 코드 내용을 글자 두 개로 줄여 놓은 것입니다.</li><li><code>FROM</code>과 <code>PIP</code>는 파일을 복사하지 않아 빈 목록을 짝지었습니다.</li><li>bad는 세 줄입니다. 둘째 줄 COPY . .에 requirements.txt와 app.py가 <b>함께</b> 들어갑니다.</li><li>good은 네 줄입니다. 의존성 목록, 설치, 코드 순서라 코드가 맨 뒤입니다.</li></ol></details><!--/cx--></li>
         <li>각각 한 번 빌드한 뒤 app.py 만 고쳐 다시 빌드하고 캐시 재사용 수를 셉니다.
 <pre class="code"><code>for name, steps in (("bad", bad), ("good", good)):
     cache = set()
@@ -1683,9 +1740,9 @@ good = [FROM, ("COPY requirements.txt .", REQ),
     hits = build(steps, files, cache)
     files["app.py"] = "v1"
     print(name, "cache hits:", hits, "of", len(steps))</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>bad cache hits: 1 of 3</code> 다음 줄 <code>good cache hits: 3 of 4</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>bad cache hits: 1 of 3</code> 다음 줄 <code>good cache hits: 3 of 4</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>첫 build는 빈 캐시에서 시작해 지문만 쌓습니다. 돌려준 값은 쓰지 않습니다.</li><li>app.py를 v2로 바꾸고 다시 만듭니다.</li><li>bad: FROM은 같고, COPY . .는 app.py가 바뀌어 새 지문, pip도 앞 지문이 달라져 새 지문입니다. 3줄 중 1줄만 재사용입니다.</li><li>good: FROM, requirements 복사, pip까지 그대로이고 마지막 코드 복사만 새로 합니다. 4줄 중 3줄입니다.</li><li>중요한 것은 개수보다 <b>pip가 재사용되었는가</b>입니다. 가장 오래 걸리는 줄이기 때문입니다.</li><li>끝에 v1로 되돌리는 것은 다음 차례를 같은 조건에서 시작하려는 것입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 코드가 아니라 <code>requirements.txt</code> 의 내용을 바꿔 다시 빌드하면 good 쪽의 재사용 수는 몇이 될까요?</p>
+      <p class="try"><b>바꿔 보기</b> 코드가 아니라 <code>requirements.txt</code> 의 내용을 바꿔 다시 빌드하면 good 쪽의 재사용 수는 몇이 될까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>바꾸는 줄을 <code>files["requirements.txt"] = "fastapi==2"</code>로 고치고, 되돌리는 줄도 "fastapi==1"로 맞춥니다.</li><li>good의 둘째 줄부터 지문이 달라집니다. pip는 명령이 그대로인데도 앞 지문 때문에 새로 하고, app.py 복사도 내용은 그대로인데 새로 합니다. 그래서 1입니다.</li><li>bad도 1입니다. 의존성이 바뀌는 날에는 두 방법이 같습니다. 차이는 훨씬 자주 있는 <b>코드만 고치는 날</b>에 납니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>1 이 됩니다(FROM 만 재사용). requirements.txt 를 복사하는 2번째 줄부터 지문이 달라지고 그 뒤 줄은 앞 줄 지문을 이어받아 모두 다시 만듭니다. "한 줄이 바뀌면 그 뒤의 모든 줄이 무효"가 레이어 캐시의 규칙입니다.</p></details>
     </div>
   </div>
@@ -1795,28 +1852,28 @@ CMD uvicorn app.main:app --host 127.0.0.1</pre>
 <section class="lesson" id="l7">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 7 / 10</span></div>
   <h2>Kubernetes 와 모델 서빙 배포: 파드·디플로이먼트·오토스케일</h2>
-  <p class="hook">컨테이너가 새벽에 죽어도 사람이 깨어날 필요가 없는 이유는 "이렇게 되어 있어야 한다"는 선언 한 장을 쿠버네티스가 끝없이 지키려 하기 때문입니다.</p>
+  <p class="hook">컨테이너가 새벽에 죽어도 사람이 깨어날 필요가 없는 이유는 "이렇게 되어 있어야 한다"는 선언 한 장을 쿠버네티스가 끝없이 지키려 하기 때문입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l7-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 0%"></span>사람은 <b>원하는 상태</b>만 적는다</a><a href="#l7-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span>한 명이 쉬면 점장이 <b>대신할 사람</b>을 보낸다</a><a href="#l7-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span>원하는 3개, 지금 2개. 그래서 <b>1개 더</b></a><a href="#l7-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 0%"></span>파드가 바뀌어도 <b>대표 번호</b>는 그대로다</a><a href="#l7-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 20%"></span>아직 로딩 중인데 <b>죽었다고</b> 보면 처음부터 다시</a><a href="#l7-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span>새 GPU 서버는 준비에 <b>몇 분</b>이 걸린다</a><a href="#l7-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span>내리기 전에 하던 응답은 <b>끝까지</b> 마친다</a><a href="#l7-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 20%"></span>새 파드를 기다리는 3분에 <b>720건</b>이 밀린다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="mlops.html#l6">mlops.html#l6</a> 에서 배포 전략(블루그린, 카나리), 복제본 수 계산, 컨테이너가 배포 단위라는 개념을 배웠습니다. 여기서는 그 전략을 실제로 담는 <b>Kubernetes 의 객체와 매니페스트, GPU 서버의 오토스케일</b>입니다. 컨테이너 자체는 <a href="#l6">레슨 6</a> 입니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>컨테이너 하나는 쉽습니다. 하지만 서비스는 같은 서버를 여러 개 띄우고, 죽으면 되살리고, 새 버전으로 끊김 없이 바꾸고, 사용자가 늘면 늘리고, GPU 가 있는 컴퓨터에만 배치하는 일을 계속해야 합니다.</p><p>사람이 이를 손으로 하면 느리고 실수합니다. Kubernetes(줄여서 K8s)는 컴퓨터 여러 대(노드)를 하나의 자원 풀처럼 묶고, 사람은 <b>원하는 상태</b>만 적게 합니다.</p></div>
+    <div class="why-box"><p>컨테이너 하나는 쉽습니다. 하지만 서비스는 같은 서버를 여러 개 띄우고, 죽으면 되살리고, 새 버전으로 끊김 없이 바꾸고, 사용자가 늘면 늘리고, GPU 가 있는 컴퓨터에만 배치하는 일을 계속해야 합니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l7-c0" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx-->사람이 이를 손으로 하면 느리고 실수합니다. Kubernetes(줄여서 K8s)는 컴퓨터 여러 대(노드)를 하나의 자원 풀처럼 묶고, 사람은 <b>원하는 상태</b>만 적게 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>편의점 체인의 지역 점장입니다. 본사는 "이 점포에는 직원 3명이 항상 있어야 한다"라고 적어 둡니다. 직원이 한 명 쉬면 점장이 알아서 대체 인력을 보냅니다. 누가 어느 점포에 갈지는 점장이 빈자리와 자격(GPU 면허)을 보고 정합니다. 비유의 한계: 사람은 인수인계를 하지만 죽은 파드의 메모리 속 상태는 사라집니다. 상태는 밖의 DB 나 저장소에 둬야 합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l7-c1" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>편의점 체인의 지역 점장입니다. 본사는 "이 점포에는 직원 3명이 항상 있어야 한다"라고 적어 둡니다. 직원이 한 명 쉬면 점장이 알아서 대체 인력을 보냅니다. 누가 어느 점포에 갈지는 점장이 빈자리와 자격(GPU 면허)을 보고 정합니다. 비유의 한계: 사람은 인수인계를 하지만 죽은 파드의 메모리 속 상태는 사라집니다. 상태는 밖의 DB 나 저장소에 둬야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">선언형과 조정 루프(reconciliation loop)</span>. 사용자는 "복제본 3개"처럼 원하는 상태(desired state)를 적고, 컨트롤러가 현재 상태와 비교해 차이를 계속 메웁니다.</li>
-      <li><span class="term">파드·디플로이먼트·서비스</span>. <b>Pod</b> 는 컨테이너를 담은 가장 작은 배포 단위, <b>Deployment</b> 는 같은 파드를 N 개 유지하고 롤링 업데이트를 맡는 관리자, <b>Service</b> 는 바뀌는 파드들 앞의 고정된 접속 주소입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c3" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">파드·디플로이먼트·서비스</span>. <b>Pod</b> 는 컨테이너를 담은 가장 작은 배포 단위, <b>Deployment</b> 는 같은 파드를 N 개 유지하고 롤링 업데이트를 맡는 관리자, <b>Service</b> 는 바뀌는 파드들 앞의 고정된 접속 주소입니다.</li>
       <li><span class="term">자원 요청·제한과 오토스케일</span>. requests(최소 보장)와 limits(상한)로 자원을 선언하고, GPU 는 <span class="mono">nvidia.com/gpu</span> 라는 확장 자원으로 요청합니다. 부하에 따라 파드 수를 늘리고 줄이는 것이 HPA(Horizontal Pod Autoscaler)입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> Deployment 가 <span class="mono">replicas: 3</span> 으로 선언되어 있습니다. 파드가 들어 있던 컴퓨터가 갑자기 꺼져 파드 1개가 사라집니다.</p>
-    <p>컨트롤러가 현재 2개, 원하는 3개를 비교합니다. 차이 1개를 메우려고 다른 컴퓨터에 새 파드를 만듭니다. 사람은 아무 명령도 내리지 않았습니다. 이것이 곧 <b>조정 루프</b>(원하는 상태 3, 현재 2, 그래서 +1)입니다.</p></div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l7-c2" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx-->컨트롤러가 현재 2개, 원하는 3개를 비교합니다. 차이 1개를 메우려고 다른 컴퓨터에 새 파드를 만듭니다. 사람은 아무 명령도 내리지 않았습니다. 이것이 곧 <b>조정 루프</b>(원하는 상태 3, 현재 2, 그래서 +1)입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1868,22 +1925,27 @@ spec:
       <tr><td class="id">liveness</td><td>살아 있나? 실패하면 컨테이너를 재시작</td></tr>
       <tr><td class="id">startup</td><td>시작이 끝났나? 성공할 때까지 다른 프로브를 유예</td></tr>
     </table></div>
-    <p>모델 서버는 시작하자마자 몇 분 동안 가중치를 로드합니다. 이때 liveness 가 너무 일찍, 너무 빡빡하게 걸려 있으면 "아직 로딩 중"인 서버를 "죽었다"고 판단해 재시작하고, 다시 로딩하다 또 재시작하는 <b>CrashLoopBackOff</b> 반복에 빠집니다. 느린 시작에는 <b>startupProbe</b> 로 충분한 시간을 줍니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l7-c4" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->모델 서버는 시작하자마자 몇 분 동안 가중치를 로드합니다. 이때 liveness 가 너무 일찍, 너무 빡빡하게 걸려 있으면 "아직 로딩 중"인 서버를 "죽었다"고 판단해 재시작하고, 다시 로딩하다 또 재시작하는 <b>CrashLoopBackOff</b> 반복에 빠집니다. 느린 시작에는 <b>startupProbe</b> 로 충분한 시간을 줍니다.</p>
     <div class="formula">startup 허용 시간 = failureThreshold × periodSeconds<small>예: 30 × 5초 = 150초. 로딩이 90초 걸리면 통과</small></div>
   </div>
 
   <div class="blk"><div class="lab">오토스케일과 GPU 서버의 현실</div>
     <div class="formula">원하는 복제본 = ⌈ 현재 복제본 × (현재 지표 ÷ 목표 지표) ⌉<small>예: 복제본 4, CPU 80%, 목표 60% → ⌈4 × 80 ÷ 60⌉ = ⌈5.33⌉ = 6</small></div>
     <ul class="plain">
-      <li><b>허용 오차</b> 지표가 목표의 ±10% 이내면 움직이지 않는 기본 설정이 있습니다(출렁임 방지. 쿠버네티스 공식 문서 기준 기본값은 10% 이고, 클러스터 전체 값은 kube-controller-manager 의 --horizontal-pod-autoscaler-tolerance 로 바꿉니다. HPA 마다 behavior 의 tolerance 로 정하는 기능은 v1.33 에서 알파로 처음 나왔고 v1.35 부터 베타로 기본 켜져 있으므로 쓰는 버전을 확인하세요. 2026-12 기준 최신 안정판은 v1.37 이고 v1.38 이 12월 16일 예정입니다).</li>
+      <li><b>허용 오차</b> 지표가 목표의 ±10% 이내면 움직이지 않는 기본 설정이 있습니다(출렁임 방지. 쿠버네티스 공식 문서 기준 기본값은 10% 이고, 클러스터 전체 값은 kube-controller-manager 의 --horizontal-pod-autoscaler-tolerance 로 바꿉니다. HPA 마다 behavior 의 tolerance 로 정하는 기능은 v1.33 에서 알파로 처음 나왔고, v1.35 에서 베타로 기본 켜졌으며, v1.37 부터 정식 기능입니다. 그보다 옛 버전을 쓰면 확인하세요. 2026-12-25 확인 기준 최신 안정판은 12월 16일에 나온 v1.38 입니다).</li>
       <li><b>축소는 천천히</b> 줄일 때는 기본 5분(300초) 동안의 추천값 중 가장 큰 값을 따르는 안정화 창이 있고, 늘릴 때는 기본적으로 즉시 반응합니다.</li>
       <li><b>무엇을 지표로?</b> CPU 사용률은 GPU 추론 서버의 부하를 잘 보여 주지 못합니다. 동시 처리 요청 수, 큐 길이, GPU 사용률 같은 사용자 지정 지표가 더 맞습니다(레슨 5 의 대기열 계산과 이어집니다).</li>
-      <li><b>스케일 아웃이 느린 이유</b> 새 GPU 노드를 켜고, 수 GB 이미지를 내려받고, 모델을 올리는 데 몇 분이 걸립니다. 그래서 최소 복제본과 여유분을 둡니다. 0 개까지 줄이는 방식(scale-to-zero)은 첫 요청이 이 모든 시간을 기다리는 콜드 스타트를 감수합니다. 0 개 축소와 큐 길이 기반 확장은 오랫동안 KEDA 나 Knative 같은 추가 도구의 몫이었고, HPA 자체의 0 개 축소는 v1.37 에서 베타가 되었습니다(쿠버네티스 블로그 2026-09, 쓰는 버전에서 확인).</li>
-      <li><b>스트리밍 중인 파드를 내릴 때</b> 롤링 업데이트나 축소로 파드가 종료되면 SIGTERM 뒤 기본 30초(terminationGracePeriodSeconds)만 기다리고 강제 종료합니다. 1분짜리 LLM 스트림은 중간에 끊깁니다. 유예 시간을 가장 긴 응답보다 길게 잡고, 서버는 SIGTERM 을 받으면 새 요청은 받지 않고 진행 중인 응답만 마치게 합니다(레슨 6 의 CMD 배열 형식이 여기서 필요합니다).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c5" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>스케일 아웃이 느린 이유</b> 새 GPU 노드를 켜고, 수 GB 이미지를 내려받고, 모델을 올리는 데 몇 분이 걸립니다. 그래서 최소 복제본과 여유분을 둡니다. 0 개까지 줄이는 방식(scale-to-zero)은 첫 요청이 이 모든 시간을 기다리는 콜드 스타트를 감수합니다. 0 개 축소와 큐 길이 기반 확장은 오랫동안 KEDA 나 Knative 같은 추가 도구의 몫이었고, HPA 자체의 0 개 축소는 v1.37 에서 베타로 기본 켜졌습니다. 단, 큐 길이 같은 사용자 지정(object) 지표나 외부(external) 지표가 하나는 있어야 하고 CPU·메모리 지표만으로는 안 됩니다(쿠버네티스 공식 문서, 2026-12-25 확인).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c6" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>스트리밍 중인 파드를 내릴 때</b> 롤링 업데이트나 축소로 파드가 종료되면 SIGTERM 뒤 기본 30초(terminationGracePeriodSeconds)만 기다리고 강제 종료합니다. 1분짜리 LLM 스트림은 중간에 끊깁니다. 유예 시간을 가장 긴 응답보다 길게 잡고, 서버는 SIGTERM 을 받으면 새 요청은 받지 않고 진행 중인 응답만 마치게 합니다(레슨 6 의 CMD 배열 형식이 여기서 필요합니다).</li>
       <li><b>롤링 업데이트의 GPU 함정</b> 기본은 새 파드를 먼저 더 띄우는 방식인데, GPU 가 꽉 찬 클러스터에서 <span class="mono">maxUnavailable: 0</span> 이면 새 파드가 자리를 못 얻어 Pending 에 멈추고 업데이트가 진행되지 않습니다.</li>
     </ul>
     <p>모델 서빙을 쉽게 해 주는 도구는 여러 가지입니다. KServe(쿠버네티스용 모델 서빙 객체), NVIDIA Triton(추론 서버), Ray Serve(레슨 8), LLM 전용 엔진 vLLM(llmeng 책) 등이며 서로 배타적이지 않고 층이 다릅니다.</p>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l7-c7" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>파드를 늘렸는데 왜 12분이나 느릴까</h3>
+<p>새 파드가 뜨는 몇 분 동안에도 요청은 옵니다. <b>가상 예시</b> 파드 하나가 1초에 2.5건을 처리하고 4개가 떠 있습니다(1초에 10건). 갑자기 1초에 14건이 오기 시작했고 새 파드는 3분 뒤에 준비됩니다.</p>
+<p>그동안 1초에 14 − 10 = 4건씩, 180초면 <b>720건</b>이 밀립니다. 지금 오는 양만 보면 14 ÷ 2.5 = 5.6, 올려서 6개면 됩니다. 그런데 6개로는 밀린 것을 치울 힘이 거의 남지 않습니다.</p>
+<div class="tbl"><table><tr><th>늘린 뒤 파드</th><th>남는 힘</th><th>720건 치우기</th></tr><tr><td><b>6개</b></td><td>15 − 14 = <b>1건/초</b></td><td><b>12분</b></td></tr><tr><td>7개</td><td>17.5 − 14 = 3.5건/초</td><td>약 3.4분</td></tr><tr><td>8개</td><td>20 − 14 = 6건/초</td><td>2분</td></tr></table></div>
+<p>파드 6개와 8개는 두 개 차이인데 치우는 시간은 여섯 배 차이입니다. 그래서 늘릴 때는 <b>지금 오는 양</b>과 <b>이미 밀린 양</b>을 함께 봅니다. 큐 길이를 지표로 삼으면 밀린 몫까지 셈에 들어갑니다.</p>
+<p>처음부터 6개를 띄워 두었다면, 1초에 14건이 고르게 오는 한 밀리지 않습니다. 이것이 본문에서 말한 최소 복제본과 여유분의 값입니다. 이 계산은 요청이 고르게 오고, 기다리는 사람이 떠나지 않고 다시 누르지도 않는다고 본 것입니다. 실제 HPA는 지표를 되풀이해 재며 개수를 계속 고칩니다.</p><div class="cx-play" data-cx="l7"><label for="l7-in">늘린 뒤의 파드 수를 바꿔 보세요 (1초에 14건 도착, 720건 밀림)</label><input id="l7-in" type="range" min="4" max="12" step="1" value="6"><output for="l7-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
     <div class="case"><b>Borg 에서 Kubernetes 로</b>구글은 2015년 EuroSys 논문 "Large-scale cluster management at Google with Borg"에서 내부 클러스터 관리 시스템 Borg 의 설계와 운영 경험을 공개했습니다. Kubernetes 는 이 경험을 바탕으로 2014년 오픈 소스로 공개되었고 2015년 7월 1.0 과 함께 CNCF 에 기증되었습니다. 교훈: 선언형 설정과 컨트롤러가 계속 상태를 맞추는 구조는 대규모 운영의 경험에서 나온 것입니다.<small class="src">출처: A. Verma 외, Large-scale cluster management at Google with Borg, EuroSys 2015, Kubernetes 프로젝트·CNCF 공개 자료</small></div>
@@ -1912,7 +1974,7 @@ spec:
         image: registry.example.com/embed:latest
         resources:
           limits: {nvidia.com/gpu: 1}
-"""</code></pre></li>
+"""</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>세 겹 따옴표 안은 여러 줄 글입니다. 아직 파이썬에게는 뜻 없는 글자입니다.</li><li>일부러 허술하게 쓴 곳은 셋입니다. 태그가 latest, readinessProbe 없음, requests 없음.</li><li>쿠버네티스에 보내지 않으므로 아무 일도 일어나지 않습니다. 이 실습은 끝까지 글과 숫자만 다룹니다.</li></ol></details><!--/cx--></li>
         <li>점검 함수를 만들어 문제를 찾습니다.
 <pre class="code"><code>def lint(doc):
     c = doc["spec"]["template"]["spec"]["containers"][0]
@@ -1929,7 +1991,7 @@ spec:
 doc = yaml.safe_load(MANIFEST)
 for msg in lint(doc):
     print("WARN", msg)</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>WARN image tag is not pinned</code>, <code>WARN no readinessProbe</code>, <code>WARN no cpu/memory requests</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>WARN image tag is not pinned</code>, <code>WARN no readinessProbe</code>, <code>WARN no cpu/memory requests</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>yaml.safe_load</code>가 글을 사전과 목록으로 바꿉니다. safe는 글 속에 숨은 명령을 실행하지 않는 안전한 읽기입니다.</li><li><code>doc["spec"]["template"]…[0]</code>은 들여쓰기를 한 겹씩 따라 들어가 첫 컨테이너를 꺼냅니다.</li><li>이미지가 :latest로 끝나거나 : 자체가 없으면 버전이 고정되지 않은 것입니다.</li><li><code>c.get("resources", {})</code>는 칸이 없으면 빈 사전을 주어 오류를 막습니다. 여기서는 limits만 있어 셋째 경고가 나옵니다.</li><li>이 검사는 간단한 모형입니다. 태그 없이 포트가 붙은 주소(<code>host:5000/embed</code>)는 : 가 있어 통과해 버립니다.</li></ol></details><!--/cx--></li>
         <li>세 문제를 고치고 다시 점검합니다.
 <pre class="code"><code>c = doc["spec"]["template"]["spec"]["containers"][0]
 c["image"] = "registry.example.com/embed:1.4.2"
@@ -1938,7 +2000,7 @@ c["readinessProbe"] = probe
 c["resources"]["requests"] = {"cpu": "2", "memory": "8Gi"}
 print(lint(doc))
 print(c["resources"]["limits"])</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>[]</code> 다음 줄 <code>{'nvidia.com/gpu': 1}</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>[]</code> 다음 줄 <code>{'nvidia.com/gpu': 1}</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>c</code>는 doc 안의 컨테이너를 <b>가리키는</b> 이름이라, c를 고치면 doc도 고쳐집니다.</li><li>태그 1.4.2, 준비 확인 주소 /health, CPU 2개와 메모리 8Gi를 채웠습니다.</li><li>세 조건이 모두 거짓이 되어 빈 목록 []입니다. 경고가 없다는 뜻입니다.</li><li>limits의 GPU 1은 건드리지 않아 그대로입니다. 원본 글 <code>MANIFEST</code>는 바뀌지 않았으니 실제 파일은 따로 고쳐야 합니다.</li></ol></details><!--/cx--></li>
         <li>HPA 규칙을 흉내 내는 오토스케일러에 부하를 넣어 봅니다. 줄일 때는 최근 3칸 중 최댓값을 따릅니다(단순화한 모형).
 <pre class="code"><code>import math
 
@@ -1954,9 +2016,9 @@ for t, total in enumerate(load):
     history.append(want)
     pods = max(history[-window:]) if want &lt; pods else want
     print(t, total, "want", want, "pods", pods)</code></pre>
-        <span class="out">예상 결과(실제 실행): 파드 수가 <code>1, 2, 3, 8</code> 로 빠르게 늘고, 부하가 줄어도 <code>8, 8, 3, 2, 1, 1</code> 로 천천히 줄어듭니다. 마지막 줄은 <code>9 3 want 1 pods 1</code></span></li>
+        <span class="out">예상 결과(실제 실행): 파드 수가 <code>1, 2, 3, 8</code> 로 빠르게 늘고, 부하가 줄어도 <code>8, 8, 3, 2, 1, 1</code> 로 천천히 줄어듭니다. 마지막 줄은 <code>9 3 want 1 pods 1</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>desired</code>는 본문의 HPA 식입니다. <code>math.ceil</code>은 올림이고, 결과를 1과 10 사이로 자릅니다. 이 모형에는 10% 허용 오차가 없습니다.</li><li>지표가 전체 ÷ 파드 수라, 다시 파드 수를 곱하면 결국 <b>전체 ÷ 4를 올림</b>한 값입니다. 2 → 1, 6 → 2, 12 → 3, 30 → 8.</li><li>늘릴 때는 바로 따릅니다. 1, 2, 3, 8입니다.</li><li>줄일 때는 <code>history[-3:]</code>, 곧 최근 계산 셋 중 가장 큰 값을 따릅니다. t=4는 [3, 8, 3]이라 8, t=5는 [8, 3, 2]라 8.</li><li>t=6은 [3, 2, 1]이라 3, t=7은 [2, 1, 1]이라 2, t=8부터 1입니다. 8이 창 밖으로 나가야 비로소 줄어듭니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> <code>window</code> 를 1 로 바꾸면 4번째 칸(t=4) 이후 파드 수는 어떻게 달라질까요? 장단점은?</p>
+      <p class="try"><b>바꿔 보기</b> <code>window</code> 를 1 로 바꾸면 4번째 칸(t=4) 이후 파드 수는 어떻게 달라질까요? 장단점은?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>창이 1이면 방금 계산한 값 하나만 봅니다. want가 곧 파드 수입니다.</li><li>전체는 1, 2, 3, 8, <b>3, 2, 1, 1, 1, 1</b>이 됩니다.</li><li>파드가 떠 있던 칸을 모두 더하면 창 3일 때 1+2+3+8+8+8+3+2+1+1 = 37, 창 1일 때 23입니다. 14칸을 아끼는 대신, t=5에 부하가 30으로 돌아오면 3개에서 8개로, 5개를 새로 띄워야 합니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>t=4 에서 바로 3, t=5 에서 2 로 빠르게 줄어듭니다. 비용은 아끼지만 부하가 다시 튀면 GPU 파드를 새로 띄우는 데 몇 분이 걸려 응답이 느려질 수 있습니다. 안정화 창은 이 출렁임을 막는 장치입니다.</p></details>
     </div>
   </div>
@@ -2064,20 +2126,20 @@ Events: FailedScheduling
 <section class="lesson" id="l8">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 8 / 10</span></div>
   <h2>GPU 인프라·분산 학습·Ray: 데이터 병렬·모델 병렬·FSDP</h2>
-  <p class="hook">파라미터 70억 개짜리 모델을 학습하려면, 모델 숫자 자체보다 "학습 도구가 옆에 붙여 두는 사본"이 훨씬 큰 메모리를 먹습니다. 80GB GPU 에도 안 들어가는 이유가 이 계산에 있습니다.</p>
+  <p class="hook">파라미터 70억 개짜리 모델을 학습하려면, 모델 숫자 자체보다 "학습 도구가 옆에 붙여 두는 사본"이 훨씬 큰 메모리를 먹습니다. 80GB GPU 에도 안 들어가는 이유가 이 계산에 있습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l8-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 40%"></span>GPU 한 장으로는 <b>시간도 메모리도</b> 모자란다</a><a href="#l8-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span>답안지를 <b>나눠 채점</b>하고 결과를 합친다</a><a href="#l8-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span>개수가 같으면 네 평균의 평균이 <b>전체 평균</b></a><a href="#l8-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 40%"></span>모두의 기울기를 모아 <b>모두에게</b> 돌려준다</a><a href="#l8-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 60%"></span>혼합 정밀도와 Adam이면 파라미터 하나에 <b>16바이트</b></a><a href="#l8-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span>70억 개 모델의 112GB. 8장이 다 나누면 <b>14GB</b>씩</a><a href="#l8-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span>비싼 GPU가 <b>데이터를 기다리며</b> 놀기 쉽다</a><a href="#l8-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 60%"></span>계산은 나눠져도 <b>주고받는 시간</b>은 안 준다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="https://claude.ai/artifact/N2RimsSf9pcAmbjH8UEAUL">CUDA 학습서</a>의 레슨 4 에서 데이터를 옮기는 비용이 계산보다 비싸다는 것을, <a href="dl.html#l10">dl.html#l10</a> 에서 양자화와 경량화로 메모리를 줄이는 법을 배웠습니다. 여기서는 GPU 여러 장과 여러 대에 걸쳐 <b>학습을 나누는 방법과 Ray</b> 입니다. 서버 배치는 <a href="#l7">레슨 7</a> 이었습니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>모델과 데이터가 커지면 GPU 한 장으로는 두 가지가 모자랍니다. 하나는 <b>시간</b>(한 장으로는 몇 달), 다른 하나는 <b>메모리</b>(모델과 학습 상태가 한 장에 안 들어감). 시간 문제는 장수를 늘려 푸는 <b>데이터 병렬</b>, 메모리 문제는 상태를 쪼개 담는 <b>샤딩과 모델 병렬</b>이 풉니다.</p><p>나누면 장점만 있는 것이 아니라 GPU 끼리 값을 주고받는 <b>통신 비용</b>이 생깁니다. 분산 학습의 공학은 이 통신을 계산 뒤로 숨기는 싸움입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l8-c0" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>모델과 데이터가 커지면 GPU 한 장으로는 두 가지가 모자랍니다. 하나는 <b>시간</b>(한 장으로는 몇 달), 다른 하나는 <b>메모리</b>(모델과 학습 상태가 한 장에 안 들어감). 시간 문제는 장수를 늘려 푸는 <b>데이터 병렬</b>, 메모리 문제는 상태를 쪼개 담는 <b>샤딩과 모델 병렬</b>이 풉니다.</p><p>나누면 장점만 있는 것이 아니라 GPU 끼리 값을 주고받는 <b>통신 비용</b>이 생깁니다. 분산 학습의 공학은 이 통신을 계산 뒤로 숨기는 싸움입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>대형 시험의 채점입니다. 모든 채점자가 같은 채점표를 들고 답안지를 나눠 채점한 뒤 결과를 합치는 것이 <b>데이터 병렬</b>입니다. 채점표가 너무 두꺼워 한 명이 들 수 없으면 채점표를 장별로 나눠 맡는 것이 <b>모델 병렬(샤딩)</b>입니다. 비유의 한계: 사람은 결과를 나중에 한 번 합치면 되지만 GPU 들은 매 학습 단계마다 기울기를 맞추므로 소통이 훨씬 잦습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l8-c1" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p>대형 시험의 채점입니다. 모든 채점자가 같은 채점표를 들고 답안지를 나눠 채점한 뒤 결과를 합치는 것이 <b>데이터 병렬</b>입니다. 채점표가 너무 두꺼워 한 명이 들 수 없으면 채점표를 장별로 나눠 맡는 것이 <b>모델 병렬(샤딩)</b>입니다. 비유의 한계: 사람은 결과를 나중에 한 번 합치면 되지만 GPU 들은 매 학습 단계마다 기울기를 맞추므로 소통이 훨씬 잦습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">데이터 병렬(DP, DDP)</span>. 모델을 GPU 마다 <b>통째로 복사</b>하고 데이터를 나눠 학습합니다. 각 GPU 의 기울기를 <b>all-reduce</b>(전원의 값을 합쳐 모두에게 돌려주는 집합 통신)로 평균 내 같은 모델을 유지합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c3" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><span class="term">데이터 병렬(DP, DDP)</span>. 모델을 GPU 마다 <b>통째로 복사</b>하고 데이터를 나눠 학습합니다. 각 GPU 의 기울기를 <b>all-reduce</b>(전원의 값을 합쳐 모두에게 돌려주는 집합 통신)로 평균 내 같은 모델을 유지합니다.</li>
       <li><span class="term">샤딩과 모델 병렬</span>. 모델이 한 장에 안 들어갈 때 쪼갭니다. <b>ZeRO/FSDP</b> 는 파라미터·기울기·옵티마이저 상태를 GPU 들이 나눠 보관하고 필요할 때만 모읍니다. <b>텐서 병렬</b>은 한 층의 행렬 곱을 쪼개고, <b>파이프라인 병렬</b>은 층 묶음을 GPU 별 단계로 나눕니다.</li>
       <li><span class="term">Ray</span>. 파이썬 함수와 객체를 여러 컴퓨터에서 실행하게 해 주는 분산 실행 프레임워크입니다. <b>태스크(task, 상태 없는 함수)</b> 와 <b>액터(actor, 상태 있는 객체)</b> 가 기본 단위입니다.</li>
     </ol>
@@ -2085,7 +2147,7 @@ Events: FailedScheduling
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 숫자 40개의 평균 오차를 구합니다. 채점자 4명이 10개씩 맡습니다.</p>
-    <p>각자 자기 10개의 평균을 냅니다. 개수가 같으므로 4개의 평균을 다시 평균 내면 전체 40개 평균과 똑같습니다. GPU 들이 각자의 데이터 조각으로 기울기를 구하고 서로 평균을 맞춰도 한 장이 전체를 본 것과 같은 기울기가 나오는 원리입니다. 이것이 곧 <b>데이터 병렬이 수학적으로 성립하는 이유</b>입니다(아래 실습에서 확인).</p></div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l8-c2" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx-->각자 자기 10개의 평균을 냅니다. 개수가 같으므로 4개의 평균을 다시 평균 내면 전체 40개 평균과 똑같습니다. GPU 들이 각자의 데이터 조각으로 기울기를 구하고 서로 평균을 맞춰도 한 장이 전체를 본 것과 같은 기울기가 나오는 원리입니다. 이것이 곧 <b>데이터 병렬이 수학적으로 성립하는 이유</b>입니다(아래 실습에서 확인).</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -2099,7 +2161,7 @@ Events: FailedScheduling
   </div>
 
   <div class="blk"><div class="lab">메모리 손계산: 왜 16배인가</div>
-    <p>혼합 정밀도(fp16/bf16 + fp32 사본)와 Adam 옵티마이저로 학습할 때 파라미터 하나당 필요한 바이트는 이렇습니다(ZeRO 논문의 계산).</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l8-c4" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx-->혼합 정밀도(fp16/bf16 + fp32 사본)와 Adam 옵티마이저로 학습할 때 파라미터 하나당 필요한 바이트는 이렇습니다(ZeRO 논문의 계산).</p>
     <div class="tbl"><table>
       <tr><th>항목</th><th>파라미터 1개당</th></tr>
       <tr><td class="id">fp16 가중치</td><td>2바이트</td></tr>
@@ -2107,7 +2169,7 @@ Events: FailedScheduling
       <tr><td class="id">옵티마이저 상태</td><td>12바이트(fp32 가중치 사본 4 + 모멘텀 4 + 분산 4)</td></tr>
     </table></div>
     <div class="formula">메모리 ≈ (2 + 2 + 12) × 파라미터 수 = 16 × 파라미터 수<small>예: 70억 × 16 B = 112 GB. 활성값(activation, 중간 계산값)은 이 계산에 들어 있지 않아 실제는 더 큼</small></div>
-    <p>ZeRO 는 이 세 항목을 단계별로 N 개 GPU 에 나눕니다. N=8, 7B 일 때 GPU 한 장당 메모리는 다음과 같습니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l8-c5" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx-->ZeRO 는 이 세 항목을 단계별로 N 개 GPU 에 나눕니다. N=8, 7B 일 때 GPU 한 장당 메모리는 다음과 같습니다.</p>
     <div class="tbl"><table>
       <tr><th>방식</th><th>GPU 당 (활성값 제외)</th></tr>
       <tr><td class="id">DDP(복제)</td><td>112 GB</td></tr>
@@ -2130,7 +2192,13 @@ Events: FailedScheduling
     <p>고르는 순서는 대체로 이렇습니다. 한 장에 들어가면 DDP, 안 들어가면 FSDP(ZeRO), 그래도 크면 텐서·파이프라인을 섞습니다(3D 병렬).</p>
     <div class="formula">링 all-reduce 전송량 = 2 × (N − 1) ÷ N × 데이터 크기<small>예: 기울기 14GB, N=8 → 2 × 7 ÷ 8 × 14 = 24.5 GB 를 GPU 마다 보냄. N 이 커져도 거의 2배로 수렴</small></div>
     <p>전송 시간은 양 ÷ 대역폭입니다. 같은 서버 안의 GPU 를 잇는 NVLink 는 서버 사이의 InfiniBand 나 이더넷보다 대체로 훨씬 빠르므로, 통신이 많은 텐서 병렬은 서버 안에, 통신이 적은 데이터 병렬은 서버 사이에 배치합니다. 구체적 대역폭 수치는 장비마다 달라 제조사 사양서에서 확인하세요.</p>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l8-c7" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>16장으로 늘렸는데 왜 3.4배밖에 안 빠를까</h3>
+<p>"2배로 늘려도 2배가 아니다"를 위 전송량 식으로 재 보겠습니다. <b>가상 예시</b> 전체 배치를 그대로 두고 여러 장이 나눕니다. 한 장이면 한 단계에 800ms(1ms는 1,000분의 1초)입니다. 기울기는 2GB, GPU끼리는 1초에 20GB를 보냅니다.</p>
+<p>계산은 800 ÷ N으로 줄어듭니다. 통신은 2 × (N − 1) ÷ N × 2GB ÷ 20GB, 곧 200ms × (N − 1) ÷ N이라 <b>늘어납니다</b>.</p>
+<div class="tbl"><table><tr><th>GPU</th><th>계산 + 통신</th><th>빨라진 배수</th></tr><tr><td>2장</td><td>400 + 100 = 500ms</td><td>1.6배</td></tr><tr><td>4장</td><td>200 + 150 = 350ms</td><td>2.3배</td></tr><tr><td>8장</td><td>100 + 175 = 275ms</td><td>2.9배</td></tr><tr><td><b>16장</b></td><td>50 + 187.5 = <b>237.5ms</b></td><td><b>3.4배</b></td></tr></table></div>
+<p>장수를 늘려도 통신이 200ms에 가까워질 뿐이라 이 조건에서는 800 ÷ 200 = <b>4배</b>를 넘지 못합니다.</p>
+<p>그래서 보통은 한 장이 맡는 양을 그대로 두고 <b>전체 배치를 키웁니다</b>. 16장이면 한 단계가 800 + 187.5 = 987.5ms인데 데이터는 16배를 봅니다. 같은 시간에 보는 양은 16 × 800 ÷ 987.5 ≈ 13배입니다. 대신 학습률도 함께 맞춰야 합니다.</p>
+<p>계산은 똑같이 나뉘고, 몇 장이든 GPU 하나가 1초에 20GB를 보내며, 둘이 차례로 일어난다고 본 셈입니다. 둘을 겹쳐 하면 이보다 낫고, 여러 서버로 나뉘어 느려지면 이보다 못합니다. 일감이 쏠리는 이야기는 <a href="mlops.html#l3">MLOps 책 레슨 3</a>에 있습니다.</p><div class="cx-play" data-cx="l8"><label for="l8-in">GPU 수를 바꿔 보세요 (전체 배치 고정, 한 장이면 800ms)</label><input id="l8-in" type="range" min="1" max="64" step="1" value="16"><output for="l8-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">코드 모양과 Ray</div>
     <pre class="code"><code># torchrun --nproc_per_node=4 train.py
@@ -2153,7 +2221,7 @@ print(ray.get(futures))   # [0, 1, 4, 9]</code></pre>
     <ul class="plain">
       <li><b>Ray 라이브러리</b> Train(분산 학습), Tune(하이퍼파라미터 탐색), Data(데이터 처리), Serve(모델 서빙, 여러 모델을 엮는 데 강점), RLlib(강화학습).</li>
       <li><b>K8s 와의 관계</b> 쿠버네티스는 컨테이너를 배치하고, Ray 는 그 위(또는 일반 서버 위)에서 파이썬 작업을 분산합니다. 쿠버네티스에서 Ray 를 돌릴 때는 KubeRay 같은 도구를 씁니다.</li>
-      <li><b>운영 습관</b> 학습 중 주기적으로 <b>체크포인트</b>(중간 저장)를 남겨 장애나 선점형 인스턴스(싸지만 회수될 수 있는 서버)에서 이어 합니다. GPU 사용률과 통신 대기 시간을 모니터링합니다. GPU 사용률이 낮게 출렁이면 GPU 를 늘리기 전에 데이터 읽기(디스크, 전처리, DataLoader 워커 수)가 병목인지부터 봅니다. 비싼 GPU 가 데이터를 기다리며 노는 것이 가장 흔한 낭비입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c6" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>운영 습관</b> 학습 중 주기적으로 <b>체크포인트</b>(중간 저장)를 남겨 장애나 선점형 인스턴스(싸지만 회수될 수 있는 서버)에서 이어 합니다. GPU 사용률과 통신 대기 시간을 모니터링합니다. GPU 사용률이 낮게 출렁이면 GPU 를 늘리기 전에 데이터 읽기(디스크, 전처리, DataLoader 워커 수)가 병목인지부터 봅니다. 비싼 GPU 가 데이터를 기다리며 노는 것이 가장 흔한 낭비입니다.</li>
     </ul>
   </div>
 
@@ -2186,7 +2254,7 @@ def ring_gb(size_gb, n):
     return 2 * (n - 1) / n * size_gb
 
 print(round(ring_gb(14, 8), 1), "GB sent per GPU")</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>7B, 1 GPU: 112.0</code>, <code>ZeRO 0 112.0</code>, <code>ZeRO 1 38.5</code>, <code>ZeRO 2 26.25</code>, <code>ZeRO 3 14.0</code>, 다음 줄 <code>71.5 48.8</code>(13B 일 때 ZeRO-1, 2), 마지막 <code>24.5 GB sent per GPU</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>7B, 1 GPU: 112.0</code>, <code>ZeRO 0 112.0</code>, <code>ZeRO 1 38.5</code>, <code>ZeRO 2 26.25</code>, <code>ZeRO 3 14.0</code>, 다음 줄 <code>71.5 48.8</code>(13B 일 때 ZeRO-1, 2), 마지막 <code>24.5 GB sent per GPU</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>params_b * 1e9</code>는 10억 단위를 개수로 바꿉니다. 7이면 70억입니다.</li><li>가중치 14GB, 기울기 14GB, 옵티마이저 84GB. 더하면 112GB입니다.</li><li><code>if stage &gt;= 1: o /= n</code>처럼 단계가 오를수록 나누는 것이 하나씩 늘어납니다. 1단계는 옵티마이저, 2단계는 기울기, 3단계는 가중치입니다.</li><li>8장일 때 1단계 14 + 14 + 10.5 = 38.5, 2단계 14 + 1.75 + 10.5 = 26.25, 3단계 14입니다. 옵티마이저가 가장 커서 <b>1단계에서 가장 많이</b> 줄어듭니다.</li><li>13B는 26 + 26 + 19.5 = 71.5와 26 + 3.25 + 19.5 = 48.75입니다. 뒤의 것은 소수 한 자리로 줄여 48.8로 찍힙니다.</li><li>링 all-reduce는 2 × 7 ÷ 8 × 14 = 24.5GB입니다.</li></ol></details><!--/cx--></li>
         <li>작은 직선 맞춤 문제로 데이터 병렬을 흉내 냅니다. 전체 기울기와, 4개 조각의 기울기를 평균한 값을 비교합니다.
 <pre class="code"><code>import random
 
@@ -2205,7 +2273,7 @@ parts = [grad(s, 0.0, 0.0) for s in shards]
 avg = [sum(p[k] for p in parts) / 4 for k in (0, 1)]
 print([round(v, 6) for v in full])
 print([round(v, 6) for v in avg])</code></pre>
-        <span class="out">예상 결과(실제 실행): 두 줄이 똑같이 <code>[-34.672205, -13.677999]</code></span></li>
+        <span class="out">예상 결과(실제 실행): 두 줄이 똑같이 <code>[-34.672205, -13.677999]</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>xs</code>는 0.0부터 3.9까지 0.1 간격 40개입니다. 정답 3x + 1에 컴퓨터가 뽑은 작은 흔들림을 더했습니다. 처음 두 값은 1.094와 1.160입니다.</li><li><code>grad</code>는 점마다 2 × (예측 − 정답) × x를 구해 평균 냅니다. w와 b가 0이라 예측은 모두 0입니다. 둘째 점의 몫은 2 × (0 − 1.160) × 0.1 = −0.232입니다.</li><li><code>data[i::4]</code>는 i번째부터 네 칸씩 건너뛰며 뽑습니다. 네 조각이 10개씩입니다.</li><li>조각마다 w 기울기는 −31.06, −33.41, −35.86, −38.36으로 <b>서로 다릅니다</b>. 뒤 조각일수록 x가 조금씩 커서입니다.</li><li>넷을 더해 4로 나누면 −34.672205, 전체로 구한 값과 같습니다. 음수라는 것은 w를 키워야 한다는 뜻입니다.</li></ol></details><!--/cx--></li>
         <li>매 단계마다 4명의 기울기를 평균해 모델을 갱신하며 학습합니다. 정답은 w=3, b=1 입니다.
 <pre class="code"><code>w = b = 0.0
 for _ in range(300):
@@ -2214,9 +2282,9 @@ for _ in range(300):
     gb = sum(g[1] for g in gs) / 4
     w, b = w - 0.05 * gw, b - 0.05 * gb
 print(round(w, 2), round(b, 2))</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>3.0 0.99</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>3.0 0.99</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>한 단계마다 네 일꾼이 각자 기울기를 내고(gs), 평균 하나로 모두가 같은 걸음을 갑니다.</li><li><code>w - 0.05 * gw</code>의 0.05는 학습률입니다. 첫 걸음에 w는 0 + 0.05 × 34.67 = 1.73으로 껑충 뜁니다.</li><li>300번 뒤 3.0과 0.99입니다. b가 딱 1이 아닌 것은 데이터에 넣은 흔들림 때문이지 나눠서 학습한 탓이 아닙니다.</li><li>실제로는 이 평균을 내는 자리에 all-reduce가 들어갑니다. 여기서는 한 컴퓨터가 차례로 흉내 냈으니 빨라지지는 않습니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 2단계에서 조각 크기를 같지 않게 만들어(예: 첫 조각 25개, 나머지 세 조각은 5개씩) 단순 평균(÷4)을 하면 결과가 어떻게 될까요? 어떻게 고쳐야 할까요?</p>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 조각 크기를 같지 않게 만들어(예: 첫 조각 25개, 나머지 세 조각은 5개씩) 단순 평균(÷4)을 하면 결과가 어떻게 될까요? 어떻게 고쳐야 할까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>shards = [data[:25], data[25:30], data[30:35], data[35:]]</code>로 바꿔 봅니다. 25, 5, 5, 5개입니다.</li><li>w 기울기는 −14.15, −49.29, −67.96, −89.37입니다. 앞 조각은 x가 작은 점들, 뒤 조각은 x가 큰 점들입니다.</li><li>그냥 4로 나누면 <code>[-55.193428, -18.17676]</code>으로 전체 값 −34.67과 크게 다릅니다. 5개짜리 셋이 25개짜리와 같은 목소리를 냈기 때문입니다.</li><li>개수로 무게를 줍니다. (25 × −14.15 + 5 × −49.29 + 5 × −67.96 + 5 × −89.37) ÷ 40 ≈ −34.67. 다시 전체와 같아집니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>전체 기울기와 달라집니다. 조각 크기가 다르면 작은 조각의 기울기가 과대 반영되기 때문입니다. 조각 크기에 비례한 가중 평균을 써야 정확하며, 실제 DDP 는 보통 모든 GPU 가 같은 크기의 배치를 처리하도록 맞춰 이 문제를 피합니다.</p></details>
     </div>
   </div>
@@ -2320,28 +2388,28 @@ b: 약 4초 (순서대로 실행)</pre></div><p>해설: ray.get 은 결과가 �
 <section class="lesson" id="l9">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 9 / 10</span></div>
   <h2>실험 추적과 버전: MLflow · DVC 실습</h2>
-  <p class="hook">"지난주에 제일 좋았던 모델, 어떤 코드에 어떤 데이터였죠?" 기억에 의존하는 팀은 이 질문에 대답하지 못합니다. 그 점수를 다시 만들 수 없다면 그 점수는 아직 결과가 아니라 소문입니다.</p>
+  <p class="hook">"지난주에 제일 좋았던 모델, 어떤 코드에 어떤 데이터였죠?" 기억에 의존하는 팀은 이 질문에 대답하지 못합니다. 그 점수를 다시 만들 수 없다면 그 점수는 아직 결과가 아니라 소문입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l9-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 80%"></span>기억에 기대면 <b>좋은 결과</b>도 다시 못 만든다</a><a href="#l9-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span>재료, 소금 양, 맛 점수를 <b>한 쪽에</b> 적는다</a><a href="#l9-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span>데이터가 2행에서 <b>3행</b>이 됐다. 같은 자가 아니다</a><a href="#l9-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 80%"></span>지표는 DB에, 큰 파일은 <b>파일 저장소</b>에</a><a href="#l9-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 100%"></span><b>별칭</b>만 옮기면 서빙 코드는 그대로다</a><a href="#l9-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span>Git에는 작은 <b>꼬리표</b>, 원본은 원격 저장소에</a><a href="#l9-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span>많이 돌려 뽑은 1등에는 <b>운</b>이 섞여 있다</a><a href="#l9-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 100%"></span>한 줄만 고쳐도 <b>파일 전체</b>를 다시 저장한다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="mlops.html#l5">mlops.html#l5</a> 에서 재현성의 세 요소(코드, 데이터, 환경), 실험 관리 도구, 모델 레지스트리와 MLflow 기본 네 줄(<span class="mono">start_run, log_param, log_metric, log_model</span>)을 배웠습니다. 여기서는 그다음 단계인 <b>추적 서버 구조, 실행 검색, 레지스트리 별칭, 데이터 버전의 원리</b>입니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>실험은 수십, 수백 번 돌아갑니다. 파일 이름에 <span class="mono">model_final_v3_진짜최종.pkl</span> 을 붙이던 방식은 곧 한계에 닿습니다. 어느 실행이 어떤 코드, 데이터, 설정이었는지를 <b>자동으로 기록</b>하지 않으면 좋은 결과도 재현하지 못하고, 나쁜 결과의 원인도 찾지 못합니다.</p><p>코드는 Git 이 버전을 관리합니다. 하지만 수 GB 데이터와 모델 파일은 Git 에 넣기 어렵습니다. 그래서 <b>실험은 추적 도구(MLflow), 큰 파일은 데이터 버전 도구(DVC)</b>가 맡습니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l9-c0" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>실험은 수십, 수백 번 돌아갑니다. 파일 이름에 <span class="mono">model_final_v3_진짜최종.pkl</span> 을 붙이던 방식은 곧 한계에 닿습니다. 어느 실행이 어떤 코드, 데이터, 설정이었는지를 <b>자동으로 기록</b>하지 않으면 좋은 결과도 재현하지 못하고, 나쁜 결과의 원인도 찾지 못합니다.</p><p>코드는 Git 이 버전을 관리합니다. 하지만 수 GB 데이터와 모델 파일은 Git 에 넣기 어렵습니다. 그래서 <b>실험은 추적 도구(MLflow), 큰 파일은 데이터 버전 도구(DVC)</b>가 맡습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>요리 연구가의 실험 노트입니다. 날짜, 레시피(코드), 재료 산지(데이터), 소금 양(설정), 맛 점수(지표), 완성 사진(결과물)을 한 쪽에 적어 둡니다. 나중에 "그때 그 맛"을 다시 내려면 그 쪽만 보면 됩니다. MLflow 는 이 쪽을 자동으로 채우는 노트, DVC 는 무거운 재료 창고의 입고 장부입니다. 비유의 한계: 사람의 노트는 빼먹어도 티가 나지 않지만 도구는 "무엇을 기록할지"를 개발자가 정해 줘야만 기록합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l9-c1" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p>요리 연구가의 실험 노트입니다. 날짜, 레시피(코드), 재료 산지(데이터), 소금 양(설정), 맛 점수(지표), 완성 사진(결과물)을 한 쪽에 적어 둡니다. 나중에 "그때 그 맛"을 다시 내려면 그 쪽만 보면 됩니다. MLflow 는 이 쪽을 자동으로 채우는 노트, DVC 는 무거운 재료 창고의 입고 장부입니다. 비유의 한계: 사람의 노트는 빼먹어도 티가 나지 않지만 도구는 "무엇을 기록할지"를 개발자가 정해 줘야만 기록합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">실행(run)</span>. 실험 한 번의 기록 단위입니다. 코드 버전, 파라미터, 지표(단계별 값 포함), 결과물(아티팩트), 데이터 버전을 묶어 남깁니다. 실행을 모은 묶음이 실험(experiment)입니다.</li>
-      <li><span class="term">MLflow 의 구성</span>. 클라이언트가 <b>추적 서버</b>에 기록을 보내면, 서버는 메타데이터(파라미터, 지표)를 <b>백엔드 저장소</b>(DB)에, 큰 파일을 <b>아티팩트 저장소</b>(파일/객체 저장소)에 나눠 담습니다. 좋은 모델은 <b>모델 레지스트리</b>에 이름과 버전으로 등록합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c3" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><span class="term">MLflow 의 구성</span>. 클라이언트가 <b>추적 서버</b>에 기록을 보내면, 서버는 메타데이터(파라미터, 지표)를 <b>백엔드 저장소</b>(DB)에, 큰 파일을 <b>아티팩트 저장소</b>(파일/객체 저장소)에 나눠 담습니다. 좋은 모델은 <b>모델 레지스트리</b>에 이름과 버전으로 등록합니다.</li>
       <li><span class="term">DVC(Data Version Control)</span>. 큰 파일의 <b>내용 해시</b>를 작은 텍스트 파일(.dvc)에 적어 Git 이 그 텍스트만 버전 관리하게 하고, 실제 파일은 원격 저장소에 둡니다. 코드 커밋 하나가 데이터 버전 하나를 가리키게 됩니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 같은 설정(lr 0.1)으로 두 번 실험했는데 점수가 0.80, 0.83 입니다.</p>
-    <p>0.83 이 더 좋아 보이지만 기록을 보니 두 번째 실험 사이에 학습 데이터 파일이 바뀌었습니다(행이 2개에서 3개로). 데이터가 다르면 두 점수는 같은 자로 잰 것이 아닙니다. 데이터의 해시(지문)를 실행마다 함께 적어 두면 이 사실을 바로 발견합니다. 이것이 곧 <b>실험 추적과 데이터 버전을 함께 쓰는 이유</b>입니다.</p></div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l9-c2" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx-->0.83 이 더 좋아 보이지만 기록을 보니 두 번째 실험 사이에 학습 데이터 파일이 바뀌었습니다(행이 2개에서 3개로). 데이터가 다르면 두 점수는 같은 자로 잰 것이 아닙니다. 데이터의 해시(지문)를 실행마다 함께 적어 두면 이 사실을 바로 발견합니다. 이것이 곧 <b>실험 추적과 데이터 버전을 함께 쓰는 이유</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -2375,17 +2443,17 @@ with mlflow.start_run(run_name="rf-baseline"):
 
 df = mlflow.search_runs(order_by=["metrics.auc_test DESC"])</code></pre>
     <p>위 코드는 실행 확인 못 함(MLflow 서버 필요). <span class="mono">autolog</span> 가 라이브러리 호출을 보고 파라미터와 지표를 대신 적고, <span class="mono">search_runs</span> 는 기록을 표(DataFrame)로 돌려줍니다. 서버는 <span class="mono">mlflow server --host 127.0.0.1 --port 5000</span> 으로 띄우고 화면에서 실행 비교를 봅니다. 함수 이름과 인자는 버전마다 달라질 수 있어 공식 문서에서 버전 확인하세요.</p>
-    <div class="note"><b>MLflow 3 에서 달라진 두 가지(2026-12 확인, 최신은 3.18 대)</b> (1) 3.7.0 부터 추적 서버의 기본 저장소가 폴더(<span class="mono">./mlruns</span>)에서 SQLite 파일(<span class="mono">sqlite:///mlflow.db</span>)로 바뀌었습니다. 옛 글의 "mlruns 폴더가 생깁니다"와 다르게 보여도 정상입니다. 여러 사람이 쓰는 서버는 PostgreSQL 같은 DB 를 권합니다. (2) 모델을 기록할 때 <span class="mono">log_model</span> 의 <span class="mono">artifact_path</span> 인자 대신 <span class="mono">name</span> 을 씁니다. 추적 서버 화면에는 기본으로 로그인이 없으므로 인터넷에 그대로 열어 두지 않습니다.</div>
+    <div class="note"><b>MLflow 3 에서 달라진 두 가지(2026-12-25 확인, 최신은 3.19 대)</b> (1) 3.7.0 부터 추적 서버의 기본 저장소가 폴더(<span class="mono">./mlruns</span>)에서 SQLite 파일(<span class="mono">sqlite:///mlflow.db</span>)로 바뀌었습니다. 옛 글의 "mlruns 폴더가 생깁니다"와 다르게 보여도 정상입니다. 여러 사람이 쓰는 서버는 PostgreSQL 같은 DB 를 권합니다. (2) 모델을 기록할 때 <span class="mono">log_model</span> 의 <span class="mono">artifact_path</span> 인자 대신 <span class="mono">name</span> 을 씁니다. 추적 서버 화면에는 기본으로 로그인이 없으므로 인터넷에 그대로 열어 두지 않습니다.</div>
     <pre class="code"><code>mlflow.register_model(model_uri, "churn")
 c = mlflow.MlflowClient()
 c.set_registered_model_alias("churn", "champion", 3)
 m = mlflow.pyfunc.load_model("models:/churn@champion")</code></pre>
-    <p>레지스트리에서는 예전의 "Staging, Production 단계(stage)" 방식이 2.9 부터 폐기 예정이 되었고, <b>별칭(alias)</b> 이 대신합니다. 코드는 <span class="mono">@champion</span> 이라는 별칭만 부르고, 어느 버전이 champion 인지는 레지스트리에서 옮기면 되므로 서빙 코드를 고치지 않고 모델을 교체합니다. model_uri 는 공식 문서 기준 <span class="mono">models:/이름/버전</span> 또는 <span class="mono">models:/이름@별칭</span> 형태입니다(2026-11 기준).</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l9-c4" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->레지스트리에서는 예전의 "Staging, Production 단계(stage)" 방식이 2.9 부터 폐기 예정이 되었고, <b>별칭(alias)</b> 이 대신합니다. 코드는 <span class="mono">@champion</span> 이라는 별칭만 부르고, 어느 버전이 champion 인지는 레지스트리에서 옮기면 되므로 서빙 코드를 고치지 않고 모델을 교체합니다. model_uri 는 공식 문서 기준 <span class="mono">models:/이름/버전</span> 또는 <span class="mono">models:/이름@별칭</span> 형태입니다(2026-11 기준).</p>
   </div>
 
   <div class="blk"><div class="lab">DVC 의 원리와 흔한 실수</div>
     <details class="proc"><summary><span class="pid">1</span><span class="pn">dvc add: 큰 파일을 포인터로</span></summary><div class="pbody"><p><span class="mono">dvc add data/train.csv</span> 를 하면 파일 내용의 해시를 적은 <span class="mono">data/train.csv.dvc</span> 가 생기고, 실제 파일은 Git 이 무시하도록 설정됩니다.</p></div></details>
-    <details class="proc"><summary><span class="pid">2</span><span class="pn">git commit 과 dvc push</span></summary><div class="pbody"><p>작은 .dvc 파일만 Git 에 커밋하고, 실제 데이터는 <span class="mono">dvc push</span> 로 원격 저장소(S3 등)에 올립니다.</p></div></details>
+    <details class="proc"><summary><span class="pid">2</span><span class="pn">git commit 과 dvc push</span></summary><div class="pbody"><p><!--cx--><span class="cx-pic cx-in" id="l9-c5" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx-->작은 .dvc 파일만 Git 에 커밋하고, 실제 데이터는 <span class="mono">dvc push</span> 로 원격 저장소(S3 등)에 올립니다.</p></div></details>
     <details class="proc"><summary><span class="pid">3</span><span class="pn">과거로 돌아가기</span></summary><div class="pbody"><p>옛 커밋을 체크아웃하고 <span class="mono">dvc checkout</span> 또는 <span class="mono">dvc pull</span> 을 하면 그 시점의 데이터가 복원됩니다. 코드와 데이터가 같은 시점으로 돌아갑니다.</p></div></details>
     <pre class="code"><code>stages:
   train:
@@ -2396,7 +2464,12 @@ m = mlflow.pyfunc.load_model("models:/churn@champion")</code></pre>
     metrics: [metrics.json]</code></pre>
     <p>위는 <span class="mono">dvc.yaml</span> 의 파이프라인 단계 정의입니다. <span class="mono">dvc repro</span> 는 입력(deps, params)이 바뀐 단계만 다시 실행합니다. 레슨 6 의 캐시와 같은 아이디어입니다. 명령 옵션은 공식 문서로 확인하세요.</p>
     <div class="trap"><b>자주 틀리는 함정</b>(1) 데이터가 바뀐 실행끼리 점수를 비교하는 것. (2) 시드를 기록하지 않아 같은 설정으로도 재현이 안 되는 것. (3) 검증 점수로 고른 모델의 점수를 최종 성능처럼 보고하는 것. 실험을 많이 돌려 최고점을 고르면 우연히 좋게 나온 값을 고르게 되어 점수가 <b>실제보다 높게 보이는 경향</b>(승자의 저주)이 있습니다. 최종 평가는 한 번도 안 쓴 테스트셋으로 합니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l9-c7" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>한 줄 고쳤는데 창고는 왜 10GB가 늘까</h3>
+<p>DVC는 파일의 <b>내용 전체</b>로 지문을 만듭니다. 한 글자만 달라도 지문이 달라져 새 파일로 봅니다. 파일 안에서 바뀐 곳만 골라 저장하지는 않습니다. 대신 지문이 같은 파일은 한 번만 둡니다.</p>
+<p><b>가상 예시</b> 10GB 데이터를 저장한 뒤 29번 고쳐 버전 30개가 됐습니다. 고칠 때마다 조각 파일 <b>하나</b>만 바뀐다고 하겠습니다. 창고에는 처음 10GB에, 바뀐 조각이 29번 더 쌓입니다.</p>
+<div class="tbl"><table><tr><th>나눈 조각</th><th>조각 하나</th><th>버전 30개 합계</th></tr><tr><td><b>1개(통째로)</b></td><td>10GB</td><td>10 + 290 = <b>300GB</b></td></tr><tr><td>10개</td><td>1GB</td><td>10 + 29 = 39GB</td></tr><tr><td>100개</td><td>0.1GB</td><td>10 + 2.9 = <b>12.9GB</b></td></tr></table></div>
+<p>폴더째 <span class="mono">dvc add</span> 하면 안의 파일마다 지문을 따로 만들므로, 안 바뀐 99개는 다시 저장하지 않습니다.</p>
+<p>나누는 <b>기준</b>도 중요합니다. 날짜별로 나누면 오늘 것만 바뀝니다. 줄 수로 자르면 맨 앞에 한 줄만 끼어도 뒤의 조각이 모두 한 줄씩 밀려 전부 새 파일이 됩니다. 조각이 너무 잘면 파일 수가 많아져 확인하고 옮기는 일이 느려집니다. 바뀌는 단위에 맞춰 나누는 것이 요령입니다.</p><div class="cx-play" data-cx="l9"><label for="l9-in">10GB를 몇 조각으로 나눌까요 (29번 고침, 한 번에 한 조각만 바뀜)</label><input id="l9-in" type="range" min="1" max="100" step="1" value="10"><output for="l9-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">LLM 앱에서의 추적과 도구 고르기</div>
     <ul class="plain">
@@ -2429,7 +2502,7 @@ def log_run(params, metric, data_path):
     p = json.dumps(params, sort_keys=True)
     row = (p, metric, file_hash(data_path))
     ins = "INSERT INTO runs (params, metric, data_md5)"
-    db.execute(ins + " VALUES (?,?,?)", row)</code></pre></li>
+    db.execute(ins + " VALUES (?,?,?)", row)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>open(path, "rb").read()</code>는 파일을 바이트 그대로 읽고, <code>hashlib.md5(…).hexdigest()</code>는 그것을 32글자 지문으로 줄입니다.</li><li>표 runs의 칸은 넷입니다. id는 1부터 저절로 붙습니다.</li><li><code>json.dumps(params, sort_keys=True)</code>는 설정을 글로 바꾸며 이름순으로 줄 세웁니다. 같은 설정이 순서만 달라 다른 글이 되는 일을 막습니다.</li><li><code>VALUES (?,?,?)</code>의 물음표 자리에 값이 차례로 들어갑니다. 글을 직접 이어 붙이지 않아 안전합니다.</li></ol></details><!--/cx--></li>
         <li>작은 데이터 파일을 만들고 실행 3번을 기록합니다. 세 번째 실행 전에 데이터가 바뀝니다.
 <pre class="code"><code>d = tempfile.mkdtemp()
 path = os.path.join(d, "train.csv")
@@ -2437,7 +2510,7 @@ open(path, "wb").write(b"x,y\n1,2\n2,4\n")
 log_run({"lr": 0.1}, 0.80, path)
 log_run({"lr": 0.01}, 0.74, path)
 open(path, "wb").write(b"x,y\n1,2\n2,4\n3,6\n")
-log_run({"lr": 0.1}, 0.83, path)</code></pre></li>
+log_run({"lr": 0.1}, 0.83, path)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>tempfile.mkdtemp()</code>는 임시 폴더를 만듭니다. 내 작업 폴더를 어지르지 않습니다.</li><li><code>"wb"</code>는 바이트로 새로 쓰기라 있던 내용은 지워집니다. <code>\n</code>은 줄바꿈입니다. 첫 파일은 머리줄 아래 2행입니다.</li><li>앞의 두 기록은 같은 파일이라 지문도 같습니다.</li><li>그다음 <b>같은 이름에</b> 3행짜리를 덮어쓰고 세 번째를 남깁니다. 파일 이름만 적었다면 바뀐 줄 몰랐을 것입니다.</li><li>0.80, 0.74, 0.83은 손으로 적은 가상 점수입니다. 학습은 하지 않았습니다.</li></ol></details><!--/cx--></li>
         <li>점수 순으로 기록을 보고, 서로 다른 데이터 지문이 몇 개인지 셉니다.
 <pre class="code"><code>q = ("SELECT id, params, metric, substr(data_md5, 1, 6) "
      "FROM runs ORDER BY metric DESC")
@@ -2445,15 +2518,15 @@ for r in db.execute(q):
     print(r)
 print(db.execute(
     "SELECT count(DISTINCT data_md5) FROM runs").fetchone())</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>(3, '{"lr": 0.1}', 0.83, 'e151ad')</code>, <code>(1, '{"lr": 0.1}', 0.8, 'f607c1')</code>, <code>(2, '{"lr": 0.01}', 0.74, 'f607c1')</code>, 마지막 줄 <code>(2,)</code>. 지문 앞 6자리는 파일 내용이 같으면 같습니다.</span></li>
+        <span class="out">예상 결과(실제 실행): <code>(3, '{"lr": 0.1}', 0.83, 'e151ad')</code>, <code>(1, '{"lr": 0.1}', 0.8, 'f607c1')</code>, <code>(2, '{"lr": 0.01}', 0.74, 'f607c1')</code>, 마지막 줄 <code>(2,)</code>. 지문 앞 6자리는 파일 내용이 같으면 같습니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>substr(data_md5, 1, 6)</code>은 지문의 1번째부터 6글자입니다. SQL은 1부터 셉니다. 눈으로 보기 좋게 줄였을 뿐 저장은 32글자 그대로입니다.</li><li><code>ORDER BY metric DESC</code>는 점수가 큰 것부터라 3, 1, 2번 순서입니다.</li><li>3번과 1번은 lr이 0.1로 같은데 지문이 e151ad와 f607c1로 다릅니다. 점수 차이 0.03에 데이터 차이가 섞여 있다는 신호입니다.</li><li><code>count(DISTINCT …)</code>는 겹치는 것을 빼고 셉니다. 지문 종류가 둘이라 <code>(2,)</code>입니다.</li></ol></details><!--/cx--></li>
         <li>같은 데이터끼리만 비교하도록 데이터 지문별 최고점을 구합니다.
 <pre class="code"><code>q = ("SELECT substr(data_md5, 1, 6), max(metric) FROM runs "
      "GROUP BY data_md5")
 for md5, best in db.execute(q):
     print(md5, best)</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>e151ad 0.83</code> 다음 줄 <code>f607c1 0.8</code>. 0.83 은 데이터가 다른 별개의 그룹입니다.</span></li>
+        <span class="out">예상 결과(실제 실행): <code>e151ad 0.83</code> 다음 줄 <code>f607c1 0.8</code>. 0.83 은 데이터가 다른 별개의 그룹입니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>GROUP BY data_md5</code>는 지문이 같은 줄끼리 묶습니다. e151ad 묶음에 1줄, f607c1 묶음에 2줄입니다.</li><li><code>max(metric)</code>은 묶음마다 가장 큰 점수입니다. 0.8과 0.74 중 0.8입니다.</li><li>그래서 공평하게 말할 수 있는 것은 "f607c1 데이터에서는 lr 0.1이 0.01보다 나았다"까지입니다. 그마저도 한 번씩만 돌린 결과입니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> 2단계에서 세 번째 로그를 남기기 전에 파일을 바꾸지 않으면 3단계의 마지막 줄 <code>(2,)</code> 는 어떻게 될까요? 이때 0.83 과 0.80 은 비교해도 될까요?</p>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 세 번째 로그를 남기기 전에 파일을 바꾸지 않으면 3단계의 마지막 줄 <code>(2,)</code> 는 어떻게 될까요? 이때 0.83 과 0.80 은 비교해도 될까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>파일을 바꾸는 줄을 빼면 세 기록의 지문이 모두 f607c1이라 <code>(1,)</code>입니다.</li><li>4단계도 한 줄로 줄어 <code>f607c1 0.83</code>만 나옵니다.</li><li>이제 1번과 3번은 데이터도 설정도 같은데 점수만 다릅니다. 이 표에는 시드 칸이 없어 까닭을 찾을 수 없습니다. params에 <code>"seed": 1</code>을 넣어 두면 <b>무엇이 달랐는지</b>가 기록에 남습니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>데이터 지문이 하나뿐이라 <code>(1,)</code> 이 됩니다. 같은 데이터에서 같은 lr 0.1 로 0.80 과 0.83 이 나온 것이므로 비교는 가능하지만, 차이는 시드나 데이터 순서 같은 우연일 수 있어 시드를 기록하고 여러 번 반복해 봐야 합니다.</p></details>
     </div>
   </div>
@@ -2483,12 +2556,12 @@ git status --short</pre>
       </ol>
       <p class="ask"><b>결과 예측</b> Git 이 "추가할 새 파일"로 보여 주는 것은 무엇일까요? data/train.csv 자체는?</p>
       <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">?? data/.gitignore
-?? data/train.csv.dvc</pre></div><p>해설: 작은 포인터 파일 train.csv.dvc 와 원본을 무시하는 .gitignore 만 Git 에 올라갑니다. 수 GB 원본은 Git 이 아니라 dvc push 로 원격 저장소에 갑니다. 출력 모양은 설정과 버전에 따라 조금 다를 수 있습니다.</p></details>
+?? data/train.csv.dvc</pre></div><p>해설: 작은 포인터 파일 train.csv.dvc 와 원본을 무시하는 .gitignore 만 Git 에 올라갑니다. 수 GB 원본은 Git 이 아니라 dvc push 로 원격 저장소에 갑니다. data 폴더에 Git 이 이미 추적하는 파일이 하나도 없으면 두 줄 대신 <code>?? data/</code> 한 줄로 묶여 나옵니다. <code>git status --short -uall</code> 을 쓰면 파일별로 보입니다.</p></details>
     </div>
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>코드, 데이터, 환경, 설정, 시드, 점수</b> 실행 한 줄에 여섯 가지를 적어 두면 재현이 됩니다.</p><p><b>Git 은 지도, DVC 는 창고 열쇠</b> Git 에는 작은 해시 파일(열쇠), 큰 파일은 원격 창고에 둡니다.</p><p><b>최고점은 과대평가</b> 많이 돌려 뽑은 1등은 우연의 몫이 섞여 있습니다.</p></div>
+    <div class="memo"><p><b>코드, 데이터, 환경, 설정, 시드, 점수</b> 실행 한 줄에 여섯 가지를 적어 두면 재현이 됩니다.</p><p><b>Git 은 지도, DVC 는 창고 열쇠</b> Git 에는 작은 해시 파일(열쇠), 큰 파일은 원격 창고에 둡니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l9-c6" aria-hidden="true" style="background-image:url(img/aiback-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>최고점은 과대평가</b> 많이 돌려 뽑은 1등은 우연의 몫이 섞여 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
@@ -2558,20 +2631,20 @@ git status --short</pre>
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
   <h2>CI/CD 와 LLMOps 관측 가능성: 평가 게이트·트레이싱·OpenTelemetry</h2>
-  <p class="hook">LLM 앱은 오류 없이 틀립니다. 서버는 200 OK 를 돌려주는데 답은 엉터리일 수 있어서, 고장을 잡으려면 시험(배포 전)과 추적(배포 후) 두 개의 그물이 모두 필요합니다.</p>
+  <p class="hook">LLM 앱은 오류 없이 틀립니다. 서버는 200 OK 를 돌려주는데 답은 엉터리일 수 있어서, 고장을 잡으려면 시험(배포 전)과 추적(배포 후) 두 개의 그물이 모두 필요합니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l10-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:0% 0%"></span>에러는 없는데 <b>답만 조용히</b> 나빠진다</a><a href="#l10-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span>나가기 전엔 검사, 나간 뒤엔 <b>송장 추적</b></a><a href="#l10-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span>2.5초 중 <b>1.8초</b>가 모델 호출이다</a><a href="#l10-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:100% 0%"></span>점수가 기준에 못 미치면 <b>배포를 막는다</b></a><a href="#l10-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:0% 100%"></span>모델이 채점하고, 일부는 <b>사람이</b> 다시 본다</a><a href="#l10-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span>부모와 자식으로 이어진 <b>요청 하나의 나무</b></a><a href="#l10-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span>다 저장하지 않되 <b>오류와 느린 요청</b>은 먼저 남긴다</a><a href="#l10-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:100% 100%"></span>1%만 남기면 드문 오류는 <b>빠져나가기</b> 쉽다</a></div><!--/cx-->
   <p class="note">먼저 읽기: <a href="mlops.html#l6">mlops.html#l6</a> 에서 CI/CD/CT 의 개념과 카나리 배포를, <a href="mlops.html#l7">mlops.html#l7</a> 에서 모니터링과 드리프트를 배웠습니다. GitHub Actions 의 첫걸음은 <a href="devbase.html#l4">devbase.html#l4</a> 입니다. 여기서는 그 개념을 <b>평가 게이트 코드, 트레이스(요청 한 건의 경로 기록), OpenTelemetry</b> 로 직접 구현하는 단계입니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>일반 소프트웨어는 틀리면 예외가 납니다. LLM 앱은 프롬프트를 한 줄 바꾸거나 모델 버전이 올라가도 에러는 없고 답의 품질만 조용히 변합니다. 사람이 일일이 확인할 수 없으므로 <b>자동 평가를 배포 관문으로</b> 세우고, 운영 중에는 호출의 전 과정을 <b>추적</b>해야 합니다.</p><p>또 하나의 어려움은 호출 경로가 길다는 점입니다. 요청 하나가 검색, 재정렬, 모델 호출, 도구 실행을 거치면 "느리다"는 신고만으로는 어느 단계가 문제인지 모릅니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l10-c0" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:0% 0%"></span><!--/cx--><p>일반 소프트웨어는 틀리면 예외가 납니다. LLM 앱은 프롬프트를 한 줄 바꾸거나 모델 버전이 올라가도 에러는 없고 답의 품질만 조용히 변합니다. 사람이 일일이 확인할 수 없으므로 <b>자동 평가를 배포 관문으로</b> 세우고, 운영 중에는 호출의 전 과정을 <b>추적</b>해야 합니다.</p><p>또 하나의 어려움은 호출 경로가 길다는 점입니다. 요청 하나가 검색, 재정렬, 모델 호출, 도구 실행을 거치면 "느리다"는 신고만으로는 어느 단계가 문제인지 모릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>공장의 출하 검사와 택배 송장 추적입니다. 출하 검사(CI 와 평가 게이트)는 상자에 담기기 전 샘플을 검사해 불량품이 나가는 것을 막습니다. 송장 추적(트레이싱)은 이미 나간 상품이 집하, 허브, 배송 단계 중 어디서 얼마나 머물렀는지 한 번호로 보여 줍니다. 비유의 한계: 택배는 한 방향으로만 가지만 LLM 요청은 도구 호출과 재시도로 가지를 치고 돌아옵니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l10-c1" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span><!--/cx--><p>공장의 출하 검사와 택배 송장 추적입니다. 출하 검사(CI 와 평가 게이트)는 상자에 담기기 전 샘플을 검사해 불량품이 나가는 것을 막습니다. 송장 추적(트레이싱)은 이미 나간 상품이 집하, 허브, 배송 단계 중 어디서 얼마나 머물렀는지 한 번호로 보여 줍니다. 비유의 한계: 택배는 한 방향으로만 가지만 LLM 요청은 도구 호출과 재시도로 가지를 치고 돌아옵니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">CI/CD 와 평가 게이트</span>. CI(지속적 통합)는 변경마다 자동으로 빌드하고 시험하는 것, CD(지속적 배포)는 통과한 변경을 자동으로 내보내는 것입니다. AI 에서는 코드 시험에 더해 <b>골든셋(정답이 있는 대표 질문 묶음)의 점수가 기준 이상</b>이어야 통과시키는 평가 게이트를 둡니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c3" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:100% 0%"></span><!--/cx--><span class="term">CI/CD 와 평가 게이트</span>. CI(지속적 통합)는 변경마다 자동으로 빌드하고 시험하는 것, CD(지속적 배포)는 통과한 변경을 자동으로 내보내는 것입니다. AI 에서는 코드 시험에 더해 <b>골든셋(정답이 있는 대표 질문 묶음)의 점수가 기준 이상</b>이어야 통과시키는 평가 게이트를 둡니다.</li>
       <li><span class="term">관측 가능성(observability)의 세 기둥</span>. <b>로그</b>(사건 기록), <b>메트릭</b>(지연 p95, 오류율, 토큰 사용량 같은 집계 수치), <b>트레이스</b>(요청 한 건이 거친 경로). 밖에서 본 신호만으로 안의 상태를 추론할 수 있는 정도가 관측 가능성입니다.</li>
       <li><span class="term">OpenTelemetry(OTel)</span>. 트레이스, 메트릭, 로그를 만들고 내보내는 방법을 정한 벤더 중립 표준입니다. 요청 하나는 <b>trace</b>, 그 안의 단계 하나는 <b>span</b>이며, 서비스 사이에는 W3C 의 <span class="mono">traceparent</span> 헤더로 같은 trace 를 이어 갑니다.</li>
     </ol>
@@ -2579,7 +2652,7 @@ git status --short</pre>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 사용자가 "답이 느려요"라고 합니다. 트레이스를 열어 보니 요청 하나가 2.5초이고 단계별로 검색 0.3초, 재정렬 0.2초, 모델 호출 1.8초, 후처리 0.2초입니다.</p>
-    <p>합하면 0.3 + 0.2 + 1.8 + 0.2 = 2.5초입니다. 모델 호출이 1.8 ÷ 2.5 = 72%를 차지하므로, 검색을 아무리 빠르게 고쳐도 체감은 크게 달라지지 않습니다. 줄여야 할 곳은 모델 호출(프롬프트 길이, 출력 길이, 스트리밍)입니다. 이것이 곧 <b>트레이스로 병목을 찾는 방법</b>입니다.</p></div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l10-c2" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span><!--/cx-->합하면 0.3 + 0.2 + 1.8 + 0.2 = 2.5초입니다. 모델 호출이 1.8 ÷ 2.5 = 72%를 차지하므로, 검색을 아무리 빠르게 고쳐도 체감은 크게 달라지지 않습니다. 줄여야 할 곳은 모델 호출(프롬프트 길이, 출력 길이, 스트리밍)입니다. 이것이 곧 <b>트레이스로 병목을 찾는 방법</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -2597,7 +2670,7 @@ git status --short</pre>
       <tr><th>단계</th><th>하는 일</th></tr>
       <tr><td class="id">1 코드 시험</td><td>린트, 타입, 단위 시험(pytest). 외부 모델은 가짜로 대체</td></tr>
       <tr><td class="id">2 데이터·스키마 시험</td><td>입력 형식, 필수 필드, 평가셋 파일 무결성</td></tr>
-      <tr><td class="id">3 평가 게이트</td><td>골든셋 점수가 기준 이하면 실패</td></tr>
+      <tr><td class="id">3 평가 게이트</td><td>골든셋 점수가 기준 미만이면 실패</td></tr>
       <tr><td class="id">4 이미지 빌드·스캔</td><td>레슨 6 의 Docker 빌드, 취약점 점검</td></tr>
       <tr><td class="id">5 스테이징·스모크</td><td>실제와 같은 환경에서 핵심 요청 몇 개 확인</td></tr>
       <tr><td class="id">6 카나리·롤백</td><td>일부 트래픽 먼저, 지표가 나빠지면 자동 되돌림(mlops.html#l6)</td></tr>
@@ -2608,13 +2681,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - run: pytest -q
       - run: python eval_gate.py</code></pre>
-    <p>GitHub Actions 파일(<span class="mono">.github/workflows/ci.yml</span> 같은 위치)의 모양입니다. 어느 단계든 종료 코드가 0 이 아니면 그 작업은 실패하고, 저장소의 브랜치 보호 규칙에서 이 검사를 필수로 지정하면 병합이 막힙니다. 실행 확인 못 함(GitHub 필요). 액션의 버전 태그는 2026-12 기준 둘 다 v6 이 있으며 쓸 때 최신을 확인하세요.</p>
+    <p>GitHub Actions 파일(<span class="mono">.github/workflows/ci.yml</span> 같은 위치)의 모양입니다. 어느 단계든 종료 코드가 0 이 아니면 그 작업은 실패하고, 저장소의 브랜치 보호 규칙에서 이 검사를 필수로 지정하면 병합이 막힙니다. 실행 확인 못 함(GitHub 필요). 액션의 버전 태그는 2026-12-25 확인 기준 둘 다 v7 이 최신이며 쓸 때 최신을 확인하세요.</p>
     <div class="note"><b>CI 의 보안 세 가지</b> (1) 평가 게이트가 실제 모델을 부르려면 API 키가 필요합니다. 키는 저장소의 Secrets 에 넣고 <span class="mono">${{ secrets.이름 }}</span> 으로만 읽으며 로그에 찍지 않습니다. (2) 외부 사람이 보낸 PR(포크)의 코드가 비밀을 쥔 채 실행되게 하는 설정(<span class="mono">pull_request_target</span> 으로 PR 코드를 체크아웃하기)은 키 탈취 통로입니다. (3) 남이 만든 액션은 태그 대신 커밋 SHA 로 고정합니다(이유와 사례는 <a href="devbase.html#l4">devbase.html#l4</a>). 그리고 PR 마다 골든셋 전체를 모델로 채점하면 비용이 쌓이므로, PR 에서는 작은 묶음을, 전체는 병합 전이나 야간에 돌리는 식으로 나눕니다.</div>
   </div>
 
@@ -2622,7 +2695,7 @@ jobs:
     <ul class="plain">
       <li><b>골든셋</b> 실제 질문에서 뽑은 대표 사례와 기대 답(또는 채점 기준)을 버전 관리합니다. 운영에서 발견한 실패 사례를 계속 추가합니다(회귀 방지).</li>
       <li><b>규칙 기반 점검</b> JSON 형식 준수, 금지 표현, 길이, 인용 포함 여부처럼 기계가 정확히 판정할 수 있는 것은 규칙으로 합니다. 싸고 결정적입니다.</li>
-      <li><b>모델 심판(LLM-as-judge)</b> 의미 일치, 도움 정도처럼 규칙으로 어려운 것은 다른 모델이 채점합니다. 심판의 편향(길이 선호 등)이 있으므로 일부는 사람이 검수해 일치도를 확인합니다(llm.html#l9).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c4" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:0% 100%"></span><!--/cx--><b>모델 심판(LLM-as-judge)</b> 의미 일치, 도움 정도처럼 규칙으로 어려운 것은 다른 모델이 채점합니다. 심판의 편향(길이 선호 등)이 있으므로 일부는 사람이 검수해 일치도를 확인합니다(llm.html#l9).</li>
       <li><b>기준과 허용 폭</b> 절대 기준(0.85 이상)이나 기존 점수 대비 허용 하락(0.05 이내)으로 정합니다. LLM 출력은 매번 달라 점수가 흔들리므로 여러 번 평균 내거나 온도를 낮추고 허용 폭을 둡니다.</li>
       <li><b>고정할 것</b> 날짜가 붙은 모델 이름, 프롬프트 버전, 평가셋 버전을 기록합니다(레슨 9). 모델이 조용히 바뀌면 같은 코드도 점수가 변합니다.</li>
     </ul>
@@ -2633,11 +2706,11 @@ jobs:
   <div class="blk"><div class="lab">트레이싱과 OpenTelemetry</div>
     <div class="formula">traceparent = 버전 - trace-id(32자리 16진) - parent-id(16자리 16진) - 플래그<small>예: 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01, 플래그 끝 비트 1 이면 표본으로 기록</small></div>
     <ul class="plain">
-      <li><b>span</b> 이름, 시작·종료 시각, 부모 span, 속성(attributes), 상태(성공/오류)를 가진 한 단계입니다. 부모와 자식이 이어져 요청 하나의 나무가 됩니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c5" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span><!--/cx--><b>span</b> 이름, 시작·종료 시각, 부모 span, 속성(attributes), 상태(성공/오류)를 가진 한 단계입니다. 부모와 자식이 이어져 요청 하나의 나무가 됩니다.</li>
       <li><b>컨텍스트 전파</b> 서비스를 넘어갈 때 traceparent 를 HTTP 헤더에 실어 보내면 받는 쪽이 같은 trace 의 자식 span 을 만듭니다. 이것이 끊기면 trace 가 두 조각으로 나뉩니다.</li>
       <li><b>구성</b> 앱 안에서 API/SDK 가 span 을 만들고, 내보내기 형식 OTLP 로 <b>Collector</b>(중간 수집기)에 보내면 Collector 가 여러 백엔드(Jaeger, 상용 관측 서비스, LLM 전용 도구 등)로 전달합니다.</li>
       <li><b>LLM 속성</b> 모델 이름, 입력·출력 토큰 수, 온도, 도구 호출, 사용자 피드백 연결 등을 span 속성으로 남깁니다. OTel 의 gen_ai 속성 규칙은 2026-12 확인 기준 문서 상태가 여전히 Development(개발 중)라 이름이 바뀔 수 있고, 2026년 6월(semantic-conventions v1.42.0)에 별도 저장소 open-telemetry/semantic-conventions-genai 로 옮겨졌습니다. "안정판이 되었다"고 쓴 블로그가 있지만 공식 문서와 다릅니다. 계측 라이브러리와 관측 도구가 같은 판의 이름을 쓰는지 맞춰야 화면에 토큰 수가 빈칸으로 나오지 않습니다.</li>
-      <li><b>표본 추출(sampling)</b> 모든 trace 를 저장하면 비용이 큽니다. 일부만 저장하되 오류나 느린 요청은 우선 남기는 방식을 씁니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l10-c6" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span><!--/cx--><b>표본 추출(sampling)</b> 모든 trace 를 저장하면 비용이 큽니다. 일부만 저장하되 오류나 느린 요청은 우선 남기는 방식을 씁니다.</li>
     </ul>
     <pre class="code"><code>from opentelemetry import trace
 
@@ -2649,7 +2722,13 @@ with tracer.start_as_current_span("llm_call") as span:
     span.set_attribute("gen_ai.usage.output_tokens", 40)</code></pre>
     <p>OTel 파이썬 API 의 모양이며 실행 확인 못 함(SDK 와 내보내기 설정이 필요). LLM 전용 도구(Langfuse, LangSmith, Arize Phoenix, MLflow Tracing 등)는 같은 개념을 화면으로 제공합니다. 도구 선택은 보안과 비용에 따라 정합니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>트레이스에 프롬프트와 응답 전문을 그대로 저장하면 개인정보와 비밀(키, 내부 문서)이 관측 도구에 쌓입니다. 마스킹과 보관 기간, 접근 권한을 정해야 합니다(aisec 책). 또 "오류율 0%, 지연 정상"이라고 서비스가 건강하다는 뜻은 아닙니다. 품질 지표(평가 점수, 사용자 피드백, 거부율)도 메트릭에 넣어야 합니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l10-c7" aria-hidden="true" style="background-image:url(img/aiback-4.webp);background-size:400% 200%;background-position:100% 100%"></span><h3>1%만 저장하면 드문 오류를 볼 수 있을까</h3>
+<p>표본 추출은 언제 고르느냐로 갈립니다. <b>시작할 때</b> 제비를 뽑으면 간단하지만, 그 요청이 실패할지 아직 모릅니다. <b>끝난 뒤</b> 고르면 결과를 보고 정할 수 있습니다.</p>
+<p><b>가상 예시</b> 하루 10만 건 중 20건이 오류입니다. 시작할 때 1%를 뽑으면 오류 하나가 빠질 확률은 0.99입니다. 서로 상관없이 뽑으면 20건이 <b>모두 빠질</b> 확률은 0.99를 20번 곱한 0.818입니다.</p>
+<div class="tbl"><table><tr><th>뽑는 비율</th><th>저장(건)</th><th>하나라도 볼 확률</th></tr><tr><td><b>1%</b></td><td>1,000</td><td><b>18%</b></td></tr><tr><td>5%</td><td>5,000</td><td>64%</td></tr><tr><td>10%</td><td>10,000</td><td>88%</td></tr></table></div>
+<p>1%면 열 날 중 여덟 날은 오류 기록이 하나도 없습니다. 끝난 뒤 고르면 오류 20건을 모두 남기고 나머지에서 1%를 더해 약 <b>1,020건</b>으로 충분합니다.</p>
+<p>대신 값을 치릅니다. 끝날 때까지 모든 기록을 <b>잠시 들고 있어야</b> 하고, 여러 서버의 조각을 한곳에 모아야 판단할 수 있습니다.</p>
+<p>숫자를 읽을 때도 조심합니다. 이렇게 남긴 1,020건만 보면 오류가 약 2%처럼 보이지만 진짜는 10만 건 중 20건, 0.02%입니다. 오류율은 저장한 트레이스가 아니라 <b>모든 요청을 센 메트릭</b>에서 읽습니다.</p><div class="cx-play" data-cx="l10"><label for="l10-in">시작할 때 뽑는 비율을 바꿔 보세요 (%, 하루 10만 건 중 오류 20건)</label><input id="l10-in" type="range" min="1" max="50" step="1" value="1"><output for="l10-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
     <div class="case"><b>Dapper 가 만든 분산 추적의 표준 아이디어</b>구글의 Sigelman 외는 2010년 기술 보고서에서 내부 분산 추적 시스템 Dapper 를 소개했습니다. 요청이 여러 서비스를 거치는 경로를 낮은 오버헤드로 기록하고, 비용을 줄이려고 요청 일부만 표집하며, 개발자가 코드를 거의 고치지 않아도 되게 설계했다고 설명합니다. 이 개념(trace, span, 표집)은 이후 Zipkin 과 OpenTelemetry 로 이어집니다. 교훈: 분산 시스템에서는 개별 서버의 로그보다 요청 한 건을 따라가는 시선이 필요합니다.<small class="src">출처: B. Sigelman 외, Dapper, a Large-Scale Distributed Systems Tracing Infrastructure, Google 기술 보고서, 2010</small></div>
@@ -2680,7 +2759,7 @@ def span(name, **attrs):
         ms = (time.perf_counter() - t0) * 1000
         current.reset(tok)
         parent = p["id"] if p else None
-        SPANS.append((name, trace, parent, ms, attrs))</code></pre></li>
+        SPANS.append((name, trace, parent, ms, attrs))</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>ContextVar</code>는 "지금 어느 span 안에 있나"를 기억하는 칸입니다. 처음에는 None입니다.</li><li><code>uuid.uuid4().hex[:8]</code>은 무작위 이름표의 앞 8글자입니다. 바깥 span이 있으면 그 trace를 물려받고, 없으면 새로 만듭니다.</li><li><code>@contextmanager</code>는 이 함수를 <code>with</code>와 쓰게 합니다. <code>yield</code> 앞이 들어갈 때, 뒤가 나올 때 하는 일입니다.</li><li><code>finally</code>는 안에서 오류가 나도 꼭 실행됩니다. 그래서 실패한 단계도 시간이 남습니다.</li><li><code>current.reset(tok)</code>은 칸을 바깥 span으로 되돌립니다. 빼먹으면 다음 단계가 엉뚱한 부모 밑에 붙습니다.</li></ol></details><!--/cx--></li>
         <li>검색과 모델 호출을 흉내 내고(잠자기) 결과를 확인합니다.
 <pre class="code"><code>with span("chat_request", user="u1"):
     with span("retrieve", k=3):
@@ -2694,7 +2773,7 @@ for name, tr, par, ms, at in SPANS:
     print(f"{name:13} parent={tag:3} slow={ms &gt;= 40} {at}")
 ms = {s[0]: s[3] for s in SPANS}
 print(ms["llm_call"] / ms["chat_request"] &gt; 0.5)</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>traces: 1</code>, <code>retrieve      parent=yes slow=False {'k': 3}</code>, <code>llm_call      parent=yes slow=True {...}</code>, <code>chat_request  parent=-   slow=True {...}</code>, 마지막 <code>True</code>. 자식 span 이 먼저 끝나 먼저 기록됩니다. 시간 값은 컴퓨터마다 달라 문턱 판정으로 확인합니다.</span></li>
+        <span class="out">예상 결과(실제 실행): <code>traces: 1</code>, <code>retrieve      parent=yes slow=False {'k': 3}</code>, <code>llm_call      parent=yes slow=True {...}</code>, <code>chat_request  parent=-   slow=True {...}</code>, 마지막 <code>True</code>. 자식 span 이 먼저 끝나 먼저 기록됩니다. 시간 값은 컴퓨터마다 달라 문턱 판정으로 확인합니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>chat_request가 열리고 그 안에서 retrieve가 0.02초, llm_call이 0.05초 잠들었다 나옵니다. 진짜 검색이나 모델은 없습니다.</li><li>기록은 <b>끝날 때</b> 하므로 retrieve, llm_call, chat_request 순서로 찍힙니다.</li><li><code>{s[1] for s in SPANS}</code>는 trace 이름표를 겹침 없이 모읍니다. 셋이 같은 이름이라 1입니다.</li><li>slow는 40ms 이상인지 봅니다. 20ms쯤인 retrieve만 False입니다. chat_request는 둘을 품어 70ms가 넘습니다.</li><li>마지막 줄은 50 ÷ 70 ≈ 0.71이 0.5보다 크다는 확인입니다. 정확한 시간은 컴퓨터가 잰 값이라 매번 조금 다릅니다.</li></ol></details><!--/cx--></li>
         <li>traceparent 헤더를 읽는 함수를 만듭니다.
 <pre class="code"><code>import re
 
@@ -2713,7 +2792,7 @@ ok = ("00-0af7651916cd43dd8448eb211c80319c-"
 print(parse(ok))
 print(parse(ok[:-2] + "00")["sampled"])
 print(parse("garbage"))</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>{'trace': '0af7651916cd43dd8448eb211c80319c', 'parent': 'b7ad6b7169203331', 'sampled': True}</code>, <code>False</code>, <code>None</code></span></li>
+        <span class="out">예상 결과(실제 실행): <code>{'trace': '0af7651916cd43dd8448eb211c80319c', 'parent': 'b7ad6b7169203331', 'sampled': True}</code>, <code>False</code>, <code>None</code></span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>HEX % n</code>은 %d 자리에 숫자를 넣어 "0~9, a~f가 꼭 n글자"라는 틀을 만듭니다. 2, 32, 16, 2글자 틀 넷을 - 로 잇습니다.</li><li><code>re.fullmatch</code>는 글 <b>전체</b>가 틀에 맞는지 봅니다. garbage는 맞지 않아 None입니다.</li><li><code>set(m[2]) == {"0"}</code>은 글자가 0뿐인지 봅니다. 모두 0인 번호는 쓸 수 없는 번호라 버립니다.</li><li><code>int(m[4], 16) &amp; 1</code>은 플래그의 맨 끝 비트만 꺼냅니다. 01이면 1이라 True, 00이면 0이라 False입니다.</li><li><code>ok[:-2] + "00"</code>은 마지막 두 글자만 바꾼 것입니다. trace 번호는 살아 있고 "저장 대상으로 뽑지 않음"만 전해집니다.</li></ol></details><!--/cx--></li>
         <li>평가 게이트를 만듭니다. 새 버전 v2 는 두 문제에서 틀렸다고 가정합니다.
 <pre class="code"><code>GOLDEN = [("2+2", "4"), ("France", "Paris"),
           ("sky", "blue"), ("up", "down")]
@@ -2734,9 +2813,9 @@ def gate(version, base=1.0, max_drop=0.1):
 
 results = [gate("v1"), gate("v2")]
 print("exit code:", 0 if all(results) else 1)</code></pre>
-        <span class="out">예상 결과(실제 실행): <code>v1 1.0 PASS</code>, <code>v2 0.5 FAIL</code>, <code>exit code: 1</code>. 실제 CI 에서는 마지막 줄을 <code>sys.exit(1)</code> 로 바꿔 종료 코드가 0 이 아니게 해서 파이프라인을 실패시킵니다.</span></li>
+        <span class="out">예상 결과(실제 실행): <code>v1 1.0 PASS</code>, <code>v2 0.5 FAIL</code>, <code>exit code: 1</code>. 실제 CI 에서는 마지막 줄을 <code>sys.exit(1)</code> 로 바꿔 종료 코드가 0 이 아니게 해서 파이프라인을 실패시킵니다.</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>GOLDEN</code>은 (질문, 정답) 네 쌍입니다. <code>ANSWERS</code>는 두 버전이 냈다고 <b>미리 적어 둔</b> 답입니다.</li><li><code>sum(out[p] == a …)</code>는 맞으면 1, 틀리면 0으로 더합니다.</li><li>통과선은 1.0 − 0.1 = 0.9입니다. v1은 4 ÷ 4 = 1.0으로 통과, v2는 2 ÷ 4 = 0.5로 실패입니다.</li><li><code>all(results)</code>는 모두 참일 때만 참입니다. 하나가 실패라 1이 찍힙니다. 0은 성공, 그 밖은 실패라는 것이 명령줄의 약속입니다.</li><li>네 문항에서는 하나만 틀려도 0.75라 0.9를 넘을 수 없습니다. 허용 하락 0.1이 뜻을 가지려면 문항이 적어도 <b>10개</b>는 있어야 합니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> v2 의 "2+2" 답 "four" 는 사실 맞는 답입니다. 이 답을 정답으로 인정하도록 <code>gate</code> 의 비교 부분을 바꾸면 v2 의 점수는 얼마가 될까요? 그리고 허용 하락을 0.3 으로 키우면?</p>
+      <p class="try"><b>바꿔 보기</b> v2 의 "2+2" 답 "four" 는 사실 맞는 답입니다. 이 답을 정답으로 인정하도록 <code>gate</code> 의 비교 부분을 바꾸면 v2 의 점수는 얼마가 될까요? 그리고 허용 하락을 0.3 으로 키우면?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>비교를 <code>{"four": "4"}.get(out[p], out[p]) == a</code>로 바꿉니다. 표에 있으면 바꾼 값, 없으면 원래 값을 씁니다.</li><li>v2는 이제 "up" 하나만 틀려 3 ÷ 4 = 0.75이고, 통과선 0.9에 못 미쳐 여전히 FAIL입니다.</li><li>허용 하락이 0.3이면 통과선이 0.7이라 PASS, 끝 줄도 <code>exit code: 0</code>이 됩니다. up의 반대를 sideways라고 답하는 버전이 배포되는 것입니다.</li><li>두 변경은 성격이 다릅니다. 앞은 <b>채점을 바르게</b> 고친 것이고, 뒤는 틀린 답을 눈감은 것입니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>비교 전에 정규화 표(예: <code>{"four": "4"}</code>)를 적용하면 "2+2" 가 맞아 v2 는 3/4 = 0.75 입니다. 기준 0.9 에는 아직 못 미쳐 FAIL 이지만 오탐 하나가 사라졌습니다. 허용 하락을 0.3 으로 키우면 통과선이 0.7 이 되어 0.75 는 PASS 가 됩니다. 허용 폭을 느슨하게 하면 진짜 품질 하락도 통과시키므로 골든셋을 다듬는 것이 먼저입니다.</p></details>
     </div>
   </div>
@@ -2780,7 +2859,7 @@ python eval_gate.py  -&gt; score 0.78 FAIL (exit 1)</pre>
   <div class="blk"><div class="lab">미션 1</div>
     <div class="mission">
       <p class="mt">역할극: 새벽 3시의 온콜</p>
-      <p>알림은 조용합니다(오류율 0%, 지연 정상). 그런데 고객 문의가 "답이 엉뚱하다"로 폭증합니다. 당신은 당직 엔지니어입니다. (1) 어떤 신호를 먼저 볼까요? (2) 트레이스에서 "검색 결과 0건"이 모든 느린 요청에서 보인다면 무엇을 의심하나요? (3) 재발을 막으려면 CI 에 무엇을 추가할까요?</p>
+      <p>알림은 조용합니다(오류율 0%, 지연 정상). 그런데 고객 문의가 "답이 엉뚱하다"로 폭증합니다. 당신은 당직 엔지니어입니다. (1) 어떤 신호를 먼저 볼까요? (2) 트레이스에서 "검색 결과 0건"이 모든 문제 요청에서 보인다면 무엇을 의심하나요? (3) 재발을 막으려면 CI 에 무엇을 추가할까요?</p>
       <details><summary>힌트 1</summary><p>서버는 정상 응답을 내고 있으니 오류율이 아닌 다른 신호가 필요합니다.</p></details>
       <details><summary>힌트 2</summary><p>검색 span 의 결과가 비어 있다면 모델이 근거 없이 답하고 있을 가능성이 있습니다. 인덱스와 문서 수집 쪽을 보세요.</p></details>
       <details class="ans"><summary>모범 답안</summary><p>(1) 품질 메트릭(온라인 평가 점수, 사용자 피드백, 거부율)과 최근 변경 이력(모델, 프롬프트, 인덱스 배포)을 확인하고, 문제 요청의 트레이스를 엽니다. (2) 검색 단계의 장애를 의심합니다. 인덱스 갱신 실패, 임베딩 모델 변경으로 벡터가 어긋남, 권한 필터 오류 등입니다. 모델은 빈 근거로 그럴듯하게 지어낸 답을 합니다. (3) 검색 결과 0건이 아닌지를 확인하는 스모크 시험과, 대표 질문 골든셋으로 근거 포함 여부를 보는 평가 게이트를 추가하고, 메트릭에 "검색 0건 비율" 알림을 겁니다.</p></details>
@@ -4299,5 +4378,48 @@ revSync(); applyMode(); refresh(); hashOpen(); onScroll(); fkSync();
 }
 })();
 </script>
-</body>
+<!--cx--><script>
+(function(){var CX={
+l1:v=>{v=+v;return `포기하면 <b>${20-v}건</b> 빠지고, 그냥 다시 보내면 <b>${v}건</b> 겹친다<br>같은 키로 다시 보내면 둘 다 0건<br>`+(v==0?'모두 요청이 가다 사라졌다면 다시 보내도 겹치지 않는다':v<10?'빠지는 쪽이 더 많다. 그래도 겹침은 생긴다':v==10?'빠짐과 겹침이 똑같다. 표와 같은 경우다':v<20?'서버는 일을 끝낸 경우가 더 많다. 그냥 다시 보내면 위험하다':'모두 이미 처리됐다. 다시 보낸 20건이 전부 겹친다')},
+l2:v=>{v=+v;const r=Math.ceil(v/40);return `차례 ${r}번, 마지막 사람은 <b>${(r*.5).toFixed(1)}초</b><br>기다리지 않고 바로 들어간 사람 ${Math.min(v,40)}명<br>`+(v<40?'아직 빈자리가 있다. 모두 바로 시작한다':v==40?'자리가 딱 찼다':v==41?'한 명이 넘쳐 한 차례가 더 생겼다':v<=80?'넘친 사람은 두 번째 차례에 들어간다':v<=120?'세 번째 차례까지 간다':'네 차례 이상이다. 자리보다 일 자체를 나눌 때다(레슨 5, 7)')},
+l3:v=>{v=+v;const e=Math.ceil(200/v),b=e*21+800;return `이벤트 ${e}개, <b>${b.toLocaleString()}바이트</b> (포장지 ${(e*21).toLocaleString()})<br>글은 ${(v*.025).toFixed(3)}초마다 늘고, 첫 글자는 ${((v-1)*.025).toFixed(3)}초 더 늦다<br>`+(v==1?'가장 매끄럽지만 포장지가 내용의 5배가 넘는다':v<=5?'양은 크게 줄고 아직 매끄럽다':v<=10?'조금씩 뭉텅이로 보인다':v<20?'덜컥거림이 느껴질 만하다':'0.5초 이상 멈췄다 나온다. 줄어드는 양은 이제 적다')},
+l4:v=>{v=+v;return `2초에 최대 <b>${v+2}번</b>, 1분에 최대 <b>${v+60}번</b><br>`+(v==1?'거의 1초에 하나씩만 받는다. 정상 사용자의 짧은 몰림도 막힌다':v<=10?'짧은 몰림은 받아 주고 1분 합계도 60에 가깝다':v<30?'몰림을 넉넉히 받는다. 서버가 견디는지 본다':v<60?'1분 합계가 60보다 절반 이상 많아질 수 있다':'1분에 120번. 고정 창의 최댓값과 같아졌다')},
+l5:v=>{v=+v;return `${v*5}초마다 ${v}건: 평균 <b>${2*(v-1)}초</b>, 마지막 <b>${4*(v-1)}초</b> 대기<br>워커 가동률은 그대로 80%<br>`+(v==1?'한 건씩 고르게 오면 아무도 안 기다린다':v<=3?'조금 몰렸을 뿐인데 줄이 생긴다':v<=6?'마지막 사람은 자기 일의 몇 배를 기다린다':v<12?'평균만 보면 여유 있어 보이는데 기다림은 길다':'1분 치가 한꺼번에 왔다. 마지막은 앞의 11건을 기다린다')},
+l6:v=>{v=+v;return `줄을 나누면 <b>${620+v}MB</b>, 한 줄로 쓰면 <b>620MB</b><br>지웠는데도 남은 몫 ${v}MB<br>`+(v==0?'받은 파일이 없으면 두 방법이 같다':v<100?'차이가 작다. 그래도 받는 사람마다 내려받는 양이다':v<=300?'안 보이는 파일이 이미지의 꽤 큰 몫을 차지한다':'지운 파일이 기본 이미지(120MB)의 두 배가 넘는다')},
+l7:v=>{v=+v;const s=2.5*v-14,t=720/s;return `1초에 ${(2.5*v).toFixed(1).replace('.0','')}건 처리, 14건 도착<br>`+(s<0?`<b>계속 쌓인다</b>. 1초에 ${(-s).toFixed(1).replace('.0','')}건씩 더 밀린다`:`밀린 720건을 치우는 데 <b>${t<60?Math.round(t)+'초':(t/60).toFixed(1).replace('.0','')+'분'}</b><br>`+(v==6?'오는 양은 겨우 감당하지만 밀린 것은 오래 남는다':v<=8?'하나 더할 때마다 시간이 크게 준다':'더 늘려도 줄어드는 시간은 이제 적다'))},
+l8:v=>{v=+v;const a=800/v,c=200*(v-1)/v,f=x=>x.toFixed(1).replace('.0','');return `계산 ${f(a)} + 통신 ${f(c)} = ${f(a+c)}ms, <b>${(800/(a+c)).toFixed(1)}배</b><br>`+(v==1?'혼자면 주고받을 것이 없다':v<5?'계산이 통신보다 오래 걸린다. 늘린 보람이 있다':v==5?'계산과 통신이 160ms로 같아졌다':v<=16?'통신이 더 오래 걸린다. 늘려도 조금씩만 빨라진다':'시간의 80% 이상이 통신이다. 4배가 천장이다')},
+l9:v=>{v=+v;const e=290/v,s=10+e;return `조각 하나 ${(10/v).toFixed(2).replace(/\.?0+$/,'')}GB, 합계 <b>${s.toFixed(1).replace('.0','')}GB</b><br>고친 몫 ${e.toFixed(1).replace('.0','')}GB<br>`+(v==1?'한 줄 고칠 때마다 10GB가 통째로 는다':v<10?'나눌수록 크게 준다':v<=29?'고친 몫이 처음 저장한 10GB 이상이다':v<=60?'이제 고친 몫이 처음 10GB보다 작다':'더 잘게 나눠도 줄어드는 양은 적다')},
+l10:v=>{v=+v;const q=(1-v/100)**20*100,p=100-q;return `저장 ${(v*1000).toLocaleString()}건, 오류는 평균 ${(v*.2).toFixed(1).replace('.0','')}건 남는다<br>하나라도 볼 확률 <b>${p>99.9?'99.9% 이상':p.toFixed(p>99?1:0)+'%'}</b><br>`+(v<=3?'못 보고 지나가는 날이 더 많다':v<10?'절반 넘는 날에 보이지만 놓치는 날도 흔하다':v<=20?'대개 하나는 보인다. 저장은 끝난 뒤 고르기보다 훨씬 많다':'거의 늘 보이지만 저장량이 아주 많다')}};
+(function(){
+  'use strict';
+  var D = document;
+  D.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.cx-strip a');
+    if (!a) return;
+    var t = D.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    var h = D.querySelector('.cx-hit');
+    if (h) h.classList.remove('cx-hit');
+    t.classList.add('cx-hit');
+    for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    var les = t.closest('.lesson');
+    if (t.closest('.q-fold') && D.body.classList.contains('q-fast') && !les.classList.contains('q-open')){
+      /* 접힌 문단: 주소(#)를 바꾸면 퀘스트 엔진이 펼치고 단추 글도 고친다 */
+      if (location.hash === a.getAttribute('href')) history.replaceState(null, '', location.pathname + location.search);
+      return;
+    }
+    e.preventDefault();
+    t.scrollIntoView({ block: 'start' });
+  });
+  Object.keys(CX).forEach(function(k){
+    var p = D.querySelector('.cx-play[data-cx="' + k + '"]');
+    if (!p) return;
+    var i = p.querySelector('input'), o = p.querySelector('output');
+    function draw(){ o.innerHTML = CX[k](+i.value); }
+    i.addEventListener('input', draw);
+    draw();
+  });
+})();
+})();
+</script><!--/cx--></body>
 </html>

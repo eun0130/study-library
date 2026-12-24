@@ -2,7 +2,7 @@
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 2 / 10</span></div>
   <h2>FastAPI 첫 서버와 Pydantic 검증</h2>
   <p class="hook">변수에 <span class="mono">int</span> 라고 적었을 뿐인데 검증도, 오류 메시지도, 설명서 웹페이지도 저절로 생깁니다. 그래서 오늘날 AI 서비스 서버의 기본 선택지가 되었습니다.</p>
-  <p class="note">먼저 읽기: <a href="python.html#l3">python.html#l3</a> 에서 클래스와 예외를, <a href="#l1">레슨 1</a> 에서 메서드와 상태 코드를 배웠습니다. 여기서는 그 약속을 코드 몇 줄로 지키는 방법입니다. 버전 확인: 이 레슨의 코드는 FastAPI 0.135.3 + Pydantic 2.12.5 와, 2026-12 최신인 FastAPI 0.168.0 + Pydantic 2.14.4 두 조합에서 돌려 같은 출력을 확인했습니다. 최신 조합에서는 TestClient 를 쓸 때 httpx 대신 httpx2 설치를 권하는 경고가 한 줄 뜨지만 결과는 같습니다.</p>
+  <p class="note">먼저 읽기: <a href="python.html#l3">python.html#l3</a> 에서 클래스와 예외를, <a href="#l1">레슨 1</a> 에서 메서드와 상태 코드를 배웠습니다. 여기서는 그 약속을 코드 몇 줄로 지키는 방법입니다. 버전 확인: 이 레슨의 코드는 FastAPI 0.135.3 + Pydantic 2.12.5 와, FastAPI 0.168.0 + Pydantic 2.14.4 두 조합에서 돌려 같은 출력을 확인했습니다(2026-12-25 확인 기준 FastAPI 최신은 0.168.4). 뒤의 조합에서는 TestClient 를 쓸 때 httpx 대신 httpx2 설치를 권하는 경고가 한 줄 뜨지만 결과는 같습니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>모델 서버에는 이상한 입력이 끊임없이 들어옵니다. 빈 문자열, 너무 긴 글, 숫자 자리에 들어온 "abc". 이를 모델에 그대로 넣으면 서버가 죽거나 엉뚱한 결과를 냅니다. 입력을 <b>문 앞에서 검사</b>하고, 결과의 모양도 <b>약속된 틀</b>로만 내보내야 합니다.</p><p>레슨 1 의 서버는 이 모든 것을 손으로 짰습니다. FastAPI 는 타입 힌트(변수가 어떤 종류인지 적는 표기)를 읽어 이를 자동화합니다.</p></div>
@@ -66,7 +66,7 @@ def classify():
   </div>
 
   <div class="blk"><div class="lab">def 와 async def, 모델은 한 번만 로드</div>
-    <p>모델 서버에서 가장 흔한 실수는 <b>async def 안에서 오래 걸리는 동기 함수</b>(모델 추론 등)를 부르는 것입니다. async def 는 서버의 이벤트 루프(일을 번갈아 처리하는 한 줄기)에서 직접 돌므로, 안에서 막히면 서버 전체가 멈춥니다. 일반 <span class="mono">def</span> 로 쓰면 FastAPI 가 스레드 풀(기본 40개)에 넘겨 다른 요청을 계속 받습니다. 이미 async def 로 짠 함수 안에서 막는 호출을 써야 한다면 <span class="mono">await run_in_threadpool(함수, 인자)</span> 로 감싸 스레드로 보냅니다.</p>
+    <p>모델 서버에서 가장 흔한 실수는 <b>async def 안에서 오래 걸리는 동기 함수</b>(모델 추론 등)를 부르는 것입니다. async def 는 서버의 이벤트 루프(일을 번갈아 처리하는 한 줄기)에서 직접 돌므로, 안에서 막히면 서버 전체가 멈춥니다. 일반 <span class="mono">def</span> 로 쓰면 FastAPI 가 스레드 풀(기본은 서버 프로세스 하나에 40개)에 넘겨 다른 요청을 계속 받습니다. 이미 async def 로 짠 함수 안에서 막는 호출을 써야 한다면 <span class="mono">await run_in_threadpool(함수, 인자)</span> 로 감싸 스레드로 보냅니다.</p>
     <div class="formula">async def + 막히는 호출 0.2초 × 요청 10개 = 순서대로 2.0초<small>def 로 쓰고 스레드 4개가 나눠 받으면 약 3묶음, 0.6초 안팎(단순 계산, 모델이 CPU/GPU 를 나눠 쓰면 더 걸림)</small></div>
     <p>모델은 요청마다 읽지 말고 서버가 켜질 때 한 번 올립니다. FastAPI 의 <span class="mono">lifespan</span> 이 그 자리입니다(예전에는 on_startup 이벤트).</p>
     <pre class="code"><code>@asynccontextmanager
@@ -147,7 +147,7 @@ print(c.get("/docs").status_code)</code></pre>
       </ol>
       <p class="ask"><b>결과 예측</b> 서버 로그의 마지막 두 줄에는 어떤 상태 코드가 찍힐까요?</p>
       <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">127.0.0.1 - "POST /classify HTTP/1.1" 200 OK
-127.0.0.1 - "POST /classify HTTP/1.1" 422 Unprocessable Entity</pre></div><p>해설: 접속 로그가 곧 상태 코드 기록입니다. 422 가 갑자기 늘면 클라이언트가 규칙을 어기기 시작한 것이고, 500 이 늘면 서버 쪽 문제입니다.</p></details>
+127.0.0.1 - "POST /classify HTTP/1.1" 422 Unprocessable Content</pre></div><p>해설: 접속 로그가 곧 상태 코드 기록입니다. 422 의 이름은 RFC 9110 에서 Unprocessable Content 로 바뀌었고, 파이썬 3.12 까지는 옛 이름 Unprocessable Entity 로 찍힙니다. 422 가 갑자기 늘면 클라이언트가 규칙을 어기기 시작한 것이고, 500 이 늘면 서버 쪽 문제입니다.</p></details>
       <p><b>예시 2</b> 아래 함수를 서버에 올리고 터미널 3개에서 동시에 호출합니다. 막는 호출 <code>time.sleep(1)</code> 이 모델 추론을 흉내 냅니다.</p>
       <pre class="code">@app.get("/slow")
 async def slow():
@@ -190,7 +190,7 @@ def      : 약 1초 (스레드 풀에서 동시에 처리)</pre></div><p>해설:
       <div class="opts">
         <button class="opt" type="button" data-why="404 는 주소의 자원이 없을 때입니다. 주소는 맞고 본문 내용이 규칙에 어긋난 경우입니다.">404 Not Found</button>
         <button class="opt" type="button" data-why="500 은 서버 코드가 예외로 죽었을 때입니다. 검증 실패는 함수가 실행되기 전에 걸러져 호출한 쪽 잘못으로 처리됩니다.">500 Internal Server Error</button>
-        <button class="opt" type="button" data-ok>422 Unprocessable Entity</button>
+        <button class="opt" type="button" data-ok>422 Unprocessable Content</button>
       </div>
       <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>Pydantic 검증 실패는 422 이고 detail 에 위치(loc)와 종류(type)가 담깁니다. 함수 본문은 실행되지도 않습니다. 기억: 형식은 맞는데 값이 안 맞으면 422.</p></div>
     </div>
