@@ -15,6 +15,10 @@ h1{font-size:1.5rem;margin:0 0 4px}p.lede{color:var(--mut);margin:0 0 20px}
 a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;color:inherit;text-decoration:none;min-height:44px}
 a.card:hover,a.card:focus-visible{border-color:var(--ac)}
 a.card b{display:block;color:var(--ac);font-size:1.05rem}a.card span{color:var(--mut);font-size:.92rem}
+h2{display:flex;align-items:center;font-size:1.1rem;margin:0}h2 small{color:var(--mut);font-weight:400;margin-left:8px}
+button{font:inherit;font-size:.92rem;font-weight:700;color:var(--ac);background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer}
+#fold{margin-left:auto}#more{display:block;margin:0 0 10px}#daily{margin-bottom:20px}[hidden]{display:none!important}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
 footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 </style>
 </head>
@@ -22,6 +26,11 @@ footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 <main>
 <h1>학습서 서재</h1>
 <p class="lede">휴대폰에서 읽고 퀴즈·미션을 풀며 공부하는 학습서입니다. 진도는 이 브라우저에 저장됩니다.</p>
+<section id="daily" hidden>
+<h2>AI 하루 수업<small id="cnt"></small><button id="fold" type="button"></button></h2>
+<div id="days"></div>
+<button id="more" type="button"></button>
+</section>
 <a class="card" href="ai/index.html"><b>AI 완전 정복</b><span>23권 247레슨 · 수학부터 LLM·MLOps·데이터 보고서 실전까지</span></a>
 <a class="card" href="ai/roadmap.html"><b>AI 엔지니어링 로드맵</b><span>18장 순서대로 어느 책 어느 레슨을 볼지</span></a>
 <a class="card" href="ai/report.html"><b>데이터 보고서 실전</b><span>Excel·Jira·Splunk 데이터로 임원 보고서 만들기</span></a>
@@ -34,5 +43,27 @@ footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 <a class="card" href="invest/index.html"><b>주식·부동산 스터디</b><span>주식 12레슨 + 부동산 12레슨 · 기초부터 전문가까지</span></a>
 <footer>CUDA를 뺀 모든 책에 퀘스트 모드(오늘 할 일·별·오답노트·복습·보스전·속성 과외)가 들어 있습니다.</footer>
 </main>
+<script>
+/* AI 하루 수업: 접으면 가장 새 수업 하나, 펴면 최근 14개 */
+{
+const $=i=>document.getElementById(i),KEY='study-daily-open-v1';
+let open=false,all=false,days=[];
+try{open=localStorage.getItem(KEY)==='1'}catch{}
+const draw=()=>{
+  const n=days.length,max=!open?1:all?n:14;
+  $('days').replaceChildren(...days.slice(0,max).map(d=>{
+    const t=new Date(d.date+'T00:00:00Z'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
+    a.className='card';a.href='ai-daily/index.html#d-'+d.date;
+    b.textContent=d.title;s.textContent=`${t.getUTCFullYear()}년 ${t.getUTCMonth()+1}월 ${t.getUTCDate()}일 (${'일월화수목금토'[t.getUTCDay()]})`;
+    a.append(b,s);return a}));
+  $('cnt').textContent=n;$('daily').hidden=!n;
+  $('fold').hidden=n<2;$('fold').textContent=open?'접기 ▲':'펴기 ▼';$('fold').setAttribute('aria-expanded',open);
+  $('more').hidden=!open||n<=max;$('more').textContent=`지난 수업 ${n-max}개 더 보기`};
+$('fold').onclick=()=>{open=!open;all=false;try{localStorage.setItem(KEY,open?'1':'0')}catch{}draw()};
+$('more').onclick=()=>{all=true;draw()};
+fetch('ai-daily/days/index.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+  days=j.days.filter(d=>d&&/^\d{4}-\d\d-\d\d$/.test(d.date)&&typeof d.title==='string').sort((x,y)=>x.date<y.date?1:-1);draw()}).catch(()=>{});
+}
+</script>
 </body>
 </html>
