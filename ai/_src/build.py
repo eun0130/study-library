@@ -84,6 +84,13 @@ def main():
         print("WARN unescaped '<' inside pre.code (use &lt;)"); bad = True
     if "\u2014" in body:
         print("NOTE em dash found; prefer plain punctuation")
+    # 그림 요약 + 내용 보완 (docs/comic-design.md)
+    comic = os.path.join(SRC, "comic", slug + ".py")
+    if os.path.exists(comic):
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(ASM), "comickit.py"), out, comic],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        print(r.stdout, r.stderr)
+        bad = bad or r.returncode != 0
     print("RESULT", "FAIL" if bad else "OK", os.path.getsize(out) // 1024, "KB")
     sys.exit(1 if bad else 0)
 
