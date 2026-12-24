@@ -1,4 +1,5 @@
 """AI 기초 산수: 그림 요약 8칸 + 내용 보완 + 눌러 보기 (comickit.py 가 읽는다)"""
+import os, runpy
 T = lambda head, rows: ('<div class="tbl"><table>' + ("<tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr>" if head else "")
                         + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table></div>")
 
@@ -171,3 +172,6 @@ LESSONS = {
  play=dict(label="학습률을 바꿔 다섯 걸음 뒤 오차를 보세요", min=1, max=20, value=10,
   js="v=>{const h=v/100,f=1-12*h,e=-0.5*f**5;return `η = ${h.toFixed(2)}, 다섯 걸음 뒤 오차 <b>${Math.abs(e)<0.0005?'거의 0':e.toFixed(3)}</b><br>`+(Math.abs(f)>1?'점점 커진다. 발산':f<0?'목표를 넘나들며 줄어든다':f>0.6?'줄지만 느리다':'빠르게 줄어든다')}")),
 }
+
+for _k, _v in runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "basic_solve.py"))["SOLVE"].items():
+    LESSONS[_k]["solve"] = _v
