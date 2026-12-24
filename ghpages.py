@@ -52,8 +52,8 @@ def rewrite(doc, page):
 def build(out, only=()):
     files = [f for f in git("ls-files").splitlines() if f != "ghpages.py"]
     if only:
-        files = [f for f in files if any(f == o or f.startswith(o + "/") for o in only)]
-        if not files:
+        files = [f for f in files if f == ".gitignore" or any(f == o or f.startswith(o + "/") for o in only)]
+        if files == [".gitignore"]:
             sys.exit("--only 에 맞는 파일이 없음 (git add 했는지 확인)")
     left_all = {}
     for f in files:
