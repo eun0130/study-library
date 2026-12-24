@@ -1,7 +1,7 @@
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv5">L5 고급</span><span class="lnum">레슨 10 / 12</span></div>
   <h2>LLM 학습 2: LoRA와 QLoRA 직접 해 보기</h2>
-  <p class="hook">수십억 개짜리 모델의 숫자를 다 바꾸지 않고, 전체의 1%도 안 되는 숫자만 학습해도 새 일을 배울 수 있다면 믿으시겠어요? 이번 레슨에서 작은 모델로 직접 확인합니다.</p>
+  <p class="hook">수십억 개짜리 모델의 숫자를 다 바꾸지 않고, 큰 모델이라면 전체의 1%도 안 되는 숫자만 학습해도 새 일을 배울 수 있다면 믿으시겠어요? 이번 레슨에서 작은 모델로 직접 확인합니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>앞 레슨에서 버그 리포트와 커밋 메시지를 지시-응답 JSONL로 만들었습니다. 이제 이 데이터로 모델을 가르칠 차례입니다. 그런데 모델의 모든 가중치(weight, 모델이 배운 숫자)를 다시 학습하려면 GPU 메모리가 아주 많이 듭니다. 가중치 말고도 학습 중에는 기울기와 옵티마이저 상태까지 메모리에 올라가기 때문입니다. 개인 노트북이나 무료 Colab GPU로는 감당하기 어렵습니다. 그래서 <b>일부만 새로 학습하는 방법</b>이 필요합니다. 선수 지식은 <a href="llm.html">llm.html</a> 의 파인튜닝 레슨입니다.</p></div>
@@ -131,7 +131,7 @@ r=8 학습 파라미터  512 (50%)  train 0.233  val 0.260
 r= 2 train 0.771  val 12.528
 r=16 train 0.000  val 13.649</pre></li>
         <li>결과를 읽습니다. r=1은 변화가 랭크 2인데 표현력이 모자라 손실이 7점대에서 멈춥니다. r=2부터 잡음 바닥(약 0.25) 근처까지 내려갑니다. r을 4, 8로 키워도 거의 좋아지지 않고 학습 파라미터만 늘어납니다. 필요한 만큼의 랭크면 충분합니다.</li>
-        <li>마지막 두 줄은 데이터가 12개뿐일 때입니다. r=16은 학습 오차가 0.000까지 내려가지만 검증 오차는 r=2보다 나쁩니다. 외워 버린 것입니다(과적합). 이 장난감 문제는 데이터가 너무 적고 잡음이 큰 극단적 설정이라 두 경우 모두 검증 오차가 큽니다.</li>
+        <li>마지막 두 줄은 데이터가 12개뿐일 때입니다. r=16은 학습 오차가 0.000까지 내려가지만 검증 오차는 13.6입니다. 외워 버린 것입니다(과적합). r=2도 12.5라 거의 비슷하게 못합니다. 예제가 모자란 탓이 크고, 둘의 순서는 난수 시드에 따라 바뀝니다.</li>
       </ol>
       <p class="try"><b>바꿔 보기</b> <code>true_delta</code> 의 랭크를 2에서 4로 바꿔 보세요(두 곳의 2를 4로). r=2 일 때 손실이 어떻게 되는지, 몇 부터 바닥에 닿는지 확인하세요.</p>
       <p class="try"><b>바꿔 보기</b> <code>train_lora(2, alpha=8)</code> 로 alpha를 키우면 배율이 4배가 됩니다. 같은 학습률에서 수렴이 빨라지는지 불안정해지는지 보세요.</p>
@@ -189,11 +189,11 @@ trainer = SFTTrainer(
 )
 trainer.train()
 trainer.save_model("defect-qlora/final")        # LoRA 어댑터만 저장됨</pre>
-<span class="out">관찰할 점: 로그에 loss 와 eval_loss 가 찍힙니다. 시간과 GPU 메모리 사용량은 환경마다 다르니 직접 재서 기록하세요(이 책은 수치를 제시하지 않습니다).</span></li>
+<span class="out">관찰할 점: 레슨 9의 32줄로는 4걸음(32 ÷ 16 x 2바퀴)뿐이라 logging_steps=10 에 닿지 못해 중간 loss 가 안 찍힙니다. eval_loss 는 transformers 5.4 이상이면 끝날 때 한 번 찍히고, 그보다 옛 버전이면 안 찍힙니다(2026-12-25 확인). 연습이면 logging_steps 와 eval_steps 를 1로 낮추고, 성능을 보려면 예제를 늘리세요. 시간과 GPU 메모리 사용량은 환경마다 다르니 직접 재서 기록하세요(이 책은 수치를 제시하지 않습니다).</span></li>
         <li>학습이 끝나면 같은 검증 질문으로 학습 전 모델과 학습 후 모델의 답을 나란히 비교합니다. 진짜 평가는 다음 레슨의 지표와 시험 세트로 합니다.</li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> r을 16에서 64로 키우고 같은 데이터로 eval_loss 를 비교해 보세요.</p>
-      <details><summary>결과 확인</summary><p>numpy 실습은 "필요한 랭크보다 작으면 못 배우고, 충분하면 더 키워도 이득이 없으며, 데이터가 적으면 큰 r이 외워 버린다"를 보여 줍니다. 실제 LLM에서도 같은 구조지만 최적 r은 층과 일에 따라 달라서 실험으로 정합니다. 4비트 설정에서 <code>bnb_4bit_quant_type="nf4"</code> 와 <code>bnb_4bit_use_double_quant=True</code> 는 QLoRA 논문의 구성이고, 문서 기본값은 각각 "fp4", False 입니다. GPU가 bfloat16을 지원하지 않으면 compute dtype을 float16으로 바꾸고 SFTConfig에서 fp16=True 를 쓰세요(TRL 문서상 fp16을 지정하지 않으면 bf16이 기본으로 켜집니다).</p></details>
+      <p class="try"><b>바꿔 보기</b> r을 16에서 64로 키우고 같은 데이터로 eval_loss 를 비교해 보세요(eval_steps 를 1로 낮춘 뒤).</p>
+      <details><summary>결과 확인</summary><p>numpy 실습은 "필요한 랭크보다 작으면 못 배우고, 충분하면 더 키워도 이득이 없으며, 데이터가 적으면 학습 오차가 0이어도 새 데이터에서는 틀린다"를 보여 줍니다. 실제 LLM에서도 같은 구조지만 최적 r은 층과 일에 따라 달라서 실험으로 정합니다. 4비트 설정에서 <code>bnb_4bit_quant_type="nf4"</code> 와 <code>bnb_4bit_use_double_quant=True</code> 는 QLoRA 논문의 구성이고, 문서 기본값은 각각 "fp4", False 입니다. GPU가 bfloat16을 지원하지 않으면 compute dtype을 float16으로 바꾸고 SFTConfig에서 fp16=True 를 쓰세요(TRL 문서상 fp16을 지정하지 않으면 bf16이 기본으로 켜집니다).</p></details>
     </div>
   </div>
 

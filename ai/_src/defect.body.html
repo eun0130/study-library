@@ -231,7 +231,7 @@ print("전부 안 보면 총 비용:", int(buggy.sum()) * cost_fn)</pre>
     <ol class="key">
       <li><span class="term">코드 지표(code metrics)</span>는 소스 코드만 보고 계산하는 숫자입니다. <b>LOC</b>(줄 수), <b>McCabe 순환 복잡도</b>(분기가 많을수록 커짐), <b>Halstead 지표</b>(연산자·연산 대상 수로 계산한 부피·난이도·노력), <b>CK 객체지향 지표</b>(클래스 단위: WMC, DIT, NOC, CBO, RFC, LCOM)가 대표적입니다.</li>
       <li><span class="term">프로세스 지표(process metrics)</span>는 코드가 <b>어떻게 만들어졌는지</b> 보는 숫자입니다. 최근 바뀐 줄 수(churn), 고친 개발자 수, 과거 버그 수정 횟수, 파일 나이 등. 버전 관리 기록에서 얻습니다.</li>
-      <li><span class="term">SZZ 알고리즘</span>은 라벨을 만드는 방법입니다. 버그 수정 커밋을 찾고, 그 수정이 고친 줄을 과거로 추적해(blame) <b>그 줄을 처음 넣은 커밋</b>을 "결함을 만든 커밋"으로 표시합니다. 이름은 저자 Śliwerski, Zimmermann, Zeller의 머리글자입니다.</li>
+      <li><span class="term">SZZ 알고리즘</span>은 라벨을 만드는 방법입니다. 버그 수정 커밋을 찾고, 그 수정이 고친 줄을 과거로 추적해(blame) <b>고치기 직전의 그 줄을 만든 커밋</b>을 "결함을 만든 커밋"으로 표시합니다. 이름은 저자 Śliwerski, Zimmermann, Zeller의 머리글자입니다.</li>
     </ol>
   </div>
 
@@ -345,7 +345,7 @@ print("코드 줄 수(빈 줄 제외):", len([l for l in code.splitlines() if l.
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>CK는 클래스 6개: WMC, DIT, NOC, CBO, RFC, LCOM</b> 앞의 셋(WMC 메서드 복잡도 합, DIT 상속 깊이, NOC 자식 수)은 상속 구조, 뒤의 셋(CBO 결합, RFC 응답 집합, LCOM 응집 부족)은 클래스끼리의 관계로 나눠 기억하세요.</p><p><b>SZZ는 "고친 줄의 주인 찾기"</b> 수정 커밋 → 고친 줄 → 그 줄을 처음 쓴 커밋.</p></div>
+    <div class="memo"><p><b>CK는 클래스 6개: WMC, DIT, NOC, CBO, RFC, LCOM</b> 클래스 안쪽 둘(WMC 메서드 복잡도 합, LCOM 응집 부족), 상속 둘(DIT 상속 깊이, NOC 자식 수), 다른 클래스와의 연결 둘(CBO 결합, RFC 응답 집합: 자기 메서드와 불러 쓰는 메서드를 함께 셉니다)로 나눠 기억하세요.</p><p><b>SZZ는 "고친 줄의 주인 찾기"</b> 수정 커밋 → 고친 줄 → 그 줄의 직전 모습을 만든 커밋.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 1</div>
@@ -353,7 +353,7 @@ print("코드 줄 수(빈 줄 제외):", len([l for l in code.splitlines() if l.
       <p class="mt">범인 찾기 (게임)</p>
       <p>커밋 C1이 <code>x = a / b</code>를 넣었고, 나중에 커밋 C7이 "b가 0일 때 오류 수정"으로 이 줄을 <code>x = a / b if b else 0</code>으로 고쳤습니다. SZZ 방식으로 "결함을 만든 커밋"은 어느 것이고, 왜 그렇게 표시되나요?</p>
       <details><summary>힌트 1</summary><p>수정 커밋이 바꾼 줄을 과거로 거슬러 올라가 보세요(blame).</p></details>
-      <details><summary>힌트 2</summary><p>C7이 지운 줄을 맨 처음 쓴 커밋은 누구인가요?</p></details>
+      <details><summary>힌트 2</summary><p>C7이 지운 줄을 그 모습으로 만든 커밋은 누구인가요?</p></details>
       <details class="ans"><summary>모범 답안</summary><p>C1입니다. C7은 버그 수정 커밋이고, 수정이 건드린 줄의 이전 모습(x = a / b)을 처음 넣은 C1을 "결함을 만든 커밋"으로 표시합니다. 이 라벨은 추정이라, 그 줄이 정말 버그였는지는 사람이 확인해야 합니다.</p></details>
     </div>
   </div>
@@ -409,7 +409,7 @@ print("코드 줄 수(빈 줄 제외):", len([l for l in code.splitlines() if l.
     <li><b>데이터 전처리</b> 결측치와 이상치 처리는 <a href="ml.html">ml.html</a> 에서 복습하세요.</li>
     <li><b>SZZ의 변형</b> 공백·주석 변경을 무시하는 AG-SZZ(Kim 등, 2006), 브랜치 병합 같은 메타 변경을 거르는 MA-SZZ(da Costa 등, IEEE TSE 2017), 리팩터링을 거르는 RA-SZZ(Neto 등, 2018)가 있습니다. 파이썬 도구 PyDriller에 SZZ식 추적 기능이 있으니 내 저장소에서 돌려 보고 결과 표본을 직접 검수하세요(도구의 현재 함수 이름은 공식 문서 확인 필요).</li>
     <li><b>영향 버전으로 라벨 만들기</b> Yatish 등, Mining Software Defects: Should We Consider Affected Releases? (ICSE 2019). Jira를 쓰는 회사라면 꼭 읽을 논문입니다.</li>
-    <li><b>Git blame 해 보기</b> 내 저장소에서 <code>git blame</code>으로 한 줄의 첫 커밋을 찾아 보세요.</li>
+    <li><b>Git blame 해 보기</b> 내 저장소에서 <code>git blame</code>으로 한 줄을 마지막으로 바꾼 커밋을 찾아 보세요.</li>
   </ul></div>
 
   <div class="blk"><div class="link"><b>연결 고리</b><span>재료(지표와 라벨)를 알았으니, 다음 레슨에서는 가상 데이터를 pandas로 살펴보고 로지스틱 회귀로 첫 결함 예측 모델을 만듭니다.</span></div></div>
@@ -866,7 +866,7 @@ t=0.13 시험 비용 384
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>토론 수업에서 찬성 의견이 85명, 반대 의견이 15명이라고 합시다. 투표를 하면 반대는 늘 집니다. 방법은 셋입니다. 반대 발언에 <b>2배 점수</b>를 주거나(가중치), 찬성에서 15명만 뽑아 오거나(언더샘플링), 반대 발언을 <b>복사해서</b> 85개로 늘립니다(오버샘플링). 그런데 복사한 발언을 시험 문제에도 섞어 두면, 학생은 외운 답을 그대로 적을 뿐입니다. 이것이 누수입니다.</p></div>
+    <div class="analogy"><p>토론 수업에서 찬성 의견이 85명, 반대 의견이 15명이라고 합시다. 투표를 하면 반대는 늘 집니다. 방법은 셋입니다. 반대 발언에 <b>5~6배 점수</b>를 주거나(가중치), 찬성에서 15명만 뽑아 오거나(언더샘플링), 반대 발언을 <b>복사해서</b> 85개로 늘립니다(오버샘플링). 그런데 복사한 발언을 시험 문제에도 섞어 두면, 학생은 외운 답을 그대로 적을 뿐입니다. 이것이 누수입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -879,7 +879,7 @@ t=0.13 시험 비용 384
 
   <div class="blk"><div class="lab">쉬운 예시</div>
     <div class="ex"><p><b>가상 예시</b> 결함 파일 2개(A, B), 정상 파일 8개입니다. 결함을 8개로 맞추려고 A를 4번, B를 4번 복사해 총 16개 데이터를 만들었습니다. 그다음 이 16개를 학습 12개, 시험 4개로 나눕니다.</p>
-      <p>시험 4개 중에는 A의 복사본이 거의 반드시 섞이고, 같은 A의 복사본이 학습에도 들어 있습니다. 모델은 A를 외우기만 해도 시험에서 A를 맞힙니다. 이것이 곧 <b>분할 전 오버샘플링 누수</b>입니다. 올바른 순서는 먼저 10개를 학습 7개, 시험 3개로 나누고, 학습 7개 안에서만 복사하는 것입니다.</p></div>
+      <p>시험 4개 중에는 A나 B의 복사본이 거의 반드시(약 96%) 섞이고, 같은 복사본이 학습에도 들어 있기 쉽습니다. 모델은 A와 B를 외우기만 해도 시험에서 맞힙니다. 이것이 곧 <b>분할 전 오버샘플링 누수</b>입니다. 올바른 순서는 먼저 10개를 학습 7개, 시험 3개로 나누고, 학습 7개 안에서만 복사하는 것입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1744,7 +1744,7 @@ past_bugs = 4 평균 확률 0.264
 <li><span class="term">분리와 정제</span>: 학습/검증/시험을 겹치지 않게 나누고, 정제(중복 제거, 라벨 검수, 개인정보·비밀 제거)는 <b>분리 전에</b> 해서 같은 예제가 양쪽에 걸치지 않게 합니다.</li></ol>
 </div>
 <div class="blk"><div class="lab">쉬운 예시</div>
-<div class="ex"><p><b>가상 예시</b> 커밋 메시지 4개가 있습니다. (1) "Fix crash on timeout in parser" (2) "fix crash on timeout in parser" (3) "Add tests for cache" (4) "Fix crash on timeout in parser (token=abc123)".</p>
+<div class="ex"><p><b>가상 예시</b> 커밋 메시지 4개가 있습니다. (1) "Fix crash on timeout in parser (token=def456)" (2) "fix crash on timeout in parser (token=xyz789)" (3) "Add tests for cache" (4) "Fix crash on timeout in parser (token=abc123)".</p>
 <p>(1)(2)(4)는 대소문자와 비밀 토큰만 다른 <b>같은 예제</b>입니다. 정제하면 토큰은 가리고 하나만 남아 예제는 2개가 됩니다. 이걸 그냥 학습/시험에 흩뿌리면 (1)로 배우고 (2)로 시험을 보는 꼴이 되어 점수가 후하게 나옵니다.</p>
 <p>이것이 곧 <b>중복 제거와 누수 방지</b>가 데이터 준비의 핵심인 이유입니다.</p></div>
 </div>
@@ -1877,7 +1877,7 @@ print(open("val.jsonl", encoding="utf-8").readline().strip())</pre><span class="
 (2) {"input":"Add tests for cache","output":"other"}
 (3) {"input":"Fix crash on login","output":"bug"}
 (4) {"input":"Bump version of parser","output":"bug"}
-(5) {"input":"Deploy key AKIAABCDEFGH1234","output":"other"}</pre><p>각 줄의 문제를 찾아보세요. 정상인 줄도 있습니다.</p><details><summary>힌트 1</summary><p>이메일과 키 모양을 찾아보세요. 그리고 같은 문장이 두 번 나오나요?</p></details><details><summary>힌트 2</summary><p>버전 올리기(Bump version) 커밋은 보통 버그 수정일까요?</p></details><details class="ans"><summary>모범 답안</summary><p>(1) 개인정보(이메일)가 있고, 이메일을 가리면 (3)과 같은 문장이 되어 중복입니다. (4) 라벨 오류 의심(버전 올리기를 bug 로 표시). (5) 비밀(키)이 들어 있으므로 마스킹하거나 제외해야 합니다. (2)는 정상입니다.</p></details></div>
+(5) {"input":"Deploy key AKIAABCDEFGH1234","output":"other"}</pre><p>각 줄의 문제를 찾아보세요. 정상인 줄도 있습니다.</p><details><summary>힌트 1</summary><p>이메일과 키 모양을 찾아보세요. 그리고 같은 문장이 두 번 나오나요?</p></details><details><summary>힌트 2</summary><p>버전 올리기(Bump version) 커밋은 보통 버그 수정일까요?</p></details><details class="ans"><summary>모범 답안</summary><p>(1) 개인정보(이메일)가 있습니다. 가린 뒤 괄호 꼬리표까지 떼면 (3)과 같은 문장입니다. 이 레슨 코드는 꼬리표를 남기므로, 따로 떼어야 중복으로 잡힙니다. (4) 라벨 오류 의심(버전 올리기를 bug 로 표시). (5) 비밀(키)이 들어 있으므로 마스킹하거나 제외해야 합니다. (2)는 정상입니다.</p></details></div>
 </div>
 <div class="blk"><div class="lab">미션 2</div>
 <div class="mission"><p class="mt">설계 미션: 분리 방식 정하기</p><p>같은 버그 수정이 여러 브랜치에 체리픽(cherry-pick, 커밋을 다른 브랜치에 복사)되어 메시지가 거의 같은 커밋이 여러 개입니다. 커밋을 무작위로 섞어 학습/시험으로 나누면 어떤 문제가 생기고 어떻게 나누면 좋을까요?</p><details><summary>힌트 1</summary><p>거의 같은 커밋이 양쪽에 들어가면 시험이 어떻게 될까요?</p></details><details><summary>힌트 2</summary><p>시간순이나 묶음 단위로 나누는 방법이 있습니다.</p></details><details class="ans"><summary>모범 답안</summary><p>거의 같은 커밋이 학습과 시험에 걸쳐 시험이 쉬워져 점수가 부풀려집니다. 같은 수정 묶음(체리픽 그룹, 같은 이슈 번호, 같은 저장소)은 통째로 한쪽에 두고, 가능하면 시간순으로 과거는 학습, 최근은 시험으로 나눕니다.</p></details></div>
@@ -1925,7 +1925,7 @@ print(open("val.jsonl", encoding="utf-8").readline().strip())</pre><span class="
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv5">L5 고급</span><span class="lnum">레슨 10 / 12</span></div>
   <h2>LLM 학습 2: LoRA와 QLoRA 직접 해 보기</h2>
-  <p class="hook">수십억 개짜리 모델의 숫자를 다 바꾸지 않고, 전체의 1%도 안 되는 숫자만 학습해도 새 일을 배울 수 있다면 믿으시겠어요? 이번 레슨에서 작은 모델로 직접 확인합니다.</p>
+  <p class="hook">수십억 개짜리 모델의 숫자를 다 바꾸지 않고, 큰 모델이라면 전체의 1%도 안 되는 숫자만 학습해도 새 일을 배울 수 있다면 믿으시겠어요? 이번 레슨에서 작은 모델로 직접 확인합니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>앞 레슨에서 버그 리포트와 커밋 메시지를 지시-응답 JSONL로 만들었습니다. 이제 이 데이터로 모델을 가르칠 차례입니다. 그런데 모델의 모든 가중치(weight, 모델이 배운 숫자)를 다시 학습하려면 GPU 메모리가 아주 많이 듭니다. 가중치 말고도 학습 중에는 기울기와 옵티마이저 상태까지 메모리에 올라가기 때문입니다. 개인 노트북이나 무료 Colab GPU로는 감당하기 어렵습니다. 그래서 <b>일부만 새로 학습하는 방법</b>이 필요합니다. 선수 지식은 <a href="llm.html">llm.html</a> 의 파인튜닝 레슨입니다.</p></div>
@@ -2055,7 +2055,7 @@ r=8 학습 파라미터  512 (50%)  train 0.233  val 0.260
 r= 2 train 0.771  val 12.528
 r=16 train 0.000  val 13.649</pre></li>
         <li>결과를 읽습니다. r=1은 변화가 랭크 2인데 표현력이 모자라 손실이 7점대에서 멈춥니다. r=2부터 잡음 바닥(약 0.25) 근처까지 내려갑니다. r을 4, 8로 키워도 거의 좋아지지 않고 학습 파라미터만 늘어납니다. 필요한 만큼의 랭크면 충분합니다.</li>
-        <li>마지막 두 줄은 데이터가 12개뿐일 때입니다. r=16은 학습 오차가 0.000까지 내려가지만 검증 오차는 r=2보다 나쁩니다. 외워 버린 것입니다(과적합). 이 장난감 문제는 데이터가 너무 적고 잡음이 큰 극단적 설정이라 두 경우 모두 검증 오차가 큽니다.</li>
+        <li>마지막 두 줄은 데이터가 12개뿐일 때입니다. r=16은 학습 오차가 0.000까지 내려가지만 검증 오차는 13.6입니다. 외워 버린 것입니다(과적합). r=2도 12.5라 거의 비슷하게 못합니다. 예제가 모자란 탓이 크고, 둘의 순서는 난수 시드에 따라 바뀝니다.</li>
       </ol>
       <p class="try"><b>바꿔 보기</b> <code>true_delta</code> 의 랭크를 2에서 4로 바꿔 보세요(두 곳의 2를 4로). r=2 일 때 손실이 어떻게 되는지, 몇 부터 바닥에 닿는지 확인하세요.</p>
       <p class="try"><b>바꿔 보기</b> <code>train_lora(2, alpha=8)</code> 로 alpha를 키우면 배율이 4배가 됩니다. 같은 학습률에서 수렴이 빨라지는지 불안정해지는지 보세요.</p>
@@ -2113,11 +2113,11 @@ trainer = SFTTrainer(
 )
 trainer.train()
 trainer.save_model("defect-qlora/final")        # LoRA 어댑터만 저장됨</pre>
-<span class="out">관찰할 점: 로그에 loss 와 eval_loss 가 찍힙니다. 시간과 GPU 메모리 사용량은 환경마다 다르니 직접 재서 기록하세요(이 책은 수치를 제시하지 않습니다).</span></li>
+<span class="out">관찰할 점: 레슨 9의 32줄로는 4걸음(32 ÷ 16 x 2바퀴)뿐이라 logging_steps=10 에 닿지 못해 중간 loss 가 안 찍힙니다. eval_loss 는 transformers 5.4 이상이면 끝날 때 한 번 찍히고, 그보다 옛 버전이면 안 찍힙니다(2026-12-25 확인). 연습이면 logging_steps 와 eval_steps 를 1로 낮추고, 성능을 보려면 예제를 늘리세요. 시간과 GPU 메모리 사용량은 환경마다 다르니 직접 재서 기록하세요(이 책은 수치를 제시하지 않습니다).</span></li>
         <li>학습이 끝나면 같은 검증 질문으로 학습 전 모델과 학습 후 모델의 답을 나란히 비교합니다. 진짜 평가는 다음 레슨의 지표와 시험 세트로 합니다.</li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> r을 16에서 64로 키우고 같은 데이터로 eval_loss 를 비교해 보세요.</p>
-      <details><summary>결과 확인</summary><p>numpy 실습은 "필요한 랭크보다 작으면 못 배우고, 충분하면 더 키워도 이득이 없으며, 데이터가 적으면 큰 r이 외워 버린다"를 보여 줍니다. 실제 LLM에서도 같은 구조지만 최적 r은 층과 일에 따라 달라서 실험으로 정합니다. 4비트 설정에서 <code>bnb_4bit_quant_type="nf4"</code> 와 <code>bnb_4bit_use_double_quant=True</code> 는 QLoRA 논문의 구성이고, 문서 기본값은 각각 "fp4", False 입니다. GPU가 bfloat16을 지원하지 않으면 compute dtype을 float16으로 바꾸고 SFTConfig에서 fp16=True 를 쓰세요(TRL 문서상 fp16을 지정하지 않으면 bf16이 기본으로 켜집니다).</p></details>
+      <p class="try"><b>바꿔 보기</b> r을 16에서 64로 키우고 같은 데이터로 eval_loss 를 비교해 보세요(eval_steps 를 1로 낮춘 뒤).</p>
+      <details><summary>결과 확인</summary><p>numpy 실습은 "필요한 랭크보다 작으면 못 배우고, 충분하면 더 키워도 이득이 없으며, 데이터가 적으면 학습 오차가 0이어도 새 데이터에서는 틀린다"를 보여 줍니다. 실제 LLM에서도 같은 구조지만 최적 r은 층과 일에 따라 달라서 실험으로 정합니다. 4비트 설정에서 <code>bnb_4bit_quant_type="nf4"</code> 와 <code>bnb_4bit_use_double_quant=True</code> 는 QLoRA 논문의 구성이고, 문서 기본값은 각각 "fp4", False 입니다. GPU가 bfloat16을 지원하지 않으면 compute dtype을 float16으로 바꾸고 SFTConfig에서 fp16=True 를 쓰세요(TRL 문서상 fp16을 지정하지 않으면 bf16이 기본으로 켜집니다).</p></details>
     </div>
   </div>
 
@@ -2220,7 +2220,7 @@ trainer.save_model("defect-qlora/final")        # LoRA 어댑터만 저장됨</p
     </ol>
   </div>
 
-  <div class="blk"><div class="lab">조금 더 깊이: 세 가지 텍스트 표현</div>
+  <div class="blk"><div class="lab">조금 더 깊이: 네 가지 텍스트 분류 방법</div>
     <div class="tbl"><table>
       <tr><th>방법</th><th>장점</th><th>약점</th></tr>
       <tr><td class="id">TF-IDF</td><td>빠르고 가볍고 계수로 해석 가능. CPU만으로 충분</td><td>동의어, 문맥을 모름</td></tr>
@@ -2228,7 +2228,7 @@ trainer.save_model("defect-qlora/final")        # LoRA 어댑터만 저장됨</p
       <tr><td class="id">LLM에 그냥 묻기</td><td>학습 없이 지시문과 예시 몇 개로 분류. 라벨이 거의 없을 때 출발점</td><td>호출 비용, 사내 데이터 반출 규정, 답이 흔들림. 사람이 라벨링한 시험 세트로 채점해야 함</td></tr>
       <tr><td class="id">파인튜닝 LLM</td><td>문맥과 긴 글(버그 리포트)에 강함</td><td>GPU, 시간, 비용. 라벨 품질에 민감</td></tr>
     </table></div>
-    <div class="note"><b>비교 관점</b> 세 방법을 같은 시험 세트, 같은 지표(ROC-AUC, F1)로 비교하세요. 이 책에서는 CPU로 돌아가는 TF-IDF만 실행해 확인했습니다. 임베딩과 LLM의 성능 수치는 직접 재 보기 전에는 쓰지 않습니다. 임베딩을 쓰고 싶다면 문장 임베딩 모델의 출력(숫자 벡터)을 TF-IDF 자리에 그대로 넣으면 됩니다.</div>
+    <div class="note"><b>비교 관점</b> 네 방법을 같은 시험 세트, 같은 지표(ROC-AUC, F1)로 비교하세요. 이 책에서는 CPU로 돌아가는 TF-IDF만 실행해 확인했습니다. 임베딩과 LLM의 성능 수치는 직접 재 보기 전에는 쓰지 않습니다. 임베딩을 쓰고 싶다면 문장 임베딩 모델의 출력(숫자 벡터)을 TF-IDF 자리에 그대로 넣으면 됩니다.</div>
   </div>
 
   <div class="blk"><div class="lab">조금 더 깊이: 회사에서는 글보다 연결이 먼저</div>
@@ -2546,22 +2546,23 @@ def psi(base, cur, bins=10):
     return float(np.sum((c - b) * np.log(c / b)))
 
 same = make_defect_data(seed=1)          # 같은 분포의 새 데이터
-shift = make_defect_data(seed=2)
+before = make_defect_data(seed=2)
+shift = before.copy()
 shift["churn"] = (shift["churn"] * 1.8).round().astype(int)   # 저장소 작업 방식이 바뀐 상황
 print("PSI churn 같은 분포:", round(psi(tr.churn, same.churn), 3))
 print("PSI churn 변화 후  :", round(psi(tr.churn, shift.churn), 3))
 print("변화 후 AUC:", round(roc_auc_score(shift.defect, m.predict_proba(shift[FEATS])[:, 1]), 3),
-      " 변화 전 AUC:", round(roc_auc_score(same.defect, m.predict_proba(same[FEATS])[:, 1]), 3))</pre>
+      " 변화 전 AUC:", round(roc_auc_score(before.defect, m.predict_proba(before[FEATS])[:, 1]), 3))</pre>
 <span class="out">예상 결과(scikit-learn 버전에 따라 끝자리가 다를 수 있음. 실행 폴더에 defect_model.joblib 파일이 생김):</span>
 <pre class="code">시험 ROC-AUC: 0.749
 상위 20% 파일 안의 결함 비율: 0.4  전체: 0.15
 상위 20% 가 잡은 결함 비중: 0.533
 PSI churn 같은 분포: 0.016
 PSI churn 변화 후  : 0.553
-변화 후 AUC: 0.777  변화 전 AUC: 0.752</pre></li>
+변화 후 AUC: 0.777  변화 전 AUC: 0.778</pre></li>
         <li>순위표를 읽습니다. 전체 결함 비율은 0.15인데 위험 상위 20% 파일에서는 0.4입니다. 이 20%를 먼저 검사하면 전체 결함의 약 53%를 찾습니다(노력 고려 관점, 레슨 4).</li>
         <li>드리프트를 읽습니다. 같은 분포의 새 데이터에서 churn의 PSI는 0.016으로 거의 0입니다. 작업 방식이 바뀐 상황(churn 1.8배)에서는 0.553으로 크게 올라 경보가 울립니다. 흔히 쓰는 경험칙은 0.1 미만 안정, 0.25 이상 큰 변화이지만 이는 업계 관행이고 이 책에서 검증한 값은 아닙니다.</li>
-        <li>중요한 관찰. 입력이 크게 바뀌었는데도 이 가상 데이터에서는 AUC가 떨어지지 않았습니다(0.777). 입력 분포가 바뀌어도 입력과 정답의 관계가 그대로면 성능이 유지될 수 있기 때문입니다. 반대로 관계가 바뀌면 입력이 같아 보여도 성능이 떨어집니다. 그래서 입력 감시(PSI)와 성능 감시(라벨이 도착한 뒤 AUC)를 둘 다 해야 합니다.</li>
+        <li>중요한 관찰. 입력이 크게 바뀌었는데도 이 가상 데이터에서는 AUC가 거의 그대로였습니다(0.778에서 0.777). 모든 파일의 churn이 같은 배로 커져 위험한 <b>순서</b>가 거의 바뀌지 않았기 때문입니다. 확률은 부풀어, 0.5를 넘는 경고는 2,000개 중 647개에서 772개로 늘었습니다. 순서가 뒤섞이는 변화라면 성능도 떨어집니다. 그래서 입력 감시(PSI)와 성능 감시(라벨이 도착한 뒤 AUC)를 둘 다 해야 합니다.</li>
       </ol>
       <p class="try"><b>바꿔 보기</b> <code>shift["churn"]</code> 대신 <code>shift["devs"]</code> 를 바꾸는 식으로 다른 특성에 변화를 줘 PSI를 비교해 보세요.</p>
       <p class="try"><b>바꿔 보기</b> 상위 비율 <code>0.2</code> 를 <code>0.1</code> 로 줄여 보세요. 찾는 결함 비중과 안의 결함 비율이 어떻게 달라지나요?</p>
@@ -2624,11 +2625,11 @@ PSI churn 변화 후  : 0.553
       </div>
       <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. 이유가 분명하고 행동 가능하며 지금 문제인 파일을 우선하라는 제안이 핵심입니다.</p></div>
     </div>
-    <div class="quiz"><p class="q"><small>Q3 응용</small>실습에서 PSI는 0.553으로 크게 올랐는데 AUC는 0.777로 내려가지 않았습니다. 해석은?</p>
+    <div class="quiz"><p class="q"><small>Q3 응용</small>실습에서 PSI는 0.553으로 크게 올랐는데 AUC는 0.778에서 0.777로 거의 그대로였습니다. 해석은?</p>
       <div class="opts">
         <button class="opt" type="button" data-why="계산이 틀린 것이 아니라 입력 변화가 항상 성능 하락으로 이어지지는 않는 현상입니다.">PSI 계산이 틀렸다</button>
-        <button class="opt" type="button" data-why="입력만 바뀌고 입력과 결함의 관계가 유지되면 성능은 유지될 수 있으므로 안심할 수는 없습니다.">PSI는 쓸모가 없다</button>
-        <button class="opt" type="button" data-ok>입력은 바뀌었지만 입력과 결함의 관계는 유지된 경우라 입력과 성능을 둘 다 감시해야 한다</button>
+        <button class="opt" type="button" data-why="PSI는 라벨이 오기 전에 입력 변화를 알려 줍니다. 이번에도 경고 수가 늘어난 것을 미리 살필 수 있었습니다.">PSI는 쓸모가 없다</button>
+        <button class="opt" type="button" data-ok>입력은 바뀌었지만 위험한 순서는 거의 유지된 경우라 입력과 성능을 둘 다 감시해야 한다</button>
       </div>
       <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. PSI는 빠른 경보, AUC는 라벨이 온 뒤의 확인입니다.</p></div>
     </div>

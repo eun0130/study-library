@@ -10,13 +10,15 @@ sys.stdout.reconfigure(encoding="utf-8")
 slug = sys.argv[1]
 shots = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
 ROOT = pathlib.Path(__file__).parents[2]
-page = ROOT / f"{slug}.html"
+ALONE = {"aidlc": "ai-dlc/ai-dlc.html", "tracekpi": "ai-native-kpi/trace-kpi.html", "splunk": "splunk/splunk.html"}  # 조립 원본 없이 페이지가 곧 원문인 책
+page = ROOT.parent / ALONE[slug] if slug in ALONE else ROOT / f"{slug}.html"
 doc = page.read_text(encoding="utf-8")
 src = comickit.strip(doc)
 bad = []
 lessons = [m.group(1) for m in re.finditer(r'<section class="lesson[^"]*" id="(l\d+)">.*?</section>', doc, re.S) if "cx-strip" in m.group(0)]
 SEC = r'<(?:section|header|footer).*?</(?:section|header|footer)>'
-body = (ROOT / ("rag-src/body.html" if slug == "rag" else f"_src/{slug}.body.html")).read_text(encoding="utf-8")  # rag 는 rag-src/build.py 로 만든다
+body = comickit.strip(subprocess.run(["git", "show", "HEAD:" + ALONE[slug]], cwd=ROOT.parent, capture_output=True, check=True).stdout.decode("utf-8")) \
+    if slug in ALONE else (ROOT / ("rag-src/body.html" if slug == "rag" else f"_src/{slug}.body.html")).read_text(encoding="utf-8")  # rag 는 rag-src/build.py 로 만든다
 if re.findall(SEC, body, re.S) != re.findall(SEC, src, re.S)[:len(re.findall(SEC, body, re.S))]:
     print("NOTE 본문 조각과 페이지 섹션이 다름 (조립 단계의 변환인지 확인)")
 
@@ -74,10 +76,11 @@ with sync_playwright() as p:
         g.set_viewport_size({"width": 390, "height": 844})
         g.add_style_tag(content="header.top,.fk-fab,.q-fab{display:none!important}")
         # 칸마다 찍으면 PC가 바쁠 때 멈춘다. 요소를 5열로 모아 종류별로 한 장만 찍는다 (검사가 끝난 뒤라 옮겨도 된다)
-        for k, sel in (("strip", ".cx-strip"), ("more", ".cx-more"), ("practice", ".practice")):
+        for k, sel in (("strip", ".cx-strip"), ("more", ".cx-more"), ("practice", ":is(.practice, .blk:has(> .proc .cx-solve))")):
+            if not g.locator(sel).count(): continue
             g.evaluate("""([ids, sel]) => {
                 const kids = [...document.body.children]; kids.forEach(e => e.style.removeProperty('display'));
-                const els = ids.map(i => document.querySelector('#' + i + ' ' + sel)), ws = els.map(e => e.getBoundingClientRect().width);
+                const els = ids.map(i => document.querySelector('#' + i + ' ' + sel)).filter(e => e), ws = els.map(e => e.getBoundingClientRect().width);
                 document.querySelectorAll('.shot').forEach(e => e.remove());
                 const box = document.createElement('div'); box.className = 'shot';
                 box.style.cssText = 'position:absolute;z-index:99999;left:0;top:0;width:1825px;background:#888;display:grid;grid-template-columns:repeat(5,365px);gap:10px 0;align-items:start';

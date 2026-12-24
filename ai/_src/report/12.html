@@ -43,8 +43,8 @@
 <tr><td class="id">2 지표</td><td>주별 유입·해결·잔량, 재오픈율, 실패율, 전주 대비</td><td>정의는 레슨 8 지표 정의서와 같게</td></tr>
 <tr><td class="id">3 차트</td><td>추세 선 1개, 실패율 막대 1개를 PNG 로 저장</td><td>제목은 숫자가 들어간 결론, 축은 0부터</td></tr>
 <tr><td class="id">4 판정</td><td>급증 컴포넌트, 신호등, 소진 시나리오</td><td>신호등 기준을 코드와 보고서에 같이 적음</td></tr>
-<tr><td class="id">5 문장</td><td>결론·근거 3·리스크·요청 틀에 숫자 채우기</td><td>요청(사람의 판단)과 추출 시각은 사람이 쓴 변수. 예측에는 가정을 함께</td></tr>
-<tr><td class="id">6 검산·저장</td><td>교차 합계 확인, 보고서 파일과 지문 저장</td><td>NG 가 하나라도 있으면 배포하지 않음</td></tr>
+<tr><td class="id">5 문장</td><td>결론·근거 3·리스크·요청 틀에 숫자 채우기</td><td>행동·요청·선행 관계·추출 시각은 사람이 쓴 칸. 예측에는 가정을 함께</td></tr>
+<tr><td class="id">6 검산·저장</td><td>교차 합계 확인, 보고서 파일과 지문 저장</td><td>NG 가 하나라도 있으면 저장하지 않고 멈춤</td></tr>
 </table></div>
 <div class="trap"><b>자주 틀리는 함정</b> "자동화했으니 맞다"는 착각입니다. 코드는 실수를 매주 똑같이 반복합니다. 처음 한 번은 손 계산과 나란히 맞춰 보고, 검산 assert 를 넣고, 정의가 바뀌면 코드와 지표 정의서를 함께 고칩니다.</div>
 </div>
@@ -55,11 +55,11 @@
 <tr><th>나쁜 보고서 (손으로 씀)</th><th>완성 예시 (스크립트 출력)</th></tr>
 <tr><td>금주 결함 현황 보고</td><td>[주간 품질 보고] 펌웨어팀 2026-W50 (가상 예시)</td></tr>
 <tr><td>(상태 표시 없음)</td><td>상태: 빨강 (빨강 = 결함 2배 이상 또는 잔량 3주 중 2주 증가)</td></tr>
-<tr><td>금주 BOOT 3건, FTL 10건, NAND 2건, HOST 2건 등록되었습니다.</td><td>결론: FTL 결함이 3주째 평소의 2.6배. 이대로면 미해결 19건이 줄지 않음. FTL 인력 요청.</td></tr>
+<tr><td>금주 BOOT 3건, FTL 10건, NAND 2건, HOST 2건 등록되었습니다.</td><td>결론: FTL 결함이 최근 3주 평균 평소의 2.6배. 이 유입이면 미해결 19건이 줄지 않음. FTL 인력 요청.</td></tr>
 <tr><td>테스트 1,187건 중 41건 실패했습니다.</td><td>근거 1. FTL 결함 최근 3주 주평균 9.3건 (평소 3.6건)</td></tr>
 <tr><td>FTL 쪽 실패가 다소 많아 보입니다.</td><td>근거 2. FTL 테스트 실패율 8.4%, 17/203건 (평소 3.1%)</td></tr>
-<tr><td>Splunk 오류는 전반적으로 증가 추세입니다.</td><td>근거 3. Splunk FTL 오류 252→516건(2026-W47), 이번 주 573건. 결함보다 1주 먼저 증가</td></tr>
-<tr><td>HOST 재오픈율이 43%로 높습니다.</td><td>리스크. 최근 3주 유입 주 17건 &gt; 해결 최고 주 16건. 유입이 평소(주 11건)로 돌아와야 7.6주(빠르면 3.8주)에 소진. HOST 재오픈 최근 4주 3/7건(12주 8/25건)</td></tr>
+<tr><td>Splunk 오류는 전반적으로 증가 추세입니다.</td><td>근거 3. Splunk FTL 오류 4주 전 252건, 이번 주 573건(2.3배). 오류가 결함보다 1주 먼저 증가</td></tr>
+<tr><td>HOST 재오픈율이 43%로 높습니다.</td><td>리스크. 최근 3주 유입 주 17.0건, 최근 4주 해결 주 13.5건(최고 16건). 유입이 평소(주 11건)로 돌아올 때 소진: 빠르면 3.8주, 보통 7.6주, 늦으면 끝나지 않음. HOST 재오픈 최근 4주 3/7건(12주 8/25건)</td></tr>
 <tr><td>지속 모니터링하겠습니다.</td><td>요청. FTL 담당 2명 2주 추가 배정 (12/18 결정)</td></tr>
 <tr><td>(출처 없음)</td><td>출처: Jira(Bug, 생성일 기준)·테스트·Splunk CSV, 2026-W39~2026-W50, 2026-12-13 18시 추출. 평소 = 2026-W39~2026-W47 주평균</td></tr>
 </table></div>
@@ -74,7 +74,7 @@
 <text x="34" y="144" font-size="8" fill="var(--muted)">W39</text><text x="288" y="144" font-size="8" fill="var(--muted)">W50</text>
 </svg></div><figcaption class="cap">스크립트가 저장하는 첫 차트와 같은 모양(값은 실행 결과). 잔량 선만 강조색입니다.</figcaption></figure>
 <figure><div class="svgbox"><svg viewBox="0 0 320 140" width="100%" role="img" aria-label="이번 주 컴포넌트별 시험 실패율">
-<text x="6" y="14" font-size="10" fill="var(--ink)">FTL fails most: 8.4% (its usual 3.1%) (chart_fail.png)</text>
+<text x="6" y="14" font-size="10" fill="var(--ink)">FTL test fails: 8.4% (its usual 3.1%) (chart_fail.png)</text>
 <rect x="70" y="24" width="226.8" height="16" fill="var(--accent)"/><text x="30" y="36" font-size="9" fill="var(--ink)">FTL</text>
 <rect x="70" y="46" width="83.7" height="16" fill="var(--line)"/><text x="30" y="58" font-size="9" fill="var(--ink)">BOOT</text>
 <rect x="70" y="68" width="72.9" height="16" fill="var(--line)"/><text x="30" y="80" font-size="9" fill="var(--ink)">NAND</text>
@@ -171,57 +171,62 @@ ax.barh(last.index, last.values, color=colors)
 ax.axvline(avg, color="0.3", ls=":")
 ax.set_xlim(0, None)
 ax.set_xlabel("test fail rate this week (%)")
-ax.set_title(f"{hot} fails most: {last[hot]:.1f}%"
+ax.set_title(f"{hot} test fails: {last[hot]:.1f}%"
              f" (its usual {own:.1f}%)", loc="left")
 fig.savefig("chart_fail.png", dpi=150, bbox_inches="tight")
 print("저장:", "chart_trend.png", "chart_fail.png")</code></pre><span class="out">실행 결과: <code>저장: chart_trend.png chart_fail.png</code> (모양은 위 "완성 예시"의 두 그림과 같습니다)</span></li>
-<li>판정 값을 계산하고 한 장 보고서 문장에 채웁니다. <code>ask</code>(요청)와 <code>asof</code>(추출 시각) 두 줄만 사람이 씁니다. 소진 예측은 가정이 깨지면 문장이 바뀌게 했습니다(<code>grow</code>).<pre class="code"><code>hb = bug.loc[base, hot].mean()       # 평소 주평균 결함
+<li>판정 값을 계산하고 한 장 보고서 문장에 채웁니다. 숫자로 정해지지 않는 네 칸, 곧 <code>act</code>(행동)·<code>ask</code>(요청)·<code>lead</code>(원인·선행 관계)·<code>asof</code>(추출 시각)는 사람이 매주 새로 씁니다. 지난주 문장이 그대로 나가지 않도록 <code>written</code> 에 쓴 주를 적고, 이번 주와 다르면 멈춥니다. 결론의 뒷말은 유입이 해결보다 많은지에 따라 바뀝니다(<code>grow</code>).<pre class="code"><code>hb = bug.loc[base, hot].mean()       # 평소 주평균 결함
 hn = bug[hot].iloc[-3:].mean()       # 최근 3주 주평균
 fb, fn = fr.loc[base, hot].mean(), fr.loc[now, hot]
 tn = m[(m.week == now) &amp; (m.component == hot)].iloc[0]
-e0, e1 = err.loc[weeks[-5], hot], err.loc[weeks[-4], hot]
+e0, e1 = err.loc[weeks[-5], hot], err.loc[now, hot]
 out4 = done.iloc[-4:]
 in0 = inflow.loc[base].mean()        # 평소 주 유입
 in3 = inflow.iloc[-3:].mean()        # 최근 3주 주 유입
 net = [o - in0 for o in
        (out4.max(), out4.mean(), out4.min())]
 eta = [f"{backlog[now] / v:.1f}주" if v &gt; 0
-       else "수렴 안 함" for v in net]
-grow = in3 &gt; out4.max()              # 지금 유입 &gt; 최고 해결
+       else "끝나지 않음" for v in net]
+grow = in3 &gt;= out4.mean()            # 최근 유입 &gt;= 최근 해결
 rising = backlog.diff().iloc[-3:].gt(0).sum() &gt;= 2
 light = ("빨강" if hn &gt;= 2 * hb or rising else
          "노랑" if wow &gt; 20 else "초록")
 k = closed4[closed4.component == "HOST"]["reopened"]
 ka = b[(b.component == "HOST") &amp; b.resolved.notna()]
-ask = "FTL 담당 2명 2주 추가 배정 (12/18 결정)"  # 사람이 씀
-asof = "2026-12-13 18시 추출"        # 사람이 씀</code></pre><pre class="code"><code>tail = (f"이대로면 미해결 {backlog[now]}건이 줄지 않음."
+# 아래 다섯 줄은 사람이 매주 새로 씀
+written = "2026-W50"                 # 이 칸들을 쓴 주
+act = "FTL 인력 요청"
+ask = "FTL 담당 2명 2주 추가 배정 (12/18 결정)"
+lead = "오류가 결함보다 1주 먼저 증가"
+asof = "2026-12-13 18시 추출"
+assert written == now, "사람이 쓰는 칸을 이번 주로 고치세요"</code></pre><pre class="code"><code>tail = (f"이 유입이면 미해결 {backlog[now]}건이 줄지 않음."
         if grow else
-        f"미해결 {backlog[now]}건 소진에 {eta[1]} 예상.")
+        f"이 유입이면 미해결 {backlog[now]}건은 줄어듦.")
 L = [f"[주간 품질 보고] 펌웨어팀 {now} (가상 예시)",
      f"상태: {light} (빨강 = 결함 2배 이상 또는"
      " 잔량 3주 중 2주 증가)",
-     f"결론: {hot} 결함이 3주째 평소의 {hn/hb:.1f}배."
-     f" {tail} {hot} 인력 요청.",
+     f"결론: {hot} 결함이 최근 3주 평균 평소의 {hn/hb:.1f}배."
+     f" {tail} {act}.",
      f"근거 1. {hot} 결함 최근 3주 주평균 {hn:.1f}건"
      f" (평소 {hb:.1f}건)",
      f"근거 2. {hot} 테스트 실패율 {fn:.1f}%,"
      f" {tn.tests_failed}/{tn.tests_run}건"
      f" (평소 {fb:.1f}%)",
-     f"근거 3. Splunk {hot} 오류 {e0}→{e1}건"
-     f"({weeks[-4]}), 이번 주 {err.loc[now, hot]}건."
-     " 결함보다 1주 먼저 증가",
-     f"리스크. 최근 3주 유입 주 {in3:.0f}건 &gt; 해결 최고"
-     f" 주 {out4.max()}건. 유입이 평소(주 {in0:.0f}건)로"
-     f" 돌아와야 {eta[1]}(빠르면 {eta[0]})에 소진."
+     f"근거 3. Splunk {hot} 오류 4주 전 {e0}건,"
+     f" 이번 주 {e1}건({e1/e0:.1f}배). {lead}",
+     f"리스크. 최근 3주 유입 주 {in3:.1f}건, 최근 4주 해결"
+     f" 주 {out4.mean():.1f}건(최고 {out4.max()}건)."
+     f" 유입이 평소(주 {in0:.0f}건)로 돌아올 때 소진:"
+     f" 빠르면 {eta[0]}, 보통 {eta[1]}, 늦으면 {eta[2]}."
      f" HOST 재오픈 최근 4주 {k.sum()}/{len(k)}건"
-     f"(12주 {ka.reopened.sum()}/{len(ka)}건)",
+     f"({len(weeks)}주 {ka.reopened.sum()}/{len(ka)}건)",
      f"요청. {ask}",
      f"출처: Jira(Bug, 생성일 기준)·테스트·Splunk CSV,"
      f" {weeks[0]}~{now}, {asof}."
      f" 평소 = {base[0]}~{base[-1]} 주평균"]
 report = "\n".join(L)
-print(report)</code></pre><span class="out">실행 결과: 위 "완성 예시" 오른쪽 열의 9줄이 그대로 출력됩니다. 리스크 줄의 7.6주·3.8주는 <a href="#l9">레슨 9</a>의 보통·낙관 시나리오와 같은 값입니다.</span></li>
-<li>검산하고 저장합니다. 그리고 스크립트를 한 번 더 실행해 지문이 같은지 봅니다.<pre class="code"><code>import hashlib
+print(report)</code></pre><span class="out">실행 결과: 위 "완성 예시" 오른쪽 열의 9줄이 그대로 출력됩니다. 리스크 줄의 3.8주·7.6주는 <a href="#l9">레슨 9</a>의 낙관·보통 시나리오와 같은 값입니다.</span></li>
+<li>검산하고, 모두 OK 일 때만 저장합니다. 그리고 스크립트를 한 번 더 실행해 지문이 같은지 봅니다.<pre class="code"><code>import hashlib
 ok = {
     "잔량 = Jira 미해결 수":
         backlog[now] == (b.status != "Closed").sum(),
@@ -232,6 +237,8 @@ ok = {
 }
 for name, v in ok.items():
     print("OK" if v else "NG", name)
+if not all(ok.values()):
+    raise SystemExit("검산 NG: 보고서를 저장하지 않음")
 with open("weekly_report.txt", "w", encoding="utf-8") as f:
     f.write(report)
 h = hashlib.md5(report.encode()).hexdigest()
@@ -239,12 +246,12 @@ print("지문", h[:8])</code></pre><span class="out">실행 결과 (두 번 실�
 OK 유입 합 = 결함 총수
 OK 해결 합 = 닫힌 결함 수
 OK 실패율 0~100%
-지문 0c4e59d8</code></pre></li>
+지문 9d81fdb6</code></pre></li>
 <li>weekly_report.txt 를 열어 레슨 11의 체크리스트로 읽고, 나쁜 보고서와 나란히 놓아 무엇이 달라졌는지 세 가지를 적습니다.</li>
 </ol>
 <p class="try"><b>바꿔 보기</b> <code>base = weeks[:9]</code> 를 <code>weeks[:6]</code> 으로 바꾸면 "평소"의 기준이 달라져 배수와 신호등이 어떻게 변하는지 보세요. 기준 기간은 보고서에 꼭 적어야 하는 이유가 보입니다.</p>
 <p class="try"><b>바꿔 보기</b> 검산을 일부러 깨 보세요. 1단계 블록 끝에 <code>b.loc[b.index[0], "rw"] = "없음"</code> 한 줄(해결 날짜가 빠진 행 흉내)을 넣으면 어떤 줄이 NG 가 되는지 확인합니다.</p>
-<details><summary>결과 확인</summary><p>기본 실행에서는 검산 4개가 모두 OK, 지문은 두 번 모두 <code>0c4e59d8</code> 였습니다(지문은 출력 문장이 한 글자만 달라도 바뀝니다. 파이썬·라이브러리 버전과 무관하게 문장이 같으면 같습니다). 그 한 줄을 넣으면 「잔량 = Jira 미해결 수」와 「해결 합 = 닫힌 결함 수」 두 줄이 NG 가 됩니다. 상태는 Closed 인데 해결 주가 없는 행이 생겨 두 길의 답이 어긋나기 때문입니다. 이 데이터는 FTL 결함과 Splunk 오류가 늘도록 만든 가상 예시라, 실제 회사 데이터에서는 급증 컴포넌트가 없거나 여러 개일 수 있습니다. 그때도 문장 틀이 깨지지 않는지 시험해 보세요.</p></details>
+<details><summary>결과 확인</summary><p>기본 실행에서는 검산 4개가 모두 OK, 지문은 두 번 모두 <code>9d81fdb6</code> 였습니다(지문은 출력 문장이 한 글자만 달라도 바뀝니다. 파이썬·라이브러리 버전과 무관하게 문장이 같으면 같습니다). 그 한 줄을 넣으면 「잔량 = Jira 미해결 수」와 「해결 합 = 닫힌 결함 수」 두 줄이 NG 가 되고, 「검산 NG: 보고서를 저장하지 않음」이 나오며 멈춥니다. 폴더에 남은 weekly_report.txt 는 지난번 것이니 보내지 않습니다. 상태는 Closed 인데 해결 주가 없는 행이 생겨 두 길의 답이 어긋나기 때문입니다. 이 데이터는 FTL 결함과 Splunk 오류가 늘도록 만든 가상 예시라, 실제 회사 데이터에서는 급증 컴포넌트가 없거나 여러 개일 수 있습니다. 그때도 문장 틀이 깨지지 않는지 시험해 보세요.</p></details>
 </div></div>
 
 <div class="blk"><div class="lab">모바일 실습 노트</div>
@@ -252,7 +259,7 @@ OK 실패율 0~100%
 <pre class="code"><code>schtasks /Create /SC WEEKLY /D FRI /ST 08:00
   /TN weekly_report
   /TR "python C:\report\weekly_report.py"</code></pre>
-<ol class="walk"><li><code>/SC WEEKLY /D FRI</code> 매주 금요일에 실행합니다(Windows 작업 스케줄러).</li><li><code>/ST 08:00</code> 오전 8시. 보고 회의 전에 검토할 시간을 남깁니다.</li><li><code>/TR</code> 실행할 명령. 실제로는 CSV 가 있는 폴더에서 돌도록 작업 폴더를 지정해야 합니다.</li></ol>
+<ol class="walk"><li><code>/SC WEEKLY /D FRI</code> 매주 금요일에 실행합니다(Windows 작업 스케줄러).</li><li><code>/ST 08:00</code> 오전 8시. 보고 회의 전에 검토할 시간을 남깁니다. 사람이 쓰는 칸은 그 전에 이번 주 내용으로 고쳐 둡니다. 안 고쳤으면 스크립트가 멈추고 새 보고서가 나오지 않습니다.</li><li><code>/TR</code> 실행할 명령. 실제로는 CSV 가 있는 폴더에서 돌도록 작업 폴더를 지정해야 합니다.</li></ol>
 <p class="ask"><b>결과 예측</b> 목요일 밤에 Jira 내보내기가 실패해 지난주 jira_issues.csv 가 그대로 있다면, 금요일 아침 스크립트는 어떻게 될까요?</p>
 <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code"><code>검산은 OK (지난주 파일끼리는 서로 맞음)
 보고서 주차가 테스트 파일과 어긋날 수 있음</code></pre></div><p>해설: 검산은 파일 안의 일관성만 봅니다. 그래서 "파일 날짜가 오늘 기준 1일 이내인가", "Jira 의 마지막 created 주가 테스트 파일의 마지막 주와 같은가" 같은 신선도 검사를 하나 더 넣습니다. 이것이 빵 공장 비유의 "상한 밀가루" 점검입니다.</p></details>
@@ -278,7 +285,7 @@ OK 실패율 0~100%
 <div class="mission"><p class="mt">내 회사 판으로 옮기기</p><p>실습 스크립트를 내 팀에 쓰려면 바꿔야 할 곳 다섯 군데를 고르고, 각각 무엇으로 바꿀지 쓰세요. (예: 컴포넌트 이름)</p>
 <details><summary>힌트 1</summary><p>입력(파일·컬럼 이름), 기준(평소 기간, 신호등), 출력(요청 문장) 세 덩어리로 나눠 보세요.</p></details>
 <details><summary>힌트 2</summary><p>검산 줄도 내 데이터의 "두 길"에 맞게 바꿔야 합니다.</p></details>
-<details class="ans"><summary>모범 답안</summary><p>① 파일·컬럼 이름: Jira 내보내기의 실제 필드 이름(Issue key, Created 등)에 맞춰 매핑표 적용(레슨 6). ② 주 표기: 회사가 쓰는 주 시작 요일과 ISO 주 여부. ③ 평소 기간 <code>base</code>: 최근 8~12주처럼 팀이 합의한 기간. ④ 신호등 기준: 지표 정의서의 값으로. ⑤ <code>ask</code> 와 리스크 문장: 이번 주 사람의 판단. 추가로 검산 줄을 내 시스템의 "미해결 수"와 맞추고, 원천 파일 보관 경로를 정합니다.</p></details>
+<details class="ans"><summary>모범 답안</summary><p>① 파일·컬럼 이름: Jira 내보내기의 실제 필드 이름(Issue key, Created 등)에 맞춰 매핑표 적용(레슨 6). ② 주 표기: 회사가 쓰는 주 시작 요일과 ISO 주 여부. ③ 평소 기간 <code>base</code>: 최근 8~12주처럼 팀이 합의한 기간. ④ 신호등 기준: 지표 정의서의 값으로. ⑤ 사람이 쓰는 칸(<code>act</code>·<code>ask</code>·<code>lead</code>·<code>asof</code>): 매주 새로 쓰고 <code>written</code> 의 주를 바꿈. 추가로 검산 줄을 내 시스템의 "미해결 수"와 맞추고, 원천 파일 보관 경로를 정합니다.</p></details>
 </div></div>
 
 <div class="blk"><div class="lab">퀴즈</div>
