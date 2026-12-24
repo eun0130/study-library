@@ -17,7 +17,8 @@ a.card:hover,a.card:focus-visible{border-color:var(--ac)}
 a.card b{display:block;color:var(--ac);font-size:1.05rem}a.card span{color:var(--mut);font-size:.92rem}
 h2{display:flex;align-items:center;font-size:1.1rem;margin:0}h2 small{color:var(--mut);font-weight:400;margin-left:8px}
 button{font:inherit;font-size:.92rem;font-weight:700;color:var(--ac);background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer}
-#fold{margin-left:auto}#more{display:block;margin:0 0 10px}#daily{margin-bottom:20px}[hidden]{display:none!important}
+.fold{margin-left:auto}#more{display:block;margin:0 0 10px}section{margin-bottom:14px}
+#all{display:block;margin:0 0 6px auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}[hidden]{display:none!important}
 button:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
 footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 </style>
@@ -26,11 +27,15 @@ footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 <main>
 <h1>학습서 서재</h1>
 <p class="lede">휴대폰에서 읽고 퀴즈·미션을 풀며 공부하는 학습서입니다. 진도는 이 브라우저에 저장됩니다.</p>
+<button id="all" type="button">전체 접기</button>
 <section id="daily" hidden>
-<h2>AI 하루 수업<small id="cnt"></small><button id="fold" type="button"></button></h2>
-<div id="days"></div>
+<h2>AI 하루 수업<small id="cnt"></small><button class="fold" type="button">접기 ▲</button></h2>
+<div class="list" id="days"></div>
 <button id="more" type="button"></button>
 </section>
+<section id="books">
+<h2>학습서<small>10</small><button class="fold" type="button">접기 ▲</button></h2>
+<div class="list">
 <a class="card" href="ai/index.html"><b>AI 완전 정복</b><span>23권 247레슨 · 수학부터 LLM·MLOps·데이터 보고서 실전까지</span></a>
 <a class="card" href="ai/roadmap.html"><b>AI 엔지니어링 로드맵</b><span>18장 순서대로 어느 책 어느 레슨을 볼지</span></a>
 <a class="card" href="ai/report.html"><b>데이터 보고서 실전</b><span>Excel·Jira·Splunk 데이터로 임원 보고서 만들기</span></a>
@@ -41,26 +46,33 @@ footer{color:var(--mut);font-size:.85rem;margin-top:24px}
 <a class="card" href="ai-native-kpi/simulator.html"><b>KPI 시뮬레이터</b><span>값을 바꿔 보며 KPI 연습</span></a>
 <a class="card" href="cuda/index.html"><b>CUDA 프로그래밍 완전 정복</b><span>GPU 병렬 프로그래밍 10레슨</span></a>
 <a class="card" href="invest/index.html"><b>주식·부동산 스터디</b><span>주식 12레슨 + 부동산 12레슨 · 기초부터 전문가까지</span></a>
+</div>
+</section>
 <footer>CUDA를 뺀 모든 책에 퀘스트 모드(오늘 할 일·별·오답노트·복습·보스전·속성 과외)가 들어 있습니다.</footer>
 </main>
 <script>
-/* AI 하루 수업: 접으면 가장 새 수업 하나, 펴면 최근 14개 */
+/* 처음에는 모두 펴 둔다. 접은 묶음만 이 브라우저에 기억한다. 수업은 최근 14개까지, 나머지는 단추로 연다 */
 {
-const $=i=>document.getElementById(i),KEY='study-daily-open-v1';
-let open=false,all=false,days=[];
-try{open=localStorage.getItem(KEY)==='1'}catch{}
+const $=i=>document.getElementById(i),KEY='study-home-shut-v1',secs=[...document.querySelectorAll('section')];
+let shut={},all=false,days=[];
+try{shut=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
+const live=()=>secs.filter(s=>!s.hidden),allShut=()=>live().every(s=>shut[s.id]);
 const draw=()=>{
-  const n=days.length,max=!open?1:all?n:14;
+  const n=days.length,max=all?n:14;
   $('days').replaceChildren(...days.slice(0,max).map(d=>{
     const t=new Date(d.date+'T00:00:00Z'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
     a.className='card';a.href='ai-daily/index.html#d-'+d.date;
     b.textContent=d.title;s.textContent=`${t.getUTCFullYear()}년 ${t.getUTCMonth()+1}월 ${t.getUTCDate()}일 (${'일월화수목금토'[t.getUTCDay()]})`;
     a.append(b,s);return a}));
   $('cnt').textContent=n;$('daily').hidden=!n;
-  $('fold').hidden=n<2;$('fold').textContent=open?'접기 ▲':'펴기 ▼';$('fold').setAttribute('aria-expanded',open);
-  $('more').hidden=!open||n<=max;$('more').textContent=`지난 수업 ${n-max}개 더 보기`};
-$('fold').onclick=()=>{open=!open;all=false;try{localStorage.setItem(KEY,open?'1':'0')}catch{}draw()};
+  $('more').hidden=!!shut.daily||n<=max;$('more').textContent=`지난 수업 ${n-max}개 더 보기`;
+  for(const s of secs){const off=!!shut[s.id],b=s.querySelector('.fold');s.querySelector('.list').hidden=off;b.textContent=off?'펴기 ▼':'접기 ▲';b.setAttribute('aria-expanded',!off);b.setAttribute('aria-label',s.querySelector('h2').firstChild.textContent+' '+b.textContent.slice(0,2))}
+  $('all').textContent=allShut()?'전체 펴기':'전체 접기'};
+const set=(list,on)=>{for(const s of list)if(on)shut[s.id]=1;else delete shut[s.id];try{localStorage.setItem(KEY,JSON.stringify(shut))}catch{}draw()};
+for(const s of secs)s.querySelector('.fold').onclick=()=>set([s],!shut[s.id]);
+$('all').onclick=()=>set(secs,!allShut());
 $('more').onclick=()=>{all=true;draw()};
+draw();
 fetch('ai-daily/days/index.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
   days=j.days.filter(d=>d&&/^\d{4}-\d\d-\d\d$/.test(d.date)&&typeof d.title==='string').sort((x,y)=>x.date<y.date?1:-1);draw()}).catch(()=>{});
 }
