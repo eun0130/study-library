@@ -20,7 +20,7 @@
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 집 주소가 "대한민국 서울 마포구 3번지 2층 201호"라고 합시다. 택배 기사님께는 전체 주소(절대 경로)를 말해야 합니다. 그런데 이미 3번지 앞에 와 있는 이웃에게는 "2층 201호"(상대 경로)만 말해도 됩니다.</p><p>컴퓨터도 같습니다. 지금 <span class="mono">/home/me/study</span> 에 있고 옆 폴더 <span class="mono">notes</span> 안의 <span class="mono">hi.txt</span> 를 보려면, 전체 주소 <span class="mono">/home/me/study/notes/hi.txt</span> 대신 <span class="mono">notes/hi.txt</span> 라고만 쓰면 됩니다. 이것이 곧 <b>상대 경로</b>입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 집 주소가 "대한민국 서울 마포구 3번지 2층 201호"라고 합시다. 택배 기사님께는 전체 주소(절대 경로)를 말해야 합니다. 그런데 이미 3번지 앞에 와 있는 이웃에게는 "2층 201호"(상대 경로)만 말해도 됩니다.</p><p>컴퓨터도 같습니다. 지금 <span class="mono">/home/me/study</span> 에 있고 그 안의 <span class="mono">notes</span> 폴더에 든 <span class="mono">hi.txt</span> 를 보려면, 전체 주소 <span class="mono">/home/me/study/notes/hi.txt</span> 대신 <span class="mono">notes/hi.txt</span> 라고만 쓰면 됩니다. 이것이 곧 <b>상대 경로</b>입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -106,7 +106,7 @@ cat notes/hi.txt</code></pre><span class="out">예상 결과: hello shell 과 se
         <li>복사하고 이름을 바꿉니다.
           <pre class="code"><code>cp notes/hi.txt notes/copy.txt
 mv notes/copy.txt notes/renamed.txt
-ls notes</code></pre><span class="out">예상 결과: hi.txt 와 renamed.txt 두 줄</span></li>
+ls notes</code></pre><span class="out">예상 결과: hi.txt 와 renamed.txt 두 개(터미널에서는 한 줄에 나란히 보이기도 함)</span></li>
         <li>줄 수를 세고, 위로 올라가 봅니다.
           <pre class="code"><code>wc -l notes/hi.txt
 cd ..

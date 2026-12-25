@@ -1,7 +1,7 @@
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 10 / 10</span></div>
   <h2>캡스톤: 재현 가능한 AI 프로젝트 폴더</h2>
-  <p class="hook">6개월 전의 내가 만든 프로젝트를 오늘 다시 돌려 보면 절반은 실패합니다. 어떤 파이썬 버전이었는지, 어떤 패키지를 깔았는지, 데이터는 어디서 받았는지 아무도(나도) 기억하지 못하기 때문입니다.</p>
+  <p class="hook">6개월 전의 내가 만든 프로젝트를 오늘 다시 돌려 보면 실패하는 일이 흔합니다. 어떤 파이썬 버전이었는지, 어떤 패키지를 깔았는지, 데이터는 어디서 받았는지 아무도(나도) 기억하지 못하기 때문입니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>AI 프로젝트의 가치는 "내 컴퓨터에서 한 번 돌았다"가 아니라 <b>남이, 또는 미래의 내가 같은 결과를 다시 얻을 수 있다</b>는 데 있습니다. 협업, 코드 리뷰, 배포, 논문 재현, 면접 포트폴리오 모두 이 능력을 요구합니다.</p><p>이 마지막 레슨은 새로운 지식을 더하지 않고 앞 아홉 레슨을 한 폴더에 묶습니다. 셸(레슨 1·2), Git(3·4), 노트북(5), API 키 관리(6), 설계(9)가 각자 어디에 들어가는지 보는 것이 목표입니다.</p></div>
@@ -144,8 +144,8 @@ source .venv/Scripts/activate
 pip install -r requirements.txt
 python src/train.py</code></pre><span class="out">예상 결과: 마지막 줄이 원래와 똑같이 {'seed': 42, 'slope': 2.996}</span></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> train.py 의 SEED 를 43 으로 바꾸고 다시 실행하면 값이 어떻게 변할까요? 그리고 requirements.txt 를 지우고 clone 한 곳에서 새 가상환경으로 실행하면 어떤 오류가 날까요?</p>
-      <details><summary>결과 확인</summary><p>실제로 이 순서대로 실행해 확인했습니다(Python 3.14, numpy 2.5.5, Git Bash). clone 한 곳에서도 기울기 2.996 이 똑같이 나왔고, requirements.txt 의 내용은 numpy==2.5.5 한 줄이었습니다(설치된 버전에 따라 다름). SEED 를 바꾸면 기울기가 3 근처에서 조금 다른 값으로 변합니다(정확한 값은 직접 확인). requirements 없이 새 가상환경에서 실행하면 ModuleNotFoundError: No module named 'numpy' 가 납니다.</p></details>
+      <p class="try"><b>바꿔 보기</b> train.py 의 SEED 를 43 으로 바꾸고 다시 실행하면 값이 어떻게 변할까요? 그리고 다른 이름으로 한 번 더 clone 해 새 가상환경을 만들고, requirements.txt 설치를 건너뛴 채 실행하면 어떤 오류가 날까요?</p>
+      <details><summary>결과 확인</summary><p>실제로 이 순서대로 실행해 확인했습니다(Python 3.14, numpy 2.5.5, Git Bash). clone 한 곳에서도 기울기 2.996 이 똑같이 나왔고, requirements.txt 의 내용은 numpy==2.5.5 한 줄이었습니다(설치된 버전에 따라 다름). SEED 를 바꾸면 기울기가 3 근처에서 조금 다른 값으로 변합니다(43 이면 2.964). 설치를 건너뛴 새 가상환경에서 실행하면 ModuleNotFoundError: No module named 'numpy' 가 납니다.</p></details>
     </div>
   </div>
 
