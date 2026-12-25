@@ -58,7 +58,7 @@
     <ul class="plain">
       <li><b>옛 버전 협상</b>: 서버가 요청한 판을 지원하면 같은 판으로, 아니면 자기가 지원하는 다른 판(보통 최신)으로 답합니다. 클라이언트가 그 판을 모르면 연결을 끊습니다.</li>
       <li><b>새 방식(2026-07-28)</b>: 모든 요청의 <code>params._meta</code>에 <code>io.modelcontextprotocol/protocolVersion</code>(필수), <code>io.modelcontextprotocol/clientCapabilities</code>(필수), <code>io.modelcontextprotocol/clientInfo</code>(권장)를 넣습니다. 서버가 그 판을 모르면 오류 코드 <code>-32022</code>(UnsupportedProtocolVersion)와 지원 판 목록을 돌려주고, 클라이언트는 목록에서 골라 다시 보냅니다. 미리 알고 싶으면 <code>server/discover</code>를 부릅니다(서버는 반드시 구현).</li>
-      <li><b>결과 종류와 되묻기(2026-07-28)</b>: 모든 결과에 <code>resultType</code>이 붙습니다. 보통은 <code>"complete"</code>입니다. 서버가 사용자 확인 같은 추가 정보가 필요하면 <code>"input_required"</code>와 필요한 항목(<code>inputRequests</code>)을 돌려주고, 클라이언트는 답(<code>inputResponses</code>)을 붙여 원래 요청을 다시 보냅니다. 서버가 먼저 요청을 보내던 옛 방식을 대신하는 이 흐름을 MRTR(Multi Round-Trip Requests, 여러 번 오가는 요청)이라 부릅니다. 옛 판 서버의 결과에 resultType이 없으면 complete로 봅니다.</li>
+      <li><b>결과 종류와 되묻기(2026-07-28)</b>: 모든 결과에 <code>resultType</code>이 붙습니다. 보통은 <code>"complete"</code>입니다. 서버가 사용자 확인 같은 추가 정보가 필요하면 <code>"input_required"</code>와 필요한 항목(<code>inputRequests</code>)을 돌려주고, 클라이언트는 답(<code>inputResponses</code>)과, 서버가 함께 준 <code>requestState</code>가 있으면 그것도 그대로 붙여 같은 내용의 요청을 <b>새 id</b>로 다시 보냅니다. 서버가 먼저 요청을 보내던 옛 방식을 대신하는 이 흐름을 MRTR(Multi Round-Trip Requests, 여러 번 오가는 요청)이라 부릅니다. 옛 판 서버의 결과에 resultType이 없으면 complete로 봅니다.</li>
     </ul>
     <pre class="code">→ {"jsonrpc":"2.0","id":2,"method":"tools/call",
    "params":{"name":"get_weather",
@@ -82,7 +82,7 @@
       <tr><td class="id">메시지 단위</td><td>줄바꿈으로 구분, 메시지 안에 줄바꿈 금지</td><td>메시지마다 HTTP POST, 답은 JSON 또는 SSE 스트림</td></tr>
       <tr><td class="id">주의</td><td>stdout에는 MCP 메시지만. 로그는 stderr</td><td>Origin 헤더 검사, 로컬이면 127.0.0.1에만 바인딩</td></tr>
     </table></div>
-    <p>2026-07-28 판의 Streamable HTTP POST에는 <code>MCP-Protocol-Version</code>, <code>Mcp-Method</code> 헤더가 들어가고, tools/call·resources/read·prompts/get에는 <code>Mcp-Name</code>도 붙습니다. 헤더 값이 본문과 다르면 서버는 400과 <code>-32020</code>(HeaderMismatch)로 거절합니다.</p>
+    <p>2026-07-28 판의 Streamable HTTP POST에는 <code>Accept</code>(application/json과 text/event-stream 둘 다), <code>MCP-Protocol-Version</code>, <code>Mcp-Method</code> 헤더가 들어가고, tools/call·resources/read·prompts/get에는 <code>Mcp-Name</code>도 붙습니다. 헤더 값이 본문과 다르면 서버는 400과 <code>-32020</code>(HeaderMismatch)로 거절합니다.</p>
     <details class="proc"><summary><span class="pid">A1</span><span class="pn">원격 서버 인증(OAuth) 흐름 개요</span></summary><div class="pbody">
       <ol class="plain">
         <li>클라이언트가 토큰 없이 요청 → 서버가 <code>401</code>과 <code>WWW-Authenticate</code> 헤더(보호 자원 메타데이터 주소, 필요한 scope)를 돌려줍니다.</li>
@@ -112,7 +112,7 @@
 ④ {"jsonrpc":"2.0","id":5,"error":
     {"code":-32602,"message":"Unknown tool: echo"}}
 ⑤ {"jsonrpc":"2.0","id":4,"result":
-    {"resultType":"complete","tools":[]}}</pre></li>
+    {"resultType":"complete","tools":[]}}</pre>연습용으로 줄인 모양입니다. 2026-07-28 판의 실제 메시지에는 요청(①③)에 <code>_meta</code>가, 목록 결과(⑤)에 <code>ttlMs</code>와 <code>cacheScope</code>가 꼭 들어갑니다(2026-12-25 확인).</li>
         <li>줄마다 요청·응답·알림 중 무엇인지 적습니다. 기준은 <code>method</code>와 <code>id</code>가 있는지입니다.<span class="out">예상 결과: 요청 2개, 응답 2개, 알림 1개</span></li>
         <li>응답을 같은 id의 요청과 선으로 잇습니다.<span class="out">예상 결과: ①-⑤, ③-④</span></li>
         <li>④가 프로토콜 오류인지 도구 실행 오류(isError)인지 적습니다.</li>
@@ -125,7 +125,7 @@
   <div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
     <p class="pt">메시지 분류기와 버전 협상 흉내 내기</p>
     <p class="pm">휴대폰에서는 파이썬을 바로 실행하기 어렵습니다 · PC에서 파일로 저장해 <code>python 파일.py</code>로 실행(표준 라이브러리만 사용)</p>
-    <p><b>예시 1</b> 받은 줄이 요청·응답·알림 중 무엇인지 기계적으로 가르기</p>
+    <p><b>예시 1</b> 받은 줄이 요청·응답·알림 중 무엇인지 기계적으로 가르기 (줄은 옛 2025-11-25 판 모양을 짧게 줄인 것)</p>
     <pre class="code">import json
 
 msgs = [
@@ -278,7 +278,7 @@ print(modern_request("1900-01-01"))</pre>
   </div>
 
   <div class="blk"><div class="lab">조금 더 깊이: 최소 서버에서 연결까지</div>
-    <p><b>1. 설치</b> Python 3.10 이상에서(PyPI 표기 기준. 2026-12 기준 최신은 2.3.0, 2026-10-02) <code>pip install "mcp[cli]"</code>(또는 <code>uv add "mcp[cli]"</code>). <code>[cli]</code>는 <code>mcp dev</code>·<code>mcp run</code> 명령을 함께 깝니다.</p>
+    <p><b>1. 설치</b> Python 3.11 이상에서(PyPI 표기 기준, 2026-12-25 확인. 최신은 2026-12-23에 나온 2.4.1이고, 3.10에서는 2.3.0까지 설치됩니다) <code>pip install "mcp[cli]"</code>(또는 <code>uv add "mcp[cli]"</code>). <code>[cli]</code>는 <code>mcp dev</code>·<code>mcp run</code> 명령을 함께 깝니다.</p>
     <p><b>2. 서버 코드</b> (SDK v2 기준, 실행 확인 못 함: 이 학습서 작성 환경에 SDK를 설치하지 않았습니다)</p>
     <pre class="code">from mcp.server import MCPServer
 
@@ -373,7 +373,7 @@ claude mcp get notes   # 한 서버 자세히
 
   <div class="blk"><div class="lab">모바일 실습 노트</div><div class="sim">
     <p class="pt">표준 라이브러리만으로 만든 미니 JSON-RPC 디스패처</p>
-    <p class="pm">휴대폰에서는 하위 프로세스·stdin을 다루기 어렵습니다 · PC에서 아래를 <code>l6a.py</code>로 저장해 <code>python l6a.py</code>(stdin으로 받으려면 <code>python l6a.py stdin</code>). MCP 전체가 아니라 tools/list·tools/call 모양만 흉내 낸 학습용 코드입니다.</p>
+    <p class="pm">휴대폰에서는 하위 프로세스·stdin을 다루기 어렵습니다 · PC에서 아래를 <code>l6a.py</code>로 저장해 <code>python l6a.py</code>(stdin으로 받으려면 <code>python l6a.py stdin</code>). MCP 전체가 아니라 tools/list·tools/call 모양만 흉내 낸 학습용 코드입니다. 2026-07-28 판이 요청마다 요구하는 <code>_meta</code>와 그 검사, <code>server/discover</code>는 뺐습니다.</p>
     <p><b>예시 1</b> 정상 흐름: 도구 목록을 묻고 add를 부르기</p>
     <pre class="code">import json
 
@@ -395,7 +395,8 @@ def text(t, err=False):
             "content": [{"type": "text", "text": t}]}
 
 def tools_list(params):
-    return {"resultType": "complete", "tools": TOOLS}
+    return {"resultType": "complete", "tools": TOOLS,
+            "ttlMs": 300000, "cacheScope": "public"}
 
 def tools_call(params):
     if params.get("name") != "add":
@@ -453,12 +454,13 @@ if __name__ == "__main__":
     <ol class="walk">
       <li><code>METHODS = {...}</code> 메서드 이름 → 처리 함수 표. 디스패처(dispatcher, 요청을 담당 함수로 나눠 보내는 곳)의 핵심입니다.</li>
       <li><code>if "id" not in msg: return None</code> 알림에는 답하지 않는다는 JSON-RPC 규칙입니다.</li>
+      <li><code>"ttlMs": 300000, "cacheScope": "public"</code> 이 목록을 5분(300,000밀리초) 동안 다시 묻지 않고 써도 되고, 누구에게나 같은 목록이라는 표시입니다. 2026-07-28 판의 목록 결과에 꼭 넣습니다.</li>
       <li><code>raise RpcError(-32602, ...)</code> 없는 도구는 프로토콜 오류(Invalid params)로 답합니다. MCP 사양의 tools 오류 예시와 같은 코드입니다.</li>
       <li><code>text(..., err=True)</code> 인자 형식이 틀린 실행 실패는 result 안의 isError로 돌려줍니다.</li>
       <li><code>separators=(",", ":")</code> 공백 없이 한 줄로 찍습니다. stdio에서는 메시지 안에 줄바꿈이 있으면 안 됩니다.</li>
     </ol>
     <p class="ask"><b>결과 예측</b> 출력은 몇 줄이고, 둘째 줄의 <code>text</code> 값은 무엇일까요?</p>
-    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">{"jsonrpc":"2.0","id":1,"result":{"resultType":"complete","tools":[{"name":"add","description":"두 정수를 더한다","inputSchema":{"type":"object","properties":{"a":{"type":"integer"},"b":{"type":"integer"}},"required":["a","b"]}}]}}
+    <details><summary>정답과 해설</summary><div class="simout"><b>실행 결과</b><pre class="code">{"jsonrpc":"2.0","id":1,"result":{"resultType":"complete","tools":[{"name":"add","description":"두 정수를 더한다","inputSchema":{"type":"object","properties":{"a":{"type":"integer"},"b":{"type":"integer"}},"required":["a","b"]}}],"ttlMs":300000,"cacheScope":"public"}}
 {"jsonrpc":"2.0","id":2,"result":{"resultType":"complete","isError":false,"content":[{"type":"text","text":"5"}]}}</pre></div><p>해설: 요청 두 개에 응답 두 줄입니다. 결과 숫자 5도 content 안에서는 문자열 "5"입니다. 사양은 구조화된 값이 필요하면 structuredContent를 따로 쓰라고 합니다. stdin 모드로 <code>{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"add","arguments":{"a":40,"b":2}}}</code>를 넣으면 id 7, text "42"가 돌아오는 것도 실행해 확인했습니다.</p></details>
     <hr>
     <p><b>예시 2</b> 실패 다섯 가지를 한 번에 넣기 (<code>l6b.py</code>, 같은 폴더에 l6a.py 필요)</p>
@@ -490,7 +492,7 @@ serve([
     <p><b>예시 3</b> 훅의 정답: stdout 오염을 클라이언트 쪽에서 보기 (<code>l6c.py</code>)</p>
     <pre class="code">import json
 
-# 서버가 stdout 으로 낸 줄들(가상). 둘째 줄이 print 디버그
+# 서버가 stdout 으로 낸 줄들(가상, 짧게 줄임). 둘째 줄이 print 디버그
 stdout_lines = [
     '{"jsonrpc":"2.0","id":1,"result":{"tools":[]}}',
     '디버그: add 호출됨',
@@ -624,7 +626,7 @@ OK  id = 2</pre></div><p>해설: 이 장난감 클라이언트는 깨진 줄을 
       <tr><td class="id">약점</td><td>이름을 모르면 못 찾음, 여러 번 왕복</td><td>색인 갱신 비용, 코드가 외부 색인으로 나갈 수 있음</td></tr>
     </table></div>
     <p>예를 들어 Claude Code는 파일 읽기·이름 패턴 찾기·문자열 검색 도구로 그때그때 찾고, Cursor는 문서에 코드베이스 색인 기능을 설명합니다(2026-11 기준). 검색과 임베딩의 원리는 <a href="rag.html#l4">RAG 레슨 4</a>를 보세요.</p>
-    <p><b>프로젝트 지침 파일</b> (Claude Code·Antigravity·Codex는 2026-12 공식 문서 확인, Copilot·Cursor는 2026-11 기준)</p>
+    <p><b>프로젝트 지침 파일</b> (2026-12 공식 문서 확인)</p>
     <div class="tbl"><table>
       <tr><th>도구</th><th>지침 파일</th></tr>
       <tr><td class="id">Claude Code</td><td>CLAUDE.md. CLAUDE.md가 없고 AGENTS.md만 있으면 AGENTS.md를 읽음(v2.1.277 이상)</td></tr>
@@ -638,7 +640,7 @@ OK  id = 2</pre></div><p>해설: 이 장난감 클라이언트는 깨진 줄을 
     <p><b>권한과 샌드박스</b></p>
     <ul class="plain">
       <li><b>Codex CLI</b>: 샌드박스 모드 <code>read-only</code>(읽기만), <code>workspace-write</code>(작업 폴더 안 편집·일상 명령, 네트워크는 기본 꺼짐), <code>danger-full-access</code>(제한 없음)와 승인 정책(<code>approval_policy</code>)을 조합합니다. 사람 없이 한 번 돌리는 <code>codex exec</code>는 기본이 읽기 전용이라, 고치게 하려면 <code>--sandbox workspace-write</code>를 줍니다(2026-12 공식 문서 확인).</li>
-      <li><b>Claude Code</b>: 설정 파일(settings.json)의 권한 규칙으로 도구·명령을 허용(allow)·확인(ask)·거부(deny)하고, 거부 규칙이 허용보다 우선합니다. 여기에 <b>권한 모드</b>가 겹칩니다(2026-12 기준): 매번 묻는 수동(Manual), 파일 편집만 자동 허용, 먼저 조사하고 계획만 내는 계획(plan), 분류기 모델이 행동마다 위험을 판정해 위험한 것만 막는 <b>자동(auto)</b>, 거의 다 통과시키는 bypassPermissions. 새 터미널·VS Code 세션은 자동 모드로 시작합니다. 공식 문서는 자동 모드가 안전을 보장하지 않는다고 밝히고, 예외 없는 금지는 거부 규칙이나 훅에 두라고 합니다. 거부 규칙은 어느 모드에서도 유지됩니다. 운영체제 수준 격리는 <code>/sandbox</code>로 켭니다(macOS·Linux·WSL2).</li>
+      <li><b>Claude Code</b>: 설정 파일(settings.json)의 권한 규칙으로 도구·명령을 허용(allow)·확인(ask)·거부(deny)하고, 거부 규칙이 허용보다 우선합니다. 여기에 <b>권한 모드</b> 여섯이 겹칩니다(2026-12-25 확인): 작업 폴더 읽기와 읽기 전용 명령 말고는 묻는 수동(Manual), 작업 폴더의 편집과 mkdir·mv·cp·rm 같은 파일 명령까지 묻지 않는 acceptEdits, 먼저 조사하고 계획만 내는 계획(plan), 분류기 모델이 행동마다 위험을 판정해 위험한 것을 막는 <b>자동(auto)</b>, 미리 허용하지 않은 일은 묻지 않고 거절하는 dontAsk, 거의 다 통과시키는 bypassPermissions. v2.1.283부터 새 터미널·VS Code 세션은 조직이나 설정에서 꺼 두지 않았다면 자동 모드로 시작하고, 한 번 돌리고 끝내는 <code>claude -p</code>는 수동으로 시작합니다. 공식 문서는 자동 모드가 안전을 보장하지 않는다고 밝히고, 예외 없는 금지는 거부 규칙이나 훅에 두라고 합니다. 거부 규칙은 어느 모드에서도 유지됩니다. 운영체제 수준 격리는 <code>/sandbox</code>로 켭니다(macOS·Linux·WSL2).</li>
       <li><b>원칙</b>: 되돌릴 수 없는 일(삭제, 강제 push, 배포, 결제)과 비밀 파일(.env) 읽기는 막거나 사람이 확인합니다. 자세한 위협 모델은 <a href="#l11">레슨 11</a>.</li>
     </ul>
     <p><b>확장 장치</b></p>
@@ -709,7 +711,7 @@ print(search("쿠폰 할인"))</pre>
 RULES = {
     "deny":  ["rm -rf *", "git push --force*", "cat .env*"],
     "ask":   ["git push*", "pip install *"],
-    "allow": ["pytest*", "git status", "git diff*"],
+    "allow": ["pytest -q", "git status", "git diff"],
 }
 
 def decide(cmd):
@@ -734,6 +736,17 @@ ask   | git push origin main
 deny  | git push --force origin main
 deny  | cat .env
 ask   | curl http://x.example</pre></div><p>해설: 강제 push는 ask에도 맞지만 deny를 먼저 보므로 거부됩니다. 순서를 allow → deny로 바꾸면 위험한 명령이 넓은 허용 패턴에 먼저 걸려 통과할 수 있습니다. 문자열 패턴은 <code>git  push</code>(공백 두 칸)나 셸 별칭으로 우회될 수 있어서, 실제 도구는 샌드박스와 함께 씁니다.</p></details>
+    <p><b>진짜 규칙으로 옮길 때</b> 위 코드는 장난감입니다. Claude Code의 규칙은 <code>Bash(명령)</code> 모양이고, 별표가 없으면 글자가 똑같은 명령만 맞습니다(2026-12-25 공식 권한 문서 확인).</p>
+    <div class="tbl"><table>
+      <tr><th>규칙</th><th>판단</th><th>까닭</th></tr>
+      <tr><td><code>Bash(npm run build)</code> 허용</td><td>쓸 만함</td><td>이 명령 하나만 열립니다. 단, build가 무엇을 돌리는지는 읽어 봅니다</td></tr>
+      <tr><td>git diff 규칙을 안 씀</td><td>쓸 만함</td><td>작업 폴더 안의 읽기 전용 git 명령은 규칙이 없어도 대개 묻지 않습니다</td></tr>
+      <tr><td><code>Bash(git diff*)</code> 허용</td><td>피함</td><td>띄어쓰기가 없어 다른 프로그램을 띄우는 <code>git difftool</code>까지 맞습니다</td></tr>
+      <tr><td><code>Bash(git diff *)</code> 허용</td><td>피함</td><td>difftool은 빠지지만, 결과를 파일에 덮어쓰는 <code>--output=파일</code>이 맞습니다</td></tr>
+      <tr><td><code>Bash(git *)</code> 허용</td><td>피함</td><td>강제 push와 되돌리기까지 git 명령이 모두 열립니다</td></tr>
+      <tr><td><code>Bash(git push *)</code> 거부</td><td>겹쳐 씀</td><td>흔한 모양은 막지만 <code>git -C . push</code>는 못 막습니다. 샌드박스나 훅을 함께 씁니다</td></tr>
+    </table></div>
+    <p>보기만 하는 명령이라도 뒤에 붙는 옵션이 파일을 쓰거나 프로그램을 돌릴 수 있습니다. 그래서 허용은 <b>별표 없이 짧게</b> 적고, 모르는 모양은 묻게 둡니다.</p>
   </div></div>
 
   <div class="blk"><div class="lab">외우는 법</div>
@@ -750,7 +763,7 @@ ask   | curl http://x.example</pre></div><p>해설: 강제 push는 ask에도 맞
       <p>여러분은 팀장이고, 오늘 들어온 코딩 에이전트에게 "결제 모듈 버그 수정"을 맡깁니다. 허용·확인·거부 칸에 명령이나 행동을 두 개씩 넣고, 하나는 지침 파일이 아니라 훅으로 막아야 하는 이유를 적어 보세요.</p>
       <details><summary>힌트 1</summary><p>테스트 실행과 diff 보기는 자주 필요하고 되돌릴 수 있습니다.</p></details>
       <details><summary>힌트 2</summary><p>되돌릴 수 없는 것, 비밀이 새는 것, 바깥으로 나가는 것을 떠올리세요.</p></details>
-      <details class="ans"><summary>모범 답안</summary><p>허용: <code>pytest</code>, <code>git diff</code>. 확인: 의존성 설치, 브랜치 push. 거부: <code>.env</code>·결제 키 파일 읽기, 강제 push·운영 배포. 비밀 파일 읽기는 모델이 지침을 잊거나 저장소 안 글(주석·이슈)에 속아 시도할 수 있으므로, 지침 파일의 부탁이 아니라 권한 규칙이나 PreToolUse 훅으로 코드 수준에서 막아야 합니다.</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>허용: <code>pytest -q</code>, <code>git diff</code>(둘 다 별표 없이 그대로). 확인: 의존성 설치, 브랜치 push. 거부: <code>.env</code>·결제 키 파일 읽기, 강제 push·운영 배포. 비밀 파일 읽기는 모델이 지침을 잊거나 저장소 안 글(주석·이슈)에 속아 시도할 수 있으므로, 지침 파일의 부탁이 아니라 권한 규칙이나 PreToolUse 훅으로 코드 수준에서 막아야 합니다.</p></details>
     </div>
   </div>
 

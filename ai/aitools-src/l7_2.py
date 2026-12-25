@@ -4,7 +4,7 @@ import fnmatch
 RULES = {
     "deny":  ["rm -rf *", "git push --force*", "cat .env*"],
     "ask":   ["git push*", "pip install *"],
-    "allow": ["pytest*", "git status", "git diff*"],
+    "allow": ["pytest -q", "git status", "git diff"],
 }
 
 def decide(cmd):

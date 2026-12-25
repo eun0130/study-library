@@ -1,6 +1,6 @@
 import json
 
-# 서버가 stdout 으로 낸 줄들(가상). 둘째 줄이 print 디버그
+# 서버가 stdout 으로 낸 줄들(가상, 짧게 줄임). 둘째 줄이 print 디버그
 stdout_lines = [
     '{"jsonrpc":"2.0","id":1,"result":{"tools":[]}}',
     '디버그: add 호출됨',

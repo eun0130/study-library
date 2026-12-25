@@ -57,7 +57,7 @@
     </table></div>
     <p>평가는 토큰 정확도가 아니라 <b>개체 단위 F1</b> 로 합니다. 개체 전체의 구간과 종류가 모두 맞아야 정답이고, 대부분이 O 라서 토큰 정확도는 쉽게 높게 나오기 때문입니다.</p>
     <div class="formula">F1 = 2PR ÷ (P + R)<small>P 는 예측한 개체 중 맞은 비율(정밀도), R 은 실제 개체 중 찾은 비율(재현율).</small></div>
-    <p>실제 개체 10개 중 8개를 예측했고 그중 6개가 맞았다면 P = 6/8 = 0.75, R = 6/10 = 0.6, F1 = 2 × 0.75 × 0.6 ÷ 1.35 = 약 0.67 입니다.</p>
+    <p>실제 개체가 10개인데 모델이 8개를 표시했고, 그중 6개가 맞았다면 P = 6/8 = 0.75, R = 6/10 = 0.6, F1 = 2 × 0.75 × 0.6 ÷ 1.35 = 약 0.67 입니다.</p>
   </div>
 
   <div class="blk"><div class="lab">의미 검색과 평가</div>
@@ -173,7 +173,7 @@ print(ner("김민수 대리는 서울에서 일한다"))</code></pre>
       </div>
       <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. B 는 시작, I 는 안쪽, O 는 바깥입니다. 「시작·안·밖」으로 외우세요.</p></div>
     </div>
-    <div class="quiz"><p class="q"><small>Q2 중간</small>실제 개체 10개 중 8개를 예측했고 그중 6개가 맞았습니다. 정밀도와 재현율은?</p>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>실제 개체가 10개인데 모델이 8개를 표시했고, 그중 6개가 맞았습니다. 정밀도와 재현율은?</p>
       <div class="opts">
         <button class="opt" type="button" data-why="정밀도와 재현율이 뒤바뀌었습니다. 정밀도는 예측 8개 중 맞은 6개이므로 0.75 이고 재현율은 실제 10개 중 6개로 0.6 입니다.">정밀도 0.6, 재현율 0.75</button>
         <button class="opt" type="button" data-ok>정밀도 0.75, 재현율 0.6</button>

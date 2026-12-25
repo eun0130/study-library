@@ -38,14 +38,14 @@
     <p>디코드 한 단계 시간이 가중치 읽기에 묶여 배치 크기와 거의 무관하다고 가정하면(이상적인 단순화), 처리량은 배치 크기에 비례합니다.</p>
     <div class="formula">처리량(토큰/초) ≈ 배치 크기 ÷ 단계 시간<small>단계 시간 20밀리초이면 배치 1 은 50, 배치 32 는 약 1,600 토큰/초입니다. 실제로는 KV 읽기와 계산이 늘어 이보다 낮습니다.</small></div>
     <p>배치를 무한정 키울 수 없는 이유는 KV 캐시 메모리입니다.</p>
-    <div class="formula">최대 동시 요청 ≈ (GPU 메모리 × 사용률 − 가중치) ÷ 요청당 KV<small>vLLM 같은 엔진에서는 gpu-memory-utilization 옵션이 사용률(기본 약 0.9, 버전 확인)입니다.</small></div>
+    <div class="formula">최대 동시 요청 ≈ (GPU 메모리 × 사용률 − 가중치) ÷ 요청당 KV<small>vLLM 에서는 gpu-memory-utilization 옵션이 사용률입니다. 정하지 않으면 1.0(늘어나는 KV 캐시를 쓸 때. NVIDIA CUDA 와 AMD ROCm 의 기본)이고, 그 밖에는 0.92 입니다(2026-12-25 공식 문서 확인). 아래는 0.9 로 직접 정한 예입니다.</small></div>
     <p><b>가상 숫자</b>: GPU 80GB, 사용률 0.9 이면 72GB. 가중치 16GB 이면 KV 풀 56GB. 토큰당 KV 128KiB(층 32, KV 헤드 8, 헤드 차원 128, 16비트)이고 요청당 평균 2,048 토큰이면 요청당 약 0.27GB 라서 약 208개까지 동시 처리가 가능합니다.</p>
     <div class="tbl"><table>
-      <tr><th>방식</th><th>요청 4개(실제 길이 100, 300, 700, 1500 토큰)의 KV</th></tr>
+      <tr><th>방식</th><th>요청 4개의 KV</th></tr>
       <tr><td class="id">최대 길이 2048 로 미리 예약</td><td>4 × 2048 토큰 = 1,024 MiB</td></tr>
       <tr><td class="id">16토큰 블록으로 필요한 만큼</td><td>112 + 304 + 704 + 1504 = 2,624 토큰 = 328 MiB</td></tr>
     </table></div>
-    <p>블록으로 나누면 마지막 블록의 남는 자리 정도만 낭비되어 약 68% 의 메모리가 절약됩니다. 아낀 메모리만큼 더 많은 요청이 동시에 들어갑니다.</p>
+    <p>네 요청의 실제 길이는 100, 300, 700, 1500 토큰입니다. 블록으로 나누면 마지막 블록의 남는 자리 정도만 낭비되어 약 68% 의 메모리가 절약됩니다. 아낀 메모리만큼 더 많은 요청이 동시에 들어갑니다.</p>
   </div>
 
   <div class="blk"><div class="lab">지표와 엔진 고르기</div>
@@ -61,7 +61,7 @@
       <tr><td class="id">vLLM</td><td>PagedAttention, 연속 배칭, OpenAI 호환 서버, 폭넓은 모델 지원</td></tr>
       <tr><td class="id">SGLang</td><td>접두 공유(RadixAttention)와 구조화 출력에 강점</td></tr>
       <tr><td class="id">TensorRT-LLM</td><td>NVIDIA GPU 에 최적화. 설정과 빌드가 더 복잡</td></tr>
-      <tr><td class="id">TGI (Hugging Face)</td><td>한때 널리 쓰인 서빙 서버. 지금은 유지보수 모드(작은 버그 수정만, 공식 문서 2026-12 확인)라 새 배포는 vLLM 이나 SGLang 을 먼저 검토</td></tr>
+      <tr><td class="id">TGI (Hugging Face)</td><td>한때 널리 쓰인 서빙 서버. 2026년 3월 저장소가 보관(읽기 전용) 처리됨(2026-12-25 확인). 새 배포는 vLLM 이나 SGLang 을 먼저 검토</td></tr>
       <tr><td class="id">llama.cpp 서버 / Ollama</td><td>소규모, 로컬, CPU 혼합에 적합. 대량 동시 처리는 한계</td></tr>
     </table></div>
     <ul class="plain">
@@ -122,7 +122,7 @@ curl http://localhost:8000/v1/chat/completions \
   -d '{"model": "모델이름",
        "messages": [{"role": "user", "content": "안녕"}]}'</code></pre>
       <ol class="walk">
-        <li><code>--max-model-len 8192</code> 요청 하나가 쓸 수 있는 최대 토큰 수입니다. 작을수록 KV 예약이 줄어 더 많은 동시 요청이 가능합니다.</li>
+        <li><code>--max-model-len 8192</code> 요청 하나가 쓸 수 있는 최대 토큰 수입니다. 작을수록 한 요청이 쓸 수 있는 KV 의 상한이 줄어, 긴 요청이 몰려도 더 많이 버팁니다.</li>
         <li><code>--gpu-memory-utilization 0.90</code> GPU 메모리의 90% 까지 가중치와 KV 풀로 씁니다.</li>
         <li><code>/v1/chat/completions</code> OpenAI 호환 주소입니다. 클라이언트 코드의 주소만 바꾸면 됩니다.</li>
       </ol>
