@@ -1,0 +1,37 @@
+# 새벽 실행이 올린 수업(claude/ 브랜치의 ai-daily-inbox/)을 검사한 뒤 사이트에 넣는다
+name: ai-daily
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['ai-daily-inbox/**']
+permissions:
+  contents: write
+  pages: write
+concurrency: ai-daily
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: in, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: main, path: main, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: gh-pages, path: site}
+      # 검사 도구는 받은 브랜치가 아니라 main 의 것을 쓴다
+      - run: node main/.github/ai-daily.mjs in/ai-daily-inbox site/ai-daily/days main/ai-daily/tools/lesson.mjs
+      - name: 사이트에 반영
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git add ai-daily/days
+          if ! git diff --cached --quiet; then
+            git -c user.name=eun0130 -c user.email=eun0130@users.noreply.github.com commit -q -m "ai-daily: 새 수업"
+            git pull -q --rebase origin gh-pages
+            git push -q origin HEAD:gh-pages
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+          case "$BRANCH" in claude/ai-daily-*) git push -q origin --delete "$BRANCH";; esac

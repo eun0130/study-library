@@ -10,6 +10,7 @@ main 브랜치의 파일을 그대로 쓰되, HTML 안의 Claude 아티팩트 �
 """
 import os, posixpath, re, shutil, subprocess, sys, tempfile
 
+DAYS = "ai-daily/days"  # 수업 자료는 새벽 자동 올리기가 gh-pages 에 직접 넣는다. 그쪽이 최신이라 main 의 사본으로 덮지 않는다
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # 아티팩트 id 앞 6글자 → 저장소 안 경로
 MAP = {
@@ -50,7 +51,9 @@ def rewrite(doc, page):
 
 
 def build(out, only=()):
-    files = [f for f in git("ls-files").splitlines() if f != "ghpages.py"]
+    files = [f for f in git("ls-files").splitlines() if f != "ghpages.py" and not f.startswith(".github/")]
+    if os.path.exists(os.path.join(out, DAYS, "index.json")):
+        files = [f for f in files if not f.startswith(DAYS + "/")]
     if only:
         files = [f for f in files if f == ".gitignore" or any(f == o or f.startswith(o + "/") for o in only)]
         if files == [".gitignore"]:
@@ -95,6 +98,8 @@ def main():
                 continue
             p = os.path.join(wt, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+        if have and not only and git("ls-tree", "HEAD", DAYS, cwd=wt).strip():
+            git("checkout", "-q", "HEAD", "--", DAYS, cwd=wt)
         n, left = build(wt, only)
         print("files", n)
         for f, ls in left.items():

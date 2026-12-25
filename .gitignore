@@ -11,6 +11,8 @@
 !/cuda/
 !/invest/
 !/ai-daily/
+!/ai-daily-inbox/
+!/.github/
 /invest/_*
 !/ghpages.py
 !/.nojekyll
