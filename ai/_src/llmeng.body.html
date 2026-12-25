@@ -85,7 +85,7 @@
       <tr><td class="id">TensorFlow / Keras</td><td>Keras 는 compile·fit 중심 고수준 API. TensorFlow 는 TF Serving, TFLite(2024년 9월 LiteRT 로 이름이 바뀜) 같은 배포 도구가 강점</td></tr>
       <tr><td class="id">JAX</td><td>순수 함수 + grad/jit/vmap 변환. 구글 TPU 와 대규모 병렬 학습에서 많이 쓰임</td></tr>
     </table></div>
-    <p>Keras 3 는 TensorFlow 전용이 아닙니다. 백엔드로 JAX, TensorFlow, PyTorch 를 고를 수 있습니다(2026-11 기준, 버전 확인).</p>
+    <p>Keras 3 는 TensorFlow 전용이 아닙니다. 백엔드로 JAX, TensorFlow, PyTorch 를 고를 수 있습니다. MLX(애플 칩)와 OpenVINO(추론 전용)는 패키지를 따로 설치해 붙입니다(2026-12-25 확인).</p>
     <div class="tbl"><table>
       <tr><th>저장 형식</th><th>담는 것</th></tr>
       <tr><td class="id">state_dict (.pt)</td><td>PyTorch 가중치 딕셔너리. pickle 기반이라 믿는 파일만 불러옵니다</td></tr>
@@ -346,7 +346,7 @@ print(len(h.history["loss"]))</code></pre>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>top-k 는 후보 <b>개수</b>를 고정하고, top-p 는 후보 <b>누적 확률</b>을 고정합니다. 분포가 뾰족하면 top-p 는 후보가 1~2개로 줄고 top-k 는 여전히 k개를 남깁니다. 또 temperature 를 올리는 것과 top-p 를 올리는 것은 서로 다른 조절입니다(전자는 모양을 바꾸고 후자는 꼬리를 자릅니다).</div>
     <div class="trap"><b>자주 틀리는 함정</b>KV 캐시는 결과를 바꾸는 기법이 아니라 계산을 재사용하는 기법입니다. 캐시를 켜고 끄는 것만으로 답이 달라지면 구현 버그입니다. 다만 샘플링은 확률적이므로 시드가 같지 않으면 매번 다릅니다.</div>
-    <div class="note"><b>API 에서는 못 바꾸는 모델도 있습니다 (2026-12 확인)</b> 추론(reasoning) 중심 상용 모델은 temperature·top_p 를 기본값 말고는 받지 않거나 무시하는 경우가 늘었습니다. 예: OpenAI GPT-5 계열은 추론 강도 설정에 따라 기본값 외에는 오류가 난다는 보고가 많고, Anthropic Claude Opus 4.7 이관 안내도 이 값들을 요청에서 빼라고 합니다(개발자 포럼과 이관 안내 기준, 쓰는 모델의 API 문서 확인). 이런 모델은 지시문과 추론 강도 설정으로 조절합니다. 직접 돌리는 오픈 모델(레슨 5, 8, 9)은 이 레슨대로 조절됩니다. 또 temperature 0 이라도 API 응답이 매번 완전히 같다는 보장은 없으니 재현이 필요하면 결과를 저장해 두세요.</div>
+    <div class="note"><b>API 에서는 못 바꾸는 모델도 있습니다 (2026-12-25 확인)</b> 추론(reasoning) 중심 상용 모델은 temperature·top_p 를 기본값 말고는 받지 않거나 무시하는 경우가 늘었습니다. 예: OpenAI 의 GPT-5.4 안내는 temperature·top_p 를 추론 강도가 none 일 때만 받고, 다른 강도나 처음 나온 gpt-5 에서는 오류를 낸다고 적습니다. Anthropic 의 Claude 4.7 이후 모델은 기본값 밖의 값에 오류를 내고, 2026-10-21 판 API 는 모든 모델에서 이 값들을 받지 않습니다(두 회사 공식 문서 기준, 쓰는 모델의 문서 확인). 이런 모델은 지시문과 추론 강도 설정으로 조절합니다. 직접 돌리는 오픈 모델(레슨 5, 8, 9)은 이 레슨대로 조절됩니다. 또 temperature 0 이라도 API 응답이 매번 완전히 같다는 보장은 없으니 재현이 필요하면 결과를 저장해 두세요.</div>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
@@ -526,7 +526,7 @@ b: 실행마다 조금씩 다른 문장</pre></div><p>해설: 탐욕 디코딩�
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 한 회사 챗봇이 매번 8,000 토큰의 사내 규정집을 앞에 붙이고 질문(평균 500 토큰)을 보냅니다. 하루 10번 물으면 규정집 8,000 토큰을 10번 새로 읽는 셈입니다.</p><p>규정집을 항상 맨 앞에 똑같이 두고 캐싱을 켜면, 첫 번째만 처리하고 나머지 9번은 재사용 요금(기본 단가의 약 0.1배, 모델마다 다름)이 붙습니다. 이것이 곧 <b>프롬프트 캐싱</b> 입니다. 단, 규정집 중간 한 줄만 바뀌어도 그 뒤는 다시 처리됩니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 한 회사 챗봇이 매번 8,000 토큰의 사내 규정집을 앞에 붙이고 질문(평균 500 토큰)을 보냅니다. 하루 10번 물으면 규정집 8,000 토큰을 10번 새로 읽는 셈입니다.</p><p>규정집을 항상 맨 앞에 똑같이 두고 캐싱을 켜면, 첫 번째만 처리하고 나머지 9번은 재사용 요금(여기서는 기본 단가의 0.1배로 셈, 모델마다 다름)이 붙습니다. 이것이 곧 <b>프롬프트 캐싱</b> 입니다. 단, 규정집 중간 한 줄만 바뀌어도 그 뒤는 다시 처리됩니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -572,11 +572,12 @@ b: 실행마다 조금씩 다른 문장</pre></div><p>해설: 탐욕 디코딩�
   <div class="blk"><div class="lab">프롬프트 캐싱 손계산</div>
     <p>캐싱은 <b>접두사(prefix)가 완전히 같아야</b> 적중합니다. 앞에서부터 한 글자라도 다르면 그 지점 뒤는 다시 계산합니다. 그래서 고정 내용을 앞에, 자주 바뀌는 내용을 뒤에 둡니다.</p>
     <div class="tbl"><table>
-      <tr><th>항목 (Anthropic 공식 가격 문서, 2026-12 확인)</th><th>배율</th></tr>
-      <tr><td class="id">5분 캐시 쓰기</td><td>기본 입력 단가의 1.25배</td></tr>
-      <tr><td class="id">1시간 캐시 쓰기</td><td>기본 입력 단가의 2배</td></tr>
-      <tr><td class="id">캐시 읽기(적중)</td><td>기본 입력 단가의 0.1배 (대부분 모델)</td></tr>
+      <tr><th>항목</th><th>기본 입력 단가의 몇 배</th></tr>
+      <tr><td class="id">5분 캐시 쓰기</td><td>1.25배</td></tr>
+      <tr><td class="id">1시간 캐시 쓰기</td><td>2배</td></tr>
+      <tr><td class="id">캐시 읽기(적중)</td><td>0.025~0.1배</td></tr>
     </table></div>
+    <p>Anthropic 공식 가격 문서의 값입니다(2026-12-25 확인). 읽기 배율은 모델마다 다릅니다. Fable 5.2·5.1 은 0.025배, Opus 5.6·5.5 와 Sonnet 5.6·5.5 는 0.05배, 따로 정하지 않은 모델은 0.1배입니다. 이 책은 0.1배로 계산합니다.</p>
     <p>업체마다 조건이 다르고 자동 적용하는 곳도 있으니 사용하는 모델의 공식 가격표와 캐시 조건(최소 길이, 유지 시간)을 확인하세요. 이 책은 숫자를 외우지 않고 계산하는 법을 다룹니다.</p>
     <div class="formula">평균 비용 비율 = (1.25 P + N + (k−1)(0.1 P + N)) ÷ (k (P + N))<small>P 는 캐시되는 접두 토큰, N 은 매번 새로 붙는 토큰, k 는 같은 접두로 부른 횟수입니다.</small></div>
     <p>P = 8,000, N = 500, 기본 단가 100만 토큰당 3달러(가상)로 10번 부르면 캐시 없이 10 × 8,500 × 3 ÷ 1,000,000 = 0.255 달러, 캐시를 쓰면 약 0.0666 달러입니다. k 가 1, 2, 3 일 때 비율은 약 1.24, 0.69, 0.51 로, 두 번째 호출부터 이득이 시작됩니다.</p>
@@ -733,7 +734,7 @@ print(r.usage)</code></pre>
   <h2>오픈소스 LLM 지도</h2>
   <p class="hook">「오픈소스 모델」이라고 불리는 모델 중 상당수는 사실 소스(학습 데이터와 코드)는 열지 않고 가중치 파일만 공개합니다. 이 차이를 모르고 회사 제품에 넣었다가 법무팀에서 멈추는 일이 생깁니다.</p>
 
-  <p class="note">먼저 읽기: <a href="llm.html#l2">llm.html#l2</a> 에서 오픈 가중치와 폐쇄형 API 의 큰 차이를, <a href="aitools.html#l12">aitools.html#l12</a> 에서 상용 LLM 별 강점 지도를 봤습니다. 여기서는 오픈 모델을 고를 때의 판단 순서, 라이선스 읽는 법, 모델 카드 보는 법을 다룹니다. 모델 이름과 버전은 자주 바뀌므로 이 레슨은 이름보다 고르는 기준을 외웁니다.</p>
+  <p class="note">먼저 읽기: <a href="llm.html#l2">llm.html#l2</a> 에서 오픈 가중치와 폐쇄형 API 의 큰 차이를, <a href="aitools.html#l12">aitools.html#l12</a> 에서 상용 LLM 별 기능 지도를 봤습니다. 여기서는 오픈 모델을 고를 때의 판단 순서, 라이선스 읽는 법, 모델 카드 보는 법을 다룹니다. 모델 이름과 버전은 자주 바뀌므로 이 레슨은 이름보다 고르는 기준을 외웁니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
     <div class="why-box"><p>오픈 모델은 내 서버에서 돌려 데이터를 밖으로 보내지 않고, 미세조정도 마음대로 할 수 있습니다. 대신 어떤 모델이 내 목적과 라이선스와 하드웨어에 맞는지 내가 직접 판단해야 합니다. 이름이 유명하다는 이유로 고르면 비용이나 법적 문제로 돌아옵니다.</p></div>
@@ -839,7 +840,7 @@ for name, b, lic, ctx in cands:
       </ol>
       <p class="try"><b>바꿔 보기</b> <code>bytes_per</code> 를 1(8비트)로 바꾸면 C-32B 는 38.4 가 되어 24GB 에 들어가지 않습니다.</p>
       <p class="try"><b>바꿔 보기</b> <code>need_ctx</code> 를 4,000 으로 낮추면 A-7B 는 통과합니다. 요구 사항이 후보를 바꿉니다.</p>
-      <details><summary>결과 확인</summary><p>순서가 중요합니다. 라이선스와 메모리와 문맥 길이 중 하나라도 어기면 탈락이고, 남은 후보만 내 데이터로 평가합니다. D 는 라이선스 때문에 상업 서비스에는 쓸 수 없으므로 사내 실험용으로만 두거나 라이선스 문의를 합니다. (실행 확인)</p></details>
+      <details><summary>결과 확인</summary><p>순서가 중요합니다. 라이선스와 메모리와 문맥 길이 중 하나라도 어기면 탈락이고, 남은 후보만 내 데이터로 평가합니다. D 는 라이선스 때문에 상업 서비스에는 쓸 수 없으므로 라이선스가 허용하는 범위의 실험에만 쓰거나(사내 이용도 막는 경우가 있어 원문 확인) 라이선스 문의를 합니다. (실행 확인)</p></details>
     </div>
   </div>
 
@@ -1170,7 +1171,7 @@ y = model.generate(**x, max_new_tokens=20)</code></pre>
     <ul class="more">
       <li><b>Trainer 와 PEFT</b> 작은 데이터로 미세조정하는 도구입니다. <a href="llm.html#l7">llm.html#l7</a> 과 이어집니다.</li>
       <li><b>accelerate 와 device_map</b> 큰 모델을 여러 장치에 나눠 올리는 방법입니다.</li>
-      <li><b>Text Generation Inference(TGI)</b> Hub 모델을 서버로 띄우는 Hugging Face 의 도구입니다. 지금은 유지보수 모드라 새로 시작한다면 <a href="#l9">레슨 9</a> 의 엔진 표를 보고 고르세요.</li>
+      <li><b>Text Generation Inference(TGI)</b> Hub 모델을 서버로 띄우는 Hugging Face 의 도구입니다. 저장소가 2026년 3월 보관(읽기 전용) 처리되어 더는 고쳐지지 않습니다(2026-12-25 확인). 새로 시작한다면 <a href="#l9">레슨 9</a> 의 엔진 표를 보고 고르세요.</li>
       <li><b>모델 카드 작성</b> 내가 만든 모델을 Hub 에 올릴 때 쓰는 카드 항목입니다.</li>
     </ul>
   </div>
@@ -1238,7 +1239,7 @@ y = model.generate(**x, max_new_tokens=20)</code></pre>
     </table></div>
     <p>평가는 토큰 정확도가 아니라 <b>개체 단위 F1</b> 로 합니다. 개체 전체의 구간과 종류가 모두 맞아야 정답이고, 대부분이 O 라서 토큰 정확도는 쉽게 높게 나오기 때문입니다.</p>
     <div class="formula">F1 = 2PR ÷ (P + R)<small>P 는 예측한 개체 중 맞은 비율(정밀도), R 은 실제 개체 중 찾은 비율(재현율).</small></div>
-    <p>실제 개체 10개 중 8개를 예측했고 그중 6개가 맞았다면 P = 6/8 = 0.75, R = 6/10 = 0.6, F1 = 2 × 0.75 × 0.6 ÷ 1.35 = 약 0.67 입니다.</p>
+    <p>실제 개체가 10개인데 모델이 8개를 표시했고, 그중 6개가 맞았다면 P = 6/8 = 0.75, R = 6/10 = 0.6, F1 = 2 × 0.75 × 0.6 ÷ 1.35 = 약 0.67 입니다.</p>
   </div>
 
   <div class="blk"><div class="lab">의미 검색과 평가</div>
@@ -1354,7 +1355,7 @@ print(ner("김민수 대리는 서울에서 일한다"))</code></pre>
       </div>
       <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. B 는 시작, I 는 안쪽, O 는 바깥입니다. 「시작·안·밖」으로 외우세요.</p></div>
     </div>
-    <div class="quiz"><p class="q"><small>Q2 중간</small>실제 개체 10개 중 8개를 예측했고 그중 6개가 맞았습니다. 정밀도와 재현율은?</p>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>실제 개체가 10개인데 모델이 8개를 표시했고, 그중 6개가 맞았습니다. 정밀도와 재현율은?</p>
       <div class="opts">
         <button class="opt" type="button" data-why="정밀도와 재현율이 뒤바뀌었습니다. 정밀도는 예측 8개 중 맞은 6개이므로 0.75 이고 재현율은 실제 10개 중 6개로 0.6 입니다.">정밀도 0.6, 재현율 0.75</button>
         <button class="opt" type="button" data-ok>정밀도 0.75, 재현율 0.6</button>
@@ -1658,7 +1659,7 @@ m = AutoModelForCausalLM.from_pretrained(name,
       <tr><td class="id">일반 RAM(CPU)</td><td>용량은 크지만 대역폭이 낮아 느림</td></tr>
       <tr><td class="id">통합 메모리(예: 애플 실리콘)</td><td>CPU 와 GPU 가 한 메모리를 공유해 큰 모델도 비교적 올리기 쉬움</td></tr>
     </table></div>
-    <p>모델이 VRAM 에 다 안 들어가면 일부 층만 GPU 에 두고 나머지는 CPU 가 처리합니다. 느린 쪽이 전체 속도를 끌어내리므로 층 수를 하나씩 맞춰 보는 작업이 필요합니다.</p>
+    <p>모델이 VRAM 에 다 안 들어가면 일부 층만 GPU 에 두고 나머지는 CPU 가 처리합니다. 느린 쪽이 전체 속도를 끌어내립니다. 요즘 llama.cpp 는 층 수를 정하지 않으면 메모리에 맞춰 알아서 나눕니다. 직접 정하고 싶을 때만 <code>-ngl</code> 을 씁니다(2026-12-25 공식 저장소 확인). 몇 층이 올라갔는지는 로그에서 확인합니다.</p>
   </div>
 
   <div class="blk"><div class="lab">Ollama 와 llama.cpp 쓰는 법</div>
@@ -1670,11 +1671,18 @@ m = AutoModelForCausalLM.from_pretrained(name,
     <ul class="plain">
       <li><b>Ollama API</b> 서버는 기본으로 내 컴퓨터 안(127.0.0.1)의 11434 포트에서 듣습니다. <code>OLLAMA_HOST</code> 로 주소를 바꾸며, 바꾸면 외부에 노출될 수 있어 보안을 먼저 따집니다.</li>
       <li><b>컨텍스트 길이</b> <code>num_ctx</code> 설정(Modelfile 의 PARAMETER 나 API options)으로 정하고, 길수록 KV 캐시 메모리가 늘어납니다. 기본값은 버전에 따라 달라졌습니다. 2026-12 공식 문서(docs.ollama.com 의 context length 항목)는 VRAM 24GiB 미만이면 4k, 24~48GiB 면 32k, 48GiB 이상이면 256k 라고 적고, 서버 전체 기본은 환경 변수 <code>OLLAMA_CONTEXT_LENGTH</code> 로 바꿉니다. 흔한 그래픽카드에서는 기본이 4k 라서 긴 문서나 에이전트 작업은 넘치는 부분이 잘려 나가 「모델이 지시를 잊는」 것처럼 보입니다. 길이를 직접 정하고 <code>ollama ps</code> 로 확인하세요.</li>
-      <li><b>llama.cpp 옵션</b> GPU 에 올릴 층 수는 <code>-ngl</code>, 컨텍스트는 <code>-c</code> 로 정합니다(버전 확인). 서버는 OpenAI 방식 API 를 제공합니다.</li>
+      <li><b>llama.cpp 옵션</b> GPU 에 올릴 층 수는 <code>-ngl</code>(기본은 자동), 컨텍스트는 <code>-c</code> 로 정합니다(버전 확인). 서버는 OpenAI 방식 API 를 제공합니다.</li>
       <li><b>Modelfile</b> 기준 모델(FROM), 시스템 지시, 파라미터를 적어 나만의 설정 모델을 만드는 파일입니다.</li>
     </ul>
-    <div class="trap"><b>자주 틀리는 함정</b>모델이 VRAM 에 「들어간다」와 「쓸 만하게 돈다」는 다릅니다. 가중치만 들어가고 KV 캐시 자리가 없으면 긴 문맥에서 멈추거나 일부가 CPU 로 넘어가 급격히 느려집니다. 또 Ollama 는 llama.cpp 를 바탕으로 출발했지만 2025년 5월(v0.7)부터 멀티모달 모델용 자체 엔진을 따로 두기 시작했습니다(Ollama 블로그). 그래서 모델에 따라 내부 엔진이 다를 수 있고, 같은 GGUF 라도 설정(컨텍스트, 오프로딩)에 따라 속도가 달라집니다.</div>
-    <div class="trap"><b>자주 틀리는 함정</b>로컬 모델의 서버 포트를 외부로 열어 두면 인증 없이 누구나 모델을 쓸 수 있습니다. 로컬 실행은 데이터가 밖으로 나가지 않는다는 장점과 별개로 네트워크 노출 설정을 직접 책임져야 합니다. 또 Ollama 에는 2025년 9월부터 이름이 <code>-cloud</code> 로 끝나는 클라우드 모델이 있습니다. 명령은 같아도 계산은 ollama.com 서버에서 하므로 입력이 밖으로 나갑니다. 사내 자료를 다룰 때는 모델 이름을 확인하세요.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>모델이 VRAM 에 「들어간다」와 「쓸 만하게 돈다」는 다릅니다. 가중치만 들어가고 KV 캐시 자리가 없으면 긴 문맥에서 멈추거나 일부가 CPU 로 넘어가 급격히 느려집니다. 또 Ollama 는 llama.cpp 를 바탕으로 출발했지만 2025년 5월(v0.7)부터 멀티모달 모델용 자체 엔진을 따로 두기 시작했습니다. 2026년 6월의 0.30 에서는 llama.cpp 로 더 많은 GGUF 모델을 돌리게 했고, 애플 칩에는 MLX 엔진도 둡니다(Ollama 블로그, 2026-12-25 확인). 그래서 모델에 따라 내부 엔진이 다를 수 있고, 같은 GGUF 라도 설정(컨텍스트, 오프로딩)에 따라 속도가 달라집니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>로컬 모델의 서버 포트를 외부로 열어 두면 인증 없이 누구나 모델을 쓸 수 있습니다. 로컬 실행은 데이터가 밖으로 나가지 않는다는 장점과 별개로 네트워크 노출 설정을 직접 책임져야 합니다. </div>
+    <div class="trap"><b>자주 틀리는 함정</b>Ollama 로 돌린다고 모두 내 컴퓨터에서 도는 것은 아닙니다. 2025년 9월부터 클라우드 모델이 있습니다. 태그가 <code>:cloud</code> 이거나 <code>-cloud</code> 로 끝납니다(예: <code>gemma4:cloud</code>, <code>gemma4:31b-cloud</code>). 명령은 같아도 계산은 Ollama 의 서버에서 하므로 <strong>입력이 밖으로 나갑니다</strong>. 공식 문서는 입력을 저장하거나 학습에 쓰지 않는다고 하지만, 사내 자료라면 내보내도 되는지부터 따져야 합니다.</div>
+    <p><b>정말 내 컴퓨터에서 도는지 확인하기</b> (2026-12-25 공식 문서와 공식 저장소 코드 확인)</p>
+    <ul class="plain">
+      <li><b>크기</b> <code>ollama list</code> 의 SIZE 가 <code>-</code> 이면 내려받은 가중치가 없는 클라우드 모델입니다. 로컬 모델은 6.6GB 처럼 크기가 나옵니다.</li>
+      <li><b>주소</b> <code>ollama show 모델</code> 에 Remote model, Remote URL 줄이 나오면 다른 서버에서 돕니다. <code>ollama cp</code> 로 이름을 바꾼 모델도 있을 수 있으니 이름만 보지 않습니다.</li>
+      <li><b>끄기</b> 환경 변수 <code>OLLAMA_NO_CLOUD=1</code> 을 두거나 <code>~/.ollama/server.json</code> 에 <code>"disable_ollama_cloud": true</code> 를 적고 Ollama 를 다시 켭니다. 로그에 <code>Ollama cloud disabled: true</code> 가 나오면 꺼진 것입니다. 클라우드 모델과 웹 검색을 못 쓰게 됩니다.</li>
+    </ul>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
@@ -1855,14 +1863,14 @@ ollama ps</code></pre>
     <p>디코드 한 단계 시간이 가중치 읽기에 묶여 배치 크기와 거의 무관하다고 가정하면(이상적인 단순화), 처리량은 배치 크기에 비례합니다.</p>
     <div class="formula">처리량(토큰/초) ≈ 배치 크기 ÷ 단계 시간<small>단계 시간 20밀리초이면 배치 1 은 50, 배치 32 는 약 1,600 토큰/초입니다. 실제로는 KV 읽기와 계산이 늘어 이보다 낮습니다.</small></div>
     <p>배치를 무한정 키울 수 없는 이유는 KV 캐시 메모리입니다.</p>
-    <div class="formula">최대 동시 요청 ≈ (GPU 메모리 × 사용률 − 가중치) ÷ 요청당 KV<small>vLLM 같은 엔진에서는 gpu-memory-utilization 옵션이 사용률(기본 약 0.9, 버전 확인)입니다.</small></div>
+    <div class="formula">최대 동시 요청 ≈ (GPU 메모리 × 사용률 − 가중치) ÷ 요청당 KV<small>vLLM 에서는 gpu-memory-utilization 옵션이 사용률입니다. 정하지 않으면 1.0(늘어나는 KV 캐시를 쓸 때. NVIDIA CUDA 와 AMD ROCm 의 기본)이고, 그 밖에는 0.92 입니다(2026-12-25 공식 문서 확인). 아래는 0.9 로 직접 정한 예입니다.</small></div>
     <p><b>가상 숫자</b>: GPU 80GB, 사용률 0.9 이면 72GB. 가중치 16GB 이면 KV 풀 56GB. 토큰당 KV 128KiB(층 32, KV 헤드 8, 헤드 차원 128, 16비트)이고 요청당 평균 2,048 토큰이면 요청당 약 0.27GB 라서 약 208개까지 동시 처리가 가능합니다.</p>
     <div class="tbl"><table>
-      <tr><th>방식</th><th>요청 4개(실제 길이 100, 300, 700, 1500 토큰)의 KV</th></tr>
+      <tr><th>방식</th><th>요청 4개의 KV</th></tr>
       <tr><td class="id">최대 길이 2048 로 미리 예약</td><td>4 × 2048 토큰 = 1,024 MiB</td></tr>
       <tr><td class="id">16토큰 블록으로 필요한 만큼</td><td>112 + 304 + 704 + 1504 = 2,624 토큰 = 328 MiB</td></tr>
     </table></div>
-    <p>블록으로 나누면 마지막 블록의 남는 자리 정도만 낭비되어 약 68% 의 메모리가 절약됩니다. 아낀 메모리만큼 더 많은 요청이 동시에 들어갑니다.</p>
+    <p>네 요청의 실제 길이는 100, 300, 700, 1500 토큰입니다. 블록으로 나누면 마지막 블록의 남는 자리 정도만 낭비되어 약 68% 의 메모리가 절약됩니다. 아낀 메모리만큼 더 많은 요청이 동시에 들어갑니다.</p>
   </div>
 
   <div class="blk"><div class="lab">지표와 엔진 고르기</div>
@@ -1878,7 +1886,7 @@ ollama ps</code></pre>
       <tr><td class="id">vLLM</td><td>PagedAttention, 연속 배칭, OpenAI 호환 서버, 폭넓은 모델 지원</td></tr>
       <tr><td class="id">SGLang</td><td>접두 공유(RadixAttention)와 구조화 출력에 강점</td></tr>
       <tr><td class="id">TensorRT-LLM</td><td>NVIDIA GPU 에 최적화. 설정과 빌드가 더 복잡</td></tr>
-      <tr><td class="id">TGI (Hugging Face)</td><td>한때 널리 쓰인 서빙 서버. 지금은 유지보수 모드(작은 버그 수정만, 공식 문서 2026-12 확인)라 새 배포는 vLLM 이나 SGLang 을 먼저 검토</td></tr>
+      <tr><td class="id">TGI (Hugging Face)</td><td>한때 널리 쓰인 서빙 서버. 2026년 3월 저장소가 보관(읽기 전용) 처리됨(2026-12-25 확인). 새 배포는 vLLM 이나 SGLang 을 먼저 검토</td></tr>
       <tr><td class="id">llama.cpp 서버 / Ollama</td><td>소규모, 로컬, CPU 혼합에 적합. 대량 동시 처리는 한계</td></tr>
     </table></div>
     <ul class="plain">
@@ -1939,7 +1947,7 @@ curl http://localhost:8000/v1/chat/completions \
   -d '{"model": "모델이름",
        "messages": [{"role": "user", "content": "안녕"}]}'</code></pre>
       <ol class="walk">
-        <li><code>--max-model-len 8192</code> 요청 하나가 쓸 수 있는 최대 토큰 수입니다. 작을수록 KV 예약이 줄어 더 많은 동시 요청이 가능합니다.</li>
+        <li><code>--max-model-len 8192</code> 요청 하나가 쓸 수 있는 최대 토큰 수입니다. 작을수록 한 요청이 쓸 수 있는 KV 의 상한이 줄어, 긴 요청이 몰려도 더 많이 버팁니다.</li>
         <li><code>--gpu-memory-utilization 0.90</code> GPU 메모리의 90% 까지 가중치와 KV 풀로 씁니다.</li>
         <li><code>/v1/chat/completions</code> OpenAI 호환 주소입니다. 클라이언트 코드의 주소만 바꾸면 됩니다.</li>
       </ol>
@@ -2274,14 +2282,14 @@ print(out["text"])</code></pre>
     <li>GPT 는 디코더 전용. 인과 마스크로 미래를 가리고, 생성은 prefill 과 decode 두 단계. KV 캐시는 결과를 바꾸지 않고 계산을 재사용</li>
     <li>샘플링: temperature 는 분포 모양, top-k 는 후보 개수, top-p 는 누적 확률. 항상 최고 확률만 고르면 반복에 빠지기 쉽다</li>
     <li>컨텍스트: 입력 한도 = 창 − 출력 예약. 위치와 길이에 따라 정확도가 달라지고(Lost in the Middle), 고정 내용은 앞에 두어야 캐시가 맞는다</li>
-    <li>프롬프트 캐싱은 접두사 일치 기반. 쓰기 할증 약 1.25배, 읽기 약 0.1배(모델별 확인)로 두 번째 호출부터 이득</li>
+    <li>프롬프트 캐싱은 접두사 일치 기반. 쓰기 할증 약 1.25배, 읽기 0.025~0.1배(모델마다 다름, 이 책은 0.1배로 계산)로 두 번째 호출부터 이득</li>
     <li>오픈 웨이트는 가중치만, 오픈소스 AI 는 코드와 데이터 정보까지. 라이선스·사용 정책·파생물 조건을 버전별 원문으로 확인</li>
     <li>모델 고르기: 법적 조건 → 메모리 적합성 → 내 데이터 평가. MoE 는 메모리는 총 파라미터, 계산은 활성 파라미터 기준</li>
     <li>Hugging Face: pipeline = 전처리, 모델, 후처리. 토크나이저와 모델은 같은 저장소 짝. revision 고정, safetensors, trust_remote_code 주의</li>
     <li>NLP 과제: 분류, NER(BIO, 개체 단위 F1), 의미 검색(바이/크로스 인코더, 하이브리드). 규모가 크고 지연이 중요하면 작은 모델, 라벨이 없으면 LLM</li>
     <li>양자화: 그룹별 스케일, 이상치가 오차의 주범, 실효 비트 = 비트 + 16/그룹. 가중치 GB = 십억 × 비트 ÷ 8, KV 캐시는 따로 계산</li>
     <li>형식: bitsandbytes(즉석, QLoRA), GPTQ(보정 기반), AWQ(중요 채널 보호), GGUF(llama.cpp, CPU·GPU 혼합). 도구는 GPTQModel·llm-compressor 가 현행</li>
-    <li>로컬 실행: 메모리에 들어가는지, 속도 상한 = 대역폭 ÷ 토큰당 읽는 양. Ollama 는 llama.cpp 를 바탕으로 한 포장 도구(-cloud 모델은 로컬이 아님, 기본 컨텍스트 길이 확인)</li>
+    <li>로컬 실행: 메모리에 들어가는지, 속도 상한 = 대역폭 ÷ 토큰당 읽는 양. Ollama 는 llama.cpp 를 바탕으로 한 포장 도구(태그가 :cloud 이거나 -cloud 로 끝나는 모델은 로컬이 아님, ollama list 의 크기가 - 인지 확인. 기본 컨텍스트 길이도 확인)</li>
     <li>서빙: 연속 배칭(끝나면 바로 채움), PagedAttention(KV 블록 할당), 목표 지연(p95) 안에서 처리량 최대</li>
     <li>확산: x_t = √ᾱ·x_0 + √(1−ᾱ)·ε, ε 를 맞히도록 학습. 영상은 토큰 수 때문에 어텐션 비용이 제곱으로 증가. ASR 은 WER 로 평가</li>
   </ul>
@@ -2378,5 +2386,5 @@ print(out["text"])</code></pre>
 </main>
 
 <footer class="wrap">
-  <p>학습용 요약 자료입니다. 모델 이름, 라이선스, 가격, 라이브러리 API 와 명령은 2026년 11월 공식 자료 확인 기준(2026-12-13 재검수)이며 바뀌는 속도가 빠르므로 사용 전에 각 공식 문서와 모델 카드에서 다시 확인하세요. 작성일 2026-11-30. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
+  <p>학습용 요약 자료입니다. 모델 이름, 라이선스, 가격, 라이브러리 API 와 명령은 2026년 11월 공식 자료 확인 기준(2026-12-25 재검수)이며 바뀌는 속도가 빠르므로 사용 전에 각 공식 문서와 모델 카드에서 다시 확인하세요. 작성일 2026-11-30. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
 </footer>

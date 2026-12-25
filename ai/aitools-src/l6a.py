@@ -18,7 +18,8 @@ def text(t, err=False):
             "content": [{"type": "text", "text": t}]}
 
 def tools_list(params):
-    return {"resultType": "complete", "tools": TOOLS}
+    return {"resultType": "complete", "tools": TOOLS,
+            "ttlMs": 300000, "cacheScope": "public"}
 
 def tools_call(params):
     if params.get("name") != "add":

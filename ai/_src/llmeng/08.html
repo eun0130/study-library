@@ -43,7 +43,7 @@
       <tr><td class="id">일반 RAM(CPU)</td><td>용량은 크지만 대역폭이 낮아 느림</td></tr>
       <tr><td class="id">통합 메모리(예: 애플 실리콘)</td><td>CPU 와 GPU 가 한 메모리를 공유해 큰 모델도 비교적 올리기 쉬움</td></tr>
     </table></div>
-    <p>모델이 VRAM 에 다 안 들어가면 일부 층만 GPU 에 두고 나머지는 CPU 가 처리합니다. 느린 쪽이 전체 속도를 끌어내리므로 층 수를 하나씩 맞춰 보는 작업이 필요합니다.</p>
+    <p>모델이 VRAM 에 다 안 들어가면 일부 층만 GPU 에 두고 나머지는 CPU 가 처리합니다. 느린 쪽이 전체 속도를 끌어내립니다. 요즘 llama.cpp 는 층 수를 정하지 않으면 메모리에 맞춰 알아서 나눕니다. 직접 정하고 싶을 때만 <code>-ngl</code> 을 씁니다(2026-12-25 공식 저장소 확인). 몇 층이 올라갔는지는 로그에서 확인합니다.</p>
   </div>
 
   <div class="blk"><div class="lab">Ollama 와 llama.cpp 쓰는 법</div>
@@ -55,11 +55,18 @@
     <ul class="plain">
       <li><b>Ollama API</b> 서버는 기본으로 내 컴퓨터 안(127.0.0.1)의 11434 포트에서 듣습니다. <code>OLLAMA_HOST</code> 로 주소를 바꾸며, 바꾸면 외부에 노출될 수 있어 보안을 먼저 따집니다.</li>
       <li><b>컨텍스트 길이</b> <code>num_ctx</code> 설정(Modelfile 의 PARAMETER 나 API options)으로 정하고, 길수록 KV 캐시 메모리가 늘어납니다. 기본값은 버전에 따라 달라졌습니다. 2026-12 공식 문서(docs.ollama.com 의 context length 항목)는 VRAM 24GiB 미만이면 4k, 24~48GiB 면 32k, 48GiB 이상이면 256k 라고 적고, 서버 전체 기본은 환경 변수 <code>OLLAMA_CONTEXT_LENGTH</code> 로 바꿉니다. 흔한 그래픽카드에서는 기본이 4k 라서 긴 문서나 에이전트 작업은 넘치는 부분이 잘려 나가 「모델이 지시를 잊는」 것처럼 보입니다. 길이를 직접 정하고 <code>ollama ps</code> 로 확인하세요.</li>
-      <li><b>llama.cpp 옵션</b> GPU 에 올릴 층 수는 <code>-ngl</code>, 컨텍스트는 <code>-c</code> 로 정합니다(버전 확인). 서버는 OpenAI 방식 API 를 제공합니다.</li>
+      <li><b>llama.cpp 옵션</b> GPU 에 올릴 층 수는 <code>-ngl</code>(기본은 자동), 컨텍스트는 <code>-c</code> 로 정합니다(버전 확인). 서버는 OpenAI 방식 API 를 제공합니다.</li>
       <li><b>Modelfile</b> 기준 모델(FROM), 시스템 지시, 파라미터를 적어 나만의 설정 모델을 만드는 파일입니다.</li>
     </ul>
-    <div class="trap"><b>자주 틀리는 함정</b>모델이 VRAM 에 「들어간다」와 「쓸 만하게 돈다」는 다릅니다. 가중치만 들어가고 KV 캐시 자리가 없으면 긴 문맥에서 멈추거나 일부가 CPU 로 넘어가 급격히 느려집니다. 또 Ollama 는 llama.cpp 를 바탕으로 출발했지만 2025년 5월(v0.7)부터 멀티모달 모델용 자체 엔진을 따로 두기 시작했습니다(Ollama 블로그). 그래서 모델에 따라 내부 엔진이 다를 수 있고, 같은 GGUF 라도 설정(컨텍스트, 오프로딩)에 따라 속도가 달라집니다.</div>
-    <div class="trap"><b>자주 틀리는 함정</b>로컬 모델의 서버 포트를 외부로 열어 두면 인증 없이 누구나 모델을 쓸 수 있습니다. 로컬 실행은 데이터가 밖으로 나가지 않는다는 장점과 별개로 네트워크 노출 설정을 직접 책임져야 합니다. 또 Ollama 에는 2025년 9월부터 이름이 <code>-cloud</code> 로 끝나는 클라우드 모델이 있습니다. 명령은 같아도 계산은 ollama.com 서버에서 하므로 입력이 밖으로 나갑니다. 사내 자료를 다룰 때는 모델 이름을 확인하세요.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>모델이 VRAM 에 「들어간다」와 「쓸 만하게 돈다」는 다릅니다. 가중치만 들어가고 KV 캐시 자리가 없으면 긴 문맥에서 멈추거나 일부가 CPU 로 넘어가 급격히 느려집니다. 또 Ollama 는 llama.cpp 를 바탕으로 출발했지만 2025년 5월(v0.7)부터 멀티모달 모델용 자체 엔진을 따로 두기 시작했습니다. 2026년 6월의 0.30 에서는 llama.cpp 로 더 많은 GGUF 모델을 돌리게 했고, 애플 칩에는 MLX 엔진도 둡니다(Ollama 블로그, 2026-12-25 확인). 그래서 모델에 따라 내부 엔진이 다를 수 있고, 같은 GGUF 라도 설정(컨텍스트, 오프로딩)에 따라 속도가 달라집니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>로컬 모델의 서버 포트를 외부로 열어 두면 인증 없이 누구나 모델을 쓸 수 있습니다. 로컬 실행은 데이터가 밖으로 나가지 않는다는 장점과 별개로 네트워크 노출 설정을 직접 책임져야 합니다. </div>
+    <div class="trap"><b>자주 틀리는 함정</b>Ollama 로 돌린다고 모두 내 컴퓨터에서 도는 것은 아닙니다. 2025년 9월부터 클라우드 모델이 있습니다. 태그가 <code>:cloud</code> 이거나 <code>-cloud</code> 로 끝납니다(예: <code>gemma4:cloud</code>, <code>gemma4:31b-cloud</code>). 명령은 같아도 계산은 Ollama 의 서버에서 하므로 <strong>입력이 밖으로 나갑니다</strong>. 공식 문서는 입력을 저장하거나 학습에 쓰지 않는다고 하지만, 사내 자료라면 내보내도 되는지부터 따져야 합니다.</div>
+    <p><b>정말 내 컴퓨터에서 도는지 확인하기</b> (2026-12-25 공식 문서와 공식 저장소 코드 확인)</p>
+    <ul class="plain">
+      <li><b>크기</b> <code>ollama list</code> 의 SIZE 가 <code>-</code> 이면 내려받은 가중치가 없는 클라우드 모델입니다. 로컬 모델은 6.6GB 처럼 크기가 나옵니다.</li>
+      <li><b>주소</b> <code>ollama show 모델</code> 에 Remote model, Remote URL 줄이 나오면 다른 서버에서 돕니다. <code>ollama cp</code> 로 이름을 바꾼 모델도 있을 수 있으니 이름만 보지 않습니다.</li>
+      <li><b>끄기</b> 환경 변수 <code>OLLAMA_NO_CLOUD=1</code> 을 두거나 <code>~/.ollama/server.json</code> 에 <code>"disable_ollama_cloud": true</code> 를 적고 Ollama 를 다시 켭니다. 로그에 <code>Ollama cloud disabled: true</code> 가 나오면 꺼진 것입니다. 클라우드 모델과 웹 검색을 못 쓰게 됩니다.</li>
+    </ul>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>

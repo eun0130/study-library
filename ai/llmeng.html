@@ -251,7 +251,33 @@ ul.more li b{color:var(--accent)}
 .trap b{display:block;margin-bottom:2px}
 
 </style>
-</head>
+<!--cx--><style>
+.cx-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px}
+.cx-strip a{color:inherit;text-decoration:none;font-size:14.5px;line-height:1.45;border-radius:6px}
+.cx-strip b{color:var(--accent)}
+.cx-pic{display:block;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background-color:#fff;background-repeat:no-repeat}
+.cx-strip .cx-pic{margin-bottom:5px}
+.cx-in{float:right;width:96px;margin:2px 0 8px 12px;scroll-margin-top:84px}
+:has(>.cx-in)::after{content:"";display:block;clear:both}
+.cx-in.cx-hit{outline:3px solid var(--accent);outline-offset:2px}
+.cx-more{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.cx-more h3{margin:0 0 6px}
+.cx-more th,.cx-more td:first-child,.cx-more .nw td{white-space:nowrap}
+.cx-more td{font-variant-numeric:tabular-nums}
+.practice .cx-solve{margin:8px 0 4px;font-size:15px}
+.cx-solve summary{padding:10px 0}
+.cx-solve ol{margin:2px 0 6px;padding-left:1.4em}
+.cx-solve li{margin:5px 0}
+.cx-solve p{margin:4px 0}
+.cx-play{clear:both;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.cx-play label{display:block;font-weight:600}
+.cx-play input{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent)}
+.cx-play input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cx-play output{display:block;min-height:3.4em;font-variant-numeric:tabular-nums}
+.cx-play output b{color:var(--accent)}
+@media (min-width:640px){.cx-strip{grid-template-columns:repeat(4,1fr)}}
+@media print{.cx-play{display:none}}
+</style><!--/cx--></head>
 <body data-key="ai-llmeng-study-v1">
 <header class="top">
   <div class="wrap">
@@ -299,28 +325,28 @@ ul.more li b{color:var(--accent)}
 <section class="lesson" id="l1">
   <div class="lhead"><span class="lv lv2">L2 기초</span><span class="lnum">레슨 1 / 10</span></div>
   <h2>딥러닝 프레임워크 지도</h2>
-  <p class="hook">y = 2x + 1 이라는 직선 하나를 배우는 코드가 프레임워크마다 완전히 다르게 생겼습니다. 그런데 계산 결과는 소수 둘째 자리까지 같습니다. 무엇이 달랐던 걸까요?</p>
+  <p class="hook">y = 2x + 1 이라는 직선 하나를 배우는 코드가 프레임워크마다 완전히 다르게 생겼습니다. 그런데 계산 결과는 소수 둘째 자리까지 같습니다. 무엇이 달랐던 걸까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l1-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 0%"></span>남이 짠 코드 셋을 읽으려면 <b>지도</b> 한 장이 필요하다</a><a href="#l1-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span>불이 달라도 <b>같은 레시피</b>면 맛은 비슷하다</a><a href="#l1-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span>3이 1 커지면 값은 <b>4</b> 커진다. 세 친구의 답이 같다</a><a href="#l1-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 0%"></span>곱하고 더한 <b>기록</b>을 되짚어 기울기를 구한다</a><a href="#l1-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 20%"></span>PyTorch는 <b>직접</b>, Keras는 <b>대신</b>, JAX는 <b>변환</b></a><a href="#l1-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span>지우지 않으면 앞의 기울기가 <b>쌓인다</b></a><a href="#l1-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span>프레임워크는 <b>생태계</b>가 모인 곳을 보고도 고른다</a><a href="#l1-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 20%"></span>걸음마다 0.04초를 벌면 40초 컴파일은 <b>1,000걸음</b>째 본전</a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="python.html#l9">python.html#l9</a> 에서 PyTorch 의 텐서, autograd, nn.Module, 학습 루프를 배웠습니다. 여기서는 그것을 다시 풀지 않고, TensorFlow/Keras 와 JAX 를 나란히 놓고 고르는 기준을 봅니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>LLM 엔지니어는 남이 만든 코드와 모델을 읽어야 합니다. 논문 코드는 PyTorch, 구글 계열 코드는 JAX, 오래된 회사 코드는 TensorFlow 인 경우가 흔합니다. 문법이 낯설다고 포기하지 않으려면 「세 가지가 같은 일을 다른 포장으로 한다」는 지도가 필요합니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l1-c0" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>LLM 엔지니어는 남이 만든 코드와 모델을 읽어야 합니다. 논문 코드는 PyTorch, 구글 계열 코드는 JAX, 오래된 회사 코드는 TensorFlow 인 경우가 흔합니다. 문법이 낯설다고 포기하지 않으려면 「세 가지가 같은 일을 다른 포장으로 한다」는 지도가 필요합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>같은 요리를 가스레인지, 전기 인덕션, 숯불로 해 보는 것과 같습니다. 불이 달라도 재료(데이터)와 레시피(수식)가 같으면 맛(결과)은 비슷합니다. 다만 숯불은 손이 많이 가고, 인덕션은 편하고, 가스는 둘 사이입니다. 한계: 요리는 불 조절이 맛을 바꾸지만, 프레임워크는 같은 수식이면 같은 값이 나와야 합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l1-c1" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>같은 요리를 가스레인지, 전기 인덕션, 숯불로 해 보는 것과 같습니다. 불이 달라도 재료(데이터)와 레시피(수식)가 같으면 맛(결과)은 비슷합니다. 다만 숯불은 손이 많이 가고, 인덕션은 편하고, 가스는 둘 사이입니다. 한계: 요리는 불 조절이 맛을 바꾸지만, 프레임워크는 같은 수식이면 같은 값이 나와야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">자동 미분(automatic differentiation)</span> 과 <span class="term">계산 그래프(computation graph)</span>. 프레임워크의 핵심 일은 곱하기·더하기 기록을 남겨 두었다가 기울기를 자동으로 구하는 것입니다.</li>
-      <li>세 가지 스타일. PyTorch 는 파이썬 코드를 그대로 실행하며 기록하는 <span class="term">즉시 실행(eager)</span>, Keras 는 <span class="term">고수준 API(compile, fit)</span>, JAX 는 순수 함수를 변환하는 <span class="term">함수형 변환(grad, jit, vmap)</span> 입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c3" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">자동 미분(automatic differentiation)</span> 과 <span class="term">계산 그래프(computation graph)</span>. 프레임워크의 핵심 일은 곱하기·더하기 기록을 남겨 두었다가 기울기를 자동으로 구하는 것입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c4" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->세 가지 스타일. PyTorch 는 파이썬 코드를 그대로 실행하며 기록하는 <span class="term">즉시 실행(eager)</span>, Keras 는 <span class="term">고수준 API(compile, fit)</span>, JAX 는 순수 함수를 변환하는 <span class="term">함수형 변환(grad, jit, vmap)</span> 입니다.</li>
       <li><span class="term">JIT 컴파일(just-in-time compile)</span>. 한 번 모양을 보고 빠른 기계어로 바꿔 두는 방법으로, <code>torch.compile</code>, <code>jax.jit</code>, <code>tf.function</code> 이 같은 역할입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 세 친구에게 「 3 곱하기 4 에 5 를 더한 값이, 3 이 1 커질 때 얼마나 변하는지 구해 줘」라고 합니다. 한 명은 계산 과정을 공책에 적어 두었다가 거꾸로 따라가고(PyTorch), 한 명은 「변화량 구하는 함수」 자체를 만들어 달라고 하고(JAX), 한 명은 계산기에 버튼 한 번으로 시킵니다(Keras fit).</p><p>답은 모두 4 입니다(f = 3×4 + 5 에서 3 이 변할 때 4 가 곱해지므로). 방식만 다릅니다. 이것이 곧 <b>같은 자동 미분을 다른 인터페이스로 쓴다</b> 는 뜻입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 세 친구에게 「 3 곱하기 4 에 5 를 더한 값이, 3 이 1 커질 때 얼마나 변하는지 구해 줘」라고 합니다. 한 명은 계산 과정을 공책에 적어 두었다가 거꾸로 따라가고(PyTorch), 한 명은 「변화량 구하는 함수」 자체를 만들어 달라고 하고(JAX), 한 명은 계산기에 버튼 한 번으로 시킵니다(Keras fit).</p><p><!--cx--><span class="cx-pic cx-in" id="l1-c2" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx-->답은 모두 4 입니다(f = 3×4 + 5 에서 3 이 변할 때 4 가 곱해지므로). 방식만 다릅니다. 이것이 곧 <b>같은 자동 미분을 다른 인터페이스로 쓴다</b> 는 뜻입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -340,7 +366,7 @@ ul.more li b{color:var(--accent)}
       <tr><td class="id">TensorFlow / Keras</td><td>Keras 는 compile·fit 중심 고수준 API. TensorFlow 는 TF Serving, TFLite(2024년 9월 LiteRT 로 이름이 바뀜) 같은 배포 도구가 강점</td></tr>
       <tr><td class="id">JAX</td><td>순수 함수 + grad/jit/vmap 변환. 구글 TPU 와 대규모 병렬 학습에서 많이 쓰임</td></tr>
     </table></div>
-    <p>Keras 3 는 TensorFlow 전용이 아닙니다. 백엔드로 JAX, TensorFlow, PyTorch 를 고를 수 있습니다(2026-11 기준, 버전 확인).</p>
+    <p>Keras 3 는 TensorFlow 전용이 아닙니다. 백엔드로 JAX, TensorFlow, PyTorch 를 고를 수 있습니다. MLX(애플 칩)와 OpenVINO(추론 전용)는 패키지를 따로 설치해 붙입니다(2026-12-25 확인).</p>
     <div class="tbl"><table>
       <tr><th>저장 형식</th><th>담는 것</th></tr>
       <tr><td class="id">state_dict (.pt)</td><td>PyTorch 가중치 딕셔너리. pickle 기반이라 믿는 파일만 불러옵니다</td></tr>
@@ -369,15 +395,21 @@ g = jax.jit(jax.grad(loss))
 for _ in range(200):
     p = p - 0.1 * g(p, x, y)</code></pre>
     <ul class="plain">
-      <li>PyTorch 는 <code>opt.zero_grad()</code> 를 직접 부릅니다. 기울기가 누적되는 성질 때문입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l1-c5" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx-->PyTorch 는 <code>opt.zero_grad()</code> 를 직접 부릅니다. 기울기가 누적되는 성질 때문입니다.</li>
       <li>Keras 는 한 번에 배치를 나눠 돌립니다. <code>batch_size</code> 기본값이 있어 미니배치가 되므로 숫자가 약간 다를 수 있습니다.</li>
       <li>JAX 는 상태를 숨기지 않습니다. 파라미터 <code>p</code> 를 함수에 넣고 새 값을 받아 직접 갱신합니다.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>「Keras 는 TensorFlow 의 일부」라는 오래된 설명은 Keras 3 에는 맞지 않습니다. 또 「TensorFlow 와 PyTorch 중 하나만 배우면 된다」는 말도 위험합니다. 개념(자동 미분, 배치, 손실, 옵티마이저)은 같고 이름만 다르므로 한 곳에서 배운 것이 거의 그대로 옮겨집니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l1-c7" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>컴파일은 몇 걸음부터 이득일까</h3>
+<p><code>jax.jit</code>이나 <code>torch.compile</code>은 처음에 코드를 분석하느라 멈춥니다. 그 시간을 나중에 갚을 수 있어야 이득입니다.</p>
+<p><b>가상 예시</b> 학습 한 걸음이 100ms(1ms는 1,000분의 1초)입니다. 컴파일에 40초를 쓰면 한 걸음이 60ms로 줄어듭니다. 한 걸음마다 40ms를 버니 40초 ÷ 0.04초 = <b>1,000걸음</b>이 본전입니다.</p>
+<div class="tbl"><table><tr><th>걸음 수</th><th>그냥</th><th>컴파일</th></tr><tr><td>100</td><td>10초</td><td>46초</td></tr><tr><td><b>1,000</b></td><td><b>100초</b></td><td><b>100초</b></td></tr><tr><td>10,000</td><td>1,000초</td><td>640초</td></tr></table></div>
+<p>짧은 시험이라면 컴파일하지 않는 편이 빠릅니다. 오래 도는 학습이나 계속 켜 두는 서버에서 값을 합니다.</p>
+<p>함정이 하나 있습니다. <b>입력의 모양</b>이 바뀌면 다시 컴파일할 수 있습니다. 모양마다 새로 컴파일하는 설정이고 문장 길이가 열 가지라면 400초입니다. 10,000걸음을 돌려도 400 + 600 = 1,000초라 그냥 돌린 것과 같습니다. 그래서 길이를 64, 128처럼 몇 가지로 맞춰 채우기도 합니다.</p>
+<p>PyTorch 2.16에서 길이가 14가지인 작은 함수를 돌려 봤습니다. 기본 설정은 둘째 길이에서 여러 길이를 함께 다루는 코드를 만들어 <b>두 번</b>만 컴파일했습니다. <code>dynamic=False</code>로 막으면 새 길이마다 컴파일하다가 한도인 8번에서 멈추고, 그 뒤의 새 길이는 컴파일하지 않고 돌렸습니다(2026-12-25 실행). 복잡한 모델에서는 횟수가 다를 수 있습니다.</p><div class="cx-play" data-cx="l1"><label for="l1-in">몇 걸음을 돌릴까요? (컴파일 40초, 한 걸음 100ms → 60ms)</label><input id="l1-in" type="range" min="0" max="8" step="1" value="3"><output for="l1-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>Transformers v5 가 PyTorch 중심으로</b>Hugging Face 는 2025년 12월 Transformers v5 를 발표하며(정식 5.0.0 은 2026년 1월) PyTorch 를 유일한 백엔드로 삼고 TensorFlow 와 Flax 지원을 끝낸다고 밝혔습니다. 오픈 LLM 도구 대부분이 PyTorch 가중치를 기준으로 움직이는 흐름이 공식화된 것입니다. 교훈: 프레임워크는 성능 못지않게 주변 생태계가 어디로 모이는지로 고르게 됩니다.<small class="src">출처: Hugging Face 블로그 Transformers v5 발표, InfoQ 보도, 2025-12</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l1-c6" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>Transformers v5 가 PyTorch 중심으로</b>Hugging Face 는 2025년 12월 Transformers v5 를 발표하며(정식 5.0.0 은 2026년 1월) PyTorch 를 유일한 백엔드로 삼고 TensorFlow 와 Flax 지원을 끝낸다고 밝혔습니다. 오픈 LLM 도구 대부분이 PyTorch 가중치를 기준으로 움직이는 흐름이 공식화된 것입니다. 교훈: 프레임워크는 성능 못지않게 주변 생태계가 어디로 모이는지로 고르게 됩니다.<small class="src">출처: Hugging Face 블로그 Transformers v5 발표, InfoQ 보도, 2025-12</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -395,7 +427,7 @@ for _ in range(200):
     e = w * x + b - y
     w -= 0.1 * 2 * (e * x).mean()
     b -= 0.1 * 2 * e.mean()
-print(round(w, 2), round(b, 2))</code></pre><span class="out">예상 결과: 2.01 0.99</span></li>
+print(round(w, 2), round(b, 2))</code></pre><span class="out">예상 결과: 2.01 0.99</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>default_rng(0)</code>은 씨앗이 0인 난수 뽑기입니다. 씨앗이 같으면 누가 돌려도 같은 x가 나옵니다. 첫 두 값은 0.126, −0.132입니다.</li><li>y에는 진짜 규칙 2x + 1에 작은 흔들림(크기 0.1쯤)을 더했습니다. 우리는 규칙을 모르는 척하고 되찾습니다.</li><li><code>e = w * x + b - y</code>는 100개의 틀린 양입니다. 처음에는 w와 b가 0이라 e = −y입니다.</li><li>첫 걸음을 따라갑니다. x × y의 평균이 1.950이라 w는 0 + 0.1 × 2 × 1.950 = 0.39입니다. y의 평균이 1.157이라 b는 0.1 × 2 × 1.157 = 0.23입니다.</li><li>둘째 걸음에는 0.70과 0.41, 열째에는 1.77과 0.93입니다. 50걸음쯤이면 이미 2.01과 0.99이고 뒤로는 거의 움직이지 않습니다.</li><li>딱 2와 1이 아닌 것은 흔들림 탓입니다. 이 100개에 가장 잘 맞는 직선이 2.01과 0.99입니다.</li></ol></details><!--/cx--></li>
         <li>같은 x, y 로 PyTorch 가 기울기를 대신 구하게 합니다(이어서 실행).
 <pre class="code"><code>import torch
 X = torch.tensor(x, dtype=torch.float32).reshape(-1, 1)
@@ -405,11 +437,11 @@ opt = torch.optim.SGD(model.parameters(), lr=0.1)
 for _ in range(200):
     loss = ((model(X) - Y) ** 2).mean()
     opt.zero_grad(); loss.backward(); opt.step()
-print(round(model.weight.item(), 2), round(model.bias.item(), 2))</code></pre><span class="out">예상 결과: 2.01 0.99</span></li>
-        <li>두 결과를 비교합니다. 손으로 쓴 기울기 계산(2·e·x 의 평균)과 <code>loss.backward()</code> 가 같은 값을 만들었다는 뜻입니다.</li>
+print(round(model.weight.item(), 2), round(model.bias.item(), 2))</code></pre><span class="out">예상 결과: 2.01 0.99</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>reshape(-1, 1)</code>은 100개를 100줄 1칸 표로 세웁니다. −1은 "줄 수는 알아서"라는 뜻입니다. <code>Linear(1, 1)</code>이 칸 하나를 받기 때문입니다.</li><li><code>Linear</code> 안에 w(weight)와 b(bias)가 들어 있습니다. 처음 값은 0이 아니라 컴퓨터가 뽑은 난수입니다.</li><li>한 바퀴는 네 동작입니다. 손실을 잰다, 지난 기울기를 지운다(<code>zero_grad</code>), 새 기울기를 구한다(<code>backward</code>), 한 걸음 옮긴다(<code>step</code>).</li><li>출발점이 돌릴 때마다 달라도 200걸음이면 같은 바닥에 닿아 2.01과 0.99가 됩니다. <code>item()</code>은 텐서에서 숫자 하나를 꺼냅니다.</li></ol></details><!--/cx--></li>
+        <li>두 결과를 비교합니다. 손으로 쓴 기울기 계산(2·e·x 의 평균)과 <code>loss.backward()</code> 가 같은 값을 만들었다는 뜻입니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>코드가 없는 단계입니다. 손실은 틀린 양의 제곱을 평균 낸 값입니다.</li><li>w를 조금 움직일 때 손실이 변하는 정도는 2 × e × x의 평균, b는 2 × e의 평균입니다. 1단계의 두 줄이 이 식입니다.</li><li><code>backward()</code>는 곱하고 더한 기록을 되짚어 같은 식을 만들어 냅니다. 모델이 커져 손으로 쓸 수 없게 되면 이 자동 계산만 남습니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 두 코드의 학습률을 1.5 로 바꾸면 어떻게 되는지 보세요. 발산해서 숫자가 폭주하거나 nan 이 나올 수 있습니다.</p>
-      <p class="try"><b>바꿔 보기</b> 2단계에서 <code>opt.zero_grad()</code> 를 지우고 다시 실행하면 결과가 달라집니다. 이유는 미션에서 풉니다.</p>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 <code>opt.zero_grad()</code> 를 지우고 다시 실행하면 결과가 달라집니다. 이유는 미션에서 풉니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>학습률 1.5: 넘파이 코드의 w는 5.85, −5.51, 16.94로 부호를 바꾸며 튑니다. 바닥을 지나쳐 반대편 더 높은 곳에 내리기 때문입니다. 200걸음 뒤에는 0이 67개쯤 붙는 수가 됩니다.</li><li>이 자료에서는 학습률이 <b>약 0.95</b>를 넘으면 튀기 시작합니다. 자료가 다르면 이 선도 달라집니다.</li><li>PyTorch는 숫자를 32비트로 담아 더 일찍 넘칩니다. 시험에서는 110걸음 남짓에서 nan(숫자가 아님)이 되었습니다.</li><li><code>zero_grad()</code>를 지우면: 지난 기울기가 계속 더해져 멈출 때를 놓칩니다. <code>torch.manual_seed(0)</code>으로 출발점을 정해 돌려 보니 w가 0.00과 4.04 사이를 오갔고, 200걸음 뒤에도 3.02로 2.01에 멈추지 않았습니다. 씨앗을 정하지 않으면 끝값은 돌릴 때마다 다릅니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>직선 y = 2x + 1 에 잡음을 조금 섞은 데이터라서 w 와 b 가 2 와 1 근처에 모입니다. 두 방식의 값이 같은 것은 PyTorch 의 backward 가 우리가 손으로 쓴 평균 제곱 오차의 기울기와 같은 식을 계산하기 때문입니다. (실행 확인: numpy 2.x, torch 2.x CPU)</p></details>
     </div>
   </div>
@@ -524,28 +556,28 @@ print(len(h.history["loss"]))</code></pre>
 <section class="lesson" id="l2">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 2 / 10</span></div>
   <h2>GPT 내부 한 바퀴</h2>
-  <p class="hook">매번 확률이 가장 높은 단어만 고르면 글이 가장 좋아질 것 같지만, 실제로는 같은 말을 되풀이하는 지루한 글이 나옵니다. 2019년 논문이 이 직관이 틀렸음을 보였습니다.</p>
+  <p class="hook">매번 확률이 가장 높은 단어만 고르면 글이 가장 좋아질 것 같지만, 실제로는 같은 말을 되풀이하는 지루한 글이 나옵니다. 2019년 논문이 이 직관이 틀렸음을 보였습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l2-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 40%"></span>설정을 감으로 바꾸면 답이 들쭉날쭉하거나 <b>반복</b>에 빠진다</a><a href="#l2-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span>뒤는 가리고, 앞은 <b>메모</b>로 보고, 주사위를 굴린다</a><a href="#l2-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span>김밥 <b>66%</b>, 라면 24%, 국밥 9%, 우주 1%</a><a href="#l2-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 40%"></span>오른쪽 위 <b>삼각형</b>을 가려 미래를 못 보게 한다</a><a href="#l2-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 60%"></span>토큰 4개에 캐시 없이 <b>10번</b>, 있으면 <b>4번</b></a><a href="#l2-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span>T가 작으면 <b>뾰족</b>, 크면 <b>평평</b>해진다</a><a href="#l2-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span>가장 그럴듯한 말만 고르면 <b>밋밋한 글</b>이 되기 쉽다</a><a href="#l2-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 60%"></span>1.2%짜리 엉뚱한 말도 100번 뽑으면 <b>70%</b>는 만난다</a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="dl.html#l8">dl.html#l8</a> 에서 셀프 어텐션과 Transformer 블록을, <a href="llm.html#l5">llm.html#l5</a> 에서 GPT 가 다음 토큰을 맞히는 인과 언어 모델(CLM)임을 배웠습니다. 여기서는 마스크를 직접 만들어 보고, KV 캐시가 같은 답을 내는지 확인하고, 샘플링 설정을 손으로 계산합니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>API 를 쓰다 보면 temperature, top_p, max_tokens 같은 설정이 나옵니다. 값을 감으로 바꾸면 답이 들쭉날쭉하거나 반복에 빠집니다. 모델 안에서 이 값들이 어느 단계에 작용하는지 알면 문제가 생겼을 때 어디를 만질지 알 수 있습니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l2-c0" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>API 를 쓰다 보면 temperature, top_p, max_tokens 같은 설정이 나옵니다. 값을 감으로 바꾸면 답이 들쭉날쭉하거나 반복에 빠집니다. 모델 안에서 이 값들이 어느 단계에 작용하는지 알면 문제가 생겼을 때 어디를 만질지 알 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>이어 쓰기 놀이를 떠올리세요. 앞 사람이 쓴 글만 볼 수 있고 뒷부분은 종이로 가려져 있습니다(인과 마스크). 자기 차례마다 앞 글을 처음부터 다시 읽는 대신, 읽으며 적어 둔 메모(KV 캐시)를 보면 빠릅니다. 마지막에 주사위를 굴려 다음 단어를 고릅니다(샘플링). 한계: 실제 모델은 메모를 글자가 아니라 숫자 벡터로 보관합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l2-c1" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p>이어 쓰기 놀이를 떠올리세요. 앞 사람이 쓴 글만 볼 수 있고 뒷부분은 종이로 가려져 있습니다(인과 마스크). 자기 차례마다 앞 글을 처음부터 다시 읽는 대신, 읽으며 적어 둔 메모(KV 캐시)를 보면 빠릅니다. 마지막에 주사위를 굴려 다음 단어를 고릅니다(샘플링). 한계: 실제 모델은 메모를 글자가 아니라 숫자 벡터로 보관합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">디코더 전용(decoder-only)</span> 과 <span class="term">인과 마스크(causal mask)</span>. t 번째 토큰은 1~t 번째만 볼 수 있도록 어텐션 점수의 오른쪽 위 삼각형을 −∞ 로 가립니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l2-c3" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><span class="term">디코더 전용(decoder-only)</span> 과 <span class="term">인과 마스크(causal mask)</span>. t 번째 토큰은 1~t 번째만 볼 수 있도록 어텐션 점수의 오른쪽 위 삼각형을 −∞ 로 가립니다.</li>
       <li><span class="term">KV 캐시(key-value cache)</span>. 이미 읽은 토큰의 키·값을 저장해 두면, 새 토큰마다 앞 토큰을 다시 계산하지 않습니다. 결과는 캐시 없이 계산한 것과 같습니다.</li>
       <li><span class="term">샘플링(sampling)</span>. 모델이 낸 점수(logit)를 확률로 바꾼 뒤 temperature, top-k, top-p 로 분포를 다듬고 그 안에서 뽑습니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 「오늘 점심은」 다음에 올 단어 점수가 김밥 4, 라면 3, 국밥 2, 우주 0 입니다. 그냥 확률로 바꾸면 김밥 약 66%, 라면 약 24%, 국밥 약 9%, 우주 약 1% 입니다.</p><p>항상 최고점만 고르면 늘 김밥입니다(탐욕 디코딩). 주사위를 굴리되 확률이 낮은 꼬리(우주)를 잘라내면 가끔 라면도 나오고 이상한 단어는 막습니다. 이것이 곧 <b>top-p 샘플링</b> 입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l2-c2" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><p><b>가상 예시</b> 「오늘 점심은」 다음에 올 단어 점수가 김밥 4, 라면 3, 국밥 2, 우주 0 입니다. 그냥 확률로 바꾸면 김밥 약 66%, 라면 약 24%, 국밥 약 9%, 우주 약 1% 입니다.</p><p>항상 최고점만 고르면 늘 김밥입니다(탐욕 디코딩). 주사위를 굴리되 확률이 낮은 꼬리(우주)를 잘라내면 가끔 라면도 나오고 이상한 단어는 막습니다. 이것이 곧 <b>top-p 샘플링</b> 입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -569,7 +601,7 @@ print(len(h.history["loss"]))</code></pre>
   </div>
 
   <div class="blk"><div class="lab">KV 캐시: 손으로 세는 계산량</div>
-    <p>토큰 4개를 차례로 만든다고 합시다. 캐시가 없으면 매번 앞의 모든 토큰의 K, V 를 다시 만듭니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c4" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx-->토큰 4개를 차례로 만든다고 합시다. 캐시가 없으면 매번 앞의 모든 토큰의 K, V 를 다시 만듭니다.</p>
     <div class="tbl"><table>
       <tr><th>방식</th><th>K, V 계산 횟수</th></tr>
       <tr><td class="id">캐시 없음</td><td>1 + 2 + 3 + 4 = 10</td></tr>
@@ -587,7 +619,7 @@ print(len(h.history["loss"]))</code></pre>
 
   <div class="blk"><div class="lab">샘플링 설정 손계산</div>
     <div class="formula">p(i) = exp(z(i)/T) ÷ Σ exp(z(j)/T)<small>T 가 작으면 분포가 뾰족해지고, 크면 평평해집니다. T → 0 은 최고점만 고르는 것과 같습니다.</small></div>
-    <p>점수 [4, 3, 2, 0] 으로 T 에 따른 확률을 구합니다(소수 셋째 자리 반올림).</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l2-c5" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx-->점수 [4, 3, 2, 0] 으로 T 에 따른 확률을 구합니다(소수 셋째 자리 반올림).</p>
     <div class="tbl"><table>
       <tr><th>T</th><th>확률 (김밥, 라면, 국밥, 우주)</th></tr>
       <tr><td class="id">0.5</td><td>0.867, 0.117, 0.016, 0.000</td></tr>
@@ -601,11 +633,16 @@ print(len(h.history["loss"]))</code></pre>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>top-k 는 후보 <b>개수</b>를 고정하고, top-p 는 후보 <b>누적 확률</b>을 고정합니다. 분포가 뾰족하면 top-p 는 후보가 1~2개로 줄고 top-k 는 여전히 k개를 남깁니다. 또 temperature 를 올리는 것과 top-p 를 올리는 것은 서로 다른 조절입니다(전자는 모양을 바꾸고 후자는 꼬리를 자릅니다).</div>
     <div class="trap"><b>자주 틀리는 함정</b>KV 캐시는 결과를 바꾸는 기법이 아니라 계산을 재사용하는 기법입니다. 캐시를 켜고 끄는 것만으로 답이 달라지면 구현 버그입니다. 다만 샘플링은 확률적이므로 시드가 같지 않으면 매번 다릅니다.</div>
-    <div class="note"><b>API 에서는 못 바꾸는 모델도 있습니다 (2026-12 확인)</b> 추론(reasoning) 중심 상용 모델은 temperature·top_p 를 기본값 말고는 받지 않거나 무시하는 경우가 늘었습니다. 예: OpenAI GPT-5 계열은 추론 강도 설정에 따라 기본값 외에는 오류가 난다는 보고가 많고, Anthropic Claude Opus 4.7 이관 안내도 이 값들을 요청에서 빼라고 합니다(개발자 포럼과 이관 안내 기준, 쓰는 모델의 API 문서 확인). 이런 모델은 지시문과 추론 강도 설정으로 조절합니다. 직접 돌리는 오픈 모델(레슨 5, 8, 9)은 이 레슨대로 조절됩니다. 또 temperature 0 이라도 API 응답이 매번 완전히 같다는 보장은 없으니 재현이 필요하면 결과를 저장해 두세요.</div>
-  </div>
+    <div class="note"><b>API 에서는 못 바꾸는 모델도 있습니다 (2026-12-25 확인)</b> 추론(reasoning) 중심 상용 모델은 temperature·top_p 를 기본값 말고는 받지 않거나 무시하는 경우가 늘었습니다. 예: OpenAI 의 GPT-5.4 안내는 temperature·top_p 를 추론 강도가 none 일 때만 받고, 다른 강도나 처음 나온 gpt-5 에서는 오류를 낸다고 적습니다. Anthropic 의 Claude 4.7 이후 모델은 기본값 밖의 값에 오류를 내고, 2026-10-21 판 API 는 모든 모델에서 이 값들을 받지 않습니다(두 회사 공식 문서 기준, 쓰는 모델의 문서 확인). 이런 모델은 지시문과 추론 강도 설정으로 조절합니다. 직접 돌리는 오픈 모델(레슨 5, 8, 9)은 이 레슨대로 조절됩니다. 또 temperature 0 이라도 API 응답이 매번 완전히 같다는 보장은 없으니 재현이 필요하면 결과를 저장해 두세요.</div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l2-c7" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>1%짜리 엉뚱한 단어는 왜 꼭 나올까</h3>
+<p>위 표에서 T = 1일 때 '우주'의 확률은 0.012, 곧 1.2%입니다. 이만하면 무시해도 될 것 같습니다. 그런데 글은 단어를 <b>한 번만</b> 뽑아서 되지 않습니다.</p>
+<p>한 자리에서 우주가 안 나올 확률은 0.988입니다. 자리마다 똑같이 1.2%라고 단순하게 보면, 100자리 내내 안 나올 확률은 0.988을 100번 곱한 약 0.30입니다. 나머지 <b>70%</b>는 한 번 이상 나온다는 뜻입니다.</p>
+<div class="tbl"><table><tr><th>뽑는 토큰 수</th><th>한 번도 없음</th><th>한 번 이상</th></tr><tr><td>10</td><td>89%</td><td>11%</td></tr><tr><td>50</td><td>55%</td><td>45%</td></tr><tr><td><b>100</b></td><td><b>30%</b></td><td><b>70%</b></td></tr><tr><td>200</td><td>9%</td><td>91%</td></tr></table></div>
+<p>게다가 엉뚱한 토큰 하나가 나오면 그다음 토큰들은 그것을 <b>앞글로 삼아</b> 이어집니다. 한 번의 실수가 문장 전체를 끌고 갈 수 있습니다.</p>
+<p>top-p = 0.9는 이 꼬리를 뽑기 전에 잘라 냅니다. 이 예에서는 우주의 확률이 0이 되니 몇 번을 뽑아도 나오지 않습니다. 대신 드물지만 <b>맞는</b> 말(사람 이름, 전문 용어)도 함께 잘릴 수 있습니다. 실제 모델은 자리마다 확률이 다르므로 위 숫자는 어림입니다.</p><div class="cx-play" data-cx="l2"><label for="l2-in">몇 토큰짜리 글을 쓸까요? (자리마다 엉뚱한 말이 1.2%)</label><input id="l2-in" type="range" min="10" max="500" step="10" value="100"><output for="l2-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>사람 글은 가장 확률 높은 단어를 고르지 않는다</b>Holtzman 등(2019)은 빔 서치처럼 확률이 높은 문장을 찾는 방법이 오히려 반복적이고 밋밋한 글을 만든다고 보였습니다. 사람이 쓴 글의 단어 확률은 높고 낮은 곳을 오가는데, 최대 확률 문장은 그렇지 않다는 관찰이었습니다. 이를 해결하려고 꼬리를 자르는 핵 샘플링(top-p)을 제안했고, 이 논문은 ICLR 2020 에 실렸습니다. 교훈: 가장 그럴듯한 한 개를 고르는 것과 좋은 글을 만드는 것은 다릅니다.<small class="src">출처: Holtzman 등, The Curious Case of Neural Text Degeneration, 2019(ICLR 2020)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l2-c6" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>사람 글은 가장 확률 높은 단어를 고르지 않는다</b>Holtzman 등(2019)은 빔 서치처럼 확률이 높은 문장을 찾는 방법이 오히려 반복적이고 밋밋한 글을 만든다고 보였습니다. 사람이 쓴 글의 단어 확률은 높고 낮은 곳을 오가는데, 최대 확률 문장은 그렇지 않다는 관찰이었습니다. 이를 해결하려고 꼬리를 자르는 핵 샘플링(top-p)을 제안했고, 이 논문은 ICLR 2020 에 실렸습니다. 교훈: 가장 그럴듯한 한 개를 고르는 것과 좋은 글을 만드는 것은 다릅니다.<small class="src">출처: Holtzman 등, The Curious Case of Neural Text Degeneration, 2019(ICLR 2020)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -625,7 +662,7 @@ s[np.triu(np.ones((T, T), bool), k=1)] = -np.inf
 p = np.exp(s - s.max(1, keepdims=True))
 p /= p.sum(1, keepdims=True)
 print(np.round(p, 2))
-full = p @ V</code></pre><span class="out">예상 결과: 첫 줄 [1, 0, 0, 0], 둘째 줄 [0.6, 0.4, 0, 0], 셋째 줄 [0.32, 0.3, 0.38, 0], 넷째 줄 [0.28, 0.38, 0.23, 0.11]. 오른쪽 위 삼각형이 모두 0</span></li>
+full = p @ V</code></pre><span class="out">예상 결과: 첫 줄 [1, 0, 0, 0], 둘째 줄 [0.6, 0.4, 0, 0], 셋째 줄 [0.32, 0.3, 0.38, 0], 넷째 줄 [0.28, 0.38, 0.23, 0.11]. 오른쪽 위 삼각형이 모두 0</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>rng.normal(size=(4, 3))</code>은 토큰 4개를 숫자 3개씩으로 나타낸 표입니다. 뜻은 없고 컴퓨터가 뽑은 값입니다.</li><li><code>@</code>는 행렬 곱입니다. 같은 x에서 질문 Q, 이름표 K, 내용 V를 만듭니다. <code>s</code>의 i줄 j칸은 i번째 토큰이 j번째를 얼마나 보고 싶은지입니다.</li><li><code>np.triu(…, k=1)</code>은 대각선 바로 위부터의 삼각형입니다. 그 칸을 −∞로 바꾸면 e의 −∞제곱이 0이라 비중도 0이 됩니다.</li><li>둘째 줄을 손으로 해 봅니다. 가리고 남은 점수는 −1.660과 −2.066입니다. 큰 쪽을 빼면 0과 −0.406이고, e를 씌우면 1과 0.666입니다. 1 ÷ 1.666 = <b>0.6</b>, 나머지가 0.4입니다.</li><li>첫 줄은 볼 것이 자기뿐이라 1입니다. 줄마다 더하면 1이 됩니다(반올림 때문에 0.01쯤 어긋나 보일 수 있습니다).</li></ol></details><!--/cx--></li>
         <li>이번에는 한 토큰씩 K, V 를 캐시에 쌓으며 같은 결과가 나오는지 봅니다(이어서 실행).
 <pre class="code"><code>def sm(s):
     e = np.exp(s - s.max()); return e / e.sum()
@@ -635,7 +672,7 @@ for t in range(T):
     q = x[t] @ Wq
     a = sm(q @ np.array(kc).T / np.sqrt(d))
     out.append(a @ np.array(vc))
-print(np.allclose(full, out), len(kc))</code></pre><span class="out">예상 결과: True 4</span></li>
+print(np.allclose(full, out), len(kc))</code></pre><span class="out">예상 결과: True 4</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>kc</code>와 <code>vc</code>가 메모장입니다. 토큰이 올 때마다 그 토큰의 K와 V를 <b>한 줄만</b> 새로 적습니다.</li><li><code>q @ np.array(kc).T</code>는 새 토큰의 질문을 지금까지 적은 이름표 모두와 견줍니다. 아직 오지 않은 토큰은 메모장에 없으니 가릴 필요도 없습니다.</li><li><code>np.allclose</code>는 두 표가 거의 같은지 봅니다. 소수 끝자리의 작은 차이는 봐줍니다. True가 나왔습니다.</li><li>뒤의 4는 메모장의 줄 수입니다. K를 네 번만 만들었다는 뜻입니다.</li></ol></details><!--/cx--></li>
         <li>샘플링 분포를 만들어 봅니다.
 <pre class="code"><code>z = np.array([4.0, 3.0, 2.0, 0.0])
 def probs(z, T=1.0):
@@ -646,10 +683,10 @@ def top_p(p, thr):
     q[o[:k]] = p[o[:k]]; return q / q.sum()
 for T in (0.5, 2.0):
     print(T, np.round(probs(z, T), 3))
-print(np.round(top_p(probs(z), 0.9), 3))</code></pre><span class="out">예상 결과: 0.5 [0.867 0.117 0.016 0.], 2.0 [0.474 0.287 0.174 0.064], 마지막 줄 [0.665 0.245 0.09 0.]</span></li>
+print(np.round(top_p(probs(z), 0.9), 3))</code></pre><span class="out">예상 결과: 0.5 [0.867 0.117 0.016 0.], 2.0 [0.474 0.287 0.174 0.064], 마지막 줄 [0.665 0.245 0.09 0.]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>probs</code>는 점수에서 가장 큰 값을 빼고 T로 나눈 뒤 e를 씌웁니다. T = 2면 0, −0.5, −1, −2가 되어 1, 0.607, 0.368, 0.135입니다. 합 2.110으로 나누면 0.474, 0.287, 0.174, 0.064입니다.</li><li><code>argsort(-p)</code>는 큰 것부터의 자리 번호, <code>cumsum</code>은 차례로 더한 값입니다. 0.657, 0.899, 0.988, 1이 됩니다.</li><li><code>searchsorted(c, 0.9)</code>는 0.9가 들어갈 자리를 0부터 셉니다. 0.899 뒤라서 2이고, 1을 더해 <b>3개</b>를 남깁니다.</li><li>남은 셋을 0.988로 다시 나눕니다. 0.657 ÷ 0.988 = 0.665, 0.242 ÷ 0.988 = 0.245, 0.089 ÷ 0.988 = 0.090입니다. 우주는 0입니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 2단계에서 <code>kc.append</code> 줄을 지우고 매번 <code>x[:t+1] @ Wk</code> 로 전체를 다시 계산해도 값이 같습니다. 대신 계산 횟수가 10번이 됩니다.</p>
-      <p class="try"><b>바꿔 보기</b> top_p 의 0.9 를 0.6 으로 낮추면 몇 개가 남는지 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> top_p 의 0.9 를 0.6 으로 낮추면 몇 개가 남는지 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>캐시 없이: <code>kc.append(x[t] @ Wk);</code>와 <b>바로 뒤의 빈칸 하나</b>까지 지웁니다. <code>vc.append</code>가 아랫줄 <code>q</code>와 같은 자리에서 시작해야 합니다. 빈칸이 남으면 들여쓰기 오류가 납니다.</li><li>그리고 <code>np.array(kc)</code>를 <code>(x[:t+1] @ Wk)</code>로 바꿉니다. 한쪽만 고치면 빈 메모장을 읽다가 오류가 납니다.</li><li>여전히 True입니다. 다만 kc가 비어 뒤의 숫자는 0으로 찍힙니다. K를 만든 횟수는 1 + 2 + 3 + 4 = 10번입니다.</li><li>top_p 0.6: 첫 후보의 0.657이 이미 0.6을 넘습니다. 들어갈 자리가 0이라 0 + 1 = 1개만 남고, 결과는 [1, 0, 0, 0]입니다. 이때는 주사위를 굴려도 늘 김밥입니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>1단계의 오른쪽 위 0 은 마스크가 미래 토큰을 못 보게 한 흔적입니다. 2단계의 True 는 캐시가 계산을 아낄 뿐 답을 바꾸지 않는다는 증거입니다. top_p 0.6 이면 첫 후보 확률 0.657 이 이미 0.6 을 넘으므로 한 개만 남습니다. (실행 확인: numpy 2.x)</p></details>
     </div>
   </div>
@@ -760,16 +797,16 @@ b: 실행마다 조금씩 다른 문장</pre></div><p>해설: 탐욕 디코딩�
 <section class="lesson" id="l3">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 3 / 10</span></div>
   <h2>컨텍스트 윈도우 공학</h2>
-  <p class="hook">모델 광고에는 「백만 토큰 입력」이 자랑스럽게 적혀 있습니다. 그런데 책 한 권을 통째로 넣고 중간 쪽 내용을 물으면 틀리는 일이 생깁니다. 들어간다는 것과 쓸 수 있다는 것은 다릅니다.</p>
+  <p class="hook">모델 광고에는 「백만 토큰 입력」이 자랑스럽게 적혀 있습니다. 그런데 책 한 권을 통째로 넣고 중간 쪽 내용을 물으면 틀리는 일이 생깁니다. 들어간다는 것과 쓸 수 있다는 것은 다릅니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l3-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 80%"></span>입력이 길수록 비싸고, 늦고, 중요한 말이 <b>묻힌다</b></a><a href="#l3-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span>기념품 넣을 <b>빈자리</b>를 남기고 짐을 싼다</a><a href="#l3-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span>같은 규정집 8,000토큰을 <b>10번</b> 새로 읽는 셈</a><a href="#l3-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 80%"></span>창 8,000에서 다 빼면 문서 자리는 <b>3,000</b></a><a href="#l3-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 100%"></span>관련 없는 문서가 많으면 <b>근거가 묻힌다</b></a><a href="#l3-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span>앞에서 <b>한 글자</b>만 달라도 그 뒤는 다시 계산한다</a><a href="#l3-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span>정답이 처음과 끝이면 높고 중간이면 낮은 <b>U자</b></a><a href="#l3-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 100%"></span>맨 앞 대화를 빼면 그 뒤의 <b>대화 캐시</b>가 깨진다</a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="aitools.html#l2">aitools.html#l2</a> 에서 요청 꾸러미(시스템 프롬프트, 이력, 새 질문)와 컨텍스트 창이 넘칠 때 앱이 오래된 대화를 잘라 내거나 요약한다는 것을 배웠습니다. 여기서는 그것을 숫자로 설계합니다. 토큰 예산 계산, 긴 문맥 성능 저하, 프롬프트 캐싱의 비용 손계산입니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>컨텍스트는 공짜가 아닙니다. 토큰마다 요금이 붙고, 길어질수록 첫 응답이 늦어지고, 중요한 정보가 묻히면 정확도가 떨어집니다. 한정된 자리를 무엇으로 채울지 정하는 일이 곧 LLM 서비스의 설계입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l3-c0" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>컨텍스트는 공짜가 아닙니다. 토큰마다 요금이 붙고, 길어질수록 첫 응답이 늦어지고, 중요한 정보가 묻히면 정확도가 떨어집니다. 한정된 자리를 무엇으로 채울지 정하는 일이 곧 LLM 서비스의 설계입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>여행 가방 싸기와 같습니다. 가방 크기(컨텍스트 창)는 정해져 있고, 돌아올 때 쓸 기념품 자리(출력 예약)도 남겨야 합니다. 꼭 필요한 옷(시스템 프롬프트)을 먼저 넣고, 나머지는 우선순위로 채웁니다. 매번 같은 옷을 같은 자리에 넣으면 짐 싸는 시간이 줄어듭니다(프롬프트 캐싱). 한계: 가방과 달리 많이 넣을수록 앞에 넣은 것을 찾기 어려워질 수 있습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l3-c1" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p>여행 가방 싸기와 같습니다. 가방 크기(컨텍스트 창)는 정해져 있고, 돌아올 때 쓸 기념품 자리(출력 예약)도 남겨야 합니다. 꼭 필요한 옷(시스템 프롬프트)을 먼저 넣고, 나머지는 우선순위로 채웁니다. 매번 같은 옷을 같은 자리에 넣으면 짐 싸는 시간이 줄어듭니다(프롬프트 캐싱). 한계: 가방과 달리 많이 넣을수록 앞에 넣은 것을 찾기 어려워질 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -781,7 +818,7 @@ b: 실행마다 조금씩 다른 문장</pre></div><p>해설: 탐욕 디코딩�
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 한 회사 챗봇이 매번 8,000 토큰의 사내 규정집을 앞에 붙이고 질문(평균 500 토큰)을 보냅니다. 하루 10번 물으면 규정집 8,000 토큰을 10번 새로 읽는 셈입니다.</p><p>규정집을 항상 맨 앞에 똑같이 두고 캐싱을 켜면, 첫 번째만 처리하고 나머지 9번은 재사용 요금(기본 단가의 약 0.1배, 모델마다 다름)이 붙습니다. 이것이 곧 <b>프롬프트 캐싱</b> 입니다. 단, 규정집 중간 한 줄만 바뀌어도 그 뒤는 다시 처리됩니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l3-c2" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><p><b>가상 예시</b> 한 회사 챗봇이 매번 8,000 토큰의 사내 규정집을 앞에 붙이고 질문(평균 500 토큰)을 보냅니다. 하루 10번 물으면 규정집 8,000 토큰을 10번 새로 읽는 셈입니다.</p><p>규정집을 항상 맨 앞에 똑같이 두고 캐싱을 켜면, 첫 번째만 처리하고 나머지 9번은 재사용 요금(여기서는 기본 단가의 0.1배로 셈, 모델마다 다름)이 붙습니다. 이것이 곧 <b>프롬프트 캐싱</b> 입니다. 단, 규정집 중간 한 줄만 바뀌어도 그 뒤는 다시 처리됩니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -804,14 +841,14 @@ b: 실행마다 조금씩 다른 문장</pre></div><p>해설: 탐욕 디코딩�
       <tr><td class="id">대화 이력</td><td>자꾸 늘어남. 자르기나 요약으로 관리</td></tr>
       <tr><td class="id">출력 예약</td><td>답변 최대 길이. 모자라면 답이 잘림</td></tr>
     </table></div>
-    <p><b>가상 숫자</b>: 창 8,000, 출력 예약 1,000, 시스템 500, 도구 정의 1,500, 이력 2,000 이면 검색 문서에 쓸 수 있는 자리는 8,000 − 1,000 − 500 − 1,500 − 2,000 = 3,000 토큰입니다. 문서 하나가 900 토큰이면 3개(2,700)가 들어갑니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l3-c3" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><b>가상 숫자</b>: 창 8,000, 출력 예약 1,000, 시스템 500, 도구 정의 1,500, 이력 2,000 이면 검색 문서에 쓸 수 있는 자리는 8,000 − 1,000 − 500 − 1,500 − 2,000 = 3,000 토큰입니다. 문서 하나가 900 토큰이면 3개(2,700)가 들어갑니다.</p>
     <p>토큰 수는 모델마다 토크나이저가 달라 같은 글도 다르게 셉니다. 한국어는 영어보다 같은 뜻에 토큰이 더 드는 경우가 많습니다(<a href="llm.html#l1">llm.html#l1</a> 의 토큰화 참고). 정확한 값은 해당 모델의 토큰 계산 도구로 세어야 합니다.</p>
   </div>
 
   <div class="blk"><div class="lab">긴 문맥에서 정확도가 떨어지는 이유와 대응</div>
     <ul class="plain">
       <li><b>위치 편향</b> 입력의 처음과 끝은 잘 쓰고 중간은 놓치는 경향이 연구에서 관찰되었습니다(Liu 등). 다만 정도는 모델과 길이에 따라 다르고 최신 모델은 완화되기도 합니다.</li>
-      <li><b>잡음 증가</b> 관련 없는 문서를 많이 넣으면 정답 근거가 상대적으로 묻힙니다. 문서를 많이 넣는 것이 늘 이득은 아닙니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l3-c4" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx--><b>잡음 증가</b> 관련 없는 문서를 많이 넣으면 정답 근거가 상대적으로 묻힙니다. 문서를 많이 넣는 것이 늘 이득은 아닙니다.</li>
       <li><b>비용</b> 어텐션 계산은 길이에 따라 급격히 늘고 KV 캐시 메모리도 길이에 비례해 늘어납니다. 긴 입력은 첫 토큰이 나오기까지 시간(TTFT)이 길어집니다.</li>
     </ul>
     <div class="tbl"><table>
@@ -825,21 +862,29 @@ b: 실행마다 조금씩 다른 문장</pre></div><p>해설: 탐욕 디코딩�
   </div>
 
   <div class="blk"><div class="lab">프롬프트 캐싱 손계산</div>
-    <p>캐싱은 <b>접두사(prefix)가 완전히 같아야</b> 적중합니다. 앞에서부터 한 글자라도 다르면 그 지점 뒤는 다시 계산합니다. 그래서 고정 내용을 앞에, 자주 바뀌는 내용을 뒤에 둡니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l3-c5" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx-->캐싱은 <b>접두사(prefix)가 완전히 같아야</b> 적중합니다. 앞에서부터 한 글자라도 다르면 그 지점 뒤는 다시 계산합니다. 그래서 고정 내용을 앞에, 자주 바뀌는 내용을 뒤에 둡니다.</p>
     <div class="tbl"><table>
-      <tr><th>항목 (Anthropic 공식 가격 문서, 2026-12 확인)</th><th>배율</th></tr>
-      <tr><td class="id">5분 캐시 쓰기</td><td>기본 입력 단가의 1.25배</td></tr>
-      <tr><td class="id">1시간 캐시 쓰기</td><td>기본 입력 단가의 2배</td></tr>
-      <tr><td class="id">캐시 읽기(적중)</td><td>기본 입력 단가의 0.1배 (대부분 모델)</td></tr>
+      <tr><th>항목</th><th>기본 입력 단가의 몇 배</th></tr>
+      <tr><td class="id">5분 캐시 쓰기</td><td>1.25배</td></tr>
+      <tr><td class="id">1시간 캐시 쓰기</td><td>2배</td></tr>
+      <tr><td class="id">캐시 읽기(적중)</td><td>0.025~0.1배</td></tr>
     </table></div>
+    <p>Anthropic 공식 가격 문서의 값입니다(2026-12-25 확인). 읽기 배율은 모델마다 다릅니다. Fable 5.2·5.1 은 0.025배, Opus 5.6·5.5 와 Sonnet 5.6·5.5 는 0.05배, 따로 정하지 않은 모델은 0.1배입니다. 이 책은 0.1배로 계산합니다.</p>
     <p>업체마다 조건이 다르고 자동 적용하는 곳도 있으니 사용하는 모델의 공식 가격표와 캐시 조건(최소 길이, 유지 시간)을 확인하세요. 이 책은 숫자를 외우지 않고 계산하는 법을 다룹니다.</p>
     <div class="formula">평균 비용 비율 = (1.25 P + N + (k−1)(0.1 P + N)) ÷ (k (P + N))<small>P 는 캐시되는 접두 토큰, N 은 매번 새로 붙는 토큰, k 는 같은 접두로 부른 횟수입니다.</small></div>
     <p>P = 8,000, N = 500, 기본 단가 100만 토큰당 3달러(가상)로 10번 부르면 캐시 없이 10 × 8,500 × 3 ÷ 1,000,000 = 0.255 달러, 캐시를 쓰면 약 0.0666 달러입니다. k 가 1, 2, 3 일 때 비율은 약 1.24, 0.69, 0.51 로, 두 번째 호출부터 이득이 시작됩니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>캐싱은 <b>답변을 저장해 재사용하는 것이 아닙니다</b>. 입력 앞부분의 처리 결과를 재사용할 뿐이고 출력은 매번 새로 생성합니다. 또 캐시는 일정 시간 뒤 사라지므로(5분 등) 호출 간격이 길면 적중하지 못합니다. 1시간 캐시는 쓰기가 2배라서 두 번 부르면 (2 + 0.1) ÷ 2 = 1.05 로 아직 손해이고, 세 번째 호출(읽기 두 번)부터 이득입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l3-c7" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>캐시 표시는 어디에 두어야 이득일까</h3>
+<p>창이 차면 오래된 대화를 버립니다. 맨 앞의 대화가 빠지면 뒤의 대화가 앞으로 당겨집니다. 지시 뒤의 <b>앞부분</b>이 달라지니 대화 쪽 캐시는 그때마다 깨집니다. 얼마나 손해인지는 <b>캐시 표시를 둔 자리</b>에 달렸습니다.</p>
+<p><b>가상 예시</b> 고정 지시가 2,000토큰, 질문과 답 한 묶음이 500토큰이고 8묶음까지 넣습니다. 위 표처럼 쓰기 1.25, 읽기 0.1로 셉니다. 지시는 이미 캐시에 있고, 호출은 모두 5분 안에 이어진다고 봅니다. 캐시가 없으면 한 번에 6,000입니다.</p>
+<p><b>하나씩 버릴 때.</b> 지시 끝에만 표시하면 2,000 × 0.1 + 4,000 = <b>4,200</b>입니다. 대화 끝에도 표시하면 2,000 × 0.1 + 4,000 × 1.25 = <b>5,200</b>입니다. 다시 읽히지 않을 대화에 쓰기 할증만 냈습니다.</p>
+<p><b>4묶음씩 버릴 때.</b> 지시 끝에만 표시하면 평균 3,450입니다. 대화 끝에도 표시하면 처음 한 번은 3,325, 다음 세 번은 앞의 대화를 읽어 1,075, 1,125, 1,175입니다. 평균 <b>1,675</b>로 뒤집힙니다.</p>
+<div class="tbl"><table><tr><th>한 번에 버림</th><th>지시 끝만</th><th>대화 끝에도</th></tr><tr><td>1묶음</td><td>4,200</td><td>5,200</td></tr><tr><td>2묶음</td><td>3,950</td><td>2,875</td></tr><tr><td><b>4묶음</b></td><td><b>3,450</b></td><td><b>1,675</b></td></tr><tr><td>8묶음</td><td>2,450</td><td>1,000</td></tr></table></div>
+<p>표시는 <b>다음 호출에서 똑같이 다시 보낼 곳</b>의 끝에 둡니다. 대화를 매번 하나씩 버린다면 지시 끝까지, 가끔 한꺼번에 버린다면 대화 끝에도 둡니다. 많이 버릴수록 싸지만 모델이 기억하는 대화도 짧아집니다.</p>
+<p>출력 비용은 빼고 셌습니다. 읽기 배율은 모델마다 다릅니다. Anthropic은 따로 정하지 않은 모델이 0.1배, Opus 5.6과 Sonnet 5.6이 0.05배, Fable 5.2가 0.025배입니다(공식 문서, 2026-12-25 확인).</p><div class="cx-play" data-cx="l3"><label for="l3-in">창이 차면 한 번에 몇 묶음을 버릴까요? (최대 8묶음)</label><input id="l3-in" type="range" min="1" max="8" step="1" value="4"><output for="l3-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>중간에 묻힌 정보</b>Liu 등은 여러 문서 중 정답이 든 문서의 위치를 바꿔 가며 질문에 답하게 하는 실험(다중 문서 질의응답, 키-값 검색)을 했습니다. 정답이 입력의 처음이나 끝에 있을 때 정확도가 높고 중간에 있을 때 떨어지는 U자 곡선이 관찰되었습니다. 교훈: 검색해 온 문서의 순서와 개수도 설계 대상입니다. 이 논문은 TACL 2024 에 실렸습니다.<small class="src">출처: Liu 등, Lost in the Middle: How Language Models Use Long Contexts, 2023(TACL 2024)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l3-c6" aria-hidden="true" style="background-image:url(img/llmeng-1.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>중간에 묻힌 정보</b>Liu 등은 여러 문서 중 정답이 든 문서의 위치를 바꿔 가며 질문에 답하게 하는 실험(다중 문서 질의응답, 키-값 검색)을 했습니다. 정답이 입력의 처음이나 끝에 있을 때 정확도가 높고 중간에 있을 때 떨어지는 U자 곡선이 관찰되었습니다. 교훈: 검색해 온 문서의 순서와 개수도 설계 대상입니다. 이 논문은 TACL 2024 에 실렸습니다.<small class="src">출처: Liu 등, Lost in the Middle: How Language Models Use Long Contexts, 2023(TACL 2024)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -858,7 +903,7 @@ for name, n in reversed(turns):
     if used + n &gt; budget:
         break
     kept.append(name); used += n
-print(budget, used, kept[::-1])</code></pre><span class="out">예상 결과: 700 470 ['u2', 'a2', 'u3']</span></li>
+print(budget, used, kept[::-1])</code></pre><span class="out">예상 결과: 700 470 ['u2', 'a2', 'u3']</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>쓸 수 있는 자리는 1,000 − 200 − 100 = 700입니다. 답이 쓸 자리와 지시문을 먼저 뺀 것입니다.</li><li><code>reversed(turns)</code>는 목록을 뒤에서부터 돕니다. 가장 최근 말부터 담습니다.</li><li>u3 120, a2를 더해 270, u2를 더해 470입니다. 다음 a1은 250이라 720이 되어 700을 넘고, <code>break</code>로 멈춥니다.</li><li>더 오래된 u1은 살펴보지도 않습니다. 중간을 건너뛰면 대화의 앞뒤가 끊기기 때문입니다.</li><li><code>kept[::-1]</code>은 거꾸로 담은 것을 원래 차례로 뒤집습니다. 그래서 u2, a2, u3 순서로 나옵니다.</li></ol></details><!--/cx--></li>
         <li>캐시 유무 비용을 비교합니다(가상 단가).
 <pre class="code"><code>base = 3.0
 prefix, new, calls = 8000, 500, 10
@@ -867,15 +912,15 @@ def cost(read, write):
     rest = (calls - 1) * (prefix * read + new)
     return (first + rest) * base / 1e6
 no = calls * (prefix + new) * base / 1e6
-print(round(no, 4), round(cost(0.1, 1.25), 4))</code></pre><span class="out">예상 결과: 0.255 0.0666</span></li>
+print(round(no, 4), round(cost(0.1, 1.25), 4))</code></pre><span class="out">예상 결과: 0.255 0.0666</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>base</code>는 100만 토큰에 3달러라는 가상 단가입니다. 끝의 <code>/ 1e6</code>이 100만으로 나누는 부분입니다.</li><li>캐시 없음: 10번 × 8,500토큰 = 85,000토큰. 85,000 × 3 ÷ 1,000,000 = 0.255달러입니다.</li><li>캐시의 첫 호출: 8,000 × 1.25 + 500 = 10,500토큰어치입니다. 나머지 아홉 번: (8,000 × 0.1 + 500) × 9 = 11,700입니다.</li><li>합 22,200 × 3 ÷ 1,000,000 = 0.0666달러입니다. 약 4분의 1입니다. 출력 요금은 들어 있지 않습니다.</li></ol></details><!--/cx--></li>
         <li>호출 횟수 k 에 따른 평균 비용 비율을 봅니다.
 <pre class="code"><code>for k in (1, 2, 3):
     c1 = prefix * 1.25 + new
     ck = c1 + (k - 1) * (prefix * 0.1 + new)
-    print(k, round(ck / (k * (prefix + new)), 2))</code></pre><span class="out">예상 결과: 1 1.24, 2 0.69, 3 0.51</span></li>
+    print(k, round(ck / (k * (prefix + new)), 2))</code></pre><span class="out">예상 결과: 1 1.24, 2 0.69, 3 0.51</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>c1</code>은 첫 호출 10,500, 뒤의 호출은 한 번에 1,300입니다. 캐시가 없으면 한 번에 8,500입니다.</li><li>k = 1: 10,500 ÷ 8,500 = 1.24. 혼자면 손해입니다.</li><li>k = 2: 11,800 ÷ 17,000 = 0.69. 한 번만 다시 써도 뒤집힙니다.</li><li>k = 3: 13,100 ÷ 25,500 = 0.51. 많이 부를수록 1,300 ÷ 8,500 = 0.15에 가까워지지만 그 아래로는 가지 않습니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 1단계에서 출력 예약을 400 으로 올리면 몇 개 대화가 남을까요?</p>
-      <p class="try"><b>바꿔 보기</b> 2단계에서 calls 를 1 로 바꾸면 캐시 쪽이 더 비싸집니다(쓰기 1.25배 때문).</p>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 calls 를 1 로 바꾸면 캐시 쪽이 더 비싸집니다(쓰기 1.25배 때문).</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>출력 예약 400: 자리가 500으로 줄지만 470은 여전히 들어갑니다. 출력은 <code>500 470 ['u2', 'a2', 'u3']</code>으로 남는 대화가 같습니다.</li><li>예약을 450까지 올리면 자리가 450이라 u2가 빠지고 a2와 u3만 남습니다. 자리를 조금씩 줄여도 대화는 <b>한 덩어리씩</b> 떨어져 나갑니다.</li><li>calls = 1: 캐시 없음은 0.0255, 캐시는 0.0315달러입니다. 다시 부를 일이 없는 긴 문서에는 캐시를 켜지 않는 편이 쌉니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>1단계는 가장 최근 대화부터 700 토큰 안에 들어가는 만큼만 남깁니다(120 + 150 + 200 = 470, 거기에 250 을 더하면 720 이라 초과). 출력 예약 400 이면 예산이 500 이라 u3, a2, u2 가 470 으로 그대로 남고 a1 은 못 넣습니다. 첫 호출에는 쓰기 할증이 붙어 두 번째 호출부터 이득입니다. (실행 확인)</p></details>
     </div>
   </div>
@@ -986,28 +1031,28 @@ print(r.usage)</code></pre>
 <section class="lesson" id="l4">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 4 / 10</span></div>
   <h2>오픈소스 LLM 지도</h2>
-  <p class="hook">「오픈소스 모델」이라고 불리는 모델 중 상당수는 사실 소스(학습 데이터와 코드)는 열지 않고 가중치 파일만 공개합니다. 이 차이를 모르고 회사 제품에 넣었다가 법무팀에서 멈추는 일이 생깁니다.</p>
+  <p class="hook">「오픈소스 모델」이라고 불리는 모델 중 상당수는 사실 소스(학습 데이터와 코드)는 열지 않고 가중치 파일만 공개합니다. 이 차이를 모르고 회사 제품에 넣었다가 법무팀에서 멈추는 일이 생깁니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l4-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 0%"></span>유명하다고 고르면 <b>비용과 법</b> 문제로 돌아온다</a><a href="#l4-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span>부품은 다 왔는데 설명서에 <b>조건</b>이 적혀 있다</a><a href="#l4-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span>A는 탈락, B는 보류, <b>C는 통과</b>. 조건부터 거른다</a><a href="#l4-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 0%"></span>가중치만 주면 오픈 웨이트, <b>레시피</b>까지 주면 오픈소스</a><a href="#l4-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 20%"></span>같은 가중치라도 <b>라이선스</b>마다 허용이 다르다</a><a href="#l4-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span>순위표보다 <b>내 질문 50~100개</b>로 견준다</a><a href="#l4-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span>Gemma는 <b>4부터</b> Apache 2.0. 판마다 조건이 바뀐다</a><a href="#l4-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 20%"></span>8×7인데 왜 56이 아니라 <b>47</b>일까</a></div><!--/cx-->
 
-  <p class="note">먼저 읽기: <a href="llm.html#l2">llm.html#l2</a> 에서 오픈 가중치와 폐쇄형 API 의 큰 차이를, <a href="aitools.html#l12">aitools.html#l12</a> 에서 상용 LLM 별 강점 지도를 봤습니다. 여기서는 오픈 모델을 고를 때의 판단 순서, 라이선스 읽는 법, 모델 카드 보는 법을 다룹니다. 모델 이름과 버전은 자주 바뀌므로 이 레슨은 이름보다 고르는 기준을 외웁니다.</p>
+  <p class="note">먼저 읽기: <a href="llm.html#l2">llm.html#l2</a> 에서 오픈 가중치와 폐쇄형 API 의 큰 차이를, <a href="aitools.html#l12">aitools.html#l12</a> 에서 상용 LLM 별 기능 지도를 봤습니다. 여기서는 오픈 모델을 고를 때의 판단 순서, 라이선스 읽는 법, 모델 카드 보는 법을 다룹니다. 모델 이름과 버전은 자주 바뀌므로 이 레슨은 이름보다 고르는 기준을 외웁니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>오픈 모델은 내 서버에서 돌려 데이터를 밖으로 보내지 않고, 미세조정도 마음대로 할 수 있습니다. 대신 어떤 모델이 내 목적과 라이선스와 하드웨어에 맞는지 내가 직접 판단해야 합니다. 이름이 유명하다는 이유로 고르면 비용이나 법적 문제로 돌아옵니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l4-c0" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>오픈 모델은 내 서버에서 돌려 데이터를 밖으로 보내지 않고, 미세조정도 마음대로 할 수 있습니다. 대신 어떤 모델이 내 목적과 라이선스와 하드웨어에 맞는지 내가 직접 판단해야 합니다. 이름이 유명하다는 이유로 고르면 비용이나 법적 문제로 돌아옵니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>가구 조립 키트를 사는 것과 같습니다. 완제품 가구(API)는 편하지만 내 마음대로 못 고칩니다. 키트(오픈 웨이트)는 부품이 모두 오지만 사용 설명서(라이선스)에 「상업용 매장에는 쓰지 마세요」 같은 조건이 있을 수 있고, 설계도와 목재 공급처(학습 데이터와 코드)까지 주는 키트는 드뭅니다. 한계: 가구와 달리 모델은 복제 비용이 거의 없어 조건 위반이 눈에 띄지 않고 번지기 쉽습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l4-c1" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>가구 조립 키트를 사는 것과 같습니다. 완제품 가구(API)는 편하지만 내 마음대로 못 고칩니다. 키트(오픈 웨이트)는 부품이 모두 오지만 사용 설명서(라이선스)에 「상업용 매장에는 쓰지 마세요」 같은 조건이 있을 수 있고, 설계도와 목재 공급처(학습 데이터와 코드)까지 주는 키트는 드뭅니다. 한계: 가구와 달리 모델은 복제 비용이 거의 없어 조건 위반이 눈에 띄지 않고 번지기 쉽습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">오픈 웨이트(open weights)</span> 와 <span class="term">오픈소스 AI</span>. 가중치만 내려받을 수 있으면 오픈 웨이트, 가중치와 코드와 학습 데이터 정보까지 공개해 자유롭게 쓰고 연구하고 고치고 나눌 수 있어야 오픈소스 AI 입니다(OSI 정의, 2024).</li>
-      <li><span class="term">라이선스(license)</span>. 같은 가중치라도 허용되는 일이 다릅니다. Apache 2.0·MIT 같은 허용적 라이선스와 모델 회사가 만든 맞춤형 라이선스(사용 정책, 사용자 수 제한 등)가 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c3" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">오픈 웨이트(open weights)</span> 와 <span class="term">오픈소스 AI</span>. 가중치만 내려받을 수 있으면 오픈 웨이트, 가중치와 코드와 학습 데이터 정보까지 공개해 자유롭게 쓰고 연구하고 고치고 나눌 수 있어야 오픈소스 AI 입니다(OSI 정의, 2024).</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c4" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx--><span class="term">라이선스(license)</span>. 같은 가중치라도 허용되는 일이 다릅니다. Apache 2.0·MIT 같은 허용적 라이선스와 모델 회사가 만든 맞춤형 라이선스(사용 정책, 사용자 수 제한 등)가 있습니다.</li>
       <li><span class="term">모델 카드(model card)</span>. 모델의 용도, 학습 데이터, 평가, 한계, 라이선스를 적은 문서입니다. 고르기 전에 가장 먼저 읽는 자료입니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 세 후보가 있습니다. A 는 가볍지만 문맥 길이가 8,000 토큰입니다. B 는 성능이 좋은데 라이선스에 「월 사용자 N 명 초과 시 별도 허가」 조건이 있습니다. C 는 크지만 허용적 라이선스입니다.</p><p>내 서비스는 24GB 그래픽카드 한 장, 문서 16,000 토큰, 상업 서비스입니다. A 는 문맥이 모자라 탈락, B 는 조건 확인이 필요해 보류, C 는 4비트로 줄이면 들어가 통과입니다. 이것이 곧 <b>제약 조건부터 거르는 모델 선택</b> 입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 세 후보가 있습니다. A 는 가볍지만 문맥 길이가 8,000 토큰입니다. B 는 성능이 좋은데 라이선스에 「월 사용자 N 명 초과 시 별도 허가」 조건이 있습니다. C 는 크지만 허용적 라이선스입니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l4-c2" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx-->내 서비스는 24GB 그래픽카드 한 장, 문서 16,000 토큰, 상업 서비스입니다. A 는 문맥이 모자라 탈락, B 는 조건 확인이 필요해 보류, C 는 4비트로 줄이면 들어가 통과입니다. 이것이 곧 <b>제약 조건부터 거르는 모델 선택</b> 입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1053,7 +1098,7 @@ print(r.usage)</code></pre>
       <li><b>2. 법적 조건</b> 라이선스와 사용 정책이 내 상업 용도를 허용하는가</li>
       <li><b>3. 하드웨어</b> 가중치 크기 = 파라미터 수 × 바이트(양자화는 l7). 컨텍스트 길이와 KV 캐시 여유도</li>
       <li><b>4. 변형 선택</b> base(이어 쓰기), instruct(지시 따르기), reasoning(추론 중심)</li>
-      <li><b>5. 내 데이터로 평가</b> 순위표 점수만 믿지 않고 내 질문 50~100개로 직접 비교</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l4-c5" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>5. 내 데이터로 평가</b> 순위표 점수만 믿지 않고 내 질문 50~100개로 직접 비교</li>
     </ol>
     <div class="tbl"><table>
       <tr><th>구조</th><th>메모리와 계산</th></tr>
@@ -1062,10 +1107,16 @@ print(r.usage)</code></pre>
     </table></div>
     <p>예를 들어 Mixtral 8x7B(2023)는 총 약 47B, 토큰당 활성 약 13B 로 알려져 있습니다. 이 모델을 올리려면 메모리는 47B 기준으로 잡고, 속도는 13B 급을 기대합니다. 그래서 「활성 파라미터가 작으니 작은 GPU 에 들어간다」는 생각은 틀립니다.</p>
     <div class="trap"><b>자주 틀리는 함정</b>순위표(리더보드) 점수는 학습 데이터에 시험 문제가 섞였을 가능성(오염)과 평가 방식 차이가 있습니다. 순위가 높다고 내 업무에서 가장 좋은 것은 아닙니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l4-c7" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>8x7B인데 왜 56B가 아니라 47B일까</h3>
+<p>이름만 보면 70억짜리가 8개라 56B 같습니다. 답은 <b>함께 쓰는 부분</b>에 있습니다. 전문가 혼합 모델에서 여럿으로 늘린 것은 전문가 층뿐이고, 어텐션과 단어표는 한 벌을 같이 씁니다.</p>
+<p>공개된 설정 파일(config.json, 2026-12-25 확인)로 세어 봅니다. 폭 4,096, 전문가의 안쪽 폭 14,336, 층 32입니다. 전문가 하나에는 표가 3장 있습니다.</p>
+<p>3 × 4,096 × 14,336 × 32층 = 약 <b>5.64B</b>(B는 10억). 함께 쓰는 부분은 약 1.6B입니다. 둘을 더하면 7.24B로 이름 속 '7B'가 됩니다.</p>
+<div class="tbl"><table><tr><th>세는 것</th><th>계산</th><th>크기</th></tr><tr><td>메모리에 올림</td><td>1.6 + 8 × 5.64</td><td>약 46.7B</td></tr><tr><td><b>토큰마다 읽음</b></td><td><b>1.6 + 2 × 5.64</b></td><td><b>약 12.9B</b></td></tr></table></div>
+<p>본문의 47B와 13B가 여기서 나옵니다. 4비트(0.5바이트)로 올리면 자리는 약 23.4GB를 차지하지만 토큰 하나에 읽는 가중치는 약 6.4GB입니다. 메모리가 1초에 100GB를 읽는다면 속도의 상한은 초당 약 15.5토큰입니다. 같은 크기의 보통(Dense) 모델은 전부 읽어야 하니 약 4.3토큰입니다(KV 캐시는 뺐습니다).</p>
+<p>그래서 이 구조는 메모리는 넉넉한데 읽는 속도가 느린 컴퓨터에서 특히 이득이 큽니다. 읽는 양으로 속도를 재는 법은 <a href="#l8">레슨 8</a>에 있습니다.</p><div class="cx-play" data-cx="l4"><label for="l4-in">토큰마다 전문가 8개 중 몇 개를 부를까요?</label><input id="l4-in" type="range" min="1" max="8" step="1" value="2"><output for="l4-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>Gemma 4 의 라이선스 전환</b>Google 은 2026년 4월 Gemma 4 를 공개하면서 이 계열 최초로 OSI 가 승인한 Apache 2.0 으로 냈습니다. 이전 Gemma 모델은 구글이 만든 별도 라이선스를 썼습니다. 일부 조직이 그 조건 때문에 다른 모델을 택했다는 보도가 있었습니다. 교훈: 같은 이름 모델도 버전에 따라 라이선스가 바뀝니다. 쓰기 전에 해당 버전의 원문을 확인하세요.<small class="src">출처: Google Open Source Blog, Gemma 4: Expanding the Gemmaverse with Apache 2.0, 2026</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l4-c6" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>Gemma 4 의 라이선스 전환</b>Google 은 2026년 4월 Gemma 4 를 공개하면서 이 계열 최초로 OSI 가 승인한 Apache 2.0 으로 냈습니다. 이전 Gemma 모델은 구글이 만든 별도 라이선스를 썼습니다. 일부 조직이 그 조건 때문에 다른 모델을 택했다는 보도가 있었습니다. 교훈: 같은 이름 모델도 버전에 따라 라이선스가 바뀝니다. 쓰기 전에 해당 버전의 원문을 확인하세요.<small class="src">출처: Google Open Source Blog, Gemma 4: Expanding the Gemmaverse with Apache 2.0, 2026</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1088,13 +1139,13 @@ for name, b, lic, ctx in cands:
     if lic not in ok_lic: why.append("license")
     if mem &gt; gpu_gb: why.append("memory")
     if ctx &lt; need_ctx: why.append("context")
-    print(name, round(mem, 1), why or "PASS")</code></pre><span class="out">예상 결과: A-7B 4.2 ['context'], B-14B 8.4 ['license'], C-32B 19.2 PASS, D-8B 4.8 ['license']</span></li>
-        <li>메모리 식을 읽어 보세요. <code>b * bytes_per * 1.2</code> 는 파라미터 수(십억) × 바이트 × 20% 여유입니다. 4비트는 0.5바이트입니다.</li>
-        <li>가상 후보 D 의 라이선스가 비상업(custom-nc)인데 성능이 가장 좋다면 어떻게 할지 적어 보세요. 거르기만 하지 말고 대안을 둡니다.</li>
+    print(name, round(mem, 1), why or "PASS")</code></pre><span class="out">예상 결과: A-7B 4.2 ['context'], B-14B 8.4 ['license'], C-32B 19.2 PASS, D-8B 4.8 ['license']</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>cands</code>의 한 줄은 이름, 파라미터(십억 개), 라이선스, 컨텍스트 길이입니다. <code>8_000</code>의 밑줄은 읽기 좋으라고 넣은 것으로 8000과 같습니다.</li><li><code>ok_lic</code>은 허용한 라이선스 모음입니다. <code>lic not in ok_lic</code>은 그 안에 없으면 참입니다.</li><li>A는 7 × 0.5 × 1.2 = 4.2GB라 가볍지만 8,000 &lt; 16,000이라 context에 걸립니다. B는 8.4GB이고 라이선스에 걸립니다.</li><li>C는 32 × 0.5 × 1.2 = 19.2GB로 24 안에 들고 셋 다 통과합니다. D는 4.8GB이고 라이선스에 걸립니다.</li><li><code>why or "PASS"</code>는 why가 빈 목록이면 뒤의 말을 씁니다. 빈 목록은 거짓으로 치기 때문입니다.</li></ol></details><!--/cx--></li>
+        <li>메모리 식을 읽어 보세요. <code>b * bytes_per * 1.2</code> 는 파라미터 수(십억) × 바이트 × 20% 여유입니다. 4비트는 0.5바이트입니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>코드가 없는 단계입니다. 4비트는 0.5바이트라 10억 개면 0.5GB입니다. 그래서 '십억 개 수 × 바이트'가 바로 GB가 됩니다.</li><li>1.2는 여유 20%입니다. KV 캐시와 프로그램이 쓰는 몫을 어림한 것입니다.</li><li>이 어림에는 컨텍스트 길이가 들어 있지 않습니다. 긴 문서를 여럿이 쓰면 20%로 모자랍니다. 정확히 보려면 <a href="#l8">레슨 8</a>처럼 KV를 따로 셉니다.</li></ol></details><!--/cx--></li>
+        <li>가상 후보 D 의 라이선스가 비상업(custom-nc)인데 성능이 가장 좋다면 어떻게 할지 적어 보세요. 거르기만 하지 말고 대안을 둡니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>정답이 하나인 문제가 아닙니다. 순서대로 적어 보면 됩니다.</li><li>먼저 D의 조건을 원문으로 읽고 회사에 상업 이용 허가를 물어볼 수 있는지 봅니다. 답을 기다리는 동안에는 통과한 C로 만듭니다.</li><li>D는 라이선스가 허용하는 범위의 실험에서만 비교 기준으로 씁니다. 사내에서만 써도 '상업 이용'으로 보는 라이선스가 있으니 여기도 원문을 확인합니다.</li><li>적어 둘 것은 두 가지입니다. C가 D보다 얼마나 모자라는지, 그 차이가 허가를 받을 만큼 큰지입니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> <code>bytes_per</code> 를 1(8비트)로 바꾸면 C-32B 는 38.4 가 되어 24GB 에 들어가지 않습니다.</p>
-      <p class="try"><b>바꿔 보기</b> <code>need_ctx</code> 를 4,000 으로 낮추면 A-7B 는 통과합니다. 요구 사항이 후보를 바꿉니다.</p>
-      <details><summary>결과 확인</summary><p>순서가 중요합니다. 라이선스와 메모리와 문맥 길이 중 하나라도 어기면 탈락이고, 남은 후보만 내 데이터로 평가합니다. D 는 라이선스 때문에 상업 서비스에는 쓸 수 없으므로 사내 실험용으로만 두거나 라이선스 문의를 합니다. (실행 확인)</p></details>
+      <p class="try"><b>바꿔 보기</b> <code>need_ctx</code> 를 4,000 으로 낮추면 A-7B 는 통과합니다. 요구 사항이 후보를 바꿉니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>bytes_per = 1: 네 값이 모두 두 배가 됩니다. A 8.4, B 16.8, C 38.4, D 9.6입니다. C에 memory가 붙어 <b>통과하는 후보가 하나도 없습니다</b>.</li><li>이럴 때는 더 줄이거나(4비트), 카드를 늘리거나, 더 작은 허용적 모델을 찾습니다.</li><li>need_ctx = 4_000: 8,000이 4,000보다 크니 A가 통과합니다. A와 C 둘이 남아 이제야 내 질문으로 견줄 거리가 생깁니다.</li><li>두 바꾸기를 함께 하면 A만 통과합니다.</li></ol></details><!--/cx-->
+      <details><summary>결과 확인</summary><p>순서가 중요합니다. 라이선스와 메모리와 문맥 길이 중 하나라도 어기면 탈락이고, 남은 후보만 내 데이터로 평가합니다. D 는 라이선스 때문에 상업 서비스에는 쓸 수 없으므로 라이선스가 허용하는 범위의 실험에만 쓰거나(사내 이용도 막는 경우가 있어 원문 확인) 라이선스 문의를 합니다. (실행 확인)</p></details>
     </div>
   </div>
 
@@ -1203,28 +1254,28 @@ print([t for t in info.tags if t.startswith("license")])</code></pre>
 <section class="lesson" id="l5">
   <div class="lhead"><span class="lv lv3">L3 중급</span><span class="lnum">레슨 5 / 10</span></div>
   <h2>Hugging Face Hub 와 Transformers</h2>
-  <p class="hook">모델을 불러오는 코드는 겨우 두 줄입니다. 그 두 줄이 수 기가바이트를 내려받고, 설정에 따라서는 남이 쓴 파이썬 코드까지 내 컴퓨터에서 실행합니다.</p>
+  <p class="hook">모델을 불러오는 코드는 겨우 두 줄입니다. 그 두 줄이 수 기가바이트를 내려받고, 설정에 따라서는 남이 쓴 파이썬 코드까지 내 컴퓨터에서 실행합니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l5-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 40%"></span>시험은 한 줄로, 서비스는 <b>부품과 버전</b>을 고정해서</a><a href="#l5-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span>책과 규칙표와 소개가 한 서가에. <b>무인 창구</b>가 pipeline</a><a href="#l5-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span>사전에 없는 말은 모두 <b>[UNK]</b> 한 칸으로 간다</a><a href="#l5-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 40%"></span>글을 숫자로, 숫자를 점수로, 점수를 <b>라벨</b>로</a><a href="#l5-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 60%"></span>토크나이저와 모델은 <b>한 집 한 쌍</b></a><a href="#l5-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span>남의 코드를 내 PC에서 <b>실행하는 옵션</b>은 함부로 켜지 않는다</a><a href="#l5-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span>파일을 열었을 뿐인데 <b>코드가 돌 수</b> 있다</a><a href="#l5-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 60%"></span>긴 문장 하나가 묶음을 <b>빈칸</b>으로 채운다</a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="llm.html#l1">llm.html#l1</a> 과 <a href="llm.html#l5">llm.html#l5</a> 에서 토큰화와 서브워드 토크나이저, 사전학습 모델 구조를 배웠습니다. <a href="#l4">레슨 4</a> 에서는 모델을 고르는 기준을 봤습니다. 여기서는 고른 모델을 코드로 불러오고 부품(tokenizer, model, 후처리)을 직접 다룹니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>오픈 모델과 데이터셋 대부분이 Hugging Face Hub 에 올라 있고, 이를 부르는 표준 도구가 Transformers 와 datasets 라이브러리입니다. 한 줄 pipeline 으로 빠르게 시험하다가도, 서비스 단계에서는 부품을 따로 꺼내 쓰고 버전을 고정해야 합니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l5-c0" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>오픈 모델과 데이터셋 대부분이 Hugging Face Hub 에 올라 있고, 이를 부르는 표준 도구가 Transformers 와 datasets 라이브러리입니다. 한 줄 pipeline 으로 빠르게 시험하다가도, 서비스 단계에서는 부품을 따로 꺼내 쓰고 버전을 고정해야 합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>Hub 는 거대한 도서관입니다. 책(가중치 파일)과 번역 규칙표(tokenizer)와 책 소개(모델 카드)가 한 서가에 있습니다. pipeline 은 무인 안내 창구라서 질문을 넣으면 번역, 열람, 답변 정리를 한꺼번에 해 줍니다. 한계: 도서관 책은 읽기만 하지만, 일부 서가의 자료는 열람할 때 실행 코드까지 딸려 올 수 있습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l5-c1" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p>Hub 는 거대한 도서관입니다. 책(가중치 파일)과 번역 규칙표(tokenizer)와 책 소개(모델 카드)가 한 서가에 있습니다. pipeline 은 무인 안내 창구라서 질문을 넣으면 번역, 열람, 답변 정리를 한꺼번에 해 줍니다. 한계: 도서관 책은 읽기만 하지만, 일부 서가의 자료는 열람할 때 실행 코드까지 딸려 올 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">Hub 저장소(repository)</span>. 모델 하나는 가중치(safetensors), 설정(config.json), 토크나이저 파일, 모델 카드(README)가 든 저장소입니다. 버전은 git 커밋으로 관리됩니다.</li>
-      <li><span class="term">세 부품</span>. 글을 숫자로 바꾸는 <b>tokenizer</b>, 숫자를 계산하는 <b>model</b>, 출력을 사람이 읽을 값으로 바꾸는 <b>후처리</b>입니다. <span class="term">pipeline</span> 은 이 셋을 묶은 편의 함수입니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c3" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx--><span class="term">세 부품</span>. 글을 숫자로 바꾸는 <b>tokenizer</b>, 숫자를 계산하는 <b>model</b>, 출력을 사람이 읽을 값으로 바꾸는 <b>후처리</b>입니다. <span class="term">pipeline</span> 은 이 셋을 묶은 편의 함수입니다.</li>
       <li><span class="term">Auto 클래스</span>. 모델 이름만 주면 알맞은 구조를 찾아 불러오는 클래스(<code>AutoTokenizer</code>, <code>AutoModelForCausalLM</code> 등)입니다. 같은 코드로 모델을 바꿔 끼울 수 있습니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 어휘가 [PAD]=0, [UNK]=1, good=2, bad=3, movie=4 인 아주 작은 사전이 있다고 합시다. 「good movie」는 [2, 4] 입니다. 사전에 없는 「great」는 [UNK] 인 1 이 됩니다.</p><p>두 문장을 한 묶음(배치)으로 보내려고 짧은 쪽을 0 으로 채우면(패딩), 채운 자리는 계산에 넣지 말라고 알리는 표(attention mask)가 필요합니다. 이것이 곧 <b>input_ids 와 attention_mask</b> 입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l5-c2" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><p><b>가상 예시</b> 어휘가 [PAD]=0, [UNK]=1, good=2, bad=3, movie=4 인 아주 작은 사전이 있다고 합시다. 「good movie」는 [2, 4] 입니다. 사전에 없는 「great」는 [UNK] 인 1 이 됩니다.</p><p>두 문장을 한 묶음(배치)으로 보내려고 짧은 쪽을 0 으로 채우면(패딩), 채운 자리는 계산에 넣지 말라고 알리는 표(attention mask)가 필요합니다. 이것이 곧 <b>input_ids 와 attention_mask</b> 입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1277,21 +1328,27 @@ print(tok.decode(y[0], skip_special_tokens=True))</code></pre>
     </table></div>
     <p>채팅 모델은 모델마다 대화 형식이 다릅니다. 직접 문자열을 이어 붙이지 말고 토크나이저의 <code>apply_chat_template</code> 로 대화 목록을 모델이 학습한 형식으로 바꿉니다. v5 부터는 토큰 id 만이 아니라 다른 토크나이저 호출처럼 input_ids 와 attention_mask 가 든 묶음(BatchEncoding)을 돌려주므로, v4 용 예제 코드는 그대로 안 돌 수 있습니다(v5.0.0 릴리스 노트).</p>
     <div class="trap"><b>자주 틀리는 함정</b>토크나이저와 모델은 반드시 <b>같은 저장소(같은 어휘)</b> 의 것을 써야 합니다. 다른 모델의 토크나이저로 만든 id 를 넣으면 코드는 돌아가는데 엉뚱한 단어로 읽혀 결과가 망가집니다. 또 디코더 전용 모델로 배치 생성을 할 때는 왼쪽 패딩을 권장합니다(오른쪽 패딩이면 마지막 토큰 뒤에 빈칸이 붙어 이어 쓰기가 어긋납니다).</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l5-c7" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>긴 문장 하나가 묶음을 얼마나 부풀릴까</h3>
+<p>여러 문장을 한 번에 보내려면 길이를 맞춰야 합니다. 짧은 쪽을 [PAD]로 채워 네모난 표를 만듭니다. 표의 폭은 <b>가장 긴 문장</b>이 정합니다.</p>
+<p><b>가상 예시</b> 8, 10, 12토큰짜리 문장 셋에 긴 문장 하나를 섞어 네 문장을 묶습니다. 긴 것이 100토큰이면 표는 4 × 100 = 400칸입니다. 진짜 토큰은 8 + 10 + 12 + 100 = 130개뿐이라 270칸이 비었습니다.</p>
+<div class="tbl"><table><tr><th>긴 문장</th><th>표의 칸</th><th>빈칸</th></tr><tr><td>12</td><td>48</td><td>6 (13%)</td></tr><tr><td>50</td><td>200</td><td>120 (60%)</td></tr><tr><td><b>100</b></td><td><b>400</b></td><td><b>270 (68%)</b></td></tr><tr><td>200</td><td>800</td><td>570 (71%)</td></tr></table></div>
+<p>attention_mask가 있어 빈칸이 답을 바꾸지는 않습니다. 그래도 표에 자리가 있으니 메모리를 쓰고, 보통은 계산도 함께 합니다.</p>
+<p>고치는 법은 <b>길이가 비슷한 것끼리</b> 묶는 것입니다. 위 묶음이 두 개(여덟 문장)라면 400 × 2 = 800칸입니다. 길이로 줄을 세워 짧은 넷(8, 8, 10, 10)과 나머지 넷(12, 12, 100, 100)으로 나누면 40 + 400 = <b>440칸</b>입니다. 문장도 답도 그대로인데 표가 거의 절반이 됩니다.</p>
+<p>순서를 바꿨으니 결과를 돌려줄 때 원래 차례로 되돌려야 합니다. 그리고 한 사람이 바로 답을 기다리는 자리라면, 비슷한 길이가 모일 때까지 기다리게 하는 것이 손해일 수 있습니다.</p><div class="cx-play" data-cx="l5"><label for="l5-in">묶음에 섞인 긴 문장의 길이 (나머지는 8, 10, 12토큰)</label><input id="l5-in" type="range" min="12" max="200" step="2" value="100"><output for="l5-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">데이터, 캐시, 안전</div>
     <ul class="plain">
       <li><b>datasets</b> <code>load_dataset(이름)</code> 으로 데이터를 불러오고 <code>.map</code> 으로 일괄 변환합니다. <code>streaming=True</code> 는 전부 내려받지 않고 조금씩 읽습니다.</li>
       <li><b>버전 고정</b> <code>revision=커밋 해시</code> 를 주면 모델 저장소가 나중에 바뀌어도 같은 파일을 받습니다. 재현성의 핵심입니다.</li>
       <li><b>gated 모델</b> 이용 조건에 동의해야 받는 모델이 있습니다. 계정 토큰(환경 변수 <code>HF_TOKEN</code>)으로 인증하며 토큰은 코드에 적지 않습니다.</li>
-      <li><b>trust_remote_code</b> 저장소의 파이썬 코드를 내려받아 실행하는 옵션입니다. 출처를 모르는 저장소에는 켜지 않습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l5-c5" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>trust_remote_code</b> 저장소의 파이썬 코드를 내려받아 실행하는 옵션입니다. 출처를 모르는 저장소에는 켜지 않습니다.</li>
       <li><b>내려받기 도구</b> 명령줄에서는 <code>hf download</code> (구버전은 <code>huggingface-cli download</code>)를 씁니다. 버전 확인.</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>모델 파일이 .safetensors 이면 안전하고 .bin(pickle 기반)이면 위험할 수 있습니다. 다만 safetensors 라도 <code>trust_remote_code=True</code> 로 부르면 저장소의 코드가 실행되므로 별개의 위험입니다. pickle 계열 파일을 꼭 열어야 하면 PyTorch 의 <code>weights_only</code> 방식으로 엽니다(<a href="aisec.html#l1">aisec.html#l1</a>).</div>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>가중치 파일 형식과 코드 실행 위험</b>파이썬의 pickle 형식은 파일을 열 때 임의 코드를 실행할 수 있습니다. 이 때문에 Hugging Face 는 텐서 데이터만 담는 safetensors 형식을 만들어 모델 저장의 기본 형식으로 쓰고 있습니다. 교훈: 모델 파일도 내려받은 실행 파일처럼 출처를 따져야 하고, 형식 선택이 보안 정책입니다.<small class="src">출처: Hugging Face, safetensors 문서</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l5-c6" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>가중치 파일 형식과 코드 실행 위험</b>파이썬의 pickle 형식은 파일을 열 때 임의 코드를 실행할 수 있습니다. 이 때문에 Hugging Face 는 텐서 데이터만 담는 safetensors 형식을 만들어 모델 저장의 기본 형식으로 쓰고 있습니다. 교훈: 모델 파일도 내려받은 실행 파일처럼 출처를 따져야 하고, 형식 선택이 보안 정책입니다.<small class="src">출처: Hugging Face, safetensors 문서</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1305,7 +1362,7 @@ vocab = {"[PAD]": 0, "[UNK]": 1, "good": 2,
          "bad": 3, "movie": 4}
 def tokenize(text):
     return [vocab.get(w, 1) for w in text.lower().split()]
-print(tokenize("Good movie great"))</code></pre><span class="out">예상 결과: [2, 4, 1]</span></li>
+print(tokenize("Good movie great"))</code></pre><span class="out">예상 결과: [2, 4, 1]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>vocab</code>은 단어를 번호로 바꾸는 사전입니다.</li><li><code>text.lower().split()</code>은 모두 소문자로 바꾸고 빈칸에서 자릅니다. "Good movie great"는 good, movie, great가 됩니다.</li><li><code>vocab.get(w, 1)</code>은 있으면 그 번호, 없으면 1([UNK])을 줍니다. 2, 4, 1이 나옵니다.</li><li>great와 terrible이 똑같이 1이 되니 모델은 둘을 가릴 수 없습니다. 실제 토크나이저가 단어를 더 작은 조각으로 자르는 까닭 가운데 하나입니다.</li></ol></details><!--/cx--></li>
         <li>모델(임베딩 평균 + 선형층)과 후처리를 만들고, 패딩이 결과를 바꾸지 않는지 봅니다.
 <pre class="code"><code>rng = np.random.default_rng(0)
 emb = rng.normal(size=(5, 4))
@@ -1320,12 +1377,12 @@ def run(text, pad_to=1):
     ids, mask = ids + [0] * n, mask + [0] * n
     z = model(np.array(ids), np.array(mask))
     p = np.exp(z - z.max()); p /= p.sum()
-    return ids, mask, np.round(p, 3)</code></pre></li>
+    return ids, mask, np.round(p, 3)</code></pre><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>함수만 만드는 단계라 찍히는 것은 없습니다. <code>emb</code>는 단어 5개 × 숫자 4개, <code>W</code>는 숫자 4개를 라벨 2개의 점수로 바꾸는 표입니다. 둘 다 난수입니다.</li><li><code>emb[ids]</code>는 번호에 맞는 줄을 꺼냅니다. <code>mask[:, None]</code>은 마스크를 세로로 세워 줄마다 1이나 0을 곱하게 합니다. 0이면 그 줄이 통째로 0이 됩니다.</li><li><code>h.sum(0) / mask.sum()</code>은 <b>진짜 단어 수</b>로 나눈 평균입니다.</li><li><code>run</code>은 길이가 모자라면 번호에도 0, 마스크에도 0을 이어 붙입니다. <code>max(…, 0)</code>은 이미 충분히 길 때 음수가 되지 않게 막습니다.</li></ol></details><!--/cx--></li>
         <li>같은 문장을 패딩 없이, 길이 5 로 패딩해서 돌립니다.
 <pre class="code"><code>print(run("good movie"))
-print(run("good movie", pad_to=5))</code></pre><span class="out">예상 결과: ([2, 4], [1, 1], array([0.852, 0.148])) 과 ([2, 4, 0, 0, 0], [1, 1, 0, 0, 0], array([0.852, 0.148]))</span></li>
+print(run("good movie", pad_to=5))</code></pre><span class="out">예상 결과: ([2, 4], [1, 1], array([0.852, 0.148])) 과 ([2, 4, 0, 0, 0], [1, 1, 0, 0, 0], array([0.852, 0.148]))</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>good과 movie 두 줄의 평균은 (−0.624, −0.791, −0.106, 0.542)입니다. W를 곱하면 점수가 0.108과 −1.640입니다.</li><li>점수 차이는 1.748이고 e의 −1.748제곱은 0.174입니다. 1 ÷ 1.174 = <b>0.852</b>, 나머지가 0.148입니다.</li><li>길이 5로 채우면 0번 줄 셋이 더 들어옵니다. 마스크가 0을 곱해 없애고, 나누는 수도 2 그대로라 평균이 같습니다.</li><li>두 라벨 가운데 어느 쪽이 '긍정'인지는 정한 적이 없습니다. 학습하지 않은 난수라 0.852에 뜻은 없고, <b>둘이 같다</b>는 것만 봅니다.</li></ol></details><!--/cx--></li>
       </ol>
-      <p class="try"><b>바꿔 보기</b> <code>model</code> 안의 <code>* mask[:, None]</code> 과 나눗셈의 <code>mask.sum()</code> 을 <code>len(ids)</code> 방식(마스크 무시)으로 바꿔 보세요. 패딩 길이에 따라 확률이 달라집니다.</p>
+      <p class="try"><b>바꿔 보기</b> <code>model</code> 안의 <code>* mask[:, None]</code> 과 나눗셈의 <code>mask.sum()</code> 을 <code>len(ids)</code> 방식(마스크 무시)으로 바꿔 보세요. 패딩 길이에 따라 확률이 달라집니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>h = emb[ids]</code>, <code>h.sum(0) / len(ids)</code>로 고칩니다.</li><li>패딩이 없으면 여전히 0.852입니다. 길이 5면 [0.729 0.271], 길이 10이면 [0.676 0.324]로 달라집니다. 같은 문장인데 <b>옆 문장이 얼마나 긴지</b>에 따라 답이 바뀌는 셈입니다.</li><li>길어질수록 [PAD] 줄이 평균을 차지해 문장의 뜻이 옅어집니다.</li><li>곱하기는 두고 나눗셈만 <code>len(ids)</code>로 바꿔도 틀립니다. 길이 5에서 [0.668 0.332]입니다. 두 곳을 함께 맞춰야 합니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>마스크를 쓰면 패딩이 있든 없든 확률이 같아 [0.852, 0.148] 입니다. 마스크를 무시하면 0 번 행(PAD)의 임베딩이 평균에 섞여 결과가 달라집니다. 확률 값이 한쪽으로 쏠린 것은 가중치가 무작위이기 때문입니다. 실제 pipeline 에서는 학습된 가중치가 이 자리에 들어갑니다. (실행 확인: numpy 2.x)</p></details>
     </div>
   </div>
@@ -1363,7 +1420,7 @@ tensor([[1, 1, 1, 1],
   </div>
 
   <div class="blk"><div class="lab">외우는 법</div>
-    <div class="memo"><p><b>토 · 모 · 후</b> 토크나이저, 모델, 후처리. pipeline 은 이 세 부품을 한 줄로 묶은 것입니다.</p><p><b>한 집 한 쌍</b> 토크나이저와 모델은 같은 저장소 이름으로 한 쌍으로 부릅니다.</p></div>
+    <div class="memo"><p><b>토 · 모 · 후</b> 토크나이저, 모델, 후처리. pipeline 은 이 세 부품을 한 줄로 묶은 것입니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l5-c4" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>한 집 한 쌍</b> 토크나이저와 모델은 같은 저장소 이름으로 한 쌍으로 부릅니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">미션 5</div>
@@ -1425,7 +1482,7 @@ y = model.generate(**x, max_new_tokens=20)</code></pre>
     <ul class="more">
       <li><b>Trainer 와 PEFT</b> 작은 데이터로 미세조정하는 도구입니다. <a href="llm.html#l7">llm.html#l7</a> 과 이어집니다.</li>
       <li><b>accelerate 와 device_map</b> 큰 모델을 여러 장치에 나눠 올리는 방법입니다.</li>
-      <li><b>Text Generation Inference(TGI)</b> Hub 모델을 서버로 띄우는 Hugging Face 의 도구입니다. 지금은 유지보수 모드라 새로 시작한다면 <a href="#l9">레슨 9</a> 의 엔진 표를 보고 고르세요.</li>
+      <li><b>Text Generation Inference(TGI)</b> Hub 모델을 서버로 띄우는 Hugging Face 의 도구입니다. 저장소가 2026년 3월 보관(읽기 전용) 처리되어 더는 고쳐지지 않습니다(2026-12-25 확인). 새로 시작한다면 <a href="#l9">레슨 9</a> 의 엔진 표를 보고 고르세요.</li>
       <li><b>모델 카드 작성</b> 내가 만든 모델을 Hub 에 올릴 때 쓰는 카드 항목입니다.</li>
     </ul>
   </div>
@@ -1437,28 +1494,28 @@ y = model.generate(**x, max_new_tokens=20)</code></pre>
 <section class="lesson" id="l6">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 6 / 10</span></div>
   <h2>NLP 과제 실전</h2>
-  <p class="hook">「환불」을 검색하면 환불 문서가 나오지만 「돈 돌려받기」를 검색하면 엉뚱한 문서가 나옵니다. 그런데 이 문제를 LLM 에 맡기면 수백 배 비싸고 느립니다. 무엇을 언제 써야 할까요?</p>
+  <p class="hook">「환불」을 검색하면 환불 문서가 나오지만 「돈 돌려받기」를 검색하면 엉뚱한 문서가 나옵니다. 그런데 이 문제를 LLM 에 맡기면 수백 배 비싸고 느립니다. 무엇을 언제 써야 할까요?</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l6-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 80%"></span>대량에는 <b>작고 빠른</b> 모델, 라벨이 없으면 LLM부터</a><a href="#l6-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span>번호만 보는 <b>기계</b>, 손글씨까지 읽는 <b>담당자</b></a><a href="#l6-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span>"만족"은 긍정 쪽, "엉망"은 <b>부정</b> 쪽에 자주 나온다</a><a href="#l6-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 80%"></span>글에서 <b>사람, 장소, 날짜</b>를 찾아 표시한다</a><a href="#l6-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 100%"></span>실제 10개, 예측 8개, 맞은 것 6개면 F1은 <b>약 0.67</b></a><a href="#l6-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span>질문과 문서를 <b>따로</b> 벡터로 바꿔 가까운 것을 찾는다</a><a href="#l6-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span>1만 문장 견주기, <b>약 65시간</b>이 <b>약 5초</b>로</a><a href="#l6-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 100%"></span>이름의 끝을 잘못 자르면 <b>두 번</b> 깎인다</a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="llm.html#l1">llm.html#l1</a> 에서 토큰화와 TF-IDF 를, <a href="llm.html#l3">llm.html#l3</a> 에서 임베딩과 코사인 유사도를, <a href="defect.html#l11">defect.html#l11</a> 에서 커밋 메시지 분류를 배웠습니다. 여기서는 그 도구들을 분류, 개체명 인식, 의미 검색이라는 세 과제에서 비교하고 고르는 기준을 세웁니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>LLM 은 거의 모든 텍스트 과제를 풀 수 있지만 모든 과제에 알맞은 도구는 아닙니다. 하루 백만 건을 분류하거나 100밀리초 안에 답해야 하는 일에는 작고 빠른 모델이 더 낫습니다. 반대로 라벨 데이터가 거의 없으면 LLM 이 가장 빠른 출발점입니다. 고르는 감각이 곧 실력입니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l6-c0" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>LLM 은 거의 모든 텍스트 과제를 풀 수 있지만 모든 과제에 알맞은 도구는 아닙니다. 하루 백만 건을 분류하거나 100밀리초 안에 답해야 하는 일에는 작고 빠른 모델이 더 낫습니다. 반대로 라벨 데이터가 거의 없으면 LLM 이 가장 빠른 출발점입니다. 고르는 감각이 곧 실력입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>우편물 분류를 생각해 보세요. 우편번호만 보고 분류하는 기계(규칙과 고전 모델)는 아주 빠르고 싸지만 손글씨 메모는 못 읽습니다. 수작업 담당자(LLM)는 어떤 편지든 읽지만 느리고 인건비가 듭니다. 중간에 숙련 분류원(미세조정 모델)이 있습니다. 한계: 사람은 실수를 인정하지만 모델은 틀리고도 자신 있게 답합니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l6-c1" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p>우편물 분류를 생각해 보세요. 우편번호만 보고 분류하는 기계(규칙과 고전 모델)는 아주 빠르고 싸지만 손글씨 메모는 못 읽습니다. 수작업 담당자(LLM)는 어떤 편지든 읽지만 느리고 인건비가 듭니다. 중간에 숙련 분류원(미세조정 모델)이 있습니다. 한계: 사람은 실수를 인정하지만 모델은 틀리고도 자신 있게 답합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">텍스트 분류(text classification)</span>. 문장 하나에 라벨 하나를 붙입니다. TF-IDF + 로지스틱 회귀, 미세조정한 BERT 계열, LLM 제로샷·퓨샷 세 갈래가 있습니다.</li>
-      <li><span class="term">개체명 인식(NER, Named Entity Recognition)</span>. 글에서 사람, 장소, 날짜 같은 이름을 찾아 구간(span)과 종류를 붙입니다. 규칙(정규식), 토큰 분류 모델, LLM 추출이 있습니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c3" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><span class="term">개체명 인식(NER, Named Entity Recognition)</span>. 글에서 사람, 장소, 날짜 같은 이름을 찾아 구간(span)과 종류를 붙입니다. 규칙(정규식), 토큰 분류 모델, LLM 추출이 있습니다.</li>
       <li><span class="term">의미 검색(semantic search)</span>. 질문과 문서를 임베딩으로 바꿔 코사인 유사도로 찾습니다. 단어가 달라도 뜻이 비슷하면 찾습니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 쇼핑몰에 「배송 늦고 포장 엉망」, 「품질 좋고 만족」 같은 후기가 쌓입니다. 사람이 긍정 3개, 부정 3개에 표시해 주면 컴퓨터는 「만족」은 긍정 쪽에, 「엉망, 환불」은 부정 쪽에 자주 나온다는 것을 배웁니다.</p><p>새 후기 「배송 빨라서 만족」이 오면 긍정 단어가 많아 긍정으로 판정합니다. 이것이 곧 <b>TF-IDF + 로지스틱 회귀 분류</b> 입니다. 같은 일을 「이 후기가 긍정인지 부정인지 답하세요」라고 LLM 에 시키는 것이 제로샷 분류입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l6-c2" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><p><b>가상 예시</b> 쇼핑몰에 「배송 늦고 포장 엉망」, 「품질 좋고 만족」 같은 후기가 쌓입니다. 사람이 긍정 3개, 부정 3개에 표시해 주면 컴퓨터는 「만족」은 긍정 쪽에, 「엉망, 환불」은 부정 쪽에 자주 나온다는 것을 배웁니다.</p><p>새 후기 「배송 빨라서 만족」이 오면 긍정 단어가 많아 긍정으로 판정합니다. 이것이 곧 <b>TF-IDF + 로지스틱 회귀 분류</b> 입니다. 같은 일을 「이 후기가 긍정인지 부정인지 답하세요」라고 LLM 에 시키는 것이 제로샷 분류입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1493,12 +1550,17 @@ y = model.generate(**x, max_new_tokens=20)</code></pre>
     </table></div>
     <p>평가는 토큰 정확도가 아니라 <b>개체 단위 F1</b> 로 합니다. 개체 전체의 구간과 종류가 모두 맞아야 정답이고, 대부분이 O 라서 토큰 정확도는 쉽게 높게 나오기 때문입니다.</p>
     <div class="formula">F1 = 2PR ÷ (P + R)<small>P 는 예측한 개체 중 맞은 비율(정밀도), R 은 실제 개체 중 찾은 비율(재현율).</small></div>
-    <p>실제 개체 10개 중 8개를 예측했고 그중 6개가 맞았다면 P = 6/8 = 0.75, R = 6/10 = 0.6, F1 = 2 × 0.75 × 0.6 ÷ 1.35 = 약 0.67 입니다.</p>
-  </div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l6-c4" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->실제 개체가 10개인데 모델이 8개를 표시했고, 그중 6개가 맞았다면 P = 6/8 = 0.75, R = 6/10 = 0.6, F1 = 2 × 0.75 × 0.6 ÷ 1.35 = 약 0.67 입니다.</p>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l6-c7" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>거의 맞혔는데 왜 빈칸보다 점수가 낮을까</h3>
+<p>글에 "서울시 강남구"라는 장소가 있습니다. 모델이 "서울시"까지만 표시했습니다. 반은 맞힌 것 같지만 개체 단위 F1에서는 <b>두 번</b> 깎입니다. 정답에 없는 구간을 말했으니 정밀도가 내려가고, 진짜 구간은 못 찾았으니 재현율도 내려갑니다.</p>
+<p><b>가상 예시</b> 실제 개체가 10개입니다. 모델이 10개를 모두 표시했는데 그중 2개의 끝을 잘못 잘랐습니다. 맞은 것은 8개라 P = 8/10, R = 8/10, F1은 0.8입니다. 자신 없는 2개를 아예 표시하지 않으면 P = 8/8, R = 8/10이라 F1 = 2 × 1 × 0.8 ÷ 1.8 = <b>0.89</b>입니다.</p>
+<div class="tbl"><table><tr><th>끝을 틀린 수</th><th>잘못 표시</th><th>비워 둠</th></tr><tr><td>0개</td><td>1.00</td><td>1.00</td></tr><tr><td>1개</td><td>0.90</td><td>0.95</td></tr><tr><td><b>2개</b></td><td><b>0.80</b></td><td><b>0.89</b></td></tr><tr><td>5개</td><td>0.50</td><td>0.67</td></tr></table></div>
+<p>점수만 보면 비워 두는 모델이 이깁니다. 쓰는 사람에게는 "서울시"라도 있는 편이 나을 수 있습니다. 그래서 틀린 것을 <b>구간만 틀림, 종류만 틀림, 아예 놓침</b>으로 나눠 세어 봅니다. 구간만 틀린 것이 많다면 모델보다 표시 규칙이 흔들린 것일 수 있습니다.</p>
+<p>한국어에서는 특히 조사가 문제입니다. "김민수는"에서 '는'을 넣을지 뺄지 사람마다 다르게 표시하면, 모델이 잘해도 점수가 오르지 않습니다. 라벨을 붙이기 전에 한 줄로 정해 두세요.</p><div class="cx-play" data-cx="l6"><label for="l6-in">실제 10개 중 몇 개의 끝을 잘못 자를까요?</label><input id="l6-in" type="range" min="0" max="10" step="1" value="2"><output for="l6-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">의미 검색과 평가</div>
     <ul class="plain">
-      <li><b>바이 인코더</b> 질문과 문서를 따로 임베딩해 코사인으로 비교합니다. 문서 임베딩을 미리 저장할 수 있어 빠릅니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l6-c5" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx--><b>바이 인코더</b> 질문과 문서를 따로 임베딩해 코사인으로 비교합니다. 문서 임베딩을 미리 저장할 수 있어 빠릅니다.</li>
       <li><b>크로스 인코더</b> 질문과 문서를 붙여서 한 번에 읽고 점수를 냅니다. 정확하지만 느려서 상위 후보를 다시 정렬하는 데 씁니다.</li>
       <li><b>하이브리드</b> BM25 의 단어 일치와 임베딩의 의미 일치를 합쳐 서로의 약점을 메웁니다.</li>
       <li><b>평가</b> Recall@k 는 정답이 상위 k개 안에 든 비율, MRR 은 정답 순위의 역수 평균입니다.</li>
@@ -1509,7 +1571,7 @@ y = model.generate(**x, max_new_tokens=20)</code></pre>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>문장 쌍 비교를 한 번씩 임베딩으로</b>BERT 로 문장 쌍을 하나씩 비교하면 1만 개 문장에서 가장 비슷한 쌍을 찾는 데 약 5천만 번의 연산이 들어 약 65시간이 걸린다고 Reimers 와 Gurevych 는 지적했습니다. Sentence-BERT 는 각 문장을 한 번씩 임베딩해 코사인으로 비교해 이를 약 5초로 줄이면서 BERT 수준의 정확도를 유지했다고 보고했습니다. 교훈: 같은 정확도라도 구조에 따라 비용이 수만 배 달라집니다.<small class="src">출처: Reimers, Gurevych, Sentence-BERT, EMNLP 2019</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l6-c6" aria-hidden="true" style="background-image:url(img/llmeng-2.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>문장 쌍 비교를 한 번씩 임베딩으로</b>BERT 로 문장 쌍을 하나씩 비교하면 1만 개 문장에서 가장 비슷한 쌍을 찾는 데 약 5천만 번의 연산이 들어 약 65시간이 걸린다고 Reimers 와 Gurevych 는 지적했습니다. Sentence-BERT 는 각 문장을 한 번씩 임베딩해 코사인으로 비교해 이를 약 5초로 줄이면서 BERT 수준의 정확도를 유지했다고 보고했습니다. 교훈: 같은 정확도라도 구조에 따라 비용이 수만 배 달라집니다.<small class="src">출처: Reimers, Gurevych, Sentence-BERT, EMNLP 2019</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1529,7 +1591,7 @@ X = vec.fit_transform(tr)
 clf = LogisticRegression().fit(X, y)
 test = ["배송 빨라서 만족", "환불 해주세요 엉망"]
 print(clf.predict(vec.transform(test)))
-print(vec.transform(["배송이 너무 느려요"]).nnz)</code></pre><span class="out">예상 결과: [1 0] 그리고 1</span></li>
+print(vec.transform(["배송이 너무 느려요"]).nnz)</code></pre><span class="out">예상 결과: [1 0] 그리고 1</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>TfidfVectorizer</code>는 빈칸으로 자른 단어마다 점수를 매깁니다. 학습 글에 나온 단어만 압니다. 한 글자 단어는 기본으로 버립니다.</li><li><code>y</code>의 1은 긍정, 0은 부정입니다. <code>fit</code>이 단어마다 무게를 배웁니다. 만족 +0.23, 배송 −0.20, 환불 −0.39 같은 값입니다.</li><li>"배송 빨라서 만족"에서 '빨라서'는 처음 봅니다('빨라요'와 다른 단어로 칩니다). 남은 배송과 만족이 서로 지워 긍정 확률은 <b>51%</b>입니다. 1이 나왔지만 겨우 이긴 것입니다.</li><li>"환불 해주세요 엉망"은 환불과 엉망이 모두 부정 쪽이라 0입니다. 긍정 확률은 41%입니다.</li><li><code>nnz</code>는 0이 아닌 칸의 수입니다. "배송이 너무 느려요"에서 아는 말은 '배송이' 하나입니다. 학습 글에서 '배송이'가 긍정에만 나와서, 이 불만 글을 긍정(57%)으로 봅니다.</li></ol></details><!--/cx--></li>
         <li>정규식으로 날짜와 전화번호 개체를 찾습니다.
 <pre class="code"><code>import re
 text = "김민수 대리는 2026-11-30 서울 본사에서 010-1234-5678 로 연락했다."
@@ -1537,7 +1599,7 @@ pats = {"DATE": r"\d{4}-\d{2}-\d{2}",
         "PHONE": r"01\d-\d{3,4}-\d{4}"}
 for tag, p in pats.items():
     for m in re.finditer(p, text):
-        print(tag, m.group(), m.start(), m.end())</code></pre><span class="out">예상 결과: DATE 2026-11-30 8 18 그리고 PHONE 010-1234-5678 27 40</span></li>
+        print(tag, m.group(), m.start(), m.end())</code></pre><span class="out">예상 결과: DATE 2026-11-30 8 18 그리고 PHONE 010-1234-5678 27 40</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>\d{4}-\d{2}-\d{2}</code>는 숫자 넷, 줄표, 숫자 둘, 줄표, 숫자 둘입니다. 전화번호는 01로 시작하고 숫자 하나가 더 붙는 모양입니다.</li><li><code>finditer</code>는 맞는 곳을 차례로 돌려줍니다. <code>group()</code>은 찾은 글자, <code>start()</code>와 <code>end()</code>는 자리입니다.</li><li>자리는 0부터 셉니다. "김민수 대리는 "가 빈칸까지 8글자라 날짜는 8에서 시작합니다. 날짜가 10글자라 끝은 18입니다. 끝 번호는 마지막 글자의 <b>다음</b> 자리입니다.</li><li>전화번호는 27에서 시작해 13글자라 40에서 끝납니다. 이 규칙은 모양만 봅니다. 2026-99-99도 날짜라고 합니다.</li></ol></details><!--/cx--></li>
         <li>글자 n-그램 TF-IDF 로 검색해 봅니다.
 <pre class="code"><code>import numpy as np
 docs = ["환불 규정 안내", "배송 기간 안내", "비밀번호 재설정 방법"]
@@ -1545,10 +1607,10 @@ v = TfidfVectorizer(analyzer="char", ngram_range=(1, 2))
 D = v.fit_transform(docs)
 for q in ("돈 돌려받기 환불", "돈 돌려받기"):
     s = (D @ v.transform([q]).T).toarray().ravel()
-    print(np.round(s, 2), int(s.argmax()))</code></pre><span class="out">예상 결과: [0.55 0.29 0.14] 0 그리고 [0.17 0.41 0.14] 1</span></li>
+    print(np.round(s, 2), int(s.argmax()))</code></pre><span class="out">예상 결과: [0.55 0.29 0.14] 0 그리고 [0.17 0.41 0.14] 1</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>analyzer="char"</code>는 단어 대신 글자로 자릅니다. <code>(1, 2)</code>는 한 글자와 이어진 두 글자를 모두 쓴다는 뜻입니다.</li><li><code>D @ q.T</code>는 문서마다 질문과 겹치는 만큼의 점수입니다. <code>argmax()</code>는 가장 큰 자리 번호로, 0은 환불 문서, 1은 배송 문서입니다.</li><li>"돈 돌려받기"에서 문서들이 아는 글자는 '기'와 빈칸뿐입니다. 비중은 0.86과 0.51입니다.</li><li>배송 문서에는 '기간'의 '기'와 빈칸이 다 있어 0.86 × 0.28 + 0.51 × 0.33 = <b>0.41</b>입니다. 환불 문서에는 빈칸만 있어 0.17입니다. 뜻은 한 번도 보지 않았습니다.</li><li>앞의 질문은 '환불'이라는 글자가 들어 있어 0.55로 제대로 찾았습니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 1단계의 test 에 학습 데이터에 없는 단어만 든 문장을 넣어 보세요. 두 번째 줄의 <code>nnz</code> 가 0 에 가까워질수록 모델은 근거가 없습니다.</p>
-      <p class="try"><b>바꿔 보기</b> 3단계의 docs 에 「돈 돌려받는 방법」 문서를 추가하면 어떤 순위가 나오는지 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> 3단계의 docs 에 「돈 돌려받는 방법」 문서를 추가하면 어떤 순위가 나오는지 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>모르는 단어만: "주말에 문의했어요"를 넣으면 nnz가 0입니다. 그래도 답은 나옵니다. 단어와 상관없는 기본값(0.03)만 남아 긍정 51%, 곧 1입니다.</li><li>그래서 nnz가 0이거나 확률이 반반에 가까우면 사람이나 LLM에게 넘기는 규칙을 둡니다. <code>predict</code> 대신 <code>predict_proba</code>를 쓰면 확률이 보입니다.</li><li>문서 추가: [0.05 0.14 0.04 0.73]으로 새 문서(3번)가 1위입니다. '돈', '돌려', '려받'이 그대로 겹치기 때문입니다.</li><li>뜻을 알게 된 것이 아니라 <b>같은 글자를 가진 문서를 넣어 준</b> 것입니다. "구매 취소하기"라고 물으면 겹치는 글자가 '기'와 빈칸뿐이라 또 배송 문서가 1위입니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>1단계의 두 번째 출력 1 은 「배송이 너무 느려요」에서 학습 어휘에 있는 단어가 「배송이」 하나뿐이라는 뜻입니다. 고전 모델은 본 적 없는 단어를 읽지 못합니다. 3단계에서 「돈 돌려받기」만 검색하면 환불 문서가 아니라 「배송 기간 안내」가 1위입니다. 의미가 아니라 「기」 같은 글자가 우연히 겹쳤기 때문이며, 이런 점이 임베딩 기반 의미 검색이 필요한 이유입니다. (실행 확인: scikit-learn 1.x)</p></details>
     </div>
   </div>
@@ -1609,7 +1671,7 @@ print(ner("김민수 대리는 서울에서 일한다"))</code></pre>
       </div>
       <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>정답. B 는 시작, I 는 안쪽, O 는 바깥입니다. 「시작·안·밖」으로 외우세요.</p></div>
     </div>
-    <div class="quiz"><p class="q"><small>Q2 중간</small>실제 개체 10개 중 8개를 예측했고 그중 6개가 맞았습니다. 정밀도와 재현율은?</p>
+    <div class="quiz"><p class="q"><small>Q2 중간</small>실제 개체가 10개인데 모델이 8개를 표시했고, 그중 6개가 맞았습니다. 정밀도와 재현율은?</p>
       <div class="opts">
         <button class="opt" type="button" data-why="정밀도와 재현율이 뒤바뀌었습니다. 정밀도는 예측 8개 중 맞은 6개이므로 0.75 이고 재현율은 실제 10개 중 6개로 0.6 입니다.">정밀도 0.6, 재현율 0.75</button>
         <button class="opt" type="button" data-ok>정밀도 0.75, 재현율 0.6</button>
@@ -1658,28 +1720,28 @@ print(ner("김민수 대리는 서울에서 일한다"))</code></pre>
 <section class="lesson" id="l7">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 7 / 10</span></div>
   <h2>양자화 실전</h2>
-  <p class="hook">숫자 4096개 중 딱 하나가 크면, 눈금 하나로 4비트로 줄인 나머지 4095개가 거의 전부 0 으로 뭉개집니다. 큰 모델 압축의 핵심 어려움이 이 한 줄에 들어 있습니다.</p>
+  <p class="hook">숫자 4096개 중 딱 하나가 크면, 눈금 하나로 4비트로 줄인 나머지 4095개가 거의 전부 0 으로 뭉개집니다. 큰 모델 압축의 핵심 어려움이 이 한 줄에 들어 있습니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l7-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 0%"></span>16비트 14GB가 4비트면 <b>4분의 1</b> 수준이 된다</a><a href="#l7-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span>밝은 점 하나 때문에 나머지가 <b>어둡게</b> 눌린다</a><a href="#l7-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span>40 하나가 눈금을 5.7로 벌려 나머지는 <b>모두 0</b></a><a href="#l7-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 0%"></span>작은 <b>묶음마다</b> 눈금을 따로 둔다</a><a href="#l7-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 20%"></span>가중치를 줄여도 사람이 늘면 <b>KV 캐시</b>가 쌓인다</a><a href="#l7-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span>줄인 뒤에는 <b>내 업무 질문</b>으로 품질을 본다</a><a href="#l7-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span>유난히 큰 차원만 <b>16비트로 따로</b> 계산했다</a><a href="#l7-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 20%"></span>1비트 줄일 때마다 제곱 오차가 <b>4배 넘게</b> 커진다</a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="dl.html#l10">dl.html#l10</a> 에서 대칭 양자화(s = max|w|/127, q = round(w/s)), PTQ 와 QAT, 가중치 크기 표를, <a href="llm.html#l10">llm.html#l10</a> 에서 KV 캐시 식을 배웠습니다. 여기서는 그룹 양자화와 이상치가 오차에 미치는 영향을 직접 재고, 형식(GPTQ, AWQ, GGUF, bitsandbytes)을 고르고, 메모리를 가중치와 KV 캐시로 나눠 손으로 계산합니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>70억 개 파라미터 모델도 16비트로는 약 14GB 라서 흔한 그래픽카드에 빠듯합니다. 4비트로 줄이면 4분의 1 수준이 되어 노트북과 작은 서버에서도 돌릴 수 있습니다. 그런데 품질을 지키려면 어떻게 줄이는지가 중요합니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l7-c0" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 0%"></span><!--/cx--><p>70억 개 파라미터 모델도 16비트로는 약 14GB 라서 흔한 그래픽카드에 빠듯합니다. 4비트로 줄이면 4분의 1 수준이 되어 노트북과 작은 서버에서도 돌릴 수 있습니다. 그런데 품질을 지키려면 어떻게 줄이는지가 중요합니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>사진을 줄여서 저장하는 일과 같습니다. 해상도를 낮추면 파일이 작아지지만 얇은 선이 뭉개집니다. 한 장 전체에 한 가지 밝기 눈금(스케일)을 쓰면 가장 밝은 점 하나 때문에 나머지가 어두운 쪽으로 눌립니다. 작은 조각마다 눈금을 따로 쓰면(그룹 양자화) 훨씬 덜 뭉개집니다. 한계: 눈금 정보도 저장해야 하므로 조각이 작을수록 파일이 조금 커집니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l7-c1" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 0%"></span><!--/cx--><p>사진을 줄여서 저장하는 일과 같습니다. 해상도를 낮추면 파일이 작아지지만 얇은 선이 뭉개집니다. 한 장 전체에 한 가지 밝기 눈금(스케일)을 쓰면 가장 밝은 점 하나 때문에 나머지가 어두운 쪽으로 눌립니다. 작은 조각마다 눈금을 따로 쓰면(그룹 양자화) 훨씬 덜 뭉개집니다. 한계: 눈금 정보도 저장해야 하므로 조각이 작을수록 파일이 조금 커집니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
-      <li><span class="term">그룹 양자화(group-wise quantization)</span>. 가중치를 32~128개씩 묶어 묶음마다 스케일을 따로 둡니다. 정확도는 오르고 스케일 저장 때문에 실효 비트가 약간 늘어납니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c3" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 0%"></span><!--/cx--><span class="term">그룹 양자화(group-wise quantization)</span>. 가중치를 32~128개씩 묶어 묶음마다 스케일을 따로 둡니다. 정확도는 오르고 스케일 저장 때문에 실효 비트가 약간 늘어납니다.</li>
       <li><span class="term">이상치(outlier)</span>. 값이 유난히 큰 가중치나 활성값은 스케일을 키워 나머지를 0 으로 몰아 정확도를 해칩니다. 형식마다 이를 다루는 방법이 다릅니다.</li>
       <li><span class="term">가중치 전용 양자화(weight-only)</span>. 가중치만 4~8비트로 저장하고 계산 때 16비트로 되돌려 씁니다. 메모리 읽기가 병목인 생성(decode) 단계에서 속도 이득이 큽니다(레슨 2).</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 가중치가 [0.3, −0.5, 0.2, 40] 이고 4비트(−8~7)로 저장한다고 합시다. 전체에 한 스케일을 쓰면 40 ÷ 7 = 약 5.7 이 눈금 간격이라 0.3, −0.5, 0.2 는 모두 0 으로 반올림됩니다.</p><p>앞의 셋과 40 을 따로 묶으면, 앞 묶음의 최대는 0.5 라서 눈금 간격이 0.5 ÷ 7 = 약 0.07 이고 세 값이 거의 살아남습니다. 이것이 곧 <b>그룹 양자화가 이상치를 가두는 방식</b> 입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l7-c2" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 0%"></span><!--/cx--><p><b>가상 예시</b> 가중치가 [0.3, −0.5, 0.2, 40] 이고 4비트(−8~7)로 저장한다고 합시다. 전체에 한 스케일을 쓰면 40 ÷ 7 = 약 5.7 이 눈금 간격이라 0.3, −0.5, 0.2 는 모두 0 으로 반올림됩니다.</p><p>앞의 셋과 40 을 따로 묶으면, 앞 묶음의 최대는 0.5 라서 눈금 간격이 0.5 ÷ 7 = 약 0.07 이고 세 값이 거의 살아남습니다. 이것이 곧 <b>그룹 양자화가 이상치를 가두는 방식</b> 입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1707,8 +1769,14 @@ print(ner("김민수 대리는 서울에서 일한다"))</code></pre>
       <tr><td class="id">8B</td><td>16 / 8 / 4.5 GB</td></tr>
       <tr><td class="id">70B</td><td>140 / 70 / 약 39.4 GB</td></tr>
     </table></div>
-    <p>KV 캐시는 토큰당 2 × 층 × KV헤드 × 헤드차원 × 바이트 입니다. 층 80, KV 헤드 8, 헤드 차원 128, 16비트인 모델(가상 구성)이면 토큰당 327,680 바이트라 8,192 토큰에 약 2.68GB 이고, 동시 요청이 10개면 약 26.8GB 입니다. 가중치를 4비트로 줄여도 KV 캐시는 그대로(기본 16비트)이므로 긴 문맥과 동시 사용자가 늘면 병목이 KV 로 옮겨 갑니다.</p>
-  </div>
+    <p><!--cx--><span class="cx-pic cx-in" id="l7-c4" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 20%"></span><!--/cx-->KV 캐시는 토큰당 2 × 층 × KV헤드 × 헤드차원 × 바이트 입니다. 층 80, KV 헤드 8, 헤드 차원 128, 16비트인 모델(가상 구성)이면 토큰당 327,680 바이트라 8,192 토큰에 약 2.68GB 이고, 동시 요청이 10개면 약 26.8GB 입니다. 가중치를 4비트로 줄여도 KV 캐시는 그대로(기본 16비트)이므로 긴 문맥과 동시 사용자가 늘면 병목이 KV 로 옮겨 갑니다.</p>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l7-c7" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 20%"></span><h3>한 비트 줄이면 오차는 몇 배가 될까</h3>
+<p>아래 실습에서 8비트 오차는 0.000079, 4비트는 0.026이 나옵니다. 이 두 수를 돌려 보기 전에 손으로 맞혀 보겠습니다.</p>
+<p>눈금 한 칸의 폭을 s라고 하면, 반올림으로 생기는 오차는 −s/2부터 s/2 사이에 고르게 흩어집니다. 이것을 제곱해 평균 내면 <b>s² ÷ 12</b>입니다. 작게 확인해 볼까요. s = 1일 때 오차가 −0.4, −0.2, 0, 0.2, 0.4라면 제곱의 평균은 0.08입니다. 1 ÷ 12 = 0.083과 비슷합니다.</p>
+<p>실습의 가중치에서 가장 큰 값은 3.90입니다. 4비트는 0에서 위로 7칸을 쓰니 한 칸이 3.90 ÷ 7 = 0.557이고, 0.557² ÷ 12 = <b>0.0259</b>입니다.</p>
+<div class="tbl"><table><tr><th>비트</th><th>한 칸 폭</th><th>s² ÷ 12</th><th>실제</th></tr><tr><td>8</td><td>0.0307</td><td>0.000079</td><td>0.000079</td></tr><tr><td>6</td><td>0.126</td><td>0.0013</td><td>0.0013</td></tr><tr><td><b>4</b></td><td><b>0.557</b></td><td><b>0.0259</b></td><td><b>0.0262</b></td></tr><tr><td>3</td><td>1.30</td><td>0.141</td><td>0.144</td></tr></table></div>
+<p>'실제'는 가중치 4,096개를 스케일 하나로 묶어 잰 값입니다. 비트를 하나 빼면 칸이 두 배 넘게 넓어지고(위쪽 칸 수가 127, 63, 31, 15, 7, 3) 제곱 오차는 4배를 넘습니다. 8비트에서 4비트로 가면 (127 ÷ 7)² = 약 <b>329배</b>입니다.</p>
+<p>묶음을 작게 나누면 묶음 안의 가장 큰 값이 작아져 칸이 좁아집니다. 그룹 양자화가 듣는 까닭도 같은 식입니다. 다만 이것은 <b>가중치</b>의 오차입니다. 모델의 답이 329배 나빠진다는 뜻은 아니니, 답의 품질은 내 질문으로 따로 잽니다.</p><div class="cx-play" data-cx="l7"><label for="l7-in">몇 비트로 줄일까요? (가장 큰 값 3.90, 스케일 하나)</label><input id="l7-in" type="range" min="3" max="8" step="1" value="4"><output for="l7-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">형식 고르기</div>
     <div class="tbl"><table>
@@ -1721,7 +1789,7 @@ print(ner("김민수 대리는 서울에서 일한다"))</code></pre>
     </table></div>
     <ul class="plain">
       <li><b>PTQ</b> 학습 후 변환이라 빠르고 싸지만 4비트 이하에서는 품질 손실이 커질 수 있습니다.</li>
-      <li><b>품질 확인</b> perplexity(언어 모델이 글을 얼마나 잘 예측하는지)로 대략 비교하되, 최종 판단은 내 업무 질문 세트로 합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l7-c5" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 20%"></span><!--/cx--><b>품질 확인</b> perplexity(언어 모델이 글을 얼마나 잘 예측하는지)로 대략 비교하되, 최종 판단은 내 업무 질문 세트로 합니다.</li>
       <li><b>보정 데이터</b> GPTQ, AWQ 는 보정(calibration) 데이터가 필요합니다. 내 도메인과 다르면 품질이 달라질 수 있습니다.</li>
       <li><b>도구 이름 주의 (2026-12 확인)</b> 옛 글에 나오는 AutoGPTQ, AutoAWQ 는 지원이 끝났습니다. GPTQ 는 GPTQModel(Transformers 문서가 안내), AWQ 를 비롯한 GPU 서빙용 양자화는 vLLM 프로젝트의 llm-compressor 로 옮겨 갔습니다. 옛 도구로 만든 파일과 그대로 호환되지 않을 수 있으니 서빙 엔진 문서에서 지원 형식을 먼저 확인하세요.</li>
     </ul>
@@ -1730,7 +1798,7 @@ print(ner("김민수 대리는 서울에서 일한다"))</code></pre>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>이상치가 8비트 양자화를 망친 이유</b>Dettmers 등은 모델이 약 67억 파라미터 규모에 이르면 모든 층에 걸쳐 극단적으로 큰 활성값이 몇몇 특정 차원에 집중해 나타난다고 보고했습니다. 이 이상치 차원만 16비트로 계산하고 나머지 99.9% 를 8비트로 계산하는 LLM.int8() 로 1750억 파라미터 모델까지 성능 저하 없이 추론했다고 밝혔습니다. 교훈: 평균적으로 좋은 방법이 가장 큰 값 하나 때문에 무너질 수 있습니다.<small class="src">출처: Dettmers 등, LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale, NeurIPS 2022</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l7-c6" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 20%"></span><!--/cx--><b>이상치가 8비트 양자화를 망친 이유</b>Dettmers 등은 모델이 약 67억 파라미터 규모에 이르면 모든 층에 걸쳐 극단적으로 큰 활성값이 몇몇 특정 차원에 집중해 나타난다고 보고했습니다. 이 이상치 차원만 16비트로 계산하고 나머지 99.9% 를 8비트로 계산하는 LLM.int8() 로 1750억 파라미터 모델까지 성능 저하 없이 추론했다고 밝혔습니다. 교훈: 평균적으로 좋은 방법이 가장 큰 값 하나 때문에 무너질 수 있습니다.<small class="src">출처: Dettmers 등, LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale, NeurIPS 2022</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1751,17 +1819,17 @@ def quant(w, bits, group):
 for bits in (8, 4):
     for grp in (4096, 128, 32):
         e = quant(w, bits, grp) - w
-        print(bits, grp, f"{(e ** 2).mean():.2e}")</code></pre><span class="out">예상 결과: 8비트 7.91e-05, 3.83e-05, 2.77e-05 / 4비트 2.62e-02, 1.32e-02, 9.05e-03 (그룹 4096, 128, 32 순)</span></li>
+        print(bits, grp, f"{(e ** 2).mean():.2e}")</code></pre><span class="out">예상 결과: 8비트 7.91e-05, 3.83e-05, 2.77e-05 / 4비트 2.62e-02, 1.32e-02, 9.05e-03 (그룹 4096, 128, 32 순)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>w</code>는 컴퓨터가 뽑은 값 4,096개입니다. 처음 셋은 0.126, −0.132, 0.640이고 크기가 가장 큰 것은 3.90입니다.</li><li><code>qmax</code>는 0에서 위로 쓸 칸 수입니다. 8비트는 2⁷ − 1 = 127, 4비트는 2³ − 1 = 7입니다.</li><li><code>reshape(-1, group)</code>이 묶음으로 나누고, <code>s</code>는 묶음마다 가장 큰 크기 ÷ qmax, 곧 한 칸의 폭입니다. 4비트에 묶음 하나면 3.90 ÷ 7 = 0.557입니다.</li><li>0.126은 0.557로 나누면 0.23이라 0으로 반올림됩니다. 되돌린 값도 0이니 오차가 0.126입니다. 0.640은 1.15라서 1칸, 되돌리면 0.557이고 오차는 0.083입니다.</li><li>8비트라면 한 칸이 0.031이라 0.126은 4칸, 되돌린 값은 0.123입니다. 거의 그대로입니다.</li><li><code>.2e</code>는 7.91e-05처럼 찍습니다. e-05는 0.00001을 곱하라는 뜻이니 0.0000791입니다. 묶음이 작을수록 묶음 안의 최댓값이 작아져 칸이 좁아지고 오차도 줍니다.</li></ol></details><!--/cx--></li>
         <li>가중치 하나를 40 으로 바꿔 이상치를 만들고, 이상치를 뺀 나머지의 평균 절대 오차를 봅니다(이어서 실행).
 <pre class="code"><code>w[7] = 40.0
 ok = np.arange(4096) != 7
 for grp in (4096, 128):
     e = quant(w, 4, grp) - w
-    print(grp, round(float(np.abs(e[ok]).mean()), 3))</code></pre><span class="out">예상 결과: 4096 0.8 / 128 0.121</span></li>
-        <li>스케일 저장까지 포함한 실효 비트를 손으로 계산합니다: 그룹 128 이면 4 + 16/128 = 4.125 비트, 그룹 32 이면 4.5 비트.</li>
+    print(grp, round(float(np.abs(e[ok]).mean()), 3))</code></pre><span class="out">예상 결과: 4096 0.8 / 128 0.121</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>w[7] = 40.0</code>으로 여덟째 값 하나만 키웠습니다. 한 칸이 40 ÷ 7 = 5.71이 됩니다.</li><li>반올림해서 0이 아니려면 반 칸, 2.86을 넘어야 합니다. 세어 보니 4,096개 중 4,080개가 0이 되었습니다. 오차 0.8은 값들의 평균 크기 그대로입니다.</li><li>묶음 128이면 이상치가 든 묶음 하나만 이렇게 됩니다. 그 묶음의 나머지 127개 평균 오차는 0.79, 다른 31묶음은 약 0.10입니다. 전체 평균이 <b>0.121</b>입니다.</li><li><code>ok</code>는 이상치 자신을 빼는 표시입니다. 40은 정확히 7칸이라 오차가 0인데, 섞어 세면 나머지의 사정이 흐려집니다.</li></ol></details><!--/cx--></li>
+        <li>스케일 저장까지 포함한 실효 비트를 손으로 계산합니다: 그룹 128 이면 4 + 16/128 = 4.125 비트, 그룹 32 이면 4.5 비트.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>묶음 128개가 스케일 하나(16비트)를 나눠 가지니 한 개당 16 ÷ 128 = 0.125비트입니다. 4 + 0.125 = 4.125입니다.</li><li>묶음 32면 16 ÷ 32 = 0.5라서 4.5비트입니다.</li><li>80억 개 모델이라면 4.125비트는 약 4.13GB, 4.5비트는 4.5GB입니다. 0.4GB쯤 더 내고 1단계의 오차 0.0132를 0.0091로 줄이는 셈입니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 1단계에서 비트를 3 이나 2 로 낮추면 오차가 어떻게 커지는지 보세요(2비트는 qmax 가 1 이라 거의 값이 뭉개집니다).</p>
-      <p class="try"><b>바꿔 보기</b> 2단계에서 그룹 크기를 32 로 바꾸면 이상치가 영향을 주는 가중치가 몇 개로 줄까요?</p>
+      <p class="try"><b>바꿔 보기</b> 2단계에서 그룹 크기를 32 로 바꾸면 이상치가 영향을 주는 가중치가 몇 개로 줄까요?</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>비트 낮추기: <code>for bits in (3, 2)</code>로 고칩니다. 3비트는 묶음 4096, 128, 32 순으로 0.144, 0.071, 0.050입니다.</li><li>2비트는 0.858, 0.557, 0.416입니다. qmax가 1이라 −1, 0, 1칸뿐입니다. 묶음 하나(4096)의 0.858은 모두 0으로 지웠을 때의 오차 1과 별로 다르지 않습니다. 묶음 32로 나눠도 0.416이라 4비트(0.009)의 약 46배입니다.</li><li>묶음 32: 이상치와 한 묶음인 것은 31개뿐입니다. 평균 절대 오차가 0.084로 내려갑니다.</li><li>이상치를 가두는 힘은 커지지만 3단계에서 본 대로 스케일을 저장할 자리가 네 배로 듭니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>그룹이 작을수록 오차가 줄고(4비트 기준 0.0262, 0.0132, 0.0091), 이상치가 있으면 그룹이 큰 쪽이 무너집니다. 스케일 하나가 40 ÷ 7 = 약 5.7 이라 거의 모든 가중치가 0 으로 반올림되어, 오차는 가중치 크기의 평균 약 0.8 과 같아집니다. 그룹 128 에서는 이상치가 든 128개만 영향을 받습니다. 그룹 32 로 바꾸면 영향 받는 가중치가 32개로 줄고 평균 절대 오차는 약 0.084 입니다. (실행 확인: numpy 2.x)</p></details>
     </div>
   </div>
@@ -1871,16 +1939,16 @@ m = AutoModelForCausalLM.from_pretrained(name,
 <section class="lesson" id="l8">
   <div class="lhead"><span class="lv lv4">L4 실무</span><span class="lnum">레슨 8 / 10</span></div>
   <h2>로컬 실행: Ollama·llama.cpp</h2>
-  <p class="hook">같은 모델인데 그래픽카드가 있는 PC 에서는 초당 100토큰이 넘고, 메모리에 다 못 올린 노트북에서는 초당 몇 토큰입니다. 속도를 정하는 숫자는 의외로 계산 속도가 아니라 메모리 대역폭입니다.</p>
+  <p class="hook">같은 모델인데 그래픽카드가 있는 PC 에서는 초당 100토큰이 넘고, 메모리에 다 못 올린 노트북에서는 초당 몇 토큰입니다. 속도를 정하는 숫자는 의외로 계산 속도가 아니라 메모리 대역폭입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l8-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 40%"></span>내려받기 전에 <b>계산</b>하면 헛걸음을 막는다</a><a href="#l8-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span>작업대는 빠른데 재료가 오는 <b>통로</b>가 좁다</a><a href="#l8-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span>토큰마다 5GB를 읽으면 초당 100GB로는 많아야 <b>20토큰</b></a><a href="#l8-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 40%"></span>가중치 4 + KV 1.07 + 여유 1이면 <b>8GB</b>에 들어간다</a><a href="#l8-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 60%"></span>컨텍스트가 짧으면 <b>넘친 부분이 잘려</b> 지시를 잊은 듯하다</a><a href="#l8-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span>주소를 바꿔 밖에 열기 전에 <b>보안</b>부터 따진다</a><a href="#l8-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span>GPU 없는 <b>노트북</b>에서도 모델이 돌기 시작했다</a><a href="#l8-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 60%"></span>5분의 1만 CPU로 넘겨도 토큰 하나에 <b>2.6배</b> 걸린다</a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="#l7">레슨 7</a> 에서 GGUF 와 양자화 메모리 계산을, <a href="#l2">레슨 2</a> 에서 생성 단계가 메모리 읽기에 묶인다는 것을 배웠습니다. 여기서는 그 둘을 합쳐 「내 PC 에서 이 모델이 들어가고 얼마나 빠를까」를 손으로 추정하고, Ollama 와 llama.cpp 로 실행하는 흐름을 봅니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>로컬 실행은 데이터를 밖으로 보내지 않고, 사용량이 많아도 요금이 늘지 않으며, 인터넷 없이도 됩니다. 대신 내 하드웨어가 한계입니다. 사기 전에 계산으로 가능 여부를 가늠하면 무거운 모델을 내려받고 실패하는 낭비를 막습니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l8-c0" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 40%"></span><!--/cx--><p>로컬 실행은 데이터를 밖으로 보내지 않고, 사용량이 많아도 요금이 늘지 않으며, 인터넷 없이도 됩니다. 대신 내 하드웨어가 한계입니다. 사기 전에 계산으로 가능 여부를 가늠하면 무거운 모델을 내려받고 실패하는 낭비를 막습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>작업장과 창고로 생각해 보세요. 작업대(계산 장치)는 빠르게 일하는데, 재료(가중치)를 창고에서 가져오는 통로(메모리 대역폭)가 좁으면 작업대가 놀게 됩니다. 한 글자(토큰)를 만들 때마다 재료 전체를 한 번 가져와야 하므로 통로 폭이 속도를 정합니다. 한계: 여러 요청을 묶으면 같은 재료로 여러 작업을 해서 통로 부담이 나뉩니다(레슨 9).</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l8-c1" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 40%"></span><!--/cx--><p>작업장과 창고로 생각해 보세요. 작업대(계산 장치)는 빠르게 일하는데, 재료(가중치)를 창고에서 가져오는 통로(메모리 대역폭)가 좁으면 작업대가 놀게 됩니다. 한 글자(토큰)를 만들 때마다 재료 전체를 한 번 가져와야 하므로 통로 폭이 속도를 정합니다. 한계: 여러 요청을 묶으면 같은 재료로 여러 작업을 해서 통로 부담이 나뉩니다(레슨 9).</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -1892,7 +1960,7 @@ m = AutoModelForCausalLM.from_pretrained(name,
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 가중치와 KV 를 합쳐 읽을 양이 토큰당 5GB 라고 합시다. 대역폭 100GB/s 인 노트북 메모리는 1초에 5GB 를 20번 읽을 수 있어 최대 초당 약 20토큰입니다. 대역폭 900GB/s 인 그래픽카드는 최대 약 180토큰입니다.</p><p>실제 속도는 계산 시간과 소프트웨어 효율 때문에 이보다 낮습니다. 이것이 곧 <b>대역폭이 정하는 생성 속도의 상한</b> 입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l8-c2" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 40%"></span><!--/cx--><p><b>가상 예시</b> 가중치와 KV 를 합쳐 읽을 양이 토큰당 5GB 라고 합시다. 대역폭 100GB/s 인 노트북 메모리는 1초에 5GB 를 20번 읽을 수 있어 최대 초당 약 20토큰입니다. 대역폭 900GB/s 인 그래픽카드는 최대 약 180토큰입니다.</p><p>실제 속도는 계산 시간과 소프트웨어 효율 때문에 이보다 낮습니다. 이것이 곧 <b>대역폭이 정하는 생성 속도의 상한</b> 입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -1906,15 +1974,21 @@ m = AutoModelForCausalLM.from_pretrained(name,
 
   <div class="blk"><div class="lab">메모리가 들어가는지 계산하기</div>
     <div class="formula">필요 메모리 ≈ 가중치 + KV 캐시 + 여유 1~2GB<small>가중치 = 파라미터(십억) × 실효 비트 ÷ 8, KV = 2 × 층 × KV헤드 × 헤드차원 × 2바이트 × 토큰 수</small></div>
-    <p>80억 파라미터, 4비트, 층 32, KV 헤드 8, 헤드 차원 128, 문맥 8,192 토큰(가상 구성)이면 가중치 4.0GB, KV 약 1.07GB, 합계 약 5.07GB 입니다. 여유 1GB 를 더하면 6GB 급 그래픽카드에는 빠듯하고 8GB 에는 들어갑니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l8-c3" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 40%"></span><!--/cx-->80억 파라미터, 4비트, 층 32, KV 헤드 8, 헤드 차원 128, 문맥 8,192 토큰(가상 구성)이면 가중치 4.0GB, KV 약 1.07GB, 합계 약 5.07GB 입니다. 여유 1GB 를 더하면 6GB 급 그래픽카드에는 빠듯하고 8GB 에는 들어갑니다.</p>
     <div class="tbl"><table>
       <tr><th>메모리 구조</th><th>특징</th></tr>
       <tr><td class="id">전용 GPU 메모리(VRAM)</td><td>대역폭이 높아 빠름. 용량이 작아 큰 모델은 못 올림</td></tr>
       <tr><td class="id">일반 RAM(CPU)</td><td>용량은 크지만 대역폭이 낮아 느림</td></tr>
       <tr><td class="id">통합 메모리(예: 애플 실리콘)</td><td>CPU 와 GPU 가 한 메모리를 공유해 큰 모델도 비교적 올리기 쉬움</td></tr>
     </table></div>
-    <p>모델이 VRAM 에 다 안 들어가면 일부 층만 GPU 에 두고 나머지는 CPU 가 처리합니다. 느린 쪽이 전체 속도를 끌어내리므로 층 수를 하나씩 맞춰 보는 작업이 필요합니다.</p>
-  </div>
+    <p>모델이 VRAM 에 다 안 들어가면 일부 층만 GPU 에 두고 나머지는 CPU 가 처리합니다. 느린 쪽이 전체 속도를 끌어내립니다. 요즘 llama.cpp 는 층 수를 정하지 않으면 메모리에 맞춰 알아서 나눕니다. 직접 정하고 싶을 때만 <code>-ngl</code> 을 씁니다(2026-12-25 공식 저장소 확인). 몇 층이 올라갔는지는 로그에서 확인합니다.</p>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l8-c7" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 60%"></span><h3>조금만 넘겼는데 왜 이렇게 느려질까</h3>
+<p>모델이 그래픽카드에 다 안 들어가 20%만 CPU로 넘겼습니다. 빠른 쪽이 80%나 되니 속도도 80%쯤은 남을 것 같습니다. 실제로 세어 보면 그렇지 않습니다.</p>
+<p>쉬운 예시의 숫자를 그대로 씁니다. 토큰 하나에 5GB를 읽고, 그래픽카드는 초당 900GB, 일반 메모리는 초당 100GB를 읽습니다. 층은 <b>차례로</b> 지나가야 하니 두 시간을 더합니다.</p>
+<p>20%를 넘기면 4GB ÷ 900 = 4.4ms, 1GB ÷ 100 = 10ms입니다. 합쳐 14.4ms이고, 1초(1,000ms)를 14.4로 나누면 <b>약 69토큰</b>입니다. 4배 많은 일을 맡은 카드보다 1GB를 맡은 CPU가 시간을 두 배 넘게 씁니다.</p>
+<div class="tbl"><table><tr><th>CPU로 넘김</th><th>토큰당 시간</th><th>초당 상한</th></tr><tr><td>0%</td><td>5.6ms</td><td>180토큰</td></tr><tr><td>10%</td><td>10ms</td><td>100토큰</td></tr><tr><td><b>20%</b></td><td><b>14.4ms</b></td><td><b>69토큰</b></td></tr><tr><td>50%</td><td>27.8ms</td><td>36토큰</td></tr><tr><td>100%</td><td>50ms</td><td>20토큰</td></tr></table></div>
+<p>첫 10%가 가장 아픕니다. 그래서 조금 모자랄 때는 넘기기보다 <b>딱 들어가게 줄이는</b> 길을 먼저 봅니다. 한 단계 작은 양자화 파일을 고르거나 컨텍스트를 줄입니다. 절반 넘게 넘겨야 한다면 처음부터 더 작은 모델이 나을 수 있습니다.</p>
+<p>읽는 시간만 센 상한입니다. 실제는 이보다 느립니다. 요즘 llama.cpp는 올릴 층 수(<code>-ngl</code>)를 정하지 않으면 메모리에 맞춰 알아서 정합니다(기본값 auto, 공식 저장소 2026-12-25 확인). 시작할 때 찍히는 층 수를 꼭 보세요.</p><div class="cx-play" data-cx="l8"><label for="l8-in">모델의 몇 %를 CPU로 넘길까요? (5GB, 초당 900GB와 100GB)</label><input id="l8-in" type="range" min="0" max="100" step="5" value="20"><output for="l8-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">Ollama 와 llama.cpp 쓰는 법</div>
     <div class="tbl"><table>
@@ -1923,17 +1997,24 @@ m = AutoModelForCausalLM.from_pretrained(name,
       <tr><td class="id">llama.cpp</td><td><code>llama-cli -m 파일.gguf</code> 대화, <code>llama-server -m 파일.gguf</code> HTTP 서버</td></tr>
     </table></div>
     <ul class="plain">
-      <li><b>Ollama API</b> 서버는 기본으로 내 컴퓨터 안(127.0.0.1)의 11434 포트에서 듣습니다. <code>OLLAMA_HOST</code> 로 주소를 바꾸며, 바꾸면 외부에 노출될 수 있어 보안을 먼저 따집니다.</li>
-      <li><b>컨텍스트 길이</b> <code>num_ctx</code> 설정(Modelfile 의 PARAMETER 나 API options)으로 정하고, 길수록 KV 캐시 메모리가 늘어납니다. 기본값은 버전에 따라 달라졌습니다. 2026-12 공식 문서(docs.ollama.com 의 context length 항목)는 VRAM 24GiB 미만이면 4k, 24~48GiB 면 32k, 48GiB 이상이면 256k 라고 적고, 서버 전체 기본은 환경 변수 <code>OLLAMA_CONTEXT_LENGTH</code> 로 바꿉니다. 흔한 그래픽카드에서는 기본이 4k 라서 긴 문서나 에이전트 작업은 넘치는 부분이 잘려 나가 「모델이 지시를 잊는」 것처럼 보입니다. 길이를 직접 정하고 <code>ollama ps</code> 로 확인하세요.</li>
-      <li><b>llama.cpp 옵션</b> GPU 에 올릴 층 수는 <code>-ngl</code>, 컨텍스트는 <code>-c</code> 로 정합니다(버전 확인). 서버는 OpenAI 방식 API 를 제공합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c5" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 60%"></span><!--/cx--><b>Ollama API</b> 서버는 기본으로 내 컴퓨터 안(127.0.0.1)의 11434 포트에서 듣습니다. <code>OLLAMA_HOST</code> 로 주소를 바꾸며, 바꾸면 외부에 노출될 수 있어 보안을 먼저 따집니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l8-c4" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 60%"></span><!--/cx--><b>컨텍스트 길이</b> <code>num_ctx</code> 설정(Modelfile 의 PARAMETER 나 API options)으로 정하고, 길수록 KV 캐시 메모리가 늘어납니다. 기본값은 버전에 따라 달라졌습니다. 2026-12 공식 문서(docs.ollama.com 의 context length 항목)는 VRAM 24GiB 미만이면 4k, 24~48GiB 면 32k, 48GiB 이상이면 256k 라고 적고, 서버 전체 기본은 환경 변수 <code>OLLAMA_CONTEXT_LENGTH</code> 로 바꿉니다. 흔한 그래픽카드에서는 기본이 4k 라서 긴 문서나 에이전트 작업은 넘치는 부분이 잘려 나가 「모델이 지시를 잊는」 것처럼 보입니다. 길이를 직접 정하고 <code>ollama ps</code> 로 확인하세요.</li>
+      <li><b>llama.cpp 옵션</b> GPU 에 올릴 층 수는 <code>-ngl</code>(기본은 자동), 컨텍스트는 <code>-c</code> 로 정합니다(버전 확인). 서버는 OpenAI 방식 API 를 제공합니다.</li>
       <li><b>Modelfile</b> 기준 모델(FROM), 시스템 지시, 파라미터를 적어 나만의 설정 모델을 만드는 파일입니다.</li>
     </ul>
-    <div class="trap"><b>자주 틀리는 함정</b>모델이 VRAM 에 「들어간다」와 「쓸 만하게 돈다」는 다릅니다. 가중치만 들어가고 KV 캐시 자리가 없으면 긴 문맥에서 멈추거나 일부가 CPU 로 넘어가 급격히 느려집니다. 또 Ollama 는 llama.cpp 를 바탕으로 출발했지만 2025년 5월(v0.7)부터 멀티모달 모델용 자체 엔진을 따로 두기 시작했습니다(Ollama 블로그). 그래서 모델에 따라 내부 엔진이 다를 수 있고, 같은 GGUF 라도 설정(컨텍스트, 오프로딩)에 따라 속도가 달라집니다.</div>
-    <div class="trap"><b>자주 틀리는 함정</b>로컬 모델의 서버 포트를 외부로 열어 두면 인증 없이 누구나 모델을 쓸 수 있습니다. 로컬 실행은 데이터가 밖으로 나가지 않는다는 장점과 별개로 네트워크 노출 설정을 직접 책임져야 합니다. 또 Ollama 에는 2025년 9월부터 이름이 <code>-cloud</code> 로 끝나는 클라우드 모델이 있습니다. 명령은 같아도 계산은 ollama.com 서버에서 하므로 입력이 밖으로 나갑니다. 사내 자료를 다룰 때는 모델 이름을 확인하세요.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>모델이 VRAM 에 「들어간다」와 「쓸 만하게 돈다」는 다릅니다. 가중치만 들어가고 KV 캐시 자리가 없으면 긴 문맥에서 멈추거나 일부가 CPU 로 넘어가 급격히 느려집니다. 또 Ollama 는 llama.cpp 를 바탕으로 출발했지만 2025년 5월(v0.7)부터 멀티모달 모델용 자체 엔진을 따로 두기 시작했습니다. 2026년 6월의 0.30 에서는 llama.cpp 로 더 많은 GGUF 모델을 돌리게 했고, 애플 칩에는 MLX 엔진도 둡니다(Ollama 블로그, 2026-12-25 확인). 그래서 모델에 따라 내부 엔진이 다를 수 있고, 같은 GGUF 라도 설정(컨텍스트, 오프로딩)에 따라 속도가 달라집니다.</div>
+    <div class="trap"><b>자주 틀리는 함정</b>로컬 모델의 서버 포트를 외부로 열어 두면 인증 없이 누구나 모델을 쓸 수 있습니다. 로컬 실행은 데이터가 밖으로 나가지 않는다는 장점과 별개로 네트워크 노출 설정을 직접 책임져야 합니다. </div>
+    <div class="trap"><b>자주 틀리는 함정</b>Ollama 로 돌린다고 모두 내 컴퓨터에서 도는 것은 아닙니다. 2025년 9월부터 클라우드 모델이 있습니다. 태그가 <code>:cloud</code> 이거나 <code>-cloud</code> 로 끝납니다(예: <code>gemma4:cloud</code>, <code>gemma4:31b-cloud</code>). 명령은 같아도 계산은 Ollama 의 서버에서 하므로 <strong>입력이 밖으로 나갑니다</strong>. 공식 문서는 입력을 저장하거나 학습에 쓰지 않는다고 하지만, 사내 자료라면 내보내도 되는지부터 따져야 합니다.</div>
+    <p><b>정말 내 컴퓨터에서 도는지 확인하기</b> (2026-12-25 공식 문서와 공식 저장소 코드 확인)</p>
+    <ul class="plain">
+      <li><b>크기</b> <code>ollama list</code> 의 SIZE 가 <code>-</code> 이면 내려받은 가중치가 없는 클라우드 모델입니다. 로컬 모델은 6.6GB 처럼 크기가 나옵니다.</li>
+      <li><b>주소</b> <code>ollama show 모델</code> 에 Remote model, Remote URL 줄이 나오면 다른 서버에서 돕니다. <code>ollama cp</code> 로 이름을 바꾼 모델도 있을 수 있으니 이름만 보지 않습니다.</li>
+      <li><b>끄기</b> 환경 변수 <code>OLLAMA_NO_CLOUD=1</code> 을 두거나 <code>~/.ollama/server.json</code> 에 <code>"disable_ollama_cloud": true</code> 를 적고 Ollama 를 다시 켭니다. 로그에 <code>Ollama cloud disabled: true</code> 가 나오면 꺼진 것입니다. 클라우드 모델과 웹 검색을 못 쓰게 됩니다.</li>
+    </ul>
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>llama.cpp 의 등장</b>2023년 3월 Georgi Gerganov 가 공개한 llama.cpp 는 Meta 의 LLaMA 를 순수 C/C++ 로 구현해, 양자화한 가중치로 GPU 없이 노트북 CPU 에서 추론할 수 있게 했습니다. 이 프로젝트가 이후 GGUF 형식과 Ollama 같은 도구의 바탕이 되었습니다. 교훈: 모델 크기만큼이나 추론 소프트웨어와 양자화가 보급 속도를 좌우합니다.<small class="src">출처: ggml-org/llama.cpp 저장소 README 와 개발 이력(공개 자료)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l8-c6" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 60%"></span><!--/cx--><b>llama.cpp 의 등장</b>2023년 3월 Georgi Gerganov 가 공개한 llama.cpp 는 Meta 의 LLaMA 를 순수 C/C++ 로 구현해, 양자화한 가중치로 GPU 없이 노트북 CPU 에서 추론할 수 있게 했습니다. 이 프로젝트가 이후 GGUF 형식과 Ollama 같은 도구의 바탕이 되었습니다. 교훈: 모델 크기만큼이나 추론 소프트웨어와 양자화가 보급 속도를 좌우합니다.<small class="src">출처: ggml-org/llama.cpp 저장소 README 와 개발 이력(공개 자료)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -1949,18 +2030,18 @@ m = AutoModelForCausalLM.from_pretrained(name,
 w, kv = need_gb(8, 4, 32, 8, 128, 8192)
 print(round(w, 2), round(kv, 2), round(w + kv, 2))
 for bw in (100, 900):
-    print(bw, round(bw / (w + kv), 1))</code></pre><span class="out">예상 결과: 4.0 1.07 5.07 그리고 100 19.7, 900 177.4 (토큰/초 상한)</span></li>
+    print(bw, round(bw / (w + kv), 1))</code></pre><span class="out">예상 결과: 4.0 1.07 5.07 그리고 100 19.7, 900 177.4 (토큰/초 상한)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>w = params_b * bits / 8</code>: 80억 개 × 4비트 ÷ 8 = 4.0GB입니다.</li><li><code>kv</code>: 앞의 2는 키와 값, 뒤의 2는 2바이트입니다. 2 × 32 × 8 × 128 × 2 = 131,072바이트가 토큰 하나의 몫입니다. 8,192토큰을 곱하면 약 10.7억 바이트, 1.07GB입니다.</li><li>합은 5.07입니다. <code>1e9</code>는 10억이라 여기의 GB는 10억 바이트입니다.</li><li>100 ÷ 5.07 = 19.7, 900 ÷ 5.07 = 177.4입니다. 쉬운 예시의 20과 180은 5GB로 어림한 값입니다.</li><li>KV가 8,192토큰까지 꽉 찼을 때의 상한입니다. 대화가 짧을 때는 읽을 KV가 적어 조금 더 빠를 수 있습니다.</li></ol></details><!--/cx--></li>
         <li>VRAM 이 모자랄 때 GPU 에 올릴 수 있는 층 수를 구합니다(이어서 실행).
 <pre class="code"><code>def layers_on_gpu(w, n, vram, kv, over=1.0):
     free = vram - kv - over
     per = w / n
     return max(0, min(n, int(free // per)))
 print(layers_on_gpu(w, 32, 4, kv))
-print(layers_on_gpu(w, 32, 8, kv))</code></pre><span class="out">예상 결과: 15 그리고 32</span></li>
-        <li>결과를 읽습니다. 4GB 카드에서는 32층 중 15층만 GPU 에 올라가고 나머지 17층은 CPU 가 맡습니다. 8GB 카드에서는 전부 올라갑니다.</li>
+print(layers_on_gpu(w, 32, 8, kv))</code></pre><span class="out">예상 결과: 15 그리고 32</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>free</code>는 KV와 여유 1GB를 뺀 자리입니다. 4GB 카드면 4 − 1.07 − 1 = 1.93GB입니다.</li><li><code>per</code>는 한 층의 크기로 4 ÷ 32 = 0.125GB입니다.</li><li><code>//</code>는 몫만 구합니다. 1.93 ÷ 0.125 = 15.4라서 <b>15층</b>입니다. 반 층은 올릴 수 없습니다.</li><li>8GB면 5.93 ÷ 0.125 = 47.4층인데 모델은 32층뿐입니다. <code>min(n, …)</code>이 32로 막고, <code>max(0, …)</code>은 자리가 모자랄 때 음수가 되지 않게 막습니다.</li></ol></details><!--/cx--></li>
+        <li>결과를 읽습니다. 4GB 카드에서는 32층 중 15층만 GPU 에 올라가고 나머지 17층은 CPU 가 맡습니다. 8GB 카드에서는 전부 올라갑니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>코드가 없는 단계입니다. 32 − 15 = 17층이 CPU 몫입니다. 가중치로는 17 × 0.125 = 2.1GB입니다.</li><li>절반을 조금 넘겼을 뿐인데 느린 쪽이 시간을 거의 다 씁니다. 초당 100GB라면 CPU 쪽만 21ms, 초당 900GB인 카드는 1.875GB에 2ms입니다.</li><li>이 함수는 KV를 모두 그래픽카드에 둔다고 봅니다. 실제 도구는 KV도 층을 따라 나누기도 해서 층 수가 조금 다를 수 있습니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> ctx 를 32768 로 바꾸면 KV 가 4배(약 4.29GB)가 되어 8GB 카드에서도 올릴 수 있는 층이 줄어듭니다.</p>
-      <p class="try"><b>바꿔 보기</b> bits 를 8 로 바꿔 가중치가 8GB 가 되면 같은 카드에서 몇 층이 올라가는지 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> bits 를 8 로 바꿔 가중치가 8GB 가 되면 같은 카드에서 몇 층이 올라가는지 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>ctx 32768: <code>need_gb</code>의 마지막 숫자를 바꿉니다. KV가 4.29GB가 되어 가중치 4GB보다 커집니다.</li><li>8GB 카드: 8 − 4.29 − 1 = 2.71GB라 <b>21층</b>만 올라갑니다. 4GB 카드는 KV만으로도 넘쳐 0층입니다. 속도 상한도 12.1과 108.5로 떨어집니다.</li><li>bits 8(ctx는 8192로 되돌림): 가중치 8GB, 한 층 0.25GB입니다. 8GB 카드에 23층, 4GB 카드에 7층입니다. 상한은 11.0과 99.2입니다.</li><li>글이 길어지는 것과 정밀도를 올리는 것이 <b>같은 자리</b>를 다툽니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>속도 상한 19.7 과 177.4 는 대역폭만 고려한 위쪽 한계이고 실제로는 더 낮습니다. 층 수 계산은 층마다 크기가 같다고 단순화한 값으로, 임베딩과 출력층은 따로 크기가 있어 오차가 생깁니다. 실제 오프로딩 층 수는 도구의 로그에 표시된 값을 확인하세요. (실행 확인)</p></details>
     </div>
   </div>
@@ -2073,28 +2154,28 @@ ollama ps</code></pre>
 <section class="lesson" id="l9">
   <div class="lhead"><span class="lv lv5">L5 심화</span><span class="lnum">레슨 9 / 10</span></div>
   <h2>서빙 엔진: vLLM</h2>
-  <p class="hook">그래픽카드 한 장이 한 사람의 요청을 처리할 때와 서른 명의 요청을 함께 처리할 때, 토큰 하나를 만드는 시간은 거의 같습니다. 그러면 서른 명을 한꺼번에 받지 않을 이유가 없습니다. 문제는 그 서른 명이 끝나는 시각이 제각각이라는 점입니다.</p>
+  <p class="hook">그래픽카드 한 장이 한 사람의 요청을 처리할 때와 서른 명의 요청을 함께 처리할 때, 토큰 하나를 만드는 시간은 거의 같습니다. 그러면 서른 명을 한꺼번에 받지 않을 이유가 없습니다. 문제는 그 서른 명이 끝나는 시각이 제각각이라는 점입니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l9-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 80%"></span>따로 돌리면 GPU가 놀고, 모으면 <b>기다림</b>이 생긴다</a><a href="#l9-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span>한 팀이 나가면 그 자리에 <b>바로</b> 새 팀을 앉힌다</a><a href="#l9-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span>10토큰짜리가 끝난 자리는 <b>80단계</b> 동안 빈다</a><a href="#l9-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 80%"></span>KV 캐시를 <b>작은 블록</b>으로 필요한 만큼만 내준다</a><a href="#l9-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 100%"></span>한 단계 20ms면 혼자 50토큰, 이상적으로는 32명에 <b>약 1,600</b></a><a href="#l9-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span>목표 5초를 지키는 <b>가장 큰 동시 수</b>가 운영 한도다</a><a href="#l9-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span>모델 <b>한 걸음마다</b> 태우고 내린 Orca</a><a href="#l9-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 100%"></span>8,000토큰 문서 하나가 남들을 <b>0.8초</b> 멈춘다(가상)</a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="llm.html#l10">llm.html#l10</a> 에서 KV 캐시 메모리 식과 PagedAttention 의 처리량 개선, 비용·지연 손계산을, <a href="mlops.html#l6">mlops.html#l6</a> 에서 동시 요청 = 처리량 × 지연 을 배웠습니다. 여기서는 그 위에서 정적 배칭과 연속 배칭의 차이를 직접 시뮬레이션하고, 서빙 엔진 설정이 처리량과 지연에 어떻게 이어지는지 계산합니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>혼자 쓰는 로컬 실행과 달리 서비스는 요청이 동시에 몰립니다. 요청마다 모델을 따로 돌리면 GPU 가 놀고, 요청을 모아 한꺼번에 돌리면 GPU 가 바쁘지만 기다림이 생깁니다. 서빙 엔진은 이 균형을 자동으로 잡아 같은 하드웨어로 더 많은 사용자를 받게 해 줍니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l9-c0" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 80%"></span><!--/cx--><p>혼자 쓰는 로컬 실행과 달리 서비스는 요청이 동시에 몰립니다. 요청마다 모델을 따로 돌리면 GPU 가 놀고, 요청을 모아 한꺼번에 돌리면 GPU 가 바쁘지만 기다림이 생깁니다. 서빙 엔진은 이 균형을 자동으로 잡아 같은 하드웨어로 더 많은 사용자를 받게 해 줍니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>식당 주방으로 생각해 보세요. 정적 배칭은 손님 네 팀을 한꺼번에 받아 가장 늦게 끝나는 팀이 나갈 때까지 새 손님을 받지 않는 방식입니다. 연속 배칭은 한 팀이 나가면 그 자리에 바로 새 팀을 앉히는 방식입니다. PagedAttention 은 좌석을 처음부터 큰 룸으로 예약하지 않고 필요한 만큼 작은 칸막이 좌석만 내주는 일입니다. 한계: 칸막이가 너무 작으면 관리 비용이 늘어납니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l9-c1" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 80%"></span><!--/cx--><p>식당 주방으로 생각해 보세요. 정적 배칭은 손님 네 팀을 한꺼번에 받아 가장 늦게 끝나는 팀이 나갈 때까지 새 손님을 받지 않는 방식입니다. 연속 배칭은 한 팀이 나가면 그 자리에 바로 새 팀을 앉히는 방식입니다. PagedAttention 은 좌석을 처음부터 큰 룸으로 예약하지 않고 필요한 만큼 작은 칸막이 좌석만 내주는 일입니다. 한계: 칸막이가 너무 작으면 관리 비용이 늘어납니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
     <ol class="key">
       <li><span class="term">연속 배칭(continuous batching)</span>. 토큰을 한 단계 만들 때마다 끝난 요청은 빼고 대기 중인 요청을 넣어 배치를 계속 채웁니다. 반복(iteration) 단위 스케줄링이라고도 합니다.</li>
-      <li><span class="term">PagedAttention</span>. KV 캐시를 고정 크기 블록(페이지)으로 나눠 필요할 때만 할당합니다. 최대 길이를 미리 통째로 예약하는 낭비와 조각난 빈 공간을 줄여 더 큰 배치를 가능하게 합니다.</li>
+      <li><!--cx--><span class="cx-pic cx-in" id="l9-c3" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 80%"></span><!--/cx--><span class="term">PagedAttention</span>. KV 캐시를 고정 크기 블록(페이지)으로 나눠 필요할 때만 할당합니다. 최대 길이를 미리 통째로 예약하는 낭비와 조각난 빈 공간을 줄여 더 큰 배치를 가능하게 합니다.</li>
       <li><span class="term">처리량 대 지연(throughput vs latency)</span>. 배치를 키우면 전체 처리량은 늘지만 개별 요청의 기다림이 늘 수 있습니다. 목표 지연(SLO) 안에서 처리량을 최대로 만드는 지점을 찾습니다.</li>
     </ol>
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 출력 길이가 10, 50, 20, 90 토큰인 요청 네 개를 한꺼번에 시작합니다. 정적 배칭은 가장 긴 90 토큰이 끝날 때까지 90단계를 쓰고, 그동안 10 토큰짜리가 끝난 자리는 80단계 동안 비어 있습니다.</p><p>연속 배칭은 10 토큰짜리가 끝나는 즉시 대기 중이던 새 요청이 그 자리에 들어갑니다. 이것이 곧 <b>같은 GPU 로 더 많은 토큰을 만드는 연속 배칭</b> 입니다.</p></div>
+    <div class="ex"><!--cx--><span class="cx-pic cx-in" id="l9-c2" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 80%"></span><!--/cx--><p><b>가상 예시</b> 출력 길이가 10, 50, 20, 90 토큰인 요청 네 개를 한꺼번에 시작합니다. 정적 배칭은 가장 긴 90 토큰이 끝날 때까지 90단계를 쓰고, 그동안 10 토큰짜리가 끝난 자리는 80단계 동안 비어 있습니다.</p><p>연속 배칭은 10 토큰짜리가 끝나는 즉시 대기 중이던 새 요청이 그 자리에 들어갑니다. 이것이 곧 <b>같은 GPU 로 더 많은 토큰을 만드는 연속 배칭</b> 입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -2107,17 +2188,17 @@ ollama ps</code></pre>
   </div>
 
   <div class="blk"><div class="lab">배칭과 메모리 손계산</div>
-    <p>디코드 한 단계 시간이 가중치 읽기에 묶여 배치 크기와 거의 무관하다고 가정하면(이상적인 단순화), 처리량은 배치 크기에 비례합니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l9-c4" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:0% 100%"></span><!--/cx-->디코드 한 단계 시간이 가중치 읽기에 묶여 배치 크기와 거의 무관하다고 가정하면(이상적인 단순화), 처리량은 배치 크기에 비례합니다.</p>
     <div class="formula">처리량(토큰/초) ≈ 배치 크기 ÷ 단계 시간<small>단계 시간 20밀리초이면 배치 1 은 50, 배치 32 는 약 1,600 토큰/초입니다. 실제로는 KV 읽기와 계산이 늘어 이보다 낮습니다.</small></div>
     <p>배치를 무한정 키울 수 없는 이유는 KV 캐시 메모리입니다.</p>
-    <div class="formula">최대 동시 요청 ≈ (GPU 메모리 × 사용률 − 가중치) ÷ 요청당 KV<small>vLLM 같은 엔진에서는 gpu-memory-utilization 옵션이 사용률(기본 약 0.9, 버전 확인)입니다.</small></div>
+    <div class="formula">최대 동시 요청 ≈ (GPU 메모리 × 사용률 − 가중치) ÷ 요청당 KV<small>vLLM 에서는 gpu-memory-utilization 옵션이 사용률입니다. 정하지 않으면 1.0(늘어나는 KV 캐시를 쓸 때. NVIDIA CUDA 와 AMD ROCm 의 기본)이고, 그 밖에는 0.92 입니다(2026-12-25 공식 문서 확인). 아래는 0.9 로 직접 정한 예입니다.</small></div>
     <p><b>가상 숫자</b>: GPU 80GB, 사용률 0.9 이면 72GB. 가중치 16GB 이면 KV 풀 56GB. 토큰당 KV 128KiB(층 32, KV 헤드 8, 헤드 차원 128, 16비트)이고 요청당 평균 2,048 토큰이면 요청당 약 0.27GB 라서 약 208개까지 동시 처리가 가능합니다.</p>
     <div class="tbl"><table>
-      <tr><th>방식</th><th>요청 4개(실제 길이 100, 300, 700, 1500 토큰)의 KV</th></tr>
+      <tr><th>방식</th><th>요청 4개의 KV</th></tr>
       <tr><td class="id">최대 길이 2048 로 미리 예약</td><td>4 × 2048 토큰 = 1,024 MiB</td></tr>
       <tr><td class="id">16토큰 블록으로 필요한 만큼</td><td>112 + 304 + 704 + 1504 = 2,624 토큰 = 328 MiB</td></tr>
     </table></div>
-    <p>블록으로 나누면 마지막 블록의 남는 자리 정도만 낭비되어 약 68% 의 메모리가 절약됩니다. 아낀 메모리만큼 더 많은 요청이 동시에 들어갑니다.</p>
+    <p>네 요청의 실제 길이는 100, 300, 700, 1500 토큰입니다. 블록으로 나누면 마지막 블록의 남는 자리 정도만 낭비되어 약 68% 의 메모리가 절약됩니다. 아낀 메모리만큼 더 많은 요청이 동시에 들어갑니다.</p>
   </div>
 
   <div class="blk"><div class="lab">지표와 엔진 고르기</div>
@@ -2133,7 +2214,7 @@ ollama ps</code></pre>
       <tr><td class="id">vLLM</td><td>PagedAttention, 연속 배칭, OpenAI 호환 서버, 폭넓은 모델 지원</td></tr>
       <tr><td class="id">SGLang</td><td>접두 공유(RadixAttention)와 구조화 출력에 강점</td></tr>
       <tr><td class="id">TensorRT-LLM</td><td>NVIDIA GPU 에 최적화. 설정과 빌드가 더 복잡</td></tr>
-      <tr><td class="id">TGI (Hugging Face)</td><td>한때 널리 쓰인 서빙 서버. 지금은 유지보수 모드(작은 버그 수정만, 공식 문서 2026-12 확인)라 새 배포는 vLLM 이나 SGLang 을 먼저 검토</td></tr>
+      <tr><td class="id">TGI (Hugging Face)</td><td>한때 널리 쓰인 서빙 서버. 2026년 3월 저장소가 보관(읽기 전용) 처리됨(2026-12-25 확인). 새 배포는 vLLM 이나 SGLang 을 먼저 검토</td></tr>
       <tr><td class="id">llama.cpp 서버 / Ollama</td><td>소규모, 로컬, CPU 혼합에 적합. 대량 동시 처리는 한계</td></tr>
     </table></div>
     <ul class="plain">
@@ -2142,10 +2223,16 @@ ollama ps</code></pre>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>PagedAttention 은 계산을 빠르게 하는 기법이 아니라 <b>KV 메모리 낭비를 줄여 더 큰 배치를 가능하게</b> 하는 기법입니다. 속도 이득은 배치가 커진 결과입니다. 또 연속 배칭과 정적 배칭의 차이는 배치를 요청 단위로 묶느냐, 반복 단위로 갈아 끼우느냐입니다.</div>
     <div class="trap"><b>자주 틀리는 함정</b>처리량이 높다고 사용자가 빠르다고 느끼지는 않습니다. 배치를 키우면 요청 한 개의 TPOT 가 늘 수 있습니다. 목표는 처리량 최대가 아니라 목표 지연(p95 등)을 지키는 선에서 처리량을 높이는 것입니다.</div>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l9-c7" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:100% 100%"></span><h3>한 사람이 긴 문서를 넣으면 왜 모두 멈칫할까</h3>
+<p>여러 명이 답을 받아 보는 중인데 글이 한순간 뚝 멈출 때가 있습니다. 누군가 긴 문서를 넣은 것일 수 있습니다. 문서를 읽는 일(prefill)과 글자를 만드는 일(decode)이 <b>같은 GPU</b>를 쓰기 때문입니다.</p>
+<p><b>가상 예시</b> 글자를 만드는 한 단계는 20ms, 문서는 토큰 하나를 읽는 데 0.1ms가 듭니다. 8,000토큰 문서를 한 번에 읽으면 800ms입니다. 그 단계에서 남들은 820ms를 기다립니다. 평소의 <b>41배</b>입니다.</p>
+<p>문서를 500토큰씩 잘라 단계마다 하나씩 끼워 넣어 봅니다. 한 단계는 20 + 50 = 70ms이고, 8,000 ÷ 500 = 16단계면 다 읽습니다.</p>
+<div class="tbl"><table><tr><th>한 번에 읽는 양</th><th>남들의 한 단계</th><th>읽기 끝</th></tr><tr><td>8,000 (전부)</td><td>820ms</td><td>0.82초</td></tr><tr><td>2,000</td><td>220ms</td><td>0.88초</td></tr><tr><td><b>500</b></td><td><b>70ms</b></td><td><b>1.12초</b></td></tr><tr><td>100</td><td>30ms</td><td>2.40초</td></tr></table></div>
+<p>잘게 자를수록 남들은 매끄럽고, 문서를 넣은 사람은 첫 글자를 늦게 봅니다. 위 표의 지표로 말하면 TPOT와 TTFT를 맞바꾸는 셈입니다. 이 방법이 <b>청크 prefill</b>입니다.</p>
+<p>vLLM은 가능한 경우 이 기능을 기본으로 켭니다. 한 단계에 다루는 토큰 수는 <code>--max-num-batched-tokens</code>로 정합니다. 공식 문서는 작게(예: 2,048) 잡으면 글자 사이 간격이, 크게 잡으면 첫 글자가 나오는 시간이 좋아진다고 설명합니다(2026-12-25 확인). 위 숫자는 두 일의 시간이 그대로 더해진다고 단순화한 것입니다.</p><div class="cx-play" data-cx="l9"><label for="l9-in">8,000토큰 문서를 얼마씩 잘라 읽을까요?</label><input id="l9-in" type="range" min="0" max="6" step="1" value="4"><output for="l9-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>Orca 의 반복 단위 스케줄링</b>서울대학교와 FriendliAI 의 Yu 등은 OSDI 2022 에서 Orca 를 발표했습니다. 요청 전체가 끝날 때까지 배치를 고정하는 대신 모델 반복 한 번마다 배치를 다시 구성하는 반복 단위 스케줄링과, 일부 연산에만 배칭을 적용하는 선택적 배칭을 제안했습니다. 논문은 GPT-3 175B 모델에서 같은 지연 수준으로 NVIDIA FasterTransformer 대비 처리량이 36.9배 높았다고 보고했습니다. 교훈: 같은 하드웨어에서도 스케줄링 방식이 처리량을 크게 바꿉니다.<small class="src">출처: Yu 등, Orca: A Distributed Serving System for Transformer-Based Generative Models, OSDI 2022</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l9-c6" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:66.667% 100%"></span><!--/cx--><b>Orca 의 반복 단위 스케줄링</b>서울대학교와 FriendliAI 의 Yu 등은 OSDI 2022 에서 Orca 를 발표했습니다. 요청 전체가 끝날 때까지 배치를 고정하는 대신 모델 반복 한 번마다 배치를 다시 구성하는 반복 단위 스케줄링과, 일부 연산에만 배칭을 적용하는 선택적 배칭을 제안했습니다. 논문은 GPT-3 175B 모델에서 같은 지연 수준으로 NVIDIA FasterTransformer 대비 처리량이 36.9배 높았다고 보고했습니다. 교훈: 같은 하드웨어에서도 스케줄링 방식이 처리량을 크게 바꿉니다.<small class="src">출처: Yu 등, Orca: A Distributed Serving System for Transformer-Based Generative Models, OSDI 2022</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -2164,7 +2251,7 @@ while queue or slots:
     steps += 1
     slots = [n - 1 for n in slots if n - 1 &gt; 0]
 print(static, steps, round(sum(lens) / (static * B), 2),
-      round(sum(lens) / (steps * B), 2))</code></pre><span class="out">예상 결과: 150 90 0.52 0.86 (정적 단계 수, 연속 단계 수, 정적 슬롯 이용률, 연속 슬롯 이용률)</span></li>
+      round(sum(lens) / (steps * B), 2))</code></pre><span class="out">예상 결과: 150 90 0.52 0.86 (정적 단계 수, 연속 단계 수, 정적 슬롯 이용률, 연속 슬롯 이용률)</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>정적 배칭: 앞의 넷은 가장 긴 90단계, 뒤의 넷은 60단계라 합이 150입니다. <code>range(0, len(lens), B)</code>가 0과 4에서 묶음을 시작합니다.</li><li>연속 배칭의 <code>while</code>은 두 일을 되풀이합니다. 빈자리에 대기 중인 요청을 앉히고, 모두 한 토큰씩 만들고, 0이 된 것을 뺍니다.</li><li>따라가 봅니다. 10단계에 첫 요청이 끝나 30짜리가 앉습니다. 20단계에 10짜리, 30단계에 60짜리, 40단계에 40짜리가 앉습니다.</li><li>40짜리는 80단계, 60짜리와 처음의 90짜리는 90단계에 끝납니다. 그래서 90입니다.</li><li>이용률은 만든 토큰 310을 자리 × 단계로 나눈 값입니다. 310 ÷ 600 = 0.52, 310 ÷ 360 = 0.86입니다.</li></ol></details><!--/cx--></li>
         <li>KV 캐시를 미리 예약할 때와 블록으로 나눌 때의 메모리를 비교합니다.
 <pre class="code"><code>import math
 max_len, block = 2048, 16
@@ -2172,11 +2259,11 @@ reqs = [100, 300, 700, 1500]
 per_tok = 128 * 1024
 pre = len(reqs) * max_len * per_tok
 paged = sum(math.ceil(n / block) * block for n in reqs) * per_tok
-print(pre / 2**20, paged / 2**20, round(1 - paged / pre, 2))</code></pre><span class="out">예상 결과: 1024.0 328.0 0.68</span></li>
-        <li>결과를 읽습니다. 연속 배칭은 같은 일을 150단계 대신 90단계에 끝내고, 블록 할당은 메모리의 약 68% 를 아낍니다.</li>
+print(pre / 2**20, paged / 2**20, round(1 - paged / pre, 2))</code></pre><span class="out">예상 결과: 1024.0 328.0 0.68</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>per_tok</code>은 토큰 하나의 KV로 128 × 1,024 = 131,072바이트입니다.</li><li>미리 예약: 4 × 2,048 × 131,072바이트입니다. <code>2**20</code>(약 105만)으로 나누면 1,024MiB입니다.</li><li><code>math.ceil</code>은 올림입니다. 100 ÷ 16 = 6.25라 7블록, 112토큰 자리를 받습니다. 300은 304, 700은 704, 1,500은 1,504입니다.</li><li>합 2,624토큰은 328MiB입니다. 진짜 토큰은 2,600개라 버린 자리는 24개뿐입니다. 1 − 328 ÷ 1,024 = 0.68입니다.</li></ol></details><!--/cx--></li>
+        <li>결과를 읽습니다. 연속 배칭은 같은 일을 150단계 대신 90단계에 끝내고, 블록 할당은 메모리의 약 68% 를 아낍니다.<!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>코드가 없는 단계입니다. 150단계를 90단계로 줄였으니 같은 일을 1.67배 빨리 끝냈습니다.</li><li>메모리 68%를 아끼면 같은 자리에 1,024 ÷ 328 = 약 3.1배의 요청이 들어갑니다. 길이가 이 넷과 비슷할 때의 이야기입니다.</li><li>둘은 짝입니다. 자리가 나야 새 요청을 앉힐 수 있고, 바로 앉혀야 아낀 자리가 쓸모 있습니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> lens 의 90 을 20 으로 바꾸면 두 방식의 차이가 어떻게 달라지는지 보세요. 길이가 고를수록 차이가 줄어듭니다.</p>
-      <p class="try"><b>바꿔 보기</b> block 을 64 로 키우면 절약률이 줄어드는지 확인해 보세요. 블록이 클수록 마지막 블록의 낭비가 커집니다.</p>
+      <p class="try"><b>바꿔 보기</b> block 을 64 로 키우면 절약률이 줄어드는지 확인해 보세요. 블록이 클수록 마지막 블록의 낭비가 커집니다.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>90을 20으로: 정적은 50 + 60 = 110단계, 연속은 80단계입니다. 차이가 60에서 30으로 줄었습니다. 이용률은 0.55와 0.75입니다.</li><li>연속 쪽 이용률이 0.86에서 0.75로 내려간 것은, 끝 무렵에 앉힐 요청이 없어 자리가 비기 때문입니다. 대기가 계속 들어오는 서버라면 이런 끝자락의 영향이 작아집니다.</li><li>block 64: 128 + 320 + 704 + 1,536 = 2,688토큰, 336MiB입니다. 절약률은 0.67로 조금만 줄어듭니다.</li><li>요청 하나에서 버리는 자리는 많아야 한 블록에서 토큰 하나를 뺀 만큼입니다. 블록 64면 63개까지입니다. 짧은 요청이 많을수록 이 낭비가 크게 느껴집니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>정적 배칭의 단계 수는 묶음마다 가장 긴 요청을 따라가므로 90 + 60 = 150 입니다. 연속 배칭은 끝난 자리를 바로 채워 90단계에 끝나며, 총 토큰 310 을 슬롯 4개 × 단계로 나눈 이용률이 0.52 에서 0.86 으로 올라갑니다. 이 시뮬레이션은 한 단계에 모든 슬롯이 한 토큰씩 만든다고 단순화했습니다(prefill 시간과 실제 GPU 시간은 무시). (실행 확인)</p></details>
     </div>
   </div>
@@ -2194,7 +2281,7 @@ curl http://localhost:8000/v1/chat/completions \
   -d '{"model": "모델이름",
        "messages": [{"role": "user", "content": "안녕"}]}'</code></pre>
       <ol class="walk">
-        <li><code>--max-model-len 8192</code> 요청 하나가 쓸 수 있는 최대 토큰 수입니다. 작을수록 KV 예약이 줄어 더 많은 동시 요청이 가능합니다.</li>
+        <li><code>--max-model-len 8192</code> 요청 하나가 쓸 수 있는 최대 토큰 수입니다. 작을수록 한 요청이 쓸 수 있는 KV 의 상한이 줄어, 긴 요청이 몰려도 더 많이 버팁니다.</li>
         <li><code>--gpu-memory-utilization 0.90</code> GPU 메모리의 90% 까지 가중치와 KV 풀로 씁니다.</li>
         <li><code>/v1/chat/completions</code> OpenAI 호환 주소입니다. 클라이언트 코드의 주소만 바꾸면 됩니다.</li>
       </ol>
@@ -2213,7 +2300,7 @@ curl http://localhost:8000/v1/chat/completions \
         <li>p95 지연은 늘다가 128 에서 급증합니다. 대기열이 쌓이는 구간입니다.</li>
       </ol>
       <p class="ask"><b>결과 예측</b> 목표 p95 지연이 5초라면 동시 요청을 얼마 정도까지 받는 것이 좋을까요?</p>
-      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">동시 32 근처(p95 4.0초, 처리량 약 900)</pre></div><p>해설: 128 은 처리량이 조금 더 높지만 p95 가 14.5초로 목표를 넘습니다. 목표 지연을 지키는 가장 큰 동시 요청 수가 운영 한도입니다. 더 필요하면 GPU 를 늘려 요청을 나눕니다.</p></details>
+      <details><summary>정답과 해설</summary><div class="simout"><b>시뮬레이션 결과 · 가상 대략값</b><pre class="code">동시 32 근처(p95 4.0초, 처리량 약 900)</pre></div><p><!--cx--><span class="cx-pic cx-in" id="l9-c5" aria-hidden="true" style="background-image:url(img/llmeng-3.webp);background-size:400% 600%;background-position:33.333% 100%"></span><!--/cx-->해설: 128 은 처리량이 조금 더 높지만 p95 가 14.5초로 목표를 넘습니다. 목표 지연을 지키는 가장 큰 동시 요청 수가 운영 한도입니다. 더 필요하면 GPU 를 늘려 요청을 나눕니다.</p></details>
     </div>
   </div>
 
@@ -2288,16 +2375,16 @@ curl http://localhost:8000/v1/chat/completions \
 <section class="lesson" id="l10">
   <div class="lhead"><span class="lv lv6">L6 전문가</span><span class="lnum">레슨 10 / 10</span></div>
   <h2>생성형 미디어 엔지니어링</h2>
-  <p class="hook">그림을 그리는 AI 는 빈 화면에 붓질을 더하는 것이 아니라, 모래알 같은 노이즈에서 노이즈를 조금씩 걷어내며 그림을 꺼내 옵니다. 그러려면 먼저 그림에 노이즈를 입히는 법을 정확히 알아야 합니다.</p>
+  <p class="hook">그림을 그리는 AI 는 빈 화면에 붓질을 더하는 것이 아니라, 모래알 같은 노이즈에서 노이즈를 조금씩 걷어내며 그림을 꺼내 옵니다. 그러려면 먼저 그림에 노이즈를 입히는 법을 정확히 알아야 합니다.</p><!--cx--><div class="cx-strip" role="group" aria-label="그림으로 먼저 보기"><a href="#l10-c0"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:0% 0%"></span>그림 한 장에 모델을 흔히 <b>수십 번</b> 부른다</a><a href="#l10-c1"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span>안개를 덮으며 배우고, <b>한 겹씩</b> 걷어 내며 그린다</a><a href="#l10-c2"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span>섞인 노이즈를 맞히면 <b>원본</b>이 나온다</a><a href="#l10-c3"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:100% 0%"></span>신호의 비율이 0.947에서 0.28, 끝에는 <b>거의 0</b></a><a href="#l10-c4"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:0% 100%"></span>네 단어에 대체 1, 삽입 1이면 WER은 <b>0.5</b></a><a href="#l10-c5"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span>토큰이 30배면 어텐션 비용은 약 <b>900배</b></a><a href="#l10-c6"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span><b>68만 시간</b>의 음성으로 배운 Whisper</a><a href="#l10-c7"><span class="cx-pic" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:100% 100%"></span>가이던스를 너무 키우면 값이 <b>범위를 넘는다</b></a></div><!--/cx-->
 
   <p class="note">먼저 읽기: <a href="dl.html#l9">dl.html#l9</a> 에서 GAN, VAE, 확산 모델의 기본 아이디어를, <a href="apps.html#l3">apps.html#l3</a> 에서 CLIP 이 글과 이미지를 같은 공간에 놓는다는 것을 배웠습니다. 여기서는 확산의 식을 손으로 계산하고, 오디오와 비디오와 비전 언어 모델(VLM)의 엔지니어링 포인트(토큰 수, 비용, 평가)를 다룹니다.</p>
 
   <div class="blk"><div class="lab">왜 필요할까?</div>
-    <div class="why-box"><p>이미지, 음성, 영상 생성 모델은 텍스트 LLM 과 다른 비용 구조를 가집니다. 한 장을 만드는 데 수십 번 모델을 반복 호출하고, 영상은 토큰 수가 폭발합니다. 원리를 알아야 단계 수, 해상도, 길이 같은 설정이 비용과 품질을 어떻게 바꾸는지 판단할 수 있습니다.</p></div>
+    <div class="why-box"><!--cx--><span class="cx-pic cx-in" id="l10-c0" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:0% 0%"></span><!--/cx--><p>이미지, 음성, 영상 생성 모델은 텍스트 LLM 과 다른 비용 구조를 가집니다. 한 장을 만드는 데 수십 번 모델을 반복 호출하고, 영상은 토큰 수가 폭발합니다. 원리를 알아야 단계 수, 해상도, 길이 같은 설정이 비용과 품질을 어떻게 바꾸는지 판단할 수 있습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">비유</div>
-    <div class="analogy"><p>흐려진 사진을 복원하는 연습을 떠올리세요. 먼저 사진에 안개를 조금씩 덮어 완전히 하얗게 만드는 과정을 많이 보여 주고(순방향), 각 단계에서 「어떤 안개가 끼었는지」를 맞히는 법을 익힙니다. 생성할 때는 순수한 안개에서 시작해 안개를 한 겹씩 걷어 냅니다(역방향). 한계: 실제 모델은 안개의 종류를 알아맞히는 신경망이고, 한 번에 다 걷지 않고 여러 단계로 나눠 걷습니다.</p></div>
+    <div class="analogy"><!--cx--><span class="cx-pic cx-in" id="l10-c1" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:33.333% 0%"></span><!--/cx--><p>흐려진 사진을 복원하는 연습을 떠올리세요. 먼저 사진에 안개를 조금씩 덮어 완전히 하얗게 만드는 과정을 많이 보여 주고(순방향), 각 단계에서 「어떤 안개가 끼었는지」를 맞히는 법을 익힙니다. 생성할 때는 순수한 안개에서 시작해 안개를 한 겹씩 걷어 냅니다(역방향). 한계: 실제 모델은 안개의 종류를 알아맞히는 신경망이고, 한 번에 다 걷지 않고 여러 단계로 나눠 걷습니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">핵심 개념 3가지</div>
@@ -2309,7 +2396,7 @@ curl http://localhost:8000/v1/chat/completions \
   </div>
 
   <div class="blk"><div class="lab">쉬운 예시</div>
-    <div class="ex"><p><b>가상 예시</b> 값이 [1, −1, 0.5] 인 아주 작은 「그림」에 섞을 노이즈가 [ε1, ε2, ε3] 라고 합시다. ᾱ = 0.5 이면 노이즈 낀 그림은 √0.5 × 원본 + √0.5 × 노이즈, 곧 원본과 노이즈가 반반 섞인 값입니다.</p><p>이때 모델이 ε 를 정확히 맞히면 원본은 (섞인 값 − √0.5 × ε) ÷ √0.5 로 정확히 복원됩니다. 이것이 곧 <b>ε 예측이 곧 원본 복원이 되는 이유</b> 입니다.</p></div>
+    <div class="ex"><p><b>가상 예시</b> 값이 [1, −1, 0.5] 인 아주 작은 「그림」에 섞을 노이즈가 [ε1, ε2, ε3] 라고 합시다. ᾱ = 0.5 이면 노이즈 낀 그림은 √0.5 × 원본 + √0.5 × 노이즈, 곧 원본과 노이즈가 반반 섞인 값입니다.</p><p><!--cx--><span class="cx-pic cx-in" id="l10-c2" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:66.667% 0%"></span><!--/cx-->이때 모델이 ε 를 정확히 맞히면 원본은 (섞인 값 − √0.5 × ε) ÷ √0.5 로 정확히 복원됩니다. 이것이 곧 <b>ε 예측이 곧 원본 복원이 되는 이유</b> 입니다.</p></div>
   </div>
 
   <div class="blk"><div class="lab">꼬리에 꼬리를 무는 역사</div>
@@ -2325,7 +2412,7 @@ curl http://localhost:8000/v1/chat/completions \
   <div class="blk"><div class="lab">확산 식 손으로 따라가기</div>
     <div class="formula">x_t = √ᾱ_t · x_0 + √(1 − ᾱ_t) · ε,  ε ~ N(0, I)<small>ᾱ_t 는 단계 t 까지 (1 − β)를 곱한 값. t 가 커질수록 ᾱ_t 가 0 에 가까워져 신호는 사라지고 노이즈만 남습니다.</small></div>
     <div class="formula">학습 손실 = ‖ε − ε_θ(x_t, t)‖²<small>신경망 ε_θ 가 섞인 노이즈를 맞히도록 평균 제곱 오차로 학습합니다.</small></div>
-    <p>DDPM 논문의 선형 일정(β 를 0.0001 에서 0.02 로, T = 1000)으로 계산하면 단계별 신호와 노이즈 비율은 다음과 같습니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l10-c3" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:100% 0%"></span><!--/cx-->DDPM 논문의 선형 일정(β 를 0.0001 에서 0.02 로, T = 1000)으로 계산하면 단계별 신호와 노이즈 비율은 다음과 같습니다.</p>
     <div class="tbl"><table>
       <tr><th>단계 t</th><th>ᾱ_t · 신호 √ᾱ · 노이즈 √(1−ᾱ)</th></tr>
       <tr><td class="id">1</td><td>약 0.9999 · 1.0 · 0.01</td></tr>
@@ -2338,7 +2425,13 @@ curl http://localhost:8000/v1/chat/completions \
       <li><b>샘플링 단계 수</b> 단계를 줄이면 빠르지만 품질이 달라질 수 있습니다. DDIM 같은 결정적 샘플러와 증류로 수 단계까지 줄이는 연구가 있습니다.</li>
       <li><b>평가</b> FID(생성과 실제 이미지 분포의 거리, 낮을수록 좋음), CLIP 점수(글과 이미지 일치)로 보되 사람이 직접 보는 평가가 병행됩니다.</li>
     </ul>
-  </div>
+  <!--cx--><div class="cx-more"><span class="cx-pic cx-in" id="l10-c7" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:100% 100%"></span><h3>가이던스를 키우면 왜 색이 과해질까</h3>
+<p>위 가이던스 식은 "프롬프트가 있을 때의 짐작"과 "없을 때의 짐작"의 <b>차이를 w배로 늘립니다</b>. 늘린 만큼 그림의 값도 멀리 밀려납니다. 점 하나로 따라가 보겠습니다.</p>
+<p><b>가상 예시</b> 그림의 점은 −1(검정)부터 1(하양) 사이입니다. 지금 노이즈 낀 값은 0.4, 신호 비율은 0.8, 노이즈 비율은 0.6입니다. 노이즈 짐작은 프롬프트가 없으면 0.1, 있으면 −0.1입니다. 원본은 (0.4 − 0.6 × 짐작) ÷ 0.8로 되돌립니다.</p>
+<p>w = 3이면 짐작은 0.1 + 3 × (−0.1 − 0.1) = −0.5입니다. 원본은 (0.4 + 0.3) ÷ 0.8 = <b>0.875</b>입니다.</p>
+<div class="tbl"><table><tr><th>w</th><th>늘린 짐작</th><th>되돌린 값</th></tr><tr><td>0</td><td>0.1</td><td>0.425</td></tr><tr><td>1</td><td>−0.1</td><td>0.575</td></tr><tr><td><b>3</b></td><td><b>−0.5</b></td><td><b>0.875</b></td></tr><tr><td>7.5</td><td>−1.4</td><td>1.55 → 1로 잘림</td></tr></table></div>
+<p>w = 7.5에서는 1.55가 나옵니다. 그릴 수 있는 가장 밝은 값이 1이니 하양으로 잘립니다. 옆의 점이 1.3이었어도 똑같이 1이 됩니다. 두 점의 <b>차이가 사라져</b> 하얗게 뭉갠 자리가 생깁니다. 색이 과하게 진해지는 까닭 가운데 하나입니다.</p>
+<p>점 하나, 한 단계만 본 단순한 계산입니다. 실제로는 여러 단계를 거치고, 잠재 확산은 압축한 값에서 계산합니다. 알맞은 w도 모델마다 다르니 모델 카드의 권장값에서 시작하세요. 노이즈 짐작이 틀릴 때 생기는 일은 <a href="dl.html#l9">딥러닝 책 레슨 9</a>에 있습니다.</p><div class="cx-play" data-cx="l10"><label for="l10-in">가이던스 w를 바꿔 보세요 (값의 범위는 −1부터 1)</label><input id="l10-in" type="range" min="0" max="15" step="0.5" value="3"><output for="l10-in"></output></div></div><!--/cx--></div>
 
   <div class="blk"><div class="lab">오디오: 음성 인식과 합성</div>
     <ul class="plain">
@@ -2347,12 +2440,12 @@ curl http://localhost:8000/v1/chat/completions \
       <li><b>음성 합성(TTS)</b> 글에서 멜 스펙트로그램을 만들고 보코더가 파형으로 바꾸는 구조가 전통적이며, 신경 오디오 코덱 토큰을 언어 모델처럼 생성하는 방식도 있습니다.</li>
     </ul>
     <div class="formula">WER = (대체 S + 삭제 D + 삽입 I) ÷ 기준 문장 단어 수 N<small>단어 오류율. 낮을수록 좋고 삽입이 많으면 1 을 넘을 수 있습니다.</small></div>
-    <p>기준 「오늘 날씨가 정말 좋네요」(4단어)를 「오늘 날씨 정말 좋네요 네」로 인식했다면 대체 1(날씨가→날씨), 삽입 1(네)이라 WER = 2 ÷ 4 = 0.5 입니다. 한국어는 띄어쓰기 때문에 글자 단위 오류율(CER)도 함께 봅니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l10-c4" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:0% 100%"></span><!--/cx-->기준 「오늘 날씨가 정말 좋네요」(4단어)를 「오늘 날씨 정말 좋네요 네」로 인식했다면 대체 1(날씨가→날씨), 삽입 1(네)이라 WER = 2 ÷ 4 = 0.5 입니다. 한국어는 띄어쓰기 때문에 글자 단위 오류율(CER)도 함께 봅니다.</p>
   </div>
 
   <div class="blk"><div class="lab">비디오와 VLM: 토큰이 곧 비용</div>
     <p>이미지를 8배 줄이는 VAE 와 2×2 패치를 쓴다고 가정하면(가상 설정) 512×512 이미지는 64×64 잠재 공간을 거쳐 32 × 32 = 1,024 토큰이 됩니다. 5초 영상(24fps, 120프레임)을 시간으로 4배 압축하면 30 잠재 프레임 × 1,024 = 30,720 토큰입니다.</p>
-    <p>어텐션 비용은 토큰 수의 제곱에 비례하므로 이미지 한 장(1,024)보다 30배 많은 토큰이면 어텐션 비용은 약 30² = 900배입니다. 그래서 영상 모델은 시공간 패치, 압축, 어텐션 효율화가 핵심입니다.</p>
+    <p><!--cx--><span class="cx-pic cx-in" id="l10-c5" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:33.333% 100%"></span><!--/cx-->어텐션 비용은 토큰 수의 제곱에 비례하므로 이미지 한 장(1,024)보다 30배 많은 토큰이면 어텐션 비용은 약 30² = 900배입니다. 그래서 영상 모델은 시공간 패치, 압축, 어텐션 효율화가 핵심입니다.</p>
     <ul class="plain">
       <li><b>VLM 구조</b> 이미지 인코더(예: CLIP 계열 ViT) → 프로젝터(이미지 벡터를 텍스트 토큰 공간으로) → LLM. LLaVA 는 이 연결을 단순한 층으로 했고, 336×336 이미지를 14×14 패치로 자르면 24 × 24 = 576 개 이미지 토큰이 됩니다(해당 모델 구성 기준).</li>
       <li><b>컨텍스트 연결</b> 이미지 한 장이 수백 토큰을 차지하므로 레슨 3 의 토큰 예산에 포함해 계산합니다.</li>
@@ -2363,7 +2456,7 @@ curl http://localhost:8000/v1/chat/completions \
   </div>
 
   <div class="blk"><div class="lab">실제 사례</div>
-    <div class="case"><b>68만 시간 음성으로 학습한 Whisper</b>Radford 등(OpenAI, 2022)은 인터넷에서 모은 약한 감독(사람이 검수하지 않은 자막 등)의 음성 데이터 68만 시간으로 Whisper 를 학습했다고 보고했습니다. 그중 11만 7천 시간은 영어 외 96개 언어이고 12만 5천 시간은 영어로의 번역 자료입니다. 30초 조각을 로그 멜 스펙트로그램으로 바꿔 인코더-디코더 트랜스포머에 넣고, 데이터셋별 미세조정 없이도 여러 벤치마크에서 기존 지도 학습 결과와 견줄 만하다고 밝혔습니다. 교훈: 데이터 규모와 다양성이 한 모델이 여러 언어와 환경을 견디게 합니다.<small class="src">출처: Radford 등, Robust Speech Recognition via Large-Scale Weak Supervision, 2022(ICML 2023)</small></div>
+    <div class="case"><!--cx--><span class="cx-pic cx-in" id="l10-c6" aria-hidden="true" style="background-image:url(img/llmeng-4.webp);background-size:400% 200%;background-position:66.667% 100%"></span><!--/cx--><b>68만 시간 음성으로 학습한 Whisper</b>Radford 등(OpenAI, 2022)은 인터넷에서 모은 약한 감독(사람이 검수하지 않은 자막 등)의 음성 데이터 68만 시간으로 Whisper 를 학습했다고 보고했습니다. 그중 11만 7천 시간은 영어 외 96개 언어이고 12만 5천 시간은 영어로의 번역 자료입니다. 30초 조각을 로그 멜 스펙트로그램으로 바꿔 인코더-디코더 트랜스포머에 넣고, 데이터셋별 미세조정 없이도 여러 벤치마크에서 기존 지도 학습 결과와 견줄 만하다고 밝혔습니다. 교훈: 데이터 규모와 다양성이 한 모델이 여러 언어와 환경을 견디게 합니다.<small class="src">출처: Radford 등, Robust Speech Recognition via Large-Scale Weak Supervision, 2022(ICML 2023)</small></div>
   </div>
 
   <div class="blk"><div class="lab">따라 하는 실습</div>
@@ -2379,7 +2472,7 @@ abar = np.cumprod(1 - beta)
 for t in (0, 99, 499, 999):
     print(t + 1, round(float(abar[t]), 4),
           round(float(np.sqrt(abar[t])), 3),
-          round(float(np.sqrt(1 - abar[t])), 3))</code></pre><span class="out">예상 결과: 1 0.9999 1.0 0.01 / 100 0.897 0.947 0.321 / 500 0.0786 0.28 0.96 / 1000 0.0 0.006 1.0</span></li>
+          round(float(np.sqrt(1 - abar[t])), 3))</code></pre><span class="out">예상 결과: 1 0.9999 1.0 0.01 / 100 0.897 0.947 0.321 / 500 0.0786 0.28 0.96 / 1000 0.0 0.006 1.0</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>linspace(1e-4, 0.02, 1000)</code>은 0.0001부터 0.02까지를 고르게 1,000개로 나눕니다. 단계마다 섞는 노이즈의 양 β입니다.</li><li><code>cumprod</code>는 차례로 곱해 갑니다. 1단계는 1 − 0.0001 = 0.9999입니다. 2단계는 여기에 (1 − 0.00012)를 곱합니다.</li><li>파이썬은 0부터 세니 1단계가 <code>abar[0]</code>, 100단계가 <code>abar[99]</code>입니다. 그래서 <code>t + 1</code>로 찍습니다.</li><li>100단계: √0.897 = 0.947, √(1 − 0.897) = 0.321입니다. 둘을 제곱해 더하면 1입니다.</li><li>1000단계의 0.0은 진짜 0이 아니라 약 0.00004를 반올림한 것입니다. 그 제곱근이 0.006으로 보입니다.</li></ol></details><!--/cx--></li>
         <li>노이즈를 섞고, ε 를 알면 원본이 복원되는지 봅니다.
 <pre class="code"><code>rng = np.random.default_rng(0)
 x0 = np.array([1.0, -1.0, 0.5])
@@ -2387,7 +2480,7 @@ ab = 0.5
 eps = rng.normal(size=3)
 xt = np.sqrt(ab) * x0 + np.sqrt(1 - ab) * eps
 x0_hat = (xt - np.sqrt(1 - ab) * eps) / np.sqrt(ab)
-print(np.round(xt, 2), np.round(x0_hat, 2))</code></pre><span class="out">예상 결과: [ 0.8 -0.8 0.81] [ 1. -1. 0.5]</span></li>
+print(np.round(xt, 2), np.round(x0_hat, 2))</code></pre><span class="out">예상 결과: [ 0.8 -0.8 0.81] [ 1. -1. 0.5]</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>eps</code>는 컴퓨터가 뽑은 노이즈로 0.126, −0.132, 0.640입니다.</li><li>ab가 0.5라 두 비율 모두 √0.5 = 0.707입니다. 첫 값은 0.707 × (1 + 0.126) = 0.80입니다. 셋째는 0.707 × (0.5 + 0.640) = 0.81입니다.</li><li>되돌리기는 거꾸로입니다. 섞인 값 0.796에서 0.707 × 0.126 = 0.089를 빼면 0.707이고, 0.707로 나누면 1입니다.</li><li>여기서는 우리가 넣은 노이즈를 그대로 알고 있어서 딱 맞습니다. 실제 모델은 이 노이즈를 짐작해야 합니다.</li></ol></details><!--/cx--></li>
         <li>2초 길이 소리의 프레임 수를 계산하고 주파수 피크를 확인합니다.
 <pre class="code"><code>sr, sec = 16000, 2.0
 n = int(sr * sec)
@@ -2397,7 +2490,7 @@ win, hop = 400, 160
 frames = 1 + (n - win) // hop
 spec = np.abs(np.fft.rfft(np.stack([wave[i*hop:i*hop+win]
         * np.hanning(win) for i in range(frames)]), axis=1))
-print(n, frames, spec.shape, int(spec[10].argmax() * sr / win))</code></pre><span class="out">예상 결과: 32000 198 (198, 201) 440</span></li>
+print(n, frames, spec.shape, int(spec[10].argmax() * sr / win))</code></pre><span class="out">예상 결과: 32000 198 (198, 201) 440</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>1초에 16,000개씩 2초라 숫자가 32,000개입니다. <code>wave</code>는 1초에 440번 떨리는 소리입니다.</li><li>창 400개는 0.025초, 옮기는 폭 160개는 0.01초입니다. (32,000 − 400) ÷ 160 = 197.5라서 197번 옮길 수 있고, 처음 자리를 더해 198장입니다.</li><li><code>np.hanning</code>은 창의 양 끝을 부드럽게 줄입니다. 뚝 잘린 자리가 가짜 소리로 보이는 것을 막습니다.</li><li><code>rfft</code>는 조각마다 어떤 떨림이 얼마나 들었는지 셉니다. 칸 수는 400 ÷ 2 + 1 = 201, 한 칸은 16,000 ÷ 400 = 40Hz입니다.</li><li>11번 칸이 가장 커서 11 × 40 = 440입니다. 445Hz 소리였다면 딱 맞는 칸이 없어 가까운 440으로 보입니다.</li></ol></details><!--/cx--></li>
         <li>WER 을 계산하는 함수를 만들어 봅니다.
 <pre class="code"><code>def wer(ref, hyp):
     r, h = ref.split(), hyp.split()
@@ -2408,10 +2501,10 @@ print(n, frames, spec.shape, int(spec[10].argmax() * sr / win))</code></pre><spa
             cur = min(d[j] + 1, d[j - 1] + 1, prev + (rw != hw))
             prev, d[j] = d[j], cur
     return d[-1] / len(r)
-print(wer("오늘 날씨가 정말 좋네요", "오늘 날씨 정말 좋네요 네"))</code></pre><span class="out">예상 결과: 0.5</span></li>
+print(wer("오늘 날씨가 정말 좋네요", "오늘 날씨 정말 좋네요 네"))</code></pre><span class="out">예상 결과: 0.5</span><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li><code>split()</code>으로 자르면 기준 4단어, 인식 5단어입니다.</li><li><code>d</code>는 "여기까지 맞추는 데 드는 최소 고치기 횟수"입니다. 칸마다 세 길 가운데 싼 것을 고릅니다. 빠뜨렸다(<code>d[j] + 1</code>), 끼어들었다(<code>d[j - 1] + 1</code>), 바꿨거나 같다(<code>prev + (rw != hw)</code>).</li><li><code>(rw != hw)</code>는 다르면 True이고, 더할 때 1로 칩니다.</li><li>가장 싼 길은 '오늘' 같음, '날씨가'를 '날씨'로 바꿈 1, '정말'과 '좋네요' 같음, '네' 끼어듦 1입니다. 2 ÷ 4 = <b>0.5</b>입니다.</li></ol></details><!--/cx--></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 2단계에서 ab 를 0.9 로 바꾸면 xt 가 x0 에 더 가까워지고, 0.1 로 바꾸면 노이즈에 가까워집니다.</p>
-      <p class="try"><b>바꿔 보기</b> 3단계에서 sr 을 8000 으로 바꾸고 win 을 200, hop 을 80 으로 바꾸면 프레임 수와 피크 주파수가 어떻게 되는지 보세요.</p>
+      <p class="try"><b>바꿔 보기</b> 3단계에서 sr 을 8000 으로 바꾸고 win 을 200, hop 을 80 으로 바꾸면 프레임 수와 피크 주파수가 어떻게 되는지 보세요.</p><!--cx--><details class="cx-solve"><summary>풀이 과정</summary><ol><li>ab = 0.9: [0.99 −0.99 0.68]로 원본에 가깝습니다. ab = 0.1: [0.44 −0.44 0.77]로 원본 비율이 0.316뿐입니다. 어느 쪽이든 노이즈를 알면 원본은 정확히 되돌아옵니다.</li><li>sr 8000, win 200, hop 80: 숫자는 16,000개로 반이 되지만 창과 폭도 반이라 시간으로는 같습니다. 그래서 198장 그대로이고 피크도 440입니다.</li><li>바뀌는 것은 칸 수입니다. (198, 101)이 되어 볼 수 있는 가장 높은 소리가 8,000Hz에서 4,000Hz로 내려갑니다.</li><li>win과 hop을 그대로 두고 sr만 바꾸면 창이 0.05초로 길어집니다. 한 칸이 20Hz로 촘촘해지는 대신 언제 난 소리인지는 흐려집니다.</li></ol></details><!--/cx-->
       <details><summary>결과 확인</summary><p>1단계에서 신호 비율이 0.947 → 0.28 → 0.006 으로 줄어드는 것이 확산이 이미지를 노이즈로 바꾸는 속도입니다. 2단계는 ε 를 정확히 알 때의 복원이라 완벽하고, 실제 모델은 ε 를 근사로만 맞히므로 여러 단계로 나눠 걷습니다. 3단계의 프레임 수는 1 + (32000 − 400) ÷ 160 = 198 이고 피크 440 은 만든 소리의 주파수와 같습니다(FFT 의 주파수 간격 40Hz 라 정확히 맞음). (실행 확인: numpy 2.x)</p></details>
     </div>
   </div>
@@ -2529,14 +2622,14 @@ print(out["text"])</code></pre>
     <li>GPT 는 디코더 전용. 인과 마스크로 미래를 가리고, 생성은 prefill 과 decode 두 단계. KV 캐시는 결과를 바꾸지 않고 계산을 재사용</li>
     <li>샘플링: temperature 는 분포 모양, top-k 는 후보 개수, top-p 는 누적 확률. 항상 최고 확률만 고르면 반복에 빠지기 쉽다</li>
     <li>컨텍스트: 입력 한도 = 창 − 출력 예약. 위치와 길이에 따라 정확도가 달라지고(Lost in the Middle), 고정 내용은 앞에 두어야 캐시가 맞는다</li>
-    <li>프롬프트 캐싱은 접두사 일치 기반. 쓰기 할증 약 1.25배, 읽기 약 0.1배(모델별 확인)로 두 번째 호출부터 이득</li>
+    <li>프롬프트 캐싱은 접두사 일치 기반. 쓰기 할증 약 1.25배, 읽기 0.025~0.1배(모델마다 다름, 이 책은 0.1배로 계산)로 두 번째 호출부터 이득</li>
     <li>오픈 웨이트는 가중치만, 오픈소스 AI 는 코드와 데이터 정보까지. 라이선스·사용 정책·파생물 조건을 버전별 원문으로 확인</li>
     <li>모델 고르기: 법적 조건 → 메모리 적합성 → 내 데이터 평가. MoE 는 메모리는 총 파라미터, 계산은 활성 파라미터 기준</li>
     <li>Hugging Face: pipeline = 전처리, 모델, 후처리. 토크나이저와 모델은 같은 저장소 짝. revision 고정, safetensors, trust_remote_code 주의</li>
     <li>NLP 과제: 분류, NER(BIO, 개체 단위 F1), 의미 검색(바이/크로스 인코더, 하이브리드). 규모가 크고 지연이 중요하면 작은 모델, 라벨이 없으면 LLM</li>
     <li>양자화: 그룹별 스케일, 이상치가 오차의 주범, 실효 비트 = 비트 + 16/그룹. 가중치 GB = 십억 × 비트 ÷ 8, KV 캐시는 따로 계산</li>
     <li>형식: bitsandbytes(즉석, QLoRA), GPTQ(보정 기반), AWQ(중요 채널 보호), GGUF(llama.cpp, CPU·GPU 혼합). 도구는 GPTQModel·llm-compressor 가 현행</li>
-    <li>로컬 실행: 메모리에 들어가는지, 속도 상한 = 대역폭 ÷ 토큰당 읽는 양. Ollama 는 llama.cpp 를 바탕으로 한 포장 도구(-cloud 모델은 로컬이 아님, 기본 컨텍스트 길이 확인)</li>
+    <li>로컬 실행: 메모리에 들어가는지, 속도 상한 = 대역폭 ÷ 토큰당 읽는 양. Ollama 는 llama.cpp 를 바탕으로 한 포장 도구(태그가 :cloud 이거나 -cloud 로 끝나는 모델은 로컬이 아님, ollama list 의 크기가 - 인지 확인. 기본 컨텍스트 길이도 확인)</li>
     <li>서빙: 연속 배칭(끝나면 바로 채움), PagedAttention(KV 블록 할당), 목표 지연(p95) 안에서 처리량 최대</li>
     <li>확산: x_t = √ᾱ·x_0 + √(1−ᾱ)·ε, ε 를 맞히도록 학습. 영상은 토큰 수 때문에 어텐션 비용이 제곱으로 증가. ASR 은 WER 로 평가</li>
   </ul>
@@ -2633,7 +2726,7 @@ print(out["text"])</code></pre>
 </main>
 
 <footer class="wrap">
-  <p>학습용 요약 자료입니다. 모델 이름, 라이선스, 가격, 라이브러리 API 와 명령은 2026년 11월 공식 자료 확인 기준(2026-12-13 재검수)이며 바뀌는 속도가 빠르므로 사용 전에 각 공식 문서와 모델 카드에서 다시 확인하세요. 작성일 2026-11-30. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
+  <p>학습용 요약 자료입니다. 모델 이름, 라이선스, 가격, 라이브러리 API 와 명령은 2026년 11월 공식 자료 확인 기준(2026-12-25 재검수)이며 바뀌는 속도가 빠르므로 사용 전에 각 공식 문서와 모델 카드에서 다시 확인하세요. 작성일 2026-11-30. 자격증 출제 범위는 바뀔 수 있으니 공식 안내를 확인하세요.</p>
 </footer>
 
 <script>
@@ -3972,5 +4065,48 @@ revSync(); applyMode(); refresh(); hashOpen(); onScroll(); fkSync();
 }
 })();
 </script>
-</body>
+<!--cx--><script>
+(function(){var CX={
+l1:v=>{const n=[100,200,500,1000,2000,5000,10000,20000,50000][v],a=n/10,b=40+n*6/100,f=x=>x.toLocaleString()+'초';return `${n.toLocaleString()}걸음: 그냥 ${f(a)}, 컴파일 ${f(b)}<br><b>${a==b?'똑같다':a<b?'컴파일이 '+f(b-a)+' 느리다':'컴파일이 '+f(a-b)+' 빠르다'}</b><br>`+(n<1000?'컴파일하느라 쓴 40초를 아직 못 갚았다':n==1000?'여기가 본전이다':n<10000?'본전을 넘겨 이제부터 번다':'오래 돌릴수록 처음의 40초는 작은 값이 된다')},
+l2:v=>{v=+v;const p=(1-Math.pow(.988,v))*100;return `${v}토큰을 뽑는 동안<br>엉뚱한 말이 한 번 이상 나올 확률 <b>${p.toFixed(p>99?1:0)}%</b><br>`+(p<25?'짧은 답에서는 대개 티가 나지 않는다':p<50?'안 나올 때가 아직 더 많다':p<90?'안 나오는 것보다 나오는 쪽이 흔하다':p<99?'긴 글에서는 거의 만나게 된다':'안 만나는 글이 드물다. 꼬리를 잘라야 하는 까닭이다')},
+l3:v=>{v=+v;let c=0,u=0;for(let i=0;i<v;i++){const h=9-v+i;u+=200+500*h;c+=200+(i?50*(h-1)+625:625*h)}c=Math.round(c/v);u=Math.round(u/v);return `지시 끝에만 표시: 평균 <b>${u.toLocaleString()}</b><br>대화 끝에도 표시: 평균 <b>${c.toLocaleString()}</b><br>버린 직후 남는 대화 ${9-v}묶음(새 묶음 포함)<br>`+(v==1?'대화 쪽은 다시 읽히지 않는다. 지시 끝에만 두는 편이 싸다':v<4?'다시 읽는 호출이 생겨 대화 끝에도 두는 편이 싸다':v<7?'대화 끝에도 두면 절반도 안 된다. 앞 대화도 몇 묶음 남는다':v==7?'앞 대화가 하나만 남는다. 더 싸지는 폭은 작다':'가장 싸다. 대신 지난 대화를 모두 잊는다')},
+l4:v=>{v=+v;const a=1.6+5.64*v,g=a/2;return `토큰마다 1.6 + ${v} × 5.64 = <b>약 ${a.toFixed(1)}B</b>를 읽는다<br>올려 둘 크기는 그대로 약 46.7B<br>4비트, 초당 100GB면 상한 약 ${(100/g).toFixed(1)}토큰/초<br>`+(v==1?'가장 빠르다. 대신 전문가 한 명의 의견뿐이다':v==2?'Mixtral 8x7B가 쓰는 설정이다':v<8?'부를수록 느려진다. 메모리는 줄지 않는다':'모두 부르면 보통 모델과 읽는 양이 같다')},
+l5:v=>{v=+v;const a=4*v,r=30+v,b=a-r,p=b/a*100;return `표 4 × ${v} = ${a}칸, 진짜 토큰 ${r}개<br>빈칸 <b>${b}칸 (${Math.round(p)}%)</b><br>`+(v==12?'길이가 비슷해 거의 버리지 않는다':p<=50?'빈칸이 늘지만 아직 절반을 넘지 않는다':p<65?'절반 넘게 빈칸이다. 길이별로 묶을 때다':'셋 중 둘이 빈칸이다. 네 문장이면 75%에 가까워질 뿐 넘지는 않는다')},
+l6:v=>{v=+v;const a=(10-v)/10,b=a?2*a/(1+a):0;return `잘못된 구간으로 표시하면 F1 <b>${a.toFixed(2)}</b><br>그 ${v}개를 비워 두면 F1 <b>${b.toFixed(2)}</b><br>`+(v==0?'모두 맞으면 두 방법이 같다':v<=3?'같은 실수인데 표시한 쪽이 더 깎인다':v<=6?'차이가 0.15쯤으로 벌어진다. 틀린 종류를 나눠 세어 볼 때다':v<10?'둘 다 낮다. 표시 규칙부터 다시 맞춘다':'맞은 것이 하나도 없어 둘 다 0이다')},
+l7:v=>{v=+v;const q=2**(v-1)-1,s=3.9/q,e=s*s/12,r=Math.round((127/q)**2);return `${v}비트: 위쪽 ${q}칸, 한 칸 3.90 ÷ ${q} = ${s.toFixed(s<.1?4:3)}<br>제곱 오차 <b>약 ${e.toFixed(e<.001?6:e<.01?5:4)}</b>${v<8?', 8비트의 약 '+r+'배':''}<br>`+(v==8?'값 대부분이 거의 그대로 남는다':v>=6?'칸이 아직 촘촘하다':v==5?'칸이 넓어지는 것이 눈에 띈다':v==4?'묶음을 작게 나눠 오차를 되찾아야 하는 자리다':'0에서 위로 세 칸뿐이다. 가까운 값들이 한 칸으로 뭉친다')},
+l8:v=>{v=+v;const g=5*(100-v)/90,c=v/2,t=g+c;return `그래픽카드 ${g.toFixed(1)}ms + CPU ${c.toFixed(1)}ms<br>상한 <b>초당 약 ${Math.round(1000/t)}토큰</b><br>`+(v==0?'모두 올라갔다. 가장 빠르다':v<=10?'조금 넘겼을 뿐인데 크게 떨어진다':v<=40?'걸리는 시간의 대부분이 CPU 쪽이다':v<100?'그래픽카드가 있어도 CPU 속도에 가까워진다':'전부 CPU다. 그래픽카드가 없는 것과 같다')},
+l9:v=>{const c=[8000,4000,2000,1000,500,250,100][v],s=20+c/10,n=8000/c;return `${c.toLocaleString()}토큰씩 ${n}번<br>남들의 한 단계 <b>${s}ms</b> (평소 20ms)<br>문서 읽기 끝 <b>${(n*s/1000).toFixed(2)}초</b><br>`+(v==0?'모두가 거의 1초를 멈춘다':v<3?'멈칫하는 것이 아직 눈에 띈다':v<5?'남들은 덜 멈추고, 문서 주인은 조금 더 기다린다':'남들은 매끄럽다. 문서 주인의 첫 글자가 눈에 띄게 늦다')},
+l10:v=>{v=+v;const e=.1-.2*v,x=.425+.15*v,m=t=>String(+t.toFixed(3)).replace('-','−');return `늘린 노이즈 짐작 ${m(e)}<br>되돌린 값 <b>${m(x)}${x>1?' → 1로 잘림':''}</b><br>`+(v==0?'프롬프트를 아예 보지 않은 값이다':v<1?'프롬프트를 일부만 따른다':v==1?'프롬프트를 본 짐작 그대로다':x<=1?'프롬프트 쪽으로 더 밀렸지만 아직 범위 안이다':v<8?'범위를 넘었다. 이웃한 점과의 차이가 지워지기 시작한다':'한참 넘었다. 밝은 곳이 모두 같은 하양이 된다')}};
+(function(){
+  'use strict';
+  var D = document;
+  D.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.cx-strip a');
+    if (!a) return;
+    var t = D.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    var h = D.querySelector('.cx-hit');
+    if (h) h.classList.remove('cx-hit');
+    t.classList.add('cx-hit');
+    for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    var les = t.closest('.lesson');
+    if (t.closest('.q-fold') && D.body.classList.contains('q-fast') && !les.classList.contains('q-open')){
+      /* 접힌 문단: 주소(#)를 바꾸면 퀘스트 엔진이 펼치고 단추 글도 고친다 */
+      if (location.hash === a.getAttribute('href')) history.replaceState(null, '', location.pathname + location.search);
+      return;
+    }
+    e.preventDefault();
+    t.scrollIntoView({ block: 'start' });
+  });
+  Object.keys(CX).forEach(function(k){
+    var p = D.querySelector('.cx-play[data-cx="' + k + '"]');
+    if (!p) return;
+    var i = p.querySelector('input'), o = p.querySelector('output');
+    function draw(){ o.innerHTML = CX[k](+i.value); }
+    i.addEventListener('input', draw);
+    draw();
+  });
+})();
+})();
+</script><!--/cx--></body>
 </html>
