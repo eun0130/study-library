@@ -57,4 +57,8 @@
 - 미확인: report 의 실제 Excel·Jira·Splunk 화면, defect 의 QLoRA·토크나이저 코드 실행.
 - 따로 있는 책(ai-dlc, ai-native-kpi, splunk)은 페이지가 곧 원문이다. check.py 의 ALONE 표와 comickit 으로 직접 넣는다. aspice 두 권은 쉬운 예시·실습이 없어 그것부터 채운다.
 - 처리 (2026-12-25): splunk 12레슨 완료(지적 13건). 로그 건수는 검색창(대소문자 안 가림)과 rex(가림)를 나눠 센다. 미확인: 실제 Splunk 화면에서의 SPL 실행.
-- 다음: aspice, 그다음 devbase, llmeng, aitools, ai-master.
+- 처리 (2026-12-25): aspice 2권 21레슨 완료(쉬운 예시·사례·실습을 새로 채움). 아티팩트에만 올린다. 이 두 권의 자료 파일은 공개 저장소에 넣지 않는다.
+- 재발 방지: 올리기 전에 서재의 현재 파일과 로컬 원본을 비교한다. aspice 는 로컬에 찾기 기능이 빠져 있어 그대로 올리면 기능이 사라질 뻔했다.
+- 처리 (2026-12-25): ai-master 18레슨 완료(지적 28건, 원래 본문 오류 포함). build.sh 가 comickit 까지 돌린다. check.py 는 레슨의 첫 실습 목록만 대조하므로 나머지 코드는 따로 실행해 확인한다.
+- 미확인: 음저협 새 등록 기준 원문(2027-01-04 시행 예정), Midjourney V9 공식 공지, EU AI법 유예 관보 원문. 시행 뒤 ai-master l11·l13·l10 을 다시 본다.
+- 다음: devbase, llmeng, aitools.
