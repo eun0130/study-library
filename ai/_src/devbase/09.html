@@ -150,10 +150,10 @@ X = np.arange(20).reshape(-1, 1)
 y = np.array([3, 5] * 10, dtype=float)
 pipe = make_pipeline(StandardScaler(), MeanRegressor())
 print(pipe.fit(X, y).predict(X[:3]))
-print(round(cross_val_score(pipe, X, y, cv=4).mean(), 2))</code></pre><span class="out">예상 결과: [4. 4. 4.] 그리고 음수에 가까운 작은 값(실행에서 -0.07. 버전에 따라 다를 수 있음)</span></li>
+print(round(cross_val_score(pipe, X, y, cv=4).mean(), 2))</code></pre><span class="out">예상 결과: [4. 4. 4.] 그리고 0 에 가까운 음수(실행에서 -0.07. 버전에 따라 다를 수 있음)</span></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 2단계 평가 함수는 그대로 두고 <span class="mono">evaluate(Rounded(MeanModel()), X, y)</span> 를 호출해 보세요. 평가 함수를 한 줄도 고치지 않았는데 새 모델이 평가됩니다. 이유를 한 문장으로 설명해 보세요. 또 4단계에서 MeanRegressor 의 fit 에서 return self 를 빼면 무슨 일이 날까요?</p>
-      <details><summary>결과 확인</summary><p>실제로 실행했습니다(Python 3.14, scikit-learn 1.9). 위 출력과 같았고 <span class="mono">Rounded(MeanModel())</span> 은 평균 33.25 를 반올림한 33 으로 예측해 오차 33.25 가 나옵니다. 이유: evaluate 는 fit/predict 약속만 쓰기 때문입니다. return self 를 빼면 <span class="mono">pipe.fit(...)</span> 이 None 이 되어 뒤의 <span class="mono">.predict</span> 호출이 AttributeError 로 실패합니다.</p></details>
+      <details><summary>결과 확인</summary><p>실제로 실행했습니다(Python 3.14, scikit-learn 1.9). 위 출력과 같았고 <span class="mono">Rounded(MeanModel())</span> 은 평균 33.25 를 반올림한 33 으로 예측해 오차 33.25 가 나옵니다. 이유: evaluate 는 fit/predict 약속만 쓰기 때문입니다. return self 를 빼도 이 Pipeline 에서는 <b>같은 값이 나옵니다</b>(scikit-learn 1.9.1, 2026-12-25 확인). <span class="mono">pipe.fit(...)</span> 은 마지막 모델이 아니라 Pipeline 자신을 돌려주기 때문입니다. 그러나 <span class="mono">MeanRegressor().fit(X, y).predict(X)</span> 처럼 바로 이으면 fit 이 None 을 주어 AttributeError 가 납니다. Pipeline <b>중간의 전처리기</b>가 fit 에서 self 를 돌려주지 않을 때도 <span class="mono">fit(...).transform(...)</span> 으로 이어지는 곳에서 AttributeError 가 납니다.</p></details>
     </div>
   </div>
 
@@ -233,7 +233,7 @@ AttributeError</pre></div><p>해설: <span class="mono">a.balance = 5</span> 는
       <p>동료의 모델 클래스에서 문제 세 가지를 찾으세요. <span class="mono">class Model:</span> / <span class="mono">def __init__(self): self.data = pd.read_csv("C:/me/train.csv")</span> / <span class="mono">def fit(self, X, y): self.w_ = train(X, y)</span> (return 없음) / <span class="mono">def predict(self, X): return X @ self.w_</span></p>
       <details><summary>힌트 1</summary><p>생성자에서 파일을 읽는 것이 괜찮을까요? 경로는요?</p></details>
       <details><summary>힌트 2</summary><p>fit 의 마지막 줄과 반환값을 보세요.</p></details>
-      <details class="ans"><summary>모범 답안</summary><p>(1) <b>생성자에서 파일 읽기</b>: __init__ 은 값 저장만 하고 데이터는 fit 에 받습니다. (2) <b>내 PC 전용 절대 경로</b>(C:/me/…)가 박혀 있어 다른 컴퓨터에서 실패합니다. (3) <b>fit 이 self 를 반환하지 않음</b>: <span class="mono">model.fit(X, y).predict(X)</span> 체이닝과 Pipeline 에서 실패합니다. 보너스: 학습 데이터를 속성으로 저장하는 이름 규칙(데이터는 fit 의 인자로).</p></details>
+      <details class="ans"><summary>모범 답안</summary><p>(1) <b>생성자에서 파일 읽기</b>: __init__ 은 값 저장만 하고 데이터는 fit 에 받습니다. (2) <b>내 PC 전용 절대 경로</b>(C:/me/…)가 박혀 있어 다른 컴퓨터에서 실패합니다. (3) <b>fit 이 self 를 반환하지 않음</b>: <span class="mono">model.fit(X, y).predict(X)</span> 처럼 이어 쓰면 AttributeError 가 납니다. Pipeline 의 마지막 모델이면 오류 없이 지나가기도 해서 더 찾기 어렵습니다. 보너스: 학습 데이터를 속성으로 저장하는 이름 규칙(데이터는 fit 의 인자로).</p></details>
     </div>
   </div>
 
@@ -250,7 +250,7 @@ AttributeError</pre></div><p>해설: <span class="mono">a.balance = 5</span> 는
       <div class="opts">
         <button class="opt" type="button" data-why="예측값을 돌려주는 것은 predict 의 역할입니다. fit 이 예측값을 돌려주면 의미가 어긋납니다.">예측값 배열</button>
         <button class="opt" type="button" data-ok>self (객체 자신)</button>
-        <button class="opt" type="button" data-why="fit 이 None 을 돌려주면 model.fit(X, y).predict(X) 같은 체이닝과 Pipeline 이 깨집니다. 약속에서는 self 를 반환합니다.">None</button>
+        <button class="opt" type="button" data-why="fit 이 None 을 돌려주면 model.fit(X, y).predict(X) 처럼 이어 쓸 때 AttributeError 가 납니다(Pipeline 의 마지막 모델이면 드러나지 않을 수도 있습니다). 약속에서는 self 를 반환합니다.">None</button>
       </div>
       <div class="fb" hidden><p class="verdict"></p><p class="why" hidden>fit 은 self 를 돌려줘서 <span class="mono">model.fit(X, y).predict(X)</span> 처럼 이어 쓸 수 있습니다. fit 은 self, predict 는 값.</p></div>
     </div>

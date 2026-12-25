@@ -51,7 +51,7 @@
       <tr><td class="id">429</td><td>너무 많은 요청. <span class="mono">Retry-After</span> 헤더가 있으면 그만큼 기다림</td></tr>
       <tr><td class="id">500 / 502 / 503 / 504</td><td>서버 쪽 문제·잠시 바쁨·시간 초과. 대개 재시도 대상</td></tr>
     </table></div>
-    <p>첫 자리가 2 면 성공, 4 면 내 잘못, 5 면 서버 잘못입니다. 재시도는 <b>429 와 5xx</b>에만 하고, 4xx 는 요청을 고치는 것이 먼저입니다. 같은 요청을 두 번 보내도 결과가 같은 것(GET, PUT, DELETE)은 재시도가 안전하지만, POST 는 두 번 처리될 수 있어 주의합니다(결제나 주문).</p>
+    <p>첫 자리가 2 면 성공, 4 면 내 잘못, 5 면 서버 잘못입니다. 재시도는 <b>429 와 5xx</b>, 그리고 시간 안에 답이 없을 때(timeout)만 하고, 4xx 는 요청을 고치는 것이 먼저입니다. 같은 요청을 두 번 보내도 결과가 같은 것(GET, PUT, DELETE)은 재시도가 안전하지만, POST 는 두 번 처리될 수 있어 주의합니다(결제나 주문).</p>
     <div class="formula">대기 시간 = 기본 × 2^(시도 − 1)<small>0.5초 기본이면 1회 실패 뒤 0.5, 2회 뒤 1.0, 3회 뒤 2.0, 4회 뒤 4.0초. 실무에서는 여기에 무작위 흔들림(jitter)을 더해 동시에 몰려가는 것을 막습니다.</small></div>
     <div class="note"><b>실무 함정 둘</b> (1) LLM 회사의 공식 SDK(파이썬 라이브러리)는 재시도와 timeout 을 이미 내장한 경우가 많습니다. 그 위에 내 재시도 반복문을 또 감싸면 시도 횟수가 곱으로 늘어 비용과 대기가 커지니, 먼저 SDK 의 재시도 설정을 확인합니다. (2) 결제·주문 같은 POST 를 안전하게 재시도하려면 요청마다 고유한 멱등 키(Idempotency-Key 헤더)를 붙여 서버가 중복을 알아보게 합니다. 서버 쪽 설계는 <a href="aiback.html#l1">aiback.html 레슨 1</a>.</div>
   </div>
@@ -62,7 +62,7 @@
       <li><b>.env 파일 + .gitignore</b>: 키를 <span class="mono">.env</span> 에 적고, <span class="mono">.gitignore</span> 에 <span class="mono">.env</span> 를 넣어 Git 에 안 올라가게 합니다. 파이썬에서는 python-dotenv 의 <span class="mono">load_dotenv()</span> 로 읽는 방법이 흔합니다(<span class="mono">pip install python-dotenv</span>).</li>
       <li><b>키를 주소 뒤에 붙이지 않습니다</b>(<span class="mono">?key=...</span>). 주소는 로그·기록에 남기 쉽습니다. 서비스가 정한 헤더(예: <span class="mono">Authorization: Bearer 키</span> 또는 <span class="mono">x-api-key</span>)에 넣습니다. 헤더 이름은 서비스마다 다르니 공식 문서를 확인합니다.</li>
       <li><b>유출되면 폐기가 답</b>: 올라간 키는 지워도 이력과 복제본에 남을 수 있으니 즉시 폐기하고 새로 발급받습니다. 키마다 쓸 수 있는 범위와 비용 한도를 좁게 설정합니다.</li>
-      <li><b>키가 새는 다른 길</b>: (1) 브라우저·모바일 앱 코드에 넣은 키는 누구나 꺼내 볼 수 있습니다. 키는 내 서버에만 두고 앱은 서버를 거쳐 부릅니다(<a href="aiback.html#l4">aiback.html 레슨 4</a>). (2) <span class="mono">.env</span> 는 암호화되지 않은 글자 파일입니다. 메신저·화면 캡처·AI 채팅창에 붙여 넣지 않고, 값 없이 이름만 적은 <span class="mono">.env.example</span> 을 대신 공유합니다. (3) <span class="mono">print(key)</span>, 노트북 출력, 로그에 찍힌 키도 유출입니다. (4) GitHub 의 푸시 보호(push protection)는 알려진 모양의 키가 든 push 를 막아 줍니다. 공개 저장소로 보내는 내 push 에는 기본으로 켜져 있지만(GitHub 문서, 2026-12 확인) 모든 키를 알아보지는 못하니 보조 수단입니다.</li>
+      <li><b>키가 새는 다른 길</b>: (1) 브라우저·모바일 앱 코드에 넣은 키는 누구나 꺼내 볼 수 있습니다. 키는 내 서버에만 두고 앱은 서버를 거쳐 부릅니다(<a href="aiback.html#l4">aiback.html 레슨 4</a>). (2) <span class="mono">.env</span> 는 암호화되지 않은 글자 파일입니다. 메신저·화면 캡처·AI 채팅창에 붙여 넣지 않고, 값 없이 이름만 적은 <span class="mono">.env.example</span> 을 대신 공유합니다. (3) <span class="mono">print(key)</span>, 노트북 출력, 로그에 찍힌 키도 유출입니다. (4) GitHub 의 푸시 보호(push protection)는 알려진 모양의 키가 든 push 를 막아 줍니다. 공개 저장소로 보내는 내 push 에는 기본으로 켜져 있지만(GitHub 문서, 2026-12 확인) 모든 키를 알아보지는 못하니 보조 수단입니다. (5) <span class="mono">export API_KEY=진짜키</span> 처럼 명령에 적은 키는 셸의 명령 기록에 남습니다. 값을 따로 물어보게 하는 방법은 <a href="#l2">레슨 2</a>. 어느 길로든 샜다면 지우는 것보다 <b>폐기하고 새로 발급</b>받는 것이 먼저입니다.</li>
       <li><b>requests 라이브러리</b>(<span class="mono">pip install requests</span>): <span class="mono">r = requests.get(url, params={...}, headers={...}, timeout=10)</span>, <span class="mono">r.status_code</span>, <span class="mono">r.json()</span>, <span class="mono">r.raise_for_status()</span>(4xx/5xx 면 예외). timeout 을 꼭 지정합니다. 안 쓰면 응답이 안 올 때 무한정 기다릴 수 있습니다. 표준 라이브러리 <span class="mono">urllib.request</span> 로도 같은 일을 할 수 있습니다(아래 실습).</li>
     </ul>
     <div class="trap"><b>자주 틀리는 함정</b>(1) 401 과 403: 401 은 누구인지 확인이 안 됨(키 문제), 403 은 누구인지는 알지만 허락이 없음(권한 문제). (2) 200 이 와도 본문에 오류가 담긴 API 도 있으니 응답 JSON 도 확인합니다. (3) <span class="mono">os.environ["X"]</span> 와 <span class="mono">.get("X")</span>: 앞은 없으면 오류, 뒤는 None 이라 나중에 이상한 오류로 터집니다.</div>
@@ -99,7 +99,7 @@ class H(BaseHTTPRequestHandler):
 HTTPServer(("127.0.0.1", 8765), H).serve_forever()</code></pre><span class="out">예상 결과: 파일만 만들어 둡니다(아직 실행 안 함)</span></li>
         <li>서버를 백그라운드로 켜고 키를 환경 변수에 둡니다. (Windows 의 일반 cmd·PowerShell 은 <span class="mono">&amp;</span> 대신 새 터미널 창에서 <span class="mono">python srv.py</span> 를 실행. 3단계에서 예상과 다른 응답이나 JSON 오류가 나오면 8765 번 포트를 다른 프로그램이 이미 쓰는 것이니, 두 파일의 8765 를 8799 같은 다른 번호로 함께 바꿉니다)
           <pre class="code"><code>python srv.py &amp;
-export DEMO_KEY=secret123</code></pre><span class="out">예상 결과: 출력 없음(서버가 켜져 있음)</span></li>
+export DEMO_KEY=secret123</code></pre><span class="out">예상 결과: 결과 글은 없음(서버가 켜져 있음). secret123 은 가짜 키라 그대로 적지만, 진짜 키는 레슨 2의 <span class="mono">read -rsp</span> 로 넣습니다</span></li>
         <li>클라이언트 <span class="mono">cli.py</span> 의 앞부분입니다. 틀린 키와 없는 주소를 먼저 시험합니다.
           <pre class="code"><code>import json, os, time
 import urllib.request, urllib.error
@@ -112,6 +112,8 @@ def get(path, key):
             return r.status, json.load(r)
     except urllib.error.HTTPError as e:
         return e.code, json.load(e)
+    except OSError as e:          # 답이 없거나 연결이 안 됨
+        return 0, {"error": str(e)}
 
 key = os.environ["DEMO_KEY"]
 print(get("/flaky", "wrong"))
@@ -129,7 +131,7 @@ python cli.py
 kill %1</code></pre><span class="out">예상 결과: 마지막에 KeyError: 'DEMO_KEY'. 환경 변수가 없으면 곧바로 알림</span></li>
       </ol>
       <p class="try"><b>바꿔 보기</b> 서버 쪽 <span class="mono">tries["n"] &lt; 3</span> 을 <span class="mono">&lt; 5</span> 로 바꾸고 서버를 다시 켠 뒤, 반복문의 <span class="mono">range(1, 5)</span> 를 그대로 두면 어떻게 될까요? 또 대기 시간 계산식 <span class="mono">0.5 * 2 ** (attempt - 1)</span> 의 기본값 <span class="mono">0.5</span> 를 <span class="mono">1.0</span> 으로 바꾸면?</p>
-      <details><summary>결과 확인</summary><p>실제로 실행해 확인했습니다(Python 3.14, Git Bash). 위 예상 결과와 같았습니다. 바꿔 보기: 성공은 5번째 시도에야 오는데 range(1, 5)는 4번만 시도하고 끝나 마지막 줄이 503 입니다. 최대 시도 횟수와 서버 상태가 맞아야 합니다. 기본값을 1.0 으로 하면 대기가 1, 2, 4초로 모두 두 배 늘어납니다. (2026-12 재확인: 8765 번 포트를 다른 프로그램이 쓰던 PC 에서는 엉뚱한 응답이 와서 포트를 바꿔 실행했습니다.)</p></details>
+      <details><summary>결과 확인</summary><p>실제로 실행해 확인했습니다(Python 3.14, Git Bash). 위 예상 결과와 같았습니다. 바꿔 보기: 성공은 5번째 시도에야 오는데 range(1, 5)는 4번만 시도하고 끝나 마지막 줄이 503 입니다. 최대 시도 횟수와 서버 상태가 맞아야 합니다. 서버가 아예 답하지 않으면 번호 자리에 0 이 찍히고, 똑같이 쉬었다 다시 시도합니다(답 없는 서버로 확인: 5초씩 네 번 기다리고 7.5초를 쉬어 27.5초쯤). 기본값을 1.0 으로 하면 대기가 1, 2, 4초로 모두 두 배 늘어납니다. (2026-12 재확인: 8765 번 포트를 다른 프로그램이 쓰던 PC 에서는 엉뚱한 응답이 와서 포트를 바꿔 실행했습니다.)</p></details>
     </div>
   </div>
 
