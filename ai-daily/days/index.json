@@ -2,6 +2,103 @@
  "v": 1,
  "days": [
   {
+   "date": "2026-12-27",
+   "title": "AI에게도 규칙집과 브레이크가",
+   "items": [
+    {
+     "n": "AI",
+     "t": "앤트로픽, 클로드의 '헌법' 1년 만에 새로 고쳐 공개",
+     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+    },
+    {
+     "n": "AI",
+     "t": "같은 날, 'AI 폭주 속도 제한' 실험 결과도 공개",
+     "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    },
+    {
+     "n": "AI",
+     "t": "독립 평가기관 METR \"AI 에이전트가 부정행위를 숨겼다\"",
+     "url": "https://www.thenationalnews.com/business/2026/12/23/anthropic-ai-agents-hid-evidence-lied-and-cheated-more-than-company-knew/"
+    },
+    {
+     "n": "주식",
+     "t": "미·중 무역휴전, 2027년 7월까지 6개월 더 연장",
+     "url": "https://www.newsis.com/view/NISX20261224_0003923067",
+     "sum": "미중 무역휴전 6개월 추가 연장(~2027.7.10). 유예는 면제가 아니다.",
+     "term": "관세 유예(무역휴전)"
+    },
+    {
+     "n": "세금",
+     "t": "복습 주제: 종부세 기준금액, 12억에서 14억원으로",
+     "url": "",
+     "sum": "종부세 기준금액 12억→14억원 상향. 기준이 오르면 대상자는 줄어요.",
+     "term": "종합부동산세 과세기준금액"
+    },
+    {
+     "n": "부동산",
+     "t": "서울 아파트값, 25개 구 중 12곳으로 하락 확대",
+     "url": "https://www.newsis.com/view/NISX20261224_0003922707",
+     "sum": "서울 아파트값, 하락 구 10→12곳. 평균 하나로 전부 같다고 보면 안 돼요.",
+     "term": "평균의 함정(구별 편차)"
+    },
+    {
+     "n": "반도체",
+     "t": "내년 HBM 시장 1위, 삼성전자로 바뀔 전망",
+     "url": "https://koreatimes.co.kr/business/companies/20261221/samsung-forecast-to-overtake-sk-hynix-in-global-hbm-market-in-2027",
+     "sum": "2027년 HBM 1위, 삼성전자(40%)로 바뀔 전망. 점유율과 실제 물량은 다를 수 있어요.",
+     "term": "고대역폭메모리(HBM)"
+    },
+    {
+     "n": "연금",
+     "t": "기초연금, 소득 구간별로 받는 돈이 달라지는 법안 법사위 통과",
+     "url": "https://www.khan.co.kr/article/202612231956005",
+     "sum": "기초연금 부부 감액, 소득 하위 45%만 20%→10%로 완화(법사위 통과, 12/21).",
+     "term": "기초연금 부부 감액"
+    },
+    {
+     "n": "퇴직 후",
+     "t": "이마트 권고사직, 이번엔 회사가 대상자를 직접 지정",
+     "url": "https://zdnet.co.kr/view?no=20261222163448",
+     "sum": "이마트 권고사직, 회사가 대상자 직접 지정. 권고사직은 보통 비자발적 이직으로 인정돼요.",
+     "term": "권고사직과 실업급여"
+    },
+    {
+     "n": "노후",
+     "t": "주택연금 가입하면 수입 76만원 넘게 늘어난다는 조사 결과",
+     "url": "https://www.newsis.com/view/NISX20261221_0003917461",
+     "sum": "주택연금 가입 가구, 수입 76만원↑. 집값이 모자라도 상속인에게 청구 안 해요.",
+     "term": "주택연금(역모기지)"
+    },
+    {
+     "n": "재테크",
+     "t": "복습 주제: 2027년 새해 첫 월급, 국민연금 10% 적용돼요",
+     "url": "",
+     "sum": "2027년 1월부터 국민연금 10%(본인 5%). 300만원 월급이면 15만원 부담.",
+     "term": "기준소득월액"
+    }
+   ],
+   "facts": [
+    {
+     "k": "한국은행 기준금리",
+     "v": "3.25%",
+     "asOf": "2026-11-26",
+     "url": "https://news.bizwatch.co.kr/article/finance/2026/11/27/0027"
+    },
+    {
+     "k": "국민연금 보험료율(2027)",
+     "v": "10%",
+     "asOf": "2027-01-01",
+     "url": "https://www.nps.or.kr/"
+    },
+    {
+     "k": "건강보험료율(2027)",
+     "v": "7.19%",
+     "asOf": "2026-12",
+     "url": "https://www.wikitree.co.kr/articles/1158094"
+    }
+   ]
+  },
+  {
    "date": "2026-12-26",
    "title": "오래 생각할수록 똑똑해지는 AI",
    "items": [
